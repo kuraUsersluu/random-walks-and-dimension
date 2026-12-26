@@ -126,7 +126,7 @@ For a stochastic matrix with equal diagonal terms at time $n$ this gives [pointw
 
 ## Transitive walks
 
-In this section $P$ is symmetric and stochastic, and for each $x$ there is a permutation preserving the entries of $P$ and sending $o$ to $x$. Write $\rho=\|P\|$ on counting $\ell^2$. Statements about $\frac{f_n}{p_n}$ take limits along $n\to\infty$ with $p_n>0$, expressed by the filter `atTop ⊓ principal {n | 0 < p n}`. This retains periodic walks. The declarations for kernels and regular graphs belong to `Counting.Kernel` and `Counting.RegularGraph` respectively.
+In this section $P$ is symmetric and stochastic, and for each $x$ there is a permutation preserving the entries of $P$ and sending $o$ to $x$. Write $`\rho=\|P\|`$ on counting $\ell^2$. Statements about $\frac{f_n}{p_n}$ take limits along $n\to\infty$ with $p_n>0$, expressed by the filter `atTop ⊓ principal {n | 0 < p n}`. This retains periodic walks. The declarations for kernels and regular graphs belong to `Counting.Kernel` and `Counting.RegularGraph` respectively.
 
 ### Diagonal powers
 
@@ -206,10 +206,10 @@ Here $P$ is a locally finite stochastic matrix reversible with respect to vertex
 
 For a point source and locally finite transitions, the iteration in [stopping, Lemma 2.1](../source/stopping/filling.tex#L9 "lem:filling") and [dimensions, Lemma 2.1](../source/dimensions/curve.tex#L5 "lem:cost") takes the form
 
-$$
+```math
 f(x)=\frac{\mathbf1_{\{o\}}(x)}{m(o)},\qquad
 u_0=0,\qquad u_{k+1}=(f+Pu_k-1/v)_+ .
-$$
+```
 
 `Weighted.Admissible` describes the conservation of mass at each time. If $d_k$ is the cumulative departure density before time $k$, the stopped density through time $k$ is $f+Pd_k-d_{k+1}$. Both cumulative densities must be nonnegative and nondecreasing, with $d_0=0$ and stopped density at most $\frac{1}{v}$. A cost bound holds when it bounds $\sum_{x\in S}m(x)d_k(x)$ for every finite set $S$ and every $k$.
 
@@ -330,11 +330,11 @@ In [FieldRanks](RandomWalks/FieldRanks.lean) the labels describe nested partitio
 
 [BallOverlap](RandomWalks/BallOverlap.lean) proves the finite-law group case of [quantiles, Lemma 2.1](../source/quantiles/levels.tex#L3 "lem:close") and [quantiles, Lemma 2.2](../source/quantiles/levels.tex#L25 "lem:even"). [EndShell](RandomWalks/EndShell.lean) treats the first crossing by induction on the remaining length, using an extra independent step when the remaining length is odd. Summing the possible levels in [CrossingShell](RandomWalks/CrossingShell.lean), `Law.Symmetric.ball_jump` and `Law.Symmetric.ball_largest` prove the word-metric case of [quantiles, Theorem 1.1](../source/quantiles/results.tex#L10 "thm:small"). For symmetric finite-support walks, integers $1\le n\le m$ and $r\ge0$,
 
-$$
+```math
   \Pr(D_m\le r)\,\mathbb E M_n
        \le 4r+\mathbb E J_n+\mathbb E D_1
        \le 4r+2\mathbb E J_n.
-$$
+```
 
 For steps bounded by $B$, [CrossingRestart](RandomWalks/CrossingRestart.lean) gives a geometric tail by restarting at a crossing. [WalkSecond](RandomWalks/WalkSecond.lean) proves $\mathbb E M_n^2\le(2\mathbb E M_n+B)\mathbb E M_n$ by expanding the square after an increase of the running maximum. Both arguments allow nonsymmetric walks. [WalkQuantiles](RandomWalks/WalkQuantiles.lean) proves the existence of an integer median. On an infinite group with symmetric generating law, `Law.Symmetric.ball_eventually_small` proves that the probability of each fixed ball tends to zero. Then `Law.Symmetric.quantiles` proves that for all sufficiently large $n$ and every integer median $r$ of $D_n$,
 
@@ -355,11 +355,11 @@ The input is a finitely supported symmetric law with real probabilities on a gro
 
 Set $a_n=-\log\max_g\Pr(X_n=g)$. [InformationTail](RandomWalks/InformationTail.lean) proves for $k,n\ge1$ that
 
-$$
+```math
    A\ge\max\{1,\log k,a_{kn}\}
        \quad\Longrightarrow\quad
    \Pr(-\log\mu^{*n}(X_n)>3A)\le\frac{2A}{k}.
-$$
+```
 
 [EntropySeries](RandomWalks/EntropySeries.lean) sums the bounds on successive truncations of the information. For $0<a<\frac{1}{2}$, `Law.entropy_power` in [EntropyPower](RandomWalks/EntropyPower.lean) deduces $H_n=O(n^{\frac{a}{1-a}})$ from $a_m\le m^a$ for all sufficiently large $m$. This argument does not use symmetry. For symmetric walks $a_m\le R_m$.
 
@@ -378,7 +378,7 @@ This proves the necessary inequalities of [triples, Theorem 1.1](../source/tripl
 
 [LawWeights](RandomWalks/LawWeights.lean) represents rationality by integer multiplicities $D\mu(g)$ for a positive integer $D$. [CyclicTags](RandomWalks/CyclicTags.lean) and [LiftWeights](RandomWalks/LiftWeights.lean) assign distinct nonzero cyclic coordinates in opposite pairs. For two symmetric generating laws with denominators $D,E$, `Law.project_product` in [SimpleProduct](RandomWalks/SimpleProduct.lean) identifies the projection of the resulting uniform walk at every time as the independent product of the two walks with holding. `Law.product_exponents` proves the two-factor case of [triples, Lemma 2.1](../source/triples/products.tex#L5 "lem:product"). The degree is $16DE$, the support excludes the identity and generates the whole group, and a three-step return has positive probability. The three exponents are the coordinatewise maxima of the input exponents. [SimpleReturn](RandomWalks/SimpleReturn.lean) supplies positive return probabilities at all times $n\ge3$ and the same limiting return exponent through all large integers.
 
-For sufficiency, [ExponentRegion](RandomWalks/ExponentRegion.lean) assumes two families of symmetric generating walks on groups of exponential growth, each with a denominator independent of the parameters. The family in [triples, Lemma 3.1](../source/triples/factors.tex#L5 "lem:speed") must realize $(\alpha,s,\frac{s}{1+s})$ for every $\frac{1}{2}\le\alpha\le1$, where $s=\max\{\frac{1}{2},2\alpha-1\}$. The family in [triples, Lemma 3.2](../source/triples/factors.tex#L67 "lem:equal") must realize $(\beta,\beta,\gamma)$ for every $\frac{1}{2}\le\beta\le1$ and $\frac{\beta}{1+\beta}\le\gamma\le\beta$. Assuming these families, `Law.common_degree` chooses one degree before the triple is specified. `Law.region` in [NecessaryRegion](RandomWalks/NecessaryRegion.lean) then proves that for $\beta\ge\frac{1}{2}$ the inequalities above are equivalent to realization at that degree by a uniform walk as above on a group of exponential growth. The constructions of the two input families and the statements about Hilbert compression remain in the papers.
+For sufficiency, [ExponentRegion](RandomWalks/ExponentRegion.lean) assumes two families of symmetric generating walks on groups of exponential growth, each with a denominator independent of the parameters. The family in [triples, Lemma 3.1](../source/triples/factors.tex#L5 "lem:speed") must realize $(\alpha,s,\frac{s}{1+s})$ for every $\frac{1}{2}\le\alpha\le1$, where $`s=\max\{\frac{1}{2},2\alpha-1\}`$. The family in [triples, Lemma 3.2](../source/triples/factors.tex#L67 "lem:equal") must realize $(\beta,\beta,\gamma)$ for every $\frac{1}{2}\le\beta\le1$ and $\frac{\beta}{1+\beta}\le\gamma\le\beta$. Assuming these families, `Law.common_degree` chooses one degree before the triple is specified. `Law.region` in [NecessaryRegion](RandomWalks/NecessaryRegion.lean) then proves that for $\beta\ge\frac{1}{2}$ the inequalities above are equivalent to realization at that degree by a uniform walk as above on a group of exponential growth. The constructions of the two input families and the statements about Hilbert compression remain in the papers.
 
 ## Reproducing the checks
 
