@@ -1,0 +1,49 @@
+\section{The change from the beginning to the middle of a path}\label{sec:propagation}
+
+The following estimate improves \eqref{eq:quadratic}. Dividing the square root of the variation by $\sqrt R$ will give coefficient one on the preceding scale. The proof pays for a change from the initial vertex to the middle vertex only on the paths where the starting value has remained comparable up to that point.
+
+\begin{lemma}\label{lem:halves}
+For even $R$ with $m=R^2\le T$,
+\begin{equation}\label{eq:halves}
+        \sqrt{A_j(R)}\le \sqrt{2A_j(R/2)}+C\sqrt{\rho_m}+C\sqrt R\,n^{-150}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first represent the truncated logarithmic distance by ordinary differences. For $0\le t\le1$ and $F(x)>0$, put
+\[
+      u_t(x)=\exp(\mathrm i t\log F(x)),\qquad v_t=K^m u_t ,
+\]
+where $\mathrm i^2=-1$. For $b=\log F(x)-\log F(y)$,
+\[
+        \int_0^1 |u_t(x)-u_t(y)|^2\dd t
+            =2(1-\sin b/b)\asymp\min(1,b^2)
+\]
+by continuity at zero, the Taylor expansion there and the limit at infinity. For $\cE_K(v)=\langle v,(I-K)v\rangle_\pi$, we have
+\begin{equation}\label{eq:smooth}
+     \int_0^1\big(\|u_t-v_t\|_{\ell^2(\pi)}^2+
+                                  m\cE_K(v_t)\big)\dd t\lesssim\rho_m.
+\end{equation}
+Indeed on $0\le z\le1$ both $(1-z^m)^2$ and $m(1-z)z^{2m}$ are at most $1-z^m$. Integrate against the spectral measure of $K$ at $u_t$. The form for $I-K^m$ is half the integral of the squared difference against $\pi(x)K^m(x,y)$, giving \eqref{eq:smooth}.
+
+Take any path measure in \eqref{eq:marginal}, and abbreviate $f_i=F(Y_i)$. Stop at the first bad vertex or the first exit of the values from $[\frac{f_0}{2},2f_0]$. Paths stopping at a bad point cost $O(Rn^{-300})$ in \eqref{eq:variation}. For a bad starting point use \eqref{eq:bad}. Otherwise the first bad point $Y_i$ is reached by an edge with $HF(Y_i)\ge w f_{i-1}\ge \frac{w f_0}{2}$. Sum \eqref{eq:bad} over positions using \eqref{eq:marginal}.
+
+On a path for which all vertices through $\frac{R}{2}$ are good and the values stay in $[\frac{f_0}{2},2f_0]$, put $x=Y_0$, $y=Y_{\frac{R}{2}}$. We claim that
+\begin{equation}\label{eq:mid}
+            \int |F(x)-F(y)|^2\dd\nu\lesssim \rho_m
+\end{equation}
+when restricted to these paths. The integrand is bounded by
+$C F(x)^2\int_0^1|u_t(x)-u_t(y)|^2\dd t$ since the values are comparable. Replacing the two endpoint values of $u_t$ by those of $v_t$ gives squared errors of total size $O(\rho_m)$ by \eqref{eq:marginal}, $F(x)^2\le4F(y)^2$ and \eqref{eq:smooth}. For the remaining difference use \eqref{eq:edge} all along the path to get
+\[
+  F(x)^2|v_t(x)-v_t(y)|^2
+   \lesssim R\sum_{i<R/2}\pi(Y_i)K(Y_i,Y_{i+1})
+                     |v_t(Y_i)-v_t(Y_{i+1})|^2 .
+\]
+At each position the mass on each ordered pair is at most one. Integrating the right side first in paths and then in $t$ gives at most $\frac{C R^2\rho_m}{m}=C\rho_m$. This proves \eqref{eq:mid}.
+
+On an exit from the interval, the change capped at $\frac{f_0}{2}$ has already reached its maximum. For any positive index $i$ through the stop, use $s=0$ for $i\le \frac{R}{2}$ and $s=\frac{R}{2}$ otherwise. The triangle inequality and the change in the cap give
+\[
+       \min\{f_0/2,|f_i-f_0|\}
+        \le\tfrac32|f_s-f_0|+\min\{f_s/2,|f_i-f_s|\}.
+\]
+When $s=\frac{R}{2}$ is needed, the path qualifies for \eqref{eq:mid}. Take the maximum and use the triangle inequality in $L^2(\nu)$. The middle difference has norm at most $C\sqrt{\rho_m}$. The square of the maximum of the two capped changes on the half paths is at most the sum of their squares, with integral at most $2A_j(\frac{R}{2})$ since each half satisfies \eqref{eq:marginal}. Including the paths stopped at a bad vertex gives \eqref{eq:halves}.
+\end{proof}

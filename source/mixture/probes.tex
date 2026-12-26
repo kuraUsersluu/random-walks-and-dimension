@@ -1,0 +1,88 @@
+\section{Two-step returns at separated times}\label{sec:probes}
+
+Mark the pairs of steps beginning at $0,6,12,\ldots$ and ending by time $n$. Let $m$ be the number of marked pairs and $B$ the number on which the walk returns in two steps. We now use $B$ only for this count. At a marked pair the two matrices for return and no return are
+\[
+                          u_2 I,\qquad A^2-u_2 I.
+\]
+Both have nonnegative entries. On replacing $A$ by $x$ and dividing by $x^2$ these give the Bernoulli parameters
+\[
+                       p(z)=u_2 e^{2z},\qquad 1-p(z),
+                            \qquad z=-\log |x|.
+\]
+We have $0<u_2<1$ since the even moments are summable. Thus these are probabilities for all $0\le z\le b$ when $n$ is large.
+
+Use any positive function $W$ on $\{0,\ldots,m\}$ such that
+\begin{equation}\label{eq:weight}
+           |\log W(l+1)-\log W(l)|\le 2n^{-\epsilon}.
+\end{equation}
+Its binomial average will be denoted by
+\[
+       w(z)=\EE W(B_z),\qquad B_z\sim\operatorname{Bin}(m,p(z)).
+\]
+Write $\EE_W$ for expectation under the probability proportional to $W(B)\dd\PP_n$ and $\PP_W$ for this probability. The role of \eqref{eq:weight} is to allow removal of the marks in several short intervals at a relative cost tending to zero. A weight satisfying it can still distinguish parts of the spectrum of very different probability.
+
+\begin{lemma}\label{lem:marks}
+Uniformly for \eqref{eq:weight},
+\begin{equation}\label{eq:marks}
+             \EE_n W(B)=(1+O(e^{-cna}))\nu_n(w).
+\end{equation}
+For fixed integer $k\ge1$ and $(Z)_k=Z(Z-1)\cdots(Z-k+1)$,
+\begin{align}
+ \left|\EE_n[W(B)(Z)_k]-\nu_n(w\mu^k)\right|
+ \le o(1)\nu_n(w\mu^k)
+         + C_k n^{-c_k}\sum_{j=1}^{k-1}\nu_n(w\mu^j)
+                                                    \label{eq:factor}
+\end{align}
+for some $c_k>0$. The sum is empty for $k=1$.
+\end{lemma}
+
+\begin{proof}
+Scale $W$ to have maximum one, so $w\ge\exp(-2mn^{-\epsilon})$. Outside any intervals under consideration, keep $m'$ of the marked pairs, dropping those that intersect the intervals in a step. The count $B'$ on these pairs satisfies
+\begin{equation}\label{eq:remove}
+               e^{-2(m-m')n^{-\epsilon}}\le
+                   W(B')/W(B)\le e^{2(m-m')n^{-\epsilon}} .
+\end{equation}
+This applies before taking expectations on any path event. For all uses below $m-m'$ is bounded by a fixed power of $\log n$.
+
+For retained marks, expand over their return indicators. A product of polynomials for the rest of the path can be integrated against $\sigma$. In that product the $m'$ marked pairs give the factor
+\[
+        \sum_{l=0}^{m'}W(l)\binom{m'}l u_2^l(x^2-u_2)^{m'-l}
+\]
+in place of $x^{2m'}$. For $|x|\ge x_0$ with $x_0<1$ fixed sufficiently close to one, we have $x^2>u_2$ and no negative spectrum in period one. The factor equals $x^{2m'}$ times the binomial average for $m'$ pairs. By adding $m-m'$ independent trials this average lies between the two multiples of $w(z)$ in \eqref{eq:remove}.
+
+On $|x|\le x_0$ the same expansion in absolute value, with the remaining unrestricted steps, is bounded by
+\begin{equation}\label{eq:farprobes}
+        |x|^{N-2m'}(u_2+|x^2-u_2|)^{m'}\le e^{-cN}
+                 \qquad (m'\le N/4).
+\end{equation}
+For $x^2\ge u_2$ the left side is $|x|^N$. Otherwise use $u_2+|x^2-u_2|\le2-x^2$ and $x^2(2-x^2)<1$ uniformly on this interval. Here $N=n$ or $n$ minus a shift bounded by a power of $\log n$, so $m'\le \frac{N}{4}$. This explains the spacing of the pairs. Since $u_n^{\frac{1}{n}}\to1$ through admissible lengths, this error remains exponentially small after normalization. On $x_0<|x|<e^{-b}$ use \eqref{eq:far}. The errors remain $O(e^{-cna})$ relative to $\nu_n(w)$ because $n^{-\epsilon}=o(a)$. With all marks and no other restrictions this proves \eqref{eq:marks}.
+
+For disjoint success windows apply this computation to the polynomial $x^nD(x)^k$, dropping the intersecting marks. On the retained spectrum use \eqref{eq:single}. The sum of absolute coefficients of the shifted polynomial is bounded for fixed $k$, so the preceding estimates apply term by term. There are $(1+o(1))n^k$ ordered choices with disjoint windows. They contribute $(1+o(1))\nu_n(w\mu^k)$ by \eqref{eq:scale}.
+
+For the other tuples, order the centers and form a new group whenever consecutive centers are more than $2S$ apart. With $j<k$ groups there are at most $C_k n^j(1+S)^k$ tuples. In one group keep a close pair and apply \eqref{eq:pairs}. In each other group keep a single center and omit the no-return requirement in the second half of its window. All retained intervals are disjoint between groups. For each specified pattern of the remaining marks their nonnegative matrices preserve these upper bounds. Summing the patterns with weights $W$ now gives the same spectral calculation. On $0\le z\le b$ the resulting upper bound after counting the tuples is
+\[
+       C_k(1+S+r)^{C_k} n^j\theta^{2r} q_n(z)^{(j-1)(r-1)}
+                       \le C_k n^{-c_k}\mu(z)^j
+\]
+by $\theta^2<q$. The omitted spectrum contributes at most $O(e^{-cna})\nu_n(w)$ even after all polynomial factors. This proves \eqref{eq:factor}.
+\end{proof}
+
+We also need two statistics on the entire path. Denote its range by $H_1$ and put
+\[
+                B_2=\#\{0\le i\le n-2:X_i=X_{i+2}\}.
+\]
+The count $B_2$ includes overlapping pairs, unlike $B$.
+
+\begin{lemma}\label{lem:aux}
+There is a deterministic sequence tending to zero such that $H_1\le(\ell+o(1))n$ with $\PP_W$-probability tending to one. Moreover,
+\begin{equation}\label{eq:twostep}
+         \EE_W\left(\frac{B_2}{n}-\frac{B}{m}\right)^2
+                            =O(n^{-\epsilon}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any two disjoint pairs of consecutive steps the weighted probability of two returns is the same up to $O(n^{-\epsilon})$. Indeed drop all marks meeting either pair, then enough additional marks to leave exactly $m-4$ marks. The relative cost is $1+O(n^{-\epsilon})$ by \eqref{eq:remove}. The return matrices are $u_2 I$ and commute with all the other factors, so the resulting expression is independent of the positions. This applies also when either pair was itself marked. In the three terms of the square in \eqref{eq:twostep}, the common probability therefore cancels up to $O(n^{-\epsilon}+\frac{1}{n})$, the latter error accounting for overlapping pairs and the endpoint convention.
+
+For a fixed $l$ count the times before $n-l$ with no return to the current site in the next $l$ steps. Add $l$ to bound $H_1$ from above using last visits. The matrix for one such interval is the polynomial
+$x^l(1-\sum_{i\le l}v_i x^{-i})$ evaluated at $A$. Disjoint intervals have the product of their two factors after integration, with an error tending uniformly to zero by \eqref{eq:remove} and the spectral estimates. Since $b\to0$, the single factor tends uniformly to $1-\sum_{i\le l}v_i$ on the retained spectrum. Thus the count divided by $n$ converges in $\PP_W$-probability to this constant by the second moment bound. Let $l\to\infty$ and use a diagonal choice.
+\end{proof}

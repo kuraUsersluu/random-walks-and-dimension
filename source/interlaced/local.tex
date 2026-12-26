@@ -1,0 +1,89 @@
+\section{The rank on a finite window}\label{sec:local}
+
+Write $F=\{0,\ldots,m-1\}$ with $m\in\mathcal M$, and take the levels $b,L,J$ from~\eqref{eq:window}. In particular $\log L\sim\log\log m$ by~\eqref{eq:size}. We need a probability estimate for the dimension of the span $U(F)$ defined in Section~\ref{sec:projection}.
+
+\begin{proposition}\label{prop:window}
+For every fixed $0<\theta\le1$ and all large $m\in\mathcal M$,
+\begin{equation}\label{eq:localrank}
+ \PP\left(\dim U(F)<\theta(1+\alpha)cm(\log\log m)^{2\gamma-1}\right)
+                                  \le(\log m)^{-1/\theta+o(1)},
+\end{equation}
+where $\alpha=\frac{1}{\log L}$.
+\end{proposition}
+
+The estimate on an average interval in Lemma~\ref{lem:initial} suffices up to level $b$ because the window contains many intervals at that level. On the remaining levels we control the joint length of exceptional intervals directly. In this short range of levels we can lower the length threshold considerably.
+
+\subsection{Averages below the window scale}
+
+Take $\sigma=\frac{1}{\theta}$, $\alpha=\frac{1}{\log L}$ and put
+\[
+                   y=\theta c\big(1+(\log L)^{-3/4}\big)(\log L)^{2\gamma-1}.
+\]
+Let $r$ be the stage with $j_r\le b<j_{r+1}$. Start at $i=j_{r-1}$, one stage earlier. Then for every $k\ge b$, $\nu_k$ projects uniformly to the coordinates at level $i$, by Lemma~\ref{lem:shares}. By~\eqref{eq:target}, $x_{r-1}\ge y$ since $r-1<i\le L$ and $2\gamma-1\le0$. Write $\rho_*=\frac{1}{\sqrt{\log L}}$. For all $i<l\le J$ we have
+\begin{equation}\label{eq:margin}
+            (1-\eta)D_l\ge \sigma(1+8\rho_*)yW_l
+\end{equation}
+for large $m$. Indeed $i\sim L\sim J$ and $\log r\sim\frac{\log L}{2}$, so the parameters $\eta,\rho$ in this range are at most $2\rho_*$ and $c_r\ge c(1+20\rho_*)$. Use~\eqref{eq:tails}, where $(\log l)^{2\gamma-1}\sim(\log L)^{2\gamma-1}$ with relative error $o(\rho_*)$. Here and below $\eta$ and the long interval threshold in~\eqref{eq:long} use the stage of the transition to $l$.
+
+Consider a full level $b$ interval $I$. Give each $t\in I$ an arbitrary level $k(t)\ge b$. There is an error $E_b(I)$ independent of this choice such that, for every set $S$ of level $b$ coordinates,
+\begin{align}
+        r_I(S)&\ge y\sum_{t\in I}\nu_{k(t)}(S)-E_b(I),\label{eq:arbitrary}\\
+  0\le E_b(I)&\le y|I|,\qquad s_b\EE_b E_b(I)=o(\alpha^2 y).\label{eq:small}
+\end{align}
+To see this, expand the rank recursion down to $i$ as in Section~\ref{sec:cover}. A removal at level $l$ on an interval which is not long pays for all the shares $y\nu_{k(t)}(u)$ assigned to the removed coordinate $u$ on this interval. Indeed these shares are at most $2y\nu_l(u)$ per time by~\eqref{eq:shares}, and twice the interval length is at most $(1+2\rho)W_l\le(1+4\rho_*)W_l$. Use~\eqref{eq:margin}. At the initial level $i$ all the shares are uniform and Lemma~\ref{lem:initial} applies.
+
+Consequently we may take $E_b(I)$ to be the sum of the level $i$ errors in $I$ plus $y$ times the number of times in $I$ lying in any long or defective interval at levels $i<l\le b$, truncating at $y|I|$. It depends only on $I$ and its internal data. By~\eqref{eq:marks} and~\eqref{eq:error} the level $i$ errors contribute at most $\Delta_{r-1}=o(\alpha^2 y)$ to $s_b\EE_b E_b(I)$. The probability that any fixed time is in one of the indicated long or defective intervals is at most
+\[
+                C(b-i)\big((\log i)i^{-1/2-1/\sqrt{\log r}}+i^{-4}\big)=o(\alpha^2)
+\]
+by~\eqref{eq:long}, Lemma~\ref{lem:projection} and $b-i=O(rM_r)$. This proves~\eqref{eq:small}.
+
+For clipped level $b$ intervals meeting the endpoints of $F$, simply take the error $y$ times their clipped length. With this convention, except on an event of probability $O(L^{-\sigma})$,
+\begin{equation}\label{eq:combined}
+                   \sum_{\text{level }b\text{ in } F} E_b(I)\le\alpha ym.
+\end{equation}
+Indeed the probability that the two end portions together exceed $\frac{\alpha m}{2}$ is at most $2(1-s_b)^{\lfloor\frac{\alpha m}{4}\rfloor-1}$. By~\eqref{eq:band}, $ms_b\asymp(\log L)^9$. The number of cuts inside $F$ has binomial law with mean $(m-1)s_b$, so it exceeds $2ms_b$ with probability at most $\exp(-c_2ms_b)$ for some $c_2>0$, by exponential Markov applied with exponent $\log2$.
+
+After the first cut, continue forming intervals even beyond $F$. This gives an independent sequence with the law used in $\EE_b$, without conditioning on the number completed inside $F$. For $T=\frac{s_b E_b(I)}{y}$ on one such interval, $\EE_b T=o(\alpha^2)$ and $T\le s_b|I|$. The geometric law gives a uniform bound on $\EE_b[Te^{\frac{T}{2}}]$. Therefore
+\[
+          \EE_b(e^{T/4}-1)
+             \le\tfrac14\EE_b[Te^{T/4}]
+             \le\tfrac14(\EE_b T)^{1/2}(\EE_b[Te^{T/2}])^{1/2}=o(\alpha).
+\]
+Exponential Markov now bounds the probability that the first $\lceil2ms_b\rceil$ such errors total more than $\frac{\alpha ym}{2}$ by
+\[
+                    \exp(-\alpha ms_b/8+o(\alpha ms_b)).
+\]
+These bounds prove~\eqref{eq:combined}.
+
+\subsection{The remaining levels in the window}
+
+In this subsection use the clipped intervals of $F$. For each time $t$ for which it exists, let $k(t)$ be the first level $b<l\le J$ at which its clipped interval has length greater than $\frac{W_l}{8}$. Write $A$ for these times and put $k(t)=J$ on $F\setminus A$. We claim that, except on an event of probability $L^{-\sigma+o(1)}$ or smaller,
+\begin{equation}\label{eq:windowweight}
+             \sum_{t\in A}\frac1{W_{k(t)}}\le\sigma\left(1+\frac1{\sqrt{\log b}}\right).
+\end{equation}
+
+Only levels with $W_l<8m$ can contribute. Let $a$ be the least positive integer with $W_{b+a}\ge8m$. Then $a=O((\log\log b)^3)$ by the same computation as~\eqref{eq:band}. Apply Lemma~\ref{lem:grid} with $\rho=\frac{1}{\sqrt{\log b}}$ in the window $F$. If there are $\lceil 10\sigma\rceil$ disjoint intervals above the threshold, they already give total contribution greater than $\frac{10\sigma}{8}>\sigma(1+\rho)$ for large $m$. Otherwise there are fewer than $10\sigma$ at each level. Divide $F$ at their left endpoints and immediately after their right endpoints, and retain just the parts in $A$. This gives at most $20\sigma a+1$ disjoint intervals, each lying in a single clipped interval at its assigned level $k(t)$. Their total contribution is the left side of~\eqref{eq:windowweight}. The lemma proves the claim.
+
+\begin{proof}[Proof of Proposition~\ref{prop:window}]
+There is no level $J$ cut inside $F$ except with probability at most $ms_J\le e^{-(\log L)^2}$. Assume also that~\eqref{eq:combined},~\eqref{eq:windowweight} and all clipped rank inequalities in Lemma~\ref{lem:projection} hold. Give each time a mass $y$, distributed among the level $J$ coordinates by taking $\nu_{k(t)}$ and dividing it among descendants proportionally to their degrees as in~\eqref{eq:forward}.
+
+Expand the rank recursion for $F$ from $J$ down to $b$, beginning with all coordinates. A removal of coordinate $u$ at level $l$ on an interval of length at most $\frac{W_l}{8}$ pays for all the assigned mass it covers. Indeed by~\eqref{eq:shares} for $l\le k(t)$ and~\eqref{eq:forward} for $l\ge k(t)$, this mass is at most $6y\nu_l(u)$ per time, so~\eqref{eq:margin} suffices.
+
+For a removal on a longer interval $I$, all $t\in I$ belong to $A$ with $k(t)\le l$. Thus the total mass to cover is at most
+\[
+           y d_l(u)\sum_{t\in I}\frac1{D_{k(t)}}
+             \le\frac{(1-\eta_l)d_l(u)}{\sigma(1+4\rho_*)}
+                      \sum_{t\in A}\frac1{W_{k(t)}}
+             \le (1-\eta_l)d_l(u).
+\]
+Here $\eta_l$ denotes the parameter for the transition to level $l$. The first inequality uses~\eqref{eq:forward}, the second uses~\eqref{eq:margin} and $\eta_l\le2\rho_*$ uniformly, and the last follows from~\eqref{eq:windowweight}. At the bottom level $b$ the remaining masses are covered by~\eqref{eq:arbitrary} up to the errors there. Hence
+\[
+                 \dim U(F)\ge ym-\sum_I E_b(I)\ge (1-\alpha)ym.
+\]
+By~\eqref{eq:size}, $\log m\asymp \frac{L}{M_r}$, and hence
+\[
+             \log\log m=\log L+O(\log M_r+1).
+\]
+Dividing this error by $\log L$ gives $o((\log L)^{-\frac{3}{4}})$. Since $\alpha=\frac{1}{\log L}$, the resulting rank bound exceeds $\theta(1+\alpha)cm(\log\log m)^{2\gamma-1}$ for large $m$. The combined exception probability is at most $(\log m)^{-\frac{1}{\theta}+o(1)}$.
+\end{proof}

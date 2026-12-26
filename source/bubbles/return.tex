@@ -1,0 +1,71 @@
+\section{The return probability}\label{sec:return}
+
+The logarithm of the size of the radius $m$ ball of the lamp group is comparable, for integers $m\ge2$, to
+\[
+   v(m)=\begin{cases}
+     1&\Lambda=C_2,\\
+     \log(m+1)&\Lambda=\Z,\\
+     m&\Lambda=B .
+   \end{cases}
+\]
+For $B$, one sweep of length $O(m)$ can set $m$ independent bits. We shall prove
+\begin{equation}\label{eq:return}
+   R(n)\asymp W(m)\qquad
+   \text{when } n\asymp m^2 W(m),\qquad W(m)=m^d v(m).
+\end{equation}
+The constants may depend on those in the comparison between $n$ and $m^2 W(m)$.
+
+\subsection{Test functions with prescribed support}
+
+Use right translations $T_s h(g)=h(gs)$, and put $P=\sum_s\mu(s)T_s$ on $\ell^2(G_d(\Lambda))$. At scale $m$ allow base elements $(f,z)$ with $\supp f\subseteq[-m,m]$ and $|z|\le m$. On this set use the function $(1-\frac{|z|}{m})_+$ and extend by zero. Translation by $b$ preserves the function. Translation by $a$ changes it by $O(\frac{1}{m})$, so the squared norm of the difference is $O(m^{-2})$ times its squared norm.
+
+Take a lamp function $\varphi_m$ on $\Lambda$ as follows. On $C_2$ it is constant one, on $\Z$ it is $(1-\frac{|z|}{m})_+$, and on $B$ it is the base function just described. Thus for any lamp generator $s$,
+\[
+     \|T_s\varphi_m-\varphi_m\|_2^2
+          \lesssim m^{-2}\|\varphi_m\|_2^2,\qquad
+     \log|\supp\varphi_m|\lesssim v(m).
+\]
+Multiply the base function by $\prod_{x\in D_m}\varphi_m(\lambda(x))$ and require all lamps outside $D_m$ to be trivial. Call the resulting function $h$. A switch from any allowed base point acts on a single lamp in $D_m$ by~\eqref{eq:action}. Consequently
+\[
+     \log|\supp h|\lesssim m+|D_m|v(m)\lesssim W(m),\qquad
+     \frac{\langle h,(I-P)h\rangle}{\|h\|_2^2}\lesssim m^{-2}.
+\]
+The second estimate follows for our generators by summing squares in the affected coordinate first, then for the support of $\mu$ by telescoping along fixed words.
+
+By the spectral theorem and convexity of $t^{2n}$, for large $m$,
+\[
+ (1-C/m^2)^{2n}\|h\|_2^2\le\|P^nh\|_2^2
+          \le\mu^{*2n}(e)\|h\|_1^2
+          \le\mu^{*2n}(e)|\supp h|\|h\|_2^2.
+\]
+The middle inequality uses the common norm $\|P^n\one_{\{g\}}\|_2^2=\mu^{*2n}(e)$. Thus $R(n)\lesssim W(m)+\frac{n}{m^2}$.
+
+\subsection{Conditional sizes of the lamp fibers}
+
+We prove first that there are constants $c_0,c_1>0$ such that any nonempty finite set $A$ with $\log |A|\le c_0 W(m)$ satisfies
+\begin{equation}\label{eq:iso}
+     \sum_s \mu(s)\|T_s\one_A-\one_A\|_1
+                  \ge c_1 |A|/m.
+\end{equation}
+It is enough to prove the same inequality with left translations $h(g)\mapsto h(sg)$ since inversion interchanges the two families.
+
+Suppose the left side for left translations is less than $\frac{c_1|A|}{m}$. For each $x\in D_m$ and each lamp value $w$ of length at most $m$, the element that changes just the lamp at $x$ by $w$ has length $O(m)$ in $\supp\mu$. Indeed conjugate the switch at $o$ by a base word sending $o$ to $x$, as constructed before Lemma~\ref{lem:cover}. Telescoping bounds the symmetric difference of $A$ and its translate by $C c_1|A|$, uniformly in $w,x$. Choose $c_1$ so small that a uniform element of $A$ remains in $A$ with probability at least $\frac{3}{4}$ under every such translation.
+
+Condition this uniform element on everything except the lamp at $x$, leaving a uniform choice in a finite fiber $F\subseteq\Lambda$. With $w$ chosen uniformly in the lamp ball of cardinality $V$, the conditional probability of staying in the fiber is at most $\min(1,\frac{|F|}{V})$, since the $V$ possible products are distinct. Thus $\PP(|F|\ge \frac{3V}{5})\ge \frac{3}{8}$. As $V\ge2$ and $\log V\asymp v(m)$, the conditional entropy averaged over the other coordinates is $\EE\log |F|\gtrsim v(m)$. Summing these conditional entropies over $x\in D_m$ gives at most $\log|A|$ by the entropy chain rule. Hence $\log |A|\gtrsim W(m)$, proving~\eqref{eq:iso}.
+
+\subsection{Passing to even times}
+
+To avoid any restriction on the period, let $Q=P^2$. The support of $\mu^{*2}$ generates a subgroup $G_0$ of index at most two. We need~\eqref{eq:iso} for this law on $G_0$. If $G_0=G_d(\Lambda)$ the preceding argument applies. Otherwise fix $s_0\in\supp\mu$ and for $A\subset G_0$ use $A'=A\cup As_0$. Right multiplication by $s\in\supp\mu$ interchanges the cosets. On the two cosets the differences for $A'$ reduce to differences for $A$ by right multiplication by $s s_0^{-1}$ and $s_0s$, respectively. Both are in the support of $\mu^{*2}$. Apply~\eqref{eq:iso} to $A'$ to get the same estimate for $A$ with $\mu^{*2}$ in place of $\mu$, decreasing $c_0,c_1$ and taking $m$ sufficiently large.
+
+For a nonnegative function $h$ on $G_0$ supported on at most $\exp(c_0 W(m))$ points, integrate this last inequality over the superlevel sets of $h^2$. The left side becomes the average of $\|T_s h^2-h^2\|_1$, bounded by $2\|h\|_2(2\langle h,(I-Q)h\rangle)^{\frac{1}{2}}$ by Cauchy--Schwarz. Thus
+\[
+              \langle h,(I-Q)h\rangle\gtrsim m^{-2}\|h\|_2^2 .
+\]
+Let $u_j=Q^j\one_{\{e\}}$, $b_j=\|u_j\|_2^2=\mu^{*4j}(e)$ and $\delta=\exp(-c_0 W(m))$. Since $\|u_j\|_1=1$, $h=(u_j-\delta)_+$ has support of size at most $\delta^{-1}$ and $\|u_j-h\|_2^2\le\delta$. While $b_j\ge4\delta$, positivity of $Q$ as an operator and contraction of differences by truncation give
+\[
+    b_j-b_{j+1}\ge\langle u_j,(I-Q)u_j\rangle
+            \ge\langle h,(I-Q)h\rangle\gtrsim m^{-2} b_j .
+\]
+Consequently $b_j\le 4\delta+\exp(-\frac{cj}{m^2})$. Use $j=\lfloor \frac{n}{2}\rfloor$ and monotonicity of the even return probabilities to obtain the lower bound on $R(n)$ in~\eqref{eq:return}.
+
+For $C_2$ and $B$ the powers in~\eqref{eq:return} are $\frac{d}{d+2}$ and $\frac{d+1}{d+3}$, respectively. For $\Z$ take $m$ of order $(\frac{n}{\log n})^{\frac{1}{d+2}}$ to obtain $R(n)\asymp n^{\frac{d}{d+2}}(\log n)^{\frac{2}{d+2}}$.

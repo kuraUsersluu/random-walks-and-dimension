@@ -1,0 +1,82 @@
+\section{The range of spectral dimensions}\label{sec:results}
+
+Let $P$ be an irreducible reversible transition matrix on a countably infinite state space $X$. Let $m$ be its reversible measure with $1\le m(x)<\infty$. A fixed positive lower bound can always be normalized to one. At a vertex $o$ consider
+\begin{equation}\label{eq:cost}
+ T_o(v)=\inf\{\EE_o T:\ \PP_o(X_T=x)\le m(x)/v\text{ for all }x\},\qquad v>0 .
+\end{equation}
+We allow almost surely finite stopping times with independent randomization, including time zero. The support of the terminal law must have $m$-mass at least $v$.
+
+By \paperref{stopping}{thm:green}, applied to a point source on our countable reversible chain,
+\begin{equation}\label{eq:green}
+ 2\int_0^\infty T_o(v)\frac{\dd v}{v^2}=\sum_{n\ge0}p_n(o,o),
+ \qquad p_n(x,y)=\frac{P^n(x,y)}{m(y)}.
+\end{equation}
+Thus the curve determines recurrence and even the probability of ever returning. We determine the possible decay exponents of the individual return probabilities. Write
+\[
+ h(n)=p_{2n}(o,o),\qquad
+ a=\liminf_{n\to\infty}\frac{-\log h(n)}{\log n},\qquad
+ b=\limsup_{n\to\infty}\frac{-\log h(n)}{\log n}.
+\]
+The lower and upper spectral dimensions are $2a$ and $2b$. When $a=b$ the spectral dimension is $2a$. Using even times allows periodic chains.
+
+\begin{theorem}\label{thm:range}
+Suppose the limit $\gamma=\lim_{v\to\infty}\frac{\log T_o(v)}{\log v}$ exists in $[0,\infty]$. Precisely the following pairs occur.
+\begin{equation}\label{eq:range}
+\begin{array}{c|l}
+ \gamma=0 & 2\le a\le b\le\infty\\[2pt]
+ 0<\gamma<1 &
+ 2-\gamma\le a\le\frac1\gamma,\quad
+ a\le b\le\frac{a(1-\gamma)}{\gamma(a-1)}\\[4pt]
+ 1\le\gamma<\infty & a=b=1/\gamma\\[2pt]
+ \gamma=\infty & a=b=0
+\end{array}
+\end{equation}
+Every pair is attained on a weighted tree with at most three distinct neighbors per vertex and holding probabilities at least $\frac{1}{2}$. For $0<\gamma<1$ one may require $T_o(v)\asymp v^\gamma$, and for $\gamma=0$ one may require $T_o(v)\asymp(\log v)^4$. At $\gamma=1$ both recurrence and transience occur.
+\end{theorem}
+
+We write $A\lesssim B$ if $A\le C B$ for a constant independent of the time, volume and level indices. Two such bounds in opposite directions are denoted by $A\asymp B$. Constants may depend on the fixed chain and the exponents. For $0<\gamma<1$ the diagonal $a=b$ in \eqref{eq:range} gives the interval $[4-2\gamma,\frac{2}{\gamma}]$ of spectral dimensions. Oscillation can raise the upper dimension to $\frac{2(2-\gamma)}{\gamma}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=4.45cm,y=1.62cm]
+\fill[lake!12] (1.5,1.5) -- (1.5,3) -- plot[domain=1.5:2,samples=70] (\x,{\x/(\x-1)}) -- cycle;
+\fill[lake!35] (1.5,1.5)--(1.5,2)--(2,2)--cycle;
+\draw[navy,->] (1.35,1.24)--(2.58,1.24) node[right] {$a$};
+\draw[navy,->] (1.35,1.24)--(1.35,3.32) node[above] {$b$};
+\draw[lake,very thick] (1.5,1.5)--(1.5,3) -- plot[domain=1.5:2,samples=70] (\x,{\x/(\x-1)})--cycle;
+\foreach \x in {1.5,2} \draw[navy] (\x,1.24)--(\x,1.19) node[below] {\small $\x$};
+\foreach \y in {1.5,2,3} \draw[navy] (1.35,\y)--(1.30,\y) node[left] {\small $\y$};
+\draw[navy!45,dashed] (1.35,1.5)--(1.5,1.5)--(1.5,1.24) (1.35,2)--(2,2)--(2,1.24) (1.35,3)--(1.5,3);
+\node[navy,anchor=west] at (1.84,2.66) {$b=\dfrac{a}{a-1}$};
+\node[navy,anchor=west] at (1.83,1.61) {$b=a$};
+\end{tikzpicture}
+\caption{Half spectral dimensions when $\gamma=\frac{1}{2}$. Trees realize the entire region. A single ladder with fixed masses and a fixed stopping curve realizes the darker triangle.}
+\label{fig:range}
+\end{figure}
+
+\subsection{Keeping the entire curve fixed}
+
+Use graph distance on the support of $P$, ignoring loops. Write $S_n$ for the sphere of radius $n$ about $o$, $B_n=\bigcup_{i\le n}S_i$ for the closed ball, and $\tau_n$ for first arrival at $S_n$. The next result separates changes in the walk from changes in the amount of mass visible from the root.
+
+\begin{theorem}\label{thm:ladder}
+Fix $d>2$. If $T_o(v)=v^{\frac{2}{d}+o(1)}$ and $m(B_n)\lesssim n^d$, then
+\begin{equation}\label{eq:triangle}
+ 4-\frac4d\le 2a\le 2b\le d .
+\end{equation}
+There is a single one-ended planar graph of maximum degree three with one root and one measure $m$ on which all pairs in \eqref{eq:triangle} are attained. The chains have this graph as their common support, holding probabilities at least $\frac{1}{2}$, and the following identical data.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item For each $n\ge1$, the law of $X_{\tau_n}$, the mean $\EE_o\tau_n$ and the law of the number of visits to $o$ strictly before $\tau_n$, including time zero.
+ \item The function $T_o(v)$ at every $v>0$ and the probability of ever returning to $o$.
+\end{enumerate}
+The common orders are
+\[
+ m(B_n)\asymp n^d,\qquad \EE_o\tau_n\asymp n^2,\qquad T_o(v)\asymp v^{2/d}
+\]
+at large arguments. For the diagonal pair $2a=2b=s$ one can take $p_{2n}(o,o)\asymp n^{-\frac{s}{2}}$.
+\end{theorem}
+
+The measure in this theorem is an essential part of the data. Each positive sphere has two vertices. The construction preserves the entrance probabilities at their first visit and varies the time spent on the two sides after entrance. For instance, when $d=\frac{5}{2}$ every spectral dimension between $\frac{12}{5}$ and $\frac{5}{2}$ is possible for the same data.
+
+\subsection{Plan of proof}
+
+Section~\ref{sec:curve} represents the stopping curve by a birth-and-death process and compares it with a discounted sum of returns. Section~\ref{sec:bounds} uses this comparison at and above the critical exponent. Below it, allocating the terminal allowance among successive observation times bounds the oscillation. Sections~\ref{sec:tree} and~\ref{sec:waits} construct trees attaining all the bounds. Sections~\ref{sec:spheres}--\ref{sec:kernel} prove Theorem~\ref{thm:ladder}. Section~\ref{sec:scope} treats two additional assumptions that restore more precise information about returns.

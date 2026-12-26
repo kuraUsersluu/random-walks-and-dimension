@@ -1,0 +1,102 @@
+\section{Return estimates on the two sides}\label{sec:kernel}
+
+Let $\mathcal N(t)$ be the inverse of $x\mapsto x^2 Q(x)$ on $[1,\infty)$. We prove
+\begin{equation}\label{eq:ladderheat}
+ p_{2t}(o,o)\asymp t^{-d/2}+\mathcal N(t)^{-2-2\beta}\qquad(t=1,2,\ldots).
+\end{equation}
+The two terms reflect the distinct times required to move along the two sides. For an upper bound we kill the walk at different distances on the two sides. For lower bounds we use first entrances to one side at a time. By \eqref{eq:Q}, changing the argument of $Q$ or $\mathcal N$ by a fixed factor changes its value by at most a fixed factor.
+
+\subsection{Voltage estimates}
+
+Recall that $g_M$ is the voltage for one unit of current from $o$ to level $M+1$, which is grounded. For $1\le n\le M$ let $j_n$ be the current from $n^-$ to $(n+1)^-$. Then $0\le j_n\le1$. Indeed, orient positive currents downhill. The resulting flow is acyclic, so repeated subtraction of the minimum current along a source-to-boundary path decomposes the flow into nonnegative multiples of simple paths. Each such path must cross the two-edge cut between levels $n$ and $n+1$ an odd number of times. It crosses just once, in the outward direction.
+
+Restrict $g_M$ to the first $n$ levels. The extraction at $n^-$ is $j_n$. As in the derivation of \eqref{eq:voltage}, reciprocity and the change in boundary currents give
+\begin{align*}
+ (1-w_n)g_M(n^+)+w_n g_M(n^-)&=R_M-R_{n-1},\\
+ g_M(n^-)-g_M(n^+)&=r_n(w_n-j_n).
+\end{align*}
+The first line and nonnegativity bound $g_M(n^+)$ by a constant times $1-R_{n-1}$. Use $j_n\ge0$ in the second line to get
+\begin{equation}\label{eq:voltages}
+ g_M(n^+)\lesssim n^{-\beta},\qquad
+ g_M(n^-)\lesssim Q(n)n^{-\beta}
+\end{equation}
+uniformly in $M$.
+
+\subsection{Killing at unequal radii}
+
+For integers $L\ge N\ge2$ let $D$ consist of $o$, the sites $n^+$ for $n<2L$ and the sites $n^-$ for $n<2N$. Write $g_D$ for the Green density from $o$ up to exit from $D$. We claim
+\begin{equation}\label{eq:loss}
+ 1-g_D(o)\lesssim L^{-\beta}+Q(N)N^{-2\beta}.
+\end{equation}
+Take $M>2L$. Let $\chi$ equal one up to $L$ on the plus side and $N$ on the minus side, then decrease linearly to zero by $2L$ and $2N$, respectively, remaining zero thereafter. For functions vanishing off $D$ the maximum of $2g(o)-\cE(g)$ is $g_D(o)$ by the Poisson equation and completion of the square. Test with $\chi g_M$ to obtain
+\begin{align*}
+ R_M-g_D(o)&\le\cE((1-\chi)g_M)\\
+ &=\sum_{\{x,y\}} c(x,y)g_M(x)g_M(y)(\chi(x)-\chi(y))^2.
+\end{align*}
+For the equality, subtract the energy pairing of $g_M$ with $(1-\chi)^2g_M$, which is zero by \eqref{eq:balance}, and expand each edge. By \eqref{eq:orders} and \eqref{eq:voltages} the two sums on edges along the two sides are bounded, up to constants, by
+\[
+ L\cdot L^{1+\beta}L^{-2\beta}L^{-2}=L^{-\beta},
+ \qquad N\cdot \frac{N}{Q(N)}Q(N)^2 N^{-2\beta}N^{-2}
+     =Q(N)N^{-2\beta}.
+\]
+The rungs contribute at most $C\sum_{n\ge N}n^{-1-2\beta}Q(n)\lesssim Q(N)N^{-2\beta}$ by the upper growth in \eqref{eq:Q}. Let $M\to\infty$ to get \eqref{eq:loss}.
+
+For $g$ vanishing off $D$, Cauchy--Schwarz along the plus side to $2L$ and the minus side to $2N$ gives
+\[
+ |g(n^+)|^2\lesssim n^{-\beta}\cE(g),\qquad
+ |g(n^-)|^2\lesssim Q(N)\cE(g),\qquad |g(o)|^2\lesssim\cE(g).
+\]
+Here $\sum_{i<2N}\frac{Q(i)}{i}\lesssim Q(N)$, summing over $i\ge1$ in dyadic intervals by the positive lower growth exponent in \eqref{eq:Q}. Multiply by the masses at each level and sum to obtain
+\[
+ \|g\|_2^2\le C\max\{L^2,N^2 Q(N)\}\cE(g).
+\]
+For $U(t)=\sum_{j\ge t}p_j(o,o)$ let $U_D(t)$ denote the corresponding sum for the restricted matrix. Holding gives nonnegative spectrum, and the preceding estimate bounds the top eigenvalue of $P_D$ by $1-\frac{1}{(C\max\{L^2,N^2Q(N)\})}$. Thus for integer $t$,
+\begin{align*}
+ U(t)&\le 1-g_D(o)+U_D(t)\\
+ &\le 1-g_D(o)+
+ \exp\left(-\frac{t}{2C\max\{L^2,N^2Q(N)\}}\right)U(\lfloor t/2\rfloor).
+\end{align*}
+The first inequality sums the nonnegative differences of the full and killed kernels over all times. For the second, extract $\lceil \frac{t}{2}\rceil$ powers of the restricted matrix in the spectral expansion of $U_D(t)$.
+
+For a fixed small $\epsilon>0$ and sufficiently large $t$, take $L=\lfloor(\epsilon t)^{\frac{1}{2}}\rfloor$ and $N=\lfloor\mathcal N(\epsilon t)\rfloor$. Then $L\ge N$ since $Q\ge1$. The defining equation for the inverse shows that the right side of \eqref{eq:loss} is bounded by a constant depending on $\epsilon$ times
+\[
+ W(t)=t^{-\beta/2}+t\mathcal N(t)^{-2-2\beta}.
+\]
+Since $\frac{W(\lfloor \frac{t}{2}\rfloor)}{W(t)}$ is bounded independently of $\epsilon$, choose $\epsilon$ small so that its product with $e^{-\frac{1}{2C\epsilon}}$ is at most $\frac{1}{2}$. Induction starting at a sufficiently large fixed time gives $U(t)\lesssim W(t)$. Monotonicity of the even terms yields $p_{2t}(o,o)\lesssim \frac{W(t)}{t}$, as desired.
+
+\subsection{Lower bounds from first entrances}
+
+For the two possible first entrances at level $N$ we have
+\begin{equation}\label{eq:conditional}
+ \EE_o[\tau_N\mid X_{\tau_N}=N^+]\lesssim N^2,\qquad
+ \EE_o[\tau_N\mid X_{\tau_N}=N^-]\lesssim N^2 Q(N).
+\end{equation}
+The first inequality follows from $\EE_o\tau_N\lesssim N^2$ and $1-w_N\ge\frac{3}{4}$. For the second write $b(x)=\PP_x(X_{\tau_N}=N^-)$ on $B_N$. On each $S_i$ with $i<N$ its $m$-average is $w_N$ by first hitting $S_i$ and \eqref{eq:sphere}. Conditioning at each time before $\tau_N$ and using \eqref{eq:voltages} gives
+\begin{align*}
+ \EE_o[\tau_N\one_{\{X_{\tau_N}=N^-\}}]
+ &=\sum_{x\in B_{N-1}}m(x)g_{N-1}(x)b(x)\\
+ &\le w_N\sum_{i=0}^{N-1}m(S_i)\max_{x\in S_i}g_{N-1}(x)\\
+ &\lesssim w_N\left(1+\sum_{i=1}^{N-1}iQ(i)\right)
+ \lesssim w_N N^2Q(N).
+\end{align*}
+
+Starting at $N^+$, the walk stays on its side between levels $\frac{N}{2}$ and $2N$ for at least $cN^2$ steps with probability at least $\frac{1}{2}$. From $N^-$ the corresponding time is $cN^2Q(N)$. To see this, first replace all rung transitions by holding. Use the harmonic coordinate with increments $\frac{1}{c_i^\pm}$ along each side, stopped on leaving the interval. The coordinate is harmonic because its increments times the conductances are constant. Each increment has order $b_+=N^{-1-\beta}$ on the plus side and $b_-=\frac{Q(N)}{N}$ on the minus side. Leaving requires a change of at least $c_0 N b_\pm$. The one-step conditional second moments are bounded by $C b_+^2$ and $\frac{C b_-^2}{Q(N)}$ respectively, by \eqref{eq:orders} and the masses. The martingale maximal inequality therefore bounds the probability of leaving during the indicated times by $C'c$. The probabilities per step of crossing a rung in the interval are at most $\frac{C}{N^{2+\beta}Q(N)}$ and $\frac{C}{N^2Q(N)}$ respectively. Coupling to the original chain adds at most $C'c$. Choose $c$ sufficiently small.
+
+On either side let $A$ be this interval on the given side, $w$ its probability of first entrance at level $N$, and $t_*=N^2$ or $N^2Q(N)$ respectively. By \eqref{eq:conditional} and the strong Markov property, with probability at least $\frac{w}{4}$ the walk enters on this side by $Ct_*$ and stays in $A$ for $ct_*$ steps. At least half these steps occur after time $\frac{ct_*}{2}$. Averaging over times gives some deterministic $j\in[\frac{ct_*}{2},(C+1)t_*]$ with
+\[
+ \PP_o(X_j\in A)\gtrsim w,\qquad
+ p_{2j}(o,o)\ge\frac{\PP_o(X_j\in A)^2}{m(A)}
+             \gtrsim\frac{w^2}{m(A)} .
+\]
+The plus side gives $N^{-d}$ and the minus side gives $N^{-2-2\beta}$. For any large $t$ choose the least $N$ with $\frac{ct_*}{2}\ge t$ on the given side. Monotonicity of $p_{2t}(o,o)$ and bounded growth of the inverse prove both lower bounds in \eqref{eq:ladderheat}.
+
+\subsection{The entire triangle on the same ladder}
+
+Take $\kappa_0,\kappa_1$ with $\frac{2\beta}{2+\beta}\le\kappa_0\le\kappa_1\le\beta$. Choose $u\mapsto\log Q(e^u)$ continuous and piecewise linear, starting at zero, with slopes $\kappa_0,\kappa_1$ alternating on successive intervals whose lengths divided by the sum of all preceding lengths tend to infinity. This satisfies \eqref{eq:Q}. The ratio $\frac{\log Q(x)}{\log x}$ has lower and upper limits $\kappa_0,\kappa_1$.
+
+The second term of \eqref{eq:ladderheat} dominates the first since $Q(x)\ge x^{\frac{2\beta}{2+\beta}}$. Substituting $t=x^2Q(x)$, with integer rounding allowed by bounded relative growth, gives
+\[
+ 2a=\frac{4(1+\beta)}{2+\kappa_1},\qquad
+ 2b=\frac{4(1+\beta)}{2+\kappa_0}.
+\]
+As $d=2+\beta$, these values fill precisely \eqref{eq:triangle}. For $\kappa_0=\kappa_1$ we have a single power and the constant-factor estimate in Theorem~\ref{thm:ladder}. This completes its proof.

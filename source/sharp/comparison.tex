@@ -1,0 +1,77 @@
+\section{Continuation after a decrease}\label{sec:comparison}
+
+\begin{proposition}\label{prop:comparison}
+At a stage with \eqref{eq:overlap} and $W_k(\mathcal A)\ge\beta$,
+\begin{equation}\label{eq:two}
+ n^{3/2}c_n\lesssim
+     R^{200\theta}\min\{\sqrt s\, r^{5-D},\ s^{3/2}r^{6-D}\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the same path weights $W_i$ as in Section~\ref{sec:paths}, allowing any length $i$. For $y=X_k$ on $\mathcal A$ choose $\lambda_y$ from Lemma~\ref{lem:continue}. Continue each initial path by $i$ steps with kernel $L$, multiplying by $\lambda_y$ at the final point. Keeping the initial weight at $X_k$, the total summed over $i\in I_T$ is
+\begin{equation}\label{eq:visits}
+ W_k\left[\one_{\mathcal A}\sum_{i\in I_T}(L^i\lambda_{X_k})(X_k)\right]
+       \ge W_k(\mathcal A)\, S/(2t_1).
+\end{equation}
+
+Use the first rise
+\[
+              \zeta=\inf\{u\ge1:F(X_{k+u})\ge t_2 F(X_k)\},
+              \qquad m=\lfloor T/8\rfloor.
+\]
+The bounds on the endpoint weights in \paperref{barrier}{lem:maximum} and \paperref{barrier}{lem:prefix} hold for $L$ by \eqref{eq:norm} and \eqref{eq:J}, with majorant $2F$, error $O(R^{-490})$ and exponent $\frac{1}{16T}$. The increment parameter satisfies
+\begin{equation}\label{eq:sigma}
+ \sigma^2=4\sum_{x,y}L(x,y)F(x)F(y)|\log F(x)-\log F(y)|^2
+                    \lesssim \cE_Q(F)\lesssim s ,
+\end{equation}
+taking zero terms at vanishing endpoints. This uses $uv\log^2(\frac{u}{v})\le(u-v)^2$ for positive $u,v$.
+
+\subsection*{An early rise}
+Telescoping the mass through the first rise, as in \paperref{barrier}{eq:early}, gives
+\begin{equation}\label{eq:early}
+ \sum_{u=1}^m W_{k+u}(\mathcal A,\zeta=u)
+                  \lesssim W_k(\mathcal A)+R^{-490}.
+\end{equation}
+We give the argument because the drop required in \paperref{barrier}{lem:prefix} for a rise by $t_2$ would be a factor $t_2^2$. Here we only have $t_2<t_3$. Extending a surviving path one step replaces its terminal $F$ by $LF$. The increase beyond the factor $e^{\frac{1}{16T}}$ is bounded at step $u$ by
+$\langle L^{k+u-1}F,(LF-e^{\frac{1}{16T}}F)_+\rangle\lesssim \frac{R^{-490}}{T}$.
+Splitting off the first rises and summing after discounting gives \eqref{eq:early}.
+
+For $\zeta=u\le m$ replace the factor $F(X_k)$ in \eqref{eq:visits} by at most $\frac{F(X_{k+u})}{t_2}$. The remaining contribution after this prefix is bounded by $\sum_{i\in I_T} b_{i-u}\lesssim T c_n(\log R)^3$ by \eqref{eq:window}. Hence the ratio of the early part to the lower bound in \eqref{eq:visits} is at most
+\[
+            C(t_1/t_2)(\log R)^3(1+R^{-490}/\beta).
+\]
+Choose $R_0$ so large that this is at most $\frac{1}{2}$.
+
+\subsection*{The first subsequent visit to the support}
+On $\{\zeta>m\}$ stop at the first $u\ge m$ with $X_{k+u}\in\supp\lambda_{X_k}$. Every contributing path has such a time by its terminal point. The prefixes up to these times are disjoint, and at the stopping point
+\[
+                  J_v(X_{k+u})\ge F(X_k)/2\qquad(0\le v\le2T)
+\]
+by \eqref{eq:support} and goodness. We need an upper bound on their total weight with initial factor $F(X_0)$, transitions $L$ through time $k+u$ and final factor $F(X_k)$.
+
+We give the counting step of \paperref{barrier}{lem:prefix}, retaining the dependence on $k$ when $k\le m$. Write $W^*$ for the path measure of length $2T$ with both end factors $J$ and transitions $L$. Place each prefix at each starting position $a=0,\ldots,m-1$. Summing over extensions to both ends gives endpoint weights $J_a(X_a)$ and $J_{2T-a-k-u}(X_{a+k+u})$. These are at least $\frac{F(X_a)}{2}$ and $\frac{F(X_{a+k})}{2}$, respectively. For each fixed $a$ the events over the stopping times are disjoint. Thus the integral under $W^*$ of the number of selected positions is at least $\frac{m}{4}$ times the desired prefix weight.
+
+At every such position $a$, the values from $a+k$ through $a+k+m$ are at most $(\frac{t_2}{t_3})F(X_a)$. Group the positions by their residue modulo $k$. Between successive positions in a class the logarithm of the column therefore drops by at least $\log(\frac{t_3}{t_2})\ge1$. For the last position use the comparison to $m+k-1$. The number of positions is bounded by
+\[
+                  2k\max_{0\le i\le m+k}|\log F(X_i)-\log F(X_0)|.
+\]
+By \paperref{barrier}{lem:maximum} the integral of the maximum under $W^*$ is at most $C\sigma\sqrt{m+k}$. Consequently the desired prefix weight is at most
+\[
+                   C k\sigma\frac{\sqrt{m+k}}m
+                       \lesssim k\sqrt{s/T}.
+\]
+
+The remaining lengths $i-u$ for this prefix are distinct and between zero and $T$. Thus \eqref{eq:remaining} applies at the stopping point. Combining the last bound with \eqref{eq:visits}, absorbing the early part and using $S\ge \frac{T c_n}{2}$, we obtain
+\[
+ n^{3/2}c_n
+ \lesssim (\log R)^3\frac{k\sqrt s\,t_1}{\beta}
+       \left(R^\delta t_1^6 r^{2-D}
+              +\frac{n^{3/2}c_n}{r R^{20}}\right).
+\]
+The coefficient of $n^{\frac{3}{2}}c_n$ on the right is $O((\log R)^3 R^{3+10\theta+2\alpha-20})$, since $r\sqrt s\le R$ and $\beta^{-1}\le R^{2+7\theta}$. Absorb it by increasing $R_0$. Substituting
+\[
+        k\lesssim r^2 R^{3\theta},\qquad
+        \beta^{-1}=R^{7\theta}\min\{r,sr^2\}
+\]
+and $\delta=100\theta$ proves \eqref{eq:two}.
+\end{proof}

@@ -1,0 +1,96 @@
+\section{Sparse subsets of paths}\label{sec:sparse}
+
+We need to choose many points on each path while keeping the chosen set small at every finer scale. The following construction uses the connectivity of the path alone.
+
+\begin{lemma}\label{lem:sparselemma}
+Let $P$ be the vertex set of a path in a graph with rescaled edge length $h$ and diameter $R=\diam P\ge h$. For any $\epsilon>0$ there is a measure $\omega$ supported on a subset $Z\subset P$ with
+\begin{equation}\label{eq:frost}
+ \omega(Z)\ge cR,\qquad
+ \omega(B(u,t))\le C_\epsilon t\quad(t\ge h).
+\end{equation}
+For each $h\le t\le R$, the set $Z$ is covered by at most $C_\epsilon(\frac{R}{t})^{1+\epsilon}$ balls of radius $2t$. For the ball estimate in \eqref{eq:frost} we assume the uniform doubling bound following from \eqref{eq:ar}.
+\end{lemma}
+\begin{proof}
+Fix an integer $b\ge20$. Use scales $t_k=Rb^{-k}$ down to the last scale strictly above $h$, and take $h$ as the final scale. If $R=h$ take a single point with mass $h$. Otherwise start with one centre at scale $R$, take a maximal $t_k$-separated subset of $P$ at each intermediate scale and use all points of $P$ at the last scale. Join each centre to a nearest centre at the preceding scale. This gives a tree whose leaves are the vertices of $P$.
+
+For each node of scale $t$ and centre $z$ its descendant leaves form a set contained in $B(z,2t)$ and containing $P\cap B(z,\frac{t}{10})$. The first assertion follows by summing the displacements to successively coarser nets. For the second, the ancestor of a point at the scale immediately finer than $t$ lies within $\frac{t}{b-1}$ of that point, since all intermediate scales below $t$ but above $h$ decrease by factors of $b$. If the point lies in $B(z,\frac{t}{10})$, that ancestor has $z$ as its unique nearest parent. The root and leaves satisfy the claim directly.
+
+Give each leaf capacity $h$, and define the capacity of a node recursively as the smaller of its scale and the sum of its children's capacities. This is the minimum total scale of a set of nodes covering all descendant leaves by their own descendant sets, with the node itself allowed. It is at least $c t$ for an absolute $c>0$. Indeed $P$ has a vertex at distance at least $\frac{R}{2}$ from $z$. Along $P$ from $z$ to that vertex every multiple of $h$ below $\frac{t}{10}$ occurs as distance from $z$, within the descendant set. A covering node of scale $s\ge h$ accounts for at most $1+\frac{4s}{h}$ such distances. This proves the lower bound.
+
+Send the root capacity down to the leaves. At each node fill its children up to their capacities in any fixed order, leaving at most one partially filled child. Each used child except possibly the last gets at least $\frac{ct}{b}$, so at most $C b$ children receive positive flow, with $C$ absolute. Choose $b$ large enough that $C b\le b^{1+\epsilon}$. The measure on the leaves given by the flow has total mass at least $cR$. At the first scale $s\le t$ the used nodes number at most $C_\epsilon(\frac{R}{t})^{1+\epsilon}$ and their $2s$-balls cover the support. Since $\frac{t}{b}\le s\le t$, their separated centres and doubling bound the number of these balls meeting any one $t$-ball by a constant depending on $b$ and the doubling data. Each node carries at most $s$, proving \eqref{eq:frost}.
+\end{proof}
+
+\subsection{Putting a probability measure on paths}
+
+For the remainder of the proof of Theorem~\ref{thm:main} we assume \eqref{eq:ar}, \eqref{eq:cap}, $\beta\ge p$ and $\zeta\ge1$. In particular $Q>1$. Use Section~\ref{sec:normal} simultaneously for a finite list of sufficiently large $A$ with $c(A)>0$. The bound \eqref{eq:capcost} and monotonicity in $L,T$ allow one choice satisfying $c_{L,T}(A)\ge \frac{c(A)}{2}$ throughout the list. Set $R=\frac{1}{A}$. Choose the graph index $i$ sufficiently large that $\frac{r}{h}\ge T$ and $\rho=rR\ge100h$ for every pair from $X_0,X_1$.
+Write $p'$ for the conjugate exponent, including $p'=\infty$ for $p=1$. Fix a pair $x,y$. For simple paths in $\mathcal P_{A,L}(x,y)$ there is a probability measure whose expected edge incidence $\tau$ satisfies
+\[
+ \|\tau\|_{p'}\le \Mod_p(\mathcal P_{A,L}(x,y))^{-1/p}
+ \lesssim h^{\zeta/p} c(A)^{-1/p}.
+\]
+Indeed let $H$ be the convex hull of the incidence vectors of these simple paths, a compact set, since the paths stay in a finite ball. Write $m=\min_{\tau\in H}\|\tau\|_{p'}>0$. Separation of $H$ from the open norm ball of radius $m$ gives $\sigma$ with $\|\sigma\|_p=1$ and $\langle\sigma,\tau\rangle\ge m$ for all $\tau\in H$. Thus $\frac{|\sigma|}{m}$ is admissible and $\Mod_p\le m^{-p}$. Take a probability measure giving a minimizing vector $\tau$.
+
+All sampled paths lie in $B(x,Lr)\subset B(o,\Lambda)$, where the weight in $\nu$ is at least $(1+\Lambda)^{-\alpha}$. Pair the expected incidence with the absolute edge increments of $f$ on this ball. H\"older's inequality gives
+\[
+ \EE\sum_{e\in\gamma}|\Delta_e f|
+ \le C\left(\frac{(1+\Lambda)^\alpha}{K_i c(A)}\right)^{1/p}.
+\]
+For $i$ large, with probability at least $\frac{2}{3}$ this sum is less than $\frac{1}{16}$. Every such path lies wholly in $\{f\ge\frac{7}{16}\}$ or wholly in $\{f\le\frac{9}{16}\}$. Condition on one of these latter events of probability at least $\frac{1}{3}$. This multiplies the bound on expected edge incidence by at most three. Reflect the function and interchange the roles of the endpoints if necessary, writing $x$ for the endpoint with value zero. Thus $f\ge\frac{7}{16}$ along each sampled path.
+
+After any reflection the reversed path need not lie in $B(y,Lr)$. The bound on expected incidence remains the one just proved before reversal, up to the factor three. The sets $X_0,X_1$ refer to the original orientation whenever centres are selected. Estimates for the reflected function follow by reflecting all medians. For each sampled path take the subpath $P$ from its endpoint in $B(x,\rho)$ until it first reaches distance at least $3\rho$ from $x$, in the new orientation. It has diameter in $[2\rho,8\rho]$ and lies in $B(x,4\rho)$. Apply Lemma~\ref{lem:sparselemma} with $\epsilon=\frac{Q-1}{2}$. Thus $\omega(Z)\asymp R$, $f(z)\ge\frac{7}{16}$ on $Z$, while $m_{B(z,8\rho)}\le\frac{1}{8}$ there. All choices may be made separately on the finite set of paths.
+
+\subsection{An estimate at the radius of a median comparison}\label{sec:test}
+
+Fix a nonnegative finite measure $\xi$ on vertices before sampling the path. For $h\le s\le8\rho$ set
+\[
+ D_s\xi(z)=s^{-\zeta}\int w_{z,s}\,d\xi .
+\]
+We claim that
+\begin{equation}\label{eq:occ}
+ \EE\int (D_s\xi(z))^{1/p}\,d\omega(z)
+ \le C s\left(\frac{\xi(V)}{c(A)}\right)^{1/p}.
+\end{equation}
+All constants are independent of $h,L,T$ and $A$.
+
+Choose a maximal $s$-separated set of points $z_a$ in $B(x,4\rho)$, using strict separation $>s$. Its $s$-balls $B_a$ cover that set. Put $b_a=(D_s\xi(z_a))^{\frac{1}{p}}$. The function $(D_s\xi)^{\frac{1}{p}}$ is at most $C b_a$ on $B_a$, by comparison of the kernels. For every $u$, summing over doubled annuli and using packing gives $\sum_a w_{z_a,s}(u)\le C$, since $\alpha>Q$. Consequently
+\[
+ \sum_a b_a^p\le C s^{-\zeta}\xi(V).
+\]
+For each $B_a$ take the cutoff $\psi_a$ from \eqref{eq:cap} at original radius $\frac{s}{h}$. Thus $h^\zeta E_V(\psi_a)\le C s^\zeta$. A sampled path meeting $B_a$ must leave $2B_a$ because the distance between the original two endpoint balls is at least $r-2\rho>4s$ for $A>34$, since $r=A\rho$ and $s\le8\rho$. Its total variation of $\psi_a$ is therefore at least one. Moreover $\omega(B_a)\le Cs$. Before taking expectation this gives
+\[
+ \int (D_s\xi)^{1/p}\,d\omega
+ \le C s\sum_{e\in\gamma}\sum_a b_a|\Delta_e\psi_a|.
+\]
+The supports of the edge differences have bounded overlap, by separation and $s\ge h$. Pairing with expected incidence gives
+\[
+ \EE\int (D_s\xi)^{1/p}\,d\omega
+ \le C s\left(\frac{h^\zeta}{c(A)}
+        \sum_a b_a^p E_V(\psi_a)\right)^{1/p}
+ \le C s\left(\frac{\xi(V)}{c(A)}\right)^{1/p}.
+\]
+This proves \eqref{eq:occ}.
+
+\subsection{The last comparison at the critical exponent}
+
+Let $s_j=8\rho\,2^{-j}$. For $\zeta=1$ and $p>1$ set
+\begin{equation}\label{eq:chooseN}
+ N=\max\left\{1,\left\lceil
+        \frac1p\log_2\frac{C_*}{c(A)}\right\rceil\right\}
+\end{equation}
+with $C_*$ a large constant. These $N$ are fixed before making the common choice of large $i$, so we may assume $s_N\ge h$. For every $s_j\ge h$, including the final step from $s_j\in[h,2h)$ to a singleton,
+\[
+ |m_{B(z,s_j)}-m_{B(z,s_j/2)}|
+ \le C\left((D_{s_j}\nu(z))^{1/p}
+       +s_j^{(\alpha-\zeta)/p}\right)
+\]
+by \eqref{eq:local}. Choose $\alpha>\max(Q+1,\zeta+p)$, with a further enlargement below. Sum from $j=N$ to the last step, and apply \eqref{eq:occ} to $\xi=\nu$, using $\nu(V)\le2$ and $c(A)\le C$ at $\zeta=1$. This yields
+\[
+ \EE\int |f(z)-m_{B(z,s_N)}|\,d\omega(z)
+ \le C s_N c(A)^{-1/p}\le C C_*^{-1/p} R.
+\]
+Taking $C_*$ sufficiently large, some path has $\omega$-mass at least $cR$ on the points where the integrand is at most $\frac{1}{16}$. Restrict to these points. We have obtained a path and a restricted measure satisfying
+\begin{equation}\label{eq:good}
+ \omega(Z)\ge cR,\quad
+ m_{B(z,s_0)}\le1/8,\quad m_{B(z,s_N)}\ge3/8\qquad(z\in Z).
+\end{equation}
+The covering bound and the mass upper bound of Lemma~\ref{lem:sparselemma} continue to hold.

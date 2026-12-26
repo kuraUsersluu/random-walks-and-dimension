@@ -1,0 +1,38 @@
+\section{Regular variation of the logarithm}\label{sec:regular}
+
+\begin{proposition}\label{prop:regular}
+Suppose $h(j)=-\log(\frac{p_{2j}}{\rho^{2j}})$ varies regularly with index $0<\gamma\le1$, meaning $\frac{h(\lfloor tj\rfloor)}{h(j)}\to t^\gamma$ for each $t>0$. For $j=\lfloor \frac{n}{2}\rfloor$ and each fixed integer $k\ge1$,
+\begin{equation}\label{eq:scales}
+ d_{n,k}\sim\left(\frac{\gamma h(j)}j\right)^k
+\end{equation}
+along admissible lengths. If in addition \eqref{eq:rapid} holds and $\frac{h(j)}{\sqrt j}\to\infty$, then
+\begin{equation}\label{eq:L2}
+ \frac{j}{h(j)}\left(\ell-\frac{R_n}n\right)
+       \longrightarrow\frac{\gamma m_1}2
+       \qquad\text{in }L^2(\PP_n).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The ratio $\frac{h(2j)}{h(j)}$ is eventually larger than $2^{\frac{\gamma}{2}}$, so dyadic iteration and monotonicity give $h(j)\gtrsim j^{\frac{\gamma}{2}}$. Also $h(j)=o(j)$. In particular $a_j\to0$, giving \eqref{eq:pair}, so it suffices to prove \eqref{eq:scales} for even lengths.
+
+Under the probability measure $\frac{x^{2j}\dd\mu(x)}{a_j}$ put $W=-\log(x^2)$. Fix $0<\delta<\gamma$ and $l=\lfloor\epsilon j\rfloor$ for small fixed $\epsilon>0$. Comparing moments at $j-l$ and $j+l$ gives
+\begin{align*}
+ \PP\left(W\ge(\gamma+\delta)\frac{h(j)}j\right)
+ &\le\exp\left(h(j)-h(j-l)-\frac lj(\gamma+\delta)h(j)\right),\\
+ \PP\left(W\le(\gamma-\delta)\frac{h(j)}j\right)
+ &\le\exp\left(h(j)-h(j+l)+\frac lj(\gamma-\delta)h(j)\right).
+\end{align*}
+After division by $h(j)$ the exponents tend to $1-(1-\epsilon)^\gamma-\epsilon(\gamma+\delta)$ and $1-(1+\epsilon)^\gamma+\epsilon(\gamma-\delta)$, respectively. Both are negative for sufficiently small $\epsilon$. Thus the exceptional mass is $O(\exp(-c_\delta h(j)))$, negligible compared with every fixed power of $\frac{h(j)}{j}$. On the remaining interval, $\frac{1-e^{-W}}{W}\to1$ uniformly. Since $d_{2j,k}=\EE(1-e^{-W})^k$, letting $\delta$ decrease to zero proves \eqref{eq:scales}.
+
+By \eqref{eq:scales}, $d_{n,2}-d_{n,1}^2=o((\frac{h(j)}{j})^2)$. The assumption $\frac{h(j)}{\sqrt j}\to\infty$ gives $\frac{1}{n}=o((\frac{h(j)}{j})^2)$. Use Theorem~\ref{thm:variance} for the centered part of \eqref{eq:L2}, and Corollary~\ref{cor:leading} for its mean.
+\end{proof}
+
+For $0<\gamma<1$, regular variation already gives \eqref{eq:rapid}, since
+\[
+ -\log b_j=2h(j)-h(2j)\sim (2-2^\gamma)h(j).
+\]
+For index one a useful example is $h(j)\sim \frac{c j}{L_k(j)^2}$ with $c>0$ and $L_k$ the $k$-fold natural logarithm, $k\ge1$. In this case \paperref{transitive}{cor:orders} gives \eqref{eq:rapid} under the two-sided bounds $h(j)\asymp \frac{j}{L_k(j)^2}$. The equivalent and its constant hold for iterated wreath products in \paperref{lamps}{thm:sharp}. In particular \eqref{eq:L2} yields
+\[
+ L_k(n)^2\left(\ell-\frac{R_n}n\right)
+       \longrightarrow \frac{c m_1}2\quad\text{in }L^2(\PP_n).
+\]

@@ -1,0 +1,47 @@
+\section{Approximation by a prescribed list of powers}\label{sec:main}
+
+Let $\Lambda$ be a finite multiset in $(0,1)$. For each distinct $\lambda$ of multiplicity $m_\lambda$ take the functions
+\[
+ x^\lambda(\log x)^j,\qquad 0\le j<m_\lambda,\quad x>0.
+\]
+Denote their real linear span by $\mathcal P_\Lambda$. These are the derivatives in the exponent that arise when several powers coalesce. For $0<s<1$ and $1\le p\le\infty$ set
+\begin{equation}\label{eq:error}
+ E_p(s,\Lambda)=\inf_{P\in\mathcal P_\Lambda}
+ \left\|\frac{x^s-P(x)}{1+x}\right\|_{L^p((0,\infty),\,dx/x)}.
+\end{equation}
+We use the supremum norm when $p=\infty$ and put $\frac{1}{\infty}=0$. With $x=e^y$, the norm is the ordinary $L^p(\R,dy)$ norm of the corresponding quotient of exponential functions. The weight allows exactly the open strip $0<\operatorname{Re}z<1$ of powers $x^z$ for finite $p$.
+
+The two expressions that determine the error are
+\begin{equation}\label{eq:BV}
+ \begin{aligned}
+ B(z)&=\prod_{\lambda\in\Lambda}
+       \frac{\sin(\pi(z-\lambda)/2)}{\sin(\pi(z+\lambda)/2)},\\
+ V(s)&=\sum_{\lambda\in\Lambda}
+       \frac{\sin^3(\pi s)\sin(\pi\lambda)}
+            {(1-\cos(\pi s)\cos(\pi\lambda))^2}.
+ \end{aligned}
+\end{equation}
+Both count multiplicities. The product removes the zeros imposed by the exponents. The sum measures the second derivative of its argument on the nearer boundary at a distance comparable to $\min(s,1-s)$ from the real axis. We make the latter relation precise in Section~\ref{sec:boundary}.
+
+\begin{theorem}\label{thm:approx}
+Uniformly over all finite multisets $\Lambda\subset(0,1)$, $s\in(0,1)$ and $1\le p\le\infty$,
+\begin{equation}\label{eq:estimate}
+ E_p(s,\Lambda)\asymp
+ (\sin\pi s)^{-1/p}|B(s)|\, (1+V(s))^{1/p-1/2}.
+\end{equation}
+The constants are absolute. For a fixed $s,\Lambda$ one approximant gives the upper bound simultaneously for all $p$.
+\end{theorem}
+
+If $s$ belongs to the list the error is zero. For one exponent repeated $m$ times, with that exponent and $s$ fixed and distinct, the error is comparable to
+\[
+ m^{1/p-1/2}
+ \left|\frac{\sin(\pi(s-\lambda)/2)}
+            {\sin(\pi(s+\lambda)/2)}\right|^m .
+\]
+Thus even when the exponent of the product is determined exactly, a power of the number of terms separates the uniform error from the quadratic error. If $s$ is near zero, \eqref{eq:BV} also distinguishes many exponents of order $s$ from the same number near one.
+
+Two consequences explain the use of the entire strip. Letting the upper edge tend to infinity gives an estimate for M\"untz approximation on the unit interval, including powers multiplied by logarithms. For a self-adjoint operator $M$, the spectral measure between two vectors can annihilate many powers. For vertices $o,x$ at graph distance $r$, these constraints come from $(M^j)_{ox}=0$ for $0\le j<r$. We determine the optimal order of the two complementary moments under these constraints. Their joint realization on a path is given in \paperref{paths}{thm:measure} and \paperref{paths}{thm:path}.
+
+The Gram determinant for powers on the unit interval and the use of a Mellin transform with prescribed zeros in completeness proofs are classical. See Almira \cite[pp.~154--155, 166--168]{Almira} for both arguments and Borwein and Erd\'elyi \cite[proof of Theorem~2.2]{BE} for the quadratic distance product. For distinct powers on the unit interval, the full density criterion in finite $L^p$ spaces was posed in \cite[Conjecture~2.4]{BE} and is known even for $0<p<1$, as recorded in \cite[Theorem~13 and the paragraph following it, p.~169]{Almira}. Horv\'ath \cite[pp.~1--2]{Hor} discusses completeness on the positive half-line for other weights. For the matrix problem, bounds in terms of distance in the graph of nonzero entries appear in the literature on decay of matrix functions, for example \cite[pp.~11--12]{BS}. Here the error is estimated for a finite list with constants independent of its spacing. The normalization by diagonal moments allows us to use the same estimate on the spectral measures of matrix elements.
+
+We first compute the quadratic error with an equivalent weight exactly. The general proof uses two boundary integrals of the same analytic product. One produces an approximant by residues, the other a signed measure annihilating every prescribed power. Their Fourier transforms obey the same estimates with conjugate indices.

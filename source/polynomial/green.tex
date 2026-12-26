@@ -1,0 +1,107 @@
+\section{The Green sum after entering a ball}\label{sec:green}
+
+For integer $r\ge1$ let $M_r(x,\cdot)$ be uniform measure on the retained ball of radius $r$ about $x$. This is a symmetric stochastic kernel. We write $\cE_B(v)=\langle v,(I-B)v\rangle$.
+
+\begin{lemma}\label{lem:green}
+For $1\le r\le n$ and every probability $\mu$ uniform on at least $\frac{V(r)}{4}$ points of a ball of radius $r$,
+\begin{equation}\label{eq:green}
+              \sum_{t=0}^T(H^t\mu)(y)\lesssim r^{2-D}
+                   \qquad(y\in\supp\mu).
+\end{equation}
+In particular $\sum_{t=0}^T b_t\lesssim1$.
+\end{lemma}
+
+\begin{proof}
+We record a diagonal identity. For any bounded invariant operator $K$ and any invariant matrix $N$ dominated in absolute value by a polynomial in $Q$ with nonnegative coefficients, the diagonals of $NK$ and $KN$ agree. Also the constant row and column sums of $N$ agree. Indeed take nonnegative unit vectors $u$ with $\cE_Q(u)\to0$, possible by the norm assumption and entrywise positivity. For each fixed $k$,
+\[
+    \sum_{x,y} Q^k(x,y)|u(x)^2-u(y)^2|
+                \le\sqrt{8k\cE_Q(u)} .
+\]
+This follows by Cauchy--Schwarz and $1-t^k\le k(1-t)$ on $[0,1]$. Average the constant diagonals or sums against $u(x)^2$ and interchange indices in one of them. The displayed bound applied term by term proves both assertions. In particular they apply to any bounded-entry invariant matrix of finite retained range, since a path of $k$ retained edges contributes at least $w^k$ to $Q^k$. This argument is taken at fixed $n$ and radius.
+
+\subsection*{A sum tested against the same ball at both ends}
+
+Fix $1\le R\le4n$ and write $\mu_R=M_R e_o$, $v=\sum_{t=0}^T H^t\mu_R$ and $S=\langle\mu_R,v\rangle$. We claim
+\begin{equation}\label{eq:greenmean}
+                         S\lesssim R^{2-D}.
+\end{equation}
+Let $m_i=\langle\mu_R,H^i\mu_R\rangle$. By \eqref{eq:diag},
+$\frac{c_n}{V(R)}\le m_i\le1$ through $i=j$. The lower bound is at least an inverse power of $n$. Spectral H\"older interpolation for $0\le i\le T$ gives
+\[
+            m_{2i}\le m_i^{1-i/(j-i)}m_j^{i/(j-i)}
+                         \lesssim m_i,
+\]
+since $\frac{T L}{j}$ is bounded. Consequently
+\begin{equation}\label{eq:potential}
+ \|v\|_2^2\le(T+1)\sum_{i=0}^T m_{2i}\lesssim T S,\qquad
+ \langle v,(I-H)v\rangle=\langle v,\mu_R-H^{T+1}\mu_R\rangle\le S.
+\end{equation}
+
+We localize $v$ by the cutoff $\chi_o$ of \paperref{core}{prop:energy}, equal to one within retained distance $n^2$, zero beyond $2n^2$ and a cosine of a linear angle in between. We prove
+\begin{equation}\label{eq:local}
+                       \cE_B(\chi_o v)\lesssim S .
+\end{equation}
+For each $x$ let $v_x=\sum_{t=0}^T H^t M_R e_x$. Take $\nu(x)$ proportional to $(1-\frac{\dist(o,x)}{n^5})_+^2$ with total mass one and put $U^2=\sum_x\nu(x)v_x^2$, $U\ge0$. The columns have common norm $\|v\|_2$, and
+\[
+                         \sum_x v_x(z)^2=\|v\|_2^2 .
+\]
+Indeed both sums of squares are diagonals of products of the polynomial $\sum_{t=0}^T H^t$ and $M_R$. Move each outside factor around the diagonal using the identity above. The factors need not commute.
+
+The triangle inequality for the vectors with entries $\sqrt{\nu(x)}v_x(z)$ gives a nonnegative loss on each edge. Hence
+\begin{align*}
+  \cE_B(v)-\cE_B(U)
+    &\le\cE_Q(v)-\cE_Q(U)\\
+    &=e^{-d_j}\big(\langle U,HU\rangle-\langle v,Hv\rangle\big).
+\end{align*}
+For $t=\frac{j}{2}$ all entries of $H^{t+i+k}$ with $0\le i,k\le T$ are at most one. Using $U\le\sum_x\sqrt{\nu(x)}v_x$ therefore gives
+\[
+         \langle U,H^tU\rangle\le V(n^5)(T+1)^2.
+\]
+Since $\|U\|_2^2=\|v\|_2^2\ge\|\mu_R\|_2^2=\frac{1}{V(R)}$, spectral Jensen gives
+\[
+        \langle U,HU\rangle
+        \le\|v\|_2^2\exp(C L/j)
+        \le\|v\|_2^2+C S
+\]
+by \eqref{eq:potential}. Thus the energy loss on the retained edges is $O(S)$.
+
+For clarity, the remaining cutoff estimate uses only the common squared row and column norms just verified. Put $U_1^2=\sum_x\nu(x)\chi_x^2 v_x^2$, with $U_1\ge0$, and $\xi_x=(1-\chi_x^2)^{\frac{1}{2}}$. Then
+\[
+             \cE_B(U)\le\cE_B(U_1)+\cE_B(\xi_o v).
+\]
+The constant $s=\sum_x\chi_x(z)^2 v_x(z)^2$ is at most $\|v\|_2^2$. For $\dist(x,z)\le2n^2$ one has
+$|\sqrt{\nu(x)}-\sqrt{\nu(z)}|\lesssim n^{-3}V(n^5)^{-\frac{1}{2}}$.
+By the triangle inequality, $|U_1(z)-\sqrt{s\nu(z)}|$ is at most this bound times $C\|v\|_2$. Both functions vanish outside a ball of size $O(V(n^5))$. As $\cE_B(\sqrt\nu)\lesssim n^{-10}$ and $\cE_B(f)\le2\|f\|_2^2$, it follows that $\cE_B(U_1)\lesssim n^{-6}\|v\|_2^2$. Expanding edge differences of $\chi_o v,\xi_o v$ and using the $O(n^{-2})$ change of the cutoff pair gives
+\[
+       \cE_B(\chi_o v)+\cE_B(\xi_o v)\le\cE_B(v)+C n^{-4}\|v\|_2^2 .
+\]
+Subtract the lower bound $\cE_B(\xi_o v)\ge\cE_B(U)-\cE_B(U_1)$ from this inequality. The energy loss just estimated and \eqref{eq:potential} give
+\[
+   \cE_B(\chi_o v)
+    \le\cE_B(v)-\cE_B(U)+\cE_B(U_1)+C n^{-4}\|v\|_2^2
+    \lesssim S,
+\]
+as claimed in \eqref{eq:local}.
+
+The final Cauchy--Schwarz inequality in \paperref{core}{lem:capacity}, divided by the squared ball volume after squaring, is
+$|\langle\mu_R,f\rangle|^2\lesssim R^{2-D}\cE_B(f)$. Since $\chi_o=1$ on the support of $\mu_R$,
+\[
+                  S^2=\langle\mu_R,\chi_o v\rangle^2
+                      \lesssim R^{2-D}S ,
+\]
+which proves \eqref{eq:greenmean}.
+
+\subsection*{Starting in the support}
+
+If $y\in\supp\mu$, every point of the support lies within $2r$ of $y$. By volume doubling,
+\[
+           \mu(z)\lesssim M_{2r}(y,z)\lesssim M_{4r}^2(y,z).
+\]
+For the last inequality the two balls of radius $4r$ about $y,z$ contain the $2r$-ball about $y$ in their intersection when $\dist(y,z)\le2r$. By diagonal cyclicity and transitivity,
+\[
+ \sum_{t=0}^T(H^t\mu)(y)
+    \lesssim \sum_{t=0}^T (H^t M_{4r}^2)(y,y)
+    =\sum_{t=0}^T\langle M_{4r}e_o,H^t M_{4r}e_o\rangle .
+\]
+Apply \eqref{eq:greenmean} with $R=4r$. Finally $m_i\ge \frac{b_i}{V(1)}$ at $R=1$, which proves the diagonal assertion.
+\end{proof}

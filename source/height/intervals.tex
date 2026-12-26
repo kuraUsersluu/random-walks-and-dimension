@@ -1,0 +1,91 @@
+\section{Finite supports on the lamplighter over the line}\label{sec:intervals}
+
+Let $K$ now be the walk on $B=H\wr\Z$ from Theorem~\ref{thm:twice}. For $v\ge1$ define
+\[
+ \Lambda(v)=\inf_{1\le |U|\le v}\lambda(U),\qquad
+ t(v)h^{t(v)}=v,\quad t(v)>0.
+\]
+Here $\lambda$ is the bottom eigenvalue of $I-K_U$ as in Section~\ref{sec:growth}. An interval of length $m$ vertices with arbitrary lamps inside and all other lamps off gives a set of size $mh^m$. The next proposition compares every finite support with supports of this form.
+
+\begin{proposition}\label{prop:profile}
+There is an absolute constant $C$ such that for $v\ge h$,
+\begin{equation}\label{eq:profile}
+ \frac{\pi^2}{2(t(v)+C)^2}\le \Lambda(v)
+        \le 1-\cos\frac{\pi}{\lfloor t(v)\rfloor+1}.
+\end{equation}
+In particular $\frac{\pi}{\sqrt{2\Lambda(v)}}
+=\log_h v-\log_h\log_h v+O(1)$ as $v\to\infty$.
+\end{proposition}
+
+\subsection{Fourier variables for the lamps}
+
+Identify the elements of $H$ by any bijection with $\Z/h\Z$ sending the identity to zero. The graph and transition probabilities are unchanged by this relabeling, since every new lamp value is equally likely at each switch. Thus we can work with the group $\mathcal L$ of finitely supported functions from $\Z$ to $\Z/h\Z$. For a finitely supported $u$ on $B$, put $u_x(\eta)=u(\eta,x)$ and
+\[
+ \widehat u_x(\omega)=\sum_{\eta\in\mathcal L}u_x(\eta)
+                       \prod_{y:\eta(y)\ne0}\omega_y^{\eta(y)} ,
+\]
+where the $\omega_y$ are independent uniform $h$th roots of unity with joint law $\mathbb P_*$. Orthogonality of these products gives $\int|\widehat u_x|^2\dd\mathbb P_*=\|u_x\|_2^2$. Averaging a lamp at $y$ corresponds to multiplication by $\one_{\{\omega_y=1\}}$. Thus the walk operator becomes
+\begin{equation}\label{eq:fourier}
+ \widehat{(Ku)}_x=
+ \frac12\sum_{z=x\pm1}\one_{\{\omega_x=\omega_z=1\}}\widehat u_z.
+\end{equation}
+This is the site percolation description of the lamp walk, cf.~\cite[Theorem~1.5]{LNW}. At fixed $\omega$ the open sites $\{\omega_y=1\}$ break into finite intervals almost surely. At closed sites the operator is zero. Write $M_x$ for the number of sites in the open interval containing $x$, and $M_x=0$ at a closed site.
+
+We need a bound on long open intervals when the coefficients $u_x$ use few configurations. For a finite set $I\subset\Z$ let $P_I$ be the orthogonal projection on $\ell^2(\mathcal L)$ which averages over the lamp states on $I$, keeping the other sites fixed. Its matrix entry at $(\eta,\xi)$ is $h^{-|I|}$ if the two configurations agree off $I$ and zero otherwise.
+
+\begin{lemma}\label{lem:columns}
+Let $v_x=|\supp u_x|$. For each integer $m\ge1$,
+\begin{equation}\label{eq:long}
+ \int_{\{M_x\ge m\}}|\widehat u_x|^2\dd\mathbb P_*
+ \le C\|u_x\|_2^2\sqrt{v_x/h^m}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\mathcal I$ be the intervals of $m$ consecutive integers containing $x$. The event in \eqref{eq:long} is the union over $I\in\mathcal I$ of the events that every site of $I$ is open. The integral of $|\widehat u_x|^2$ over the event for $I$ equals $\|P_Iu_x\|_2^2$ by orthogonality. Let $D$ denote multiplication by the indicator of $\supp u_x$ and define
+\[
+ T f=(P_I D f)_{I\in\mathcal I}.
+\]
+It suffices to bound $\|T\|^2=\|TT^*\|$. For $I,J\in\mathcal I$ with left endpoints at distance $l$, the corresponding block has squared Hilbert--Schmidt norm
+\[
+ \begin{aligned}
+ \|P_I D P_J\|_{\mathrm{HS}}^2
+ &=\operatorname{tr}(D P_I D P_J)\\
+ &= \sum_{\eta,\xi\in\supp u_x}P_I(\eta,\xi)P_J(\xi,\eta)
+ \le v_x h^{m-l}h^{-2m}.
+ \end{aligned}
+\]
+The trace identity uses the projection identities and finite rank of $D$. For a given $\eta$, a nonzero product requires $\xi$ to coincide with it outside $I\cap J$, leaving only $m-l$ free lamp values. Each block norm is therefore bounded by $\sqrt{\frac{v_x}{h^m}}\,h^{-\frac{l}{2}}$. Summing over $l$ gives the same bound up to a constant for the sum of norms in each block row and each block column. This bounds $\|TT^*\|$, by applying $2ab\le a^2+b^2$ to the norms of the components in its quadratic form. Since $D u_x=u_x$, the stated inequality follows.
+\end{proof}
+
+\subsection{The energy cost of a finite support}
+
+\begin{proof}[Proof of Proposition~\ref{prop:profile}]
+For the upper bound use the set of $mh^m$ states with position in $\{1,\ldots,m\}$ and all lamps outside this interval off, where $m=\lfloor t(v)\rfloor$. Inside this set take $u(\eta,x)=\sin(\frac{\pi x}{m+1})$ and set $u=0$ elsewhere. This gives the upper bound since on the interval the killed transition matrix applied to this function multiplies it by $\cos(\frac{\pi}{m+1})$.
+
+For the lower bound let $\|u\|_2=1$ with support of size at most $v$. Write $t=t(v)$, $a_x=\|u_x\|_2$ and $E=\cE_K(u)$. We can assume $E\le \frac{\pi^2}{2t^2}$, since otherwise the required bound holds already. From \eqref{eq:fourier} and Cauchy--Schwarz,
+\[
+ E\ge 1-\sum_x a_xa_{x+1}=\tfrac12\sum_x(a_{x+1}-a_x)^2 .
+\]
+Telescoping $a_x^2$ from $-\infty$ and applying Cauchy--Schwarz to its differences gives $\max_x a_x^2\le 2\sqrt{2E}\le \frac{C}{t}$. Define a probability measure on pairs $(x,\omega)$ by giving the fiber at $x$ measure $|\widehat u_x(\omega)|^2\dd\mathbb P_*(\omega)$. Under this measure let $M=M_x(\omega)$. By Lemma~\ref{lem:columns},
+\[
+ \begin{aligned}
+ \PP(M\ge m)&\le Ch^{-m/2}\sum_x a_x^2\sqrt{v_x}
+ \le Ch^{-m/2}\left(\sum_x a_x^2v_x\right)^{1/2}\\
+ &\le C'\sqrt{v/(th^m)}=C'h^{(t-m)/2}.
+ \end{aligned}
+\]
+Consequently $\EE M\le t+C''$ by summing the tail above $t$.
+
+On an open interval of $m\ge1$ sites the largest eigenvalue of the matrix in \eqref{eq:fourier} is $\cos(\frac{\pi}{m+1})$. Indeed the sine vectors with frequencies $\frac{j\pi}{m+1}$ for $1\le j\le m$ give $m$ distinct eigenvalues. The energy per unit squared norm is therefore at least
+\[
+ 2\sin^2\frac{\pi}{2(m+1)}
+   \ge \frac{\pi^2}{2(m+3)^2},
+\]
+using $\sin z\ge \frac{z}{1+z}$ on $[0,\frac{\pi}{4}]$, which follows from $\tan z\ge z$ and $\sin z+\cos z\ge1$. For a closed site the energy per unit squared norm is one, so the last bound also holds at $m=0$. Integrating the interval bounds gives
+\[
+ E\ge\frac{\pi^2}{2}\EE\big[(M+3)^{-2}\big]
+   \ge \frac{\pi^2}{2(\EE M+3)^2}
+   \ge \frac{\pi^2}{2(t+C)^2}.
+\]
+This proves \eqref{eq:profile}. The expansion follows from $t+\log_h t=\log_h v$ and $1-\cos z=\frac{z^2}{2}+O(z^4)$.
+\end{proof}

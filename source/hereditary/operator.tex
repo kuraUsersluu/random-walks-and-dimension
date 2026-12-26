@@ -1,0 +1,30 @@
+\section{Mixed systems and spectral synthesis}
+
+Consider either example of Theorem~\ref{thm:failure} in $M_2(\Gamma)$. For each $\gamma\in\Gamma$ let $r_\gamma$ represent $\Phi_\gamma$ in this Hilbert space, so that $\Phi_\gamma(f)=\langle f,r_\gamma\rangle$. Then
+\[
+ \{x^\lambda:\lambda\in\Lambda\}\ \cup\
+     \{r_\gamma:\gamma\in\Gamma\setminus\Lambda\}
+\]
+is incomplete. Indeed $g$ is orthogonal to the second family, and its orthogonal projection onto $M_2(\Lambda)$ is also orthogonal to that family by biorthogonality. Subtracting this projection from $g$ gives a nonzero vector orthogonal to both families. In the unweighted example this gives an explicit partition for the case without a terminal interval raised in \cite[Remarks~1.5--1.6, p.~6]{Z1}.
+
+An operator admits spectral synthesis if every closed invariant subspace is spanned densely by the eigenvectors it contains. Zikkos proves spectral synthesis for the following class of operators under both endpoint hypotheses in \cite[Theorem~3.6]{Z}. The examples show that dropping either hypothesis can destroy this conclusion.
+
+\begin{corollary}\label{cor:synthesis}
+For either example, take distinct nonzero complex numbers $u_\gamma$ satisfying
+$|u_\gamma|\le\rho^\gamma$ for some fixed $0<\rho<1$. Then
+\[
+         Tf=\sum_{\gamma\in\Gamma}u_\gamma\Phi_\gamma(f)x^\gamma
+                 \qquad(f\in M_2(\Gamma))
+\]
+is compact and injective and fails spectral synthesis.
+\end{corollary}
+\begin{proof}
+For $\rho<b<1$, \cite[Theorem~3.3(D), (3.11)]{Z} gives
+$\|\Phi_\gamma\|\le C_b b^{-\gamma}$ in both cases. The monomial norms are uniformly bounded, so the series of rank-one operators converges absolutely in operator norm. Biorthogonality gives $\Phi_\gamma(Tf)=u_\gamma\Phi_\gamma(f)$. Since the functionals are total, $T$ is injective and its eigenvectors are precisely the nonzero multiples of the individual monomials. These properties also follow from \cite[Theorem~9.1]{Z}.
+
+The closed invariant subspace
+\[
+                 \bigcap_{\gamma\in\Gamma\setminus\Lambda}\ker\Phi_\gamma
+\]
+contains $g$, whereas the closed span of its eigenvectors is $M_2(\Lambda)$. This proves the claim.
+\end{proof}

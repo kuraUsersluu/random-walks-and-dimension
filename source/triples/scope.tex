@@ -1,0 +1,25 @@
+\section{Other ranges and finer asymptotics}\label{sec:scope}
+
+\subsection{The lower entropy threshold}
+
+Theorem~\ref{thm:open} exhausts the range $\beta\ge\frac{1}{2}$ for symmetric finite-range walks. Below this threshold volume growth becomes important. On $\Z$, for example, simple walk has exponents $(\frac{1}{2},0,0)$ by the binomial estimates and its support of size $n+1$. For groups of exponential growth Amir \cite[p.~2]{Amir} records Vir\'ag's conjecture that the entropy is bounded below by a constant times $\sqrt n$. Such a bound, or even the lower bound $n^{\frac{1}{2}-o(1)}$, would exclude all remaining triples in that growth class.
+
+An elementary obstruction in the exponential growth case is $\gamma\ge\frac{1}{3}$. To see it, use the even-step law on its generated subgroup, which has index at most two and still has exponential growth. In fact every word of even length in $\supp\mu$ is a word of half that length in $\supp\mu^{*2}$, and an odd word can be extended by one letter. For a finite set $A$ of size at most $\exp(cr)$ choose a ball of radius $Cr$ having size at least $2|A|$. A uniform translate of each point by an element of this ball lands in $A$ with probability at most $\frac{1}{2}$. Thus some translation has symmetric difference at least $|A|$ with $A$. Telescoping gives average boundary under the even-step law at least $\frac{c'|A|}{r}$. Integrating on level sets of squares and truncating the transition probabilities as in \paperref{envelopes}{sec:return}, with threshold $\exp(-cr)$, gives
+\[
+                       -\log p_{2n}\gtrsim\min\{r,n/r^2\}-O(1).
+\]
+Use $r=\lfloor n^{\frac{1}{3}}\rfloor$. Together with $\gamma\le\beta$ this leaves a gap from $\frac{1}{3}$ to $\frac{1}{2}$. The examples here have either a dihedral cursor with independent bits or a factor with at least this much information. For instance, in \paperref{recursive}{sec:scope} even the field of the visited interval has conditional entropy of order $\sqrt n$. Taking products preserves this obstruction.
+
+\subsection{The fourth exponent}
+
+The compression interval in Theorem~\ref{thm:compression} is a range of realizations. Its two endpoints come from different estimates. For every equivariant Hilbert map with compression power $s>\frac{1}{2}$, the expected squared displacement is at most a constant times $n$ by the symmetric cocycle calculation in \paperref{reccompression}{eq:markov}. Jensen's inequality then gives $2\alpha s\le1$. In particular the upper endpoint $\frac{1}{2}$ in part (ii) is optimal for equivariant compression. At the other end, for simple walk with $\gamma<1$, Gournay's lower bound \cite[Theorem~1.1]{Gour} gives
+\[
+                            \alpha_2^\#\ge\frac{1-\gamma}{1+\gamma}.
+\]
+Indeed a half-lazy walk has return at least $c\exp(-Cn^{\gamma+\epsilon})$ at all times by conditioning on an even number of moves. Let $\epsilon$ decrease to zero. The lower endpoint $\frac{1-\gamma}{2\gamma}$ in part (ii) is larger for $\gamma<1$. The discussion in \paperref{iterations}{sec:scope} treats the difference in the setting of \cite[Problem~9.4]{BZ}. Determining all the tuples of \cite[Question~6]{Amir} would also require treating volume exponents below one.
+
+The exponent region above also holds on nonbipartite cubic Cayley graphs of each prescribed girth $m\ge3$. Indeed the realizing walks are simple, so their probabilities are rational. The transfer in \paperref{cubic}{cor:region} preserves the three orders of growth and both compression exponents.
+
+\subsection{The loss in passing to exponents}
+
+The maxima in Lemma~\ref{lem:product} concern powers up to factors $n^{o(1)}$. They do not decide even the positivity of limiting speed. In \paperref{bubbles}{thm:critical}, the choices $A(t)=1$ and $A(t)=t^2$ give the same triple $(1,1,\frac{1}{2})$ and compression $\frac{1}{2}$. The return costs have orders $\sqrt n$ and $\sqrt n\log n$, respectively. The first walk has zero speed and the second has positive speed, as follows from divergence and convergence of $\sum_j \frac{1}{A(j)}$. Thus a prescription of functions up to constants would have to retain information lost in~\eqref{eq:exponents}. The interval calculation alone does not supply such a prescription.

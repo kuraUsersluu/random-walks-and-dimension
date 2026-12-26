@@ -1,0 +1,60 @@
+\section{The energy bounds from the kernel}\label{sec:converse}
+
+Assume Theorem~\ref{thm:kernel}(ii). We first recover doubling from the lower bound and then derive local energy estimates by modifying the walk in two different ways. The growth assumption in this direction is \eqref{eq:powers} with $\beta_->1$.
+
+\subsection{Volume and tails}
+
+Let $B=B(x,r)$ and $n=\lfloor\Psi(r)\rfloor$. For all sufficiently large $r$ we have $n\ge 2r$ and $n\ge\frac{\Psi(r)}{2}$. If $d\le 2r$, then
+\[
+ \Phi(d,n)\le \max\left\{2,\ \sup_{u\ge1}(2u-c u^{\beta_-})\right\}.
+\]
+Indeed use $u=\frac{r}{s}$ for $s\le r$ and $\frac{d}{s}\le2$ otherwise. Summing the lower bound over $2B$ gives $2\ge \frac{c |2B|}{V_x(r_n)}$. Since $r_n\le r$, we have \eqref{eq:VD} with bounded radii handled by the degree bound.
+
+For $j\ge1$, testing $s=r_j$ in $\Phi$ gives
+\begin{equation}\label{eq:linear}
+ p_j(y,z)\le\frac{C}{V_y(r_j)} e^{-c d(y,z)/r_j}.
+\end{equation}
+Thus for $a\ge1$,
+\[
+ \PP_y(d(y,X_j)\ge a r_j)
+ \le C\sum_{k\ge\lfloor a\rfloor}(k+1)^Qe^{-ck}
+ \le C'e^{-c'a}.
+\]
+Here we summed in shells of width $r_j$ using \eqref{eq:center}.
+
+\subsection{A local Poincar\'e inequality}
+
+For $y,z\in B$ at large radii the paired density at time $n$ is at least $\frac{c}{V_x(r)}$, by the same estimate on $\Phi$ and inclusion of $B(y,r_n)$ in $2B$. Take $U=B(x,Lr)$ with $L>2$. In either transition to $z$ at time $n$ or $n+1$, the contribution to the density of paths leaving $U$ is at most
+\[
+ \sup_{\substack{w\notin U\\0\le j\le n+1}}p_j(w,z)
+ \le \frac{C}{V_x(r)}
+       \sup_{u\ge c_1}(1+u)^Q e^{-c(L-1)u}.
+\]
+For the first bound condition on the first exit. For the second use symmetry, \eqref{eq:linear} and \eqref{eq:center} with $u=\frac{r}{r_j}$. This ratio is bounded below since $j\le 2\Psi(r)$ and $\beta_->1$. The term at $j=0$ vanishes. Choose $L$ large enough to retain half of the lower bound after both subtractions.
+
+Reflect the walk on $U$ by converting each attempted exit into a holding step. Write $T$ for this finite transition matrix. It is reversible for $m|_U$, its energy is $\cE_2(f;U)$, and it includes all the paths that stayed in $U$. Hence
+\[
+ \begin{aligned}
+ 2\sum_B|f-f_B|^2
+ &=\frac1{|B|}\sum_{y,z\in B}|f(y)-f(z)|^2\\
+ &\le C\sum_{i=n}^{n+1}\sum_{y,z\in U}
+                 m(y)T^i(y,z)|f(y)-f(z)|^2\\
+ &=2C\sum_{i=n}^{n+1}\langle f,(I-T^i)f\rangle_{m|_U}
+ \le C'\Psi(r)\cE_2(f;U).
+ \end{aligned}
+\]
+The last step uses $1-t^i\le i(1-t)$ on $[-1,1]$. At bounded radii join vertices via the center of $B$ by shortest paths. This proves \eqref{eq:PI}.
+
+\subsection{An annular cutoff}
+
+Fix $\epsilon>0$ sufficiently small. For large $r$ put $k=\lfloor\Psi(\epsilon r)\rfloor$, $f=\one_{B(x,\frac{3r}{2})}$ and
+\[
+ g=\frac1k\sum_{j=0}^{k-1}P^j f.
+\]
+For $1\le j<k$ the radius $r_j$ is at most $\epsilon r$. Our tail estimate implies $g\ge\frac{3}{4}$ on $B$ and $g\le\frac{1}{4}$ off $2B$, since a displacement of at least $\frac{r}{2}$ is required to cross the corresponding boundary. Telescoping gives
+\[
+ \cE_2(g)=\frac1k\langle g,(I-P^k)f\rangle_m
+ \le \frac{m(B(x,3r/2))}{k}
+ \le \frac{C|B|}{\Psi(r)}
+\]
+by \eqref{eq:powers} at the fixed fraction $\epsilon$. Clipping $2g-\frac{1}{2}$ to $[0,1]$ increases the bound by at most four. At bounded radii use $\one_B$. This proves \eqref{eq:Cap} and completes Theorem~\ref{thm:kernel}.

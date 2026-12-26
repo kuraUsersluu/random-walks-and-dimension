@@ -1,0 +1,44 @@
+\section{Return probabilities and the slope of their logarithm}\label{sec:results}
+
+Let $Q$ be a symmetric stochastic kernel on a countably infinite set, invariant under a transitive group of permutations. Assume $Q$ is positive semidefinite and has norm one on counting $\ell^2$. At a vertex $o$ put
+\[
+ a_i=Q^i(o,o),\qquad d_i=\log(a_i/a_{i+1}),\qquad c_i=a_i e^{i d_i}
+ \qquad(i\ge0).
+\]
+The spectral measure at $o$ reaches one, since every nonzero spectral projection has constant positive diagonal. Thus $a_i^{\frac{1}{i}}\to1$ and log-convexity gives $d_i\downarrow0$. The sequence $c_i$ is nonincreasing since $\log(\frac{c_i}{c_{i+1}})=(i+1)(d_i-d_{i+1})$.
+
+Retain an invariant symmetric set of off-diagonal transitions, each of probability at least $w>0$. Put all other mass on the diagonal to obtain a stochastic kernel $B$. Use graph distance in the retained graph, with distance infinite between components. Let $\ball(x,r)$ be its closed ball of radius $r$ about $x$, and let $V(r)=|\ball(o,r)|$. Throughout assume
+\[
+                        V(r)\asymp r^D\qquad(r\ge1)
+\]
+for an integer $D\ge5$. Both the comparison constants here and those implicit in $\lesssim$ below can depend on the fixed kernels, $w$, the volume bounds and fixed exponents. The full walk may have infinitely many possible jumps at every vertex.
+
+\begin{theorem}\label{thm:sharp}
+Put $s=d_n+\frac{1}{n}$ at time $n\ge1$. For each $0<\epsilon<\frac{1}{100}$,
+\begin{equation}\label{eq:main}
+ n^{3/2}c_n\lesssim
+ \begin{cases}
+ s^{(D-3)/2},&D\ge7,\\
+ s^{3/2}\min\{(ns)^\epsilon,s^{-\epsilon}\},&D=6,\\
+ \min\{s(ns)^{1/8+\epsilon},\sqrt s\,(ns^2)^\epsilon\},&D=5 .
+ \end{cases}
+\end{equation}
+For $D\ge7$ the constant is independent of $\epsilon$.
+\end{theorem}
+
+The quantity $c_n$ bounds the conditional probability of a return halfway through a bridge. This also gives a formulation for kernels with negative spectrum.
+
+\begin{corollary}\label{cor:bridge}
+Let $P$ be a symmetric transitive Markov kernel of norm one, and suppose an invariant symmetric set of its transitions of weight at least $w$ gives the volume bound above. Write $p_i=P^i(o,o)$. Then the right hand side of \eqref{eq:main}, with $s=\log(\frac{p_{2n}}{p_{2n+2}})+\frac{1}{n}$, bounds
+\[
+ n^{3/2}\PP_o(X_{2n}=o\mid X_{4n}=o)=n^{3/2}p_{2n}^2/p_{4n}
+\]
+up to a constant.
+\end{corollary}
+\begin{proof}
+Take $Q=P^2$. Retain exactly the off-diagonal edges obtainable by two successive retained steps of $P$, of mass at least $w^2$. A ball of radius $r$ for these edges lies in the old ball of radius $2r$. Conversely, for integer $r$, every point of the old $2r$-ball is either in the new $r$-ball or a neighbor of a point in it, by dropping the last step of an odd path. This changes the volume by at most a factor $1+\frac{1}{w}$. Now $a_n=p_{2n}$ and $a_{2n}\ge a_n e^{-n d_n}$, so $\frac{p_{2n}^2}{p_{4n}}\le c_n$.
+\end{proof}
+
+The general polynomial volume estimate of \paperref{core}{thm:core} uses the energy of a column near its center. Here we also control paths whose endpoints range over that neighborhood. The path estimates come from \paperref{barrier}{lem:maximum} and \paperref{barrier}{lem:prefix}. Three steps determine the powers in \eqref{eq:main}.
+
+First we bound the sum of transition weights after a path visits the support of a probability measure. Minimizing a Green form controls the exceptional vertices where a suitable measure might fail to exist. A small set of endpoints can suffice when its capacity is large. Next we follow the translates of a common column along retained paths. The energy bound for the column controls the length over which its value can decrease substantially. Finally we compare two estimates for the weight of a decrease followed by a visit to the selected endpoints. The comparison changes at a radius comparable to $\frac{1}{s}$, explaining the two powers in the lower degrees.

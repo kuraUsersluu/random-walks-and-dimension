@@ -1,0 +1,68 @@
+\section{Necessary bounds on the coefficient}\label{sec:necessary}
+
+
+\begin{corollary}\label{cor:full-exact}
+Let $0<\alpha<1$ and $C>0$. If a symmetric transitive stochastic matrix satisfies
+\[
+                       p_n=e^{-Cn^\alpha}\qquad(n\ge1),
+\]
+then
+\[
+     C\ge\sup_{s>1}\frac{\frac12\log s-\log128}{s^\alpha-1}.
+\]
+In particular
+\[
+      C\ge\frac1{2\alpha}-\sqrt{\frac{\log128}{\alpha}}+O(1)
+                 \qquad(\alpha\downarrow0).
+\]
+The estimates hold uniformly over the matrices.
+\end{corollary}
+
+\begin{proof}
+Let $S_\alpha$ have Laplace transform $e^{-s^\alpha}$. The law of $X=e^{-C^{\frac{1}{\alpha}}S_\alpha}$ has the required moments, so it equals $\rho$ by polynomial approximation on $[-1,1]$. To see the behavior of the lower tail of $X$, we will also use a construction of $S_\alpha$ by summing the points of a Poisson process with intensity
+\[
+                 \frac{\alpha\,t^{-1-\alpha}}{\Gamma(1-\alpha)}\dd t
+                   \qquad(t>0).
+\]
+There are finitely many points above one almost surely, and the sum of the smaller points has finite mean. The Poisson generating function on finite truncations and integration by parts give the Laplace exponent
+\[
+     \frac{\alpha}{\Gamma(1-\alpha)}
+       \int_0^\infty(1-e^{-st})t^{-1-\alpha}\dd t=s^\alpha .
+\]
+Every interval $(a,b)$ with $0<a<b$ has positive probability. Require exactly one point in $(a,\frac{a+b}{2})$, no other points above a sufficiently small cutoff and total mass below that cutoff less than $\frac{b-a}{2}$. The last event is independent of the first two and its probability tends to one as the cutoff decreases. Hence $X$ has support $[0,1]$ and $\sigma(P)=[0,1]$. This also excludes finite state spaces. As $b_s=Cs^\alpha$ for all real $s>0$, Theorem~\ref{thm:full-heat} gives the first bound. For the second take $\log s=2\sqrt{\frac{\log128}{\alpha}}$ and expand the denominator.
+\end{proof}
+
+The return at time three gives an additional obstruction near the other endpoint.
+
+\begin{proposition}\label{prop:full-three}
+Under the hypotheses of Corollary~\ref{cor:full-exact}, we have $C>\log2$ and
+\[
+           C\ge\frac{\log x_r}{2-2^\alpha},\qquad
+           r=\frac{3-3^\alpha}{2-2^\alpha},
+\]
+where $x_r$ is the unique root greater than one of $x^r-3x+2=0$. In particular, as $\alpha\uparrow1$,
+\[
+        \liminf (1-\alpha)C\ge
+            \frac{\log x_{3\log3/(2\log2)}}{2\log2}>0.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $P=p_1 I+(1-p_1)R$ with $R$ symmetric stochastic. Since $0\in\sigma(P)$, we have $p_1\le\frac{1}{2}$. At equality $-1\in\sigma(R)$, forcing $R^k(o,o)=0$ for each odd $k\ge1$. Indeed if $q=R^k(o,o)>0$ then $\|R^k-qI\|\le1-q$, contradicting $-1\in\sigma(R^k)$. Thus all odd moments of $2X-1$ vanish and the laws of $X$ and $1-X$ coincide. But for large $n$ a single Poisson point at least $C^{-\frac{1}{\alpha}}\log n$ gives
+\[
+       \PP(X\le1/n)\ge 1-\exp\left(-\frac{C(\log n)^{-\alpha}}{\Gamma(1-\alpha)}\right),
+\]
+whereas $\PP(X\ge1-\frac{1}{n})\le(1-\frac{1}{n})^{-n}e^{-Cn^\alpha}$. This proves the strict inequality.
+
+The entries of $P-p_1I$ are nonnegative, so the diagonal of $(P-p_1I)^3$ gives $p_3-3p_1p_2+2p_1^3\ge0$. Dividing by $p_1^3$ and writing $x=e^{(2-2^\alpha)C}$ gives $x^r-3x+2\ge0$. To see $2<r<3$, put $u=1-\alpha$. Then
+\[
+       r=\frac32\frac{1-3^{-u}}{1-2^{-u}}
+\]
+decreases strictly from $\frac{3\log3}{2\log2}$ to $2$ as $u$ runs from zero to one. Its logarithmic derivative is negative since $\frac{t}{e^{ut}-1}$ decreases in $t>0$. Strict convexity and the negative derivative at one give the asserted unique root and the lower bound. Continuity of the root in $r$ and $2-2^\alpha\sim2(1-\alpha)\log2$ give the endpoint conclusion.
+\end{proof}
+
+
+
+\begin{proof}[Completion of Theorem~\ref{thm:stable}]
+Corollary~\ref{cor:full-exact} bounds $\alpha C$ away from zero for small $\alpha$. Proposition~\ref{prop:full-three} bounds $(1-\alpha)C$ away from zero near one. On the remaining compact interval the bound $C>\log2$ suffices.
+\end{proof}

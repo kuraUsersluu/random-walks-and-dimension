@@ -1,0 +1,54 @@
+\section{Comparing the two distributions by truncation}\label{sec:comparison}
+
+Fix $n$ and write $g=e^{\frac{b_{2n}}{2}}Q^n$ on $[0,1]$. Extend evenly to the circle of length two with normalized measure. Its Fourier coefficients are $e^{\frac{b_{2n}}{2}}p_n(j)$ and $\int_0^1g^2=1$. For an integer $K\ge1$, put $u=\frac{1}{K}$, $g_0=\min(g,g(u))$ and $g_1=g-g_0$. We compare the energy at $|j|\le K$ to $\int_u^1g^2$. All constants in this section are absolute.
+
+First, for $j\ne0$,
+\begin{equation}\label{eq:variation}
+                    |\widehat g_0(j)|\le C g(u)/|j|
+\end{equation}
+by integration on the initial intervals forming the positive level sets of $g_0$. Expanding the squared norm and estimating the mixed term after summation gives
+\begin{align}
+     \sum_{|j|\le K}|\widehat g(j)|^2
+       &\le \int_u^1g^2+u g(u)^2+
+             Cg(u)\int_0^u g+C K\left(\int_0^u g\right)^2 .\label{eq:upper}
+\end{align}
+Indeed the term quadratic in $g_1$ uses $\|\widehat g_1\|_\infty\le\int_0^u g$. For the cross term the inverse transform of $\one_{\{|j|\le K\}}\widehat g_0(j)$ is bounded by $C g(u)$. To see this, write $g_0$ as an integral of indicators of symmetric intervals. Their Fourier partial sums are uniformly bounded, since the sums $\sum_{j=1}^K\frac{\sin(jt)}{j}$ are bounded independently of $t,K$. For $0<t\le\pi$ sum the first $\lfloor\frac{1}{t}\rfloor$ terms using $|\sin(jt)|\le jt$ and the rest by summation by parts with the geometric sum bound $\frac{C}{t}$. Periodicity and oddness cover the remaining $t$. Integrating against $g_1$ proves~\eqref{eq:upper}.
+
+For a lower bound put $a_j=(1-\frac{|j|}{K})_+$ and
+\[
+                      w_j=\frac{\sum_k a_k a_{k+j}}{\sum_k a_k^2}.
+\]
+We have $0\le w_j\le1$ and $w_j=0$ at $|j|\ge2K$. Its Fourier series is nonnegative, being a normalized squared modulus. Moreover $1-w_j\le C\min(1,\frac{j^2}{K^2})$. Indeed twice the numerator of $1-w_j$ is the squared $\ell^2$ distance between the sequence and its translate by $j$. Use the triangle inequality for translations by one, $\sum_k(a_k-a_{k+1})^2=\frac{2}{K}$ and $\sum a_k^2\asymp K$. Consequently
+\begin{equation}\label{eq:lower}
+ \sum_{|j|\le 2K}|\widehat g(j)|^2
+   \ge\sum_j w_j|\widehat g(j)|^2
+   \ge\sum_j w_j|\widehat g_0(j)|^2
+   \ge \int_u^1g^2-C u g(u)^2 .
+\end{equation}
+For the middle inequality expand as a double integral against the nonnegative Fourier series of $w$ and use $g\ge g_0\ge0$. For the last use~\eqref{eq:variation} and sum $\frac{1-w_j}{j^2}$ over $j\ne0$.
+
+\subsection*{Summing over scales}
+
+Take $K=2^m$, $m\ge0$. The errors in~\eqref{eq:upper} and~\eqref{eq:lower} are summable with a uniform bound. Indeed they are dominated by constant multiples of $u^{-1}(\int_0^u g)^2$ by monotonicity. The sum of these quantities is at most a constant times
+\[
+          1+\int_0^1\left(\frac1t\int_0^t g(v)\dd v\right)^2\dd t
+                      \le 5
+\]
+by comparison on $[u,2u]$ for $u\le\frac{1}{2}$. For the integral use integration by parts followed by Cauchy--Schwarz, giving an upper bound $4\int g^2$.
+
+The quantity $\int_u^1g^2$ equals $\PP(L_{2n}\le m\log2)$. Compare the two distribution functions of $\log(\max(1,|J|))$ and $L_{2n}$ on this grid. The shift by one grid point in~\eqref{eq:lower} costs at most one in the sum of absolute differences, by telescoping. Thus this sum is bounded by an absolute constant. Coupling by a common uniform quantile gives the claimed bound in Theorem~\ref{thm:bridge}. Indeed for the two variables divided by $\log2$ and rounded up, the expected absolute difference is the sum of the absolute differences of the distribution functions at the integers. This follows by counting the integer thresholds separating the two values. Rounding and replacing $\max(1,|J|)$ by $1+|J|$ cost a bounded amount.
+
+Let $I=\lfloor\log(1+|J|)\rfloor$ and $K'=\lfloor L_{2n}\rfloor$ under this coupling. Since $\EE|I-K'|$ is bounded, comparison with the distribution on $\Z$ proportional to $e^{-|k|}$ gives $H(I-K')=O(1)$. Hence $H(I)\le H(K')+O(1)$. The density $f=f_{2n}$ satisfies $f(y+t)\ge e^{-t}f(y)$ for $y,t>0$. Consequently for $k\le y<k+1$,
+\[
+                f(y)\le e^2\PP(K'=k+1).
+\]
+Integrating $f\log f$ and using $\log x\le x-1$ to compare successive cell probabilities gives
+\[
+          -h(L_{2n})\le 2+\sum_k\PP(K'=k)\log\PP(K'=k+1)
+                              \le 2-H(K').
+\]
+There are at most $2e^{i+1}$ possible positions with $I=i$. Thus
+\[
+     H(J)\le H(I)+\EE I+O(1)\le h(L_{2n})+\EE L_{2n}+O(1).
+\]
+Together with the lower bound cited in Section~\ref{sec:results} this proves Theorem~\ref{thm:bridge}.

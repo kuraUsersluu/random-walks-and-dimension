@@ -1,0 +1,45 @@
+\section{The last radius and the degree of growth}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Take $R_0$ sufficiently large for all the preceding estimates. If $R_i$ are the successive values of $R$, then
+\[
+              \sum_{i\ge0} R_i^{-\alpha}
+                 \le\frac{R_0^{-\alpha}}{1-R_0^{-\alpha\theta}}
+\]
+by $R_{i+1}=R_i^{1+\theta}$. Choose $R_0$ so that the total loss in Proposition~\ref{prop:propagate} is less than $\frac{c_0}{2}$. Starting with \eqref{eq:start} and the initial bound on $\pi(E)$, either Proposition~\ref{prop:comparison} applies at some stage, or \eqref{eq:overlap} holds at the first $R\ge X$.
+
+In the latter case use
+\begin{equation}\label{eq:last}
+             n=\min\{X^8/s,X^6/s^2\}
+                   \le\min\{R^8/s,R^6/s^2\}.
+\end{equation}
+Thus $n\le(\frac{R_0}{c})^2 r^2R^6$ by \eqref{eq:r}, and $U=T$ for sufficiently large records, as $X\to\infty$. Take $\lambda$ uniform on $\ball(o,r)$. Its Green form is at most $C r^{2-D}$ by the unit vector estimate in the proof of \eqref{eq:ball}, and $\|\lambda\|_\infty\lesssim r^{-D}$. Lemma~\ref{lem:average} and Proposition~\ref{prop:green} give
+\[
+      T c_n/t_1\lesssim S\langle\lambda,K\lambda\rangle
+                     \le\sum_{i=0}^T\langle\lambda,L^i\lambda\rangle
+                     \lesssim r^{2-D}.
+\]
+Using \eqref{eq:last} again,
+\[
+        \sqrt n\lesssim_{R_0}\min\{s^{3/2}r^4,\sqrt{s}\,r^3\}.
+\]
+It follows that \eqref{eq:two} holds here as well, with a constant allowed to depend on $R_0$.
+
+In either case, substituting $r=\frac{cR}{R_0\sqrt s}$ gives, at some $R\in[R_0,X^{1+\theta}]$,
+\begin{equation}\label{eq:finalscale}
+ n^{3/2} c_n\lesssim_{R_0} R^{200\theta}
+      \min\{s^{(D-4)/2} R^{5-D},\ s^{(D-3)/2} R^{6-D}\}.
+\end{equation}
+For $D\ge7$ use the second term since $6-D+200\theta<0$.
+
+For $D=6$ the second term gives $s^{\frac{3}{2}}(ns)^\epsilon$ as an upper bound up to a constant, since $X\le(ns)^{\frac{1}{6}}$. Splitting at $R=s^{-\frac{1}{2}}$, use the second term below that point and the first above it. This gives $s^{\frac{3}{2}-100\theta}\le s^{\frac{3}{2}-\epsilon}$ for large $n$.
+
+For $D=5$ put $x=ns$, $y=ns^2$. If $X=x^{\frac{1}{8}}$, the second term is bounded by $s x^{\frac{1}{8}+\frac{\epsilon}{2}}$ including the factor $R^{200\theta}$. Since $y\le x^{\frac{3}{4}}$,
+\[
+ \frac{s x^{1/8+\epsilon/2}}{\sqrt s\,y^\epsilon}
+          =y^{1/2-\epsilon}x^{-3/8+\epsilon/2}\le x^{-\epsilon/4}.
+\]
+If $X=y^{\frac{1}{6}}$, the first term gives at most $\sqrt{s}\,y^\epsilon$. Here $x^{\frac{3}{4}}\le y\le x$, so $\sqrt{s}\le s x^{\frac{1}{8}}$ and $y^\epsilon\le x^\epsilon$.
+
+Thus every case contradicts the unbounded record assumption. This proves the theorem.
+\end{proof}

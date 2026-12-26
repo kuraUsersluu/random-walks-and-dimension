@@ -1,0 +1,29 @@
+\section{Uniform rooted quasi-isometry constants}\label{sec:uniform}
+
+We prove Theorem~\ref{thm:uniform}. The resistance comparison in Section~\ref{sec:flows} bounds the resistance uniformly from above if all graphs admit common rooted quasi-isometry constants to a fixed transient graph. This keeps the probabilities uniformly below one.
+
+Suppose such a family has $q(G_j,o_j)\to q_*$. By the degree bound there is a subsequence for which all finite rooted balls stabilize up to isomorphism. The diagonal limit is a connected infinite $D$-regular graph $G$ with prescribed ball $B$. Indeed each graph has a vertex at every integral distance. Write $T_o^+=\inf\{k\ge1:X_k=o\}$. For each fixed $n$ the probability of return by time $n$ depends only on the rooted ball of radius $n$. Therefore
+\[
+ q(G,o)=\sup_n\PP_o^G(T_o^+\le n)\le\liminf_j q(G_j,o_j)=q_* .
+\]
+By \eqref{eq:cover}, $G$ is $B^\infty$. If all sphere counts are fixed throughout the family, they must therefore be the counts of $B^\infty$. These counts force every member to be $B^\infty$. Indeed the first sphere beyond $B$ has $s$ vertices and each subsequent sphere has exactly $a$ times the size of the preceding one. Thus every outward edge reaches its own new vertex, and no same-layer edge outside $B$ can occur since it would reduce the size of the following sphere. Conversely, for fixed sphere counts apply Theorem~\ref{thm:same} on a compact subinterval containing $\overline E$ when $\overline E\subset(q_*,1)$, and take $B^\infty$ itself when $E=\{q_*\}$.
+
+The limit is still quasi-isometric to $X$. Choose rooted quasi-isometries from $G_j$ into $X$ with uniform constants, using approximate inverses if necessary. On increasingly large identified balls the images of each fixed vertex lie in a common finite ball of $X$. A diagonal subsequence gives a map satisfying both distance bounds on $G$. For any given vertex of $X$, approximate preimages have uniformly bounded distance to $o_j$ by the lower distance bound and the rooted condition. The resulting map thus has a uniformly dense image. This proves the necessity at the lower endpoint.
+
+For sufficiency, a compact subinterval of the open range is covered by Theorem~\ref{thm:same}. If $B^\infty$ itself is in the class, we give a common construction for $[q_*,q_1]$ for any $q_1<1$. Keep $B$ unchanged. On every edge at distance $i$ outwards from its attachment, numbering the first edge by $i=1$, use $n_i$ pieces from \eqref{eq:piece}. Each external branch now has resistance
+\begin{equation}\label{eq:branch}
+ t=t_*+(1+2/a)\sum_{i\ge1}n_i a^{1-i}.
+\end{equation}
+This follows by equal splitting as in Section~\ref{sec:prefix}. For any $t\ge t_*$, take the integer part of $\frac{t-t_*}{1+\frac{2}{a}}$ for $n_1$ and use the base-$a$ fractional digits for the remaining indices. Over bounded $t$ all $n_i$ are uniformly bounded.
+
+The effective resistance at $o$ is now that of the finite graph $B$ with an extra conductance $\frac{b_v}{t}$ to ground at $v$. It is a continuous strictly increasing function of $t$ tending to infinity. Indeed the flow energy is the minimum of the internal energy plus $t\sum_{j=1}^s i_j^2$ with $\sum_j i_j=1$. Increasing $t$ by $h>0$ increases the minimum by at least $\frac{h}{s}$. Continuity follows by testing the minimizing flows in the two problems against each other on any compact range, or by the invertible grounded linear system. Thus all desired values are obtained with bounded $t$. Uniformly bounded replacements give common rooted constants. This proves Theorem~\ref{thm:uniform}.
+
+\subsection*{A stronger metric comparison in the tree class}
+The last construction can also use bi-Lipschitz bijections fixing $B$. Map every new point to the farther old endpoint of its edge, and every old point to itself. Call this projection $\pi$. Its fibres have uniformly bounded size $M$ and its restriction over $B$ has singleton fibres. Write $L$ for the common upper bound on replacement lengths. Choose $k$ with $a^k\ge M$. For each old $y\notin B$, inject the fibre of $y$ into the descendants of $y$ at depth exactly $k$ in the original branch. These target sets are disjoint since each descendant has a unique ancestor $k$ levels above. Fix $B$ pointwise. The reverse injection is the inclusion of the old graph's vertices. The Cantor--Bernstein construction yields a bijection $F$ from new to old which at each vertex uses the first injection or the inverse of the second. Hence $d_{\rm old}(Fx,\pi x)\le k$. With both spaces discrete, for distinct $x,y$,
+\[
+ \begin{aligned}
+ d_{\rm old}(Fx,Fy)&\le d_{\rm new}(x,y)+2k,\\
+ d_{\rm new}(x,y)&\le 2L+L\big(d_{\rm old}(Fx,Fy)+2k\big).
+ \end{aligned}
+\]
+Both inequalities give uniform multiplicative bounds, since the distances on their right sides are positive integers.

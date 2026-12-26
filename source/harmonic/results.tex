@@ -1,0 +1,71 @@
+\section{First returns and the two ends of a bridge}\label{sec:results}
+
+Let $P$ be an irreducible symmetric Markov kernel on a countably infinite set. Assume that a transitive group of permutations preserves $P$. Start the walk at $o$ and write
+\[
+ \begin{gathered}
+ p_n=P^n(o,o),\qquad f_n=\PP_o(T=n),\qquad T=\inf\{j\ge1:X_j=o\},\\
+ \rho=\|P\|_{2\to2},\qquad U(z)=\sum_{n\ge0}p_n z^n .
+ \end{gathered}
+\]
+Operator norms are for counting measure. We assume transience, so $U(1)<\infty$. In this setting $1<U(\frac{1}{\rho})<\infty$ by \paperref{transitive}{thm:criterion}. Put
+\[
+                  \ell=\frac{1}{U(1/\rho)}
+                      =1-\sum_{j\ge1}f_j\rho^{-j},
+\]
+where the equality follows by the renewal identity. We take limits through lengths $n$ with $p_n>0$. Denote the bridge law $\PP_o(\,\cdot\mid X_n=o)$ by $\PP_n$.
+
+\begin{theorem}\label{thm:main}
+Assume either $\rho<1$ or that each row of $P$ has finite support. Then
+\begin{align}
+ \frac{f_n}{p_n}&\longrightarrow\ell^2, \label{eq:tang}\\
+ \lim_{m\to\infty}\limsup_{n\to\infty}
+       \sum_{i=m}^{n-m}\frac{p_i p_{n-i}}{p_n}&=0 . \label{eq:middle}
+\end{align}
+Under $\PP_n$,
+\begin{equation}\label{eq:range}
+            \frac1n\#\{X_0,\ldots,X_{n-1}\}
+                          \longrightarrow\ell
+            \qquad\text{in probability}.
+\end{equation}
+Record the positive return times up to $\lfloor \frac{n}{2}\rfloor$ from each end of the bridge, reading the second half backwards. The joint law of these two lists converges in total variation to two independent copies of the following list. Take $L$ with $\PP(L=j)=\ell(1-\ell)^j$, $j\ge0$. Independently of $L$, take independent positive integer gaps with the common law
+\[
+                  \PP(\xi=i)=\frac{f_i\rho^{-i}}{1-\ell}
+                     \qquad(i\ge1).
+\]
+List their first $L$ partial sums.
+\end{theorem}
+
+For simple random walk on an infinite connected locally finite vertex-transitive graph, the kernel satisfies the symmetry and finite support assumptions. Formula \eqref{eq:tang} proves the limit in Tang's Conjecture~1.4 \cite[pp.~2--3]{Tang}. It also gives comparability at all positive times. Indeed even returns of length at least two can be made without intermediate visits by backtracking away from $o$. A shortest odd return, if one exists, has no intermediate visit, and one can lengthen it by any even number using backtracks away from $o$. The assertions about the lists prove Conjecture~6.11 of \cite[p.~23]{Tang}, where the lists are padded with zeros.
+
+The limit in \eqref{eq:range} concerns the range problem of Benjamini, Izkovsky and Kesten \cite[pp.~7--8]{BIK}. At $\rho=1$ it is the ordinary escape probability. For $\rho<1$ it is strictly smaller, since $U$ is strictly increasing up to its convergence parameter. For the exact characterization by amenability in the symmetric finitely supported group case see \paperref{amenable}{cor:bik}.
+
+\subsection{The estimate for the normalized kernel}
+
+We prove the following statement. A kernel is called transitive here if a transitive group of permutations of its index set preserves every entry.
+
+\begin{theorem}\label{thm:tilt}
+Let $Q$ be a symmetric, positive semidefinite, transitive kernel on a countably infinite set, with nonnegative entries, connected support and $\|Q\|_{2\to2}=1$. Suppose $\sum_y Q(o,y)>1$, allowing infinite row sum. Put $a_i=Q^i(o,o)$ and
+\[
+                   R_s(x,y)=Q(x,y)\one_{\{Q(x,y)<s\}}
+                         \qquad(s>0).
+\]
+Then $U=\sum_{i\ge0}a_i<\infty$. Assume that for every sequence of nonnegative unit vectors $v_k$ in counting $\ell^2$,
+\begin{equation}\label{eq:tailcriterion}
+  \|(I-Q)v_k\|_2\longrightarrow0
+  \quad\Longrightarrow\quad
+  \lim_{s\downarrow0}\limsup_{k\to\infty}
+                  \langle v_k,R_s v_k\rangle=0 .
+\end{equation}
+Under this assumption
+\begin{equation}\label{eq:tilt}
+          \lim_{n\to\infty}\sum_{i=0}^n
+                 a_i\left(\frac{a_{n-1}}{a_n}\right)^i=U .
+\end{equation}
+In particular \eqref{eq:tilt} holds if $\|R_s\|\to0$, as is always the case for finite row sums.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Theorem~\ref{thm:tilt}]
+For $\rho=1$ all assertions follow from \paperref{amenable}{thm:amenable}, which assumes finite support. For $\rho<1$ take $Q=\frac{P^2}{\rho^2}$ on the component of $o$. The support of $P^2$ has at most two components, determined by even reachability. Every component is infinite, transitive, and has the same norm as on the full space by transitivity of $P$. This gives norm one for $Q$ and row sum $\rho^{-2}>1$. Moreover $a_i=p_{2i}\rho^{-2i}$ is summable by finiteness of $U(\frac{1}{\rho})$. The common row sum of $R_s$ tends to zero by summability, so the Schur test gives $\|R_s\|\to0$. Theorem~\ref{thm:tilt} applies. For these even returns the equivalence of \eqref{eq:tilt}, \eqref{eq:middle} and \eqref{eq:tang} is \paperref{transitive}{thm:criterion}. Under the same symmetry and transience assumptions, \paperref{transitive}{thm:range} gives the range and list assertions from \eqref{eq:tang}. These reductions allow either period.
+\end{proof}
+
+The stronger bound of \paperref{barrier}{thm:main} gives a second proof of Theorem~\ref{thm:main} using only finite time intervals. For Theorem~\ref{thm:tilt} we use positive harmonic functions. Condition \eqref{eq:tailcriterion} keeps mass from escaping along transitions of arbitrarily small individual weight. A positive excess in \eqref{eq:tilt} would supply two positive harmonic functions. One is bounded by its value at $o$ and the other is random. Starting the walk with transition probabilities given by the second function, we compare their ratio along the path without imposing any moment condition on its logarithmic increments. The next two sections give the obstruction to such a pair. We then construct it from the hypothetical excess.

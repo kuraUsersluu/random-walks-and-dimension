@@ -1,0 +1,54 @@
+\section{The increase over ordinary capacity}
+Take $0<\theta<1$ and $\phi(t)=(\frac{t}{R})^\theta$.
+Suppose the original edges have unit conductances and
+\[
+ \#B(v,r)\le C_V r^Q\quad(v\in V,\ r\ge1).
+\]
+Degrees are bounded by the volume estimate at radius two. For finite graphs with the estimate only up to the diameter, every graph admitting one of our annuli has $\diam G\ge2$. Every vertex at distance $\diam G$ from $v$ has a neighbour in $B(v,\diam G)$. The degree bound therefore extends the volume estimate to larger radii with a uniform change of constant. In the family criterion of Corollary~\ref{cor:criterion}, replace \eqref{eq:local} and \eqref{eq:vertex} by
+\begin{align}
+ \sum_{\substack{e\in F\\e\subset B(v,r)}}w_e\ell_e^{p\theta}
+ &\le r^{Q-p+p\theta} &&(1\le r\le R),\label{eq:power}\\
+ \sum_{\substack{e\in F\\e\ni x}}w_e\ell_e^{(p-1)\theta}
+ &\le 1 &&(x\in\Omega).\label{eq:unit}
+\end{align}
+The new supremum, denoted by $\TT_Q(M)$, gives
+\begin{equation}\label{eq:powercomparison}
+ \inf_{H\ge1}(I_H+M H^p)\asymp M+\TT_Q(M)
+\end{equation}
+with constants depending only on $C_V,Q,p,\theta$. Indeed the constructed weights satisfy \eqref{eq:power} and \eqref{eq:unit} up to a fixed factor $C\ge1$ by the growth estimate. Scaling down all added weights by $C$ reduces capacity by at most that factor and only decreases the moment. Use these scaled weights in the upper estimate in \eqref{eq:envelope}, and \eqref{eq:easy} for the lower estimate. If $Q-p+p\theta\ge0$, we may impose \eqref{eq:power} at all $r\ge1$ by \eqref{eq:global} and the identity $J=H^p m(w)$ for the maximizing forest.
+
+\begin{corollary}\label{cor:lowerexample}
+Let $\beta>p>1$, $\zeta=Q-\beta\ge1$ and $0<\theta<1$. There are unit-conductance graphs of volume growth $r^Q$ with annular capacities of order $R^\zeta$ and the combinatorial ball Loewner lower bound of order $r^\zeta$, on which, along a sequence of annuli,
+\[
+ \frac{\TT_Q(R^\zeta)}{R^\zeta}\gtrsim
+ \begin{cases}
+    (\log R)^\delta,&\zeta=1,\\
+    R^\delta,&\zeta>1
+ \end{cases}
+\]
+for some $\delta>0$. One infinite graph and one fixed centre suffice.
+\end{corollary}
+
+\begin{proof}
+Use \paperref{switches}{thm:main} at outer radius factor two. Its infinite graph has $\#B(v,r)\asymp r^Q$ and ordinary capacity comparable to $R^\zeta$. Balls of radius $r$ with centres at distance at most $Ar$ admit $c_A r^{p+\zeta-1}$ vertex-disjoint paths of length at most $C_A r$ between them, allowing a two-step walk for identical singleton balls. H\"older's inequality gives vertex $p$-modulus at least $c'_A r^\zeta$.
+
+By \paperref{switches}{prop:trade}, there are constants $b>\Lambda>1$, $C,c,c_1>0$ and integers $k,L_k\to\infty$ with
+\begin{equation}\label{eq:maskestimate}
+ \frac{I_H}{R^\zeta}\ge c\,\Lambda^t
+    \left(1-C b^t H(C b^k/R)^\theta\right)_+^p
+\end{equation}
+on annuli of radius $R=b^{k+\lfloor \frac{3L_k}{4}\rfloor}$ at a fixed centre, simultaneously for every $H\ge1$ and
+$1\le t\le\lfloor\frac{3L_k}{4}\rfloor-\lfloor \frac{L_k}{2}\rfloor-c_1$.
+Here $L_k\asymp\log k$ for $\zeta=1$ and $L_k\asymp k$ for $\zeta>1$.
+
+Take $t=\lfloor\min(\frac{1}{8},\frac{\theta}{4})L_k\rfloor$. For $H\ge\Lambda^{\frac{t}{p}}$, the penalty term $R^\zeta H^p$ is already at least $R^\zeta\Lambda^t$. For $1\le H<\Lambda^{\frac{t}{p}}$ the error in \eqref{eq:maskestimate} is at most
+\[
+ C_\theta b^{2t-\theta\lfloor3L_k/4\rfloor}
+ \le C'_\theta b^{-\theta L_k/4}.
+\]
+Consequently, for all sufficiently large annuli,
+\[
+ \inf_{H\ge1}(I_H+R^\zeta H^p)\gtrsim R^\zeta\Lambda^t .
+\]
+By \eqref{eq:powercomparison} with the bounds \eqref{eq:power} and \eqref{eq:unit}, we have $\TT_Q(R^\zeta)\gtrsim R^\zeta\Lambda^t$ since $\Lambda^t\to\infty$. Now $\log R\asymp k$ gives the two claimed rates. A forest with at least half the supremum exists by its definition.
+\end{proof}

@@ -1,0 +1,48 @@
+\section{Sharpness and the role of the spectral radius}\label{sec:sharp}
+
+\subsection{Regular trees}
+
+Let the degree be $D+1$ with $D\ge2$. Simple walk on this tree is a group walk on the free product of $D+1$ groups of order two. The spectral radius is
+\[
+                 \rho=\frac{2\sqrt D}{D+1},\qquad u=\tfrac12\log D .
+\]
+Indeed at distance $j>0$ from the root the function $F(j)=D^{-\frac{j}{2}}$ satisfies $PF=\rho F$ for the displayed value, with $PF\le\rho F$ at the root. This gives the upper bound by summing
+\[
+     2|f(x)f(y)|\le |f(x)|^2\frac{F(y)}{F(x)}
+                         +|f(y)|^2\frac{F(x)}{F(y)}
+\]
+against $P(x,y)$. Cutting $F$ off at a large radius gives the reverse bound because each positive level contributes the same amount to its squared norm and only the first and last levels lose energy.
+
+For $1<q\le2$ the sum of $p_n(x)D^{-\frac{|x|}{q'}}$ over all $x$ is at most $C(n+1)^{\frac{1}{q'}}\|p_n\|_q$ by the level sizes, where $|x|$ denotes distance from the root. A path of the distance process, starting with one outward step and staying at positive distance afterwards, contributes to this sum with subsequent step weights
+\[
+            A=\frac{D}{D+1}D^{-1/q'},\qquad
+            B=\frac1{D+1}D^{1/q'}
+\]
+for outward and inward steps. Since $A\ge B$, at least a fraction $\frac{1}{n+1}$ of the weight $(A+B)^{n-1}$ stays at positive distance. For equal step probabilities the reflection principle gives the fraction $2^{1-n}\binom{n-1}{\lfloor\frac{n-1}{2}\rfloor}\ge\frac{1}{n+1}$, and increasing the outward probability can only increase it. Thus
+\[
+    \liminf_{n\to\infty}\|p_n\|_q^{1/n}
+       \ge A+B=\rho\cosh\left(\left(\frac2q-1\right)u\right).
+\]
+Together with~\eqref{eq:norm} this proves sharpness in Theorem~\ref{thm:derivative}. For even degree this is the free group formula of \cite[eq.~(3.3)]{GPT}. At every degree at least three the quadratic term is positive on the left of two and zero on the right.
+
+\subsection{All radii for symmetric kernels}
+
+For general symmetric Markov kernels every value $0<\rho<1$ is attained with equality in the exponential rate of~\eqref{eq:norm}. Put $R=e^{2u}$, $p=\frac{R}{1+R}$. Take finite levels $j\ge0$ with cardinalities $m_0=1$ and $m_{j+1}=\lceil Rm_j\rceil$. Then $m_j$ lies between $R^j$ and $(1+\frac{1}{R-1})R^j$. Give each pair on consecutive levels $j,j+1$ transition weight $\frac{p}{m_{j+1}}$ in both directions. At level $j\ge1$ the outward transition has probability $p$ and the inward probability $\frac{p m_{j-1}}{m_j}$ is at most $1-p$ and tends to it as $j$ tends to infinity. Fill the remainder by holding, also at level zero. The kernel is symmetric, and $F(j)=R^{-\frac{j}{2}}$ satisfies
+\[
+           PF(j)\le \left(pR^{-1/2}+(1-p)R^{1/2}\right)F(j)=\rho F(j).
+\]
+Thus the norm on $\ell^2$ is at most $\rho$.
+
+Fix $\epsilon>0$ and choose a level $J$ beyond which inward probabilities are at least $(1-\epsilon)(1-p)$. Start at the unique vertex of level zero and first move to $J+1$ by outward steps. Keep only subsequent paths staying above $J$ and making no holds. Test the resulting row against $R^{-\frac{j}{q'}}$ up to level $n$, as on the tree. Each subsequent step contributes at least $(1-\epsilon)$ times the corresponding weight $pR^{-\frac{1}{q'}}$ or $(1-p)R^{\frac{1}{q'}}$. The same reflection estimate gives a lower bound on the limiting lower $n$th root of the row norm by
+\[
+                      (1-\epsilon)\rho\cosh((2/q-1)u).
+\]
+Let $\epsilon$ decrease to zero. Taking $q=2$ first proves that the norm on $\ell^2$ is exactly $\rho$. Now~\eqref{eq:norm} gives equality of exponential rates for $1<q\le2$, and duality gives the operator assertion also for $q\ge2$. At $\rho=1$ the identity kernel suffices.
+
+The comparison in Theorem~\ref{thm:derivative} fixes both the value and the derivative at two by bounds that agree to first order. For $1<q<2$ and $\rho<1$ they are separated. For instance a positive holding probability on the regular tree gives a strictly smaller norm rate than the right side of~\eqref{eq:norm} at the new spectral radius. Indeed if the original radius is $\rho$ and the holding probability is $a\in(0,1)$, the new radius is $a+(1-a)\rho$. Expanding the powers by the binomial theorem in~\eqref{eq:norm} bounds the rate by
+\[
+                 a+(1-a)\rho\cosh(s\arcosh(1/\rho)).
+\]
+This is strictly less than the bound at the new radius. The function $z\mapsto\cosh(s\arcosh z)$ is strictly concave for $0<s<1$, and Jensen applies at $1,\frac{1}{\rho}$ with weights proportional to $a,(1-a)\rho$. The sharp bound thus leaves room for different behaviour inside $(1,2)$. Differentiability at an interior order would require additional information on the growth of the norms.
+
+At $\rho=1$ the rates above order one all vanish. In the sublinear regime \paperref{renyi}{thm:oscillations} gives walks with identical returns and different entropy constants, and \paperref{lorentz}{cor:orders} bounds the discrepancy from the spectral estimate using the distribution of spectral mass. For nonsymmetric laws the dependence on the order can have corners below one, as in \paperref{branching}{thm:corner}.

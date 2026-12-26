@@ -1,0 +1,66 @@
+\section{Exact matching at the critical exponent}\label{sec:critical}
+
+At $w=d$ the equal division in Section~\ref{sec:strict} would already give a recurrent walk. We build a transient walk and show that its mean exit times have increments large enough for \eqref{eq:budget}. Keeping the two halves of every sphere in the radial construction will allow us to keep all the edges of the graph.
+
+\subsection{Two parts of each sphere}
+
+Divide $S_n$, $n\geq 1$, into two consecutive arcs $A_n$ and $D_n$ of a cycle. Both have
+\[
+    M_n=2K\lceil n^{d-1}\rceil
+\]
+vertices. Here $K$ is a positive integer to be chosen large enough in terms of $d$. Thus $N_n=2M_n$ for $n\geq 1$. The two parts start at the common root. Between consecutive layers join only vertices on the same side. Use the interval construction in Section~\ref{sec:radial} separately on the two sides, with total conductances into level $n$ given by
+\[
+    C_n^A=\frac12, \qquad C_n^D=\frac{M_n}{2M_1}.
+\]
+At the first step each side gets half the conductance of the root. At a non-root point the sum of inward and outward conductances is at most $\frac{C(d)}{K}$. It is constant on each arc.
+
+Give the two horizontal edges connecting the two arcs of the same cycle conductance
+\[
+    \epsilon_n = \frac{2^{-n}}{128M_n}.
+\]
+Within either arc, let $s$ be one minus the sum of inward and outward conductances at a vertex. Along this arc give successive internal edges conductances $s-\epsilon_n,\epsilon_n,s-\epsilon_n,\ldots$. There are $M_n-1$ internal edges, an odd number. The two end edges therefore have the same conductance $s-\epsilon_n$, so $m(x)=1$ for every $x$. All entries on edges are positive for large $K$. Drawing the two sets of edges in disjoint sectors and joining each layer into a cycle gives a one-ended planar graph. Its degrees are bounded because the ratios $\frac{M_{n+1}}{M_n}$ are bounded.
+
+Using only the radial edges on side $D$, send a unit flow from the root proportionally to conductance between successive levels. Each vertex of $D_n$ receives $\frac{1}{M_n}$ and sends the same amount. Its total flow energy, summed over the graph, is
+\[
+    \sum_{n\geq 1}\frac{1}{C_n^D}
+    =\sum_{n\geq 1}\frac{2M_1}{M_n}<\infty.
+\]
+Thus the walk is transient. Set $F(R)=T(R)$ for this walk. By \eqref{eq:time} and the flow bound, $F(R)\lesssim_d V(R)$. We will show that
+\begin{equation}\label{eq:increment}
+    F(R)-F(R-1)\geq c_d K R^{d-1} \quad (R\geq 2)
+\end{equation}
+with $c_d>0$ independent of $K$.
+
+\subsection{A lower bound for the increments}
+
+At a point of $A_j$ the inward and outward probabilities are both $\frac{1}{2M_j}$. At each step the probability of crossing to the other side is at most $\epsilon_j$. To bound the chance of crossing before the next change of level, replace each crossing by a stay at the current point. In this auxiliary walk the mean number of steps before the level changes, including the last step, is $M_j$. The probability of an attempted crossing during these steps is at most $M_j\epsilon_j$.
+
+The levels visited by the auxiliary walk at its changes of level form a simple symmetric walk up to the first visit to level $0$ or $L$. Starting from a vertex of $A_k$, $0<k<L$, we use \eqref{eq:interval} to bound the chance of a crossing before either visit by
+\begin{align*}
+    \sum_{j=1}^{L-1} \frac{2\min(k,j)(L-\max(k,j))}{L} M_j\epsilon_j
+    & \leq \frac{L-k}{L} \sum_{j\geq 1} \frac{2j\,2^{-j}}{128} \\
+    & = \frac{L-k}{32L}.
+\end{align*}
+With $k=R-1$ and $L=R$, the auxiliary walk reaches 0 before $R$ with probability $\frac{1}{R}$. For $y\in A_{R-1}$, \eqref{eq:green} and $g_R(o)\geq 1$ give
+\[
+    g_R(y)\geq \PP_y(\sigma_o<\tau_R)\geq \frac1R-\frac{1}{32R}\geq\frac{1}{2R}.
+\]
+
+The difference $g_R-g_{R-1}$ is nonnegative and harmonic on $B_{R-1}$, since the two sources at $o$ cancel in \eqref{eq:potential}. Its boundary value on $S_{R-1}$ is $g_R$. Take $R\geq 4$ and $\frac{R}{4}\leq k\leq \frac{R}{2}$. Starting at $x\in A_k$ and using $L=R-1$, the chance to reach $A_{R-1}$ before hitting $o$ or crossing sides is at least
+\[
+    \frac{k}{R-1}-\frac1{32}\geq\frac18.
+\]
+Taking the expectation of the boundary values proves
+\[
+    g_R(x)-g_{R-1}(x) \geq \frac{1}{16R}.
+\]
+Sum over the points of $A_k$ for $\frac{R}{4}\leq k\leq \frac{R}{2}$. Their number is at least $c_d K R^d$. For $R=2,3$ use the lower bound on $A_{R-1}$ directly. Since $m(x)=1$, this proves \eqref{eq:increment} by \eqref{eq:green}. Summing gives $F(R)\asymp_d V(R)\asymp_d K R^d$ for $R\geq 2$.
+
+\subsection{A recurrent walk on the same graph}
+
+Use \eqref{eq:prescribe} for the function $F$ just obtained. By \eqref{eq:increment}, $C_n \leq C(d)n$ for $n\geq 2$, and $C_1=1$. Hence
+\[
+    \frac{C_n+C_{n+1}}{N_n}\leq \frac{C'(d)}{K}n^{2-d}
+    \leq \frac{C'(d)}{K}.
+\]
+We now choose $K$ large enough for this bound to be less than one and for all previous positivity conditions to hold. Divide $C_n$ equally between the two sides. Use the very same interval partitions within the two sides as before. The radial sums are then constant on each full sphere. Give every horizontal edge on the cycle half the remaining amount. All the original edges have positive conductance, and no new edges have been added. Proposition~\ref{prop:inverse} gives $T(R)=F(R)$, and the walk is recurrent because $\sum_n \frac{1}{C_n}=\infty$. This finishes the proof of Theorem~\ref{thm:exact}. \hfill$\square$

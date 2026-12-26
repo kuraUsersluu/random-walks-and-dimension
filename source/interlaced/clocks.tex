@@ -1,0 +1,137 @@
+\section{Independent changes of time at positive entropy}\label{sec:clocks}
+
+Take $\gamma=\frac{1}{2}$. The entropy threshold in~\eqref{eq:critical} becomes $hn$. For a law of entropy rate $h>0$, \paperref{constants}{thm:series} gives
+\begin{equation}\label{eq:sum}
+              \sum_{j\ge1}\exp\left(-\frac{a_{2^j}^2}{4d\,2^j}\right)<\infty
+                    \qquad(0<d<h).
+\end{equation}
+Under~\eqref{eq:extremal} the series diverges for $d>h$, since its summand is $j^{-\frac{h}{d}+o(1)}$. At $d=h$ the error in this comparison matters.
+
+\begin{theorem}\label{thm:clocks}
+For each $h>0$ there are symmetric laws of full support and finite entropy on locally finite metabelian groups satisfying
+\[
+      a_n\sim2\sqrt{hn\log\log n},\qquad H(X_n)\sim hn
+\]
+with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The series in~\eqref{eq:sum} converges at $d=h$ and $-\frac{\log\PP(B_n\le hn)}{\log\log n}\to1$. Here $\EE B^2<\infty$.
+\item The series diverges at $d=h$ and $-\frac{\log\PP(B_n\le hn)}{\log\log n}\to0$.
+\item The latter exponent has lower limit zero and upper limit one.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The margin in the original construction}
+
+For part \textup{(i)} use the law of Theorem~\ref{thm:optimal}. First take $h=c\log2$ as in Proposition~\ref{prop:construction}. We claim that for all large $n$, writing $R=\log\log n$,
+\begin{equation}\label{eq:gain}
+                        \PP(B_n\le hn)\le e^{-R-\sqrt R/4}.
+\end{equation}
+To keep the smaller term in the exponent, use the proof of Proposition~\ref{prop:window} at $\theta=\sigma=1$, with $m$ chosen as in Section~\ref{sec:lower}. The probability of failure in~\eqref{eq:combined} is at most $\exp(-c_1(\log L)^8)$ by the three explicit estimates there. The clipped failures in Lemma~\ref{lem:projection} and the cut at level $J$ have total probability at most $\exp(-c_2(\log L)^2)$ by the list bounds and~\eqref{eq:window}. In~\eqref{eq:windowweight} the estimate in Lemma~\ref{lem:grid} is
+\[
+                   C\exp(-\log b-\sqrt{\log b}/3).
+\]
+Here $\log b=R+O(1+\log M_r)=R+o(\sqrt R)$ since $b\sim L$ and $\log m\asymp \frac{L}{M_r}$. The remaining exponential from counting endpoints in Section~\ref{sec:lower} is at most $\exp(-\frac{hn}{2\log L})$. Adding the estimates proves~\eqref{eq:gain}.
+
+Set $z=R+\frac{\sqrt R}{5}$ and $u=\sqrt{\frac{nz}{h}}$. For $\frac{u}{4}\le m\le4u$ we have $\log\log m=R-\log2+o(1)$ uniformly. Thus~\eqref{eq:gain} gives $\PP(B_m\le hm)\le e^{-z}$. Repeat the proof of Proposition~\ref{prop:blocks} with cost $hm$ on the chosen block. At an intermediate length the total cost is at least
+\[
+             hm+\left(\frac{n-m}{m+1}-2\right)z
+                         \ge 2\sqrt{hnz}-h-3z .
+\]
+The longest length and the case of no expensive block have still larger bounds. There are at most $n^2+1$ choices. Consequently
+\[
+             \frac{a_n^2}{4hn}\ge R+\sqrt R/6
+\]
+for large $n$, because subtracting $O(\log n)$ from $2\sqrt{hnz}$ changes the normalized square by $o(1)$. For $n=2^j$ the resulting majorant for the terms of~\eqref{eq:sum} is $C j^{-1}e^{-c_3\sqrt{\log j}}$, which is summable by integration. A fixed convolution power gives arbitrary $h$ as before, retaining the estimate since $\log\log(mn)\ge\log\log n$ for $m\ge1$.
+
+\subsection{A clock with finite mean}
+
+For parts \textup{(ii)} and \textup{(iii)} start instead with the law $\mu$ from part \textup{(i)} at entropy rate $h_0=\frac{h}{4}$. Let $N$ have positive even integer values and mean four. Use the step law
+\[
+                      \nu=\sum_{l\ge1}\PP(N=l)\mu^{*l}.
+\]
+In this section subscripts $\mu,\nu$ distinguish the two walks, and $S_n$ is a sum of $n$ independent copies of $N$. The law $\nu$ has full support and is symmetric. It has finite entropy since $H(N)<\infty$ by comparison with a geometric law and $H_\mu(l)\le lH_\mu(1)$.
+
+Conditional on $S_n$ the endpoint has the law of the original walk at time $S_n$. Hence
+\[
+         \EE H_\mu(S_n)\le H_\nu(n)\le\EE H_\mu(S_n)+H(S_n).
+\]
+The first term is $(h_0+o(1))4n$ since $S_n\ge n$, and $H(S_n)=O(\log n)$ by geometric comparison. All the conditional laws have a largest atom at $e$ since $S_n$ is even. Thus
+\[
+                     e^{-a_{\nu,n}}=\EE e^{-a_{\mu,S_n}} .
+\]
+For every fixed $0<\epsilon<1$ the probability of $S_n<(4-\epsilon)n$ is exponentially small by exponential Markov applied to $-S_n$. Indeed $\EE e^{-tN}=1-4t+o(t)$ as $t\downarrow0$ by dominated convergence. Also $\PP(S_n\le(4+\epsilon)n)\to1$. Monotonicity of $a_{\mu,l}$ and then $\epsilon\downarrow0$ prove $a_{\nu,n}\sim2\sqrt{hn\log\log n}$.
+
+Put
+\[
+          T(n)=\EE[N\one_{\{N>n\}}],\qquad r(n)=H_\mu(n)/n-h_0.
+\]
+Both decrease to zero, the latter by the decreasing entropy increments. On the event $A$ that each of the $n$ clocks is at most $n$ we have
+\[
+       \PP(A)\ge1-T(n),\qquad
+       \EE[S_n\mid A]=n\,\frac{4-T(n)}{1-\PP(N>n)}
+                                  \le n(4-T(n)/2)
+\]
+for large $n$, using $\PP(N>n)\le \frac{T(n)}{n}$. Write $B_{\nu,n}$ for the unconditional information evaluated at the endpoint. Since the unconditional law dominates $\PP(A)$ times the law conditional on $A$,
+\begin{align}
+    \EE[B_{\nu,n}\mid A]
+       &\le -\log\PP(A)+H(S_n\mid A)+\EE[H_\mu(S_n)\mid A]\notag\\
+       &\le O(\log n)+(h_0+r(n))n(4-T(n)/2).\label{eq:cond}
+\end{align}
+Here $H(S_n\mid A)$ is entropy under the conditional law, and $S_n\le n^2$ on $A$. Whenever $r(n)+\frac{\log n}{n}=o(T(n))$, Markov's inequality gives
+\begin{equation}\label{eq:late}
+                       \PP(B_{\nu,n}\le hn)\gtrsim T(n).
+\end{equation}
+
+\subsection{Divergence at the critical coefficient}
+
+For $l$ large put
+\[
+        e(l)=\sup_{m\ge l}
+                 \left|\frac{a_{\mu,m}}{2\sqrt{h_0 m\log\log m}}-1\right|,
+           \qquad
+        t_j=\frac1{(\log(j+2))^{1/4}}+\sqrt{r(2^j)}+\sqrt{e(2^j)} .
+\]
+Choose $j_0$ so large that $t_{j_0}<1$ and $2^{j_0}>6$. Set
+\[
+               \PP(N=2^{j+1})=\frac{t_j-t_{j+1}}{2^{j+1}}
+                         \quad(j\ge j_0).
+\]
+Put the remaining probability at $2,6$ to make the mean four. This is possible since the tail contributes less than one to the mean and less than $\frac{1}{6}$ to the mass. For $2^j\le n<2^{j+1}$ we have $T(n)=t_j$. Thus $T(n)\gtrsim(\log\log n)^{-\frac{1}{4}}$ and $r(n),e(n)\le T(n)^2$. By~\eqref{eq:late}, the exponent in part \textup{(ii)} tends to zero.
+
+The same choice makes the return cost smaller at the next order. Conditional on $A$, Markov's inequality gives
+\[
+           \PP\big(S_n\le(4-T(n)/4)n\mid A\big)\ge T(n)/16 .
+\]
+The identity atom therefore gives, with $R=\log\log n$,
+\[
+    a_{\nu,n}\le
+       2(1+T(n)^2)\sqrt{h_0(4-T(n)/4)n\,\log\log(4n)}
+                               +O(1+\log(1/T(n))).
+\]
+Since $\log\log(4n)=R+O(\frac{1}{\log n})$, this implies
+\[
+                 \frac{a_{\nu,n}^2}{4hn}\le R(1-c_4T(n))
+\]
+for some $c_4>0$ and all large $n$. At $n=2^j$ the terms of the critical series are at least $\frac{1}{j\log 2}$ eventually. This proves part \textup{(ii)}.
+
+\subsection{Oscillation with a fixed step law}
+
+For part \textup{(iii)} we alternate two choices of time. A finite clock permits the use of Proposition~\ref{prop:critical} with a second moment. A small amount of its mean can then be moved past a much later time without changing the earlier upper probability bound appreciably.
+
+For fixed $n$, the map from the clock law to $\PP(B_{\nu,n}\le hn)$ is upper semicontinuous in total variation. Indeed the law of the endpoint varies continuously, by taking mixtures and products. For endpoint probabilities $p(x)$ the quantity in question is
+\[
+                     \sum_x p(x)\one_{\{p(x)\ge e^{-hn}\}} .
+\]
+Each summand is upper semicontinuous. Under sufficiently small perturbations only the finitely many points with original mass at least $\frac{e^{-hn}}{2}$ can contribute.
+
+Start with a clock supported on $2,6$ of mean four. At stage $i\ge2$ the clock has finite support and mean four. The corresponding law has finite second moment of the step information by the information bound for a finite mixture of convolution powers. By Proposition~\ref{prop:critical} there is a time $m_i$ beyond all previously chosen times with
+\[
+                  \PP(B_{\nu,m_i}\le hm_i)<(\log m_i)^{-1+1/i}.
+\]
+Choose a radius $\delta_i>0$ in total variation preserving this strict inequality for the clock. Next choose
+\[
+                 0<u_i<2^{-i-4}\min(1,\delta_2,\ldots,\delta_i).
+\]
+Take $n_i>m_i$ beyond the current clock support with $r(n_i)+\frac{\log n_i}{n_i}\le u_i^2$ and $\log\log n_i\ge u_i^{-2}$. Insert probability $\frac{u_i}{K_i}$ at a new even integer $K_i>n_i$. To preserve total mass and mean, change the probabilities at $2,6$ by $\frac{(K_i-6)u_i}{4K_i}$ and $-\frac{(K_i-2)u_i}{4K_i}$ respectively. These changes have total variation cost at most $u_i$, and the sum of all changes leaves both initial probabilities positive.
+
+The limiting clock has mean four since the added first moments sum to $\sum_i u_i<\infty$, and is inside each retained neighbourhood. Hence the upper limit of the exponent is at least one and is exactly one by Proposition~\ref{prop:critical}. At $n_i$ the tail mean satisfies $T(n_i)\ge u_i$. By~\eqref{eq:late} the probability there is at least a constant times $u_i$, so its negative logarithm divided by $\log\log n_i$ tends to zero. This proves part \textup{(iii)} and completes the proof of Theorem~\ref{thm:clocks}.

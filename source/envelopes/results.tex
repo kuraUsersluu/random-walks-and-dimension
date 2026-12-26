@@ -1,0 +1,58 @@
+\section{An exact summability criterion}\label{sec:results}
+
+For a symmetric probability measure $\mu$ generating a countable group, let $X_n$ start at the identity $e$ and multiply on the right by independent increments of law $\mu$. Write
+\[
+        R(n)=-\log\PP(X_{2n}=e),\qquad H(n)=-\sum_x\mu^{*n}(x)\log\mu^{*n}(x)
+\]
+with $0\log 0=0$. A bounded $\mu$-harmonic function satisfies $f(x)=\sum_y\mu(y)f(xy)$. The walk is Liouville if all such functions are constant. For a finite symmetric generating set write $|x|$ for word length. A finitely supported walk has positive speed if $\lim_n\frac{\EE|X_n|}{n}>0$. The limit exists by subadditivity and positivity is independent of the chosen generating set.
+
+Peres and Zheng \cite[Theorem~1.1 and p.~2]{PZ} prove the Liouville property under finite entropy and $R(n)=o(\sqrt n)$ and raise the case $R(n)=O(\sqrt n)$. Zhao \cite[Corollary~2]{Z} proves the implication for $\liminf_n \frac{R(n)}{\sqrt n}<\infty$ without assuming finite entropy. Within a class of wreath products, our criterion treats arbitrary nondecreasing bounds. We use $\lesssim$ for comparison up to a constant independent of time or radius and $\asymp$ for both comparisons.
+
+Start with a finitely generated virtually nilpotent group. At each step choose a transitive action of the current group $B$ on a countable set $S$ and a finitely generated virtually nilpotent group $\Lambda$. Replace $B$ by
+\[
+                       \Lambda^{(S)}\rtimes B ,
+\]
+where the functions have finite support and $B$ permutes their arguments by its action. Allow any finite number of steps.
+
+\begin{theorem}\label{thm:criterion}
+For a nondecreasing function $u:\N_{\ge1}\to[1,\infty)$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\displaystyle\sum_{n=1}^\infty\frac1{u(n)^2}<\infty$.
+\item Some group in this class has a symmetric generating law with $R(n)\lesssim u(n)$ and a nonconstant bounded harmonic function.
+\item There is a group obtained in two steps from $\Z$, with both lamp groups of order two, on which every symmetric finitely supported generating walk has $R(n)\lesssim u(n)$, positive speed and a nonconstant bounded harmonic function.
+\end{enumerate}
+The group in \textup{(iii)} has exponential growth, derived length at most three and Hilbert compression exponent $\frac{1}{2}$, both equivariant and unrestricted. One of the walks is simple random walk on a Cayley graph of degree four.
+\end{theorem}
+
+For (ii) to imply (i), the result on iterated wreath products in \paperref{liouville}{cor:iterate} applies to arbitrary symmetric generating laws in the indicated class. It gives the Liouville property whenever
+\[
+                  \sum_{j\ge1}\frac{2^j}{(1+R(2^j))^2}=\infty .
+\]
+If (i) fails, dyadic condensation and $1+R(n)\lesssim u(n)$ give this divergence. The implication from (iii) to (ii) is immediate. We prove the converse construction from (i) without a doubling assumption on $u$.
+
+\subsection{Return estimates and embeddings for the examples}
+
+Choose a set $E\subseteq\{1,2,\ldots\}$ and put
+\[
+                    M(r)=2^{|E\cap[1,r]|}\quad (r\ge0).
+\]
+We construct a group $G_E$ by using the elements of $E$ as offsets on the line. The number $M(r)$ counts the possible binary strings at offsets up to $r$. For brevity a Hilbert compression exponent is the supremum of the exponents $a$ for which a Lipschitz map into a Hilbert space satisfies $\|F(g)-F(h)\|\ge c |g^{-1}h|^a$ for all $g\ne h$. In the equivariant case the map must be the orbit of a point under an affine isometric action.
+
+\begin{theorem}\label{thm:example}
+For every $E$ and every symmetric finitely supported generating walk on $G_E$,
+\begin{equation}\label{eq:profile}
+             R(n)\asymp\inf_{r=1,2,\ldots}
+                            \left(rM(r)+\frac{n}{r^2}\right)
+                     \qquad(n\text{ sufficiently large}).
+\end{equation}
+The equivariant Hilbert compression exponent is at least $\frac{1}{2}$. The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\displaystyle\sum_{r=1}^\infty\frac1{M(r)}<\infty$.
+\item $\displaystyle\sum_{n=1}^\infty\frac1{(1+R(n))^2}<\infty$.
+\item The walk admits a nonconstant bounded harmonic function.
+\item The walk has positive speed.
+\end{enumerate}
+When these conditions hold, $H(n)\asymp n$ and both Hilbert compression exponents are $\frac{1}{2}$.
+\end{theorem}
+
+The action extends the binary case of \paperref{bubbles}{sec:action}. In~\eqref{eq:profile} the term $rM(r)$ counts choices per horizontal coordinate, while $\frac{n}{r^2}$ measures the cost of confinement on the line. The series in condition (i) is the energy of a flow which splits only at the offsets in $E$. The embedding uses the same offsets in a different way. Near a fixed position $x$, the bits at distant offsets cannot change. Keeping track of the corresponding restrictions of the lamp function gives a Hilbert map with a lower bound uniform in the choice of offsets.

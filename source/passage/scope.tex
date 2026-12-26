@@ -1,0 +1,61 @@
+\section{Additional information that determines the return probability}\label{sec:scope}
+
+\subsection{A Markov distance process}
+
+Suppose that $R_n=\dist(o,X_n)$ under $\PP_o$ is itself a time-homogeneous birth-and-death chain with holding allowed and positive upward probabilities. Its transition matrix can be recovered from the individual laws of the $\sigma_i$. Indeed if $p_i,r_i$ are its upward and holding probabilities at $i$, then
+\[
+ \frac{\EE_o z^{\sigma_{i+1}}}{\EE_o z^{\sigma_i}}
+ =\EE_i z^{\inf\{n\ge1:R_n=i+1\}}
+ =p_i z+r_i p_i z^2+O(z^3)\qquad(z\downarrow0).
+\]
+Only holding and then moving up contributes to the second coefficient. The remaining probability is $1-p_i-r_i$. Since $R_n=0$ exactly at visits to $o$, these marginal observations already determine $q_P(o)$ in this class.
+
+\subsection{A common direction law within each sphere}
+
+A weaker condition on transitions between levels gives a different reconstruction. In the following proposition $P$ may be reversible with respect to any positive vertex measure $m$ of finite mass at each vertex. Put $V_i=m(B_i)$ and
+\[
+ H_i=\sum_{x\in S_i}m(x)P(x,S_{i+1}).
+\]
+
+\begin{proposition}\label{prop:direction}
+Suppose that for each $i\ge1$ the ratio
+$\frac{P(x,S_{i+1})}{P(x,S_{i-1})}$ is constant over $x\in S_i$. Then
+\[
+ \EE_o(\sigma_{i+1}-\sigma_i)=\frac{V_i}{H_i},
+ \qquad
+ \frac1{m(o)(1-q_P(o))}
+ =\sum_{i\ge0}\frac{\EE_o(\sigma_{i+1}-\sigma_i)}{V_i},
+\]
+with the convention $\frac{1}{0}=\infty$.
+\end{proposition}
+\begin{proof}
+The common ratio is $\frac{H_i}{H_{i-1}}$ by reversibility. For fixed $N$ the function
+\[
+ u_N(x)=\sum_{i=j}^{N-1}\frac1{H_i},\qquad x\in S_j,\quad j<N,
+\]
+extended by zero elsewhere, satisfies
+\[
+ (I-P)u_N=\one_{\{o\}}/m(o)\quad\text{on }B_{N-1}.
+\]
+Indeed the two contributions at $x\in S_j$, $j\ge1$, are $\frac{P(x,S_{j+1})}{H_j}$ and $-\frac{P(x,S_{j-1})}{H_{j-1}}$. The finite killed Green matrix and reversibility give
+\[
+ m(x)u_N(x)=\EE_o\sum_{k<\sigma_N}\one_{\{X_k=x\}}.
+\]
+Summing over $x$ yields $\EE_o\sigma_N=\sum_{i<N}\frac{V_i}{H_i}$. Differencing gives the first assertion. Taking $x=o$ and letting $N$ increase gives the second, since the mean total number of visits including time zero is $\frac{1}{1-q_P(o)}$ by renewal at the root.
+\end{proof}
+
+The proposition allows the probability of staying within a sphere to vary from vertex to vertex. With one group per sphere the law \eqref{eq:need} can accommodate many such waiting times, but the direction ratio is forced to be constant. The two groups in Theorem~\ref{thm:main} break that condition. On every increase after level one the fixed group has ratio one and the active group has ratio strictly larger than one. The two choices of $C_i$ then give very different probabilities of reaching the next active group.
+
+\subsection{Degree and transition bounds}
+
+All the graphs in Theorem~\ref{thm:main} have unbounded degrees. This is inherent in the specific way each group is entered. At a strict increase, $0<h<1$, and the pole calculation \eqref{eq:cheb}--\eqref{eq:b} gives $i+1$ distinct poles of positive residue. Thus any symmetric realization of \eqref{eq:transform} requires at least $i+1$ vertices in that group. The strictly positive product in \eqref{eq:cut} joins every vertex of the preceding sphere to all of them.
+
+The poles also constrain the total rate of leaving a group even if the entrance rule can be implemented with fewer edges. For \eqref{eq:transform} the smallest eigenvalue of $T$ is at most the first pole parameter $\lambda_1<1-\cos(\frac{\pi}{2i})$. The quadratic form of $T$ is the sum of a nonnegative internal edge energy and $\sum_x w(x)u(x)^2$ on a vector $u$. Thus $\min_x w(x)\le\lambda_1$. At large increases some individual vertices must have a very small total probability of changing sphere. Thus a bounded-degree construction would need an entrance rule different from the positive product in \eqref{eq:cut}.
+
+A positive lower bound on all edge probabilities would rule out the conclusion on a fixed graph for a more general reason. Suppose two symmetric matrices $P,Q$ on the same support both have all off-diagonal edge probabilities at least $\delta>0$. Then
+\[
+ \delta\,\cE_P(u)\le\cE_Q(u)\le \delta^{-1}\cE_P(u)
+\]
+for every finitely supported $u$. Taking the infimum at $u(o)=1$ in \eqref{eq:capacity} shows that either both walks are recurrent or both are transient. This comparison needs no assumptions about passage times or entrance laws.
+
+If only mean passage times are prescribed, \paperref{matching}{thm:exact} gives a bounded-degree planar graph with symmetric transition matrices and no holding. For $d>2$ and $2\le w<d$ the mean time to reach sphere $R$ from each vertex $x$ inside it equals $R^w-\dist(o,x)^w$ for both walks. Matching those means allows freedom in the distribution of passage times. Here the entire joint law is prescribed.

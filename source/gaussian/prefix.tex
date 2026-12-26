@@ -1,0 +1,57 @@
+\section{Equal currents from a prescribed finite ball}\label{sec:prefix}
+
+The currents leaving $B_0$ along its missing edges need not agree. We insert a finite sequence of pairings. At its last stage each entrance receives exactly the same current. The resistance added beyond a long tree prefix is small even after multiplying all the edge resistances in these pairings by a common bounded factor.
+
+\begin{lemma}\label{lem:equal}
+Fix $H\ge1$ with $s a^H\ge4$ and put $N=2^{\lceil\log_2(s a^H)\rceil}$. There is a finite initial graph with $N$ entrances, containing $H$ full tree levels beyond $B_0$ as in $B_0^\infty$. All its vertices other than the entrances have degree $D$ and each entrance uses one incoming edge. Give the edges of $B_0$ and of the first $H$ tree levels unit resistance and all subsequent edges resistance $\rho>0$. The unit current from $o$ to the entrances at equal voltage reaches each with current $\frac{1}{N}$. Moreover
+\begin{equation}\label{eq:prefix}
+ R_{\rm in}\le R_*+C_{D,B_0}\rho (1+H)a^{-H}.
+\end{equation}
+The graph and the value of $R_{\rm in}$ for rational $\rho$ can be computed by finite operations.
+\end{lemma}
+\begin{proof}
+Include the vertices at levels $1,\ldots,H$ of the attached trees. They leave $s a^H$ edges to be continued from level $H$. To obtain exactly $N$ continuations, split some of these edges once. If $D$ is odd, use $N-s a^H$ new vertices, each with one incoming edge and two outgoing edges. If $D$ is even use $\frac{N-s a^H}{2}$ new vertices with one incoming and three outgoing edges. This is integral since $s=D|B_0|-2|E(B_0)|$ is even in the latter case. The counts are feasible since $s a^H\le N<2s a^H$.
+
+Write $N=2^k$ and index the continuations by binary strings of length $k$. There are $k$ stages, each with $N$ inputs and $N$ outputs. The continuations end at the first inputs, and a single edge joins each output to the next input of the same label, or to its own entrance at the last stage. In stage $i$, take each pair of labels differing just in bit $i$. Join the two corresponding inputs to both corresponding outputs by all four edges. For even $D$ also join the two inputs to one another and the two outputs to one another.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=.55cm,font=\small]
+\foreach \z/\txt in {0/00,1/01,2/10,3/11}{
+ \draw[navy] (-.6,-\z)--(0,-\z) (1.8,-\z)--(2.8,-\z) (4.6,-\z)--(5.2,-\z);
+ \draw[lake,thick] (0,-\z)--(1.8,-\z) (2.8,-\z)--(4.6,-\z);
+ \node[left] at (-.6,-\z) {\txt};
+ \node[right] at (5.2,-\z) {\txt};
+}
+\foreach \i/\j in {0/2,1/3}{
+ \draw[lake,thick] (0,-\i)--(1.8,-\j) (0,-\j)--(1.8,-\i);
+}
+\foreach \i/\j in {0/1,2/3}{
+ \draw[lake,thick] (2.8,-\i)--(4.6,-\j) (2.8,-\j)--(4.6,-\i);
+}
+\foreach \z in {0,1,2,3}\foreach \x in {0,1.8,2.8,4.6}
+ \fill[navy] (\x,-\z) circle (1.8pt);
+\node[above] at (.9,.2) {First bit};
+\node[above] at (3.7,.2) {Second bit};
+\end{tikzpicture}
+\caption{The two stages for $N=4$ and $D=3$. Only dots mark vertices. Flipping the first bit from the first outputs onward preserves the graph and fixes every first input.}
+\label{fig:equal}
+\end{figure}
+
+Every vertex added after the $H$ tree levels and before the entrances now has degree three for odd $D$ and four for even $D$. In either case the deficit is even. For each missing pair attach a copy of $K_{D+1}$ with one edge deleted by joining both ends of the deleted edge to the same deficient vertex. This is simple and the copy carries no current.
+
+For fixed $i$, flip bit $i$ at the outputs of stage $i$ and at all subsequent vertices with a binary label, permuting the attached copies accordingly. This preserves each edge set, since every input at stage $i$ connects to \emph{both} outputs of its pair. It fixes $o$ and permutes the entrances. The $k$ such permutations act transitively on the entrances, so uniqueness of the grounded voltage gives current $\frac{1}{N}$ at each. This argument uses no symmetry of $B_0$ or of the ordering of the continuations.
+
+For \eqref{eq:prefix} use the unit current of the finite network defining $R_*$. Extend each grounded branch current by equal splitting down its tree. The energy through level $H$ is bounded by $R_*$ since the infinite equal splitting has exactly that total energy. The branch currents are nonnegative and sum to one. At the $s a^H$ continuing edges the individual currents are at most $a^{-H}$. Divide equally at new split vertices, and at each stage divide the incoming current equally between the two outgoing paths from its input. Leave edges between inputs or between outputs unused. Each next outgoing current is the average of two previous currents, so the upper bound $a^{-H}$ persists. Each layer of this flow has total current at most one and sum of squares at most $a^{-H}$. There are at most $2k+2$ layers, including the connections to the entrances. Their total energy is at most $(2k+2)\rho a^{-H}$. The voltage current minimizes energy among unit flows to the grounded entrances, since the difference from any such flow pairs to zero with the voltage drops by summation at vertices. As $k\le C_{D,B_0}(1+H)$ this proves \eqref{eq:prefix}. For rational $\rho$, the grounded voltage is the solution of a finite rational linear system.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real}]
+Use Lemma~\ref{lem:equal} with $\rho=1$ and attach the arrays. Lemma~\ref{lem:geometry} gives the geometry and the walk estimates for each choice of lengths. All graphs are in the class of $Y$ from Lemma~\ref{lem:Y}. If $I(W)=\infty$, any choice gives $q(o)=1$ by \eqref{eq:greenbound}. Otherwise fix $q\in(q_*,1)$. Choose $H$ sufficiently large that
+\[
+ R_{\rm in}+T_0/N<\frac1{D(1-q)} .
+\]
+This is possible by \eqref{eq:prefix} and $R_*<\frac{1}{D(1-q)}$. Use the integer part and the fractional binary digits of
+\[
+ N\left(\frac1{D(1-q)}-R_{\rm in}\right)-T_0
+\]
+for $h$ and $\delta_i$. Equation~\eqref{eq:master} gives the desired value. The initial ball is unchanged, since the new paths start only beyond the full tree levels. Necessity was proved in Section~\ref{sec:necessary}.
+\end{proof}

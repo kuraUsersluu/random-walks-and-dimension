@@ -1,0 +1,61 @@
+\section{The entropy coefficient}\label{sec:results}
+
+Let $X_0=e$ and $X_n=\xi_1\cdots\xi_n$ on a countable group, with independent increments of law $\mu$. Write $H$ for Shannon entropy, use natural logarithms and put
+\[
+                   p_n=\mu^{*n},\qquad a_n=-\log\|p_n\|_\infty,\qquad
+                   B_n=-\log p_n(X_n),\qquad B=B_1.
+\]
+Thus $B_n$ is the information in the endpoint and $H(X_n)=\EE B_n$. For symmetric laws, $a_{2n}=-\log\mu^{*2n}(e)$ by Cauchy--Schwarz. For $0\le\gamma\le\frac{1}{2}$ consider the implication
+\begin{equation}\label{eq:bound}
+ \limsup_n\frac{a_n}{\sqrt n(\log\log n)^\gamma}\le K
+      \quad\Longrightarrow\quad
+ \limsup_n\frac{H(X_n)}{n(\log\log n)^{2\gamma-1}}\le C K^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:optimal}
+Fix $0\le\gamma\le\frac{1}{2}$. The smallest constant $C$ in~\eqref{eq:bound}, valid for all $K>0$ and all laws satisfying
+\[
+              \EE[B(\log\log(e^e+B))^{1-2\gamma}]<\infty ,
+\]
+is $\frac{1}{4}$. For every $K>0$, a symmetric law of full support with $\EE B^2<\infty$ on a locally finite metabelian group attains equality in both bounds, with limits in place of the two upper limits. For this law, at every fixed $0<\theta\le1$,
+\begin{equation}\label{eq:deterministic}
+       \PP\left(B_n\le\theta(K^2/4)n(\log\log n)^{2\gamma-1}\right)
+                                   =(\log n)^{-1/\theta+o(1)}.
+\end{equation}
+At each fixed $0<\theta<1$, we also have
+\begin{equation}\label{eq:tail}
+                  \PP(B_n\le\theta H(X_n))=(\log n)^{-1/\theta+o(1)}.
+\end{equation}
+\end{theorem}
+
+The upper bound follows from \paperref{constants}{thm:rate}, which only needs the bound with $K'>K$ at times whose reciprocal sum in $[N^{\frac{3}{4}},N^{\frac{7}{8}}]$ is $(\log N)^{1+o(1)}$. Under the hypothesis here all sufficiently large times qualify. We prove optimality by obtaining asymptotic equivalents for both quantities on the same walk.
+
+\begin{proposition}\label{prop:construction}
+Fix $0<c<1$ and $0\le\gamma\le\frac{1}{2}$. There is a locally finite metabelian group with a symmetric law of full support satisfying $\EE B^2<\infty$,~\eqref{eq:tail},~\eqref{eq:deterministic} with $K=2\sqrt{c\log2}$ and
+\begin{align}
+  \lim_{n\to\infty}\frac{a_n}{\sqrt n(\log\log n)^\gamma}
+                &= 2\sqrt{c\log2},\label{eq:upper}\\
+     \frac{H(X_n)}n\sim H(X_n)-H(X_{n-1})
+                &\sim (c\log2)(\log\log n)^{2\gamma-1}.\label{eq:lower}
+\end{align}
+\end{proposition}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:optimal} from Proposition~\ref{prop:construction}]
+For a prescribed $K>0$ take an integer $m>\frac{K^2}{4\log2}$ and put $c=\frac{K^2}{4m\log2}$. Use the law $\mu^{*m}$, so that the endpoint at time $n$ has the law of $X_{mn}$. The new law retains symmetry and full support. Its one-step information has finite second moment since
+\[
+               -\log\mu^{*m}(X_m)\le\sum_{k=1}^m -\log\mu(\xi_k).
+\]
+Substituting $mn$ into~\eqref{eq:upper} and~\eqref{eq:lower} gives the desired limits since $2\sqrt{mc\log2}=K$. The information and entropy at time $n$ are those of the original walk at time $mn$, so~\eqref{eq:tail} is preserved as well. To transfer~\eqref{eq:deterministic}, the new threshold differs from the original one at $mn$ by a relative $O(\frac{1}{\log n})$ since $m$ is fixed. The proof of~\eqref{eq:cheap} in Section~\ref{sec:lower} allows an increase of this size even at $\theta=1$, and a decrease is handled by any fixed fraction below $\theta$ followed by passage to the limit.
+\end{proof}
+
+\subsection*{Consequences at the endpoint}
+
+The information threshold at $\theta=1$ uses the leading term of the entropy. For laws with both equivalents in Theorem~\ref{thm:optimal}, the exponent at this threshold has upper limit at most one by Proposition~\ref{prop:critical}. When $\gamma=\frac{1}{2}$, an additional logarithmic moment forces this upper limit to be one. Under finite step entropy alone the exponent can converge to zero, or have lower limit zero and upper limit one. When $\gamma<\frac{1}{2}$ both alternatives occur even with finite second moment of the step information. Section~\ref{sec:critical} treats the moment assumption and the perturbations at zero entropy. Section~\ref{sec:clocks} treats the examples at positive entropy. These examples give both convergence and divergence at the boundary of \paperref{constants}{thm:series}.
+
+\subsection*{Interpolating the field degrees}
+
+The single-field construction in \paperref{constants}{thm:sharp} retains information by multiplying successive binary increments by elements of nested finite fields. A field of degree $D$ over $\mathbb F_2$ permits $D$ independent bits. Forbidding steps outside it, of probability $s$ per step, gives an upper bound on $a_n$ of about $D\log2+ns$. At $Ds\sim c(\log\log n)^{2\gamma}$, the best such estimate occurs when the two costs agree. The degrees of proper successive extensions differ by at least a factor of two. Hence optimizing over a single sequence of nested fields leaves gaps between the times with nearly equal costs.
+
+We take products of fields. In each stage of the construction the number $M$ of copies increases slowly with the stage index. Each coordinate acquires $M$ copies, then their degrees double in turn. During the successive doublings the total dimension increases by a factor at most $1+\frac{1}{M}$. We also make the copies in groups, using the order inherited from the previous doublings. Thus consecutive dimensions have ratios tending to one.
+
+A dependence between vectors can be confined to a few coordinates. To keep track of these dependences we prove a simultaneous bound on the rank of every projection. Iterating this bound on a stage gives a covering problem. A set to cover consists of pairs of a time and a coordinate. An interval in time can cover a coordinate at a cost proportional to its degree. Very long intervals can make this inexpensive. We control the resulting losses in two steps. First we estimate mean errors, passing from one stage to the next. Then on a block of length $m$ we estimate the probability of a fixed proportional loss. Using the longest block argument of \papercite{constants}, Proposition~\ref{prop:blocks} relates the lower tail of the information to $a_n$ on any countable group. For our example it gives exactly the lower bound on $a_n$ needed in~\eqref{eq:upper}.

@@ -1,0 +1,22 @@
+\section{Adding the estimates at the critical exponent}\label{sec:critsum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+We take $\zeta=1$, $p>1$ and $A=2^j$ over an arbitrary finite collection of sufficiently large indices with $c(A)>0$. Omit the indices with $N>R^{-K}$, where $R=2^{-j}$ and $N$ is given by \eqref{eq:chooseN}. All choices of the rescaled graph and the sets $X_0,X_1$ are made once for the entire finite collection.
+
+Split the indices into residue classes modulo an integer $J$ to be fixed below. Treat one class at a time in order of decreasing $R$. At each scale we shall form between $c R^{-Q}$ and $C R^{-Q}$ pairs $x\in X_0$, $y\in X_1$ with their centres mutually separated by at least $40R$. For each pair use the preceding construction. Retain its sparse support $Z$ and the corresponding set $U$ in \eqref{eq:charge}.
+
+When passing to a smaller scale $R'$, exclude from the available centres the $40R'$-neighbourhood of every earlier support $Z$. Each support at scale $R$ can be covered by at most $C(\frac{R}{R'})^{1+\epsilon}$ balls of radius $2R'$ by Lemma~\ref{lem:sparselemma}, adjusting constants when needed since $\diam P\asymp R$. The number of pairs at that scale is bounded by $CR^{-Q}$ by packing in $B_i$. Thus the excluded $\mu$-measure at the new scale is at most
+\[
+ C\sum_{R>R'} R^{-Q}(R/R')^{1+\epsilon}(R')^Q
+ \le C\sum_{k\ge1}2^{-kJ(Q-1-\epsilon)} .
+\]
+Choose $J$ so large that this is less than half the lower mass bound for either $X_0$ or $X_1$. Take maximal $40R'$-separated sets in both remaining portions. Each has cardinality at least $c(R')^{-Q}$ by \eqref{eq:ar}, and their cross distances are uniformly bounded below. Pair as many as possible. The same construction at the first scale requires no exclusions.
+
+The sets $U$ so obtained are disjoint within a residue class. At the same scale this follows from their containment in the $10R$-balls. For a previous ball $B(z,s^{\gamma_0})$ in \eqref{eq:charge} and a later centre $w$, we have $d(z,w)>40R'$ and $s^{\gamma_0}\le \frac{d(z,w)}{2}$ by \eqref{eq:exclude}. That ball misses $B(w,10R')$.
+
+Summing the lower bounds on $\nu(U)$ against $\nu(V)\le2$ and adding over the $J$ classes now gives
+\begin{equation}\label{eq:total}
+ \sum R^{1-Q}N^{1-p}\le C .
+\end{equation}
+The constant is independent of the finite list, $L,T$ and the chosen graph. Since $N\le C(1+\log^+(\frac{1}{c(A)}))$ by \eqref{eq:chooseN}, this gives the required bound in \eqref{eq:series} on the retained indices. The omitted indices contribute at most $C\sum_{j\ge2}2^{-j(K(p-1)-(Q-1))}$. The finitely many small initial indices are uniformly bounded as well.
+\end{proof}

@@ -1,0 +1,97 @@
+\section{Individual lengths}\label{sec:individual}
+
+Return to \eqref{eq:order}. If there are no odd returns, $R_{2n}=\frac{G_{2n}^2 f_{2n}}{p_{2n}}$ exactly. Assume in this section that an odd return is possible. Then $p_n\asymp \frac{L(n)}{n}$ at all large times. Indeed, for odd $d$ with $p_d>0$, $p_{2j+1}\ge p_d p_{2j+1-d}$. Put
+\[
+          \Pi=P(-1)=\frac1{1-F(-1)},\qquad
+          \Lambda(n)=\frac{L(n)}{G_n^2}.
+\]
+The value at $-1$ is the radial limit. We have $0<\Pi<G_\infty$ since $F(-1)<F(1)$. The test below allows any positive slowly varying precision $\epsilon(n)\le1$.
+
+\begin{theorem}\label{thm:individual}
+Under these assumptions,
+\begin{equation}\label{eq:test}
+     G_n^2\frac{f_n}{p_n}-R_n=o(\epsilon(n))
+       \quad\Longleftrightarrow\quad
+     p_{2n}-p_{2n+1}=o\left(\frac{\epsilon(n)L(n)}{nG_n^2}\right).
+\end{equation}
+The equivalence also holds with $O$ in place of both occurrences of $o$.
+\end{theorem}
+
+For example under \eqref{eq:flat}, to retain \eqref{eq:constantseries} through order $G_n^{-m}$ with a little-oh remainder, it is necessary and sufficient that
+\[
+                 p_{2n}-p_{2n+1}=o\left(\frac1{n(\log n)^{m+2}}\right).
+\]
+The case $\epsilon=1$ in \eqref{eq:test} is consistent with \paperref{first}{thm:sign}. The broader range of return indices in \paperref{parity}{thm:difference} requires a second difference in general.
+
+\begin{proof}
+For $j$ even write $\Delta p_j=p_j-p_{j+1}$ and $\Delta f_j=f_j-f_{j+1}$. Both are nonnegative and decreasing along the even indices $j\ge2$, by the weights $1-t$ in \eqref{eq:spectral}. Set
+\[
+       S_p(r)=\sum_{\substack{j\ge2\\ j\ \mathrm{even}}}j\Delta p_j r^j,
+       \qquad  S_f(r)=\sum_{\substack{j\ge2\\ j\ \mathrm{even}}}j\Delta f_j r^j .
+\]
+At $r=\exp(-\frac{1}{n})$,
+\begin{equation}\label{eq:compare}
+       S_f(r)=P(-r)^{-2} S_p(r)+O(G_n).
+\end{equation}
+Indeed $-rP'(-r)$ differs from $S_p(r)$ by at most
+$P(r)+(1-r)\sum_{j\ge1} j p_{j+1} r^j=O(G_n)$, by pairing the even and odd powers. The same bound holds for $F$ by $f_j\le p_j$, and $F'=\frac{P'}{P^2}$.
+
+For every positive slowly varying $\eta$, $\Delta p_{2n}=o(\frac{\eta(n)}{n})$ is equivalent to $S_p(r)=o(n\eta(n))$. One direction follows by summation using \eqref{eq:potter}, the other by retaining the even indices from $n$ to $2n$ and using monotonicity. The same holds for $f$ and for big-oh. Since $G_n=o(n\eta(n))$, \eqref{eq:compare} gives equivalence of these estimates for the two sequences.
+
+At even $j$ the exact difference is
+\begin{equation}\label{eq:single}
+    G_j^2\frac{f_j}{p_j}-R_j
+       =\frac{G_j^2}{2p_j}
+                \left(\Delta f_j-\frac{R_j}{G_j^2}\Delta p_j\right).
+\end{equation}
+For the following odd index, first use the common normalization $G_j,R_j$. The analogous difference has the opposite sign and denominator $2p_{j+1}$. Replacing $G_j,R_j$ by $G_{j+1},R_{j+1}$ costs $O(\frac{1}{j})$. In fact $R_j=O(1)$ and $f_{2n}\le \frac{C\Lambda(n)}{n}$ by \eqref{eq:first} and positivity. The proof of \eqref{eq:step} applied to the killed spectral measure gives $|f_j-f_{j+2}|\lesssim\frac{\Lambda(j)}{j^2}$, hence $R_{j+1}-R_j=O(\frac{1}{j})$ by \eqref{eq:step}. Also $\frac{G_{j+1}}{G_j}=1+O(\frac{1}{j})$.
+
+Take $\eta=\epsilon\Lambda$. The right side of \eqref{eq:test} gives the same bound for $\Delta f$ by \eqref{eq:compare}, proving sufficiency. Conversely the left side, summed by \eqref{eq:single} with weights $j r^j$, gives
+\[
+         S_f(r)=\big(G_\infty^{-2}+o(1)\big) S_p(r)+o(n\eta(n)).
+\]
+Here $G_\infty^{-2}=0$ if $G_\infty=\infty$. We used $\frac{R_j}{G_j^2}\to G_\infty^{-2}$ and nonnegativity of $\Delta p_j$, with the finite initial sum absorbed into the last term. As $\Pi^{-2}>G_\infty^{-2}$, comparison with \eqref{eq:compare} gives $S_p(r)=o(n\eta(n))$. Replacing the last error throughout by $O(n\eta(n))$ proves the other assertion.
+\end{proof}
+
+\subsection{An expansion for the alternating part}
+
+The next formula computes the contribution from $-1$ directly when it is appreciable. Put
+\[
+                    \overline\Lambda(n)=\sum_{i>n}\frac{\Lambda(i)}{i}.
+\]
+This tail is finite and slowly varying, and $\Lambda(n)=o(\overline\Lambda(n))$. Indeed the increments of $G$ on even pairs are comparable to $\frac{L(i)}{i}$, so telescoping the reciprocals gives $\overline\Lambda(n)\asymp \frac{1}{G_n}-\frac{1}{G_\infty}$. For the little-oh estimate sum over any fixed number of succeeding dyadic intervals, then use $\overline\Lambda(\lfloor tn\rfloor)-\overline\Lambda(n)=O_t(\Lambda(n))$.
+
+\begin{proposition}\label{prop:alternating}
+At either parity and for every integer $m\ge1$,
+\begin{equation}\label{eq:alternating}
+ f_n-f_{n+1}
+   =\sum_{j=1}^m\frac{(-1)^{j-1}}{\Pi^{j+1}}
+      [z^{n+1}](z-1)(P(z)-\Pi)^j
+         +O_m\left(\frac{\Lambda(n)}n \overline\Lambda(n)^m\right).
+\end{equation}
+The $j$th term is $O_j(\frac{\Lambda(n)\overline\Lambda(n)^{j-1}}{n})$. The first is $\Pi^{-2}(p_n-p_{n+1})$.
+\end{proposition}
+\begin{proof}
+At $z=-1+s$ on the sector of Section~\ref{sec:contour}, put $l=\lfloor\frac{1}{|s|}\rfloor$. Then
+\begin{equation}\label{eq:negative}
+  |P'(z)|\lesssim |s|^{-1}\Lambda(l),\qquad
+                |P(z)-\Pi|\lesssim \overline\Lambda(l).
+\end{equation}
+For the first bound, $P'=F'P^2$ and $P$ is bounded near $-1$. In \eqref{eq:spectral} estimate the derivative of the killed integral by a constant times
+\[
+ 1+\int\frac{\dd\nu(t)}{(1-(1-|s|)|t|)^2}
+     \ \lesssim\ 1+\sum_{j\ge1} j f_{2j}(1-|s|)^{2j-2}
+     \ \lesssim\ l\Lambda(l).
+\]
+In the middle estimate pair adjacent powers of $|t|$. In the last use $f_{2j}\lesssim\frac{\Lambda(j)}{j}$ and \eqref{eq:potter}. Integration along the radial segment from $-1$ gives the second bound of \eqref{eq:negative}, since $\int_0^{|s|}\frac{\Lambda(\lfloor\frac{1}{r}\rfloor)\dd r}{r}\lesssim \overline\Lambda(l)$.
+
+Expand $F=1-\frac{1}{P}$ at $\Pi$. The remainder after degree $m$ is
+\[
+           W(z)=\frac{(-1)^m(P(z)-\Pi)^{m+1}}{\Pi^{m+1}P(z)} .
+\]
+The coefficient of $(z-1)W(z)$ at $n+1$ equals $\frac{[z^n]((z-1)W(z))'}{n+1}$. Near $-1$ the derivative is bounded by
+\[
+        C_m\big(\overline\Lambda(l)^{m+1}+|s|^{-1}\Lambda(l)\overline\Lambda(l)^m\big)
+\]
+by \eqref{eq:negative}. Integrating on the same contour and applying \eqref{eq:potter} gives $O_m(\frac{\Lambda(n)\overline\Lambda(n)^m}{n})$ after division by $n+1$. At $z=1-s$, \eqref{eq:sector} and $|sP'(z)|\lesssim L(l)$ give a derivative of size at most $n^{o(1)}$ on the local contour, because $z-1$ cancels the derivative factor $\frac{1}{s}$. This end contributes $n^{-2+o(1)}$, and the remaining contour is exponentially small. Repeating the derivative bound for $(z-1)(P-\Pi)^j$ proves the asserted order of each term.
+\end{proof}

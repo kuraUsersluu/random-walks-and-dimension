@@ -1,0 +1,23 @@
+\input{../common.tex}
+\title[Entropy bounds from large atoms]{Entropy bounds from large atoms at several times}
+\subjclass[2020]{Primary 60B15. Secondary 60J10, 20F65, 94A17}
+\keywords{Random walks, entropy, concentration, maximal displacement}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+For a finitely supported walk on a countable group, suppose the largest atom at time $n$ has mass at least $\exp(-C u(n))$. We bound the entropy at time $N$ by $\frac{C'N}{k}$, where $k$ is the least positive integer for which the sum of $\exp(-\frac{k u(n)^2}{n})$ over dyadic times satisfying $\frac{n}{u(n)}\le N$ is at most $\frac{1}{2}$. This includes irregular bounds below the square root scale and does not require symmetry. The proof uses a maximal estimate on the segment of the walk before the first exit from a set of controlled size. It gives an entropy moment estimate at each individual scale. We sum the losses of these moments under concatenation of independent blocks. For arbitrary step laws we give a second bound, optimal simultaneously for all positive moments of the endpoint information and all times. A mixture of uniform laws on nested finite subgroups realizes it. In particular the entropy estimate for $u(n)=n^\gamma$, $0<\gamma<\frac{1}{2}$, holds without any moment assumption.
+\end{abstract}
+\maketitle
+\input{results}
+\input{arbitrary}
+\input{scales}
+\input{maximum}
+\input{sum}
+\input{scope}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{PZ}
+Y.~Peres and T.~Zheng, \href{https://arxiv.org/abs/1609.05174v2}{\emph{On groups, slow heat kernel decay yields Liouville property and sharp entropy bounds}}. arXiv:1609.05174v2 (2017).
+\companionrefs
+\end{thebibliography}
+\end{document}

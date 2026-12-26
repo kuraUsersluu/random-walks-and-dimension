@@ -1,0 +1,57 @@
+\section{Sharp bounds for the information moments}\label{sec:limits}
+
+\begin{theorem}\label{thm:moments}
+Suppose~\eqref{eq:regular} holds. At every $x>0$,
+\[
+       \liminf_{n\to\infty}\PP(B_n\le x v_n)\ge e^{-x^{-\kappa}} .
+\]
+For each $0<p<\kappa$,
+\begin{equation}\label{eq:moments}
+         \limsup_{n\to\infty}\frac{\EE B_n^p}{v_n^p}
+                           \le\Gamma(1-p/\kappa).
+\end{equation}
+Both bounds become equalities with limits for the walk $Y$ of Theorem~\ref{thm:model}. The logarithmic cost of its even returns is $b(2n)+O(1)$. In particular, if $b(s)\sim C s^\alpha$ then
+\[
+                 v_n\sim(1-\alpha)C(\alpha C n)^{\alpha/(1-\alpha)}.
+\]
+\end{theorem}
+\begin{proof}
+Use the same $T$ in~\eqref{eq:R} for all $n$. Lemma~\ref{lem:tauber} gives $\frac{R_n}{v_n}\to T^{-\frac{1}{\kappa}}$ almost surely. The limit has distribution function $\exp(-x^{-\kappa})$ for $x>0$. For $p<\kappa$ its $p$th moment is
+\[
+                \int_0^\infty t^{-p/\kappa}e^{-t}\dd t=\Gamma(1-p/\kappa).
+\]
+The moments of $\frac{R_n}{v_n}$ converge as well. Indeed for any $a>\frac{1}{\kappa}$ with $pa<1$, regular variation gives
+\[
+             -\log F(t/2)\le2^a(-\log F(t))
+\]
+for sufficiently small $t$. Iterating from $\frac{1}{n}$ and using monotonicity between dyadic arguments gives $\frac{R_n}{v_n}\le C(1+T^{-a})$ for all large $n$.
+
+By~\eqref{eq:shift} and~\eqref{eq:bits}, $\frac{\widetilde B_n-R_n}{v_n}$ tends to zero in probability and in $p$th absolute moment. For the logarithmic term use the same dominating function and $v_n\to\infty$. This proves both limits for $Y$. Inequality~\eqref{eq:coupling} gives the stated bound for $X$ by continuity of the limiting distribution and the uniform bounds on every positive moment of $(B_n-\widetilde B_n)_+$. For $p<1$ use $(x+y)^p\le x^p+y^p$ and for $p\ge1$ use the triangle inequality. The return statement is~\eqref{eq:return}. Substitution in~\eqref{eq:scale} gives the power formula.
+\end{proof}
+
+\begin{corollary}\label{cor:entropy}
+If $0<\alpha<\frac{1}{2}$ and $b(s)\sim C s^\alpha$, then
+\[
+ \limsup_n\frac{H(X_n)}{n^{\alpha/(1-\alpha)}}
+       \le (1-\alpha) C^{1/(1-\alpha)}\alpha^{\alpha/(1-\alpha)}
+                    \Gamma\left(\frac{1-2\alpha}{1-\alpha}\right).
+\]
+For any $C>0$ the right side is attained as a limit by a symmetric walk of full support on a countable abelian group.
+\end{corollary}
+\begin{proof}
+Take $p=1$ in Theorem~\ref{thm:moments}. We give an explicit law so that existence does not require a prior example with the specified $C$. On the binary group use a mixture of uniform laws on $V_j$ as before. Put
+\begin{equation}\label{eq:example}
+             \lambda(v)=\alpha C\left(\frac{(1-\alpha)C}{v}\right)^\kappa,
+             \qquad
+             \PP(L\le j)=e^{-\lambda(j\log2)}
+                      \quad(j\ge1),\qquad \PP(L=0)=0 .
+\end{equation}
+The levels $L$ are unbounded, giving full support. With $\lambda(0)=+\infty$, summation by parts for their maximum gives
+\[
+       \PP(Y_n=0)=\tfrac12\sum_{j\ge0}
+                       \exp\big(-j\log2-n\lambda(j\log2)\big).
+\]
+The minimum of $v+n\lambda(v)$ is $Cn^\alpha$ at $v=(1-\alpha)Cn^\alpha$, by differentiation. Rounding to a multiple of $\log2$ costs $o(n^\alpha)$. The terms with $j\log2\le 2Cn^\alpha$ number $O(n^\alpha)$ and the rest have sum $O(e^{-2Cn^\alpha})$. Thus the desired equivalent holds. For the maximum of $n$ levels times $\log2$, division by the power formula for $v_n$ gives $T^{-\frac{1}{\kappa}}$ in law up to upward rounding by at most $\frac{\log2}{v_n}$. This follows directly by inverting~\eqref{eq:example}. The argument of Lemma~\ref{lem:model} now gives equality in the entropy bound.
+\end{proof}
+
+The example also works for every $0<\alpha<1$ and every moment in~\eqref{eq:moments}. For $p\ge\kappa$ its $p$th information moment is infinite at each $n$. Indeed $\PP(L>j)$ has order $j^{-\kappa}$, and the negative error in~\eqref{eq:shift} has all moments.

@@ -1,0 +1,58 @@
+\section{The modulus bound}
+
+Let $x\ne y$ and $r=d(x,y)$, and take $\gamma$ to be a geodesic of length $s=r$. Use $n$ from \eqref{eq:top}. If $n<T(7)+10$, then $r$ is bounded in terms of the fixed parameters. For these distances the geodesic gives modulus at least $r^{1-p}$, sufficient for \eqref{eq:mod} after decreasing $c$. For $n\ge T(7)+10$ set
+\[
+ u=n-6,\qquad l_{u-1}=n-7-T(7).
+\]
+Then $12b^u\le 24 b^{-3}r<\frac{r}{2}$. Also $l_{u-1}\ge3$, so the two-level adjustment in Lemma~\ref{lem:follow} is available.
+
+\subsection{Random choices}
+
+Take any $m$ with $1\le m\le u-1$ and $l_m\ge3$. Choose the suffix below $l_m$ uniformly from the open family of Lemma~\ref{lem:tail}. Independently choose a uniform free digit at each index $l_m,\ldots,l_u-1$. Use these same choices for the two endpoints and the whole geodesic. At each $h=m,\ldots,u$ the string below $l_h$ has a uniform distribution on a set of size
+\begin{equation}\label{eq:many}
+ N_h\ge c U_{l_m-1}Z^{l_h-l_m}\ge c U_{l_m-1}Z^{h-m}.
+\end{equation}
+Recall that $Z>b^{p-1}$ is a lower bound on the number of free digits.
+
+From $Z_m(x)$ go up to $Z_u(x)$ by successive applications of Lemma~\ref{lem:slide}, use Lemma~\ref{lem:follow} at $u$, then go down to $Z_m(y)$ by the reversed slides. The resulting walk $\Gamma$ has length at most $Cr$. It lies within distance $12 b^u<\frac{r}{2}$ of the geodesic and hence in $B(x,2r)$.
+
+Let $\rho$ be a nonnegative edge density, with $\|\rho\|_p=(\sum_e\rho(e)^p)^{\frac{1}{p}}$. Write $\ell_\rho$ for length obtained by summing the densities of the edges used. We take each individual piece simple by loop erasure, allowing trivial pieces. At level $h$ the slide in Lemma~\ref{lem:slide} preserves the digits below $l_h$. Conditional on a fixed string of those digits, H\"older's inequality bounds its $\rho$-length by
+\[
+ (20b^h)^{1-1/p}
+ \left(\sum_{\substack{e:\ \text{both endpoints have}\\
+                 \text{the prescribed string}}}\rho(e)^p\right)^{1/p}.
+\]
+The sets of edges in this sum for different strings are disjoint. Averaging over the $N_h$ choices and using H\"older's inequality once more gives a bound
+\[
+ C b^{h(1-1/p)} N_h^{-1/p}\|\rho\|_p .
+\]
+The middle piece from Lemma~\ref{lem:follow} has the same bound with $h=u-1$, since it preserves all digits below $l_{u-1}$ and $r\asymp b^{u-1}$ up to constants depending on $b$. By \eqref{eq:many},
+\begin{align}
+ \EE\,\ell_\rho(\Gamma)
+ &\le C \sum_{h=m}^{u-1} b^{h(1-1/p)} N_h^{-1/p}\|\rho\|_p\notag\\
+ &\le C \left(\frac{b^{m(p-1)}}{U_{l_m-1}}\right)^{1/p}\|\rho\|_p
+       \sum_{i\ge0}\left(\frac{b^{p-1}}{Z}\right)^{i/p}\notag\\
+ &\le C'\left(\frac{b^{m(p-1)}}{U_{l_m-1}}\right)^{1/p}\|\rho\|_p .
+ \label{eq:average}
+\end{align}
+This calculation includes $p=1$. At that endpoint averaging a fixed-string bound takes its ordinary first moment, so the geometric series is $\sum_{i\ge0} Z^{-i}$.
+No disjointness between pieces at different scales is needed.
+
+\subsection{Initial scale and small endpoint balls}
+
+Fix $A\ge3$. Let $m_0$ be the smallest positive integer with $l_{m_0}\ge3$ among levels up to $u-1$. This exists by the bound on $l_{u-1}$. Since $l_1<3$, the preceding level satisfies $l_{m_0-1}\le2$. By \eqref{eq:growth},
+\[
+ 3\le l_{m_0}\le 2+\left(1+\frac{3\kappa}{2}+1\right).
+\]
+
+Choose the largest $m$ among $m_0,\ldots,u-1$ with $10 b^m\le \frac{r}{A}$, if one exists. Then $Z_m(x),Z_m(y)$ are in the required endpoint balls. If there is no such $m$, set $m=m_0$ and attach simple paths from the original centres to the two corresponding random vertices using Lemma~\ref{lem:diam}. The two extra pieces each have length at most $10 b^m$ and $\rho$-length at most $(10 b^m)^{1-\frac{1}{p}}\|\rho\|_p$. Since $U_{l_{m_0}-1}$ is bounded, these costs are absorbed by increasing the constant in \eqref{eq:average}. The extended walk still has length at most $Cr$ and lies in $B(x,2r)$.
+
+In either case $k=n-m\le10+\log_b A$. Indeed if $m=u-1$ then $k=7$. Otherwise $10 b^{m+1}>\frac{r}{A}$ and $b^n\le 2b^3r$, giving $b^k<20 b^4 A$. For $\rho$ admissible on the short simple paths in $\mathcal P_A(x,y)$, the full walk has $\rho$-length at least one because its loop erasure is such a path. From \eqref{eq:average}, \eqref{eq:products} and \eqref{eq:lh} we get
+\begin{align*}
+ \|\rho\|_p^p
+ &\gtrsim U_{l_m-1} b^{-m(p-1)}
+ \asymp b^{m\zeta-\sigma T(k)}\\
+ &= b^{n\zeta} b^{-k\zeta-\sigma T(k)}
+ \gtrsim r^\zeta\Phi(A),
+\end{align*}
+where the last step uses Lemma~\ref{lem:choose}. This proves \eqref{eq:mod}.

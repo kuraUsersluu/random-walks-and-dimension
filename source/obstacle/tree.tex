@@ -1,0 +1,99 @@
+\section{A tree with two sequences of scales}\label{sec:tree}
+
+We construct the walk of Theorem~\ref{thm:tree}. The main ray has exponentially increasing masses. At some scales we attach leaves with a common mean holding time. At other scales we remove an interval of masses from the ray and supply the missing stopping costs by leaves whose mean holding times are much longer. We first verify the stopping curve. The return estimates follow in Section~\ref{sec:returns}.
+
+\subsection{Masses and conductances}
+
+For integer $j\ge0$ put
+\[
+ r_j=(1+j)^\delta,\qquad M_j=\sum_{i=0}^j r_i,\qquad F_j=M_j/r_j.
+\]
+Thus $r_j\asymp L(2^j)$, $M_j\asymp M(2^j)$ and $\log F_j\asymp\log j$ at large $j$. The subscript on $M_j$ denotes a sum, while $M(v)$ in \eqref{eq:LM} is an integral. Fix an integer $b>4+|\delta|$, so $F_j=o(j^b)$. Take a sequence of large integers $N$, all powers of four, with each successor $N'$ at least $2^{2^N}$. Use the two constructions below alternately. Within each construction $t=2^N$.
+
+The root of the main ray is labelled $0$. The ray contains all nonnegative integer labels except for the intervals deleted below. At a retained label $j$ the mass is $D 2^j$. The edge from $j$ to the next retained label has resistance $r_j$, or equivalently conductance $\frac{1}{r_j}$. If $\delta<-1$ add a second ray from $0$ with unit edge resistances and mass $D$ at each positive distance. Its vertices are indexed separately by distance from $0$.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{item:peaks} At a scale for a large return, keep all labels near $N$. Fix a large power of two $R_0$. For every power of two $R_0\le R\le \frac{N}{2}$, attach a leaf at the main label $N-R$. Its mass and the conductance of its edge are
+\begin{equation}\label{eq:peak}
+ m_R=t/R^2,\qquad c_R=1/(r_N R^2).
+\end{equation}
+The mean time to leave this leaf is $t r_N$.
+
+\item\label{item:dips} At a scale for a small return, retain $N$ and $K=N+b\log_2 N$, deleting all labels strictly between them. Thus $2^K=tN^b$. For each $V=t,2t,\ldots,2^{K-1}$ in successive powers of two, attach a leaf with
+\begin{equation}\label{eq:dip}
+ m_V=V/F_N,\qquad c_V=r_N/M_N^2.
+\end{equation}
+Its mean time to leave is $V M_N$. Use distinct consecutive attachment sites starting at the following positions, in increasing order of $V$.
+\[
+ \begin{array}{c|c}
+ \delta>-1 & \text{main label }N/2\\
+ \delta=-1 & \text{main label }\sqrt N\\
+ \delta<-1 & \text{distance }\log_2 N\text{ on the second ray}.
+ \end{array}
+\]
+\end{enumerate}
+
+All these sites exist and are disjoint for sufficiently large first $N$. An edge of conductance $c$ is crossed with probability $\frac{c}{m(x)}$ from $x$, with the remaining probability assigned to holding. Take $D$ fixed and sufficiently large, depending on $\delta,b$. All masses are at least one and all holding probabilities are at least $\frac{1}{2}$. Indeed the incident conductances at a main label grow at most polynomially in that label, those on the second ray are bounded, and both types of leaves have mean holding times tending to infinity. The degree, counting distinct neighbors, is at most three.
+
+\subsection{An upper bound for the stopping cost}
+
+Fix $v$ and use the optimal departure density $u_v$. If a leaf of mass $m$ and conductance $c$ has parent $y$, \eqref{eq:obstacle} gives the exact formulas
+\begin{equation}\label{eq:leaf}
+ u_v(\text{leaf})=(u_v(y)-m/(cv))_+,\qquad
+ m\eta_v(\text{leaf})=\min\{m/v,c u_v(y)\}.
+\end{equation}
+For any edge oriented away from the root, the current $c(u_v(x)-u_v(y))$ to the child $y$ equals the total terminal mass in the descendant subtree. This follows by summing the equation for $u_v$ there, since $u_v$ has finite support. In particular, the current is between zero and one. A site of mass larger than $v$ has zero departure density. For $v\ge2$ and $J=\lfloor\log_2 v\rfloor$ it follows that
+\begin{equation}\label{eq:mainupper}
+ u_v(j)\le\sum_{i=j}^{J}r_i
+\end{equation}
+on the main ray, with an empty sum for $j>J$. Its contribution to $T(v)$ is at most
+\[
+ D\sum_{j=0}^J2^j\sum_{i=j}^Jr_i
+ \lesssim\sum_{i=0}^J2^i r_i\lesssim v L(v).
+\]
+For the last inequality one can use $\frac{r_i}{r_J}\le(1+J-i)^{|\delta|}$.
+
+When $\delta<-1$, $U(v)$ is bounded by the sum of all the main resistances. If $k$ successive sites on the second ray have positive departure density, each absorbs terminal mass $\frac{D}{v}$. The sum of the voltage drops along the first $k$ edges is at least $\frac{D k(k+1)}{2v}$. Thus at most $O(\sqrt v)$ sites there have positive density, and their cost is $O(\sqrt v)$. The terminal mass on the second ray, excluding the leaves and the root, is $O(v^{-\frac{1}{2}})$ since only one more site can receive terminal mass.
+
+For the leaves in \ref{item:peaks}, first suppose $v<t$. A positive density requires $N-R\le J$. Then \eqref{eq:mainupper} gives $u_v(N-R)\lesssim Rr_N$, so by \eqref{eq:leaf} we need $R\gtrsim \frac{t}{v}$. The total cost on these leaves is bounded by
+\[
+ C t r_N\sum_{R\gtrsim t/v}\frac1R\lesssim v r_N,
+\]
+where the sum is over powers of two. Whenever a leaf contributes, $J\ge \frac{N}{2}$, so $r_N\asymp L(v)$. For $v\ge t$ put $k=J-N$. At a parent,
+\[
+ u_v(N-R)\lesssim r_N\big(R+(1+k)^{1+|\delta|}\big).
+\]
+Summing against the masses $\frac{t}{R^2}$ gives an upper bound $C t r_N(1+k)^{1+|\delta|}$.
+
+For the leaves in \ref{item:dips}, if $J\le K$ each parent has $u_v(y)\lesssim M_N$ by \eqref{eq:mainupper} and $M_K\asymp M_N$. Thus a positive density requires $V\lesssim v$, and these leaves contribute at most
+\[
+ C\sum_{V\lesssim v} V M_N/F_N\lesssim v r_N.
+\]
+Here $r_N\asymp L(v)$ whenever any of these leaves contributes. For $J>K$, the sum of the leaf masses is at most $\frac{2^K}{F_N}$, and $U(v)\le M_J\lesssim M_N(1+J-K)^{1+|\delta|}$. Their cost is at most $C2^K r_K(1+J-K)^{1+|\delta|}$.
+
+At a given $J$ at most one scale with final label $N$ in \ref{item:peaks} or $K$ in \ref{item:dips} larger than $J$ can contribute, by the separation of the scales. The bounds for all earlier scales sum to at most
+\[
+ C\sum_{i=0}^J2^i r_i(1+J-i)^{1+|\delta|}\lesssim vL(v).
+\]
+This proves $T(v)\lesssim vL(v)$.
+
+\subsection{A matching lower bound}
+
+We show that a fixed fraction of the initial current crosses each main edge with $2^j$ sufficiently small compared to $v$. First bound the terminal mass on leaves. For a scale in \ref{item:peaks} with $t\le v$, it is at most $\frac{C t}{v R_0^2}$ by \eqref{eq:leaf}. If $t>v$, a nonzero terminal mass requires $J\ge \frac{N}{2}$, so there is at most one such scale. Its terminal mass is at most $C\sum_R \frac{1}{R}\le \frac{C'}{R_0}$ by \eqref{eq:peak} and \eqref{eq:mainupper}.
+
+For a scale in \ref{item:dips} with $J\le K$, the mass stopped at each leaf is at most $C c_V M_N=\frac{C}{F_N}$. For $J>K$, it is at most $\frac{m_V}{v}\le\frac{1}{F_N}$. In total these scales receive at most $C\sum_N\frac{\log N}{F_N}$. Since $F_N\gtrsim N$, by choosing $R_0$ and then the first $N$ large we make the combined terminal mass on all leaves at most $\frac{1}{8}$, uniformly in $v$.
+
+For large $v$ the second ray, when present, receives at most $\frac{1}{8}$ apart from its leaves. Fix $B$ so large that $\frac{2D}{B}\le\frac{1}{4}$. At each retained main label $j$ with $2^j\le \frac{v}{B}$, at most $\frac{2D\,2^j}{v}\le\frac{1}{4}$ can stop on the main ray through $j$. Thus at least $\frac{1}{2}$ crosses its forward edge. In particular
+\begin{equation}\label{eq:current}
+ u_v(j)\ge \frac12\sum_{\substack{i\ge j,\ 2^i\le v/B\\ i\ {\rm retained}}}r_i.
+\end{equation}
+
+For a scale in \ref{item:dips} and $v\ge Bt$, the right side of \eqref{eq:current} is at least $c M_N$ at every main parent in that scale. Indeed, for $\delta>-1$ sum from $\lceil\frac{3N}{4}\rceil$ to $N$, and for $\delta=-1$ from $2\sqrt N$ to $N$. These intervals contain no deleted labels.
+
+For $\delta<-1$ we need the same estimate on the second ray. In this case $M_N\asymp1$ and $U(v)\ge\frac{1}{2}$ by \eqref{eq:current} at the root. At distance $j$ on that ray, the drop from $U(v)$ is at most
+\[
+ C j/\sqrt v+C\sum_N\frac{(\log N)^2}{F_N}.
+\]
+Indeed each unit of terminal mass contributes a drop equal to the number of edges it shares with the path to distance $j$. For terminal mass on the ray itself, use the bound $O(v^{-\frac{1}{2}})$. For the leaves of a given scale, the shared length is $O(\log N)$ and the mass is $O(\frac{\log N}{F_N})$. Choose the first scale large enough that the sum with its constant is at most $\frac{1}{8}$. At the parents in the scale under consideration $j=O(\log N)$, so $v\ge Bt$ makes the first term at most $\frac{1}{8}$ as well. This gives the required lower bound at every parent.
+
+Now enlarge $B$ if needed, keeping the preceding estimates. For a leaf in \ref{item:dips} with $V\le \frac{v}{B}$, its density is at least $\frac{cM_N}{2}$, since the subtraction in \eqref{eq:leaf} is $\frac{V M_N}{v}$. Its contribution to the cost is at least $\frac{c V r_N}{2}$. Take $j=\lfloor\log_2(\frac{v}{B})\rfloor$. If this label is retained, \eqref{eq:current} gives a cost of at least $\frac{D2^j r_j}{2}$ there. Otherwise use the leaf with $V=2^j$ in the corresponding deleted interval. In either case $T(v)\gtrsim vL(v)$.

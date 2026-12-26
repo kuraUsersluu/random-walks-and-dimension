@@ -1,0 +1,83 @@
+\section{The sum of late visits}\label{sec:visits}
+
+In this section take $m=1$ in Lemma~\ref{lem:prefix} and assume $0<h\le\frac{1}{2}$ on $A$. The proof works as stated for $T\ge3$, and for $T=1,2$ the bounds below follow directly from $b_i\le1$ and $\Gamma\le\min(C,\sigma^2)$. Write $S(L,T)=\sum_{i=L}^T b_i$, with $b_i=D^i(o,o)$ as in \eqref{eq:D}. Recall that $b_i$ is nonincreasing through $T$. Put
+\[
+                        \Gamma=W_1[h^2] .
+\]
+We first give an estimate using all sizes of the downward step at once. The weight $h$ in the count of starting positions in \eqref{eq:late} will be paired with a saving of order $h$ on each path that reaches the higher level.
+
+\begin{proposition}\label{prop:sum}
+Assume \eqref{eq:J}--\eqref{eq:good} with $\Gamma>0$. Suppose that a nonnegative vector $U$ satisfies
+\begin{equation}\label{eq:bad}
+     F\one_{\{\mathrm{not\ good}\}}\le U,\qquad
+     \omega+\|U\|_2+T\|(DU-U)_+\|_2\le c_0\Gamma
+\end{equation}
+with sufficiently small $c_0>0$. Then
+\begin{equation}\label{eq:crude}
+ S(L,T)\le\frac{C\sigma S(0,T)}{\Gamma\sqrt L}
+       \quad(1\le L\le T),\qquad
+ S(0,T)\le\frac{C\sigma^2}{\Gamma^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a first crossing at $k$, define the mass with terminal factor $F_1$ by
+\[
+     q_k=W_{k+1}\left[h\one_{\{A,\tau=k\}}\frac{F_1}{F_{1+k}}\right],
+\]
+where the integrand is zero outside the indicated event. The ratio is at most $\exp(-h)$ there. Take $s=\lfloor \frac{L}{3}\rfloor$ for $3\le L\le T$. Lemma~\ref{lem:prefix}, with $u=h\exp(-h)$, gives
+\begin{equation}\label{eq:discount}
+       \sum_{k=1}^s \exp(-\kappa k) q_k
+         \le W_1[h\exp(-h)]+C\omega
+         \le W_1[h]-\Gamma/2+C\omega .
+\end{equation}
+Write $q_k^+$ and $q_k^-$ for the parts of $q_k$ on which $X_{1+k}$ is good and bad, respectively.
+
+\subsection*{Time taken by the early crossings}
+For $1\le t<s$, apply \eqref{eq:late} with $s$ there replaced by $t$ to the events $\{A,\tau=k,\ X_{1+k}\text{ good}\}$ for $t<k\le s$. They are disjoint and satisfy the endpoint condition with $z=\frac{1}{2}$, since $F_{1+k}\ge F_1$. Thus
+\[
+  \sum_{k=t+1}^s q_k^+\le C\sigma/\sqrt t,\qquad
+  \sum_{k=1}^s k q_k^+\le C\sigma\sqrt s .
+\]
+For the second estimate sum the first one and include $t=0$ using \eqref{eq:discount}. Indeed $W_1[h]\le C\sqrt\Gamma$ by Cauchy--Schwarz, and $\Gamma\le\sigma^2$ because $G\ge \frac{F}{2}$ at good endpoints and the logarithmic drop is at least $2h$.
+
+At a bad endpoint $F_1\le F_{1+k}\le U(X_{1+k})$ on the crossing event. Summing path masses with starting weight $F$ and terminal weight $U$ gives
+\begin{equation}\label{eq:badmass}
+        \sum_{k=1}^s q_k^-\le
+        \langle DF,U\rangle+
+           \sum_{k=1}^s\langle D^k F,(DU-U)_+\rangle
+            \le C c_0\Gamma .
+\end{equation}
+To see the first inequality, start with all first steps in $A$ and at each time retain only paths that have yet to cross. Increasing the time by one changes their previous endpoint weight from $U$ to $DU$. Its positive increase is bounded by the corresponding summand, even after dropping the restriction on prefixes. Remove the paths crossing at this time and continue. This is the telescoping argument of \eqref{eq:early} with end weights $F,U$.
+
+\subsection*{Visits after a crossing}
+By the common diagonal of $D^i$,
+\begin{equation}\label{eq:visitidentity}
+    W_1[h] S(L,T)=\sum_{i=L}^T W_{i+1}[h\one_{\{X_{1+i}=X_1\}}].
+\end{equation}
+Indeed fixing the first step leaves a loop at $X_1$ whose total weight without the endpoint factors is $b_i$. For a crossing at $k\le s$ the remaining factor in a return of length $i$ is at most $b_{i-k} F_1$, by \eqref{eq:fundamental}. These crossings contribute at most
+\[
+       \sum_{k=1}^s q_k^+ S(L-k,T)
+                     +C c_0\Gamma S(\lceil L/2\rceil,T).
+\]
+For $k\le s$ we have
+\[
+ S(L-k,T)\le \exp(-\kappa k)S(L,T)+C(k/L)S(0,T).
+\]
+In fact the extra $k$ terms are at most $\frac{S(0,T)}{L-k+1}$ each, and $1-\exp(-\kappa k)\le \frac{k}{T}$. By \eqref{eq:discount} and the estimate for $\sum kq_k^+$, the first sum is bounded by
+\[
+    (W_1[h]-\Gamma/2+C\omega)S(L,T)
+                      +C\sigma S(0,T)/\sqrt L.
+\]
+
+\subsection*{Visits with no early crossing}
+On $C_s$ take the first $k\ge s$ with $X_{1+k}=X_1$. Each return counted in \eqref{eq:visitidentity} on $C_s$ has such a $k\le i$. The events specifying $C_s$ and this first index satisfy \eqref{eq:late} with $z=\frac{1}{2}$ since $X_1$ is good. The remaining loop weights sum to at most $S(0,T)$, with the terminal factor $F_1$ already included in \eqref{eq:late}. Thus the contribution without an early crossing is at most $\frac{C\sigma S(0,T)}{\sqrt L}$.
+
+\subsection*{Summing the estimates}
+Substitute these bounds in \eqref{eq:visitidentity}. For sufficiently small $c_0$ the result is
+\[
+ S(L,T)\le\tfrac14 S(\lceil L/2\rceil,T)
+                       +\frac{C\sigma S(0,T)}{\Gamma\sqrt L}.
+\]
+The second term alone suffices for $L=1,2$, since $\Gamma\le C$ and $\Gamma\le\sigma^2$. Maximizing $\sqrt L\,S(L,T)$ over $1\le L\le T$ proves the first estimate of \eqref{eq:crude}. For $L_0=\lceil \frac{C'\sigma^2}{\Gamma^2}\rceil$ with $C'$ large, the sum from $L_0$ onward, if present, is at most half of $S(0,T)$. All earlier terms are at most $b_0=1$, proving the second estimate.
+\end{proof}

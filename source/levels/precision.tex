@@ -1,0 +1,57 @@
+\section{The size of the correction}\label{sec:precision}
+
+We state the bounds for every positive order of the distribution in~\eqref{eq:b}. This covers both terms in Theorem~\ref{thm:binary}.
+
+\begin{theorem}\label{thm:precision}
+For $r>0$ and $s>0$ we have
+\begin{equation}\label{eq:global}
+                  H_r(w(s))\le\log(1+b_s)+O_r(1).
+\end{equation}
+If $b_s$ varies regularly at infinity with index $0<\alpha<1$, then
+\begin{equation}\label{eq:regular}
+                  H_r(w(s))-\log b_s\longrightarrow-\infty .
+\end{equation}
+If $C>0$, $0<\alpha<1$, $0\le\delta<1$ and
+\begin{equation}\label{eq:accuracy}
+                  b_s=Cs^\alpha+O(s^{\alpha\delta}),
+\end{equation}
+then
+\begin{equation}\label{eq:precise}
+                  H_r(w(s))\le\frac{1+\delta}{2}\log b_s+O(1)
+                                      \qquad(s\to\infty).
+\end{equation}
+Here the constant can depend on $r,\alpha,C,\delta$ and the error bound in~\eqref{eq:accuracy}.
+
+The bounds~\eqref{eq:global} and~\eqref{eq:precise} are attained up to bounded errors along sequences by full support walks, with one example for each choice of the parameters and all $r>0$ simultaneously. The loss in~\eqref{eq:regular} can diverge arbitrarily slowly along a sequence even when $b_s\sim Cs^\alpha$. For $\delta=0$ there are examples attaining~\eqref{eq:precise} up to bounded errors at all large $s$, and others satisfying the same~\eqref{eq:accuracy} with $H_r(w(s))=O_r(1)$ for each fixed $r>0$.
+\end{theorem}
+
+\begin{proof}[Proof of the upper estimates]
+Fix $0<p<\min(1,r)$. R\'enyi entropy decreases with the order, by convexity of the logarithm of the power sum. It suffices to bound $\sum_m w_m(s)^p$. For~\eqref{eq:global} take $cm\le2(1+b_s)$ first. Concavity bounds the sum over this part by the number of terms to the power $1-p$. Beyond it, $w_m(s)\le e^{-\frac{cm}{2}}$ gives a bounded contribution.
+
+For the remaining estimates the index $m$ is concentrated around a smaller interval. For $a\in\R$ and $|\theta|<1$ the exact identity
+\begin{equation}\label{eq:tilt}
+ \log\sum_m w_m(s)^{1+\theta}e^{\theta(cm-a)}
+          =(1+\theta)b_s-b_{(1+\theta)s}-\theta(c+a)
+\end{equation}
+follows from~\eqref{eq:b}. Denote this logarithm by $A$ for the moment. If $0<|\theta|<\frac{1-p}{2}$, the tail in the direction of the sign of $\theta$ satisfies
+\begin{equation}\label{eq:tail}
+ \sum_{\theta(cm-a)\ge|\theta|d}w_m(s)^p
+     \lesssim_p \exp\left(\frac{p(A-|\theta|d)}{1+\theta}\right)
+                    |\theta|^{-(1-p/(1+\theta))}\qquad(d>0).
+\end{equation}
+Indeed write $w_m^p$ as the $\frac{p}{1+\theta}$ power of the tilted summand times $\exp(-\frac{p\theta(cm-a)}{1+\theta})$. Apply H\"older with the conjugate exponents $\frac{1+\theta}{p}$ and $\frac{1+\theta}{1+\theta-p}$ and sum the resulting geometric series.
+
+Under~\eqref{eq:accuracy} put
+\[
+              B=Cs^\alpha,\qquad a=(1-\alpha)B,\qquad
+              v=\frac{1+\delta}{2},\qquad \theta=\pm B^{v-1}.
+\]
+Taylor expansion of $(1+\theta)^\alpha$ gives $A\le C_1 B^\delta$ since the linear terms cancel and $B\theta^2=B^\delta$. Take $d=(C_1+1)B^v$. Then $|\theta|d=(C_1+1)B^\delta$, and~\eqref{eq:tail} bounds each tail by $O(B^{v(1-p)})$. Here $1-v\le v$ and $|\theta|\log B=o(1)$. Between the two tails there are $O(B^v)$ indices. Their $p$th powers also sum to $O(B^{v(1-p)})$ by concavity. This gives~\eqref{eq:precise}.
+
+Finally suppose only $\frac{b_{us}}{b_s}\to u^\alpha$ for each $u>0$. In particular $b_s\to\infty$, by monotonicity and comparison at $u=2$. Take $a=(1-\alpha)b_s$ and $d=\epsilon b_s$ with $\epsilon>0$ fixed. For fixed small $\theta$ the limit of $\frac{A}{b_s}$ is $1+\alpha\theta-(1+\theta)^\alpha=O(\theta^2)$. Take both signs with $|\theta|$ small enough that this limit is less than $\frac{\epsilon|\theta|}{2}$. By~\eqref{eq:tail} the two tails are exponentially small in $b_s$. The remaining interval contains at most $1+\frac{2\epsilon b_s}{c}$ integers. Thus
+\[
+            \limsup_{s\to\infty}(H_p(w(s))-\log b_s)
+                                     \le\log(2\epsilon/c).
+\]
+Let $\epsilon$ decrease to zero.
+\end{proof}

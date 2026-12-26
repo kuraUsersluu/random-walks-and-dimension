@@ -1,0 +1,22 @@
+\section{Prescribing the probability of ever returning}\label{sec:probability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+For $d>2$ take the law of Theorem~\ref{thm:power}. For $d=2$ use Proposition~\ref{prop:critical} with any $a>1$. In either case $1<G<\infty$ and the variable $U$ giving $p_n=\frac{\EE U^n}{n+1}$ has positive mass in every nonempty open subinterval of $(0,1)$.
+
+We change the distribution of $U$ before constructing the steps. For $0<r\le1$ keep this distribution with probability $r$ and use a constant $c\in[0,1)$ otherwise. The resulting variable still has positive mass in every open subinterval. Its product with an independent uniform variable has a strictly convex tail on $(0,1)$, since the original tail is strictly convex and the added tail is convex. Thus Theorem~\ref{thm:moments} and Lemma~\ref{lem:circle} give a single symmetric law of full support with return probabilities
+\[
+                  p_n'=r p_n+(1-r)\frac{c^n}{n+1}.
+\]
+For any $c<t<1$ the bound $\EE U^n\ge t^n\PP(U>t)$ gives $p_n'\sim r p_n$. Hence the spectral dimension stays fixed.
+
+The new Green function is
+\[
+              rG+(1-r)H(c),\qquad
+              H(c)=\sum_{n\ge0}\frac{c^n}{n+1}.
+\]
+Here $H(0)=1$, and $H(c)\uparrow\infty$ as $c\uparrow1$ by monotone convergence. To prescribe $q_*\in(0,1)$ set $G_*=\frac{1}{1-q_*}$. For $G_*\le G$ take $c=0$. For $G_*>G$ take $c$ so close to one that $H(c)>G_*$. In both cases $r=\frac{G_*-H(c)}{G-H(c)}$ lies in $(0,1]$ and gives exactly $G_*$.
+
+At $d=2$ take $0<a\le1$ in Proposition~\ref{prop:critical} for $q_*=1$. Full support gives $q\ge\mu(0)>0$, and $d_s>2$ forces transience by Section~\ref{sec:results}. This completes the range.
+\end{proof}
+
+For $c=0$ the change has a simple expression in the Fourier variable. Multiplying the tail in Section~\ref{sec:quantile} by $r$ replaces its inverse $Q$ by $Q(\frac{u}{r})$ on $[0,r]$ and zero on $(r,1]$. This operation applies to any continuous decreasing convex multiplier with $Q(0)=1$ and $Q(1)=0$. It multiplies every positive-time return probability by $r$.

@@ -1,0 +1,30 @@
+\input{../common.tex}
+\title[Distances on a random walk bridge]{A random walk bridge can be farther from its starting point than the unconditioned walk}
+\subjclass[2020]{Primary 60J10. Secondary 05C81, 60B15}
+\keywords{Simple random walk, bridge, stochastic order, Cayley graph, graph distance}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+For every $\epsilon>0$ there is a finite symmetric generating set of the integers such that simple random walk is within distance two of the origin at time four with probability above $1-\epsilon$, while the corresponding probability for a bridge of length eight is below $\epsilon$. The graph can be bipartite. We classify the bridge lengths, observation times and radii for which the comparison holds on every vertex-transitive graph, and give the corresponding classification on bipartite graphs. The comparison holds at every radius on the full class only at the first step. On bipartite graphs it holds at every radius exactly when at most two steps have elapsed or at most three remain. On a second class of infinite Cayley graphs, a single generating set gives the separation at time $k$ and radius $2\le r<k$ for every even bridge length greater than $k+r$. These results answer the distance comparison in Open Problem~4 of Benjamini, Izkovsky and Kesten.
+\end{abstract}
+\maketitle
+\input{comparison}
+\input{construction}
+\input{abelian}
+\input{uniform}
+\input{neighbors}
+\input{late}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{BIK}
+I.~Benjamini, R.~Izkovsky and H.~Kesten,
+\href{https://doi.org/10.1214/EJP.v12-408}{\emph{On the range of the simple random walk bridge on groups}},
+Electron.\ J.\ Probab.\ \textbf{12} (2007), 591--612.
+\href{https://arxiv.org/abs/math/0605050v1}{arXiv:math/0605050v1}, pp.~7--8.
+\bibitem{Ben}
+I.~Benjamini,
+\emph{Very sharp distance and range transitions for random walk bridges on Ramanujan graphs},
+\href{https://arxiv.org/abs/2609.35213v1}{arXiv:2609.35213v1} (2026).
+\companionrefs
+\end{thebibliography}
+\end{document}

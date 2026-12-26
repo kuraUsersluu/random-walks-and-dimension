@@ -1,0 +1,47 @@
+\section{The proportions at and below the transition}\label{sec:proportions}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:small}]
+Let $\frac{k}{a(n)}\to0$. Under $k-1$ independent draws with probabilities $\frac{w_i}{W_n}$ for $i\le n$, the sum has expectation $O(\frac{kn}{a(n)})=o(n)$ by \eqref{eq:potter}. Choose $\delta_n\downarrow0$ so that the sum is at most $\delta_n n$ with probability tending to one.
+
+For any list $(i_1,\ldots,i_{k-1})$ with sum $l\le\delta_n n$, the deleted entry must have size at least $n-l$, so it is the unique maximum. There are $k$ places to reinsert it. The probability of this remaining list is exactly
+\[
+         \frac{k\sum_{r=0}^{d-1} w_{n+r-l}}{Z_{n,k}}
+                        \prod_{j=1}^{k-1} w_{i_j}.
+\]
+By \eqref{eq:pair} and \eqref{eq:small} this is $(1+o(1))\prod_{j=1}^{k-1}(\frac{w_{i_j}}{W_n})$ uniformly over the indicated lists. They have total probability tending to one under both laws. This proves the total variation assertion and the claims about the largest entry.
+\end{proof}
+
+\subsection{Sampling in proportion to size}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:critical}]
+Suppose $\frac{k}{a(n)}\to\alpha>0$. Select an entry with probability proportional to its length, remove it and repeat on the remaining list. We first find the joint law of the first $l$ selected lengths in units of $n$, with $l$ fixed. For $i_1,\ldots,i_l\ge1$ put $x_j=\frac{i_j}{n}$ and $s_j=x_1+\cdots+x_j$, with $s_0=0$. Work on compact subsets of
+\[
+                  x_1,\ldots,x_l>0,\qquad s_l<1 .
+\]
+For a total $n+r$, the probability of choosing these given positions in the stated order is $\prod_{j=1}^l \frac{x_j}{1+\frac{r}{n}-s_{j-1}}$. The positions can be chosen in $k(k-1)\cdots(k-l+1)$ ways. Replacing every $\frac{r}{n}$ by zero changes the products by a relative $o(1)$ uniformly. Summing over the possible totals shows that the probability of the specified lengths is
+\begin{equation}\label{eq:sizebias}
+     (1+o(1))\, k^l\frac{Z_{n-ns_l,k-l}}{Z_{n,k}}
+                       \prod_{j=1}^l\frac{x_j w_{i_j}}{1-s_{j-1}} .
+\end{equation}
+
+Use \eqref{eq:density} at both lengths. Uniformly on the compact set,
+\[
+ \frac{W_{n-ns_l}-W_n}{\varphi(n)}=\log(1-s_l)+o(1),
+       \qquad
+ \left(\frac{W_{n-ns_l}}{W_n}\right)^{k-l}
+                  =(1-s_l)^\alpha+o(1).
+\]
+Since $\frac{k-l}{a(n-ns_l)}\to\alpha$ uniformly, the ratio of normalizing constants in \eqref{eq:sizebias} is $(1+o(1))W_n^{-l}(1-s_l)^{\alpha-1}$. For each variable $x_j$, grouping $d$ consecutive indices gives the Riemann sum limit
+\[
+        \frac1{\varphi(n)}\sum_i\frac in w_i\,\delta_{i/n}
+                              \longrightarrow \dd x
+\]
+against continuous functions of compact support in $(0,\infty)$. Thus on the open simplex the limiting density is
+\[
+               \alpha^l(1-s_l)^{\alpha-1}
+                         \prod_{j=1}^l\frac1{1-s_{j-1}} .
+\]
+The substitution $v_j=\frac{x_j}{1-s_{j-1}}$ transforms this into $\prod_{j=1}^l\alpha(1-v_j)^{\alpha-1}$ on the unit cube. Its integral is one, so no mass is lost at the boundary and the finite-dimensional distributions converge.
+
+Dividing by the actual total instead of $n$ changes the $\ell^1$ norm by at most $\frac{d-1}{n}$. For fixed $l$ the expected remaining proportion tends to $(\frac{\alpha}{1+\alpha})^l$ by bounded convergence of expectations under weak convergence. Truncation after $l$ coordinates therefore proves convergence in distribution in $\ell^1$, by testing bounded Lipschitz functions and sending $l\to\infty$. Decreasing rearrangement is a contraction on nonnegative $\ell^1$. For finite sequences this follows by swapping any inverted pair in the matching to a sorted sequence, and truncation proves the infinite case. Applying the contraction gives the claimed law.
+\end{proof}

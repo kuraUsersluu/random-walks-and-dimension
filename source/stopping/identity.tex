@@ -1,0 +1,62 @@
+\section{A family of stopping problems}\label{sec:identity}
+
+Start a Markov chain at a vertex $o$. Suppose that a rule may stop at $x$ with total probability at most $a\,m(x)$, where $m$ measures the sizes of the vertices. The rule can depend on the path observed so far and use independent randomization. As $a$ decreases the rule must spread the terminal law over more mass. We relate the mean time needed to do this to the number of returns to the starting point.
+
+Let $P$ be a transition matrix on a countable set $X$, with invariant measure $m$ satisfying $0<m(x)<\infty$ for every $x$. Define
+\[
+ t_o(a)=\inf\{\EE_o T:\ \PP_o(X_T=x)\le a\,m(x)\text{ for every }x\},\qquad a>0 .
+\]
+Here and below the infimum is over almost surely finite randomized stopping times. We allow stopping at time zero and set an empty infimum equal to $+\infty$. Only the marginal law of $X_T$ is constrained. For instance $t_o(a)=0$ for $a\ge\frac{1}{m(o)}$.
+
+\begin{theorem}\label{thm:green}
+If $P$ is reversible with respect to $m$, then
+\begin{equation}\label{eq:green}
+ \frac1{m(o)}\sum_{n\ge0} P^n(o,o)=2\int_0^\infty t_o(a)\dd a .
+\end{equation}
+The identity holds in $[0,\infty]$. Whenever the infimum is finite, an optimal stopping time exists.
+\end{theorem}
+
+For $\tau_o^+=\inf\{n\ge1:X_n=o\}$, count the successive visits starting at time zero. The strong Markov property gives
+\begin{equation}\label{eq:return}
+ \PP_o(\tau_o^+<\infty)
+ =1-\left(2m(o)\int_0^\infty T_o(v)\frac{\dd v}{v^2}\right)^{-1},
+ \qquad T_o(v)=t_o(1/v),
+\end{equation}
+with $\frac{1}{\infty}=0$. In this parametrization the terminal law must occupy a set of mass at least $v$. Recurrence is equivalent to divergence of $\sum_{j\ge0}2^{-j}T_o(2^j)$ by monotonicity. In particular, if $T_o(v)\asymp v(\log v)^\delta$ at infinity, the chain returns almost surely exactly for $\delta\ge-1$. This test uses no distance on the state space. For individual return probabilities the distinction between uniform and single-source estimates is essential. The examples in \paperref{dimensions}{thm:ladder} have one common curve $T_o$ on a fixed graph and measure, yet their spectral dimensions fill a nontrivial interval. We will see in Proposition~\ref{prop:pair} that restricting the chain to pairs of states gives enough curves to recover each transition probability.
+
+\subsection{Killing and general initial laws}
+
+Let $K$ be a substochastic matrix with $mK\le m$. A missing transition sends the chain to a cemetery state where it stays. Write $\xi$ for its first time there. The initial law $\sigma$ on $X$ may have mass at most one, with the remaining mass placed at the cemetery. Put $f=\frac{\sigma}{m}$ and
+\[
+ t_{\sigma,K}(a)=\inf\{\EE_\sigma T:\ T\le\xi,\ 
+      \PP_\sigma(X_T=x)\le a\,m(x)\text{ for every }x\in X\}.
+\]
+Mass at the cemetery is unrestricted. We abbreviate $t_{\sigma,K}$ to $t$ when the law and matrix are fixed, and write $o$ for $\delta_o$ in subscripts. Here $\ip gh=\sum_x g(x)h(x)m(x)$ for real functions with integrable product, or for nonnegative functions with an extended integral.
+
+\begin{theorem}\label{thm:form}
+If $m(x)K(x,y)=m(y)K(y,x)$, then
+\begin{equation}\label{eq:form}
+ \sum_{n\ge0}\ip f{K^n f}=2\int_0^\infty t_{\sigma,K}(a)\dd a.
+\end{equation}
+The same assertions on infinite values and attainment hold as in Theorem~\ref{thm:green}.
+\end{theorem}
+
+Take $K=P$ and $\sigma=\delta_o$ for Theorem~\ref{thm:green}. Taking $K=zP$ for $0<z<1$ kills the chain independently at each step with probability $1-z$. The renewal identity for first returns then gives
+\[
+ \EE_o[z^{\tau_o^+}\one_{\{\tau_o^+<\infty\}}]
+ =1-\left(2m(o)\int_0^\infty t_{o,zP}(a)\dd a\right)^{-1}.
+\]
+Thus varying the killing probability determines the whole first-return law. Killing on leaving a prescribed subset is obtained by restricting both indices of the matrix.
+
+For a single live state with $K(o,o)=b<1$ the minimum equals
+$\frac{(1-a m(o))_+}{1-b}$. Indeed the chance of being killed by the stopping time is $(1-b)\EE_o T$, by counting the steps taken from $o$. Stop immediately with probability $\min\{1,a m(o)\}$ and otherwise wait for killing. Twice the area under this piecewise linear function is $\frac{1}{m(o)(1-b)}$, as required.
+
+\subsection{The proof and earlier stopping problems}
+
+The proof first minimizes the expected departures at each state by filling the available terminal mass as early as possible. In the reversible case the density of departures maximizes a quadratic functional. Its maximum decreases with the density bound $a$ at rate $t(a)$. This gives the integral in Theorem~\ref{thm:form}. For a general transition matrix the forward and reversed chains give two exit formulas. Their difference leads to the current calculation in Section~\ref{sec:currents}.
+
+For prescribed initial and terminal laws on finite chains, Lov\'asz and Winkler \cite[Section~3, (3.2)--(3.4)]{LW} use the balance of expected departures and the existence of a state with zero departures under an optimal rule. Peres and Sousi \cite[Section~3]{PS} describe filling for a stationary target. In our finite stationary setting the target is forced only at $a=1$ when $m$ is a probability. Aldous, Lov\'asz and Winkler \cite[(10), (16)--(18)]{ALW} consider a set of targets defined by total variation and give a Green formula for occupation with a prescribed target. For the centered Green matrix and hitting times see Beveridge \cite[Theorem~1 and Section~3]{Bev}.
+
+The recursion below is also the least-action iteration for a divisible sandpile, in density units. See Levine and Peres \cite[Lemma~3.2]{LP} and Levine, Murugan, Peres and Ugurcan \cite[Proposition~2.5 and Corollary~2.8]{LMPU}. Bou-Rabee, Peres and Sava-Huss \cite[Theorems~3.2 and~3.4]{BPS} express the amount sent out in that model as the value of a running-reward stopping problem. Section~\ref{sec:exits} identifies the corresponding process here and relates one of the exit formulas to the Gittins index representation.
+
+In continuous time Kim and Kim \cite[Problem~1.1, (1.4), Theorems~7.4, 7.6 and~8.3]{KK} study stopping Brownian motion with a density bound on a variable terminal measure. Their hypotheses include compact support conditions and strict time monotonicity of the running cost. We treat constant running cost directly. A random observation grid in Section~\ref{sec:continuous} transfers the formula to symmetric processes, including certain singular initial laws.

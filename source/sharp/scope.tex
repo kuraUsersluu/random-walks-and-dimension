@@ -1,0 +1,13 @@
+\section{Sharpness and the two lower degrees}\label{sec:scope}
+
+For the lazy nearest-neighbor walk on $\Z^D$ the power $\frac{D-3}{2}$ of $s$ in a bound of the form $C n^{-\frac{3}{2}}s^N$ cannot be increased. Indeed the Fourier multiplier is
+\[
+              q(t)=\frac12+\frac1{2D}\sum_{i=1}^D\cos t_i .
+\]
+Taking the constant coefficient of its $n$th power gives
+$a_n=(2\pi)^{-D}\int_{[-\pi,\pi]^D}q(t)^n\dd t$.
+Here $0\le q\le1$ and $1-q(t)\asymp |t|^2$ on the cube. Integrating over $|t|\le \frac{c}{\sqrt n}$ for the lower bound and using $q(t)^n\le e^{-c' n |t|^2}$ for the upper bound gives $a_n\asymp n^{-\frac{D}{2}}$. The same upper estimate with the extra factor $1-q(t)$ gives $a_n-a_{n+1}\lesssim n^{-1-\frac{D}{2}}$. Hence $s\asymp\frac{1}{n}$ and $c_n\asymp n^{-\frac{D}{2}}$. For a general kernel with $ns$ bounded, all three cases of Theorem~\ref{thm:sharp} also give $c_n\lesssim n^{-\frac{D}{2}}$.
+
+For unbounded $ns$ the two contributions in \eqref{eq:finalscale} reflect different ways a retained path can reach a low value. Counting individual positions costs a factor of order $r$ in the reciprocal of the mass guaranteed for a decrease. Taking the sum of the changes across the low portion costs a factor of order $sr^2$ instead. The switch occurs at $r=\frac{1}{s}$, or $R$ comparable to $s^{-\frac{1}{2}}$. In degree six the second term in \eqref{eq:finalscale} is constant in $R$ before the factor $R^{200\theta}$. In degree five it increases up to the switch, and the first term is constant afterwards. Thus taking an arbitrarily small fixed $\theta$ leaves a loss in the uniform estimate in these degrees.
+
+The factor $R^{200\theta}$ covers the separation of the thresholds, the summable losses of mass at the successive radii, and the slack in the capacity estimate. Setting $\theta=0$ would leave the radius unchanged and the early rise estimate would no longer absorb a fixed part of \eqref{eq:visits}. A bound uniform in the radius in place of this factor in \eqref{eq:finalscale} would give $C n^{-\frac{3}{2}}s^{\frac{3}{2}}$ in degree six and $C n^{-\frac{3}{2}}\min\{s(ns)^{\frac{1}{8}},\sqrt s\}$ in degree five. Even that last expression is larger than $C n^{-\frac{3}{2}}s$ for small $s$ and large $ns$. Reaching the lattice power uniformly in degree five by this route would require a further gain before the switch.

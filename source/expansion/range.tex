@@ -1,0 +1,49 @@
+\section{The mean range and the local times}\label{sec:range}
+
+The law in \eqref{eq:lists} also determines the expected number of sites seen a prescribed number of times. Write
+\[
+ L_x=\#\{0\le i<n:X_i=x\},\qquad J=L_o,\qquad
+ N_r=\#\{x:L_x=r\}\quad(r\ge1).
+\]
+
+\begin{theorem}\label{thm:profile}
+For every admissible length,
+\begin{equation}\label{eq:root}
+ \frac r n\EE_n N_r=\PP_n(J=r)\quad(r\ge1),\qquad
+ \EE_n\frac{R_n}n=\EE_n\frac1J .
+\end{equation}
+Under \eqref{eq:rapid}, for every integer $K\ge0$ and real $q\ge0$,
+\begin{equation}\label{eq:profile}
+ \sum_{r\ge1} r^q\left|\frac1n\EE_n N_r
+   -\sum_{k=0}^K d_{n,k}[z^k]\big(C(z)^2(1-C(z))^{r-1}\big)\right|
+   = O_{K,q}(d_{n,K+1}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Count increasing $k$-tuples of times in $\{0,\ldots,n-1\}$ at which the walk occupies the same site, with $1\le k\le n$. Write $j_1,\ldots,j_{k-1}$ for the gaps and $j_k$ for $n$ minus their sum. There are $j_k$ choices of the first time. For each such choice, transitivity gives the probability factors $p_{j_1},\ldots,p_{j_{k-1}}$ for the intervening returns. Summing over the common site combines the two outside segments into the factor $p_{j_k}$ by the Markov property. Therefore
+\begin{align*}
+ \EE_n\sum_x\binom{L_x}k
+   &=\sum_{\substack{j_1+\cdots+j_k=n\\j_i\ge1}}
+          j_k\,\frac{p_{j_1}\cdots p_{j_k}}{p_n}\\
+   &=\frac n k\sum_{\substack{j_1+\cdots+j_k=n\\j_i\ge1}}
+          \frac{p_{j_1}\cdots p_{j_k}}{p_n}
+     =\frac n k\EE_n\binom{J-1}{k-1}.
+\end{align*}
+The middle step uses symmetry of the product in all $k$ gaps. The final sum counts choices of $k-1$ strictly intermediate visits to $o$. Since $k\binom r k=r\binom{r-1}{k-1}$, the two laws in \eqref{eq:root} agree when integrated against each function $r\mapsto\binom{r-1}{k-1}$. These functions form a basis on $\{1,\ldots,n\}$. Summation after division by $r$ yields the second identity.
+
+Let $a,b$ be the two list lengths. Then $J=1+a+b$ except for a return at an exact midpoint, which is counted twice in the lists. By \eqref{eq:middle}, the probability of this exception multiplied by $(1+n)^q$ is $O(d_{n,K+1})$. Also $a+b\le S$. Thus \eqref{eq:lists} yields the same weighted estimate after grouping pairs by $1+a+b=r$. The sum of their coefficient series is
+\[
+ \sum_{1+a+b=r} C(z)^2
+       \left(\sum_{i\ge1}v_i(1-z)^{-i/2}\right)^{a+b}
+   = r C(z)^2(1-C(z))^{r-1}.
+\]
+Divide by $r$ in \eqref{eq:root} to obtain \eqref{eq:profile}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:expansion}]
+The event of a first return at the terminal time is the pair of empty lists. It has bridge probability $\frac{f_n}{p_n}$, so \eqref{eq:lists} gives \eqref{eq:first}. Summing \eqref{eq:profile} over $r$ gives \eqref{eq:range}, since
+\[
+ \sum_{r\ge1} C(z)^2 (1-C(z))^{r-1}=C(z).
+\]
+This sum converges absolutely in each coefficient by \eqref{eq:Smass}, or by $1-C(0)=1-\ell<1$ and the polynomial factors from taking a fixed number of derivatives of a power.
+\end{proof}

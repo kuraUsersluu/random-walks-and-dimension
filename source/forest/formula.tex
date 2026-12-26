@@ -1,0 +1,106 @@
+\section{A capacity test for regular cutoffs}
+The energy of a cutoff controls its average variation over edges. On an inhomogeneous network a small group of edges can carry a large drop at very low cost. We measure the additional cost of regularity by adding edges to the original graph and testing the resulting unconstrained capacities. A convex optimization gives the costs of the added edges. The main geometric point is that the maximizing system can be a forest whose weights obey local estimates in the original graph.
+
+Let $G=(V,E)$ be a connected locally finite simple graph, finite or infinite, with positive finite conductances $c_e$. Throughout, $d$ is the graph distance with each original edge of length one. We use open balls and put
+\[
+ \mu(x)=\sum_{e\ni x}c_e,\qquad \mu(U)=\sum_{x\in U}\mu(x).
+\]
+Fix $1\le p<\infty$, a vertex $z$ and $R\ge1$. Write
+\[
+ A=B(z,R),\qquad D=V\setminus B(z,2R),\qquad \Omega=V\setminus(A\cup D).
+\]
+Assume $D\ne\varnothing$. A cutoff $f:V\to[0,1]$ equals one on $A$ and zero on $D$. Let $\phi:[0,\infty)\to[0,\infty)$ be continuous and strictly increasing, with $\phi(0)=0$, $\phi(R)=1$ and
+\begin{equation}\label{eq:modulus}
+ t\longmapsto\phi(t)/t^\theta\quad\text{nonincreasing on }(0,\infty)
+ \qquad(0<\theta\le1).
+\end{equation}
+The main example is $\phi(t)=(\frac{t}{R})^\theta$. Another is $\phi(t)=(1+\theta\log(\frac{R}{t}))^{-1}$ for $0<t\le R$, extended by $(\frac{t}{R})^\theta$ above $R$. Its logarithmic derivative with respect to $t$ is at most $\frac{\theta}{t}$.
+
+Write
+\[
+ \cE(f)=\sum_{\{x,y\}\in E}c_{\{x,y\}}|f(x)-f(y)|^p,\qquad
+ [f]_\phi=\sup_{x\ne y}\frac{|f(x)-f(y)|}{\phi(d(x,y))}.
+\]
+Each unoriented edge occurs once. For $H\ge1$ let $I_H$ be the minimum energy of a cutoff with $[f]_\phi\le H$. The distance cutoff
+\begin{equation}\label{eq:distance}
+ f_0(x)=(1-d(x,A)/R)_+
+\end{equation}
+has $[f_0]_\phi\le1$, since $\min(1,\frac{t}{R})\le\phi(t)$. The minimum exists by compactness on the finite set $\Omega$.
+
+\subsection{Additional edges}
+
+A finite system $F$ of extra directed edges $e=(x,y)$ has weights $w_e>0$ and lengths $\ell_e=d(x,y)$. The extra edges may be parallel to original edges. We compute all sets and distances in $G$, including after adding $F$.
+We use the ordinary capacity
+\begin{equation}\label{eq:capacity}
+ C(F,w)=\min_{f\ \mathrm{cutoff}}\left\{\cE(f)+
+       \sum_{e=(x,y)\in F} w_e|f(x)-f(y)|^p\right\}.
+\end{equation}
+There is no regularity constraint here. The same results hold for the directed version obtained by replacing the absolute values in the sum over $F$ by positive parts. Write
+\[
+ m(w)=\sum_{e\in F}w_e\phi(\ell_e)^p .
+\]
+For the power modulus this is $R^{-p\theta}\sum_e w_e\ell_e^{p\theta}$. We include the empty forest with moment zero.
+
+\subsection{The class of forests}
+The edges used to attain the maximum will join pairs at which $u(x)-u(y)=H\phi(d(x,y))$ for an optimal cutoff $u$. Such an edge carries the multiplier of this constraint as a current. This explains both the preferred orientation and the pairing inequality below, since changing the pairing leaves the sum of the potential drops unchanged.
+
+Let $\cF$ be the collection of systems with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Both endpoints lie in $B(z,3R)$, $1\le\ell_e\le \frac{R}{8}$, and at least one endpoint lies in $\Omega$. An edge meeting $A$ points out of $A$, and an edge meeting $D$ points into $D$. In either case the boundary endpoint is a nearest point of that set to the other endpoint.
+\item Contract $A$ to one vertex and $D$ to a second vertex. The extra edges then form a forest when directions are forgotten, with parallel edges counted as a cycle of length two. At each vertex all incident extra edges point in or all point out.
+\item For every list of edges $(x_i,y_i)$ in $F$, $1\le i\le m$, and every permutation $\sigma$ of the list indices, we require
+\begin{equation}\label{eq:pairing}
+ \sum_{i=1}^m \phi(d(x_i,y_i))
+ \le \sum_{i=1}^m \phi(d(x_i,y_{\sigma(i)})).
+\end{equation}
+\item At each free vertex,
+\begin{equation}\label{eq:vertex}
+ \sum_{\substack{e\in F\\ e\ni x}}w_e\phi(\ell_e)^{p-1}
+ \le\mu(x)\phi(1)^{p-1} \qquad(x\in\Omega).
+\end{equation}
+\item If $\theta<1$, take $L=\max\{32,\frac{12}{2-2^\theta}\}$, $D_\theta=10L$, and require
+\begin{equation}\label{eq:local}
+ \sum_{\substack{e\in F\\ e\subset B(v,r)}} w_e\phi(\ell_e)^p
+ \le C_{p,\theta}\left(\frac{\phi(r)}r\right)^p\mu(B(v,D_\theta r))
+ \quad(1\le r\le R)
+\end{equation}
+for every vertex $v$. Here $e\subset U$ means that both endpoints are in $U$. Fix any $C_{p,\theta}$ large enough for Proposition~\ref{prop:localwork}.
+\end{enumerate}
+For $\theta=1$ the class uses only (i)--(iv). The last section shows that adding (v) can change the answer even on a path. For $M>0$ write $\cF_M$ for the subclass with $m(w)\le M$.
+
+\begin{theorem}\label{thm:main}
+For every such graph and annulus and every $H_0\ge8$,
+\begin{align}
+ I_{H_0}
+  &=\max_{(F,w)\in\cF}\big(C(F,w)-H_0^p m(w)\big),\label{eq:fixed}\\
+ \min_{H\ge H_0}(I_H+MH^p)
+  &=MH_0^p+\max_{(F,w)\in\cF_M}\big(C(F,w)-H_0^p m(w)\big)
+ \qquad(M>0).\label{eq:penalty}
+\end{align}
+For $\theta<1$ every minimizer $u$ of $I_H$, $H\ge8$, satisfies
+\begin{equation}\label{eq:physical}
+ \sum_{\substack{e=\{x,y\}\in E\\e\subset B(v,r)}}c_e|u(x)-u(y)|^p
+ \le C_{p,\theta} H^p\left(\frac{\phi(r)}r\right)^p\mu(B(v,D_\theta r))
+ \qquad(1\le r\le R).
+\end{equation}
+\end{theorem}
+
+For a fixed cutoff $u$, the least permitted $H$ in the second formula is $\max\{H_0,[u]_\phi\}$. Thus the left side penalizes the actual modulus constant once it exceeds $H_0$. On the right the penalty parameter $M$ bounds the moment of the added weights.
+
+For any added edges and $H\ge1$, inserting the minimizer for $I_H$ in \eqref{eq:capacity} gives
+\begin{equation}\label{eq:easy}
+ C(F,w)\le I_H+H^p m(w).
+\end{equation}
+This proves one direction of both identities, since $H^p m(w)\le H_0^p m(w)+(H^p-H_0^p) M$ in \eqref{eq:penalty}. Thus the maxima are unchanged if one drops any of (i)--(v) while retaining the moment constraint in \eqref{eq:penalty}. To attain the bound with all restrictions, we construct a flow with jumps on the tight pairs of the minimizing function. We decompose it into paths and count the original edges traversed near each ball.
+
+\begin{corollary}\label{cor:criterion}
+Put $\TT(M)=\sup_{(F,w)\in\cF_M} C(F,w)$. Then
+\begin{equation}\label{eq:envelope}
+ \max\{M,\TT(M)\}\le \inf_{H\ge1}(I_H+MH^p)\le 8^pM+\TT(M).
+\end{equation}
+On a family of annuli with a common $p,\theta$ and individual choices of $M,\phi$, the existence of cutoffs with $\cE(f)\le CM$ and $[f]_\phi\le H$ for uniform $C,H$ is equivalent to a uniform bound on $\frac{\TT(M)}{M}$.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{eq:easy} for the lower bound and \eqref{eq:penalty} with $H_0=8$ for the upper bound. Each summand in the minimum is nonnegative.
+\end{proof}

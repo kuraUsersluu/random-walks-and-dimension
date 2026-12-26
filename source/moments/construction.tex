@@ -1,0 +1,87 @@
+\section{Walks with jumps on separated scales}\label{sec:construction}
+
+Both examples use mixtures of walks in boxes. The part of the step law below a size cutoff has mass slightly less than one. Its powers retain this mass raised to the time, which cancels when a bridge is split into two pieces. We choose rare larger steps to ensure transience while keeping their contribution to a particular return probability small.
+
+For $d=1,2$ and integers $N\ge2$ let $q_N$ be the law of the difference of two independent uniform points in $\{0,\ldots,N-1\}^d$. Its Fourier transform is nonnegative. We need the uniform bound
+\begin{equation}\label{eq:box}
+              \sup_x q_N^l(x)\lesssim (N\sqrt l)^{-d}
+                          \qquad (l\ge1).
+\end{equation}
+By independence of the coordinates it suffices to prove this for $d=1$. The Fourier transform on $[-\pi,\pi]$ is
+\[
+         \widehat q_N(t)=
+                \left(\frac{\sin(Nt/2)}{N\sin(t/2)}\right)^2 .
+\]
+On $|t|\le\frac{4}{N}$ this is bounded above by $\exp(-cN^2t^2)$ since $1-\cos(tx)\ge c' t^2x^2$ for $|x|\le N$ there and the second moment is $\frac{N^2-1}{6}$. On $\frac{4}{N}<|t|\le\pi$ use $(\frac{\pi}{N|t|})^2$. The integral of the $l$th power of the first bound is $O(\frac{1}{N\sqrt l})$, and that of the second is at most $\frac{C(\frac{\pi}{4})^{2l}}{N}$. Fourier inversion proves \eqref{eq:box}.
+
+Take increasing integers $N_j\ge2$ and positive probabilities $\delta_j$, $j\ge1$. Assume that
+\begin{equation}\label{eq:levels}
+ \sum_{j\ge1}\delta_j\le1/2,\qquad
+ \delta_{j+1}\le\delta_j/2,\qquad
+ s_j=\delta_j N_j^2,\qquad s_1\ge1,\qquad s_{j+1}\ge2s_j.
+\end{equation}
+Put $\delta_0=1-\sum_{j\ge1}\delta_j$ and define
+\[
+             P=\delta_0\one_{\{0\}}+\sum_{j\ge1}\delta_j q_{N_j},
+       \qquad \lambda_j=\sum_{l=0}^j\delta_l .
+\]
+Each step first chooses an index with probabilities $\delta_l$, then takes the corresponding step, holding if the index is zero. The law is symmetric, irreducible and has a holding probability at least $\frac{1}{2}$.
+
+\begin{lemma}\label{lem:mixture}
+For all $j,n\ge1$,
+\begin{equation}\label{eq:mixture}
+ \frac{c\lambda_j^n}{(n s_j)^{d/2}}
+  \le p_n\le
+       \frac{C\lambda_j^n}{(n s_j)^{d/2}}
+          +\lambda_j^n e^{-n\delta_j}+N_{j+1}^{-d}.
+\end{equation}
+The walk is transient under either of the following respective conditions.
+\begin{align}
+ d=1:\quad &\sum_{j\ge1}(s_j\delta_{j+1})^{-1/2}<\infty,\label{eq:transline}\\
+ d=2:\quad &\sum_{j\ge1}\frac{\log(1/\delta_{j+1})}{s_j}<\infty.\label{eq:transplane}
+\end{align}
+\end{lemma}
+\begin{proof}
+All indices are at most $j$ with probability $\lambda_j^n$. Under this conditioning the steps are independent with nonnegative Fourier transform and second moment bounded by
+\[
+               C\lambda_j^{-1}\sum_{l=1}^j\delta_l N_l^2\le C' s_j.
+\]
+Consequently their characteristic function is at least $1-C''s_j|t|^2$. Integrating its $n$th power on $|t|\le \frac{c}{\sqrt{ns_j}}$ with $c$ sufficiently small proves the lower bound.
+
+Under the same conditioning the number $M$ of indices equal to $j$ is binomial with parameters $n,\frac{\delta_j}{\lambda_j}$. Conditional on $M\ge1$ and the actual indices, the return probability is at most $\frac{C}{N_j^d M^{\frac{d}{2}}}$ by \eqref{eq:box} and the fact that convolution with a probability law cannot increase the largest atom. For a binomial variable of parameters $n,t$ we have
+\[
+ \EE[(1+M)^{-1}]=\int_0^1(1-t+tx)^n\dd x\le\frac1{nt}.
+\]
+Thus $\EE[\one_{\{M\ge1\}}M^{-\frac{d}{2}}]\le C(nt)^{-\frac{d}{2}}$ for $d=1,2$, by Cauchy--Schwarz when $d=1$. Here the integrand is set to zero when $M=0$. It follows that the probability of a return and largest index exactly $j$ is bounded by
+\begin{equation}\label{eq:maxindex}
+                  \frac{C\lambda_j^n}{(n s_j)^{d/2}} .
+\end{equation}
+The probability that every index is below $j$ is at most $\lambda_j^n e^{-n\delta_j}$. If some index is larger than $j$, one of the steps has largest atom at most $N_{j+1}^{-d}$ given the indices. This gives the upper bound in \eqref{eq:mixture}.
+
+To sum the ordinary returns, use \eqref{eq:maxindex} for each possible positive maximum index. Maximum index zero contributes $\delta_0^n$. For $j\ge1$, $\lambda_j^n\le e^{-n\delta_{j+1}}$. Summing $e^{-nt}n^{-\frac{1}{2}}$ over $n\ge1$ gives at most $C t^{-\frac{1}{2}}$ by integration, while the sum with $n^{-1}$ is $-\log(1-e^{-t})\lesssim\log(\frac{1}{t})$ for $0<t\le\frac{1}{2}$. This proves \eqref{eq:transline} and \eqref{eq:transplane} as sufficient conditions.
+\end{proof}
+
+Suppose that along some sequence of indices $j\to\infty$ and lengths $n=n_j\to\infty$ we have
+\begin{equation}\label{eq:errors}
+      (n s_j)^{d/2} e^{-n\delta_j}\to0,\qquad
+      \frac{(n s_j)^{d/2}}{N_{j+1}^d\lambda_j^n}\to0.
+\end{equation}
+Then the two sides of \eqref{eq:mixture} are comparable at time $n$. For $1\le i\le \frac{n}{2}$, the lower bounds at times $i,n-i$ give
+\[
+                       \frac{p_i p_{n-i}}{p_n}
+                              \gtrsim (i s_j)^{-d/2}.
+\]
+In particular
+\begin{equation}\label{eq:split}
+ \sum_{\lceil\sqrt n\rceil\le i\le n/2}\frac{p_i p_{n-i}}{p_n}
+          \gtrsim
+ \begin{cases}
+              \sqrt{n/s_j} & (d=1),\\
+              (\log n)/s_j & (d=2).
+ \end{cases}
+\end{equation}
+If the right side tends to infinity, then $\liminf_n \frac{f_n}{p_n}=0$. Indeed a positive lower limit would give $f_i\ge c p_i$ for all large $i$, contradicting the renewal identity $\sum_{i=1}^n \frac{f_i p_{n-i}}{p_n}=1$. In using \eqref{eq:errors} we will use
+\[
+                    \lambda_j^n\ge \exp(-4n\delta_{j+1}),
+\]
+since $1-\lambda_j\le2\delta_{j+1}$ and $\lambda_j\ge\frac{1}{2}$.

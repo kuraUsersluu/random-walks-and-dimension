@@ -1,0 +1,114 @@
+\section{A lower bound on the universal additive loss}\label{sec:loss}
+
+The constant four in Theorem~\ref{thm:mid} cannot be replaced
+by any number less than
+\[
+                    \gamma+\frac\pi2+\log(2\pi)>3.985 ,
+\]
+where $\gamma$ is Euler's constant. This already holds for bridges of
+length two on $\Z$ with symmetric steps of full support.
+
+\begin{proof}[Proof of the restriction on the constant in Theorem~\ref{thm:mid}]
+Fix $0<z<\frac{1}{2}$ and $\delta>0$. With frequencies $-\frac{1}{2}\le t\le\frac{1}{2}$
+consider the multiplier
+\[
+             (\delta+4\sin^2(\pi t))^{-z/2}.
+\]
+Dividing it by its value at zero gives the Fourier transform of a
+symmetric law on $\Z$. Indeed
+\[
+   (\delta+4\sin^2(\pi t))^{-z/2}
+      =\frac1{\Gamma(z/2)}
+          \int_0^\infty e^{-\delta s}s^{z/2-1}
+                              e^{-2s(1-\cos(2\pi t))}\dd s .
+\]
+The last exponential is the characteristic function of the difference
+of two independent Poisson variables of mean $s$. All Fourier
+coefficients are therefore positive. The normalization does not affect
+the midpoint law or the tilted spectral density at time two.
+
+First let $\delta\downarrow0$. The decreasing quantile of the
+unnormalized multiplier tends to
+\[
+              g_z(u)=(2\sin(\pi u/2))^{-z},\qquad 0<u<1 ,
+\]
+since $2|t|$ is uniform on $(0,1)$. The Fourier coefficients increase
+to those of $(2|\sin(\pi t)|)^{-z}$, denoted by $c_k$.
+Let $N_z=\int_0^1g_z^2=\sum_k c_k^2$ by Parseval. In the limit the
+difference between the proposed lower bound without a loss and the
+actual entropy equals
+\begin{equation}\label{eq:defect}
+ \frac{1}{N_z}
+ \left(\sum_{k\in\Z} c_k^2\log c_k^2
+           -\int_0^1g_z(u)^2\log\big(u^2g_z(u)^2\big)\dd u\right).
+\end{equation}
+Indeed the terms involving $\log N_z$ cancel. Dominated convergence
+holds on the spectral side by integrability of
+$u^{-2z}(1+|\log u|)$. On the spatial side the estimate below gives
+$\sum_{k} c_k^2|\log c_k^2|<\infty$, which dominates the corresponding
+series for all $\delta>0$ outside a fixed finite set by monotonicity
+of $-x\log x$ near zero.
+
+For $\frac{1}{4}\le z<\frac{1}{2}$ and integer $k\ge1$ we have, uniformly,
+\[
+        c_k=a(z) k^{z-1}+O(k^{-1}),
+        \qquad a(z)=\frac{\Gamma(1-z)\sin(\pi z/2)}{\pi}.
+\]
+In fact
+\[
+  c_k=2\int_0^{1/2}(2\sin(\pi t))^{-z}\cos(2\pi k t)\dd t .
+\]
+Replacing the first factor by $(2\pi t)^{-z}$ costs $O(k^{-1})$ by
+integration by parts, since the difference is $O(t^{2-z})$ with
+derivative $O(t^{1-z})$. Extending the new integral to infinity has
+the same cost by one more integration by parts. The change of variable
+$v=2\pi kt$ gives the displayed coefficient from
+$\int_0^\infty v^{-z}\cos v\dd v=\Gamma(1-z)\sin(\frac{\pi z}{2})$.
+For the last identity insert $e^{-\eta v}$, take the real part of
+$\Gamma(1-z)(\eta-i)^{z-1}$, and let $\eta\downarrow0$, using the
+uniform bound $2R^{-z}$ on the damped tail beyond $R$.
+The same calculation holds with constants depending on $z$ at
+every fixed $0<z<\frac{1}{2}$.
+
+Write $\epsilon=1-2z$, $A=\pi^{-2z}$ and $B=2a(z)^2$. As
+$\epsilon\downarrow0$,
+\begin{align*}
+ N_z&=A/\epsilon+O(1),\\
+ \int_0^1g_z^2\log(u^2g_z^2)\dd u
+     &=\frac{A\log A}{\epsilon}
+                      -\frac{A(1+\epsilon)}{\epsilon^2}+O(1),\\
+ \sum_{k\in\Z}c_k^2\log c_k^2
+     &=\frac{B\log(a(z)^2)}{\epsilon}
+                      -\frac{B(1+\epsilon)}{\epsilon^2}+O(1).
+\end{align*}
+For the first two estimates use
+$g_z(u)^2=A u^{-1+\epsilon}(1+O(u^2))$.
+For the last estimate replacing $c_k$ by $a(z)k^{z-1}$ for
+$k\ge1$ contributes an absolutely summable error
+$O(k^{-\frac{3}{2}}(1+\log k))$. Now
+\[
+  \sum_{k\ge1} k^{-1-\epsilon}=\epsilon^{-1}+O(1),\qquad
+  \sum_{k\ge1} k^{-1-\epsilon}\log k=\epsilon^{-2}+O(1)
+\]
+by comparison with the corresponding integrals on $[1,\infty)$.
+The errors are bounded by the total variations of the two integrands,
+which are bounded uniformly in $\epsilon$.
+
+At $\epsilon=0$ we have $A=B=\frac{1}{\pi}$. Thus~\eqref{eq:defect} tends to
+\[
+ -\log2-\left.\frac{\dd}{\dd\epsilon}
+                   \log\frac BA\right|_{\epsilon=0}
+      =-\log2-\frac{\Gamma'(1/2)}{\Gamma(1/2)}
+                   +\frac\pi2+\log\pi
+      =\gamma+\frac\pi2+\log(2\pi).
+\]
+For the last identity, Euler's integral for the gamma function is
+the limit of
+\[
+  \int_0^m t^{x-1}(1-t/m)^m\dd t
+        =\frac{m^x m!}{x(x+1)\cdots(x+m)}
+\]
+by dominated convergence, also after one derivative at $x=\frac{1}{2}$.
+Taking the logarithmic derivative at $\frac{1}{2}$ gives the limit of
+$\log m-2\sum_{j=0}^m(2j+1)^{-1}$, equal to $-\gamma-2\log2$.
+\end{proof}

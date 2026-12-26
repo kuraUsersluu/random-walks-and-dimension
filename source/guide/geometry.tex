@@ -1,0 +1,61 @@
+\section{Volume, time and resistance}\label{sec:geometry}
+
+Let $V(r)$ be the volume of the ball of radius $r$ about $o$, in a specified measure. Let $\Psi(r)$ describe the time to move a distance of order $r$. When the logarithmic limits exist, write
+\[
+          d_f=\lim_{r\to\infty}\frac{\log V(r)}{\log r},
+                    \qquad
+          d_w=\lim_{r\to\infty}\frac{\log\Psi(r)}{\log r}.
+\]
+These are large-scale exponents. For the graph metric on a countable vertex set, the Hausdorff dimension defined by covers of arbitrarily small diameter is zero, since singletons give a countable cover. The volume exponent can be positive and nonintegral on that same set.
+
+\subsection{A heat kernel hypothesis}
+
+Assume that $V$ is nondecreasing with $V(2r)\le C V(r)$ and that $\Psi$ is an increasing homeomorphism of $[1,\infty)$ onto itself. Suppose $1<c\le\frac{\Psi(2r)}{\Psi(r)}\le C$ for all $r\ge1$ and
+\begin{equation}\label{eq:scale}
+              p_{2n}\asymp\frac1{V(\Psi^{-1}(n))}.
+\end{equation}
+For finite $d_f$ and positive finite $d_w$ this gives $d_s=\frac{2d_f}{d_w}$ by taking logarithms. More precisely,
+\begin{equation}\label{eq:test}
+       q=1\quad\Longleftrightarrow\quad
+         \sum_{j\ge0}\frac{\Psi(2^j)}{V(2^j)}=\infty
+         \quad\Longleftrightarrow\quad
+         \int_1^\infty\frac{\Psi(r)}{V(r)}\frac{\dd r}{r}=\infty .
+\end{equation}
+Indeed the time interval $[\Psi(2^j),\Psi(2^{j+1}))$ contains order $\Psi(2^j)$ integers for all large $j$, each with even return probability comparable to $\frac{1}{V(2^j)}$. The integral on $[2^j,2^{j+1}]$ is comparable to the same summand. The proof in Proposition~\ref{prop:criterion} compares the even sum with $G$.
+
+For $V(r)\asymp r^{d_f}$ and $\Psi(r)\asymp r^{d_w}$, recurrence is equivalent to $d_f\le d_w$. In particular a diffusive scale $\Psi(r)\asymp r^2$ gives a volume threshold of two. To see a geometric source of~\eqref{eq:scale}, take simple walk on an infinite connected graph of bounded degree. Use counting volume. Suppose volume doubling holds uniformly and put $\lambda B=B(x,\lambda r)$ for $B=B(x,r)$. Assume that for some fixed $\lambda\ge1$, every such ball with $r\ge1$ and every function $f$ on the vertices satisfy
+\[
+ \sum_{z\in B}|f(z)-f_B|^2\le C\Psi(r)\cE(f;\lambda B),
+       \qquad
+ \inf_{\substack{\phi=1\text{ on }B\\ \phi=0\text{ off }2B}}
+          \cE(\phi)\le C\frac{|B|}{\Psi(r)} .
+\]
+Here $f_B$ is the arithmetic mean, $\lambda\ge1$ is fixed, and the energy sums squared differences once over each edge with both ends in the indicated set. The second energy uses the whole graph. By \paperref{regularity}{thm:kernel} the mean exit time is comparable to $\Psi(r)$ and $p_n+p_{n+1}\asymp \frac{1}{V(\Psi^{-1}(n))}$. For even $n$, reversibility gives $p_{n+1}\le\sqrt{p_n p_{n+2}}\le p_n$. The scale bounds give $V(\Psi^{-1}(2n))\asymp V(\Psi^{-1}(n))$, proving~\eqref{eq:scale}.
+
+\subsection{Three levels of geometric information}
+
+For simple random walk on an infinite regular graph of degree $D\ge3$ with $V(r)\asymp r^Q$ uniformly in the centre, $Q>2$, and the preceding Poincar\'e inequality with $\Psi(r)=r^2$, the range of $q$ is
+\[
+                          \left(\frac1{D-1},1\right).
+\]
+Indeed the radial cutoff decreasing linearly from one to zero on the annulus between $r$ and $2r$ gives the capacity bound. Equations~\eqref{eq:scale}--\eqref{eq:test} imply transience. The regular tree uniquely minimizes $q$ by \paperref{tuning}{thm:classification}, and has exponential growth. Every intermediate value occurs already on one-ended graphs by \paperref{gaussian}{thm:real} with $W(r)=r^{Q-1}$ and the prescribed ball consisting just of $o$.
+
+If the exit scale is measured only at $o$, knowledge of two powers has a different implication. For simple walk on connected infinite bounded-degree graphs with root volume comparable to $r^Q$ and root mean exit time comparable to $r^w$, the feasible region is $Q\ge1$, $2\le w\le Q+1$. Recurrence is forced precisely for $Q\le2$ or $w>Q$, by \paperref{matching}{thm:classification}. For $Q>2$ and $2\le w\le Q$, the examples with opposite recurrence types can even be planar with the same numbers of vertices and the same degree sums on every root sphere.
+
+Even the complete table of ball sizes at every vertex leaves room for different time scales. Fix $Q>2$ and $\frac{1}{D-1}<q_0<1$. By \paperref{spheres}{thm:main}, one family of $D$-regular graphs with identical ball counts realizes every $q\in[q_0,1]$. All have $(d_f,d_w,d_s)=(Q,Q,2)$. The estimates in each graph are uniform in the starting vertex, with constants allowed to depend on the graph.
+\[
+\begin{array}{c|cc}
+             & \text{mean exit time at radius }r & p_{2n} \\ \hline
+ q=1         & \asymp r^Q                       & \asymp n^{-1}\\[2pt]
+ q<1         & \asymp r^Q(1+\log r)^{-2}         & \asymp n^{-1}(1+\log n)^{-2}
+\end{array}
+\]
+In particular, the graphs in this family with $Q=\frac{5}{2}$ have spectral dimension two. The two cubic graphs in Section~\ref{sec:values} have the same volume exponent and spectral dimension $\frac{5}{2}$.
+
+\subsection{An exact geometric quantity}
+
+On an infinite connected locally finite network with symmetric positive edge conductances let $m(x)$ be their sum at $x$ and take transition probabilities proportional to conductances. For a finite connected region containing $o$, wire the exterior to ground and inject one unit of current at $o$. The voltage at $x$ is the expected number of visits to $x$ before exit divided by $m(x)$. Indeed multiplying the killed transition equations by the vertex masses gives the current equations. In particular the voltage at $o$ equals the effective resistance to the exterior. Increasing the regions to exhaust the graph and using monotone convergence gives
+\[
+                    G=m(o)\Reff(o,\infty).
+\]
+Summing the resistances of individual annuli after wiring each boundary gives a lower bound. The individual minimizing currents may enter and leave the common boundary at different vertices. In \paperref{rings}{thm:family} this mismatch adds a cost of order $j^{-b}$ at the $j$th interface for any prescribed real $b$, while the sum of the individual resistances is finite. The resulting return test is $b\le1$ for recurrence, and \paperref{rings}{cor:prob} computes the probability itself.

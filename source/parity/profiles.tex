@@ -1,0 +1,78 @@
+\subsection{The range of the integral formula}
+In the line construction the reflected measure $A\nu$ is dominated by $\nu$. For general chains the odd return condition gives an inequality between moments. We now characterize the extra condition needed for the integral representation itself and give a chain that violates it.
+
+\begin{proposition}\label{prop:profile}
+Assume \eqref{eq:data} and $U(1)=\infty$. Put $\tau=2-\gamma$. The expansion \eqref{eq:profile} holds for some measurable $a:\R\to[0,1]$ if and only if for every $0<x<y<\infty$,
+\begin{equation}\label{eq:domination}
+    \limsup_{N\to\infty}
+      \frac{\nu_-\{t:x\le N(1-t)\le y\}}{h(N)}
+               \le\frac{y^\tau-x^\tau}{\Gamma(\tau+1)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the measure $\nu$ of \eqref{eq:measure}. On every compact subinterval of $(0,\infty)$ the density of the image of $\frac{\nu}{h(N)}$ under $t\mapsto N(1-t)$ tends uniformly to $\frac{v^{\tau-1}}{\Gamma(\tau)}$ by uniform slow variation. In particular the right side of \eqref{eq:domination} is the limit of the corresponding quotient for $\nu$.
+
+Given a measurable $B:[0,1]\to[0,1]$, put $\sigma=\nu_- - B\nu$. For $a(s)=B(1-e^{-s})$ on $s\ge0$, extended by zero elsewhere, the argument of Lemma~\ref{lem:profile} and \eqref{eq:t} give
+\begin{equation}\label{eq:momentsigned}
+  \eqref{eq:profile}\quad\Longleftrightarrow\quad
+                 \int_{[0,1]}t^n\dd\sigma(t)=o(h(n)).
+\end{equation}
+The shift of exponent by two costs $O(\frac{h(n)}{n})$ for both measures, by the moment difference estimate from Section~\ref{sec:necessary}. Conversely every prescribed $a$ is covered by $B(t)=a(-\log(1-t))$ for $t<1$, since values of $a$ on $s<0$ change the integral by $o(1)$.
+
+We will use the equivalent form of the moment condition
+\begin{equation}\label{eq:compact}
+         \int_{[0,1]}\phi(N(1-t))\dd\sigma(t)=o(h(N))
+                 \qquad(\phi\in C_c(0,\infty)).
+\end{equation}
+Indeed the moments of $|\sigma|$ are $O(h(n))$ by domination by $\nu_-+\nu$. Thus for each $R>0$,
+\begin{equation}\label{eq:localmass}
+   |\sigma|\{t:N(1-t)\le R\}\le C h(N/R)
+\end{equation}
+for $\frac{N}{R}$ large, by bounding $t^{\lfloor \frac{N}{R}\rfloor}$ below there. The moment estimates extend from integer to real exponents by monotonicity for each of the two positive measures and the one-step difference estimate. Under the moment condition in \eqref{eq:momentsigned}, give $t^N$ signed mass $\frac{t^N\dd\sigma(t)}{h(N)}$. All moments tend to zero and the total variation stays bounded. Testing on the continuous function $u\mapsto\frac{\phi(-\log u)}{u}$, extended by zero at the endpoints, gives \eqref{eq:compact} with $-N\log t$ in place of $N(1-t)$. The two arguments differ by $o(1)$ uniformly on $N(1-t)\le R$, which suffices by \eqref{eq:localmass} and compact support.
+
+Conversely on every compact interval of $v=N(1-t)$ we have $t^N=e^{-v}+o(1)$ uniformly. Test \eqref{eq:compact} on $e^{-v}$ times a continuous cutoff between zero and one, equal to one on $[\delta,R]$. The part $v<\delta$ costs at most $C h(\frac{N}{\delta})$ by \eqref{eq:localmass}. For $v>R$ use $t^N\le e^{-\frac{R}{2}}t^{\frac{N}{2}}$ to bound the cost by $C e^{-\frac{R}{2}}h(\frac{N}{2})$. Divide by $h(N)$ and let $N\to\infty$, then $\delta\downarrow0$ and $R\to\infty$. This proves the equivalence.
+
+Under \eqref{eq:compact}, test on nonnegative functions majorizing $\one_{[x,y]}$ and use $B\nu\le\nu$. Approximating the indicator from above gives \eqref{eq:domination}. For the converse fix an integer $q\ge1$. In each band $1\le 2^k(1-t)<2$ divide the variable $2^k(1-t)$ into $q$ equal half-open intervals. The resulting cells $D$ satisfy
+\[
+                      \nu_-(D)\le(1+1/q)\nu(D)
+\]
+for all sufficiently large $k$, by \eqref{eq:domination} at the finitely many intervals and the strictly positive limiting masses for $\frac{\nu}{h(2^k)}$. We can therefore choose integers $q=q(k)\to\infty$ sufficiently slowly for this to hold in each band from some index on. In such cells put
+\[
+                      B(t)=\frac{\nu_-(D)}{(1+1/q(k))\nu(D)} .
+\]
+Set $B=0$ elsewhere. For each fixed $\phi$ in \eqref{eq:compact}, only a bounded number of bands meet its support in the variable $N(1-t)$. In these bands $2^k$ is comparable to $N$, so the diameters of the rescaled cells tend uniformly to zero. The combined mass of $\nu_-+\nu$ there is $O_\phi(h(N))$ by the argument for \eqref{eq:localmass}. Replacing $\phi$ by its value at one point per cell thus costs $o(h(N))$. For the resulting sum use $|\sigma(D)|\le\frac{\nu_-(D)}{q(k)}$, which proves \eqref{eq:compact}.
+\end{proof}
+
+\begin{example}\label{ex:atoms}
+For each divergent choice of $\gamma,L$ with $\rho=1$ there is a chain satisfying \eqref{eq:data} that fails \eqref{eq:domination}. The root has countably many branches with two states each. For all integers $j\ge j_0$ put
+\[
+     t_j=1-1/j,\qquad m_j=\nu([t_j,t_{j+1})),\qquad
+     u_j=1-2^{-k}\quad(2^k\le j<2^{k+1}).
+\]
+Use the measure \eqref{eq:measure} and take $j_0$ large. The eigenvalues of
+\[
+              K_j=\frac12
+                \begin{pmatrix}
+                 t_j-u_j&t_j+u_j\\ t_j+u_j&t_j-u_j
+                \end{pmatrix}
+\]
+are $t_j$ and $-u_j$. The matrix is nonnegative since $u_j\le t_j$. Write $v=(I-K_j)^{-1}(1,0)^{\mathsf T}$ within branch $j$, so both entries are positive. As in Lemma~\ref{lem:ray} take internal probabilities $\frac{K_j(i,l)v_l}{v_i}$ and return probability $\frac{1}{v_1}$ from the first state. From the root enter that state with probability
+\[
+            2m_j v_1=m_j\big((1-t_j)^{-1}+(1+u_j)^{-1}\big).
+\]
+These probabilities sum to at most $2\int_{[t_{j_0},1]}(1-t)^{-1}\dd\nu(t)<1$ for large $j_0$. Use the remainder for holding. The masses $2m_jv_i^2$ in this branch and one at the root satisfy detailed balance.
+
+The branch contributes $2m_j K_j^{n-2}(1,1)=m_j(t_j^{n-2}+(-1)^n u_j^{n-2})$ to $f_n$ for $n\ge2$. Its sum over $n$ equals the entry probability, so $F(1)=1$. Also
+\[
+                      d_n^+=\sum_{j\ge j_0}m_j t_j^{n-2}\sim h(n).
+\]
+Indeed in the proof of Lemma~\ref{lem:profile} replace $t=1-\frac{v}{n}$ by the left endpoint $t_j$ of its cell. For fixed $v>0$ we have $n(1-t_j)\to v$, and the replacement only decreases the integrand. Since $d_n^-\le d_n^+$, the divergent case in Section~\ref{sec:recover} applies verbatim through the proof of \eqref{eq:data}, using the positive holding at the root.
+
+All the mass for $2^k\le j<2^{k+1}$ in the reflected measure now lies at $u_j=1-2^{-k}$. Rescaling the interval by $v=2^k(1-t)$ gives, with $\tau=2-\gamma$,
+\[
+      \frac{\nu_-(\{1-2^{-k}\})}{h(2^k)}
+        =\frac{\nu([1-2^{-k},1-2^{-k-1}))}{h(2^k)}
+                 \longrightarrow\frac{1-2^{-\tau}}{\Gamma(\tau+1)} .
+\]
+This violates \eqref{eq:domination} on sufficiently small intervals about one with $N=2^k$. The cluster set still has the form \eqref{eq:interval}. Concentrating mass in this way changes the possible dependence on the scale.
+\end{example}

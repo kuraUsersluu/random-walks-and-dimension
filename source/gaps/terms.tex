@@ -1,0 +1,59 @@
+\section{A uniform formula for the return probabilities}\label{sec:terms}
+
+Use $\sigma=2$ in the bipartite case and $\sigma=1$ in the nonbipartite case. The admissible times are the even times in version (i) and all sufficiently large integer times in version (ii).
+
+\begin{proposition}\label{prop:twoterms}
+Under \eqref{eq:general}, uniformly for $T_j\le v\le 2T_{j+1}+2$,
+\begin{equation}\label{eq:sum}
+                         G_v\sim r_j\sim c\log v .
+\end{equation}
+At admissible times in this interval and uniformly in $0\le q\le1$,
+\begin{equation}\label{eq:two}
+ B_v(q)=(\sigma+\varepsilon_j)\left(
+     \frac{\lambda_j(q)^{v-2}}{M_j H_j^2}
+            +\frac{\lambda_{j+1}(q)^{v-2}}{M_{j+1} H_{j+1}^2}\right),
+     \qquad H_i=q+(1-q)r_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:sum} follows from Lemma~\ref{lem:cumulative} and $\log T_j\sim b_j\sim b_{j+1}$. First restrict paths to the layers strictly below $b=x_{j+2}$. Write $\bar B_v(q)$ for the corresponding weighted return probability. We have
+\begin{equation}\label{eq:kill}
+            0\le B_v(q)-\bar B_v(q)\le \frac{1}{m_b H(b)^2}.
+\end{equation}
+Indeed the probability of reaching $b$ before the first return is $\frac{1}{R(b)}$, by the harmonic function $\frac{R(x)}{R(b)}$ and the initial step to layer one. Summing over excursions before the first successful one gives total weight
+\[
+          \frac{1/R(b)}{1-q(1-1/R(b))}=\frac1{H(b)}
+\]
+for the initial segment through the first hit. For each fixed remaining duration the total weight of the segment from $b$ to zero is at most $\frac{1}{m_b H(b)}$. By reversibility its reversal starts at zero and ends at $b$, with the same interior factors and the extra ratio $\frac{1}{m_b}$. Its prefix through the first hit of $b$ has weight at most $\frac{1}{H(b)}$ after summing, and its continuation has total weight at most one. This proves \eqref{eq:kill}.
+
+For the killed chain take the spectral expansion of
+\[
+     \bar B_v(q)=\big\langle \one_{\{1\}}/D,
+            (D_q P_b D_q)^{v-2}\one_{\{1\}}/D\big\rangle_m .
+\]
+In version (i) multiplication by $(-1)^x$ conjugates the matrix to its negative, so opposite eigenvalues have equal weights and give a factor of two at even times. In version (ii) the matrix is bounded below by $(-1+\delta_D)I$ by Lemma~\ref{lem:negative} and $\|D_q\|\le1$. Thus the two indicated contributions, including their opposites in (i), give the right side of \eqref{eq:two} by Lemma~\ref{lem:weights}. By \eqref{eq:eivals}, $\lambda_{j+1}(q)^{v-2}$ is bounded below uniformly. The error in \eqref{eq:kill} relative to the second term alone is $O(\frac{M_{j+1}}{M_{j+2}})=\varepsilon_j$.
+
+It remains to estimate the other eigenvalues. By Lemma~\ref{lem:eigen} and the preceding spectral bounds, their moduli are at most $1-\frac{1}{L_j}$ with $L_j\ge 2$ and $\frac{L_j}{T_j}=\varepsilon_j$. To keep the correct normalization even for slowly growing gaps, take the even time $v'=2\lfloor \frac{v}{4}\rfloor$. The absolute remainder is bounded by
+\begin{equation}\label{eq:tail}
+     e^{-(v-v')/L_j}\bar B_{v'}(q)
+                    \le e^{-v/(2L_j)} B_{v'}(q).
+\end{equation}
+For $\frac{v}{16}\le n\le v$ we have $M_{j-1}\le n<M_{j+2}$ eventually by \eqref{eq:general}. Hence $G_{\lfloor v\rfloor}-G_{\lceil \frac{v}{16}\rceil}=O(w_j)$ by \eqref{eq:coarse}. Summing the even moments on $[\frac{v'}{2},v']$ gives $p_{v'}+p_{v'+1}\le \frac{C w_j}{v}$. The coefficient comparison preceding \eqref{eq:local} then gives
+\[
+                  B_{v'}(q)\le\frac{C w_j}{v H_j^2}
+\]
+because $G_{\lfloor \frac{v'}{4}\rfloor}\sim r_j$. Relative to the second summand in \eqref{eq:two}, \eqref{eq:tail} is therefore at most
+\[
+          C w_j\exp(A_j-T_j/(2L_j))=\varepsilon_j,
+\]
+since $A_j\le w_j$ and $\frac{T_j}{L_j}$ dominates all powers of $w_j$.
+\end{proof}
+
+Two direct consequences will be used below. First, taking $q=1$ and comparing the two terms at $t$ and $2t$ with the same truncation, we have for $T_j\le t<T_{j+1}$,
+\begin{equation}\label{eq:doubling}
+ \log\frac{p_t}{p_{2t}}
+      =(A_j-v)_+-(A_j-2v)_+ +O(1),\qquad
+ v=t\log\frac{\lambda_{j+1}(1)}{\lambda_j(1)}
+   =\frac{t}{T_j}(1+\varepsilon_j).
+\end{equation}
+Here $z_+=\max(z,0)$, and we used $-t\log\lambda_{j+1}(1)=O(1)$ and $\log(1+e^z)=z_++O(1)$. The right side has maximum $\frac{A_j}{2}+O(1)$, attained by rounding the time for $v=\frac{A_j}{2}$ to the required parity. Second, on the index range of \eqref{eq:two} each of the two terms at $q=0$ gives the corresponding term for $f_t$ with $H_i=r_i$. We will keep all $q$ for the finer scale in \eqref{eq:scaled}.

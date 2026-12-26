@@ -1,0 +1,31 @@
+\section{Cartesian products}\label{sec:products}
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Let $X_1,X_2$ be independent random variables with the spectral laws of $\frac{P_i}{\rho_i}$ at the respective origins. The product kernel is $qP_1\otimes I+(1-q)I\otimes P_2$. Dividing by $q\rho_1+(1-q)\rho_2$ gives the spectral law of $\alpha_1 X_1+\alpha_2 X_2$ at the product origin. The normalization cancels in $b_n$.
+
+For nonnegative integers $m$ define
+\[
+ A_m=\EE(\alpha_1|X_1|+\alpha_2|X_2|)^m,\qquad
+ H_i(m)=\EE|X_i|^m ,
+\]
+with zeroth powers equal to one. Each distribution of $|X_i|$ has support reaching one, so $A_m^{\frac{1}{m}}\to1$. For even $m$,
+\begin{equation}\label{eq:parityfactor}
+ \EE(\alpha_1 X_1+\alpha_2 X_2)^m=(\kappa+o(1))A_m .
+\end{equation}
+If both factors admit odd returns, their spectra are bounded away from $-1$ by \eqref{eq:neg}, also for finite factors by the same proof. When either $X_i$ is negative, both absolute linear combinations in \eqref{eq:parityfactor} are then bounded by a fixed constant less than one. The difference of the expectations is exponentially small. If one factor forbids odd returns, only the even terms in the binomial expansion contribute. In this case the expectation on the left is
+\[
+ \tfrac12 A_m+\tfrac12\EE(\alpha_1|X_1|-\alpha_2|X_2|)^m .
+\]
+The last expectation is at most $\max(\alpha_1,\alpha_2)^m$, proving \eqref{eq:parityfactor}.
+
+Take $K_1,L_1$ independent binomial variables with parameters $2n,\alpha_1$, and put $K_2=2n-K_1$, $L_2=2n-L_1$. The two quantities to compare are
+\[
+ A_{2n}^2=\EE\prod_{i=1}^2 H_i(K_i)H_i(L_i),\qquad
+ A_{4n}=\EE\prod_{i=1}^2 H_i(K_i+L_i).
+\]
+Restrict both expectations to $|K_i-2n\alpha_i|,|L_i-2n\alpha_i|\le2n\eta$ for $i=1,2$. The omitted terms have exponentially small expectations by the binomial tail bound and $H_i\le1$. Thus the restriction changes each quantity by a factor $1+o(1)$.
+
+By log-convexity of $H_i$ the ratio $\frac{H_i(k)H_i(l)}{H_i(k+l)}$ is nonincreasing in each argument. When $k=l=2j$ it equals $b_j^{(i)}$. On the restricted event, inserting $2\lceil(\alpha_i+\eta)n\rceil$ for both arguments gives a lower bound on the ratio, while $2\lfloor(\alpha_i-\eta)n\rfloor$ gives an upper bound. Multiply the bounds over the two factors and average with the weights $\prod_i H_i(K_i+L_i)$. Since \eqref{eq:parityfactor} gives $b_n=\frac{(\kappa+o(1))A_{2n}^2}{A_{4n}}$, this proves the two inequalities.
+
+If $b_n^{(i)}$ varies regularly with index $-\gamma_i$, the ratios $\frac{b_{\lfloor t n\rfloor}^{(i)}}{b_n^{(i)}}$ tend to $t^{-\gamma_i}$ for fixed $t>0$. The same holds with ceilings by monotonicity and continuity in $t$. Divide the two inequalities by $\prod_i b_{\lfloor\alpha_i n\rfloor}^{(i)}$ and let $\eta$ decrease to zero.
+\end{proof}

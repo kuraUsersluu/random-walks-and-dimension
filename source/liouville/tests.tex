@@ -1,0 +1,47 @@
+\section{Return probability and approximate invariance}\label{sec:tests}
+
+Write $T_g v(y)=v(g^{-1}y)$ for left translation on $\ell^2(G)$ and define
+\[
+        P=\sum_g\mu(g)T_g,\qquad
+        \cE(v)=\langle v,(I-P)v\rangle
+                     =\frac12\sum_g\mu(g)\|T_gv-v\|_2^2 .
+\]
+For each fixed $g$, $\|T_gv-v\|_2\lesssim_g\sqrt{\cE(v)}$ by writing $g$ as a finite product of elements of $\supp\mu$ and using the triangle inequality. This bound is uniform over any fixed finite set.
+
+\begin{lemma}\label{lem:test}
+For every $n\ge1$ there is a nonnegative finitely supported unit vector $v$ with
+\[
+       \log|\supp v|\le C(1+R(n)),\qquad
+       \cE(v)\le C(1+R(n))/n .
+\]
+\end{lemma}
+\begin{proof}
+Put $Q=\frac{I+P}{2}$, $u_n=Q^n\one_{\{e\}}$ and $b_n=\|u_n\|_2^2$. In the binomial expansion of $Q^{2n}$, the weights of the even powers of $P$ sum to $\frac{1}{2}$. All their return probabilities are at least $\exp(-R(n))$ since $P$ is a self-adjoint contraction. Hence $b_n\ge\frac{\exp(-R(n))}{2}$. By Cauchy--Schwarz, $b_n^2\le b_{n-1}b_{n+1}$, so $\frac{b_{n+1}}{b_n}\ge b_n^{\frac{1}{n}}$ since $b_0=1$. Positivity of $Q$ as an operator gives
+\[
+      \cE(u_n)\le 2\langle u_n,(I-Q^2)u_n\rangle
+          =2(b_n-b_{n+1})\le 2b_n\log(1/b_n)/n .
+\]
+Set $v_0=(u_n-\frac{b_n}{4})_+$. Its support has size at most $\frac{4}{b_n}$ since $\|u_n\|_1=1$, and
+$\|u_n-v_0\|_2^2\le (\frac{b_n}{4})\|u_n\|_1$. Truncation contracts differences, so $\cE(v_0)\le\cE(u_n)$. Normalize to get $v$.
+\end{proof}
+
+The next estimate uses counting entropy on the group. For a unit vector $v$ let $\nu(y)=|v(y)|^2$. The total variation distance from this probability to its left translate satisfies
+\begin{equation}\label{eq:TV}
+       \|g\nu-\nu\|_{\rm TV}
+       =\tfrac12\sum_y\big||T_gv(y)|^2-|v(y)|^2\big|
+                  \le\|T_gv-v\|_2 .
+\end{equation}
+
+\begin{lemma}\label{lem:cube}
+If $a_1,\ldots,a_l$ are commuting cube independent elements and $\|T_{a_i}v-v\|_2\le \frac{1}{2}$ for each $i$, then
+\[
+                         H(\nu)\ge \tfrac12 l\log2 .
+\]
+\end{lemma}
+\begin{proof}
+Sample $Z$ with law $\nu$ and independent fair bits $\epsilon_i$, independent also of $Z$. Set $Y=a_1^{\epsilon_1}\cdots a_l^{\epsilon_l}Z$. Given all the other bits, the two conditional laws of $Y$ for bit $i$ have total variation distance at most $\frac{1}{2}$ by commutativity and~\eqref{eq:TV}. Their common part has mass at least $\frac{1}{2}$. In a mixture using this common part the bit remains fair on that part. Thus
+\[
+          H(\epsilon_i\mid Y,(\epsilon_j)_{j\ne i})\ge\tfrac12\log2.
+\]
+Sum and use the chain rule. The whole bit string is determined by $Y,Z$ by cube independence, hence $H(\nu)\ge H((\epsilon_i)_i\mid Y)\ge \tfrac12 l\log2$.
+\end{proof}

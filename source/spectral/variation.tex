@@ -1,0 +1,47 @@
+\section{Regular variation of the return cost}\label{sec:variation}
+
+We now assume that
+\begin{equation}\label{eq:regular}
+ b(s)=-\log\langle\delta_o,|P|^s\delta_o\rangle,\qquad
+       \lim_{s\to\infty}\frac{b(cs)}{b(s)}=c^\alpha
+             \quad(c>0),\qquad 0<\alpha<1 .
+\end{equation}
+For symmetric kernels this hypothesis can be checked just on even integers, since monotonicity fills the gaps by squeezing between fixed multiples of the argument. Write
+\[
+                       \kappa=\frac{1-\alpha}{\alpha}.
+\]
+In particular $b(s)\to\infty$ and $\frac{b(s)}{s}\to0$. These follow by comparing successive doublings with powers of exponents just below and above $\alpha$. The same comparison gives $\log s=o(b(s))$.
+
+\begin{lemma}\label{lem:tauber}
+For each $c>0$,
+\begin{equation}\label{eq:inverse}
+      -\log F\left(c\,\frac{\alpha b(s)}s\right)
+                       \sim (1-\alpha)b(s)c^{-1/\kappa}.
+\end{equation}
+In particular $-\log F(t)$ varies regularly at zero with index $-\frac{1}{\kappa}$.
+\end{lemma}
+\begin{proof}
+Let $Z$ have the spectral distribution of $-\log|P|$ at $\delta_o$, allowing $+\infty$ at zero. Its distribution function is $F$ and $\EE e^{-sZ}=e^{-b(s)}$. Under the probability with density $\exp(b(s)-sZ)$, the ratio $\frac{sZ}{b(s)}$ tends to $\alpha$ in probability. For instance for any $\epsilon>0$ and $0<u<1$ the probability of $sZ\ge(\alpha+\epsilon)b(s)$ under this law is at most
+\[
+                \exp\big((1-u(\alpha+\epsilon))b(s)-b((1-u)s)\big).
+\]
+After division of the exponent by $b(s)$ its limit is $1-u(\alpha+\epsilon)-(1-u)^\alpha<0$ for small $u>0$. The lower tail has limiting exponent $1+u(\alpha-\epsilon)-(1+u)^\alpha<0$ in the same units.
+
+Put $t=\frac{\alpha b(s)}{s}$. For every $v>0$ we have $F(t)e^{-vt}\le e^{-b(v)}$. Using $v=s$ gives $-\log F(t)\ge(1-\alpha)b(s)$. For the other direction take $v=ds$ with $d>1$. Choose $\epsilon>0$ so small that $(\alpha+\epsilon)d^{\alpha-1}<\alpha$. With probability tending to one under the tilt at $v$ we have
+\[
+            (\alpha-\epsilon)b(v)\le vZ\le(\alpha+\epsilon)b(v)\le vt .
+\]
+Removing the tilt yields $F(t)\ge(1-o(1))\exp(-(1-\alpha+\epsilon)b(v))$. Let $\epsilon$ decrease to zero and $d$ decrease to one. This proves~\eqref{eq:inverse} for $c=1$.
+
+For general $c$, the ratio of $\frac{\alpha b(ds)}{ds}$ to $t$ tends to $d^{\alpha-1}$. Use fixed $d$ on both sides of $c^{-\frac{1}{1-\alpha}}$ and monotonicity to get~\eqref{eq:inverse}. Finally $t=\frac{\alpha b(s)}{s}$ runs through all sufficiently small positive values by continuity. This proves the last assertion.
+\end{proof}
+
+Use the large solution $s_n$ and the normalization $v_n$ given by
+\begin{equation}\label{eq:scale}
+              \frac{\alpha b(s_n)}{s_n}=\frac1n,\qquad
+                         v_n=(1-\alpha)b(s_n).
+\end{equation}
+These are defined for large $n$. Indeed $b$ is concave by H\"older's inequality, with a nonnegative limit at zero. It is strictly concave on $(0,\infty)$ because equality in H\"older would make $Z$ constant conditional on being finite and violate~\eqref{eq:regular}. Hence $\frac{b(s)}{s}$ decreases strictly. In particular
+\[
+                       -\log F(1/n)\sim v_n.
+\]

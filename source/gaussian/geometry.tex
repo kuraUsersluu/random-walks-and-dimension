@@ -1,0 +1,77 @@
+\section{An auxiliary graph with prescribed volume}\label{sec:Y}
+
+\subsection{Scales and first positions}
+
+For unbounded $W$, put
+\begin{equation}\label{eq:levels}
+ L_i=2^{\min\{k\ge0:W(2^k)\ge2^i\}},\qquad
+ m(r)=\#\{i\ge1:L_i\le r\}.
+\end{equation}
+Each dyadic value occurs at most $J$ times, where one can take $J=1+\lceil\log_2\max\{C_W,W(1)\}\rceil$. Thus
+\[
+ \sum_{j\le i} L_j\le 2J L_i,\qquad
+ 2^{m(r)}\asymp W(r).
+\]
+For the second assertion use $m(r)=\lfloor\log_2 W(2^{\lfloor\log_2 r\rfloor})\rfloor$. We will need the exact sum
+\begin{equation}\label{eq:S}
+ S=\sum_{i\ge1}2^{-i}L_i
+   =1+\int_1^\infty 2^{-m(r)}\dd r
+   =1+\sum_{k\ge0}2^{k-m(2^k)}.
+\end{equation}
+The integral follows by summing $L_i=1+\int_1^\infty\one_{\{r<L_i\}}\dd r$ with weights $2^{-i}$. Hence $S$ is finite exactly when $I(W)$ is finite. When $W$ is bounded we use the equivalent profile $V(r)\asymp r$ and no binary coordinates. In that case set $m(r)=0$ and omit the instructions involving $L_i$ or a bit.
+
+\subsection{Changes along tracks}
+
+Fix an even integer $N\ge4$. A track is labeled by $(j,w)$, where $1\le j\le \frac{N}{2}$ and $w$ is an eventually zero sequence of bits indexed by $i\ge1$. In the case without bits there is just the empty $w$. A column $t\in\Z_{\ge0}$ contains one vertex $(t,j,w)$ per track. The graph $Y$ has all horizontal edges between consecutive columns along each track. It also has edges within a column joining the two labels of each pair specified below. We call each such pairing a switch.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Set
+\[
+ x_1=2,\qquad x_{i+1}=x_i+8L_i .
+\]
+At $x_i$ pair tracks differing just in bit $i$, for each $j$.
+\item Among the indices with the same $L_i$ assign distinct residues $r_i$ modulo $J$ in increasing order starting at zero. Repeat the switch for bit $i$ at all columns
+\[
+ t=8L_i(2u+1)+4>x_i,\qquad
+ u\in\Z_{\ge0},\quad u\equiv r_i \pmod J .
+\]
+\item At $t=8k+6$ for integers $k\ge0$, use the adjacent transpositions of $1,\ldots,\frac{N}{2}$ in cyclic order, one per column of this form. Pair the two specified indices at each $w$ and leave the other tracks unpaired.
+\end{enumerate}
+The three sets of columns are disjoint modulo eight. Distinct repeated schedules in (ii) are disjoint by the unique decomposition of a positive integer into a power of two and an odd factor, followed by the residue rule. Thus any two switch columns are at least two apart. For each $i$ the first switch is at $x_i$, and the repeated ones are spaced $16J L_i$ apart.
+
+\begin{lemma}\label{lem:Y}
+The graph $Y$ has degree at most three, is connected and has one end. It satisfies \eqref{eq:v} and, for $1<p<\infty$,
+\[
+ \sum_{B(y,r)}|f-f_{B(y,r)}|^p
+ \le C_p r^p\!\!\sum_{\substack{\{u,v\}\text{ edge in }Y\\u,v\in B(y,2r)}}|f(u)-f(v)|^p,
+ \qquad r\ge1.
+\]
+Constants depend only on $p,N$ and the profile data. For a fixed $W$ the graphs for all $N$ are quasi-isometric.
+\end{lemma}
+\begin{proof}
+Beyond each column one can change each bit and each finite index, keeping all other coordinates fixed. Since labels differ in finitely many bits, the subgraph on all columns beyond that column is connected. In any initial strip of finite width, each component is finite since only finitely many bits are available there. After deleting a finite set of vertices, take a column beyond it. Every component missing the connected tail is finite. This proves the assertions on connectivity and ends. The degree bound follows from the disjoint positions. Forgetting the finite index and choosing index one as a section give a quasi-isometry to the graph with just the bit switches, since the periodic exchanges allow return to index one at bounded cost for fixed $N$.
+
+For $y=(t,j,w)$ let
+\[
+ J_r=[t-\lceil r\rceil,t+\lceil r\rceil]\cap\Z_{\ge0},\qquad
+ I_r=\{i:\text{a switch for bit }i\text{ occurs in }J_r\}.
+\]
+Let $Q_r$ contain all vertices with column in $J_r$, arbitrary finite index and bits equal to $w$ off $I_r$. For all sufficiently large $r$,
+\begin{equation}\label{eq:rectangle}
+ B_Y(y,r)\subset Q_r\subset B_Y(y,Cr),\qquad
+ |Q_r|=|J_r|(N/2)2^{|I_r|}\asymp r W(r).
+\end{equation}
+The first inclusion follows from the allowed changes. To connect any two vertices in $Q_r$, first change the finite index by adjacent transpositions within $J_r$, possible since each occurs there for large $r$. Move to the left end of $J_r$, sweep once to the right changing each desired bit at a fixed occurrence, then go to the target column. This uses $O_N(r)$ edges.
+
+The initial position $x_i$ is at most $2+16J L_i$ and the gap from it to the next switch of the same bit is at most $16J L_i$. Thus for a fixed small $c>0$, every bit with $L_i\le cr$ occurs in $J_r$. Among $L_i>r$, there are at most a bounded number of first positions in $J_r$ since the successive spacings are $8L_i$. The repeated positions for all such $i$ lie in one translate of the lattice of spacing $8\min\{L_i:L_i>r\}$. They too number at most a constant. Hence $m(cr)\le |I_r|\le m(r)+C$, proving the cardinality estimate. In the case without bits this is immediate. Applying \eqref{eq:rectangle} also at $\frac{r}{C}$ gives the two ball bounds by doubling of $W$.
+
+Sample independent uniform vertices $U,V$ in $Q_r$ and use the paths just described. Conditional on both finite indices and both columns, the bit labels on $I_r$ at a given horizontal step are uniform. During the sweep they contain a deterministic subset of target bits and the remaining starting bits. Each horizontal coordinate is crossed only $O_N(1)$ times. A switch edge can be used only if the label before that switch is one of its two endpoints. Thus the expected traversal count of each edge is at most $C_N2^{-|I_r|}\le \frac{C'_N r}{|Q_r|}$. Telescoping along each path and applying H\"older's inequality give
+\[
+ \begin{aligned}
+ \sum_{B_Y(y,r)} |f-f_{B_Y(y,r)}|^p
+ &\le 2^p |Q_r|\EE |f(U)-f(V)|^p\\
+ &\le C_p r^p\!\!\sum_{\substack{\{u,v\}\text{ edge}\\u,v\in Q_r}}
+                             |f(u)-f(v)|^p .
+ \end{aligned}
+\]
+For the first inequality use the mean on $Q_r$ and Jensen's inequality. At bounded radii the degree bound and paths through the center suffice. The second inclusion of \eqref{eq:rectangle} gives a fixed dilation, which reduces to two by \paperref{regularity}{lem:dilation} since $Y$ is doubling.
+\end{proof}

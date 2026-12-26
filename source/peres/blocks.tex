@@ -1,0 +1,51 @@
+\section{From blocks to one atom}\label{sec:blocks}
+
+Fix $0<\delta\le1$. For dyadic $m\le n$ put
+\[
+                   Q_m=\PP(A_m\le\delta/4),\qquad k=n/m .
+\]
+Split the $n$-step path into $k$ independent blocks of length $m$. Call a block small if its product has $p_m$-probability less than $e^{-\frac{\delta m}{4}}$. The event of no small block has probability $Q_m^k$. Given all blocks except the $i$th, a prescribed endpoint determines the product in block $i$ uniquely. The probability of this endpoint with block $i$ small is therefore at most $e^{-\frac{\delta m}{4}}$. Taking a union over $i$ gives
+\begin{equation}\label{eq:block}
+                      e^{-a_n}\le Q_m^k+k e^{-\delta m/4}.
+\end{equation}
+
+The next estimate allows us to use a different block length for each endpoint time. In this section sums over $n$ and $m$ range over powers of two with nonnegative exponents.
+
+\begin{lemma}\label{lem:group}
+For $1\le T\le N$,
+\begin{equation}\label{eq:bound}
+      \sum_{T\le n\le N} \exp\left(-256\frac{a_n^2}{n\delta}\right)
+                    \lesssim \frac1{\delta T}+\sum_{\sqrt T\le m\le N}Q_m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $n$ and choose the smallest dyadic $m$ such that
+\[
+                   \delta m^2/n\ge16+64\,a_n^2/(n\delta).
+\]
+The two terms on the right ensure that $\delta m$ dominates both the number of blocks and the cost $a_n$. Write
+\[
+           x=\frac{a_n^2}{n\delta},\qquad y=\frac{\delta m^2}{n},
+                   \qquad 16+64x\le y<64+256x .
+\]
+If $m>n$, then $n\delta<16+64x$ by minimality. Hence $e^{-256x}\lesssim\frac{1}{n\delta}$ and the sum of these terms is $O(\frac{1}{\delta T})$.
+
+Suppose $m\le n$. We have $k\le\frac{\delta m}{16}$ and $a_n\le\frac{\delta m}{8}$. If $Q_m\le e^{-\frac{y}{4}}$ then $Q_m^k\le e^{-\frac{\delta m}{4}}$. By~\eqref{eq:block},
+\[
+                 1+\delta m/8\le e^{\delta m/4-a_n}
+                         \le k+1\le 1+\delta m/16 ,
+\]
+a contradiction. Thus
+\[
+                y e^{-256x}\le 2e^{3y/4-256x} Q_m\le2e^{48}Q_m ,
+\]
+using $y\le2e^{\frac{y}{2}}$. For each fixed $m$ we can sum over all $n$ giving this choice of $m$, since
+\[
+                    \sum_{n\le\delta m^2}\frac{n}{\delta m^2}\le2 .
+\]
+Finally $m\ge\sqrt n\ge\sqrt T$, giving~\eqref{eq:bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:information}]
+Use Lemma~\ref{lem:group} with $T=1$ and apply~\eqref{eq:rare}. Increase the absolute constant to dominate both $256$ and the constant on the right.
+\end{proof}

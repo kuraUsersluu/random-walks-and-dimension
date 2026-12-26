@@ -1,0 +1,65 @@
+\section{Finite lamp groups and positive orders}\label{sec:lamps}
+
+\subsection{Self-avoiding walks in a tree of triangles}
+
+Consider the Cayley graph of $C_2*C_3$ for the involution and the two nonidentity elements of $C_3$. The latter edges make disjoint triangles. The involution edges are bridges, and contracting the triangles gives a tree. Indeed a cycle after contraction would give a nonempty alternating reduced word equal to the identity, by moving between distinct bridge endpoints in each triangle.
+
+A self-avoiding walk from $e$ uses at most two consecutive edges in any triangle and visits each triangle in a single interval of times. Thus it alternates between a bridge step and a nonempty segment in a triangle, with either kind allowed first or last. The two series for these choices are $z$ and $2z+2z^2$. For the triangle there are two choices of first step and the second step, if taken, is forced. Hence the number of such walks of length $n$ equals the sphere size $s_n$ in $C_2*C_5$ by \eqref{eq:series}. This is the two-factor case of the formula of Gilch and M\"uller \cite[p.~4, (4)]{GM} for self-avoiding walks on a free product of graphs.
+
+We need one further fact. A self-avoiding walk from $e$ is determined by its set of visited vertices and its endpoint. The two endpoint triangles determine the route in the contracted tree. This fixes the entry and exit vertices in each triangle, including the initial and final vertices. The visited set decides between the direct edge and the two steps through the third vertex.
+
+Fix an integer time bound $T\ge1$. We can keep these two facts through time $T$ on a finite quotient $K$ of $C_2*C_3$. On the word ball of radius $2T+1$ let each cyclic generator act by right multiplication on every whole orbit of its factor contained in the ball, fixing points of incomplete orbits. Use the group $K$ of these permutations, acting on the right. The permutations satisfy the two defining relations. A word of length at most $2T$ acts at $e$ by its actual successive products, since each orbit needed there is contained in the ball. Thus no nonidentity element of length at most $2T$ maps to the identity. Any two words of length at most $T$ have equal images exactly when they represent the same element of the free product. Lifting their steps proves both facts for walks in $K$ up to time $T$. Write $S_K$ for the images of the three generators in $K$.
+
+\begin{example}\label{ex:cube}
+For $T=6$ a group of order 24 suffices. Take $K=C_2^3\rtimes C_3$, with $C_3$ rotating the three coordinates. From $(v,i)$ the generators either move to $(v,i\pm1)$ or flip bit $i$ of $v$. The three points over each cube vertex form a triangle.
+
+A self-avoiding walk of length at most six makes at most three flips, with consecutive flips in different coordinates. Conversely every alternating choice of flips and self-avoiding triangle segments of length one or two is self-avoiding up to this time. Indeed the projected path of flips has no immediate reversal, and the cube has no triangles. Its order is determined by the visited cube vertices and the two endpoints. With four visited vertices, the only possible ambiguity would interchange the two middle vertices, forcing a triangle with the first vertex. The entry and exit points in each visited triangle are now fixed, so its segment is determined by the visited set as before. This proves both properties needed for the three times $2,4,6$.
+\end{example}
+
+\subsection{The step distribution}
+
+Use one lamp at every vertex of $K$, with values in $C_M$ for an integer $M\ge2$. The finite group
+\[
+ F=C_M^K\rtimes K,\qquad
+ (f,x)(g,y)=(f+g(x^{-1}\,\cdot\,),xy)
+\]
+records the lamp configuration and the current position. A generator in $F$ is any of the $3M^2$ elements
+\[
+ (a\one_{\{e\}}+b\one_{\{s\}},s),
+ \qquad s\in S_K,\quad a,b\in C_M .
+\]
+Right multiplication adds $a$ to the lamp at the current vertex, moves by $s$, and adds $b$ to the new lamp. The inverse uses $s^{-1}$ and increments $-b,-a$. Taking both increments zero gives all position moves, and using a single nonzero increment followed by the inverse position move gives arbitrary changes of one lamp. Thus these elements form a symmetric generating set.
+
+On $\Gamma\times F$ take the union of this set in the second factor and any finite symmetric generating set of $\Gamma$ omitting its identity in the first factor. Let $d$ be the size of the latter set. Take the walk which holds with probability $\alpha=0$ or $\frac{1}{2}$ and otherwise chooses uniformly from the union. The probability of each prescribed direction in $K$ is
+\[
+ c_M=\frac{(1-\alpha)M^2}{3M^2+d}.
+\]
+Given that direction, the two increments are independent and uniform. In particular, conditionally on a history recording the directions, the steps in $\Gamma$ and the holds, the lamps touched by the moves in $K$ are independent and uniform. Indeed each touched lamp receives at least one uniform increment, and distinct lamps use disjoint sets of increments. The other lamps stay zero. Golubeva, Pan and Tamuz \cite[pp.~20--21, proof of Theorem~3.5]{GPT} use the visited range to estimate asymptotic R\'enyi entropies for the switch-walk-switch walk on $C_2\wr\Z$. Here the time is fixed and the size of the lamp group increases.
+
+\begin{lemma}\label{lem:estimate}
+For $1\le n\le T$ and $0\le p<1$,
+\begin{equation}\label{eq:estimate}
+ s_n(1-1/M)^{n+1}
+ \ \le\ \frac{Z_p(P^n)}{c_M^{np}M^{(n+1)(1-p)}}
+ \ \le\ s_n+(6+2d)^n M^{-(1-p)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The only histories touching $n+1$ lamps take $n$ consecutive steps in $K$ and visit distinct vertices. There are $s_n$ such histories, each of probability $c_M^n$. On each keep the $(M-1)^{n+1}$ lamp assignments with all touched lamps nonzero. The position at time $n$ in $K$ and the nonzero set then identify the history by the triangle argument. These sets of outcomes are disjoint, and each outcome has probability at least $\frac{c_M^n}{M^{n+1}}$. This proves the lower bound.
+
+For the upper bound add the contributions of the individual histories using $(u+v)^p\le u^p+v^p$ for $0<p<1$. At $p=0$ use the union bound for support sizes. A history of positive probability $w$ touching $j$ lamps contributes $w^p M^{j(1-p)}$ before normalization. The $s_n$ histories with $j=n+1$ therefore contribute exactly $s_n$ after normalization. Every other history has $j\le n$, so its normalized contribution is at most $(\frac{w}{c_M^n})^p M^{-(1-p)}$. The sum of the factors $(\frac{w}{c_M^n})^p$ over all histories is at most
+\[
+ \left(3+d M^{-2p}+(3+d)\right)^n\le(6+2d)^n.
+\]
+Indeed a step in $\Gamma$ has probability $\frac{c_M}{M^2}$, and a hold, when allowed, has probability at most $(3+d)c_M$. This proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+Let $T$ cover the times in the finite collection and include time six. The middle quantity of \eqref{eq:estimate} converges to $s_n$ uniformly for $0\le p\le p_0$ and the two choices of $\alpha$. The logarithm of the denominator,
+\[
+ np\log c_M+(n+1)(1-p)\log M,
+\]
+is affine in $n$. Thus its second differences vanish. The factor $\frac{1}{1-p}$ is positive, so all the required strict signs hold for sufficiently large $M$.
+
+For \eqref{eq:three} alone it suffices to take $T=6$ and $M^{1-p_0}\ge100(6+2d)^4$. Indeed the product of the normalized quantities at times two and six is at least $336(1-\frac{1}{M})^{10}$, and the square at time four is at most $(18+\frac{1}{100})^2$. The first bound exceeds the second since $M\ge1000$. Example~\ref{ex:cube} gives a choice of $F$ of order $24M^{24}$. It is solvable, being an extension of a solvable group by an abelian one.
+\end{proof}

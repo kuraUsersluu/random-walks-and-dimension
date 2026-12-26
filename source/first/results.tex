@@ -1,0 +1,122 @@
+\section{The local ratio and the bridge}
+
+Consider a renewal process starting at zero. Its successive gaps are independent with the same law
+\[
+ \PP(T=i)=f_i\quad(i\ge1),\qquad
+ q=\sum_{i\ge1} f_i\le1,\qquad \PP(T=\infty)=1-q .
+\]
+An infinite gap terminates the process. Write $p_n$ for the probability of a renewal at $n$, with $p_0=1$, $f_0=0$, and set
+\[
+ G_n=\sum_{j=0}^n p_j,\qquad s_n=\PP(T>n).
+\]
+At a state $o$ of a Markov chain started there, $p_n=\PP_o(X_n=o)$ and $T$ is the time of the first return. For a bridge of length $n$, the conditional probability of no intermediate visit is $\frac{f_n}{p_n}$. We recover its leading term from the expected number of visits, allowing for periodicity by averaging over a fixed number of possible lengths.
+
+Fix an integer $b\ge1$. Choose the length uniformly in $\{n,\ldots,n+b-1\}$ independently of the process, then condition on a renewal at that length. Let $N_n$ count the renewals on this bridge, including zero and the chosen endpoint. Write
+\[
+  u_n=\sum_{r=0}^{b-1}p_{n+r},\quad
+  v_n=\sum_{r=0}^{b-1}f_{n+r},\quad
+  D_n=\sum_{r=0}^{b-1}(p*p)_{n+r},
+  \qquad (p*p)_k=\sum_{i=0}^k p_i p_{k-i}.
+\]
+Conditioning weights the lengths in proportion to $p_{n+r}$. For $n\ge1$ and $u_n>0$, marking one visit gives
+\begin{equation}\label{eq:ratios}
+ R_n:=G_n^2\,\PP(N_n=2)=G_n^2\,\frac{v_n}{u_n},
+ \qquad
+ \EE N_n=\frac{D_n}{u_n}.
+\end{equation}
+For the fixed-length expectation see Godr\`eche \cite[(4.17)]{God}, with the number of gaps equal to $N_n-1$.
+
+For a nonnegative sequence $w$ consider the condition
+\begin{equation}\label{eq:shape}
+  \text{for every }\epsilon>0,\qquad
+  w_j\le(1+\epsilon)w_i\quad\text{whenever }j\ge i\ge i_0(\epsilon).
+\end{equation}
+We call $G$ slowly varying if $\frac{G_{\lfloor an\rfloor}}{G_n}\to1$ for each $a>0$.
+
+\begin{theorem}\label{thm:criterion}
+Suppose $u_n>0$ eventually and $u$ satisfies \eqref{eq:shape}. When $G_n=o(n)$ assume \eqref{eq:shape} also for $v$. The following assertions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $R_n\to1$.
+\item $\EE N_n\sim 2G_n$.
+\item If $G_n\to\infty$, then $\frac{N_n}{G_n}$ converges in law to the distribution with density $x e^{-x}$ on $(0,\infty)$. If $G_n\to A<\infty$, then $N_n$ converges in law to the sum of two independent geometric variables on $\{1,2,\ldots\}$ with success probability $\frac{1}{A}$.
+\end{enumerate}
+Each assertion implies that $G$ is slowly varying. Under any of them,
+\begin{equation}\label{eq:transform}
+ \EE\left(1-\frac z{G_n}\right)^{-N_n}
+      \longrightarrow\frac1{(1-z)^2}
+      \qquad (|z|<1),
+\end{equation}
+locally uniformly on the complex disk. At $z=1$ the expectations tend to infinity. The moment generating functions of $\frac{N_n}{G_n}$ in the divergent case and of $N_n$ in the finite case converge locally uniformly for $\Re z<1$ and $\Re z<\log(\frac{A}{A-1})$, respectively. At and above each real threshold they diverge.
+\end{theorem}
+
+For $b=1$ the equivalence of (i) and (ii) reads
+\[
+            f_n\sim\frac{p_n}{G_n^2}
+       \quad\Longleftrightarrow\quad
+            (p*p)_n\sim2G_n p_n.
+\]
+In the implication from (i) to (ii) and the equivalence of (ii) and (iii) one needs only the assumptions on $u$. The proof also describes the two lists of gaps adjoining the long central excursion. The two independent variables in (iii) arise from these lists.
+
+\subsection{Reversible chains}
+
+Let the chain be irreducible and reversible on a countable state space. Take $b=2$, so $u_n=p_n+p_{n+1}$ and $v_n=f_n+f_{n+1}$. Initially suppose
+\begin{equation}\label{eq:rootradius}
+                 \lim_{n\to\infty} p_{2n}^{1/(2n)}=1 .
+\end{equation}
+This includes recurrent chains and chains of finite spectral dimension. Corollary~\ref{cor:tilt} gives the general version. Write $G\in{\rm RV}_\alpha$ if $\frac{G_{\lfloor an\rfloor}}{G_n}\to a^\alpha$ for each $a>0$. Define
+\[
+ H(0)=1,\qquad H(\alpha)=\frac{\sin(\pi\alpha)}{\pi\alpha}
+                         \quad(0<\alpha\le1).
+\]
+This function decreases strictly from one to zero on $[0,1]$.
+
+\begin{theorem}\label{thm:classification}
+Under \eqref{eq:rootradius} the hypotheses of Theorem~\ref{thm:criterion} hold. The possible limits of $R_n$ are described as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $0<\alpha\le1$,
+\[
+ R_n\longrightarrow H(\alpha)
+   \quad\Longleftrightarrow\quad G\in{\rm RV}_\alpha
+   \quad\Longleftrightarrow\quad G_ns_n\longrightarrow H(\alpha).
+\]
+\item $G_ns_n\to1$ if and only if $G\in{\rm RV}_0$. In this case the set of subsequential limits of $R_n$ is a closed interval $[s,1]$, $0\le s\le1$.
+\item In particular $R_n\to1$ if and only if
+\begin{equation}\label{eq:convcriterion}
+       (p*p)_n+(p*p)_{n+1}\sim 2G_n(p_n+p_{n+1}) .
+\end{equation}
+If $p_{2n}\le C p_{4n}$ eventually, slow variation of $G$ suffices for this conclusion.
+\end{enumerate}
+\end{theorem}
+
+For $\alpha>0$ the proof gives $u_n\sim\frac{2\alpha G_n}{n}$. Hence a limit strictly between zero and one determines the spectral dimension
+\[
+                \lim_{n\to\infty}\frac{-2\log p_{2n}}{\log n}=2(1-\alpha).
+\]
+At the slowly varying endpoint, even with $G_n\sim c\log n$ for prescribed $c>0$, all intervals in (ii) occur on simple regular graphs by \paperref{gaps}{thm:main}.
+
+\begin{theorem}\label{thm:sign}
+Assume \eqref{eq:rootradius} and $R_n\to1$. Set
+\[
+             c=1-\sum_{i\ge1}(-1)^i f_i.
+\]
+If $c>0$, then
+\begin{equation}\label{eq:signed}
+ f_{2n}-f_{2n+1}
+   =c^2(p_{2n}-p_{2n+1})+o\big(u_{2n}/G_{2n}^2\big).
+\end{equation}
+If some odd return is possible, then
+\begin{equation}\label{eq:point}
+ f_n\sim p_n/G_n^2\ \text{at all large times}
+ \quad\Longleftrightarrow\quad
+ G_{2n}^2\,\frac{p_{2n}-p_{2n+1}}{p_{2n}}\longrightarrow0 .
+\end{equation}
+A spectral lower bound $P\ge(-1+\delta)I$ for some $\delta>0$ suffices for both sides of \eqref{eq:point}. If no odd return is possible, then $f_{2n}\sim \frac{p_{2n}}{G_{2n}^2}$ directly.
+\end{theorem}
+
+\subsection{Related results}
+
+Alexander and Berger \cite[Theorems 1.3--1.4 and Section~4]{AB} assume regular variation of $p$ and slow variation of $G$. They obtain a short average for $f$ in the recurrent case and a pointwise formula in the transient case. They also discuss the obstruction to a pointwise conclusion for general renewals. Gurel-Gurevich and Nachmias \cite[Lemma 2.2]{GGN} obtain the spectral representation for first returns on graphs that underlies the monotonicity here. In the recurrent case $f_i=\frac{\varphi(i)}{i}$ with $\varphi$ slowly varying, the Gibbs partition of Bosio, Kuba and Stufler \cite[Theorems~1.1 and~1.2]{BKS} with count weights one gives a gamma law of shape two for the number of gaps and a total variation approximation after deleting the largest gap. For the higher-order local law under bounds on ordinary returns see \paperref{correction}{thm:local}. For aperiodic lifetimes and indices strictly between zero and one, occupation laws for renewal bridges under a strong renewal theorem appear in Aaronson and Sera \cite[Proposition E]{AS}.
+
+In the transient case the criterion concerns a finite mean in the limit. A condition on the middle of the convolution is used by Tang \cite[Proposition 6.1]{Tang} for transitive graphs. See also Doney and Korshunov \cite[Theorem~4]{DK} for stable domains of attraction on the lattice and Gou\"ezel \cite[Proposition~4.1]{Gou} for exponential times power asymptotics on groups. When $G_n$ diverges, extra visits in the middle must be measured on the scale $G_n$, while the conditional probability of a single excursion is of order $G_n^{-2}$ under the criterion.
+
+Kevei \cite[Theorem, p.~2]{Kevei} proves the converse from a positive limiting product of the tail and renewal function to regular variation of the tail. Section~\ref{sec:inverse} adapts his compactness and comparison method to an asymptotic integral identity for two measures, including both endpoints. The bridge criterion itself is proved first, directly from the renewal equation.

@@ -1,0 +1,57 @@
+\section{An entropy bound from the ordered spectrum}\label{sec:results}
+
+Let $P$ be a symmetric Markov kernel on a countable set, invariant under a transitive group of permutations. Start at $o$ and put $p_n(x)=P^n(o,x)$. The position at the midpoint of a bridge from $o$ to $o$ of length $2n$ has law
+\[
+             \pi_n(x)=\frac{p_n(x)^2}{P^{2n}(o,o)}.
+\]
+Write $\lambda(u)$, $0<u<1$, for the decreasing quantile of the spectral measure of $|P|$ at $\delta_o$ on counting $\ell^2$. Thus the image of Lebesgue measure under $\lambda$ is this spectral measure. Each atom occupies an interval of its own mass. For real $s>0$ set
+\begin{equation}\label{eq:data}
+           b_s=-\log\int_0^1\lambda(u)^s\dd u,\qquad
+           D_s(u)=e^{b_s}\lambda(u)^s .
+\end{equation}
+In particular $b_{2n}=-\log P^{2n}(o,o)$. The even return probabilities determine $\lambda$ up to null sets by the moment problem on $[0,1]$, applied to $\lambda^2$. Indeed polynomials approximate every continuous function uniformly there.
+
+Choose $V_s$ in $(0,1)$ with density $D_s$ and put
+\[
+                    L_s=-\log V_s .
+\]
+The density of $L_s$ at $y>0$ is $e^{-y}D_s(e^{-y})$. It is at most one since $D_s$ decreases and integrates to one. Its differential entropy, using natural logarithms, is
+\begin{equation}\label{eq:entropy}
+            h(L_s)=-\int_0^1D_s(u)\log\big(uD_s(u)\big)\dd u .
+\end{equation}
+This quantity is nonnegative and finite. The density is at most $e^{b_s-y}$, so even its square root is integrable. The Shannon entropy $H(\pi_n)$ is finite for the same reason, since $\sum_x\sqrt{\pi_n(x)}=e^{\frac{b_{2n}}{2}}$.
+
+\begin{theorem}\label{thm:mid}
+For every $n\ge1$,
+\begin{equation}\label{eq:mid}
+       H(\pi_n)\ge b_{2n}-2nb'_{2n}+2h(L_{2n})-4 .
+\end{equation}
+Any constant in place of four valid for all such kernels is at least
+\[
+                  \gamma+\frac{\pi}{2}+\log(2\pi)>3.985 ,
+\]
+where $\gamma$ is Euler's constant. This restriction already holds for bridges of length two on $\Z$.
+\end{theorem}
+
+We first prove~\eqref{eq:mid} by a weighted estimate valid at every order above one. Theorem~\ref{thm:strict} improves four to $3.9997$ by a separate Fourier argument. Section~\ref{sec:loss} gives the examples on $\Z$.
+
+The derivative has a direct interpretation. Differentiation under the integral in~\eqref{eq:data} gives
+\begin{equation}\label{eq:mean}
+        b_s-sb_s'=\int_0^1 D_s\log D_s
+                  =\EE L_s-h(L_s).
+\end{equation}
+Here $x^s|\log x|$ is locally uniformly bounded in $s>0$ on $0<x\le1$. Thus the bound in~\eqref{eq:mid} can also be written $\EE L_{2n}+h(L_{2n})-4$. If most weight lies on one scale of the spectral quantiles, $h(L_{2n})$ can be bounded. A distribution spread over many logarithmic scales can give an arbitrarily large correction. Section~\ref{sec:scope} exhibits this distinction.
+
+\subsection*{Earlier bounds}
+
+The bound $H(\pi_n)\ge b_{2n}-2nb'_{2n}$ follows from the uncertainty principle of Rumin \cite[Theorem~1.1 and Proposition~4.2]{RU}. Use the pure state of the unit vector $e^{\frac{b_{2n}}{2}}p_n$ and the two measurements in the position basis and the spectral resolution of $|P|$. The joint reference measure is a product since the spectral projections have constant diagonal. The two entropies are $H(\pi_n)$ and $-\int D_{2n}\log D_{2n}$. The same bound follows from Hausdorff--Young interpolation in \paperref{renyi}{thm:bounds}.
+
+A different inequality of Rumin \cite[Theorem~1.5, eqs.~(17)--(19)]{R} uses the cumulative spectral distribution. Applied to $-|P|$ and the same pure state, it gives
+\[
+      H(\pi_n)\ge\int_0^1D_{2n}(u)
+             \log\frac1{|\{v:\lambda(v)\ge\lambda(u)\}|}\dd u-3
+                  \ \ge\ \EE L_{2n}-4 .
+\]
+Indeed the integrand in the first bound uses the right endpoint of each interval occupied by an atom. On $(a,b)$ the average of $\log(\frac{b}{u})$ is at most one, as seen by enlarging the interval to $(0,b)$. Since $D_{2n}$ is constant on the interval, the total loss from using right endpoints is at most one. By~\eqref{eq:mean} this gives a coefficient of one on $h(L_{2n})$ in addition to $b_{2n}-2nb'_{2n}$.
+
+We use a weighted estimate in which the exponent of the spectral rank $u$ varies with the order of the norm. The derivative of that exponent produces the second copy of $h(L_{2n})$. The estimate also bounds endpoint entropies at other orders.

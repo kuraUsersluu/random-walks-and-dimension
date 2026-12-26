@@ -1,0 +1,32 @@
+\section{Counterexamples at and above the local threshold}\label{sec:cable}
+
+\begin{proof}[Proof of Theorem~\ref{thm:localnegative}]
+Use the infinite graph of \paperref{switches}{thm:main} with $Q=\alpha$ and $\zeta=\alpha-\beta$. Replace its edges by unit intervals and write $\rho$ for the path distance. Keep length measure $\mu$ and the ordinary energy on the intervals, taking
+\[
+ d(x,y)=\max\{\rho(x,y),\rho(x,y)^{p/\beta}\},\qquad
+ \energy f=|f'|^p\dd\mu .
+\]
+The maximum of the two metrics is a metric, equal to $\rho$ for distances at least one. Let $\F$ consist of continuous $L^p$ functions in $W^{1,p}$ on each edge with $\sum_e\int_e |f'|^p\dd\mu<\infty$. The verification of the Dirichlet structure in the proof of \paperref{capacity}{prop:cap} uses only bounded degree and unit edge lengths. It applies here since the topology is unchanged. In particular cutoffs in $\rho$ approximate any domain element by compactly supported ones in the energy norm with the $L^p$ term. On finitely many edges, linear interpolation on refining equal subdivisions approximates in this norm, since the derivatives are interval averages. The interpolants are Lipschitz for $\rho$ and hence for $d$.
+
+Properness follows from local finiteness. By bounded degree and the vertex counts in part (i) of the graph theorem,
+\[
+ \mu(B(x,r))\asymp
+ \begin{cases}
+   r^{\beta/p},&0<r\le1,\\
+   r^\alpha,& r\ge1 .
+ \end{cases}
+\]
+Indeed at small radii the path radius is $r^{\frac{\beta}{p}}$. At large radii count incident edges from vertices within a unit enlargement for the upper bound and disjoint half-edges from vertices a unit inside for the lower bound. This gives \eqref{eq:vd} with least exponent $\alpha$, since $\frac{\beta}{p}\le\alpha$.
+
+At $r\le1$ use a cutoff linear in $\rho$ between path radii $r^{\frac{\beta}{p}}$ and $2r^{\frac{\beta}{p}}$. The outer path ball is contained in $B(x,2r)$ and the energy is at most $C(r^{\frac{\beta}{p}})^{1-p}\asymp H(x,r)$. The same argument in path radii $r,2r$ suffices on bounded ranges of $r\ge1$. For large $r$ choose a vertex within one unit of $x$ and use part (iii) of the graph theorem at that vertex with radii $\frac{6r}{5}$ and $\frac{9r}{5}$. Linear interpolation gives \eqref{eq:cut}, since both endpoints of every edge meeting $B(x,r)$ are inside the first graph ball and those of every edge meeting the complement of $2B$ are outside the second. The energy is at most $C r^{\alpha-\beta}$.
+
+For \eqref{eq:local} let $d(x,y)=r$. The test values hold at the centers by continuity. If $r\le1$, the shortest path has length $r^{\frac{\beta}{p}}$ and lies in $B(x,2r)$. H\"older's inequality on it gives energy at least $r^{\frac{\beta}{p}-\beta}$. For $1\le r\le4A$ the same argument gives $r^{1-p}\gtrsim_A H(x,r)$. For $r>4A$, take vertices within one unit of $x,y$. Their graph distance is at most $2r$. Part (ii) of the graph theorem gives at least $c_A r^{p+\alpha-\beta-1}$ disjoint paths of length at most $C_A r$ between the vertex balls of radius $\frac{r}{2A}$ about these vertices. Their endpoints lie in the prescribed balls, and the paths lie in $B(x,L_A r)$ with $L_A$ sufficiently large. The energy on each path is at least $(C_A r)^{1-p}$. Summing gives \eqref{eq:local}.
+
+Finally suppose \eqref{eq:pi} holds. On a vertex ball of radius $R\ge1$ about $o$, consider any real function on the graph. We may take it finitely supported by keeping its values on the vertex ball of radius $(2\Lambda+2)R$ and setting it to zero elsewhere. Let $f$ be its linear extension and let $c$ be the mean of $f$ on $B(o,2R)$. For each vertex $v$ of the original ball choose one incident half-edge from $v$. They lie in $B(o,2R)$ and are disjoint up to length zero. By equivalence of norms on affine functions,
+\[
+ \int_0^{1/2}|a+bt|^p\dd t\ge c_p |a|^p .
+\]
+Apply this with $a=f(v)-c$ and sum. Replacing $c$ by the vertex average costs a factor at most $2^p$ by Jensen's inequality. Applying \eqref{eq:pi} on $B(o,2R)$ now bounds the vertex oscillation sum by $C R^\beta$ times the edge energy in the vertex ball of radius $(2\Lambda+2)R$, since interpolation preserves full-edge energies. This contradicts part (v) of the graph theorem at $q=p$.
+\end{proof}
+
+When $\beta>p$ even the cutoffs in \eqref{eq:cut} admit no common modulus of continuity after scaling distances by $r$. Indeed their restrictions to vertices for $r\ge1$ would be graph cutoffs for the same radii with the same modulus, as $d$ coincides there with graph distance. The edge energy of the restrictions is at most the interval energy by H\"older's inequality. This contradicts part (iv) of \paperref{switches}{thm:main} with $K=2$.

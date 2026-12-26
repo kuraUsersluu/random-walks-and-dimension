@@ -1,0 +1,94 @@
+\section{Prescribing the growth of the dyadic ratio independently}\label{sec:dyadic}
+
+The parameters in \eqref{eq:basic} tie the size of the maximum in \eqref{eq:doubling} to the product in Lemma~\ref{lem:interval}. We separate them by changing the sizes and the resistances at the same sparse set of indices.
+
+\begin{theorem}\label{thm:independent}
+Given $0<\alpha<1$ and $H>0$, both versions of Theorem~\ref{thm:main} can be chosen to satisfy \eqref{eq:spike}. More precisely, writing
+\[
+             Z_\alpha(t)=\frac{\log(p_t/p_{2t})}{(\log t)^\alpha},
+\]
+the joint cluster set of $(X(t),Z_\alpha(t))$ on each admissible parity can be taken to be
+\begin{equation}\label{eq:joint}
+ ([s,1]\times\{0\})\ \cup\
+ \big\{(s^\rho,\,2H\min(\rho,1-\rho)):0<\rho<1\big\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose
+\[
+ 1<\gamma<\min\{2,1/(1-\alpha)\},\qquad
+ B>0,\qquad q_i=B i^\gamma,\qquad \mathcal S=\{2^k:k\ge1\}.
+\]
+Keep the two types of block from Section~\ref{sec:layers}, with their respective $C_*$. Replace \eqref{eq:basic} by
+\[
+ d_i=1+\left\lfloor\frac{q_i+
+                 2H\sum_{h<i,\ h\in\mathcal S}q_h^\alpha}{\log a}\right\rfloor,
+ \qquad t_i=\lceil L_i/C_*\rceil,
+\]
+where
+\[
+ L_i=\begin{cases}
+ c B\gamma i^{\gamma-1},&i\notin\mathcal S,\\
+ 1,&i\in\mathcal S,\ s=1,\\
+ \dfrac{c(-\log s)}{2H}\,q_i^{1-\alpha},&i\in\mathcal S,\ 0<s<1,\\[2pt]
+ \dfrac{c\log(i+1)}{2H}\,q_i^{1-\alpha},&i\in\mathcal S,\ s=0.
+ \end{cases}
+\]
+The extra sum in the numerator of $d_i$ is $O(q_i^\alpha)$ by geometric growth on $\mathcal S$. Since $\ell_i=L_i+O_D(1)$, summing up to $i-1$ gives
+\[
+ r_i=c q_i+O\big(i+i^{\gamma-1}+q_i^{1-\alpha}\log(i+1)\big)
+     \sim c q_i .
+\]
+The error includes rounding, removal of the ordinary terms at the exceptional indices, and the sum of their replacements. In particular $\ell_i=o(r_i)$ and all depths and numbers of short blocks are polynomially bounded. Moreover,
+\[
+ A_i=q_{i+1}-q_i+2H\one_{\{i\in\mathcal S\}}q_i^\alpha+O(1).
+\]
+Thus \eqref{eq:general} and \eqref{eq:fast} hold and \eqref{eq:ratio} and \eqref{eq:doubling} apply with $\log t\sim q_j$ on $T_j\le t<T_{j+1}$.
+
+For $j\notin\mathcal S$, $\gamma-1<\gamma\alpha$ gives $A_j=o(q_j^\alpha)$ and $\eta_j A_j=O(j^{\gamma-2})\to0$. Consequently only $(1,0)$ occurs from these indices. For $j\in\mathcal S$,
+\[
+           A_j\sim 2H q_j^\alpha,\qquad
+           \eta_j A_j\longrightarrow-\log s
+\]
+with $-\log0=+\infty$. Lemma~\ref{lem:interval} yields $[s,1]$ and the maximum from \eqref{eq:doubling} yields \eqref{eq:spike}.
+
+For the joint assertion pass to any subsequence on the exceptional indices on which $\frac{v}{A_j}\to\rho\in[0,\infty]$. If $0<\rho<1$, then \eqref{eq:ratio} gives $X(t)\to s^\rho$ and \eqref{eq:doubling} gives $Z_\alpha(t)\to2H\min(\rho,1-\rho)$. Conversely every such point occurs by choosing $v=\rho A_j$ up to rounding. If $\rho=0$ or $\rho\ge1$, then $Z_\alpha(t)\to0$, and every subsequential limit of $X(t)$ belongs to $[s,1]$. To attain the entire horizontal interval in \eqref{eq:joint}, set $v=A_j+w$ with $w$ fixed. The limit of $X(t)$ is
+\[
+                          1-\frac{1-s}{1+e^w}.
+\]
+The choices $w=\pm\sqrt{A_j}$ give the two endpoints. All choices admit the rounding used in Lemma~\ref{lem:interval}. This proves \eqref{eq:joint}.
+\end{proof}
+
+
+\subsection{Small first-return probabilities over long intervals}
+
+\begin{theorem}\label{thm:long}
+Let $\omega(t)\ge0$ satisfy $\omega(t)=o(\log t)$ on the positive integers. For every $c>0$, $D\ge3$ and sequence $C_k>1$ there are graphs of either version in Theorem~\ref{thm:main} with $G_t\sim c\log t$ and integers $n_k\to\infty$ such that
+\[
+       \sup_{n_k\le t\le C_k n_k} e^{\omega(t)} R_t\longrightarrow0 .
+\]
+The same limit holds for $X(t)$ over admissible times in these intervals.
+\end{theorem}
+\begin{proof}
+Use the preceding sparse construction with $q_i=i^2$, replacing the extra logarithmic mass $2H q_i^\alpha$ at each $i\in\mathcal S$ by
+\[
+  h_i=q_i^{3/4}g_i^{1/4},\qquad
+  g_i=\log(i+2)+\sup_{e^{q_i}\le t\le e^{2q_i}}\omega(t).
+\]
+Take $L_i=h_i$ there and $L_i=2ci$ elsewhere. Since $g_i=o(q_i)$, we have $h_i=o(q_i)$, $\frac{h_i}{i}\to\infty$ and $\frac{h_i^2}{q_i g_i}\to\infty$. The exceptional contributions sum to $o(q_i)$ through index $i$ by geometric spacing. Thus \eqref{eq:general} and \eqref{eq:fast} hold. On the exceptional indices $j$,
+\[
+            A_j\sim h_j,\qquad
+            \eta_j\sim h_j/(c q_j).
+\]
+Restrict $v=t\log(\frac{\lambda_{j+1}}{\lambda_j})$ to
+\[
+             A_j(g_j/q_j)^{1/4}\le v\le A_j/2 .
+\]
+These times satisfy $q_j\le\log t\le 2q_j$ eventually, by the increasing depth formula and $t\sim v T_j$. Throughout the interval,
+\[
+         \frac{\eta_j v}{g_j}\ \gtrsim\ (q_j/g_j)^{1/4}\to\infty,
+        \qquad \frac{A_j-v}{g_j}\to\infty .
+\]
+The multiplicative formula \eqref{eq:ratio} now gives $e^{g_j}X(t)\to0$ uniformly on admissible times. For the paired ratio use both consecutive indices and $G_t\le G_{t+1}$. Omitting the last two times ensures both are in the interval, even if $\omega$ varies irregularly. The ratio of the interval endpoints tends to infinity. Choose a subsequence with this ratio greater than $2C_k$ and round the left endpoint up to get $n_k$.
+\end{proof}

@@ -1,0 +1,40 @@
+\section{Heat kernels and uniform estimates}\label{sec:heat}
+
+\subsection{From the graph scale to the prescribed scale}
+
+The comparison graph $Z$ has bounded degree and unit conductances. Equation \eqref{eq:volZ} and the upper growth bound for $V$ give volume doubling, and \eqref{eq:PI} and \eqref{eq:Cap} give the quadratic Poincar\'e inequality and annular capacity upper bound at scale $\widehat\Psi$. Their constants are uniform because $N$ and the choices in Lemma~\ref{lem:choice} are now fixed. The passage to $G_\epsilon$ in Section~\ref{sec:regular} and replacement by networks from a fixed finite list give quasi-isometries with common constants. By \paperref{regularity}{cor:transfer}, on bounded degree graphs with conductances bounded above and below these three bounds pass through a quasi-isometry with the same scale. We obtain them on the final graphs, whose degrees are $D$ and whose edges also have unit conductances.
+
+By \paperref{regularity}{thm:kernel} these bounds on an infinite graph imply the mean exit estimates and the two-sided heat kernel estimates for consecutive times with volume $|B(x,\widehat\Psi^{-1}(n))|$. At every reachable time the single-time estimates follow when there are no holding steps and all vertices have an odd closed walk of a common length. The latter property was verified in Section~\ref{sec:common}. Following a geodesic, then adding backtracks and if needed one such odd walk, proves the uniform reachability claim. Thus the estimates hold with common constants for $(V,\widehat\Psi)$.
+
+At the scales $L^j$,
+\[
+ \frac{\widehat\Psi(L^j)}{\Psi(L^j)}=\frac{\rho_j}{v_j},
+ \qquad v_j=\frac{\Psi(L^j)}{E_j}.
+\]
+Equations \eqref{eq:round} and \eqref{eq:taper} bound this ratio above and below by positive constants for each prescribed pair. In fact $\min(1,e^b)\le \frac{x_j(b)}{v_j}\le\max(1,e^b)$ since $v_j$ already lies between the two clipping values. Eventually $x_j(b)=v_j$, and in the recurrent case this equality holds from the start. The power bounds on both functions extend the comparisons between consecutive scales, uniformly where the comparisons at $L^j$ are uniform.
+
+Comparable time scales with the indicated growth bounds have comparable inverses. Indeed a fixed dilation increases either scale by at least the comparison factor. For the exponent in \eqref{eq:HK}, suppose $F_1\le C F_2$. Since $F_2$ has a lower power bound with exponent greater than one, take $A$ so large that $F_2(As)\ge A F_1(s)$. Then
+\[
+ \frac{d}{As}-\frac n{F_2(As)}
+       \ge A^{-1}\left(\frac d s-\frac n{F_1(s)}\right).
+\]
+Take suprema and interchange the scales for the reverse inequality. Volume doubling handles the change of inverse radius. This proves Theorem~\ref{thm:profiles}, and Theorem~\ref{thm:main} follows by the choices in Section~\ref{sec:results}.
+
+\subsection{Uniform comparison on a subcollection}
+
+Take a collection as in Theorem~\ref{thm:uniform} and choose $q_0>q_*$ no larger than any of its probabilities, with $q_0<1$. On its transient members, the hypothesis and \eqref{eq:sumtest} for the sum and integral give
+\[
+                  c_2 J(\Psi)\le S(b)\le C_2 J(\Psi).
+\]
+Indeed \eqref{eq:target} and $R(q)\ge R(q_0)>R_*$ give $S(b)\asymp R(q)$ uniformly. We prove that any choices of $b$ in \eqref{eq:target} are bounded on this collection.
+
+If $b\le0$, use $x_j(b)\le R_{j,-}+e^b v_j$ through scale $m$ and $x_j(b)\le v_j$ thereafter. By the choice of $m$ and the depth of the prefix,
+\[
+ S(b)\le\frac{\theta}{\theta-1}+1+e^b J(\Psi)
+      \le \tfrac12 S(b)+e^b J(\Psi).
+\]
+Thus $e^b\ge \frac{c_2}{2}$.
+
+If $b\ge0$, choose $l$ with $\theta^l>2C_2$. The sum in $J(\Psi)$ over $j<l$ has a uniform upper bound by \eqref{eq:window}. Its tail after $m$ is at most one. Hence if $J(\Psi)$ exceeds a fixed constant $M$, the terms $l\le j\le m$ contribute at least half the sum. For $b\ge l\log\theta$ we have $x_j(b)\ge\theta^l v_j$ throughout this range by \eqref{eq:margin}. This contradicts $S(b)\le C_2 J(\Psi)$.
+
+For $J(\Psi)\le M$, fix $i$ with $\theta^i>C_2 M$. Once $b\ge i\log(A\theta)$, where $A=\max_j \frac{r_{j,+}}{r_{j,-}}$, we have $e^{b_i}v_i\ge A^i R_{i,-}\ge R_{i,+}$. Thus $x_i(b)=R_{i,+}$ and $S(b)\ge\theta^i>C_2 M$, again a contradiction. This proves boundedness of $b$. The comparison of scales just proved is now uniform from radius one. All choices of graphs were made before imposing the condition on the subcollection, proving Theorem~\ref{thm:uniform}.

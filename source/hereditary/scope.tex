@@ -1,0 +1,35 @@
+\section{A sufficient condition on the weight}
+
+The examples separate the two conditions in \cite[Assumptions~3.2]{Z}. For $w=1$ the complement of the compact set contains open intervals arbitrarily close to one. On the full interval, the counterexample uses a weight that tends to zero at one and varies substantially across the gaps. The following sufficient condition shows why decay at one alone need not prevent approximation.
+
+\begin{proposition}
+Let $w$ be positive almost everywhere and integrable on $[0,1]$. Suppose that for all $r<1$ sufficiently close to one,
+\[
+ w(y/r)\le Cw(y)\qquad\text{for almost every }0<y<r
+\]
+with $C$ independent of $r$. Then each power series supported on $\Lambda$ and representing an $L^p(w\dd x)$ function on $[0,1)$ belongs to $M_p(\Lambda)$. The basis of monomials in $M_p(\Lambda)$ is hereditarily complete.
+\end{proposition}
+\begin{proof}
+A change of variables gives
+\[
+ \int_0^1 |f(rx)|^p w(x)\dd x
+ =\frac1r\int_0^r |f(y)|^p w(y/r)\dd y
+ \le\frac Cr\int_0^1|f(y)|^p w(y)\dd y .
+\]
+Continuous functions are dense for this finite measure, so $f(r\,\cdot)\to f$ in norm as $r\uparrow1$. For a function represented by the given series, the series for $f(rx)$ converges uniformly on $[0,1]$ for each fixed $r<1$. Thus $f$ is approximable using only the powers with nonzero coefficients. Applying this to the representation in \cite[Theorem~3.3]{Z} proves hereditary completeness.
+\end{proof}
+
+In particular every decreasing positive integrable weight satisfies the condition with $C=1$, including $(1-x)^\alpha$ for $\alpha>0$.
+
+For both examples of Theorem~\ref{thm:failure}, dilation fails even to keep the norms of the single function $g$ bounded. In fact, writing $\nu$ for Lebesgue measure restricted to $A$ or the measure $w\dd x$ on $[0,1]$, we have
+\[
+ \lim_{r\uparrow1}\|g(r\,\cdot)\|_{L^p(\nu)}=\infty
+ \qquad(1\le p<\infty).
+\]
+To prove this, write $h\dd x=H\dd\nu$. In both examples $H$ is bounded and tends to zero at one. Every $g(r\,\cdot)$ with $0<r<1$ belongs to $M_1(\Lambda)$ by uniform convergence, so
+\[
+ \int g(rx)H(x)\dd\nu(x)=0,\qquad \int gH\dd\nu>\tfrac12 .
+\]
+If the $L^1(\nu)$ norms stayed bounded along a sequence $r\uparrow1$, the integrals on a sufficiently short terminal interval would be uniformly small by the decay of $H$. On the rest of the interval $g(rx)$ converges uniformly to $g(x)$, contradicting these two identities. The conclusion for every finite $p$ follows since $\nu$ is finite.
+
+For finite lists of exponents, \paperref{strip}{thm:rows} treats approximation in a different regime. In particular its unweighted interval criterion tests the approximation of every function by successive lists. The examples here concern which individual functions lie in a proper closed span and whether one can remove every power whose coefficient vanishes.

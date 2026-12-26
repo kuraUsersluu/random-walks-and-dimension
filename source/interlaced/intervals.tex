@@ -1,0 +1,73 @@
+\section{The intervals used in one stage}\label{sec:intervals}
+
+Fix a stage starting at $i=j_r$ and ending at $j=j_{r+1}$. We refer to these two levels as the initial and final levels of the stage. For $i\le l\le j$ let $I_l(t)$ be the level $l$ interval of an integer time $t$. Call an interval at that level long if
+\begin{equation}\label{eq:long}
+                        |I_l(t)|>(1/2+\rho) W_l.
+\end{equation}
+The probability of this event is $O((\log l)l^{-\frac{1}{2}-\rho})$. In fact when the edges are cut with probability $s_l$, the interval containing a specified time has length greater than $k$ with probability $(1+ks_l)(1-s_l)^k$ for integer $k\ge0$. This follows by adding the independent numbers of uncut edges on the two sides, or by weighting the geometric law by the length.
+
+We first describe the deterministic estimates we need. Section~\ref{sec:estimates} proves that their exceptions have small probabilities. The desired number of independent bits per time at the start of this stage is
+\begin{equation}\label{eq:target}
+       x=x_r=c(1+(\log r)^{-3/4})(\log i)^{2\gamma-1}.
+\end{equation}
+The extra term ensures a strict decrease even at $\gamma=\frac{1}{2}$. It also leaves enough room to evaluate the lower tail at the leading term of the entropy in Section~\ref{sec:local}. Put $b=x(\log j)^{1-2\gamma}$. Since $\frac{j}{i}=1+O(\frac{1}{r})$, we have $b=c(1+O((\log r)^{-\frac{3}{4}}))$. For $i\le l\le j$ we obtain
+\begin{equation}\label{eq:localx}
+            \frac{x}{D_l}\le\frac{b}{c_{r+1} W_l},\qquad
+             \frac{c_{r+1}(1-\eta)}b>1+4\rho,\qquad
+                          \eta=\rho=1/\sqrt{\log r}
+\end{equation}
+for large $r_0$. In the first inequality use $c_r\ge c_{r+1}$ since the final level belongs to the next stage in~\eqref{eq:tails}.
+
+Set
+\[
+         \kappa=\frac{b(1+\rho)}{c_{r+1}(1-\eta)},\qquad
+         \tau=\rho/M,
+                  \qquad \delta=\frac1{\log r}.
+\]
+Then $1-\kappa\gtrsim\rho$. Since $M=O(\log\log r)$ we have
+\begin{equation}\label{eq:delta}
+          4\delta<\tau,\qquad
+          \delta<(1-\kappa)\frac{c_{r+1}(1-\eta)}{2Mb}
+\end{equation}
+for large $r_0$. Choose the least positive integers $a$ and $a'$ with
+\begin{equation}\label{eq:depth}
+          \lambda^a\ge(\log i)^5,\qquad \lambda^{a'}\ge i^4 .
+\end{equation}
+With $\lambda$ from~\eqref{eq:growth}, this gives $a=O((\log\log i)^3)$ and $a'=O((\log i)(\log\log i)^2)$.
+
+\subsection{An intermediate long interval}
+
+Consider a long interval $J$ at level $l$, where $i+MN\le l\le j-a'$. For each $t\in J$ let $k(t)$ be the smallest level $k$ with
+\[
+                i+MN\le k\le l,\qquad l-a<k,\qquad I_k(t)\text{ long}.
+\]
+This includes at least $l$. We use the two bounds
+\begin{align}
+            \sum_{t\in J} \frac1{W_{k(t)}}&\le1+\rho,\label{eq:near}\\
+     \#\{t\in J:\ I_k(t)\text{ is long for some }
+                     i+MN\le k\le l-a\}&\le\delta W_l.\label{eq:far}
+\end{align}
+The first accounts for a collection of long intervals at nearby levels. On a portion lying inside one level $k$ interval with $k(t)=k$, each internal edge has level at most $k$. This costs about $s_k=\frac{\log k}{W_k}$ per step. The second bound concerns the total length occupied by long intervals at much earlier levels.
+
+\subsection{The final interval}
+
+For an interval $I$ at level $j$ we use
+\begin{equation}\label{eq:final}
+        \#\{t\in I:\ I_k(t)\text{ is long for some }
+                            i+MN\le k\le j-a'\}\le\delta |I| .
+\end{equation}
+A greater separation $a'$ is used here since the final interval can be short.
+
+Let $\mathcal E_r$ be the following random set of exceptional times, a union of intervals.
+\begin{enumerate}[leftmargin=2em]
+\item Include all defective intervals at levels $i<l\le j$.
+\item Include every long interval with $i<l<i+MN$ or $j-a'<l\le j$.
+\item Include every intermediate long interval violating~\eqref{eq:near} or~\eqref{eq:far}.
+\item Include every final interval violating~\eqref{eq:final}.
+\end{enumerate}
+We will prove that for some $c_0>0$,
+\begin{equation}\label{eq:exception}
+         \PP(0\in\mathcal E_r)
+                 \lesssim r^{-1}\exp(-c_0\sqrt{\log r}).
+\end{equation}
+All these rules are invariant under translation of the time axis. Within a final interval $I$ the set $\mathcal E_r\cap I$ depends only on $I$ and its internal data. Both boundary edges of $I$ are cuts at all preceding levels, so no earlier interval can cross either boundary.

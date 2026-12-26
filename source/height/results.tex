@@ -1,0 +1,64 @@
+\section{The distance reached during a bridge}\label{sec:results}
+
+A bridge of length $N$ is a random walk conditioned to return to its initial vertex at time $N$. Benjamini, Izkovsky and Kesten \cite[Open problem 4, p.~8]{BIK} ask whether on every vertex-transitive graph the maximum distance of a simple random walk bridge from its starting point is at most of order $\sqrt N$, possibly multiplied by a power of $\log N$. We give counterexamples on fixed Cayley graphs. The projection to the base of a lamplighter group visits a relatively small region. Yet many lamps can be on there at once. Each step changes at most two lamps, so the number of lamps on gives a lower bound for the distance in the group up to a factor of two.
+
+Let $G$ be an infinite group with a fixed finite symmetric generating set $S$ omitting its identity, and let $F$ be a finite group of order $q\ge2$. Write $e$ for the identity in each group. The vertices in $F\wr G$ are pairs $(\eta,x)$ with $x\in G$ and $\eta:G\to F$ equal to $e$ except at finitely many sites. The product is
+\[
+ (\eta,x)(\xi,y)=(\eta\,\xi(x^{-1}\cdot),xy).
+\]
+Our walk takes a uniform step from $x$ to $xs$, $s\in S$, multiplying the lamps at $x$ and $xs$ on the right by independent uniform elements of $F$. All choices are independent at different steps. This is simple random walk on the Cayley graph with the $q^2|S|$ generators
+\[
+ (\eta,s),\qquad s\in S,\qquad \supp\eta\subseteq\{e,s\},
+ \qquad \supp\eta=\{z:\eta(z)\ne e\}.
+\]
+They are distinct, form a symmetric set and generate the group, since one can walk without changing lamps and change a single lamp on a trip to a neighbor and back. We use the word distance $d$ for these generators. Write $X_j=(\eta_j,Y_j)$ for the walk from the identity, and put
+\[
+ p_N=\PP(X_N=e),\qquad
+ \PP_N=\PP(\,\cdot\mid X_N=e),\qquad
+ H_N=\max_{0\le j\le N}d(e,X_j).
+\]
+We consider only $N\ge2$ with $p_N>0$. The notation $c,C$ denotes positive constants which may change from line to line and depend on the fixed groups and generators. Logarithms are natural unless a base is specified.
+
+\begin{theorem}\label{thm:power}
+Suppose that in $G$ the number of elements of word length at most $r$ is comparable to $r^D$ for $r\ge1$. Put $\alpha=\frac{D}{D+2}$. For every $0<a<\frac{1}{2}$ there are $c,C>0$, also depending on $a$, such that
+\begin{equation}\label{eq:power}
+ \PP_N\left(cN^\alpha\le\min_{aN\le j\le (1-a)N} d(e,X_j)
+                 \le H_N\le C N^\alpha\right)
+ \ge 1-Ce^{-cN^\alpha}
+\end{equation}
+for all sufficiently large $N$. In particular, the choice $G=\Z^3$ and $F=\Z/2\Z$ gives exponent $\frac{3}{5}$.
+\end{theorem}
+
+The bounds at the two ends of the bridge involve a different scale. For $D>2$ there is an initial interval of linear growth up to order $N^\alpha$.
+
+\begin{theorem}\label{thm:all}
+Under the assumptions of Theorem~\ref{thm:power} with $D>2$, let
+\[
+ m_N(j)=\min\{j,N-j,N^\alpha\},\qquad \delta=1-2/D .
+\]
+For $1\le h\le N^\alpha$,
+\begin{equation}\label{eq:all}
+ \PP_N\left(
+ c\,m_N(j)\le d(e,X_j)\le C\,m_N(j)
+ \text{ for every integer } h\le j\le N-h
+ \right)\ge 1-Ce^{-ch^\delta}.
+\end{equation}
+The same constants apply to every admissible $N$.
+\end{theorem}
+
+One can obtain larger distances by using a lamplighter group as the base. For a finite group $H$ of order $h\ge2$, equip $B=H\wr\Z$ with the $2h^2$ generators just described for $S=\{-1,1\}$. The next graph has vertex set $F\wr B$, with the switch--walk--switch generators formed from those of $B$. The projection onto $\Z$ changes parity at every step, so the possible lengths are the even integers.
+
+\begin{theorem}\label{thm:twice}
+Suppose $G=B$ and $q\ge2$. Set $v_N=\frac{N}{(\log N)^3}$. For every fixed $0<a<\frac{1}{2}$ and all sufficiently large even $N$,
+\begin{equation}\label{eq:twice}
+ \PP_N\left(c v_N\le \min_{aN\le j\le(1-a)N}d(e,X_j)
+                 \le H_N\le C v_N\right)\ge 1-Ce^{-c v_N}.
+\end{equation}
+Moreover, as $N$ tends to infinity through even integers,
+\begin{equation}\label{eq:second}
+ -\log p_N=
+ \frac{\pi^2 N}{2\big(\log_h N-4\log_h\log_h N+O(1)\big)^2}.
+\end{equation}
+\end{theorem}
+
+The proof uses the difference between the logarithmic return costs of two shorter walks and one long walk. Its size determines a distance below which a particular intermediate vertex is too unlikely, even after summing over the ball. In Theorem~\ref{thm:twice} this difference has smaller order than the return cost itself. The term in $\log_h\log_h N$ and the bounded error in \eqref{eq:second} permit control at that smaller scale.

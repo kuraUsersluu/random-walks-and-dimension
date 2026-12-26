@@ -1,0 +1,67 @@
+\section{Necessary conditions for equality or reversal}
+
+Assume for a contradiction that the left side of \eqref{eq:goal} is at most the right side. The two drops in the even returns, measured in units of $\frac{b}{D}$, will be denoted by
+\[
+ t=\frac{D(d_0-b)}b,\qquad z=\frac{D(b-c)}b .
+\]
+Both are positive since $p_2>p_4$ gives spectral mass at $0<|\lambda|<1$. Use the notation
+\[
+ d=\frac{d_0}b=1+\frac tD,\qquad
+ m=1+\frac{t}{2D},\qquad
+ C=\frac cb=1-\frac zD,\qquad
+ R=\frac{p_k}b,\qquad \psi=1-\frac{p_l}b .
+\]
+Let
+\begin{equation}\label{eq:loss}
+ A_*=\frac{d_--d_0}{Db},\qquad
+ A=\left(\frac1U-\frac1D\right)d,\qquad
+ \gamma=1-\tfrac12\sqrt{Az}.
+\end{equation}
+Thus $A_*\le A$ by $\frac{d_-}{d_0}\le \frac{D}{U}$. We shall prove that
+\begin{equation}\label{eq:parameters}
+ 0<z<1,\qquad 0<t<7/5,\qquad
+ L:=z+\gamma t\le R(\psi-z/D)\le m C .
+\end{equation}
+
+First,
+\begin{equation}\label{eq:upperR}
+ R\le\frac{m_k}b\le\min\{m,1+\sqrt{tz}/D\}.
+\end{equation}
+For the first bound on $\frac{m_k}{b}$, integrate
+$y^k(1-y)\le \frac{y^{l+1}(1-y^{k-l})}{2}$ for $0\le y\le1$. For the other bound use Cauchy--Schwarz as in Lemma~\ref{lem:cov}, now using $\frac{y^{2r-2}}{(1+y)^2}\le1$ also at $r=1$.
+
+Our assumption gives
+\begin{equation}\label{eq:failure}
+ \frac{D(\EE(qu)-bc)}{b^2}\le R(\psi-z/D)\le R C.
+\end{equation}
+Inserting \eqref{eq:cov} into the first inequality yields
+\begin{equation}\label{eq:failurecov}
+ z+\big(1-\tfrac12\sqrt{A_*z}\big)t\le R(\psi-z/D).
+\end{equation}
+Since $A_*\le A$, this gives the upper bounds on $L$ in \eqref{eq:parameters}. The distinction between $A_*$ and $A$ will only be needed in bounding $t,z$.
+
+We also use the pointwise estimate $u(x)\ge \frac{d_-}{D}$, obtained by returning at time $l-1$ and then taking the edge to $x$. Consequently
+\[
+ \frac{d_-}{Db}\le\frac{\EE(qu)}{b^2}
+    \le C+\frac{R C}{D}\le C+\frac{m}{D},
+ \qquad A_*< C .
+\]
+Here the last inequality uses $m<d$.
+
+Lemma~\ref{lem:neighbor} gives $\EE(qu)\ge b^2$, hence $0<z\le RC<R$ by \eqref{eq:failure} and $C<1$. Retaining $R$ in place of $m$ in the preceding bound on $\frac{d_-}{Db}$ gives $d\le C(D+R)<D+R$. By Cauchy--Schwarz, $R^2\le \frac{p_{k-1}}{b}\le d$. Thus $R<1+\frac{D}{2}$ and $\frac{t}{D^2}=\frac{d-1}{D}<\frac{3}{2}$. By \eqref{eq:upperR} we obtain
+\[
+               z<R\le1+\sqrt{tz}/D\le1+\sqrt{3z/2},\qquad z<4 .
+\]
+If $z\ge1$, then $A_*z<Cz<4(1-\frac{1}{D})<(2-\frac{1}{D})^2$. The coefficient of $t$ in \eqref{eq:failurecov} now exceeds $\frac{1}{2D}$, contradicting that same inequality and $R\le m$. We conclude $z<1$.
+
+Now $A_*<1$, so \eqref{eq:failurecov} gives $\frac{t}{2}<1+\frac{t}{2D}$, hence $t<3$. The bound $U\ge2-\frac{1}{D}$ in \eqref{eq:loss} gives $A\le\frac{2}{3}$, since
+\[
+     \left(\frac{D}{2D-1}-\frac1D\right)(1+3/D)\le 2/3
+     \qquad(D\ge3).
+\]
+Consequently $z+(\frac{5}{6}-\sqrt{\frac{z}{6}})t<1$, using $mC<m$. At $t=\frac{7}{5}$ the left side is at least $\frac{7}{6}-\frac{49}{600}>1$ by completing the square. This proves \eqref{eq:parameters}. Returning to \eqref{eq:loss}, we also get
+\begin{equation}\label{eq:smallA}
+ A\le\left(\frac{D}{2D-1}-\frac1D\right)(1+7/(5D))\le\frac12 .
+\end{equation}
+Both rational inequalities in $D$ follow by clearing denominators.
+Since $R\ge0$, \eqref{eq:parameters} also implies $R>0$ and $\psi>0$.

@@ -1,0 +1,24 @@
+\section{Size of the correction and the role of the spectrum}\label{sec:scope}
+
+\subsection{An upper bound and the coefficient two}
+
+The correction in Theorem~\ref{thm:mid} grows at most logarithmically in $1+b_{2n}$. Indeed $\PP(L_s>y)\le\min(1,e^{b_s-y})$, so $\EE L_s\le 1+b_s$. Comparison with the exponential density of this mean gives
+\[
+                        h(L_s)\le1+\log(1+b_s).
+\]
+This follows from nonnegativity of relative entropy, obtained by integrating $x\log x-x+1\ge0$ against the comparison density. The same tail bound on the density gives $h_r(L_s)\le\log(1+b_s)+O_r(1)$ for each fixed $r>0$. For $0<r<1$ apply concavity on $[0,1+b_s]$ and integrate the exponential majorant on the rest. For $r>1$ use $h_r\le h$ by Jensen's inequality.
+
+The coefficient two in~\eqref{eq:mid} is best possible even allowing an arbitrary additive constant. A direct family comes from the multipliers in Section~\ref{sec:loss}. First let the cutoff $\delta$ decrease to zero for fixed $z$. The density of $L_2$ then tends to
+\[
+          y\longmapsto \frac{e^{-y}g_z(e^{-y})^2}{N_z}
+                              \qquad(y>0).
+\]
+It is bounded by $C(1-2z)$ uniformly for $\frac{1}{4}\le z<\frac{1}{2}$ since $2\sin(\frac{\pi u}{2})\ge2u$ and $N_z\asymp(1-2z)^{-1}$. The same bound, with twice the constant, holds for each sufficiently small positive $\delta$ depending on $z$, by monotonicity of the unnormalized multipliers and convergence of the squared norms. Thus $h(L_2)\ge \log(\frac{1}{1-2z})-O(1)$. At the same time the excess of $H(\pi_1)$ over $b_2-2b'_2$ equals $2h(L_2)+O(1)$ by~\eqref{eq:defect}. This rules out a larger coefficient. The same limiting loss occurs along a single walk at growing times by \paperref{fourier}{thm:exact}. For nonnegative decreasing multipliers on the circle, \paperref{fourier}{thm:bridge} gives the reverse inequality up to a bounded additive constant.
+
+For a fixed walk on the direct sum of binary groups, \paperref{levels}{thm:binary} gives a bounded error in both directions, for the midpoint and for every fixed finite order in~\eqref{eq:orders}. On these walks the correction can attain logarithmic size along an unbounded sequence of times. Bounds at individual spectral moments alone need not detect this size.
+
+\subsection{Choice of the spectral data}
+
+Ordering the spectral values retains the full distribution of $|P|$ at $\delta_o$, including the lengths of its intervals of constancy. Replacing $b_s$ by a leading equivalent before differentiation can change both the size of the correction and the location of the spectral interval carrying most mass. The examples in \paperref{levels}{thm:precision} have $b_s=Cs^\alpha+O(1)$ and correction either bounded or of order $\log s$.
+
+For the ordinary endpoint the ordering by decreasing probability also gives a comparison below order one and at Shannon entropy, by \paperref{spectral}{thm:model} when the spectral radius is one. Here the requirement $q>1$ enters at the weighted integral. Even for a multiplier constant equal to one, the weight $u^{q-2}$ ceases to be integrable at zero at order one. For the bridge the square of the endpoint law shifts the Shannon estimate to the derivative at two, where the weighted integral has value $e^{-b_{2n}}$. This is the reason for the different behavior of the two Shannon entropies.

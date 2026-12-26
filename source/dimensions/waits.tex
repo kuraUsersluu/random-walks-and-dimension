@@ -1,0 +1,103 @@
+\section{Realizing the prescribed exponents}\label{sec:waits}
+
+\subsection{The mean time to spread the terminal law}
+
+Recall $v_j=2^j$ and $q_jL_j=A_j$, where $A_j=v_j^\gamma$ for $\gamma>0$ and $A_j=j^3$ for $\gamma=0$. For every choice of the waiting times in \eqref{eq:wait} we have
+\begin{equation}\label{eq:treeprofile}
+ T_o(v)\asymp
+ \begin{cases}
+ v^\gamma,&0<\gamma<1,\\
+ (\log v)^4,&\gamma=0 .
+ \end{cases}
+\end{equation}
+For the lower estimate consider the event in \eqref{eq:first} followed by at least $\lceil L_j\rceil$ more steps at $z_j$. The bound on the probability of leaving $z_j$ gives this event probability at least $c q_j$. We use the full trajectory, continuing after the proposed stopping time.
+
+Before entrance, the only possible stopping sites on this event lie on the ray below level $2j$. Their total allowance is at most $\frac{C j e^{\sqrt{2j}}}{v}$, since $\frac{b_i}{\kappa_i}=\frac{q_i}{N_i}\le1$. The allowance at $z_j$ is $\frac{4q_j v_j}{v}$. If $0<\gamma<1$, take $j$ with $v_j\le \frac{v}{B}<2v_j$ for a large fixed $B$. The first bound is $o(q_j)$ by $q_j\ge v_j^{\gamma-1}$, while the second is at most $\frac{4q_j}{B}$. Choosing $B$ large leaves probability at least $\frac{c q_j}{2}$ on which the rule must wait for time at least $L_j$. Its mean is therefore bounded below by a constant times $A_j\asymp v^\gamma$.
+
+If $\gamma=0$, use every sufficiently large $j\le\frac{\log_2 v}{2}$. Both allowances together are $o(q_j)$ uniformly over these indices since $q_j\ge \frac{j^3}{v_j}$ and $v_j\le\sqrt v$. The events for different first attachments are disjoint. Their contributions sum to at least a constant times $\sum_{J_1\le j\le\frac{\log_2 v}{2}} j^3\asymp(\log v)^4$ for some fixed $J_1$.
+
+For the upper bound let $M=\lceil(\log v)^2\rceil$ and $K=1+\lceil\log_2 v\rceil$ for large $v$. Stop on reaching level $M$ of the ray, on entering any $z_j$ with $v_j\ge v$, or on reaching distance $K$ from $z_j$ inside any binary tree. The vertex $M$ has mass at least $v$. By \eqref{eq:entries} the mass stopped at each selected $z_j$ is at most $q_j\le \frac{m(z_j)}{v}$. At distance $K$ in a fixed tree there are $2^{K-1}$ vertices. Symmetry gives them equal terminal probabilities, at most $\frac{1}{v}$ each.
+
+The expected number of ray moves before stopping is at most $M^2$ by \eqref{eq:ray}. At a ray vertex the expected number of steps until the next move along the ray or into an attachment is two. The expected number of entries into all attachments is at most $\sum_j q_j$. From an entry into $z_j$ with $v_j<v$ the mean time to return to $j$ or reach distance $K$ is at most $C(L_j+K)$. Indeed each wait has mean at most $4L_j$, and inside the binary tree the outward drift is at least $\frac{1}{6}$, giving a mean time at most $6K$ to hit distance $0$ or $K$. Each visit to $z_j$ has probability at most $2^{-\frac{1}{2}}$ of requiring a further wait there by \eqref{eq:tree}. Thus the rule has mean at most
+\[
+ C\left(M^2+1+\sum_{v_j<v}q_j(L_j+K)\right)
+ \lesssim (\log v)^4+\sum_{v_j<v}A_j .
+\]
+This proves \eqref{eq:treeprofile}.
+
+\subsection{The return estimates}
+
+For all sufficiently large $j$ and $n\ge j^5$, first entering $z_j$ by $j^5$ and staying there until time $n$ gives
+\[
+ P^n(o,z_j)\gtrsim q_j\exp(-C n/L_j).
+\]
+Since $m(z_j)=4q_j v_j$ and $q_j=\frac{A_j}{L_j}$, reversibility gives
+\begin{equation}\label{eq:low}
+ h(n)\ge\frac{P^n(o,z_j)^2}{m(z_j)}
+ \gtrsim \frac{A_j}{v_j L_j}\exp(-C n/L_j).
+\end{equation}
+For the upper bound we prove that for every fixed $A>0$, as $n\to\infty$,
+\begin{equation}\label{eq:up}
+ h(n)\le C_A n^{-A}
+ + C\sum_{j\ge J_0} \frac{A_j}{v_j L_j}
+       \exp\left(-\frac{c n}{L_j(\log n)^{12}}\right).
+\end{equation}
+
+Take $M=\lceil(\log n)^4\rceil$ and $B=\lceil(\log n)^{12}\rceil$. A path returning to $0$ at time $2n$ after reaching $M$ has probability in total at most $\frac{R_M}{R_0}=O_A(n^{-A})$. We next bound the probability that the path has at least $B$ steps starting on the ray without reaching $M$. Count holding and entry moves as steps starting there. At every such step the conditional probability of moving along the ray is at least $\frac{1}{4}$. In the construction using the independent trajectory of $Y$, generate the decision to take a ray step with a fresh uniform variable each time. At least the trials with uniform variable below $\frac{1}{4}$ produce ray steps. Thus the probability in question is at most
+\[
+ \PP(\operatorname{Bin}(B,1/4)< B/8)+\PP_0(\sigma_M>B/8)
+ \le e^{-cB}+2e^{-c B/M^2}=O_A(n^{-A}).
+\]
+The binomial estimate follows by applying Markov's inequality to the exponential of minus the count. All $B$ independent uniforms can be sampled in advance. If the trajectory terminates in an attachment before using all $B$ trials it does not contribute to this event.
+
+On every remaining returning path at least one excursion, measured from entrance at $z_j$ until return to $j$, takes time at least $\frac{n}{B}$. Indeed there are fewer than $B$ such excursions and fewer than $B$ other steps. For a fixed $j$, sum over all possible lengths $u$ of the prefix ending with the move into $z_j$ and $w$ of the suffix starting back at $j$. The middle duration is fixed by $2n-u-w$. Thus the probability of such a path is at most
+\begin{align*}
+ &\left(\sum_{u\ge1}P^{u-1}(o,j)P(j,z_j)\right)
+ \sup_{t\ge n/B} F_j(t)\,
+ \left(\sum_{w\ge0}P^w(j,o)\right)\\
+ &\hspace{18mm}\lesssim q_j\frac{b_j R_j}{d_jL_j}\exp(-c n/(B L_j))
+ =\frac{A_j}{v_j L_j}\exp(-c n/(B L_j)).
+\end{align*}
+We used \eqref{eq:entries}, \eqref{eq:exc} and the bound on visits to $0$ from $j$. Summing over $j$ and dividing by $m(o)$ proves \eqref{eq:up}.
+
+\subsection{Choosing the waiting times}
+
+For $0\le\gamma<1$ fix an admissible pair $(a,b)$ from \eqref{eq:range}. Use the extended real convention $\frac{1}{\infty}=0$. Define
+\[
+ s_1=\frac{1-\gamma}{a-1},\qquad
+ s_0=\frac{s_1+1-\gamma}{b}.
+\]
+For $a<\infty$ the relation $s_1+1-\gamma=a s_1$ gives $s_0\le s_1$. When $\gamma>0$ the bound $b\le \frac{a(1-\gamma)}{\gamma(a-1)}=\frac{a s_1}{\gamma}$ gives $s_0\ge\gamma$. In every case $\gamma\le s_0\le s_1\le1$. We want $L_j$ to be of size $v_j^{s_1}$ on some long blocks of indices, so that taking $n$ near $L_j$ detects the lower exponent $a$. A block of smaller waits followed by one of larger waits leaves a time interval in which returns have exponent close to $b$.
+
+Take successive blocks starting at $J_0$ with right endpoints $J_k$, $k\ge1$, satisfying $J_{k+1}=J_k^4$. Put $s(j)=s_0$ on odd blocks and $s(j)=s_1$ on even blocks. Set
+\[
+ L_j=\min\{v_j R_j,\ \max\{j^5 A_j,v_j^{s(j)}\}\}.
+\]
+This enforces \eqref{eq:wait}. Since $A_j=v_j^{\gamma+o(1)}$ and $\log R_j=O(\sqrt j)$, we have $L_j=v_j^{s(j)+o(1)}$.
+
+For each $1<r<a$, the series
+\[
+ \sum_{j\ge J_0} \frac{A_j L_j^{r-1}}{v_j}
+\]
+converges because $\gamma-1+s_1(r-1)<0$. By \eqref{eq:up} with $A>r$ and $e^{-x}\lesssim_r x^{-r}$, we have $h(n)\lesssim_r n^{-r}(\log n)^{12r}$. Thus the lower exponent is at least $a$. This proves the assertion for $a=\infty$, which forces $b=\infty$. Otherwise $s_1>0$. For $j$ in even blocks use $n=\lceil L_j\rceil$ in \eqref{eq:low}. It gives
+\[
+ h(n)\gtrsim A_j/(v_j L_j)=n^{-a+o(1)} .
+\]
+This proves equality for the lower exponent.
+
+If $s_0>0$, choose $0<\epsilon<s_0$. For arbitrary large $n$ let $j=\lceil\frac{\log_2 n}{s_0-\epsilon}\rceil$. Then $j^5\le n\le L_j$. The same lower estimate gives
+\[
+ h(n)\gtrsim v_j^{-(s_1+1-\gamma)+o(1)}
+   =n^{-(s_1+1-\gamma)/(s_0-\epsilon)+o(1)} .
+\]
+Letting $\epsilon\downarrow0$ bounds the upper exponent by $b$. If $s_0=s_1$ this finishes the proof.
+
+Suppose $0<s_0<s_1$. Let $J$ run over the right endpoints of odd blocks and set $n=\lceil J^{26}v_J^{s_0}\rceil$. All $j\le J$ have $L_j\le J^8v_J^{s_0}$ for large $J$. This holds by construction in the current block, and all preceding indices are at most $J^{\frac{1}{4}}$. Thus $\frac{n}{L_j(\log n)^{12}}\gtrsim J^6$ for $j\le J$, and their contribution in \eqref{eq:up} decays faster than every power of $n$. The next block has $L_j=v_j^{s_1+o(1)}$. Geometric summation gives
+\[
+ \sum_{J<j\le J^4}\frac{A_j}{v_jL_j}
+     \le v_J^{-(s_1+1-\gamma)+o(1)},\qquad
+ \sum_{j>J^4}\frac{A_j}{v_jL_j}\le\sum_{j>J^4}2^{-j}.
+\]
+Taking $A>b$ in \eqref{eq:up} yields $h(n)\le n^{-b+o(1)}$ along this sequence.
+
+The last possibility is $s_0=0<s_1$, so $\gamma=0$ and $b=\infty$. With the same odd endpoints take $n=\lceil e^{\sqrt J}\rceil$. All $j\le J$ have $L_j\le\max\{J^8,2^{J^{\frac{1}{4}}}\}$, and their contribution still decays faster than every power of $n$. The remaining sum is at most $2^{-J}$, which has the same property. Since $A$ in \eqref{eq:up} is arbitrary, the upper exponent is infinite. This completes Theorem~\ref{thm:range}.

@@ -1,0 +1,48 @@
+\section{Entropy at a time on a bridge}\label{sec:bridge}
+
+Let $P$ be a symmetric Markov kernel on a countable set, $o$ a starting point and $N\ge2$ such that $P^N(o,o)>0$. Put
+\[
+       d_N=\log\frac{\rho^N}{P^N(o,o)},\qquad
+       \pi_j(x)=\frac{P^j(o,x)P^{N-j}(o,x)}{P^N(o,o)}
+                        \quad(1\le j<N).
+\]
+By symmetry $\pi_j$ is the distribution of $X_j$ conditional on $X_0=X_N=o$. The quantity $d_N\ge0$ measures the logarithmic cost of return after removing the exponential factor from the spectral radius.
+
+\begin{proposition}\label{prop:bridge}
+Put $D_N=d_N+2\log 2$ and $u=\arcosh(\frac{1}{\rho})$. For each $0<s\le\frac{1}{2}$,
+\begin{equation}\label{eq:bridge}
+       H_1(\pi_j)\le H_{1/(1+s)}(\pi_j)
+          \le\frac{D_N}{s}+2u^2\frac{j(N-j)}{N}s .
+\end{equation}
+In particular
+\[
+      H_1(\pi_j)\le 2D_N+2u\sqrt{2D_N\,\frac{j(N-j)}N}.
+\]
+For $\rho=1$ one has $H_1(\pi_j)\le H_{\frac{1}{2}}(\pi_j)\le d_N$.
+\end{proposition}
+\begin{proof}
+For $r=\frac{1}{1+s}$ take $q_1,q_2$ given by
+\[
+           \frac2{q_1}-1=\frac{2(N-j)}N s,\qquad
+           \frac2{q_2}-1=\frac{2j}N s.
+\]
+These orders exceed one and satisfy $\frac{1}{q_1}+\frac{1}{q_2}=\frac{1}{r}$. Apply H\"older to the product defining $\pi_j$ and then~\eqref{eq:norm} to each factor. Using $\log\cosh v\le \frac{v^2}{2}$ we obtain
+\begin{align*}
+ \log\|\pi_j\|_r
+    &\le \log\frac{\|P^j(o,\cdot)\|_{q_1}
+                        \|P^{N-j}(o,\cdot)\|_{q_2}}{P^N(o,o)}\\
+    &\le D_N+\frac{u^2}{2}
+       \left(j\left(\frac{2(N-j)}N s\right)^2
+                    +(N-j)\left(\frac{2j}N s\right)^2\right)\\
+    &=D_N+2u^2\frac{j(N-j)}N s^2 .
+\end{align*}
+Since $H_r(\pi_j)=s^{-1}\log\|\pi_j\|_r$, Jensen's inequality gives~\eqref{eq:bridge}. Minimize over $s$, taking $\frac{1}{2}$ when the unconstrained minimum occurs later. At $\rho=1$, Cauchy--Schwarz gives $\sum_x\sqrt{\pi_j(x)}\le P^N(o,o)^{-\frac{1}{2}}$ directly.
+\end{proof}
+
+In particular, for group walks $d_N=o(N)$ along admissible times. At odd times this follows by appending a fixed odd return to even returns if odd returns are possible. Thus the entropy of the position is $o(N)$ uniformly along the bridge. The same estimates bound large values of the information in that position. For example, under the bridge law, for $v>0$,
+\[
+     \PP\left(-\log\pi_j(X_j)>
+          \frac{D_N}s+2u^2\frac{j(N-j)}N s+\frac{1+s}s v\right)
+         \le e^{-v}.
+\]
+Indeed the expectation of $\pi_j(X_j)^{-\frac{s}{1+s}}$ is the power sum of order $\frac{1}{1+s}$. A union bound with $v$ increased by $\log N$ gives simultaneous estimates.

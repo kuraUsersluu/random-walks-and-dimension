@@ -1,0 +1,147 @@
+\section{A common column and the radii used in the proof}\label{sec:columns}
+
+\subsection{Record times}
+Take one of the bounds in \eqref{eq:main}, treating the two terms of each minimum separately. It has the form $c_n\lesssim n^{-\nu}s^N$, where
+\[
+       0<\nu\le3/2,\qquad N\ge0,\qquad \nu+N\le D/2 .
+\]
+If it fails, work along unbounded strict records of $n^\nu c_n s^{-N}$. For $1\le i\le n$, the monotonicity of $d_i$ and the record property give
+\begin{align*}
+ i(d_i-d_n)&\le\log(c_i/c_n)\\
+   &\le\nu\log(n/i)+N\log\big((d_i+1/i)/s\big)\\
+   &\le(\nu+N)\log(n/i)+N\log(1+i(d_i-d_n)).
+\end{align*}
+Absorbing the last logarithm gives
+\begin{equation}\label{eq:slope}
+                   i(d_i-d_n)\lesssim1+\log(n/i).
+\end{equation}
+
+Along these records $ns\to\infty$. Indeed $a_n\lesssim n^{-\frac{D}{2}}$ by the spectral projection argument used in \paperref{core}{lem:capacity}. For detail, if $E$ projects $Q$ onto $[1-t,1]$, $0<t<1$, its diagonal $M$ satisfies
+\[
+ \sum_y Q(x,y)\|E(e_x-e_y)\|_2^2=2((I-Q)E)(x,x)\le 2tM,
+ \qquad e_x=\one_{\{x\}} .
+\]
+Along retained edges the norm is at most $\sqrt{\frac{2tM}{w}}$. Thus $E(o,y)\ge \frac{M}{2}$ throughout a ball of radius $\frac{c}{\sqrt t}$, and $\sum_y E(o,y)^2=M$ gives $M\lesssim t^{\frac{D}{2}}$. Integration against $n(1-t)^{n-1}\dd t$ gives the estimate for $a_n$. If $ns$ were bounded along a subsequence then $c_n\lesssim n^{-\frac{D}{2}}$ there, contradicting the choice of records.
+
+\subsection{The averaged column}
+Choose a fixed $0<\theta<\frac{\epsilon}{10^4}$, using $\epsilon=\frac{1}{200}$ in degrees at least seven. Put
+\[
+ \alpha=\theta/1000,\qquad \eta=\theta/10^5,\qquad
+ j=2\lfloor\eta n/2\rfloor,\qquad l=\lfloor j/20\rfloor,\qquad
+ L=e^{d_j}Q,\qquad b_i=L^i(o,o).
+\]
+All later estimates are for sufficiently large records. Positivity and the common diagonal give $0\le L^i(x,y)\le b_i$. Since $\log(\frac{b_{i+1}}{b_i})=d_j-d_i$, we have
+\begin{equation}\label{eq:diag}
+ c_n\le b_j\le b_i\le c_i\quad(0\le i\le j),\qquad
+ b_i\asymp c_n\quad(j/2\le i\le n).
+\end{equation}
+The second bound uses \eqref{eq:slope} and $b_n=e^{n(d_j-d_n)}c_n$.
+
+We use the average of \paperref{barrier}{eq:average} with the present $j,l$. Put
+\[
+ A=\frac1{l\sqrt{b_j}}\sum_{|u|<l}
+          \exp\left(-\frac1{1-|u|/l}\right)L^{j/2+u},
+ \qquad F_x=Ae_x,\quad F=F_o,\quad \phi(x,y)=\langle F_x,F_y\rangle .
+\]
+Expansion using \eqref{eq:diag}, and the total variation of the coefficients for the difference, give
+\begin{equation}\label{eq:norm}
+ \|L^iF\|_2\asymp1\quad(0\le i\le2l),\qquad
+ \|(L-I)F\|_2\lesssim1/n,\qquad
+ \sum_y\phi(o,y)^2=A^4(o,o)\lesssim1/c_n .
+\end{equation}
+Indeed all exponents in the last expansion lie in $[2j-4l,2j+4l]$, and the weights before dividing by $l\sqrt{b_j}$ are unimodal with sum comparable to $l$.
+
+For a symmetric stochastic kernel $P$ write
+$\cE_P(f)=\langle f,(I-P)f\rangle=\frac12\sum_{x,y}P(x,y)|f(x)-f(y)|^2$.
+By \eqref{eq:slope} and \eqref{eq:norm}, $\cE_Q(F)\lesssim s$. Since $A$ is symmetric and commutes with $Q$,
+\[
+ \sum_z Q(y,z)\|F_y-F_z\|_2^2=2\cE_Q(F).
+\]
+In particular each retained edge $yz$ satisfies
+\begin{equation}\label{eq:edge}
+              \sum_x |F_x(y)-F_x(z)|^2\lesssim s .
+\end{equation}
+Fix $0<c<1$ sufficiently small. By the triangle inequality along retained paths,
+\begin{equation}\label{eq:start}
+       \phi(x,y)\gtrsim1 \quad\text{when }\dist(x,y)\le6c/\sqrt s .
+\end{equation}
+
+\subsection{The radii}
+Set
+\[
+ X=\max\{(ns)^{1/8},(ns^2)^{1/6}\}.
+\]
+Fix a sufficiently large constant $R_0$ independent of $n$. Starting at $R=R_0$, replace $R$ by $R^{1+\theta}$ until first reaching or exceeding $X$. At each stage the graph radius is
+\begin{equation}\label{eq:r}
+                    r=\frac{cR}{R_0\sqrt s}.
+\end{equation}
+In particular $r\ge R$ eventually. The powers
+\[
+      t_i=R^{\alpha(1+i\theta/10)}\qquad (0\le i\le5)
+\]
+separate the thresholds for a decrease. Each $t_i\le R^{2\alpha}$ and consecutive ratios exceed any fixed power of $\log R$ for large $R$. The value of $t_0$ at the next stage exceeds $t_5$ by a factor tending to infinity.
+
+At every stage we will use the bound
+\begin{equation}\label{eq:overlap}
+                  \phi(x,y)\ge1/t_0\quad(\dist(x,y)\le6r).
+\end{equation}
+It holds initially by \eqref{eq:start}. Whenever it holds,
+\begin{equation}\label{eq:row}
+                c_n\lesssim R^{2\alpha}r^{-D}
+\end{equation}
+by \eqref{eq:norm}. All powers of $R$ in the estimates below have constants independent of $R_0$, until the final substitution of \eqref{eq:r}. We can first take $R_0$ large and then $n$ large depending on it.
+
+For all stages including the last,
+\begin{equation}\label{eq:room}
+  R\le X^{1+\theta},\qquad ns\ge R^{5},\qquad
+  n\ge r^2 R^3,\qquad s r^2\ge c^2 .
+\end{equation}
+Indeed $s\le1$ eventually, so $X\le(ns)^{\frac{1}{6}}$. Introduce the two time lengths and a threshold for the mass of paths,
+\begin{equation}\label{eq:lengths}
+ \begin{gathered}
+ b=1000\log R,\qquad T=\left\lfloor\frac{l}{10^4 b^2}\right\rfloor,
+ \qquad k=\lceil r^2R^{3\theta}\rceil,\\
+ \beta=R^{-7\theta}\max\{r^{-1},(s r^2)^{-1}\}.
+ \end{gathered}
+\end{equation}
+We have $\frac{n}{T}\lesssim(\log R)^2$, $k\le \frac{T}{10}$,
+\[
+ R^{-2-7\theta}\le\beta\lesssim R^{-7\theta},
+ \qquad k/n\lesssim R^{-3+3\theta}=o(\beta).
+\]
+Here and below estimates written as $o(1)$ in $R$ can be made uniformly small by the choice of $R_0$.
+
+\subsection{The comparison kernel}
+Let
+\[
+ I_T=\{\lceil T/2\rceil,\ldots,T\},\qquad
+ S=\sum_{i\in I_T} b_i,\qquad K=S^{-1}\sum_{i\in I_T} L^i .
+\]
+The entries of $K$ are in $[0,1]$. The record bound and \eqref{eq:slope} imply
+\begin{equation}\label{eq:window}
+ c_n\le b_i\lesssim(\log R)^3 c_n\quad(T/5\le i\le T),
+ \qquad S\ge T c_n/2.
+\end{equation}
+Indeed $\frac{d_i+\frac{1}{i}}{s}$ stays bounded there by $ns\ge R^5$. We also need
+\begin{equation}\label{eq:tail}
+           b_i\lesssim n^{3/2}c_n i^{-3/2}\qquad (r^2\le i\le T).
+\end{equation}
+Use $b_i=c_i e^{-i(d_i-d_j)}$, $d_j-d_n\lesssim\frac{1}{n}$ and
+$\frac{d_i+\frac{1}{i}}{s}\lesssim1+i(d_i-d_n)$ since $is\ge c^2$. The exponential absorbs the $N$th power in the record bound.
+
+\begin{lemma}\label{lem:average}
+Under \eqref{eq:overlap}, every probability $\lambda$ on a set of diameter at most $6r$ satisfies
+\[
+                       \langle\lambda,K\lambda\rangle\ge4/t_1 .
+\]
+\end{lemma}
+\begin{proof}
+Write $m_i=\langle\lambda,L^i\lambda\rangle$. Expanding
+$\langle\lambda,A^2\lambda\rangle\ge\frac{1}{t_0}$ gives an integer $d\in[j-2l,j+2l]$ with $m_d\gtrsim \frac{b_j}{t_0}$. For $i\in I_T$, spectral H\"older gives
+\[
+ m_d\le m_i^{(n-d)/(n-i)} m_n^{(d-i)/(n-i)}.
+\]
+Since $d\le2\eta n$ and $m_n\le b_n\lesssim c_n$, we get
+$m_i\gtrsim c_n R^{-\frac{\alpha}{1-2\eta}}$. Sum over $i$ and use
+$S\lesssim T(\log R)^3 c_n$. The conclusion follows from $\frac{1}{1-2\eta}<1+\frac{\theta}{10}$.
+\end{proof}

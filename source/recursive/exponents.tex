@@ -1,0 +1,87 @@
+\section{The three exponents}\label{sec:exponents}
+
+\subsection{Finite lamp groups}
+
+\begin{lemma}\label{lem:size}
+For every sufficiently small $\delta>0$ and all positive scales $K$,
+\begin{align}
+             \log |G_K|&\le C_\delta K^{D+\delta},\label{eq:size}\\
+             F_K(n)&\ge c_\delta K^{D-\delta}
+                            &&\text{for } n\ge K^{D+2+\delta}.\label{eq:finite}
+\end{align}
+\end{lemma}
+\begin{proof}
+For the upper bound, the cursor and two binary fields cost $O(K)$ in the logarithm. The remaining cost is at most
+\[
+                      C\sum_{k\le K} k^d\log |G_{K(k^\beta)}| ,
+\]
+where the sum runs through scales. In an induction with constant $C_\delta\ge\log |G_0|$ this is at most $C' C_\delta K^{d+\beta(D+\delta)}$ by the geometric growth of the scales. The power is $D+\beta\delta<D+\delta$, so the estimate closes by enlarging $C_\delta$ for the initial cases.
+
+For the lower bound use Proposition~\ref{prop:recursion} at $k=K$ and $K'=K(K^\beta)$, where the outer $K(\,\cdot\,)$ denotes rounding down to a scale. For large $K$,
+\[
+     \lfloor c n/K^2\rfloor\ge (K')^{D+2+\delta},
+          \qquad K^d(K')^{D-\delta}=K^{D-\beta\delta+o(1)} .
+\]
+Indeed $K'\le K^\beta$, $K'=K^{\beta+o(1)}$, and $\beta(D+2)=D$. The two powers $D+\delta$ and $D-\beta\delta$ both exceed $D-\delta$. Thus the induction hypothesis~\eqref{eq:finite} on the smaller group and~\eqref{eq:recur} imply~\eqref{eq:finite} for all sufficiently large $K$, uniformly for $0<c_\delta\le1$. For the finitely many smaller $K$ decrease $c_\delta$ using~\eqref{eq:trivial}.
+\end{proof}
+
+In particular $\log|G_K|=K^{D+o(1)}$ since $F_K(n)\le\log|G_K|$. This proves the size assertion behind the choice of lamps in~\eqref{eq:outer}.
+
+\subsection{Return on the infinite group}
+
+For the law~\eqref{eq:mu} on $G$ choose a large scale $k$ with $n\ge k^{w+2+\delta}$. Its lamps have group $G_{K'}$ with $K'=K(k^a)$. Since
+\[
+                         a(D+2)\le w,\qquad a<1 ,
+\]
+the time $\lfloor \frac{cn}{k^2}\rfloor$ exceeds $(K')^{D+2+\delta}$ for large $k$. If $a>0$, Lemma~\ref{lem:size} gives
+\[
+       k^d F_{K'}(\lfloor cn/k^2\rfloor)
+           \ge c_\delta k^d (K')^{D-\delta}
+           = k^{w-a\delta+o(1)} .
+\]
+For $a=0$ we use $K'=0$, $w=d$ and~\eqref{eq:trivial}. In both cases~\eqref{eq:recur} implies $F(n)\ge c_\delta k^{w-\delta}$. Take the largest scale at most $n^{\frac{1}{w+2+\delta}}$, then let $\delta$ decrease to zero. We obtain
+\begin{equation}\label{eq:lower}
+             \liminf_{n\to\infty}\frac{\log F(n)}{\log n}
+                         \ge\frac{w}{w+2}=\gamma .
+\end{equation}
+
+Let $Q$ be the simple walk operator for~\eqref{eq:walk} and $U=P_bP_p$. Then $P=\frac{U+Q}{2}$, where $U$ is a projection and $UQ=QU=Q$. Thus for $J$ binomial with parameters $2n,\frac{1}{2}$, $P^{2n}$ is the mixture of $Q^J$ with $Q^0$ replaced by $U$. On $\{2\le J\le 2n,\ J\text{ even}\}$ the return probability is at least $Q^{2n}(e,e)$ by monotonicity at even times. The event has probability at least $\frac{1}{4}$, giving
+\[
+                         Q^{2n}(e,e)\le4 e^{-F(2n)}.
+\]
+This transfers~\eqref{eq:lower} to the simple walk.
+
+Conversely, confine its cursor to $[-u,u]$ for $n$ steps, where $u=\lceil n^{\frac{1}{w+2}}\rceil$. This costs at most $\frac{C n}{u^2}$ in negative log probability by the cosine test used in Lemma~\ref{lem:hit}. The number of possible endpoints on the event is at most
+\[
+               \exp\left(C u^d+C\sum_{k\le Au} k^d\log|G_{K(k^a)}|\right)
+                    \le\exp(C_\delta u^{w+\delta})
+\]
+by Lemmas~\ref{lem:box} and~\ref{lem:size}, since $d+aD=w$. Cauchy--Schwarz on these endpoints and symmetry give
+\[
+               -\log Q^{2n}(e,e)\le C n/u^2+C_\delta u^{w+\delta}.
+\]
+Letting $\delta$ decrease to zero proves the return assertion.
+
+\subsection{Distance and entropy on the infinite group}
+
+Couple $P^{2n}$ to a simple walk at time $J$ as above. The case $J=0$ costs at most two extra letters. Since $\EE |J-n|\le\sqrt n$, Proposition~\ref{prop:moment} gives
+\[
+               \EE |X_n|\le C_\epsilon n^{\beta+\epsilon}
+\]
+for the simple walk. Any finite generating set gives $H(n)\le C(1+\EE|X_n|)$ by comparison with a probability proportional to $\exp(-C|g|)$ for sufficiently large $C$.
+
+For a lower bound, take one scale $k>16(n+1)$. There can be only one type of letter at each lamp. Consider the first pulse opportunity in every step, which in direction $g_1$ has lamp index
+\[
+                              (Z_t,\xi_k(Z_t,f_t)),\quad 0\le t<n .
+\]
+Let $M_y$ count occurrences of $y\in S_k$ and put $E=\{\max_{t\le n}|Z_t|\le 2\sqrt n\}$. Then $\PP(E)\ge\frac{3}{4}$. After any occurrence on $E$, the cursor stays within distance $4\sqrt n$ of that position until time $n$. For all large $n$, Lemma~\ref{lem:green} with $m=\lfloor4\sqrt n\rfloor+1$ gives
+\[
+                 \EE\left[\one_E\sum_y M_y^2\right]\lesssim n^{2-\beta}.
+\]
+Indeed sum over the first index of a pair, drop $E$ and count agreements until the indicated exit. Since $\sum_y M_y=n$, Cauchy--Schwarz gives
+\[
+             \EE \#\{y:M_y>0\}
+                  \ge\frac{n^2\PP(E)^2}{\EE[\one_E\sum_y M_y^2]}
+                  \gtrsim n^\beta .
+\]
+Given the cursor and the $b$ coins, the lamps so counted have independent fair final parities in direction $g_1$. Their sources are disjoint, and each additional pulse opportunity there adds an independent bit. The expected conditional entropy of these lamp values is at least $c n^\beta$. This proves the entropy lower bound and hence the distance lower bound. Theorem~\ref{thm:main} follows.

@@ -1,0 +1,71 @@
+\section{Growth of the transform near zero}\label{sec:scope}
+
+\subsection{Finite sets and the logarithmic weight}
+
+On any locally finite connected infinite simple graph the condition
+\begin{equation}\label{eq:necessary}
+ \int_0^1\Phi(u)\,\frac{du}{u}<\infty
+\end{equation}
+is necessary and sufficient for finiteness of $\cT(\tau_A)$ for every finite $A$ and every start in $A$. Indeed each such exit time has an exponential upper tail by finiteness, and following a fixed edge back and forth gives an exponential lower bound on the two-point set consisting of its endpoints. For every $c>0$ the integral in \eqref{eq:necessary} is finite exactly when $\sum_{n\ge0}\Phi(e^{-cn})<\infty$, by monotonicity.
+
+The proof above uses the tail $\Theta$ twice. Its values at selected indices bound the jumps of $Q$ in Section~\ref{sec:moments}. Once $Q(p)\to\infty$, each connecting chamber can be made long enough to control the occupation of all later stages, even for very slow growth of $Q$. The estimates leave open whether \eqref{eq:necessary} alone suffices in place of \eqref{eq:log} in Theorem~\ref{thm:optimized}(ii).
+
+\subsection{A transform beyond all positive logarithmic powers}
+
+We give an example for which \eqref{eq:tailcondition} holds with $\delta=1$, while \eqref{eq:log} fails for every $\epsilon>0$. Write $h(x)=\ell(e^x)$ and $f(x)=\Phi(e^{-x})=e^{-2x}h(x)$. Starting with $x_1=0$, $c_1=1$, take
+\[
+ b_j=x_j+j c_j,\qquad
+ x_{j+1}=b_j+e^{2b_j-c_j}/c_j,\qquad
+ c_{j+1}=c_j e^{2(x_{j+1}-b_j)} .
+\]
+On $[x_j,b_j]$ put $h=c_j$, and on $[b_j,x_{j+1}]$ put $f=c_j e^{-2b_j}$. The two rules agree at their endpoints, $h$ is nondecreasing and $f$ is nonincreasing. We have $c_{j+1}\ge2c_j$ and $x_j=o(c_j)$ by the recursion. Each constant interval of $f$ contributes exactly $e^{-c_j}$ to its integral. The other intervals are integrable in sum since their contributions for $j\ge2$ are at most $\frac{f(x_j)}{2}=\frac{c_{j-1}e^{-2b_{j-1}}}{2}$. Thus $\Theta(0)<\infty$. On the second half of $[b_j,x_{j+1}]$ the integral weighted by $(1+x)^\epsilon$ is at least
+\[
+ \tfrac12 e^{-c_j}\big(e^{2b_j-c_j}/(2c_j)\big)^\epsilon ,
+\]
+which tends to infinity for each fixed $\epsilon>0$.
+
+For $\frac{c_j}{8}\le x\le \frac{c_j}{4}$ and all sufficiently large $j$, both $x$ and $4x$ belong to $[x_j,b_j]$. It follows that
+\[
+ \ell(e^{4x})=c_j,\qquad
+ \Theta(e^x)\le\Theta(x)\le c_j e^{-2x}/2+C e^{-c_j}.
+\]
+Consequently $\ell(e^{4x})+e^x\Theta(e^x)\le C'c_j$ there. After $t=e^x$, each of these disjoint intervals contributes at least a fixed positive amount to \eqref{eq:tailcondition}.
+
+\subsection{Failure without integrability at zero}
+
+The divergence of $\int_1^\infty \frac{dt}{t\ell(t)}$ alone does not imply that the exit integral can be finite, even if both $\ell$ and $\Phi$ are nondecreasing. We give an example with $\Phi(u)\to0$ as $u\downarrow0$.
+
+For this second example write $h(x)=\ell(e^x)$ again. Start with $x_0=0$, $h(0)=1$. Given $x_j$ and $c_j=h(x_j)$, set
+\[
+ b_j=x_j+c_j,\qquad a_j=e^{2b_j}/c_j,\qquad x_{j+1}=2a_j.
+\]
+Then $x_j<b_j<a_j$ since $1\le c_j\le b_j$. Define
+\[
+ h(x)=
+ \begin{cases}
+ c_j & x_j\le x\le b_j,\\
+ e^{2x}/a_j & b_j\le x\le a_j,\\
+ e^{2x}/x & a_j\le x\le 2a_j .
+ \end{cases}
+\]
+Then $h$ is nondecreasing and $e^{-2x}h(x)=\Phi(e^{-x})$ is nonincreasing and tends to zero. Each interval $[x_j,b_j]$ contributes at least one to $\int_0^\infty \frac{dx}{h(x)}$.
+
+At any vertex $o$ of any connected locally finite infinite simple graph, fix a neighbor $y$. For $A=\{o,y\}$, following the edge back and forth gives $\PP_o(\tau_A>n)\ge e^{-c n}$ for a fixed $c>0$. On each range $a_j\le cn\le2a_j$,
+\[
+ \Phi(\PP_o(\tau_A>n))\ge\Phi(e^{-cn})=\frac1{cn}.
+\]
+The ranges are disjoint and contribute a fixed positive amount each for all sufficiently large $j$. Thus $F_\Phi(o,v)=\infty$ as soon as $v\ge m(A)$. This shows why an unrestricted converse to Theorem~\ref{thm:optimized}(i) is impossible.
+
+\subsection{The geometry and the optimization}
+
+For prescribed balls a lower bound on the probability of a long stay suffices for the quadratic statistic. For example, if $\PP_o(\tau_A\ge t)\ge p$ for an integer $t\ge1$, then $\EE_o(\tau_A\wedge\tau_A')\ge p^2 t$ for an independent copy. Also if $\sup_{x\in A}\EE_x\tau_A\le K\EE_o\tau_A<\infty$, writing $T=\EE_o\tau_A$ gives
+\[
+ T\le n+KT\PP_o(\tau_A>n)
+\]
+by the Markov property. Summing the squared lower bound for integers $0\le n<\frac{T}{2}$ gives $\EE_o(\tau_A\wedge\tau_A')\ge \frac{T}{8K^2}$. The long residence times in Section~\ref{sec:sharp} are reached with small probability. A uniform comparison of the mean exit times over the starting points would rule out those examples by \eqref{eq:hardy}.
+
+The possibility of small annular resistances on recurrent graphs with uniform volume growth is known. In particular, Ebrahimnejad and Lee \cite[Theorem~1.5 and Section~3.4]{EL} give recurrent unimodular random planar examples for rational $d>3$ with resistance from the radius-$R$ ball to the complement of the radius-$2R$ ball bounded above by $C(\epsilon)R^{-1+\epsilon}$. In their column models \cite[Lemma~3.15 and Section~3.3.3]{EL}, the projected walk reaches a column separated by an intervening block of width $b^h$ in mean time at most a constant times $b^{h d_w(b,k)}$. This forces exit from the ball of radius $b^h$ since the column projection is $1$-Lipschitz. For their parameters $k>b$ the time exponent is strictly below the volume exponent. A mean bound of this form already implies convergence of the quadratic ball sum.
+
+Our two constructions use different hypotheses. The prescribed-ball examples control volumes at every center for any real $d>2$. The optimized counterexamples have constant degree three and one end. In fact the optimized examples violate every uniform polynomial upper bound on volume. Between successive stages the complete binary trees have $\frac{W_{s+1}}{W_s}$ leaves, with this ratio tending to infinity since $L_{s+1}=2L_s$ and $1\le S_s\le L_s$. A ball centered at a tree root, of radius one more than the height, contains every leaf. The final degree adjustment preserves these trees. Finally, Theorem~\ref{thm:resolvent} uses no geometric hypothesis, but the set is chosen separately for each discount. Theorem~\ref{thm:optimized} with $\ell=1$ shows that optimizing a single set for the full sum of squared survival probabilities can lose divergence altogether.
+
+Another comparison uses randomized stopping times whose terminal masses are bounded by $\frac{m(x)}{v}$ at every vertex $x$. Twice the integral of the minimum mean time against $\frac{\dd v}{v^2}$ is exactly $g(o,o)$ by \paperref{stopping}{thm:green}. An exit from a set of mass $v$ may place most of its terminal mass at just one vertex. The density constraint controls this concentration directly.

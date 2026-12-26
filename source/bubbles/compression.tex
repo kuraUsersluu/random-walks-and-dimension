@@ -1,0 +1,76 @@
+\section{Hilbert compression}\label{sec:compression}
+
+Write $\sigma=\frac{d}{2}$ for binary lamps and $\sigma=\frac{d+2}{4}$ for the other two choices. We prove
+\[
+       \alpha_2^\#(G_d(\Lambda))
+           =\alpha_2^*(G_d(\Lambda))=\frac1{2\sigma}.
+\]
+The upper bound is the usual speed obstruction. We give the argument since the finite sets needed for it have already appeared.
+
+\subsection{The upper bound}
+
+Replace each triangular weight in the construction of the test function in Section~\ref{sec:return} by the indicator of the full interval $[-m,m]$. Let $A_m$ be the support of this new function. Under its uniform law the outer cursor is uniform and all allowed lamp values are independently uniform. An outer shift can leave $A_m$ only at an end of the interval. A switch can leave only if its lamp has an inner cursor at an end, with the integer itself serving as cursor in $\Z$. Therefore for each fixed word $w$,
+\[
+                         |A_m w\triangle A_m|/|A_m|\longrightarrow0.
+\]
+
+Take the walk with uniform steps in our symmetric generating set. Reflect at the boundary of $A_m$ by replacing attempted exits by holding. For the resulting stationary walk $Z_j$ started uniformly and any $1$-Lipschitz Hilbert map $F$ on the group,
+\[
+    \EE\|F(Z_n)-F(Z_0)\|^2
+       \le n\EE\|F(Z_1)-F(Z_0)\|^2\le n .
+\]
+Indeed diagonalizing the symmetric transition matrix reduces the first inequality to $1-t^n\le n(1-t)$ on $[-1,1]$. For fixed $n$ the fraction of starting points whose radius $n$ ball lies in $A_m$ tends to one. If $F$ gives compression $a>\frac{1}{2}$, passing to the limit yields
+\[
+      n\ge c^2\EE |X_n|^{2a}\ge c^2(\EE|X_n|)^{2a}\gtrsim n^{2a\sigma}.
+\]
+This proves $a\le\frac{1}{2\sigma}$.
+
+\subsection{A cocycle measuring the extent of the configuration}
+
+Allow every lamp value in $D_m$ and take the subgroup
+\[
+ U_m=\{(\lambda,(f,0)):\supp\lambda\subseteq D_m,\quad
+                                  \supp f\subseteq[-m,m]\}.
+\]
+It is a subgroup since $(f,0)$ of this kind preserves $D_m$ by~\eqref{eq:action}. On the right coset space $U_m\backslash G_d(\Lambda)$ use the unit vector $\psi_m$ proportional to
+\[
+                  \sum_{i=-m}^m(1-|i|/m)\one_{\{U_m a^i\}}.
+\]
+Here $a$ denotes the embedded shift. These cosets are distinct by the outer cursor. On functions use the unitary representation $T_g h(U_m y)=h(U_m yg)$. Right multiplication by $b$ fixes every displayed coset, since $a^i b a^{-i}$ is a base toggle at $i$. So does any switch at $o$, since $a^i o\in D_m$. The shift costs $O(\frac{1}{m})$ in norm.
+
+For $0<\epsilon<\frac{1}{2}$ take the cocycle
+\begin{equation}\label{eq:boxes}
+       V(g)=\bigoplus_{m=2^j,\ j\ge1}
+                            m^{1-\epsilon}(T_g\psi_m-\psi_m).
+\end{equation}
+The squared norms on generators sum to $O(\sum_j2^{-2\epsilon j})$. Thus $V$ is well defined and Lipschitz, and its cocycle identity gives an affine isometric action. At each included scale either $\|V(g)\|\ge m^{1-\epsilon}$ by disjointness of supports, or $g=a^{-i}u a^j$ for some $u\in U_m$ and $|i|,|j|\le m$. In the second case Lemma~\ref{lem:cover} gives, for $g=(\lambda,y)$,
+\begin{equation}\label{eq:overlap}
+       |\supp\lambda|\lesssim m^d,\qquad
+       |g|\le C m^d+\sum_x|\lambda(x)|_\Lambda ,
+\end{equation}
+since the outer shifts only permute lamps.
+
+For $C_2$ the second alternative implies $|g|\le C' m^d$. Choosing $m$ dyadic and comparable to a sufficiently small multiple of $|g|^{\frac{1}{d}}$ forces the first alternative. Hence the equivariant exponent is at least $\frac{1}{d}$ by letting $\epsilon$ decrease to zero. Bounds for large $|g|$ suffice throughout, since adjoining the bounded cocycle $T_g\one_{\{e\}}-\one_{\{e\}}$ in the regular representation separates all nonidentity points.
+
+\subsection{The inner lamp lengths}
+
+Both infinite lamp groups have Lipschitz Hilbert cocycles $u_\epsilon$ with
+\[
+                  \|u_\epsilon(w)\|\gtrsim |w|_\Lambda^{1-\epsilon}.
+\]
+For $\Z$ take the identity. For $B$ take~\eqref{eq:boxes} on $B$ itself with subgroup $\{(f,0):\supp f\subseteq[-m,m]\}$. The same generator estimates hold, and an overlap now implies word length $O(m)$ by a single sweep of the line. This gives the claimed exponent.
+
+Write $\rho$ for the linear part of the lamp action. The function
+\[
+                       U(\lambda,y)(x)=u_\epsilon(\lambda(x))
+\]
+is a Lipschitz cocycle in the Hilbert direct sum over $S$. Indeed its representation sends $h(x)$ to $\rho(\lambda(x))h(y^{-1}x)$, and the identity follows from the product rule.
+
+Use $V\oplus U$ and take $m$ dyadic with $m\asymp |g|^{\frac{1}{1+\frac{d}{2}}}$. In case~\eqref{eq:overlap}, $m^d=o(|g|)$ since $d<2$. H\"older's inequality yields
+\[
+  \|U(g)\|\gtrsim
+    \left(\sum_x |\lambda(x)|_\Lambda^{2-2\epsilon}\right)^{1/2}
+    \gtrsim \frac{|g|^{1-\epsilon}}{m^{d(1/2-\epsilon)}}
+    \asymp m^{1-(1-d/2)\epsilon}.
+\]
+Thus in both cases the norm is at least a constant times $m^{1-\epsilon}$. Letting $\epsilon$ decrease to zero proves the lower bound $\frac{1}{1+\frac{d}{2}}$ and completes the three theorems.

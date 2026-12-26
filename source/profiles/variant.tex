@@ -1,0 +1,85 @@
+\section{A second graph with expensive regular cutoffs}\label{sec:variant}
+We now assume $\beta>p>1$. We keep the binary rules at small scales and use the two sets of allowed digits in \paperref{switches}{prop:extension} at larger scales. We state the estimates in terms of open balls in the construction, and convert back to closed balls below.
+
+For a nonnegative nondecreasing function $\omega$ on $[0,\infty)$ with $\omega(t)\to0$ as $t\downarrow0$, let $\operatorname{cap}^{\omega}_p(z,R,K)$ impose the additional requirement
+\[
+ |f(v)-f(w)|\le \omega(d(v,w)/R)\qquad(v,w\in V)
+\]
+in the definition of capacity. An empty infimum is infinite.
+
+\begin{theorem}\label{thm:alternative}
+Assume \eqref{eq:series} with $\beta>p>1$. There is a one-ended infinite graph as in Theorem~\ref{thm:main} with the following modifications. The enlargement $2$ in \eqref{eq:mod} is replaced by a fixed constant $C_*$. The failures in \textup{(iv)} are asserted at $q=p$. In place of the Lipschitz cutoff assertion, there exist a fixed centre $o$ and radii $R_j\to\infty$ such that for every fixed $K>1$ and every $\omega$ as above,
+\begin{equation}\label{eq:loss}
+ R_j^{-\zeta}\operatorname{cap}^{\omega}_p(o,R_j,K)
+ \longrightarrow\infty .
+\end{equation}
+For $\omega(t)=Ht^\theta$ with $H,\theta>0$, the left side is at least $c_K(\log R_j)^\delta$ eventually, for some $\delta>0$. If $\Phi(A)\lesssim A^{-S_*-\epsilon}$ for some $\epsilon>0$, the graph can be chosen with lower bound $c_K R_j^\delta$ instead. With these modifications the volume, path, modulus and cutoff estimates hold uniformly on a sequence of finite connected simple graphs of bounded degree and diverging diameters, with centres $o_j$, $R_j=o(\diam G_j)$, volume bounds up to the diameter, and the lower bound on capacity for $1\le R\le\frac{\diam G_j}{4(K+3)}$. At $q=p$ there are no uniform constants in the Poincar\'e or elliptic Harnack inequalities on this sequence.
+\end{theorem}
+
+\subsection{The upper levels}
+Write $s=\sigma=p+\zeta-1$ in the remainder of the construction. Take integers $k<m<N$. For columns $0\le x<b^N$ use $N$ digits, each with $M_i$ choices. The lower $k$ digits follow the rules of Section~3 with the boundary data specified below. Their values are independent of the actual upper digits. At each level let $A_i^0$ be the open alphabet of size $L_i$. Let $A_i^1=A_i^0$ for $i\le m$. For $i>m$ take a second set of size $L_i$ with $|A_i^0\cap A_i^1|=\frac{L_i}{2}$ and $0$ in the intersection. This is possible since $s<Q-1$ and $b$ is large.
+
+A test at height $H$ requires the digits $1,\ldots,H$ to belong to the sets $A_i^c$ for one common $c=0$ or $1$. If only one colour passes, all primary values $F_i$ for $1\le i\le k$ must also equal that colour. For a horizontal step between $x-1$ and $x$ use the test at the largest $H$ with $b^H\mid x$. For a switch at $S_i$ use the test at $i-1$, and when $i\le k$ retain all the binary switch conditions in Section~3. A tile of level $i$ is one $i$-cell with all digits above $i$ fixed. Lemma~\ref{lem:diam} bounds tile diameters by $10 b^i$ for $i\le k$, and the same bound holds at higher levels by clearing lower digits before a switch.
+
+For the infinite graph use a core with nonnegative columns and eventually zero labels. In the core every test uses only $A_i^0$, and no primary values are required. Successive finite graphs have $m_{j+1}\ge B N_j+2$ for an integer $B\ge2$ fixed below. Join each label at column zero in graph $j$ with all digits allowed for colour zero and all primary values zero to the core vertex at column $b^{m_j}$ with the same digits and zeros above $N_j$. We call these edges bridges. The centre $o$ is at column zero of the core with all digits zero.
+
+\subsection{The binary rules at the upper boundary of the lower string}
+Take virtual digit $2$ at $k+1$, zeros higher up, and
+\[
+ F_{k+1}=0,\qquad G_{k+1}=1,\qquad F_i=G_i=0\quad(i>k+1).
+\]
+This extra value $G_{k+1}=1$ lets a terminal digit choose either colour at the same target level $k+1$, independently of all the actual upper digits. Apply Section~3 to the $k$ physical digits below this boundary. Thus $F_k=1$ exactly for $3$ and $\ReadSecondary$ at $k$. Lemma~\ref{lem:tail} remains valid since the two initial digits interrupt the block and the excluded readings include every target at or above the starting level. Taking $1$ or $3$ at $k$ and the suffixes in that lemma gives at least $c_0 b^{sk}$ allowed strings of each constant primary value, and at least $c_0 b^{(Q-1)k}$ with unrestricted alphabets. The all-zero string has every primary value zero. The standard string of a given value uses $1$ or $3$ at $k$ and all $1$ below.
+
+For a sufficiently large fixed $C_{10}$ use Lemma~\ref{lem:choose} to arrange
+\begin{align}
+ &\sum_{a\ge1} b^{\beta a-d_0 T(a)}\quad\text{is arbitrarily small},\label{eq:smallseries}\\
+ &b^{-\zeta a-s T(a)}\gtrsim\Phi(A)
+ \qquad(1\le a\le C_{10}+\log_b A).\label{eq:targetpower}
+\end{align}
+The necessary $C_{10}$ depends only on the geometric comparisons in Section~\ref{sec:joining}. These use uniform tile bounds, independently of the lengths $T(a)$.
+
+We repeat the terminal cost calculation to account for the virtual difference $|F_{k+1}-G_{k+1}|=1$. As in Section~4, let $f_n,g_n$ be the sums of $|F_i-F_{i+1}|^p$ and $|F_i-G_i|^p$ over prefixes through $i=k-n$, respectively. The virtual difference gives $g_{-1}=1$, and $f_0=2$ from the seed $3$ and the symbol reading $G_{k+1}$. All other nonphysical costs vanish. On physical depths the marked continuations give $g_n\le\sum_{r\ge1}f_{n-r}$ as in \eqref{eq:g}. Writing $\widetilde f_n=b^{-d_0 n}f_n$ and similarly for $g$, this gives
+\[
+ \widetilde g\le b^{d_0}\delta_{-1}+H_0*\widetilde f,\qquad
+ H_0=\sum_{r\ge1} b^{-d_0 r}\delta_r .
+\]
+The recurrence \eqref{eq:rec} at $n\ge1$ also counts the virtual secondary difference when the target level is $k+1$. With $M=b^{Q-1}$ there are at most $CM^a$ intervening choices for a target $a$ levels higher, and $M b^{-d_0}=b^\beta$. Thus
+\begin{align*}
+ \widetilde f &\le 2\delta_0+K_1*\widetilde f+K_2*\widetilde g,\\
+ K_1&=b^{-d_0}\delta_1+
+ C\sum_{a\ge1}\sum_{t\ge T(a)} b^{-d_0t}
+       \sum_{r=0}^{a-1}b^{\beta r}\delta_{t+r},\\
+ K_2&=b^{-d_0}\delta_1+
+ C\sum_{a\ge1}\sum_{t\ge T(a)}b^{\beta a-d_0t}\delta_{t+a}.
+\end{align*}
+Here convolutions involving the virtual term are on integer indices. By increasing $b$ and then using \eqref{eq:smallseries} we get $\|K_1+K_2*H_0\|_1<\frac{1}{2}$. Hence
+\[
+ \widetilde f\le
+ \sum_{j\ge0}(K_1+K_2*H_0)^{*j}*
+ (2\delta_0+b^{d_0} K_2*\delta_{-1}).
+\]
+This is a fixed summable majorant. Write $e_k$ for its coefficient at $k-1$. The terminal cost per column is at most $b^{d_0 k}e_k$.
+
+Choose increasing $k$ with $e_k\le\frac{1}{k}$. Put
+\[
+ L=\left\lfloor\frac{\log k}{2\log M_+}\right\rfloor,\qquad
+ N=k+L,\qquad m=k+\lfloor L/2\rfloor,\qquad R_j=b^{k+\lfloor3L/4\rfloor}.
+\]
+Then $M_+^L e_k\le1$. Thin the sequence to obtain the required spacing of the $m_j$. The finite centre $o_j$ has column zero and the zero label.
+
+\subsection{Transfer of the cutoff estimates}
+We apply \paperref{switches}{prop:extension} with alphabet sizes $M_i$, allowed sizes $L_i$, and the two upper tests just specified. It gives the uniform volume bounds, capacity upper bound, failure of the two inequalities at $q=p$, and the regular cutoff lower estimate under three conditions on the lower digits. First, the labels must be constant within the appropriate cells, with $F_1$ preserved by horizontal moves and by switches above level one. Here the records consist just of the raw digits, independently of the column. These moves preserve $F_1$ by definition, and $F_2$ depends only on digits of indices at least two. Second, the tile bound and the two families of constant strings of the stated sizes are exactly those verified above. Finally, by the majorant just obtained, summing the terminal cost over a full $k$-cell gives at most
+\[
+ b^k b^{d_0 k}e_k=b^{\zeta k}e_k ,
+\]
+as required. The one-endedness and transience conclusions apply to the core with these same alphabet sizes, since $s>1$.
+
+In particular the estimate proved there by compression of the upper digits, \paperref{switches}{prop:trade}, gives
+\[
+ R_j^{-\zeta}\operatorname{cap}^{\omega}_p(o,R_j,K)
+ \ge c_K \Lambda^t\left(1-C_K b^t\omega(C b^k/R_j)\right)_+^p
+ \qquad(1\le t\le L/4-O_K(1))
+\]
+for some $\Lambda>1$, and similarly at $o_j$. For closed balls apply the open-ball estimate at $K+1$ to the same cutoff. This proves \eqref{eq:loss} by taking $j$ to infinity first and then $t$ to infinity. In the H\"older case take $t=\lfloor\tau L\rfloor$ with $\tau=\min(\frac{1}{8},\frac{\theta}{4})$, obtaining a lower bound $c_K\Lambda^{\lfloor\tau L\rfloor}$, hence the logarithmic loss. The open-ball volume and upper capacity estimates also give the closed-ball estimates, using an inner open ball of radius $\frac{(1+K)R}{2}$ and outer open ball of radius $KR$ for capacity.
+
+The remaining estimates require paths between balls. We prove them for the binary labels, including paths crossing a bridge.

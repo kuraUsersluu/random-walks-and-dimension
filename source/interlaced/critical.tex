@@ -1,0 +1,79 @@
+\section{Information at the leading term of the entropy}\label{sec:critical}
+
+The deterministic threshold in~\eqref{eq:deterministic} at $\theta=1$ has a special property for walks of positive asymptotic entropy. We compare laws having the same two asymptotic equivalents as in Theorem~\ref{thm:optimal}.
+
+\begin{proposition}\label{prop:critical}
+Let $0\le\gamma\le\frac{1}{2}$, $h>0$ and suppose
+\begin{equation}\label{eq:extremal}
+       a_n\sim 2\sqrt{hn}(\log\log n)^\gamma,\qquad
+       H(X_n)\sim hn(\log\log n)^{2\gamma-1}.
+\end{equation}
+Then
+\begin{equation}\label{eq:critical}
+       \limsup_n\frac{-\log\PP(B_n\le hn(\log\log n)^{2\gamma-1})}
+                         {\log\log n}\le1.
+\end{equation}
+If $\gamma=\frac{1}{2}$, equality holds under the additional condition
+\begin{equation}\label{eq:moment}
+              \EE[B\one_{\{B>t\}}]=O((\log t)^{-a})
+                     \quad\text{for some }a>0.
+\end{equation}
+For example, $\EE[B(\log(e+B))^a]<\infty$ suffices.
+\end{proposition}
+
+\begin{proof}
+Fix $\epsilon>0$. We first show that there is $\delta>0$ such that for all sufficiently large $k$,
+\begin{equation}\label{eq:fixedloss}
+ \PP\big(B_k\le(1-\delta)hk(\log\log k)^{2\gamma-1}\big)
+                         \gtrsim_\epsilon(\log k)^{-1-\epsilon}.
+\end{equation}
+Take $q=1+\epsilon$ and $\frac{h}{q}<t'<t<h$. For each $k$ choose an integer $n$ for which the quantity $u$ in the proof of Proposition~\ref{prop:blocks} satisfies $u\sim \frac{k}{8}$, using $d=t'(\log\log n)^{2\gamma-1}$. This is possible since $u$ increases to infinity with successive ratios tending to one. At least one integer $m\in[\frac{u}{4},4u]$ satisfies
+\[
+              \PP\big(B_m\le tm(\log\log m)^{2\gamma-1}\big)
+                                  >(\log m)^{-q}.
+\]
+Indeed otherwise the proof on this range alone would give $a_n\ge(2-o(1))\sqrt{qdn\log\log n}$, contradicting~\eqref{eq:extremal} since $qt'>h$.
+
+For large $k$, $\frac{k}{40}\le m\le \frac{3k}{4}$. The information in the product of the remaining independent $k-m$ increments is at most
+\[
+                 (h+(h-t)/100)(k-m)(\log\log k)^{2\gamma-1}
+\]
+with probability bounded below by a positive constant, by Markov's inequality and~\eqref{eq:extremal}. The information in the final endpoint is at most the sum of the two block informations since $p_k$ is the convolution. Both block lengths have iterated logarithm equivalent to $\log\log k$, so we obtain~\eqref{eq:fixedloss} with, for example, $\delta=\frac{h-t}{200h}$. This proves~\eqref{eq:critical}.
+
+Now take $\gamma=\frac{1}{2}$ and assume~\eqref{eq:moment}. Write
+\[
+             A_m=B_m/m,\qquad L=1+\EE B,\qquad V_m=A_m\wedge L .
+\]
+The step entropy is finite and $\EE A_m\ge h$ by subadditivity. The amount removed by truncation satisfies
+\begin{equation}\label{eq:cut}
+        \EE(A_m-L)_+
+                 \le \EE[B\one_{\{B>\sqrt m\}}]+\frac{\EE B}{\sqrt m}
+                 = O((\log m)^{-a}).
+\end{equation}
+Indeed $A_m$ is bounded by the average of $m$ independent step informations. Delete the terms above $\sqrt m$. The remaining average has mean at most $L-1$ and variance at most $\frac{\EE B}{\sqrt m}$. Its excess above $L$ is bounded by its squared deviation from the mean.
+
+Let $\phi(s)=s^2$ on $[0,L]$ and $\phi(s)=2Ls-L^2$ above $L$. As in \paperref{peres}{lem:truncate},
+\begin{equation}\label{eq:phi}
+        h^2\le\EE\phi(A_{2m})\le\EE\phi(A_m)-\tfrac12\Var(V_m).
+\end{equation}
+For the lower bound use convexity and $\EE A_{2m}\ge h$. For the upper bound take an independent copy $A'_m$ for the second block. We have $A_{2m}\le\frac{A_m+A'_m}{2}$ and
+\[
+  \frac{\phi(x)+\phi(y)}2-\phi\left(\frac{x+y}2\right)
+      \ge\frac14\big((x\wedge L)-(y\wedge L)\big)^2.
+\]
+For $x\le y$ the left side is nondecreasing in $y$, so the only case crossing $L$ reduces to $y=L$.
+
+Consequently $\sum_{j\ge0}\Var(V_{2^j})<\infty$. By~\eqref{eq:cut}, $\EE V_m\ge h-o(1)$, so~\eqref{eq:fixedloss} gives $\Var(V_{2^j})\gtrsim_\epsilon j^{-1-\epsilon}$. For $m=2^l$ sum~\eqref{eq:phi} from $j=2l$ onwards to obtain
+\begin{align*}
+ l^{-\epsilon}&\lesssim_\epsilon \EE\phi(A_{m^2})-h^2\\
+               &\le(\EE V_m)^2-h^2+\Var(V_m)/m+2L\EE(A_m-L)_+ .
+\end{align*}
+For the second line use $m$ independent blocks of length $m$. Clipping their mean term by term costs at most the last term, since $\phi$ is $2L$-Lipschitz. On the clipped average $\phi$ is the square. For $0<\epsilon<a$ the inequality implies $\EE V_m-h\gtrsim_\epsilon l^{-\epsilon}$.
+
+If the upper limit in~\eqref{eq:critical} were below one, then $\PP(A_{2^l}\le h)\gtrsim l^{-p}$ for some $p<1$ and all large $l$. Choose $0<\epsilon<\min(a,\frac{1-p}{2})$. Then
+\[
+       \Var(V_{2^l})\ge(\EE V_{2^l}-h)^2\PP(A_{2^l}\le h)
+                     \gtrsim_\epsilon l^{-p-2\epsilon},
+\]
+contradicting summability.
+\end{proof}

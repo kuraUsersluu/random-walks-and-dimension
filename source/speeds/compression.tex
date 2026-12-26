@@ -1,0 +1,41 @@
+\section{Hilbert compression on the same graphs}\label{sec:compression}
+
+For a finitely generated group with word length $|\cdot|$ let $\alpha_2^*$ be the supremum of $u\in[0,1]$ for which a Lipschitz map $F$ to Hilbert space satisfies
+\[
+                 \|F(g)-F(h)\|\ge c|g^{-1}h|^u\qquad (g\ne h).
+\]
+The equivariant exponent $\alpha_2^\#$ uses orbit maps of affine isometric actions. The following formula allows irregular orders of the finite groups.
+
+\begin{theorem}\label{thm:compression}
+For the construction of Section~\ref{sec:group} with $k_i=32^i$ and arbitrary integers $m_i\ge1$,
+\[
+       \alpha_2^\#=\alpha_2^*
+          =\left(\limsup_{i\to\infty}
+                       \frac{\log(k_i m_i)}{\log k_i}\right)^{-1}
+\]
+with reciprocal zero for infinity. In Theorem~\ref{thm:powers} the value is $\frac{1-\gamma}{2\gamma}$.
+\end{theorem}
+\begin{proof}
+Denote the group by $G$ and write $w$ for the limsup. For finite $w$ and each $\epsilon>0$,
+\[
+              k_i+\sum_{s\le i}L_s\lesssim_\epsilon k_i^{w+\epsilon},
+\]
+by~\eqref{eq:size} and geometric summation. Let $U_i$ consist of the words with final cursor zero and all cursor positions in $[-k_i,k_i]$. The elements admitting such a word form a subgroup by concatenation and inversion. In the right translation representation $T_g h(U_i y)=h(U_i yg)$ on $\ell^2(U_i\backslash G)$ use the unit vector $\psi_i$ proportional to
+\[
+            \sum_{|j|\le k_i}(1-|j|/k_i)\one_{\{U_i\tau^j\}}.
+\]
+These cosets are distinct by the cursor. Right multiplication by switches fixes them since the conjugated switches at $j$ are represented by confined loops. A shift therefore changes the vector in norm by $O(\frac{1}{k_i})$, as does each generator in~\eqref{eq:sws}. The cocycle
+\[
+                        g\longmapsto
+               \bigoplus_{i\ge1}\frac{k_i}{i}(T_g\psi_i-\psi_i)
+\]
+is Lipschitz by summability of $i^{-2}$.
+
+An overlap of the supports of $\psi_i$ and $T_g\psi_i$ implies $g=\tau^{-j}u\tau^l$ for $u\in U_i$ and $|j|,|l|\le k_i$. Such a word stays within $[-2k_i,2k_i]$ in the shift and switch generators. The single-interval proof of Lemma~\ref{lem:short} applies since $4k_i+1<k_{i+1}$. Thus $|g|\lesssim_\epsilon k_i^{w+\epsilon}$. For large $|g|$ choose $k_i$ comparable to a sufficiently small multiple of $|g|^{\frac{1}{w+\epsilon}}$. Disjoint supports force norm at least $\frac{k_i}{i}$. Adding the bounded cocycle given by the difference of two point masses in the regular representation separates the finitely many short words. This proves $\alpha_2^\#\ge\frac{1}{w}$ on letting $\epsilon$ decrease to zero.
+
+For the upper bound fix $i$ and consider changes at the single lamp of cycle $i$ with coordinate zero. The group contains a copy of $\Gamma_{m_i}$ supported on this lamp alone. In fact take the words of Lemma~\ref{lem:lamps}(ii), applying the $A$ switches at zero and the $B$ switches at $k_i$. On smaller cycles $k_i$ is a multiple of the full period, so the two types act at distinct points. On larger cycles the two points of application also give distinct affected lamps. The separate products are trivial, so all these other effects and both line lamps cancel. Return the cursor to zero. For each generator of the lamp group this costs at most $C k_i$ letters by the bounded-length assertion of the lemma.
+
+Conversely, a word representing such a change by $v\in\Gamma_{m_i}$ must travel at least $k_i$ each time the type of switch at the chosen lamp changes. Combining consecutive switches in the same subgroup shows that its length is at least $k_i(|v|_{A\cup B}-1)$. For a uniform $v$, with probability at least $\frac{1}{2}$ we have $|v|_{A\cup B}\ge c m_i$ for large $m_i$, by~\eqref{eq:size} and the uniform bound on the number of generators.
+
+Restrict any $1$-Lipschitz Hilbert map to this copy. The mean squared distance between images of two independent uniform points is at most $C k_i^2$. Indeed on mean-zero functions the operator $P_A P_B$ has norm at most $\theta<1$ by Lemma~\ref{lem:lamps}. Subtract the mean, apply this contraction coordinatewise and use the triangle inequality to bound the $L^2$ norm by $(1-\theta)^{-1}$ times the $L^2$ difference under averaging over a pair of switches. Each such pair costs $O(k_i)$ in the ambient group. A compression power $u$ thus requires $(k_i m_i)^u\lesssim k_i$ whenever $m_i$ is sufficiently large. Taking a subsequence approaching the limsup proves $u\le\frac{1}{w}$ for $w>1$, including $w=\infty$. For $w=1$ the bound is immediate. In the power examples $k_i m_i\asymp k_i^{\frac{2\gamma}{1-\gamma}}$, giving the stated value.
+\end{proof}

@@ -1,0 +1,61 @@
+\section{The two moment constraints at an extremum}\label{sec:contacts}
+
+To dominate several moments at once, we will maximize every nonnegative linear combination of the signed moments $\epsilon(s)H_\sigma(s)$. Such a combination is the integral of $A$ in \eqref{eq:target}. The key point is that each maximizing measure is unique and has just $d+1$ nodes. We first impose a single weighted constraint and then vary the weight until the two original bounds are both attained.
+
+For $0<\gamma<1$ combine the two constraints in \eqref{eq:budgets} using the weight
+\[
+ W_\gamma(t)=\gamma+(1-\gamma)t^n.
+\]
+For $A$ as in \eqref{eq:target} write
+\begin{equation}\label{eq:dist}
+ E(\gamma)=\inf_{P\in\mathcal P_\Lambda}
+       \sup_{t\ge0}\frac{|A(t)-P(t)|}{W_\gamma(t)} .
+\end{equation}
+All quotients in this formula extend continuously by zero at infinity. The infimum is attained by finite dimensionality, and it is positive by linear independence.
+
+\begin{proposition}\label{prop:contact}
+For each $\gamma$ there is a unique real signed measure $\sigma_\gamma$ maximizing $\int A\dd\sigma$ subject to annihilating $\mathcal P_\Lambda$ and $\int W_\gamma\dd|\sigma|\le1$. The maximum is $E(\gamma)$. The support consists of exactly $d+1$ nodes and contains zero exactly when $0\in\Lambda$. The weights are oriented as in Lemma~\ref{lem:atomic}. If $P$ is any minimizer in \eqref{eq:dist}, $A-P$ vanishes at $d$ distinct positive points.
+\end{proposition}
+\begin{proof}
+Let $R=A-P$ and $E=E(\gamma)$. Hahn--Banach applied to the distance in $C([0,\infty])$ and the measure representation of its dual give a real signed measure of variation one annihilating the functions $\frac{t^\lambda}{W_\gamma(t)}$ and attaining the distance on $\frac{A}{W_\gamma}$. It must be supported where $|R|=E W_\gamma$, with sign given by $R$. There is no contact at infinity since $E>0$. Dividing by $W_\gamma$ gives the required measure. The contact and sign conditions hold for every maximizer by equality in the integral bound.
+
+\smallskip
+\noindent\emph{Counting the contacts.}
+The nonzero coefficients at strictly positive powers in $R$ have at most $d-\one_{\{0\in\Lambda\}}$ sign changes. Indeed, consider consecutive target exponents with positive coefficients $\alpha_s$ in \eqref{eq:target}. If $m$ prescribed exponents lie between them, the two endpoint signs agree up to the factor $(-1)^m$. At most $m+1$ changes are possible there, and their parity forces at most $m$. Before the first and after the last target, each strictly positive prescribed exponent adds at most one.
+
+Each positive contact is a zero of multiplicity at least two of $R-E W_\gamma$ or $R+E W_\gamma$, since these functions have fixed signs. The two constant terms are of opposite weak signs, because $|R(0)|\le E\gamma$. They contribute at most one additional sign change in total. The leading terms of degree $n$ have opposite signs and contribute one more. Lemma~\ref{lem:signs} therefore bounds the number of positive contacts by
+\[
+                         d-\one_{\{0\in\Lambda\}}+1.
+\]
+When $0\notin\Lambda$, $R(0)=0$, so zero cannot be a contact. The total number of contacts is at most $d+1$.
+
+A nonzero annihilating measure on these nodes needs at least $d+1$ of them by \eqref{eq:det}. Thus there are exactly $d+1$, including zero if $0\in\Lambda$. Lemma~\ref{lem:atomic} and the integral normalization fix the measure uniquely, with the positive orientation since $\int A\dd\sigma_\gamma>0$. Alternating signs at consecutive contacts give a positive zero of $R$ between each pair.
+\end{proof}
+
+\begin{proposition}\label{prop:two}
+The function $E$ attains a minimum at some $\gamma_*\in(0,1)$. The corresponding $\sigma_{\gamma_*}$ satisfies both constraints in \eqref{eq:budgets} with equality. It uniquely maximizes $\int A\dd\sigma$ over all real signed measures satisfying \eqref{eq:budgets} and the zero conditions.
+\end{proposition}
+\begin{proof}
+Choose any $d+1$ positive nodes with the oriented weights of Lemma~\ref{lem:atomic}. Denote this measure by $\tau$. Move its nodes from $t$ to $ct$, keeping the weights fixed, where $c=(\frac{\gamma}{1-\gamma})^{\frac{1}{n}}$. The zeros are preserved. Its integral of $W_\gamma$ against the variation is $\gamma\int(1+t^n)\dd|\tau|$. The numerator $\int A(ct)\dd\tau(t)$ is a nonzero sum of positive multiples of $c^s$, $0<s<n$. Thus $E(\gamma)$ tends to infinity at both ends of $(0,1)$.
+
+For the dependence on $\gamma$ consider real signed measures $\tau$ satisfying the zeros and $\int(1+t^n)\dd|\tau|=1$. For each,
+\[
+ E(\gamma)\ge\frac{\int A\dd\tau}
+      {\gamma\int\dd|\tau|+(1-\gamma)\int t^n\dd|\tau|}.
+\]
+Equality holds after normalizing $\sigma_\gamma$. On compact subintervals of $(0,1)$ these quotients are equicontinuous, since the denominators are bounded below, so $E$ is continuous. We justify differentiating by establishing continuity of the two moments of the maximizing variation.
+
+Let $\gamma_i\to\gamma\in(0,1)$. Put on each node of $\sigma_{\gamma_i}$ its signed mass multiplied by $1+t^n$. These masses are bounded. Pass to a subsequence on which the ordered nodes converge in $[0,\infty]$ and the masses converge. The power quotients $\frac{t^u}{1+t^n}$ for $0\le u<n$ extend by zero at infinity. Removing any limiting node at infinity, undoing the weight and combining coincident masses gives an admissible measure for $\gamma$ attaining $E(\gamma)$. Proposition~\ref{prop:contact} forces $d+1$ distinct finite nodes carrying nonzero masses. Thus none have escaped, collided or vanished, and the limit is $\sigma_\gamma$. This proves continuity of both integrals of the variation.
+
+Use $\sigma_\gamma$ as a competitor after changing the parameter to $\gamma+h$, and $\sigma_{\gamma+h}$ at $\gamma$. Dividing by their respective new costs gives
+\[
+ \frac{E(\gamma)}{1+h\int(1-t^n)\dd|\sigma_\gamma|}
+ \le E(\gamma+h)
+ \le E(\gamma)\left(1-h\int(1-t^n)\dd|\sigma_{\gamma+h}|\right).
+\]
+Both bounds have the same first order term. Hence
+\[
+ E'(\gamma)=-E(\gamma)\int(1-t^n)\dd|\sigma_\gamma|.
+\]
+At an interior minimum the integrals of $1$ and $t^n$ against the variation agree, and their weighted average is one. All measures in \eqref{eq:budgets} are feasible for this $\gamma_*$, so uniqueness follows from Proposition~\ref{prop:contact}.
+\end{proof}

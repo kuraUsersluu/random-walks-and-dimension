@@ -1,0 +1,22 @@
+\section{The reach of the estimates}\label{sec:scope}
+
+\paragraph{From interval averages to a single time.}
+For recurrent renewals with regularly varying return probabilities and a slowly varying renewal function, Alexander and Berger \cite[Theorem~1.3]{AB} obtain a local average for the first-return probabilities. Our assumptions allow large fluctuations in the return probabilities themselves. The restriction to reversible chains supplies log-convex moments for every survival probability in \eqref{eq:marked}. A bound on $G$ then controls both the mass in a short interval and a secant slope, through \eqref{eq:difference} and \eqref{eq:lower}. The product in \eqref{eq:ybound} separates these two effects. A smaller measured increment of $G$, or a smaller drop in the return probabilities on the preceding time interval, improves the estimate even at fixed $\ell_-,\ell_+$. Without such information the graphs in Theorem~\ref{thm:sharp} give equality in the global bounds.
+
+\paragraph{The change at bounded error.}
+When the error in $G_n$ is bounded, subtracting $2C_n$ in \eqref{eq:marked} leaves terms of the same order from the ends and the middle of the convolution. The first correction can have either sign. In fact, \paperref{correction}{thm:bounded} gives a dichotomy between a vanishing correction and fluctuations strictly to both sides of one. The divergent scale in \eqref{eq:scale} is essential to the one-sided bound in Theorem~\ref{thm:rate}.
+
+\paragraph{The size of a loss under a leading equivalent.}
+With only $G_n\sim c\log n$, the proof of Theorem~\ref{thm:main} gives $p_{2n}=n^{-1+o(1)}$ for every reversible chain. The same paired order holds for first returns. Indeed the corner estimate leading to \eqref{eq:partial} applies with $r=x$ and gives an error $O(\frac{x}{A^2})$, which by itself would be too large at $q=0$. In fact for $q=1$ the even moment comparison gives $p_n+p_{n+1}=o(\frac{x}{n})$, since $G_n-G_{\lfloor \frac{n}{2}\rfloor}=o(x)$. The coefficient comparison gives $B_n(0)=o(\frac{1}{nx})$. The first moments of the two sequences through $n$ are $o(nx)$ and $o(\frac{n}{x})$ by summation. Hence the corner sum is $o(1)$ at zero and
+\[
+                C_n(0)=1-\frac1{G_n}+o(1/x).
+\]
+Subtract at $n$ and $\lfloor n^{1+\delta}\rfloor$ with any fixed $\delta>0$. The sum of first-return probabilities in between is asymptotic to $\frac{\delta}{(1+\delta)c x}$. Monotonicity at even times and \eqref{eq:moment} imply $f_{2n}=n^{-1+o(1)}$, and therefore
+\[
+       \log R_n=o(\log n),\qquad
+       \log\frac{p_n+p_{n+1}}{p_{2n}+p_{2n+1}}=o(\log n).
+\]
+Theorem~\ref{thm:long} shows that no prescribed smaller order controls the negative part of $\log R_n$ on all long intervals. The obstruction is already present in simple regular graphs. A regularly varying return sequence with index $-1$ has bounded dyadic ratios, a substantially stronger input, and the paired local equivalent then follows from \paperref{first}{thm:classification}.
+
+\paragraph{Parity and transitivity.}
+The sum of two consecutive terms replaces the spectral weight by $(1+t)$ times that weight at spectral parameter $t$. For the individual first-return probabilities the killed operator may have substantial mass near $-1$ even when adjacent ordinary returns are asymptotic. The sign criterion in \paperref{first}{thm:sign} and the examples in \paperref{parity}{thm:main} address this separate obstruction. The triangles of Section~\ref{sec:layers} remove it uniformly in $q$. They preserve the mass and resistance choices, so a lower spectral gap alone does not force the local equivalent. The graph constructions also use long strings of small blocks between much larger ones. Vertex transitivity imposes additional constraints on this variation. Results for transitive walks and for walks with the same ball counts appear in \papercite{transitive} and \paperref{first}{prop:twographs}, respectively.

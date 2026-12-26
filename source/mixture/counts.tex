@@ -1,0 +1,66 @@
+\section{From successful times to distinct sites}\label{sec:counts}
+
+\begin{proposition}\label{prop:counts}
+For every nonincreasing $W$ satisfying \eqref{eq:weight},
+\begin{align}
+        \EE_n[W(B)|Z-H_r|]&=o\big(\nu_n(w\mu)\big),\label{eq:transfer}\\
+        \EE_n[W(B)(Z-H_r)_+]&\le
+                \frac{C(1+\log n)^C}{n}\nu_n(w\mu^2).
+                                                      \label{eq:duplicate}
+\end{align}
+In particular $\EE_n[W(B)H_r]\sim\nu_n(w\mu)$.
+\end{proposition}
+\begin{proof}
+Read the path cyclically. First consider a site with $k$ visits, $r\le k<2r$. Reserve a largest cyclic gap, using any rule to break ties. The other $k-1$ gaps are consecutive first returns beginning just after this gap. If their total length is at most $S$, the last visit of this list is a cyclic success. Indeed the reserved gap has length at least $n-S>S$. Such a success can be lost from $Z$ only within the two omitted end intervals. At any one of those times the event of $r-1$ preceding returns within $S$ steps has weighted expectation bounded by
+\[
+                  (1+o(1))\nu_n(w q_n^{r-1})
+\]
+by Lemma~\ref{lem:loops} with one unrestricted gap. This accounts for at most $O(\frac{S}{n})\nu_n(w\mu)$.
+
+Suppose now that the total of the $k-1$ other gaps exceeds $S$. There are at most $n$ choices of their initial time. If all have length at most $S$, Lemma~\ref{lem:loops} with $l=1$ and the truncated mean estimate preceding \eqref{eq:single} give an upper bound per choice of
+\[
+                     C k S^{-\gamma}\nu_n(w q_n^{k-1}).
+\]
+If $j\ge1$ of the $k-1$ gaps are longer than $S$, omit their first-return requirement. There are $j+1$ unrestricted gaps including the reserved largest one. Sum over them by Section~\ref{sec:loops} for each choice of the short gaps. The total per initial time is at most
+\[
+       C\sum_{j=1}^{k-1}(j+1)\binom{k-1}j(C S^{-\gamma})^j
+                                      \nu_n(w q_n^{k-1-j})
+           \lesssim k S^{-\gamma}\nu_n(w q_n^{k-1}).
+\]
+Here $q_n$ is bounded below and $k S^{-\gamma}=o(1)$. Sum over the initial times and $r\le k<2r$, using that $q_n$ is uniformly bounded away from one. The result is $o(\nu_n(w\mu))$.
+
+It remains to bound sites with at least $2r$ visits and the excess of successes over sites. Two successes at the same site require disjoint lists of $r$ visits, since there is no return in the $S$ steps after the first success. Both errors are bounded by the number of times spent at sites with at least $2r$ visits. Starting at each such time take the next $2r-1$ consecutive return gaps in cyclic order. There remains one unrestricted gap of positive length. If $j$ of the selected gaps exceed $S$, omit the first-return requirements for these $j$ gaps. Reserve a largest of the $j+1$ unrestricted gaps. There are at most $j+1$ choices. When $j\ge1$, at least $j-1$ of the unreserved gaps have the lower constraint $S$. We may lose a factor $C S^\gamma$ compared with the preceding calculation. Thus the expected number of these times with weight $W$ is at most
+\[
+ C n S^\gamma\sum_{j=0}^{2r-1}(j+1)^2\binom{2r-1}j
+                  (C S^{-\gamma})^j \nu_n(w q_n^{2r-1-j})
+          \lesssim n S^\gamma \nu_n(w q_n^{2r-1}).
+\]
+This proves \eqref{eq:duplicate} and is $o(\nu_n(w\mu))$ by \eqref{eq:scale}. The last assertion of the proposition follows from \eqref{eq:factor} at $k=1$. Taking $W=1$ proves \eqref{eq:mean}.
+\end{proof}
+
+\subsection{Widely separated visits}
+
+For each visited site $x$ let $K_x$ be the largest $k$ for which some $k+1$ visits to $x$ in linear order are separated by successive gaps greater than $S$. The selected visits need not be consecutive. We use the following estimate in reversing the deletion of short loops.
+
+\begin{lemma}\label{lem:separate}
+If $W$ satisfies the assumptions of Proposition~\ref{prop:counts}, then for every fixed $C_0>0$,
+\begin{equation}\label{eq:range}
+       \sum_{x:L_x>0}\ \sum_{j=0}^{\min(K_x,r-1)}
+                           \binom{r-1}j C_0^j\le(\ell+o(1))n
+\end{equation}
+with $\PP_W$-probability tending to one. The error can be chosen deterministic.
+\end{lemma}
+\begin{proof}
+For $1\le j\le r$ count increasing tuples of $j+1$ times at one site, with $j$ gaps greater than $S$. Denote the remaining cyclic gap by $h$. It gives $h$ choices of the initial time. There are $j+1$ unrestricted gaps in Lemma~\ref{lem:loops}. If $h$ is largest bound its multiplicity by $n$. Otherwise its summation with multiplicity costs at most
+$\sum_{i\le n} C i(1+i)^{-1-\gamma}\lesssim n^{1-\gamma}$.
+Using the last estimate of Section~\ref{sec:loops} for the others and dividing by \eqref{eq:marks} gives
+\[
+  \EE_W\#\{x:L_x>0,\ K_x\ge j\}
+      \lesssim(j+1)\big(n(C S^{-\gamma})^j+
+                   j n^{1-\gamma}(C S^{-\gamma})^{j-1}\big)
+      \le n(C' S^{-\gamma})^j
+\]
+after increasing the constant, since $j S^\gamma n^{-\gamma}=o(1)$. The terms with $j>0$ in \eqref{eq:range} thus have expectation at most
+$n((1+C'C_0 S^{-\gamma})^{r-1}-1)=o(n)$.
+Use Markov's inequality and Lemma~\ref{lem:aux} for $j=0$.
+\end{proof}

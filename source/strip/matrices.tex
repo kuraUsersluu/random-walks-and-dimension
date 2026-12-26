@@ -1,0 +1,77 @@
+\section{Complementary power moments}\label{sec:matrices}
+
+Consider complex Borel measures $\mu$ on $[0,\infty)$ satisfying
+\begin{equation}\label{eq:cost}
+ \int\dd|\mu|\le1,\qquad \int t^n\dd|\mu|(t)\le1,
+ \qquad H_\mu(a)=\int t^a\dd\mu(t)\quad(0\le a\le n),
+\end{equation}
+where $t^0=1$ also at zero. We estimate two moments at once for the zero constraints that arise from graph distance. An entry of a matrix power $M^j$ between indices at distance $r$ in its graph of nonzero entries vanishes for $j<r$. Pushing a spectral measure forward by $t=|u|$, with a sign for odd powers, preserves the constraints of the chosen parity.
+
+\begin{theorem}\label{thm:extremal}
+Let $1\le r\le k\le l$ be integers of the same parity, put $n=k+l$ and take
+\[
+ \Lambda=\{j/n:1\le j<r,\ j\equiv k\bmod 2\}
+\]
+in \eqref{eq:BV}. Suppose $H_\mu(j)=0$ for $0\le j<r$ of parity $k$. For both $a=k,l$,
+\begin{equation}\label{eq:uppermatrix}
+ |H_\mu(a)|\le C\,\frac{B(a/n)}{\sqrt{1+V(a/n)}}.
+\end{equation}
+A single real signed measure satisfying the same hypotheses gives
+\[
+ H_\mu(a)\ge c\,\frac{B(a/n)}{\sqrt{1+V(a/n)}}\qquad(a=k,l).
+\]
+Both constants are absolute.
+\end{theorem}
+
+\begin{proof}
+For the upper bound push $\mu$ off zero forward by $x=t^n$. Its variation integral with weight $1+x$ is at most two by \eqref{eq:cost}. As in Theorem~\ref{thm:strip}, Theorem~\ref{thm:approx} at $p=\infty$ bounds the moment at $\frac{a}{n}$ by twice the error in \eqref{eq:error}. Every factor of $B(\frac{a}{n})$ is positive. For the lower bound average the measures in Theorem~\ref{thm:measure} for $s=\frac{k}{n}$ and $s=\frac{l}{n}$. Both transforms are positive at both targets. Push this average forward by $t=e^{\frac{y}{n}}$. The variation bound gives \eqref{eq:cost}, the prescribed moments vanish, including the zeroth, and the two required lower bounds follow with half the original constant.
+\end{proof}
+
+\subsection{Dependence on the two times}
+
+Write $\mathcal R(k,l,r)$ for the supremum of $|H_\mu(k)H_\mu(l)|$ subject to \eqref{eq:cost} and the zero conditions of Theorem~\ref{thm:extremal}.
+
+\begin{corollary}\label{cor:stripsharp}
+In the setting of Theorem~\ref{thm:extremal}, write $s=\frac{k}{n}\le\frac{1}{2}$. Uniformly in the three integers,
+\begin{equation}\label{eq:pairedstrip}
+ \mathcal R(k,l,r)\asymp
+ \frac{1}{\sqrt{(1+r^2/k)(1+s^4 r^2/k)}}
+ \prod_{j/n\in\Lambda}
+     \frac{\tan(\pi(k-j)/(2n))}{\tan(\pi(k+j)/(2n))}.
+\end{equation}
+If $\frac{r}{\sqrt{k}}\to\infty$ and $\frac{r}{k}\to0$, then
+\begin{equation}\label{eq:moderate}
+ -\log\mathcal R(k,l,r)
+ \sim \frac{\pi r^2}{2n\sin(\pi k/n)}.
+\end{equation}
+In particular the coefficient of $\frac{r^2}{n}$ at the midpoint is $\frac{\pi}{2}$.
+\end{corollary}
+
+\begin{proof}
+For $\lambda\in\Lambda$ we have $0<\lambda<s\le\frac{1}{2}$, so
+\[
+ 1-\cos(\pi s)\cos(\pi\lambda)\asymp s^2,\qquad
+ 1+\cos(\pi s)\cos(\pi\lambda)\asymp1.
+\]
+It follows that
+\[
+ V(s)\asymp\sum_{j/n\in\Lambda} j/k,\qquad
+ V(1-s)\asymp s^4\sum_{j/n\in\Lambda}j/k .
+\]
+The sum of the indices $j$ has order $r^2$ for $r\ge3$. When $r=1,2$ both sums vanish and $\frac{r^2}{k}\le2$. Pairing the sine quotients in $B(s)B(1-s)$ gives the tangent quotients in \eqref{eq:pairedstrip}. Theorem~\ref{thm:extremal} proves both bounds.
+
+The derivative of $\log\tan t$ is $\frac{2}{\sin(2t)}$. For $|2t-\frac{\pi k}{n}|\le\frac{\pi r}{n}$ the ratio of $\sin(2t)$ to $\sin(\frac{\pi k}{n})$ is $1+O(\frac{r}{k})$ because $\sin(\frac{\pi k}{n})\ge\frac{2k}{n}$. Thus when $\frac{r}{k}\to0$ the negative logarithm of each factor is
+\[
+ (1+O(r/k))\frac{2\pi j}{n\sin(\pi k/n)} .
+\]
+Now $\sum_{\frac{j}{n}\in\Lambda}j\sim \frac{r^2}{4}$. The logarithmic cost of the prefactor in \eqref{eq:pairedstrip} and the comparison constants is $O(1+\log(1+\frac{r^2}{k}))=o(\frac{r^2}{k})$, proving \eqref{eq:moderate}.
+\end{proof}
+
+For distances comparable to the shorter time the product gives a different rate. If $k\to\infty$, $\frac{k}{n}\to s_0\in[0,\frac{1}{2}]$ and $\frac{r}{k}\to u_0\in(0,1]$, then
+\[
+ -\frac1k\log\mathcal R(k,l,r)
+ \longrightarrow \frac12\int_0^{u_0}
+ \log\frac{\tan(\pi s_0(1+u)/2)}
+          {\tan(\pi s_0(1-u)/2)}\dd u ,
+\]
+where the ratio at $s_0=0$ means $\frac{1+u}{1-u}$. Indeed the negative logarithms in \eqref{eq:pairedstrip} give a Riemann sum of mesh $\frac{2}{k}$. The integrands converge uniformly away from $u=1$. For $0<s\le\frac{1}{2}$ they are increasing in $u$ and bounded by $C+2|\log(1-u)|$, using $\tan t\ge t$ and $\tan t\le \frac{Ct}{\frac{\pi}{2}-t}$ for $0<t<\frac{\pi}{2}$. The grid ends at $\frac{r-2}{k}$, so each term times the mesh is bounded by the integral over the following mesh interval. This controls the tail uniformly even at $u_0=1$.

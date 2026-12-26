@@ -1,0 +1,80 @@
+\section{A product walk with two adjustable eigenvalues}\label{sec:walk}
+
+Fix $D\ge3$. In the first factor $\Z^D$ let $K$ hold with probability $\frac{1}{2}$ and otherwise take a simple nearest-neighbor step. Put $k_n=K^n(0,0)$. The second factor consists of finitely supported binary sequences under coordinatewise addition modulo two. Let $B_j$ average over the subgroup supported on the first $j$ coordinates, with $B_0$ the identity. Choose
+\[
+           0<t_0\le t_1\le\cdots<1,\qquad t_j\to1,\qquad t_{-1}=0.
+\]
+At each step perform the two transitions independently, using
+\[
+                  P=K\otimes\sum_{j\ge0}(t_j-t_{j-1})B_j .
+\]
+Each $B_j$ is an orthogonal projection. The step distribution in the second factor is symmetric and assigns positive probability to every finitely supported sequence. The walk is irreducible since each factor permits a hold, and translations preserve it.
+
+\subsection{The return probabilities}
+
+The projections satisfy $B_i B_j=B_{\max(i,j)}$. Thus the $n$th power in the second factor uses $B_j$ when the largest of the $n$ independent indices is $j$. The probability that the largest index is at most $j$ is $t_j^n$. Since the diagonal of $B_j$ is $2^{-j}$, summation by parts gives
+\begin{equation}\label{eq:p}
+             p_n=k_n \sum_{j\ge0}2^{-j-1}t_j^n .
+\end{equation}
+At $n=0$ the right side equals one. This is the nested subgroup construction used in \paperref{harmonic}{eq:mixture}, here with the lattice factor and freely chosen spectral values.
+
+The Fourier multiplier of $K$ on $[-\pi,\pi]^D$ is
+\[
+               k(u)=\frac12+\frac1{2D}\sum_{i=1}^D\cos u_i.
+\]
+It lies in $[0,1]$, so $P$ is positive semidefinite. Taking the constant Fourier coefficient gives $k_n=(2\pi)^{-D}\int k(u)^n\dd u\asymp (1+n)^{-\frac{D}{2}}$. Indeed $1-k(u)\asymp |u|^2$, so the integrand is bounded by $\exp(-c n|u|^2)$ and bounded below by a positive constant for $|u|\le \frac{c}{\sqrt n}$ with $c$ small.
+
+By \eqref{eq:p} the spectral measure of $P$ at $o$ is the law of $k(u)t_j$ when $u$ has normalized Lebesgue measure on the cube and $j$ is chosen independently with mass $2^{-j-1}$. This follows from equality of all moments and uniform polynomial approximation on $[0,1]$. Its support reaches one, proving $\|P\|=1$. Cauchy--Schwarz gives
+\[
+    \frac{p_{2i}^2}{p_{4i}}
+        =\frac{k_{2i}^2}{k_{4i}}\,
+           \frac{(\sum_j 2^{-j-1}t_j^{2i})^2}{\sum_j 2^{-j-1}t_j^{4i}}
+        \lesssim (1+i)^{-D/2}.
+\]
+
+Under the weighting by $x^n$ in Section~\ref{sec:spectrum}, the two factors are still independent. Writing $s_j=-\log t_j$, we have
+\begin{equation}\label{eq:spectral}
+ \begin{gathered}
+    Y_n=-(\log n)\log k(u)+s_j\log n,\\
+    \PP(j=i)=\frac{2^{-i-1}e^{-ns_i}}{\sum_{j\ge0}2^{-j-1}e^{-ns_j}} .
+ \end{gathered}
+\end{equation}
+The first term tends to zero in probability. Its upper tail at any fixed $\epsilon>0$ is bounded by $\frac{\exp(-\frac{\epsilon n}{\log n})}{k_n}$. Also $-\frac{(\log k_n)\log n}{n}\to0$. Thus the second factor suffices for both the spectral limit and the return cost.
+
+\subsection{Prescribing the return parameters}
+
+Write
+\[
+            U(z)=\sum_{n\ge0}p_n z^n,\qquad
+            W(t)=\sum_{n\ge0}k_n t^n .
+\]
+The renewal identity $1-\sum_{i\ge1}f_i z^i=\frac{1}{U(z)}$ and its derivative give
+\begin{equation}\label{eq:renew}
+         q=1-\frac1{U(1)},\qquad
+         a=\frac{U'(1)}{\lambda q\,U(1)^2}.
+\end{equation}
+Here $U(1)<\infty$ by $D>2$, and we ensure $U'(1)<\infty$ below.
+
+\begin{lemma}\label{lem:adjust}
+There are an integer $J\ge4$ and a nonempty open set of pairs $(q,a)$ such that the following choices can be made independently. Prescribe a pair in this open set and any nonincreasing tail $s_j\to0$ satisfying
+\begin{equation}\label{eq:floor}
+                \frac1{j+1}\le s_j\le\log(4/3)\qquad(j\ge J).
+\end{equation}
+One can set $t_j=\frac{3}{4}$ for $2\le j<J$ and choose $0<t_0<t_1<\frac{3}{4}$ so that $P$ has the prescribed parameters. All these walks satisfy $p_n\le C\exp(-c\sqrt n)$.
+\end{lemma}
+\begin{proof}
+The tail in \eqref{eq:p} for $J\le j\le\sqrt n$ costs at most $\exp(-\frac{n}{\sqrt n+1})$. The remaining tail has total weight at most $2^{-\lfloor\sqrt n\rfloor}$. Each of the first $J$ terms decays exponentially. This proves the stated bound.
+
+The pair $\big(U(1),U'(1)\big)$ is the sum of $2^{-j-1}\big(W(t_j),t_jW'(t_j)\big)$ over all $j$. Take the reference values $t_0=\frac{1}{4}$, $t_1=\frac{1}{2}$, $t_j=\frac{3}{4}$ for every $j\ge2$ to specify a center for this pair of sums. Variation of the first two values $t_0=x,t_1=y$ has Jacobian determinant
+\[
+    \frac18 W'(x)W'(y)\big(m(y)-m(x)\big),\qquad
+                   m(t)=\frac{(tW'(t))'}{W'(t)} .
+\]
+The function $m(t)$ is the mean of $n$ for probabilities proportional to $n k_n t^n$ on the positive integers. Its derivative with respect to $\log t$ equals the variance, strictly positive since $k_1,k_2>0$. The determinant is positive at the reference pair. With the later values fixed at $\frac{3}{4}$, the image of $0<x<y<\frac{3}{4}$ thus contains an open ball about the reference sums by the inverse function theorem.
+
+Replacing all $t_j$ from index $J$ onwards by any allowed tail changes these sums by at most
+\[
+     C\sum_{j\ge J}2^{-j}(j+1)^2=O(J^2 2^{-J})
+\]
+since $k_n\le1$ and $1-t_j\ge \frac{c}{j+1}$. Choose $J$ so that the change is less than half the radius of the ball. The concentric ball of half the radius remains attainable for every tail by adjusting $x,y$. The change of variables \eqref{eq:renew} has a continuous inverse for $U(1)>1$ and $U'(1)>0$. Its image of a sufficiently small such ball gives the required open set.
+\end{proof}

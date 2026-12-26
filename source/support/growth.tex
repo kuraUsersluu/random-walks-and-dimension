@@ -1,0 +1,42 @@
+\section{The conjugate roots in the growth series}\label{sec:growth}
+
+Every element of $C_2*C_5$ is a unique alternating product of nonidentity elements of the two factors. Its length is the sum of their lengths in the factors. Indeed combining successive letters in a factor can only decrease the length, and shortest words for the final factors give equality. The two series counting nonidentity elements are $z$ and $2z+2z^2$. Summing the alternating products gives
+\begin{equation}\label{eq:series}
+ \sum_{n\ge0}s_n z^n=\frac{(1+z)(1+2z+2z^2)}{1-2z^2-2z^3},
+ \qquad
+ \sum_{n\ge0} b_n z^n=\frac1{1-z}\sum_{n\ge0}s_nz^n .
+\end{equation}
+In particular $(s_0,s_1,s_2,s_3)=(1,3,6,10)$. The recursion $s_n=2s_{n-2}+2s_{n-3}$ for $n\ge4$ and the sum $b_n=\sum_{j=0}^n s_j$ give both numerical comparisons in Section~\ref{sec:results}.
+
+The choice of the second factor matters. The example of Mach\`i on $C_2*C_3$ is discussed in \cite{Thom} and cited in \cite[p.~22]{G}. For the analogous generators the second factor has series $2z$. The spherical series is $\frac{(1+z)(1+2z)}{1-2z^2}$. Thus the ball sizes at radii $2j$ and $2j+1$ are $7\cdot2^j-6$ and $10\cdot2^j-6$ respectively. The successive ratios have two limit points. The even ball sizes alone form a strictly log-concave sequence.
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+The polynomial $x^3-2x-2$ is irreducible over the rationals by the rational root test. Its discriminant is $-76$, so its roots are real $\lambda$ and a nonreal conjugate pair $\mu,\overline\mu$. Since $\sqrt2<\lambda<2$, we have
+\[
+ 1<|\mu|=\sqrt{2/\lambda}<\lambda .
+\]
+All three reciprocals are poles of both series in \eqref{eq:series}. Indeed each has degree three over the rationals and the numerator factors have smaller degrees. The remaining pole for balls is at one. Partial fractions therefore give, for either sequence and $n\ge1$,
+\[
+ u_n=A\lambda^n+2\operatorname{Re}(B\mu^n)+C,
+ \qquad A>0,\quad B\ne0 .
+\]
+Here $C=0$ for spheres. The leading coefficient is positive since $u_n>0$. This gives the ratio limit and proves exponential growth.
+
+Write $\frac{\mu}{\lambda}=\rho e^{i\theta}$, so $0<\rho<1$. The angle $\frac{\theta}{\pi}$ is irrational. Otherwise $\mu^m=\overline\mu^m$ for some positive integer $m$. The polynomial with roots $\lambda^m,\mu^m,\overline\mu^m$ has rational coefficients by symmetry. Its only multiple root must be rational, since the greatest common divisor with its derivative is linear. Thus $\lambda^m$ is rational too. Irreducibility of the original cubic then forces all three $m$th powers to agree, contrary to their absolute values.
+
+Put $t=\frac{\mu}{\lambda}$. Since $\lambda^{-1}<\rho$, taking logarithms gives
+\[
+ \log u_n=\log A+n\log\lambda+2\operatorname{Re}\big((B/A)t^n\big)+o(\rho^n).
+\]
+For the logarithm of $\frac{u_{n-h}u_{n+h}}{u_n^2}$ this gives
+\[
+ 2\rho^n\operatorname{Re}\big((B/A)(t^{-h}+t^h-2)e^{in\theta}\big)+o(\rho^n).
+\]
+For the logarithm of $\frac{u_{n+h}}{\lambda^h u_n}$ replace $t^{-h}+t^h-2$ by $t^h-1$. Both factors are nonzero since $|t|<1$.
+
+For $n=r+kj$, the angles $n\theta$ are uniformly distributed modulo $2\pi$. Indeed, for every nonzero integer $l$, the average of $e^{il(r+kj)\theta}$ over $0\le j<J$ tends to zero by the geometric sum formula. This gives the uniform integral for trigonometric polynomials, then for continuous periodic functions by uniform approximation, and for intervals by continuous upper and lower approximations. Each nonzero real sinusoid above is positive on half the circle and negative on the other half, up to two zeros. Off arbitrarily small neighborhoods of the zeros the error after division by $\rho^n$ cannot change the sign for large $n$. This proves both density statements.
+\end{proof}
+
+\subsection{The support without holding}
+
+The relation between support and a word ball can also be made exact for the simple walk without holding. On $(C_2*C_5)\times C_3$ use the generating set $B_1\times\{1,-1\}$, writing $C_3$ additively. It is symmetric and omits the identity. The set of products of exactly $n$ generators is $B_n\times C_3$ for $n\ge2$, since two signs already sum to all of $C_3$ and the coordinates can be chosen independently. Thus $H_0(P^n)=\log b_n+\log 3$ for all $n\ge2$, giving the same changes of sign.

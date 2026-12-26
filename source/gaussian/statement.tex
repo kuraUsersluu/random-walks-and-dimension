@@ -1,0 +1,67 @@
+\section{The attainable interval}\label{sec:results}
+
+Simple random walk on a regular tree of degree $D\ge3$ returns to its starting vertex with probability $\frac{1}{D-1}$. For prescribed polynomial growth of any real order $Q>2$, every strictly larger probability below one occurs on a regular graph with Gaussian estimates. We treat general doubling volume profiles and a prescribed neighborhood of the starting vertex. We also give a formula that produces the graph from the digits of a real number.
+
+All graphs are simple, connected and locally finite. Edges have unit length, balls are closed and volume counts vertices. For the simple random walk with matrix $P$, write
+\[
+ q(o)=\PP_o(X_n=o\text{ for some }n\ge1),\qquad
+ G(o,o)=\sum_{n\ge0}P^n(o,o)=\frac1{1-q(o)} .
+\]
+The last identity, including the value $+\infty$, follows by the strong Markov property at successive returns. For a nondecreasing $W:[1,\infty)\to[1,\infty)$ satisfying $W(2r)\le C_W W(r)$, put
+\[
+ V(r)=rW(r),\qquad I(W)=\int_1^\infty\frac{\dd r}{W(r)}.
+\]
+Write $f_B$ for the arithmetic mean on $B=B(x,r)$ and $2B=B(x,2r)$. We impose the following conditions at every center and radius $r\ge1$.
+\begin{align}
+ cV(r)\le |B|&\le C V(r),\label{eq:v}\\
+ \sum_{z\in B}|f(z)-f_B|^2
+ &\le C r^2\!\!\!\!
+ \sum_{\substack{\{u,v\}\in E\\u,v\in 2B}}
+ |f(u)-f(v)|^2 \quad\text{for every }f.\label{eq:p}
+\end{align}
+
+Fix $D\ge3$ and put $a=D-1$. Let $B_0$ be a finite connected rooted graph with root $o$, all vertices at distances at most $r_0$ from $o$, maximum degree at most $D$, and degree $D$ at distances strictly less than $r_0$. Require
+\[
+ b_v=D-\deg_{B_0}(v),\qquad s=\sum_{v\in B_0} b_v>0 .
+\]
+These are precisely the conditions for $B_0$ to occur as an induced root ball of integral radius $r_0$ in an infinite $D$-regular graph. Fill each missing edge with its own infinite tree, each vertex beyond the ball having $a$ children. Denote the resulting graph by $B_0^\infty$ and its root return probability by $q_*$. Equivalently, connect each $v$ to a single ground by conductance $\frac{b_v(a-1)}{a}$. If $R_*$ is the resistance to ground from $o$ in this finite network, then
+\[
+ q_*=1-\frac1{D R_*}.
+\]
+Indeed a single infinite branch, including the edge at $v$, has resistance $\sum_{j\ge0}a^{-j}=\frac{a}{a-1}$ by equal splitting. The root identity follows by grounding successive finite levels and applying the finite voltage calculation in Section~\ref{sec:resistance}. For a tree ball $q_*=\frac{1}{a}$.
+
+\begin{theorem}\label{thm:real}
+Among infinite one-ended $D$-regular graphs satisfying \eqref{eq:v} and \eqref{eq:p} with induced root ball $B_0$, the attainable values of $q(o)$ are exactly
+\[
+ \begin{cases}
+ \{1\},& I(W)=\infty,\\
+ (q_*,1),& I(W)<\infty .
+ \end{cases}
+\]
+For fixed $W$ all the realizations can be made in one quasi-isometry class. The constructed graphs satisfy $\EE_x\tau_{B(x,r)}\asymp r^2$ for $r\ge1$, where $\tau_U$ is the first exit time from $U$. For $n\ge1$ with $P^n(x,y)>0$ the same graphs satisfy
+\begin{equation}\label{eq:gauss}
+ \frac{c}{V(\sqrt n)}\exp\!\left(-C\frac{d(x,y)^2}{n}\right)
+ \le P^n(x,y)\le
+ \frac{C}{V(\sqrt n)}\exp\!\left(-c\frac{d(x,y)^2}{n}\right).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:uniform}
+Suppose $I(W)<\infty$. A nonempty set $E\subset(q_*,1)$ is realizable with common constants in \eqref{eq:v} and \eqref{eq:p} if and only if its closure in $\R$ is contained in $(q_*,1)$. In that case the exit time and Gaussian bounds can also be uniform. On a common vertex set the following additional constraints can be imposed simultaneously.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every vertex and every radius the number of vertices in the ball is independent of $q\in E$.
+\item There is a set containing $B_0$ within bounded distance of every vertex such that all distances from this set to every vertex are independent of $q$.
+\item For any prescribed $M<\infty$ the rooted induced balls of radius $M$ at corresponding vertices are isomorphic throughout the family. At the vertices in \textup{(ii)} these balls agree as labeled graphs. All cycles of length at most $2M+1$ lie inside $B_0$.
+\end{enumerate}
+If $W(r)=r^{Q-1}$ for rational $Q>2$, a rational target admits an eventually periodic sequence of binary choices in this construction.
+\end{theorem}
+
+In both theorems one can replace \eqref{eq:p} by the single-time Gaussian estimate \eqref{eq:gauss}, keeping the volume hypothesis. Section~\ref{sec:necessary} gives the implication needed for necessity.
+
+\subsection{Profiles and earlier work}
+
+The form $V(r)=rW(r)$ exhausts uniform doubling volume profiles up to constant factors. Suppose an infinite graph of bounded degree satisfies $|B(x,r)|\asymp F(r)$ uniformly with $F$ doubling. For $1\le t\le r$, place disjoint $t$-balls at intervals $\lfloor2t\rfloor+1$ along a shortest ray out to distance $r$. Such a ray exists by taking a subsequence of longer shortest paths. All these balls fit inside the ball of radius $2r$ at the start, so $(\frac{r}{t})F(t)\lesssim F(2r)\lesssim F(r)$. Taking $W(r)=\max\{1,\sup_{1\le t\le r}\frac{F(t)}{t}\}$ gives the required equivalence and doubling.
+
+Barlow \cite[Theorems~1 and 2, Section~2]{Barlow} determines the possible volume and mean exit time exponents and constructs examples with changes of labels at selected positions. Murugan \cite[Theorem~5.13(a) and the discussion after Remark~5.14, pp.~58--59]{Murugan} treats general volume and heat kernel scales and records the integral test for recurrence. For a fixed quasi-isometry class, \paperref{tuning}{thm:classification} determines the return interval under a prescribed root ball, and \paperref{tuning}{thm:same} preserves exact ball counts on compact subintervals. Once a graph in the required class is known, the latter construction and the analytic transfer in \paperref{regularity}{cor:transfer} give an existence argument.
+
+Our construction computes the choice at each step directly from a binary expansion. The first switch for a coordinate divides the current. Later switches for that coordinate keep the volume estimates uniform over all centers. We first prove the geometric estimates on an auxiliary graph $Y$, then compute the voltage on a regular graph with the same pattern of switches. The formula for a tree ball involves a single series determined by $W$. A finite calculation extends it to $B_0$, and two choices per first switch then give the common metric data.

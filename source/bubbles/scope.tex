@@ -1,0 +1,30 @@
+\section{The two ends of the return estimates}\label{sec:scope}
+
+\subsection{The smallest return exponent for a given entropy exponent}
+
+Suppose $H(n)=n^{\beta+o(1)}$ and $R(n)=n^{\gamma+o(1)}$ with $0<\beta<1$. Peres and Zheng \cite[Theorem~1.4]{PZ} prove that for a symmetric law of finite entropy the bound $R(n)\lesssim n^\delta$, $0<\delta<\frac{1}{2}$, implies $H(n)\lesssim n^{\frac{\delta}{1-\delta}}$. Our finitely supported laws have finite entropy. Taking $\delta$ down to $\gamma$ if $\gamma<\frac{1}{2}$, and using $\beta<1$ otherwise, gives
+\[
+                    \gamma\ge\frac{\beta}{1+\beta}.
+\]
+Theorems~\ref{thm:finite} and~\ref{thm:main} attain this lower bound with distinct speed exponents and explicit Hilbert compression. In the binary case all three random walk estimates are pure powers. For integer lamps the room needed for a single lamp of length $O(m)$ contributes $\log m$ to the logarithm of the support size. The fiber estimate in Section~\ref{sec:return} forces this factor, and the independent signs force the corresponding logarithm in entropy.
+
+For the joint prescription problem of Brieussel and Zheng \cite[Problem~9.3]{BZ}, these examples provide factors with a minimal return exponent. Their use in products is given in \paperref{triples}{thm:open}. For Amir's Question~6 \cite[p.~11]{A}, each of the three theorems specifies the two additional exponents, those of compression and volume growth. One can use lazy generating laws to have the stated return exponent at all times. Indeed the return probabilities for such laws decrease by positivity of the transition operator when the holding probability is at least $\frac{1}{2}$.
+
+\subsection{Logarithmic factors at return exponent one half}
+
+In Theorem~\ref{thm:critical} take, for $p\ge0$,
+\[
+                     A(t)=t(\log(e t))^p .
+\]
+Then $R(n)\asymp\sqrt{n\log n}\,(\log\log n)^{\frac{p}{2}}$ for large $n$. For $p>1$ all the indicated walks have positive speed, whereas for $0\le p\le1$ they are Liouville with zero speed. For bounded $A$ the return cost has order $\sqrt n$ and the walks are Liouville. Thus the return exponent and even the speed exponent together do not determine positivity of the speed.
+
+The series arises because the same factor $A(j)$ counts the number of extra branches in the flow estimate and the number of extra lamp positions in the test function. The radial cutoff proves that changing the flow cannot remove a divergent sum. In this family~\eqref{eq:criticalreturn} makes the criterion for positive speed equivalent to
+\[
+                        \sum_{j\ge1}\frac{2^j}{R(2^j)^2}<\infty .
+\]
+Divergence implies the Liouville property for a larger class of wreath products by \paperref{liouville}{cor:iterate}. General groups may lack the projection and radial cutoffs. The information bound in \paperref{peres}{thm:tail} suffices under the stronger condition
+\[
+               \sum_{j\ge1}\exp\big(-C R(2^j)^2/2^j\big)=\infty
+                          \qquad\text{for every }C>0.
+\]
+For $A(t)=\log(e t)$ the first series diverges and the second converges for large $C$. Splitting at $\sqrt k$ gives $J(k)\asymp \frac{k}{\log k}$, so the walks are Liouville with entropy of order $\frac{n\log\log n}{\log n}$. At the same return cost $\asymp\sqrt{n\log\log n}$ and derived length at most three, \paperref{offsets}{cor:log} gives positive speed and linear entropy.

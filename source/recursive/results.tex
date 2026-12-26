@@ -1,0 +1,50 @@
+\section{The range of return exponents}\label{sec:results}
+
+Consider a walk $(X_n)$ from the identity $e$ with independent increments of a symmetric finitely supported generating law $\mu$. Write $|g|$ for word length in any fixed finite symmetric generating set. Put
+\[
+ H(n)=-\sum_g \mu^{*n}(g)\log\mu^{*n}(g),\qquad
+ R(n)=-\log \mu^{*2n}(e),
+\]
+with $0\log0=0$. By symmetry, $R(n)$ is the R\'enyi entropy of order two at time $n$. Jensen's inequality gives $R(n)\le H(n)$.
+
+\begin{theorem}\label{thm:main}
+Let
+\[
+           \frac12\le\beta<1,\qquad
+           \frac{\beta}{1+\beta}\le\gamma\le\beta .
+\]
+There is a Cayley graph of degree $32$ and exponential growth on which simple random walk satisfies
+\begin{equation}\label{eq:target}
+    \EE|X_n|=n^{\beta+o(1)},\qquad
+    H(n)=n^{\beta+o(1)},\qquad
+    R(n)=n^{\gamma+o(1)}.
+\end{equation}
+The group has a locally finite normal subgroup with infinite dihedral quotient.
+\end{theorem}
+
+For instance, on one such graph all three quantities have exponent $\frac{1}{2}$. On others with the same speed and entropy exponents the return exponent can be any number from $\frac{1}{3}$ to $\frac{1}{2}$.
+
+The restriction on $\gamma$ is necessary for the stated entropy exponent, even without the speed requirement. The upper bound follows from $R\le H$. If $\gamma<\frac{1}{2}$, take $\gamma<a<\frac{1}{2}$. Then $R(n)\lesssim n^a$, so the entropy bound of Peres and Zheng \cite[Theorem~1.4]{PZ} gives $H(n)\lesssim n^{\frac{a}{1-a}}$ for our symmetric law of finite entropy. Letting $a$ decrease to $\gamma$ gives the lower bound. For $\gamma\ge\frac{1}{2}$ it holds directly. Here $\lesssim$ means an inequality up to a constant and $\asymp$ means the two inequalities. Constants may depend on the fixed parameters but are uniform in the finite groups used in a recursion.
+
+\subsection{Two scales in the proof}
+
+We use diagonal products with finite cycles as in Brieussel and Zheng \cite[Sections~2.1--2.2]{BZ}, \cite[pp.~9--11]{BZfinite}. A single walk on the line controls all cycles. There are two changes to the usual switches. A lamp position includes some binary coordinates, as in the lamplighter action of \paperref{bubbles}{sec:action}. Moreover, the finite groups serving as lamps are themselves built by the same rule. These changes control different exponents.
+
+Set
+\begin{equation}\label{eq:dw}
+ d=2\beta,\qquad w=\frac{2\gamma}{1-\gamma},\qquad
+ D=\frac{d}{1-\beta}.
+\end{equation}
+Then $1\le d<2$ and $d\le w\le D$. At scale $k$ the walk sees about $k^d$ lamps. The four generators at one lamp are applied from positions separated by order $k$ on the line. In time $n\ge k^2$, the number of changes of generator at one lamp is typically of order at most $\frac{n}{k^2}$. If the expected distance in each lamp group grows at most as time to the power $\beta$, the cost of writing the entire configuration should be at most
+\[
+                         k^d(n/k^2)^\beta=n^\beta
+\]
+up to subpower losses. We prove an estimate of this form for the moments of distance, uniformly in the number of iterations.
+
+The logarithm of the order of each lamp group is $k^{w-d+o(1)}$ at the outermost level. The two costs of confining the cursor to an interval of length $k$ and specifying the lamps in that interval balance when
+\[
+                     n/k^2=k^w,\qquad k^w=n^\gamma .
+\]
+The difficult inequality is an upper bound on the mass of one configuration. A positive fraction of the lamps have to receive all four kinds of switches often enough. For this we estimate visits to one prescribed position with prescribed bits, then keep a family of lamps whose switches are independent given the movement on the line and the bits.
+
+At the endpoint $w=D$ the identity $D=d+\beta D$ determines the recursion. The lamp group at scale $k$ uses scales up to about $k^\beta$, so its log order is about $k^{\beta D}$. At other values of $w$ only the first choice of lamp groups changes. We give the group and the word length estimates first. The return estimates start in Section~\ref{sec:visits}.

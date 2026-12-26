@@ -1,0 +1,61 @@
+\section{The entropy lower bound}\label{sec:entropy}
+
+We first translate the sum over times in~\eqref{eq:k} to a sum over distances. The constants below do not depend on $N$.
+
+\begin{lemma}\label{lem:sum}
+For any fixed $A>0$,
+\begin{equation}\label{eq:distances}
+        \lim_{C\to\infty}\sup_{N\ge1}
+        \sum_{0\le j\le\log_4 N+A}
+                           \exp(-C k(N) q_j)=0 .
+\end{equation}
+Conversely, for $k(N)$ sufficiently large there exist $T\ge k(N)$ and at least $\exp(cT)$ distinct integers $0\le j\le\log_4 N$ with
+\begin{equation}\label{eq:many}
+                       T\le k(N) q_j<2T
+\end{equation}
+for some absolute $c>0$.
+\end{lemma}
+\begin{proof}
+Write $k=k(N)$ and $J=\lfloor\log_4 N+A\rfloor$. The terms from $\log(e+j)$ in~\eqref{eq:q} contribute at most $\sum_{j\ge0}(e+j)^{-C}$. For $j_n\le J$ sum the other terms first in $j$. Since $b_n\ge1$ their total is at most
+\[
+           C_1\sum_{t_n\le 4^{A+1}N} e^{-C k b_n}
+\]
+for $C\ge1$, by summing $\exp(-C k b_n 2^{|j-j_n|})$. Here and below sums over $n$ are dyadic. The displayed bound tends to zero uniformly by~\eqref{eq:k} and $k(4^{A+1}N)\lesssim_A k(N)$ from \paperref{budget}{lem:stable}. For $j_n>J$ the infimum restricted to these times is at least $2^{J+1-j}$ for $j\le J$. Its contribution also tends to zero uniformly.
+
+For the converse use $\sum_{t_n\le N}e^{-(k-1)b_n}>\frac{1}{2}$. Times with $t_n<1$ have $b_n>n$, so their contribution tends to zero as $k\to\infty$. At each $j_n=j$, the times with $2^i q_j\le b_n<2^{i+1}q_j$ number at most six, since $n=b_n t_n^2$ and $4^j\le t_n<4^{j+1}$. Summing in $i\ge0$ gives
+\[
+            \sum_{0\le j\le\log_4 N} e^{-k q_j/2}\gtrsim1
+\]
+for large $k$. If each range~\eqref{eq:many} with $T=2^i k$ contained fewer than $e^{\frac{T}{4}}$ indices, the last sum would be at most $\sum_{i\ge0}\exp(-\frac{2^i k}{4})$. This proves the second assertion.
+\end{proof}
+
+\subsection{Retaining independent switches}
+
+Fix the law of marked words of Section~\ref{sec:visits} and let $p>0$ be its probability of an additive mark. For a path of $N$ words choose
+\[
+      J=\lfloor\log_4 N\rfloor+A
+\]
+with a fixed integer $A$ large enough that with probability at least $1-\frac{p}{8}$ the entire cursor range has diameter less than $2^J$. This follows for all large $N$ by the maximal inequality for sums of independent centered bounded steps. On this event all visits in the path to each $x$ belong to a single level $J$ interval.
+
+Choose a fixed $j_1$ so large that the sum of the failure probabilities in~\eqref{eq:bad} over $j\ge j_1$ is less than $\frac{p}{8}$. Take a dyadic integer $d$ with
+\[
+                        C k(N)\le d<2C k(N)
+\]
+for a sufficiently large fixed $C$. At each time $t$ discard the visit to its current position if the range condition fails, if any test fails there for $j_1\le j\le J$, or if any of the following inequalities fails for the intervals at that visit,
+\begin{equation}\label{eq:sparse}
+        |I_{j_1-1}|\le d,\qquad
+        |I_j|\le dD_j/2 \quad(j_1\le j\le J).
+\end{equation}
+For large $C$ the probability of the first length exception is less than $\frac{p}{8}$ by~\eqref{eq:length}. For the others the union bound gives
+\[
+                  \sum_{j_1\le j\le J} C_1\exp(-c_1 d q_j)<p/8
+\]
+by Lemma~\ref{lem:sum}. We test lengths in the two-sided sequence. The full intervals can be used even at the two ends of the path since the independence conclusions pass to subsets.
+
+There are at least $\frac{pN}{2}$ undiscarded additive marks in expectation. This uses subtraction of failure probabilities and requires no independence between a mark and a discard. At each position take the residue class of visit indices modulo $d$ with the largest number of undiscarded additive marks. It retains at least a $\frac{1}{d}$ fraction. In each level $j_1-1$ interval at most one such mark remains, by the first inequality of~\eqref{eq:sparse} at any retained visit there. For the inductive step take any level $j$ interval containing retained visits. Choose one of them as the specified visit. By~\eqref{eq:sparse} its progression of stride $d$ has at most $\frac{D_j}{2}$ terms there. All retained marks in the interval belong to this progression. The test implies that the spans of their coefficients from the different parts form a direct sum. By induction the coefficients at the retained marks are linearly independent through level $J$. Replacing the relative coefficients by the actual ones multiplies them by a common nonzero factor at each site.
+
+Using~\eqref{eq:rank}, the entropy for $N$ marked words is at least $\frac{(\log2)pN}{2d}$. If one word has the law of $b$ lazy steps, this entropy is at most $H(bN)+\log(bN+1)$ by conditioning on the binomial number of active steps and using monotonicity of $H$. Here $k(N)\lesssim\log\log(10+N)$ by~\eqref{eq:k} since $b_n\ge1$ and the terms with $n>N^2$ have $b_n\ge \frac{n}{N^2}$. The logarithmic error is negligible. By monotonicity, using $\lfloor \frac{N}{b}\rfloor$ words, we get
+\[
+                              H(N)\gtrsim N/k(N).
+\]
+The upper bound from \paperref{budget}{thm:entropy} applies by Proposition~\ref{prop:return}. The mutual information estimate now follows from \paperref{budget}{cor:info}. Finally $H(N)\lesssim1+L(N)$ by comparison with a probability proportional to $\exp(-C|g|)$ for large $C$, so $L(N)\gtrsim \frac{N}{k(N)}$.

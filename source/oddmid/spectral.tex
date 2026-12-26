@@ -1,0 +1,86 @@
+\section{Control of the negative spectrum}
+
+Let $\mu$ be the spectral measure of $P$ at the coordinate vector $e_o$, so $p_j=\int t^j\dd\mu(t)$. We work in the nonbipartite case of Lemma~\ref{lem:counts} and use the constant $L$ from that lemma. Set
+\[
+ r=\frac ab,\qquad s=\frac{p_{2k+1}}b,\qquad
+ \delta=\frac{b-c}{b},\qquad
+ \dd\nu(t)=\frac{t^{k+1}(1-t^{k-1})}{b}\dd\mu(t).
+\]
+We have $0\le p_{2k+1}\le p_{2k}\le b$ by nonnegativity and the spectral integral, so $0\le s\le1$, and $\nu$ is a positive measure of mass $\delta>0$ giving no mass to $0$ or $\pm1$.
+
+\begin{lemma}\label{lem:transfer}
+We have
+\[
+ \int t^{-2}\dd\nu(t)\le L^2\delta,\qquad
+ P^k(o,y)\le b(1+h)\quad\text{for all } y,
+ \qquad h=(L-\tfrac12)\delta .
+\]
+\end{lemma}
+\begin{proof}
+The differences $p_{2j}-p_{2j+2}$ for $j\ge1$ are positive moments of $t^2$ with respect to $(1-t^2)\dd\mu(t)$. Their consecutive ratios are nondecreasing by Cauchy--Schwarz, so Lemma~\ref{lem:counts} gives
+\[
+ p_{2j}-p_{2j+2}\le L^2(p_{2j+2}-p_{2j+4})
+ \qquad (j\ge(k-1)/2).
+\]
+Summing through $j=k-2$ gives $p_{k-1}-p_{2k-2}\le L^2(b-c)$, which is the first bound.
+
+The absolute value of the self-adjoint operator $P^k-P^{2k-1}$ has common diagonal entry
+\[
+ \int |t|^k(1-t^{k-1})\dd\mu(t)
+ =b\int |t|^{-1}\dd\nu(t)\le b L\delta .
+\]
+For a self-adjoint operator $H$, Cauchy--Schwarz applied to $|H|^{\frac{1}{2}}$ and the contraction $\operatorname{sgn}H$ gives
+$|H(o,y)|^2\le |H|(o,o)|H|(y,y)$. Hence
+\[
+ P^k(o,y)
+ \le bL\delta+P^{2k-1}(o,y)
+ \le bL\delta+\sqrt{p_{2k-2}c}
+ \le b\bigl(L\delta+1-\tfrac12\delta\bigr),
+\]
+as $p_{2k-2}\le b$ and $\sqrt{1-\delta}\le1-\frac{\delta}{2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:overlap}
+If $-x$ belongs to the spectrum of $P$ and $0<x\le1$, then
+\begin{equation}\label{eq:overlap}
+ 2s\le1-x^k+(1+h)(1-x^{k+1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $\epsilon>0$ let $E$ be the spectral projection onto the interval of radius $\epsilon$ about $-x$. It is nonzero and has the same diagonal entry at each vertex by transitivity. This entry is positive because $E(y,y)=\|Ee_y\|_2^2$. Hence
+\[
+ f(y)=E(y,o)/E(o,o)
+\]
+is real with $|f|\le1$, and $P^j f(o)$ is an average of $t^j$ against $\mu$ restricted to the interval and normalized. In particular $P^jf(o)\to(-x)^j$ as $\epsilon\downarrow0$.
+
+Split the overlap $\sum_y P^k(o,y)P^{k+1}(o,y)=p_{2k+1}$ by inserting $(1+f(y))+(1-f(y))=2$. Use $P^{k+1}(o,y)\le b$ on the first part and Lemma~\ref{lem:transfer} on the second. We obtain
+\[
+ 2p_{2k+1}\le b(1+P^k f(o))+b(1+h)(1-P^{k+1}f(o)).
+\]
+Divide by $b$ and let $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:scalar} given Lemma~\ref{lem:scalar}]
+Suppose $a^2+Db^2\le c(a+Db)$, so
+\begin{equation}\label{eq:assumption}
+ 0<r<1,\qquad 0<\delta\le\frac{r(1-r)}{D+r}.
+\end{equation}
+The measure $\mu$ has no atom at $-1$. An eigenvector $v$ with eigenvalue $-1$ would satisfy $\sum_{\{u,y\}:\,u\sim y}|v(u)+v(y)|^2=D\langle v,(I+P)v\rangle=0$, forcing $v=0$ on a connected graph with an odd cycle. Thus
+\[
+ 1-s=\int\frac{1-t^k}{1-t^{k-1}}\dd\nu(t),\qquad
+ r-s=\int\frac{1-t^{k+1}}{t(1-t^{k-1})}\dd\nu(t).
+\]
+Indeed the corresponding differences of powers vanish at zero and one. The intermediate quantity $s$ lets us write both differences as integrals against $\nu$. It also lets us use Lemma~\ref{lem:overlap} when $t$ approaches $-1$, where the denominator $1-t^{k-1}$ is small. Expanding $r(1-r)=s(1-s)+(1-r-s)(r-s)$ now gives
+\begin{align}
+ r(1-r)-r\delta&=\int F(t)\dd\nu(t),\nonumber\\
+ F(t)&=s\frac{1-t^k}{1-t^{k-1}}
+       +(1-r-s)\frac{1-t^{k+1}}{t(1-t^{k-1})}-r . \label{eq:F}
+\end{align}
+Write $F_+=\max(F,0)$. Lemma~\ref{lem:scalar} below gives $F_+(t)^2<t^{-2}+D^2-L^2$ for $\nu$-almost all $t$. Applying Cauchy--Schwarz and Lemma~\ref{lem:transfer} yields
+\[
+ r(1-r)-r\delta
+ \le\left(\delta\int F_+(t)^2\dd\nu(t)\right)^{1/2}
+ <D\delta ,
+\]
+contradicting \eqref{eq:assumption}.
+\end{proof}

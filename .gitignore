@@ -1,0 +1,12 @@
+/.build/
+__pycache__/
+/lean/.lake/
+/lean/Example.lean
+/source/*/main.aux
+/source/*/main.fdb_latexmk
+/source/*/main.fls
+/source/*/main.log
+/source/*/main.out
+/source/*/main.pdf
+/source/*/main.synctex.gz
+/source/*/main.toc

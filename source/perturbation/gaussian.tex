@@ -1,0 +1,66 @@
+\section{The Gaussian limit of the characters}\label{sec:gaussian}
+
+For $g\in G$ set $Y_N(g)=\sqrt N\operatorname{Im}\chi(g)$. Recall that $v_g$ represents evaluation at $g$ on $A_\mu$.
+
+\begin{theorem}\label{thm:gaussian}
+For a symmetric generating law $\mu$ on a countable abelian group $G$, under $\PP_{\mu,N}$ the variables $(Y_N(g))_{g\in G}$ converge in finite-dimensional distributions to a centered Gaussian family with covariance $\langle v_g,v_{g'}\rangle_\mu$ at $g,g'$. The limit is zero at every $g$ annihilated by all homomorphisms in $A_\mu$.
+\end{theorem}
+
+\begin{proof}
+We first prove that
+\begin{equation}\label{eq:projection}
+    \EE_{\mu,N}|Y_N(g)-Z_N(v_g)|\longrightarrow0
+    \qquad(g\in G).
+\end{equation}
+For fixed $g,g'$ the identity for the imaginary part of $\chi(g)\chi(g')$ gives
+\[
+    |Y_N(g+g')-Y_N(g)-Y_N(g')|
+        \leq\sqrt N|1-\chi(g)|\,|1-\chi(g')|.
+\]
+The expectation is $O_{g,g',\mu}(N^{-\frac12})$ by~\eqref{eq:word}. Hence for each fixed representation $g=x_1+\cdots+x_k$ by steps,
+\begin{equation}\label{eq:words}
+    \EE_{\mu,N}\left|Y_N(g)-Z_N\left(\sum_{j=1}^k u_{x_j}\right)\right|\to0 .
+\end{equation}
+
+In the real Hilbert space of odd functions in $L^2(\mu)$ we have
+\[
+    A_\mu^\perp=\overline{\operatorname{span}}\left\{\sum_{j=1}^k u_{x_j}:x_j\in\supp\mu,\ \sum_{j=1}^k x_j=0\right\}.
+\]
+Indeed, $\langle f,u_x\rangle_\mu=f(x)$ for odd $f$. Orthogonality to the displayed vectors says that the sum of the values of $f$ on a word is zero whenever the word sums to zero. Subtracting words shows that these sums define a homomorphism on $G$. Conversely every homomorphism in $A_\mu$ has this property. By~\eqref{eq:words} at $g=0$ and the uniform bound~\eqref{eq:linear},
+\[
+    \EE_{\mu,N}|Z_N(f)|\to0\qquad(f\in A_\mu^\perp).
+\]
+For a word with sum $g$, the projection of $\sum_j u_{x_j}$ onto $A_\mu$ is $v_g$, since pairing with $h\in A_\mu$ gives $\sum_j h(x_j)=h(g)$. This proves~\eqref{eq:projection}.
+
+Fix $g_1,\ldots,g_k\in G$ and real numbers $t_1,\ldots,t_k$. Write
+\[
+    S_N=\sum_{j=1}^k t_jY_N(g_j),\qquad h=\sum_{j=1}^k t_jv_{g_j}\in A_\mu,
+    \qquad F_N(s)=\EE_{\mu,N}e^{\mathrm i sS_N}.
+\]
+By~\eqref{eq:projection} and Cauchy--Schwarz,
+\begin{align*}
+    \EE_{\mu,N}\left|S_N-\frac{Z_N(h)}{\phi}\right|
+      &\leq\EE_{\mu,N}|S_N-Z_N(h)| \\
+      &\quad+\left(\EE_{\mu,N}\frac{Z_N(h)^2}{\phi^2}\right)^{\frac12}
+          \left(\EE_{\mu,N}(1-\phi)^2\right)^{\frac12}\longrightarrow0 .
+\end{align*}
+Here we used~\eqref{eq:linear} and $\phi\to1$ in probability.
+
+Translate $\chi$ by the character $x\mapsto e^{\mathrm i r h(x)}$ and differentiate at $r=0$. The derivatives of $\phi$ and $S_N$ are respectively
+\[
+    -\frac{Z_N(h)}{\sqrt N},\qquad
+    \sqrt N\sum_{j=1}^k t_j h(g_j)\operatorname{Re}\chi(g_j).
+\]
+The sum $\sum_x\mu(x)|h(x)|$ is finite, so differentiation under the Haar integral is valid. The integral of $\phi_+^N e^{\mathrm i sS_N}$ is invariant under translation. Its derivative gives
+\[
+    \EE_{\mu,N}\left[\frac{Z_N(h)}{\phi}e^{\mathrm i sS_N}\right]
+       =\mathrm i s\sum_{j=1}^k t_j h(g_j)
+                       \EE_{\mu,N}\left[\operatorname{Re}\chi(g_j)e^{\mathrm i sS_N}\right].
+\]
+Each $\operatorname{Re}\chi(g_j)$ converges to one in $L^1(\PP_{\mu,N})$, and $\sum_jt_j h(g_j)=\|h\|_\mu^2$. Thus, uniformly for $0\leq s\leq1$,
+\[
+    F_N'(s)=\mathrm i\EE_{\mu,N}[S_N e^{\mathrm i sS_N}]
+          =-s\|h\|_\mu^2 F_N(s)+o(1).
+\]
+Multiplying by $\exp(\frac12 s^2\|h\|_\mu^2)$ and integrating from zero to one gives $F_N(1)\to\exp(-\frac12\|h\|_\mu^2)$. This is the claimed Gaussian characteristic function.
+\end{proof}

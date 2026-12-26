@@ -1,0 +1,53 @@
+\section{Interior and boundary oscillation}\label{sec:holder}
+
+\subsection{Interior estimates}
+
+Write $A$ for the enlargement in Lemma~\ref{lem:fraction}. Suppose a function $u$ is harmonic in $B(x,t)$, with extreme values $m,M$ there. Whenever the two extrema coincide an oscillation estimate is immediate, so we work with distinct extrema. When $t\ge A$, at least half of $B(x,\frac{t}{A})$ has $u-m\ge\frac{M-m}{2}$ or at least half has $M-u\ge\frac{M-m}{2}$. Apply Lemma~\ref{lem:fraction} to the corresponding nonnegative harmonic function. This gives
+\[
+        \osc_{B(x,t/(2A))}u
+        \le(1-c_{1/2}/2)\osc_{B(x,t)}u .
+\]
+Iterating through scales at least one yields the power oscillation estimate of Theorem~\ref{thm:elliptic}. At the final bounded scales the trivial bound suffices.
+
+For Harnack take $r\ge1$ (smaller balls are singletons) and first assume harmonicity and nonnegativity in $B(x,C_*r)$ with $C_*$ a sufficiently large fixed multiple of $A$. The hypothesis on neighbors in Theorem~\ref{thm:elliptic} will suffice after chaining. We record one consequence of Lemma~\ref{lem:fraction}. If $u\ge\ell$ on $B(y,s)$, $s\ge1$, then
+\begin{equation}\label{eq:grow}
+                    u\ge c_*\ell\quad\text{on }B(y,2s)
+\end{equation}
+provided $B(y,4As)$ is in the region in question. Indeed $B(y,s)$ occupies a fixed fraction of $B(y,4s)$ by doubling. The constant $c_*>0$ is independent of $s$.
+
+Choose $\gamma>\log_2(\frac{1}{c_*})$. Pick a vertex $y$ maximizing $u(y)(2r-d(x,y))^\gamma$ for $d(x,y)<2r$ and put $t=2r-d(x,y)$. If the maximum is zero the claim is immediate. We have
+\begin{equation}\label{eq:peak}
+ \sup_{B(x,r)}u\le (t/r)^\gamma u(y),\qquad
+ \sup_{B(y,t/2)}u\le 2^\gamma u(y).
+\end{equation}
+Choose $\epsilon>0$ sufficiently small in the oscillation estimate. Whenever $\epsilon t\ge1$, it gives $u\ge \frac{u(y)}{2}$ on $B(y,\epsilon t)$. If $\epsilon t<1$, the neighbor comparison in the proof of Lemma~\ref{lem:fraction} supplies a fixed multiple of $u(y)$ on $B(y,1)$. Starting at radius $\max(1,\epsilon t)$, apply \eqref{eq:grow} until reaching $3r$. The required enlargements fit in $B(x,C_*r)$ for $C_*=20A+10$. With $\kappa=\log_2(\frac{1}{c_*})$ this yields
+\[
+       \inf_{B(x,r)}u\ge c\, (t/r)^\kappa u(y).
+\]
+Now use \eqref{eq:peak}, $\gamma>\kappa$ and $\frac{t}{r}\le2$. To replace $C_*r$ by $2r$, join points of $B(x,r)$ via $x$ on shortest paths in the ball and compare successively on balls of radius $\frac{r}{2C_*}$ centered on these paths. A bounded number suffice when $r\ge4C_*$. For smaller radii use the neighbor bound along the paths. This proves part (i).
+
+\subsection{A cutoff with control at both boundaries}
+
+First, the energy part of \eqref{eq:HC} alone follows for any prescribed outer factor $K'>1$ from \eqref{eq:Cap}. Cover $B(z,R)$ by balls of radius $\epsilon R$ centered in it, with $\epsilon<\min(\frac{1}{4},\frac{K'-1}{4})$. Choose a maximal separated set and use doubling to bound the number. The maximum of the corresponding cutoffs has energy at most the sum, and \eqref{eq:powers} controls the fixed change of scale. For $\epsilon R<1$ use the indicator and the degree bound.
+
+For fixed $K>1$, put $b=\frac{1+K}{2}$ and choose $\epsilon<\min(\frac{1}{8},\frac{K-1}{8})$. Consider the two disjoint sets
+\[
+       A_1=B(z,R),\qquad
+       A_0=\bigcup_{d(z,w)\ge bR} B(w,\epsilon R).
+\]
+If the second is empty take the constant one. Otherwise their distance is at least $(b-1-\epsilon)R$. Minimize energy subject to values one and zero there. The free set is finite since it lies in $B(z,bR)$. Choose a minimizer $\phi$ among functions with values in $[0,1]$ by compactness. It has the energy bound of \eqref{eq:HC} by comparison with a cutoff of outer factor strictly between one and $b-\epsilon$. It vanishes at distance at least $KR$. Clipping cannot increase energy, so this minimum is global. Variation at each free vertex gives harmonicity there. At $A_1$ it is superharmonic, and at $A_0$ subharmonic, by its range.
+
+Each plate has the following thickness property. For $w\in A_i$ and $1\le s\le\epsilon R$,
+\begin{equation}\label{eq:thick}
+                 |A_i\cap B(w,s)|\ge c |B(w,s)|.
+\end{equation}
+Indeed $w$ lies in a constituent ball of radius at least $s$. If $s\ge8$, move toward its center by $\lfloor \frac{s}{2}\rfloor$ steps, stopping at the center if nearer. A ball of radius $\frac{s}{4}$ there lies in the intersection. Use doubling. For smaller $s$ the point $w$ itself suffices.
+
+Take $t\le c_K R$ with $c_K$ small enough that $B(x,t)$ meets at most one plate and $t\le\epsilon R$. Discard the trivial case of zero oscillation. For $t\ge 4A^2$, if $B(x,\frac{t}{4A})$ meets neither plate, apply the interior oscillation reduction inside this smaller ball. Otherwise a point $w$ on a plate lies within $\frac{t}{4A}$ of $x$. By \eqref{eq:thick} with $s=\frac{t}{4A}$ a fixed fraction of $B(x,\frac{t}{A})$ is on this plate. With $m,M$ the extrema on $B(x,t)$, apply Lemma~\ref{lem:fraction} to $\phi-m$ for plate one and to $M-\phi$ for plate zero. The chosen function is superharmonic in $B(x,t)$ and equals $M-m$ on the plate. In either case there are constants $\sigma,\xi\in(0,1)$ such that
+\[
+ \osc_{B(x,\sigma t)}\phi
+        \le \xi\,\osc_{B(x,t)}\phi
+             \qquad(4A^2\le t\le c_K R).
+\]
+Here we may take $\sigma=\frac{1}{8A^2}$. Iterating from $c_K R$ down to the scale of $d(x,y)$ gives \eqref{eq:HC}, using the trivial oscillation bound one at the start. A last bounded range of radii costs only a fixed factor since distinct vertices have distance at least one. If $c_K R<4A^2$ increase the constant directly. This proves Theorem~\ref{thm:elliptic}.
+

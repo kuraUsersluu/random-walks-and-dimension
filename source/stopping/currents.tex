@@ -1,0 +1,102 @@
+\section{Stationary currents from the discrepancy}\label{sec:currents}
+
+Let $P$ be a finite irreducible transition matrix with stationary probability $\pi$. Take $m=\pi$, write $f=\frac{\sigma}{\pi}$ for a probability density, and fix $0<z\le1$. In this section $t(a)=t_{\sigma,zP}(a)$. At $z=1$ the chain is closed and any cap below one is infeasible. The cap one forces the terminal law to be $\pi$. Accordingly set
+\[
+ a_*=\begin{cases}0,&z<1,\\1,&z=1.\end{cases}
+ \qquad L=I-zP .
+\]
+For $z=1$ write $Z$ for the inverse of $I-P$ on mean-zero functions, extended by zero on constants. Use
+\[
+ G_z(f)=
+ \begin{cases}
+ \ipp f{L^{-1}f},&z<1,\\
+ \ipp{f-\one}{Z(f-\one)},&z=1 .
+ \end{cases}
+\]
+We shall see that the discrepancy
+\[
+ \Delta_z(f)=2\int_{a_*}^{\infty}t(a)\dd a-G_z(f)
+\]
+can measure the signed current $\pi(x)P(x,y)-\pi(y)P(y,x)$ of a single edge.
+
+\begin{lemma}\label{lem:area}
+The filling solution is continuous and piecewise affine for $a\ge a_*$. At the endpoint $a_*$ it satisfies
+\[
+ \ipp{u_{a_*}}{L^*u_{a_*}}=G_z(f).
+\]
+Moreover
+\begin{equation}\label{eq:area}
+ \Delta_z(f)=\int_{a_*}^\infty
+           \ipp{u_a}{(L-L^*)u'_a}\dd a .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $z<1$ this regularity was proved in Theorem~\ref{thm:exits}, and $u_0=(L^*)^{-1}f$. For $z=1$ solve $L^*u=f-\one$ with $\min u=0$. This is possible by finite irreducibility. The solution is a nonnegative fixed point, so iteration gives $u_1\le u$. Since $L^*u_1\ge f-\one$ and both sides have integral zero, equality holds everywhere. The two solutions differ by a constant, which must vanish. In particular $u_1=Z^*(f-\one)$ up to a constant. This proves the endpoint energy identity in both cases.
+
+At $z=1$ and $a>1$ every nonnegative fixed point has a proper positive set, since $L^*u=f-a\one$ on the full space would contradict preservation of the mean. For two fixed points $u,v$, on $\{u>v\}$ we have $u=f+P^*u-a$ and $v\ge f+P^*v-a$. Thus $u-v\le P^*(u-v)$ there. Since $\{u>v\}\subset\{u>0\}$ is proper, the maximum principle rules out a positive difference in either order. Existence follows from iteration bounded by $u_1$, and the same bound and uniqueness give continuity for $a>1$. Monotone convergence in the finite iterates gives $u_a\uparrow u_1$ as $a\downarrow1$. On every proper positive set the restricted inverse exists by irreducibility. Nesting gives piecewise affinity as before.
+
+On an open affine piece $L^*u'_a=-\one$ on the positive set. Hence
+\[
+ \frac{d}{da}\ipp{u_a}{L^*u_a}
+ =\ipp{u_a}{Lu'_a}+\ipp{u_a}{L^*u'_a}
+ =\ipp{u_a}{(L-L^*)u'_a}-2t(a).
+\]
+Integrate from $a_*$ to $\max f$, where the solution vanishes.
+\end{proof}
+
+\begin{theorem}\label{thm:current}
+For the fixed $z$, detailed balance is equivalent to $\Delta_z(f)=0$ for all probability densities in some neighborhood of $\one$. In fact it suffices that $\Delta_z(f)=o(\|f-\one\|_2^2)$ as $f\to\one$.
+
+For an explicit formula suppose $|X|\ge3$ and fix distinct $x,y$. Put $D=\{x,y\}$ and let $r=(I-zP_D^*)^{-1}\one_D$ on $D$, extended by zero. Set
+\[
+ h=r+\one_{\{x\}},\qquad
+ a_0=1-\epsilon(1-z)\pi(h),\qquad
+ f_\epsilon=a_0\one+\epsilon L^*h .
+\]
+For every sufficiently small $\epsilon>0$ this is a probability density and
+\begin{equation}\label{eq:edge}
+ \Delta_z(f_\epsilon)=\epsilon^2 z\,r(y)
+           \big(\pi(x)P(x,y)-\pi(y)P(y,x)\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The vector $r$ is finite and positive on $D$ because the reversed chain leaves every proper subset in finite mean time. The definition of $a_0$ gives $\pi(f_\epsilon)=1$, and $f_\epsilon$ tends to $\one$. We choose this perturbation so that only one line segment in \eqref{eq:area} can contribute.
+
+When $z<1$ and $a\le a_0$, the solution is $\epsilon h+\frac{(a_0-a)\one}{1-z}$. Its derivative is constant in space and $(L-L^*)\one=0$. For $a=a_0+\epsilon b$ with $b\ge0$ the solution is
+\[
+ u_a=\epsilon
+ \begin{cases}
+  \one_{\{x\}}+(1-b)r,&0\le b\le1,\\
+  (1-(b-1)/L_{xx})_+\one_{\{x\}},&b\ge1 .
+ \end{cases}
+\]
+To verify the first segment, use $L^*r=\one$ on $D$. Outside $D$ the candidate vanishes and its values on $D$ are bounded by $\epsilon h$. Since the off-diagonal entries of $L^*$ are nonpositive, $L^*u_a\ge\epsilon L^*h\ge f_\epsilon-a\one$ outside $D$. At $b=1$ the value at $y$ reaches zero. As $b$ increases the value at $x$ decreases, so the inequality at $y$ persists. The equation at $x$ now gives the second segment until the solution vanishes. If $z=1$ and $b=0$, the candidate has minimum zero, as required by the endpoint normalization.
+
+The second segment contributes zero by antisymmetry. On the first, changing variables from $a$ to $b$ leaves only
+\[
+ -\epsilon^2\ipp{\one_{\{x\}}}{(L-L^*)r}
+ =\epsilon^2 z\,r(y)\big(\pi(x)P(x,y)-\pi(y)P(y,x)\big).
+\]
+This proves \eqref{eq:edge}. Since $r(y)>0$ and $\|f_\epsilon-\one\|_2=O(\epsilon)$, the small-discrepancy hypothesis forces detailed balance. The converse follows from Lemma~\ref{lem:area}. Irreducible chains on at most two states are reversible.
+\end{proof}
+
+\begin{corollary}\label{cor:stationary}
+For a reversible finite irreducible chain,
+\[
+ 2\int_1^\infty t_{\sigma,P}(a)\dd a=\ipp{f-\one}{Z(f-\one)}.
+\]
+At $\sigma=\delta_o$ the right side is $\EE_\pi H_o$, where $H_o=\inf\{n\ge0:X_n=o\}$. Furthermore
+\[
+ 2\int_1^\infty\sum_x\pi(x)t_{x,P}(a)\dd a
+  =\operatorname{tr} Z=\sum_{j=2}^{|X|}\frac{1}{1-\lambda_j(P)},
+\]
+omitting the simple eigenvalue one. The corresponding forward exit integral satisfies
+\[
+ \int_1^\infty \EE_\sigma^P\tau_{A_a}\dd a
+   =t_{\sigma,P}(1)+2\int_1^\infty t_{\sigma,P}(a)\dd a .
+\]
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:area} gives the first formula. For the point source, $-\EE_x H_o$ solves $(I-P)u=-1$ away from $o$. Integrating gives the missing equation at $o$, so $Z(f-\one)(x)=\EE_\pi H_o-\EE_xH_o$. The quadratic form is this centered solution evaluated at $o$. Summing with weights $\pi(o)$ computes the trace in the orthonormal basis $\frac{\one_{\{o\}}}{\sqrt{\pi(o)}}$. Finally integrate $t-at'$ as in Section~\ref{sec:exits}, now retaining the boundary term at one.
+\end{proof}

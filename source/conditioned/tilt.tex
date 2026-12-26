@@ -1,0 +1,98 @@
+\section{The local estimate after exponential tilting}\label{sec:tilt}
+
+For $h>0$ use the law $p_h$ of \eqref{eq:tilt}, with mean denoted by $\mu_h$. For each fixed $j>0$, grouping $d$ consecutive indices and using \eqref{eq:potter} gives
+\begin{equation}\label{eq:tiltmoments}
+   B_h=W_h+O(\varphi(h)),\qquad
+   \sum_{i\ge1}i^j w_i e^{-i/h}
+                \sim h^j\varphi(h)\Gamma(j).
+\end{equation}
+For the first assertion use $1-e^{-\frac{i}{h}}\le \frac{i}{h}$ below $h$ and exponential decay above it. In the second assertion the limiting integral is $\int_0^\infty x^{j-1}e^{-x}\dd x$, with the range near zero controlled by \eqref{eq:potter} at exponent $\frac{j}{2}$. In particular
+\[
+        \mu_h\sim h/a(h),\qquad \sigma_h^2\sim h^2/a(h).
+\]
+The derivative of $\mu_h$ is $\frac{\sigma_h^2}{h^2}>0$ and the mean tends to infinity. Thus when $k=o(n)$ the choice $\mu_h=\frac{n}{k}$ is unique for large $n$ and $h\to\infty$. If also $\frac{k}{a(n)}\to\infty$, then
+\[
+       \frac{\mu_h}{\mu_n}\sim\frac{a(n)}k\to0 .
+\]
+Since $\mu_h$ varies regularly with index one, $\frac{h}{n}\to0$. Consequently $s=\frac{k}{a(h)}\sim \frac{n}{h}\to\infty$.
+
+\subsection{Frequencies selected by the window of lengths}
+
+We prove the local estimate also for a change in the far tail. Let $p$ denote either $p_h$ or the probability law obtained by multiplying its weights by factors in $[0,1]$ equal to one up to $h b_h$, where $b_h\to\infty$, and normalizing again. Write $\mu,\sigma^2$ for the mean and variance of $p$. All the moment equivalents for $p_h$ remain valid by the tail estimates in \eqref{eq:tiltmoments}. In particular $\mu\sim \frac{h}{a(h)}$ and $\sigma^2\sim \frac{h^2}{a(h)}$. Put $\chi(t)=\sum_j p(j)e^{itj}$ for $t$ on the circle of length $2\pi$, and let $\Delta(t)$ be the distance to the nearest multiple of $\frac{2\pi}{d}$.
+
+\begin{lemma}\label{lem:frequency}
+There exists $c>0$ such that for all sufficiently large $h$,
+\begin{equation}\label{eq:frequency}
+               |\chi(t)|\le\exp\left(-\frac{c}{a(h)}
+                                    \min(1,h^2\Delta(t)^2)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The interval of integers $[h,2h]$ has $p$-mass comparable to $\frac{1}{a(h)}$. Let $\pi$ be the conditional law there. Every atom of $\pi$ is at most $\frac{C}{h}$, and
+\begin{equation}\label{eq:shift}
+              \sum_j|\pi(j+d)-\pi(j)|=o(1).
+\end{equation}
+Indeed subtract consecutive instances of \eqref{eq:pair} to obtain $w_{j+d}-w_j=o(\frac{\varphi(h)}{h})$ uniformly on this interval. The exponential factor changes by a relative $O(\frac{1}{h})$, and only $2d$ boundary terms remain.
+
+Write $\widehat\pi(t)=\sum_j\pi(j)e^{itj}$. By splitting the law at this interval it suffices to show
+\[
+         1-|\widehat\pi(t)|\gtrsim \min(1,h^2\Delta(t)^2).
+\]
+If $h\Delta(t)\le1$, take independent samples $I,J$ of law $\pi$. Some residue class modulo $d$ has mass at least $\frac{1}{d}$. For a sufficiently small fixed $\eta>0$ the two samples belong to that class and $|I-J|\ge\eta h$ with probability bounded below, by the atom bound. There $1-\cos(t(I-J))\gtrsim h^2\Delta(t)^2$. Its expectation equals $1-|\widehat\pi(t)|^2$.
+
+Suppose instead along a sequence that $h\Delta(t)\ge1$ and $|\widehat\pi(t)|\to1$. By \eqref{eq:shift}, $|1-e^{idt}|\,|\widehat\pi(t)|=o(1)$, so $\Delta(t)\to0$. Fix an arc of angular length $\delta$ on the unit circle. Within each residue class the phases advance in steps of size $d\Delta(t)$. The number falling in that arc is bounded by
+\[
+          C(1+h\Delta(t))\left(1+\frac{\delta}{d\Delta(t)}\right),
+\]
+by splitting at each full turn. Summing over the $d$ classes and using the atom bound gives mass at most $C_d(\delta+\Delta(t)+\frac{1}{h})$. Choose $\delta$ so small that this is less than $\frac{1}{2}$ for large $h$. But $|\widehat\pi(t)|\to1$ forces concentration in the arc of this length centered at its argument, by taking the real part after rotation. This proves the lemma.
+\end{proof}
+
+\subsection{A local central limit estimate}
+
+\begin{lemma}\label{lem:ll}
+Let $h\to\infty$ and $\frac{k}{a(h)}=s\to\infty$. For either law $p$ above, if $n-k\mu=o(h\sqrt s)$, then
+\begin{equation}\label{eq:ll}
+              \sum_{r=0}^{d-1}p^{*k}(n+r)
+                         \sim\frac{d}{\sqrt{2\pi k}\,\sigma}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $p^{[j]}(i)=i^j p(i)$ as in \eqref{eq:twomarks}. The estimates for the tilted laws give
+\begin{equation}\label{eq:weighted}
+     \|p^{[2]}\|_\infty\le C h/a(h),\qquad
+     \|p^{[1]}\|_2^2\le C h/a(h)^2 .
+\end{equation}
+For instance $i p(i)$ is bounded by
+$C a(h)^{-1}\max((\frac{i}{h})^{\frac{1}{4}},(\frac{h}{i})^{\frac{1}{4}})e^{-\frac{i}{h}}$
+by \eqref{eq:potter}. This gives both bounds by a maximum and a sum, respectively.
+
+Here $n\sim hs$, so the desired probability has order $\frac{1}{h\sqrt s}$. At frequencies with $\Delta(t)\ge\frac{1}{h}$, integrating the bound on $|\chi(t)|^k$ alone gives $O(e^{-cs})$. This need not be small enough when $s=o(\log h)$. We obtain the missing factor $\frac{1}{h}$ by marking two positions.
+
+Multiply the terms in \eqref{eq:ll} by $\frac{(n+r)^2}{n^2}=1+o(1)$ and apply \eqref{eq:twomarks}. The contribution of the single marked position of weight $i^2$ is $O(\frac{kh}{n^2a(h)})=O(\frac{1}{hs})$. In the other term put
+\[
+                \psi(t)=\sum_{i\ge1}\frac{i p(i)}{\mu}\, e^{iti}.
+\]
+As $\frac{k(k-1)\mu^2}{n^2}\to1$, it remains to estimate
+\begin{equation}\label{eq:inverse}
+      \frac1{2\pi}\int_{-\pi}^{\pi} e^{-int}
+           \left(\sum_{r=0}^{d-1}e^{-irt}\right)
+                \psi(t)^2\chi(t)^{k-2}\dd t .
+\end{equation}
+The two marked positions supply an integrable bound at high frequencies. By Parseval and \eqref{eq:weighted},
+\[
+          \frac1{2\pi}\int_{-\pi}^{\pi}|\psi(t)|^2\dd t
+                            =\frac{\|p^{[1]}\|_2^2}{\mu^2}
+                            \lesssim\frac1h .
+\]
+Thus the part with $\Delta(t)\ge\frac{1}{h}$ costs $O(\frac{e^{-c s}}{h})$ by \eqref{eq:frequency}. At the nonzero multiples of $\frac{2\pi}{d}$ the finite geometric sum vanishes. Its modulus is $O_d(\Delta(t))$ in their $\frac{1}{h}$ neighborhoods. Using $|\psi|\le1$ and \eqref{eq:frequency}, their total contribution is $O(\frac{1}{h^2 s})$.
+
+At zero set $t=\frac{y}{\sigma\sqrt k}$. For fixed $y$,
+\[
+       e^{-int}\chi(t)^{k-2}\to e^{-y^2/2},\qquad \psi(t)\to1 .
+\]
+Indeed the third centered absolute moment is $O(\frac{h^3}{a(h)})$, so the Taylor error after taking the power is $O_y(s^{-\frac{1}{2}})$. The centering difference $n-(k-2)\mu=o(h\sqrt s)$ is negligible. Also $|\psi(t)-1|\le \frac{|t|\EE_p X^2}{\mu}=O_y(s^{-\frac{1}{2}})$, where $X$ has law $p$. On $|t|\le\frac{1}{h}$ the rescaled integrand is dominated by $C_d e^{-c' y^2}$ by \eqref{eq:frequency}. Hence \eqref{eq:inverse} is asymptotic to $\frac{d}{\sqrt{2\pi k}\sigma}$, which dominates the preceding errors.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:saddle}]
+Use $p_h$ in Lemma~\ref{lem:ll}. On total $n+r$, the original product of weights is $e^{\frac{n+r}{h}}B_h^k$ times the tilted probability. The factor $e^{\frac{r}{h}}=1+o(1)$ uniformly over the $d$ totals, proving the formula.
+\end{proof}

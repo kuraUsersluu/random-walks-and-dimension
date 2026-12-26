@@ -1,0 +1,104 @@
+\section{The converse and the sign of the first correction}\label{sec:rigidity}
+
+The converse in \eqref{eq:rigidity} uses only the mean visit count. We first compute its limit when the return probabilities have an arbitrary shape on the scale of $n$.
+
+\subsection{The limit along a subsequence}
+
+Write $a_j=\frac{ju_j}{2}$ for $j\ge1$ and let $a(y)$ interpolate these values linearly at $y=\log j$. Under \eqref{eq:order} one has
+\begin{equation}\label{eq:step}
+                   u_{j+1}/u_j=1+O(1/j).
+\end{equation}
+Indeed \eqref{eq:spectral} gives
+\[
+ |p_j-p_{j+2}|\le\int |t|^j(1-t^2)\dd\mu(t)
+          \le \frac Cj\, p_{2\lfloor j/4\rfloor}\lesssim\frac{L(j)}{j^2}.
+\]
+Since $u_j-u_{j+1}=p_j-p_{j+2}$, this proves \eqref{eq:step}. Thus the functions $\frac{a(\log n+y)}{L(n)}$ have uniformly bounded slopes on each fixed compact interval of $y$ for large $n$, with a bound independent of the interval by uniform slow variation. From any subsequence we may extract a further subsequence such that
+\begin{equation}\label{eq:translate}
+           a(\log n+y)/L(n)\longrightarrow H(y)
+                 \quad\text{locally uniformly on }\R.
+\end{equation}
+The limit is Lipschitz and bounded above and away from zero on $\R$.
+
+Along this subsequence we claim that
+\begin{equation}\label{eq:firstorder}
+     \frac{\EE N_n-2G_n}{L(n)}
+       \ \longrightarrow\
+     \frac{2}{H(0)}\int_0^1 H(\log t)
+              \big(H(\log(1-t))-H(0)\big)\frac{\dd t}t .
+\end{equation}
+Multiply both convolutions in the formula for $\EE N_n$ by $n$. By symmetry the factor $n$ in the convolution of order $n$ can be replaced inside the sum by $2(n-i)$. At order $n+1$ it becomes $2(n-i)+1$. The term $i=n+1$ in the first part then contributes $-2p_{n+1}$. Thus
+\[
+ \EE N_n-2G_n
+  =2\sum_{i=1}^{n-1}p_i\left(\frac{a_{n-i}}{a_n}-1\right)
+     -2p_n+\frac{(p*p)_{n+1}-2p_{n+1}}{n u_n}.
+\]
+The last two terms are $O(\frac{G_n}{n})=o(L(n))$, using \eqref{eq:mean}. For $i\le\delta n$, $0<\delta<\frac{1}{2}$, \eqref{eq:step} bounds the absolute increment in parentheses by $\frac{C i}{n}$. By \eqref{eq:potter} with exponent $\frac{1}{2}$, this range costs $O(\sqrt\delta L(n))$ for large $n$. For $i\ge (1-\delta)n$ use $p_i\lesssim \frac{L(n)}{n}$ and sum $1+\frac{a_{n-i}}{a_n}$, again at cost $O(\sqrt\delta L(n))$. In the remaining range group consecutive $i$ into pairs. The factors multiplying $p_i$ differ by $O_\delta(\frac{1}{n})$ within each pair by \eqref{eq:step}. The pair weight $u_i$ satisfies
+\[
+                  \frac{i u_i}{2L(n)}=H(\log(i/n))+o(1)
+\]
+uniformly there. Riemann summation and $\delta\downarrow0$ give \eqref{eq:firstorder}. Replacing $n$ by $\lfloor ne^x\rfloor$ replaces $H$ by $H(x+\cdot)$.
+
+\subsection{Rigidity of the limit}
+
+For a bounded Lipschitz function $H$ with $\inf H>0$ write
+\begin{equation}\label{eq:profile}
+ \begin{aligned}
+ I(x)&=\int_0^1 H(x+\log t)\big(H(x+\log(1-t))-H(x)\big)\frac{\dd t}t\\
+     &=\int_0^\infty
+         H(x+\log(1-e^{-v}))\,\frac{H(x-v)-H(x)}{e^v-1}\dd v .
+ \end{aligned}
+\end{equation}
+Both integrals are continuous in $x$. Local uniform convergence of $H$ with common bounds and Lipschitz constant gives convergence of $I$ by domination.
+
+\begin{lemma}\label{lem:constant}
+If $I$ vanishes identically, then $H$ is constant.
+\end{lemma}
+\begin{proof}
+Let $M=\limsup_{x\to-\infty} H(x)$. Translate along a sequence tending to $-\infty$ with values tending to $M$ and take a locally uniform limit. This limit is at most $M$ everywhere and equals $M$ at zero. The second integral of \eqref{eq:profile} vanishes at zero, so strict positivity of the weight forces the limit to equal $M$ throughout $(-\infty,0]$. In particular, for any $B>2$ and $\epsilon>0$ there are arbitrarily far left intervals of length $B$ on which $|H-M|\le\epsilon$.
+
+Translate one such interval to $[-B,0]$. For $x\ge0$ we claim
+\[
+             |H(x)-M|<\epsilon+C e^{-B}(2-e^{-x/2}),
+\]
+with $C$ depending only on the upper and lower bounds for $H$. At a first contact from below by either $H-M$ or $M-H$, denote that function by $V$. For $0<v\le x+B$, $V(x-v)-V(x)\le0$. For $1\le v\le2$ the difference is at most $-c_0 C e^{-B-\frac{x}{2}}$ for an absolute $c_0>0$, by the displayed barrier and the estimate on $[-B,0]$. The tail $v>x+B$ contributes at most $C_1e^{-x-B}$ to the integral with increment $V(x-v)-V(x)$. Choosing $C$ sufficiently large contradicts the vanishing of that integral, which equals $I(x)$ or $-I(x)$. Since the original intervals can be taken arbitrarily far to the left, letting $B\to\infty$ and $\epsilon\to0$ proves the claim of the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:correction}]
+If $R_n=1+o(\frac{L(n)}{G_n})$, then $\EE N_n-2G_n=o(L(n))$ by \eqref{eq:first}. Formula \eqref{eq:firstorder} at every translate gives $I=0$ for every limit $H$. By Lemma~\ref{lem:constant} all such limits are constant. Compactness then gives $\frac{a_{\lfloor tn\rfloor}}{a_n}\to1$ for every $t>0$, proving \eqref{eq:rigidity}.
+\end{proof}
+
+\subsection{A one-sided bound under a bounded remainder}
+
+Assume, for some constants $B\in\R$ and $c>0$, that
+\begin{equation}\label{eq:remainder}
+                     G_n=B+c\sum_{i=1}^n\frac{L(i)}i+O(L(n)).
+\end{equation}
+Then every limit $H$ in \eqref{eq:translate} satisfies
+\begin{equation}\label{eq:primitive}
+          \left|\int_\alpha^\beta (H(x)-c)\dd x\right|\le C
+          \qquad(-\infty<\alpha<\beta<\infty)
+\end{equation}
+with a common $C$. Indeed the integral of $H$ is the limit of $\frac{G_{\lfloor n e^\beta\rfloor}-G_{\lfloor n e^\alpha\rfloor}}{L(n)}$ by summing pairs. The main term of \eqref{eq:remainder} contributes $c(\beta-\alpha)$ by uniform slow variation, and the two errors contribute a bounded amount.
+We prove that if $I$ has one sign, then $H\equiv c$.
+
+Suppose first that $I\ge0$. Take translates approaching the supremum of $H$ at zero. A limit again satisfies the inequality and attains its maximum at zero. By \eqref{eq:profile} the limit equals this maximum on the entire negative half-line. Equation \eqref{eq:primitive} forces the maximum to be $c$. For $I\le0$, use the infimum instead. In either case $h=H-c$ has constant sign, so \eqref{eq:primitive} gives $h\in L^1(\R)$.
+
+We compute the integral of $I$ over $\R$. The term linear in $h$ integrates to zero. Indeed, first integrating the difference $h(x+\log(1-t))-h(x)$ over $[-N,N]$ gives a quantity tending to zero for each $t$, bounded by
+\[
+        2\min(\|h\|_1,\|h\|_\infty|\log(1-t)|).
+\]
+This bound is integrable against $\frac{\dd t}{t}$. For the quadratic part put $C_h(v)=\int_\R h(x)h(x+v)\dd x$. It is even, integrable and nonnegative. By Tonelli applied to the products, the two integrals cancel,
+\[
+  \int_0^1 C_h\left(\log\frac{t}{1-t}\right)\frac{\dd t}t
+   =\int_\R\frac{C_h(v)}{1+e^v}\dd v
+   =\int_0^\infty C_h(v)\dd v
+   =\int_0^1 C_h(\log t)\frac{\dd t}t .
+\]
+Thus $\int_{-N}^N I(x)\dd x\to0$. Since $I$ is continuous and has one sign, it vanishes. Lemma~\ref{lem:constant} and \eqref{eq:primitive} give $H\equiv c$.
+
+\begin{proof}[Proof of the dichotomy in Theorem~\ref{thm:bounded}]
+If $(\frac{G_n}{L(n)})(R_n-1)$ has no subsequential limits of one of the two strict signs, then \eqref{eq:first} and \eqref{eq:firstorder} make $I$ of one sign for every limit $H$. Under \eqref{eq:remainder} the preceding proof gives $H\equiv c$. Compactness implies $\frac{a_n}{L(n)}\to c$, and Theorem~\ref{thm:correction} gives $R_n=1+o(\frac{L(n)}{G_n})$. If $\frac{a_n}{L(n)}$ converges at all, \eqref{eq:primitive} forces its limit to be $c$.
+
+For the particular hypothesis $G_n=c\log n+O(1)$, \eqref{eq:order} holds with $L=1$. For the upper bound sum the decreasing even probabilities between $n$ and $2n$. For the lower bound choose a fixed $C>2$ so that $G_{\lfloor Cn\rfloor}-G_{2n}$ is bounded below by a positive constant and use monotonicity and Cauchy--Schwarz. Now \eqref{eq:remainder} holds, proving the dichotomy.
+\end{proof}

@@ -1,0 +1,60 @@
+\section{Return costs and two parts of a bridge}\label{sec:return}
+
+\subsection{Even lengths and the intermediate vertex}
+
+We first work with simple random walk on any connected vertex-transitive graph of finite degree $b\ge2$. Denote the transition matrix by $P$ and the initial vertex by $e$. Keep $p_N,\PP_N$ and $H_N$ as above. At even times write
+\[
+ f(n)=-\log p_n,\qquad f(0)=0,
+\]
+and interpolate linearly to all real $n\ge0$. This defines a nondecreasing concave function. Indeed $p_{2j}=\|P^j\one_e\|_2^2$ decreases by contraction and
+$p_{2j}^2\le p_{2j-2}p_{2j+2}$ by Cauchy--Schwarz and symmetry.
+
+For $N$ even put
+\[
+ L_N(t)=f(t)+f(N-t)-f(N),\qquad 0\le t\le N .
+\]
+It is concave and symmetric, vanishes at zero and hence is nondecreasing up to $\frac{N}{2}$. For even $j$ and any vertex $x$,
+\[
+ P^j(e,x)\le \big(P^j(e,e)P^j(x,x)\big)^{1/2}=p_j
+\]
+by splitting the transition at $\frac{j}{2}$. The Markov property gives
+\begin{equation}\label{eq:atom}
+ \PP_N(X_j=x)=\frac{P^j(e,x)P^{N-j}(x,e)}{p_N}
+                  \le \exp(-L_N(j)).
+\end{equation}
+The ball of radius $r$ has at most $(b+1)^{r+1}$ vertices. Thus for $0<a<\frac{1}{2}$ and $N$ large enough in terms of $a$,
+\begin{equation}\label{eq:bulk}
+ \PP_N\left(\min_{aN\le j\le(1-a)N}d(e,X_j)\le r\right)
+ \le (N+1)(b+1)^{r+2}\exp(-L_N(aN/2)).
+\end{equation}
+Indeed an odd $j$ may be replaced by $j-1$, losing at most one in the distance. The estimate also holds with $\frac{aN}{2}$ replaced by any smaller nonnegative argument.
+
+For $0<u<t\le \frac{N}{2}$ concavity gives $f(N-u)\ge (1-\frac{u}{N})f(N)$, so
+\begin{equation}\label{eq:gainbetter}
+ L_N(t)\ge L_N(u)\ge f(u)-\frac{u}{N}f(N).
+\end{equation}
+If $f(N)\asymp N^\alpha$ for $0<\alpha<1$, take $u=\epsilon N$ with $0<\epsilon<\frac{a}{2}$ so small that $c\epsilon^\alpha-C\epsilon>0$ using the two comparison constants. Then $L_N(\frac{aN}{2})\gtrsim_a N^\alpha$. With a sufficiently small multiple of $N^\alpha$ for $r$, \eqref{eq:bulk} has right side at most $C_a e^{-c_a N^\alpha}$.
+
+\subsection{Odd lengths}
+
+On a bipartite graph every bridge length is even. Otherwise fix an odd length $l$ with $p_l>0$. For odd $N\ge l$ we have $p_N\ge p_{N-l}p_l$ and $p_{N+l}\le p_{N-l}$. For any event $E$ determined by the first $N$ steps,
+\begin{equation}\label{eq:odd}
+ \PP_N(E)=\frac{p_{N+l}}{p_Np_l}\PP_{N+l}(E,\ X_N=e)
+ \le p_l^{-2}\PP_{N+l}(E).
+\end{equation}
+For fixed $a$, the central times for length $N$ lie among those with parameter $\frac{a}{2}$ for length $N+l$ once $N$ is sufficiently large. A maximum over the first $N$ steps is bounded by the full maximum. This proves the odd-length extensions of the estimates in Theorem~\ref{thm:power} once the even lengths have been treated.
+
+\subsection{The cost of the lamps}
+
+Return now to $F\wr G$ and let $R_n$ be the number of distinct vertices visited by the projected walk $Y_0,\ldots,Y_n$. Given that path for $n\ge1$, the lamps on the visited vertices are independent and uniform. Indeed, at each visited vertex the last multiplication uses a fresh uniform variable and the different vertices use disjoint sets of variables. Consequently
+\begin{equation}\label{eq:weight}
+ p_n=\EE[\one_{\{Y_n=e\}} q^{-R_n}],\qquad
+ \PP_N(R_N\ge v)\le q^{-v}/p_N .
+\end{equation}
+The first identity is the usual range weight for switch--walk--switch walks. The projected path under the bridge has the law of a base bridge tilted by $q^{-R_N}$.
+
+Every possible intermediate state satisfies
+\begin{equation}\label{eq:traversal}
+ \tfrac12|\supp\eta_j|\le d(e,X_j)\le 3R_N .
+\end{equation}
+The lower bound uses the two switches per step. The visited set is connected, and a walk from $e$ along a spanning tree and back, followed by the tree path to $Y_j$, uses at most $3(R_N-1)$ edges. It can set every lamp to the required value by one multiplication and leave it unchanged at all other visits. There are at least two visited vertices. This proves the upper bound, including when the prescribed configuration is nontrivial only at $e$.

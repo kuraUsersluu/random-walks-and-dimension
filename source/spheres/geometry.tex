@@ -1,0 +1,82 @@
+\section{Volume and energy on a graph of labeled copies}\label{sec:geom}
+
+An even integer $N\ge D$ will be fixed later. Set $m_1=N$ and for $j\ge2$ choose integers $m_j\ge2$ so that, with $P_0=1$ and $P_j=\prod_{i=1}^j m_i$,
+\begin{equation}\label{eq:prod}
+ P_j\asymp N\,\frac{V(L^j)}{E_j}\quad (j\ge1).
+\end{equation}
+For example, for $j\ge1$ take $\frac{P_j}{N}$ to be two to the power
+$\lfloor\log_2(\frac{V(L^j)E_1}{E_j V(L)})\rfloor$.
+The ratios of successive products are at least two, since $\frac{V(L^j)}{V(L^{j-1})}>\frac{2E_j}{E_{j-1}}$ by \eqref{eq:gap}. For $j\ge2$ they are bounded above independently of $N$ by \eqref{eq:reference}--\eqref{eq:window}. The comparison in \eqref{eq:prod} also has constants independent of $N$.
+
+Let $\lambda=(\lambda_i)_{i\ge1}$ have entries in $\{0,\ldots,m_i-1\}$ with only finitely many nonzero entries. Define a graph $Z$ on $(v,\lambda)$, $v\in H$. Each fixed label gives a copy of $H$, whose edges we call horizontal. At each $v$ of height in
+\[
+ S_i=\{k L^{i-1}: k\ge1,\ L\nmid k\}
+\]
+join all labels differing only in digit $i$ by edges. At height zero use the same rule for digit one. The sets $S_i$ partition the positive integers. The next occurrence of $S_i$ can always be reached in at most $2L^{i-1}$ upward steps. This is a graph version of using changes of coordinates at selected heights as in Laakso-type constructions, cf.\ \cite[Sections~3--5]{Mur}.
+
+The graph is connected and has one end. To see the latter, enclose a finite set in a finite box
+\[
+   t(v)\le L^j,\qquad \lambda_i=0\quad (i>j).
+\]
+Every point outside the box can move to height greater than $L^j$ without entering it, keeping its label. Two such high points can travel to the same sufficiently distant $y_l$ on increasing rays, clearing all their nonzero digits along the way. Only finitely many changes are needed and every $S_i$ is unbounded. This connects the exterior.
+
+For a vertex $z=(v,\lambda)$ and a constant $A\ge1$, let $I_j$ contain $1,\ldots,j$ together with all $i>j$ for which $S_i$ meets $[t(v)-A L^j,t(v)+A L^j]$. We use $j\ge1$. Only $O_A(1)$ extra indices arise, since all their sites are multiples of $L^j$ and each site belongs to one class. The indices themselves may be arbitrarily large. Let $\Omega_j$ consist of all labels with entries outside $I_j$ fixed to those of $\lambda$. Then
+\begin{equation}\label{eq:boxes}
+ \begin{split}
+ B_Z(z,A L^j)&\subset B_H(v,A L^j)\times\Omega_j
+                \subset B_Z(z,C_A L^j),\\
+ |\Omega_j|&\asymp_A P_j .
+ \end{split}
+\end{equation}
+For the second inclusion, on a ray through $v$ go to a change of digit $i$ and back, using at most $4L^{i-1}+1$ steps for each $i\le j$. For an extra index use the indicated height on the same ray in either direction, at cost at most $2A L^j+1$. After these changes travel with fixed label. This proves \eqref{eq:boxes}, and \eqref{eq:volH} gives, uniformly over signs and centers for each fixed $N$,
+\begin{equation}\label{eq:volZ}
+                   |B_Z(z,r)|\asymp V(r),\qquad r\ge1.
+\end{equation}
+For the lower bound use \eqref{eq:boxes} at a smaller scale. Bounded radii are absorbed into the constants. From now on the constants in geometric estimates may depend on $N$.
+
+\subsection{Poincar\'e inequality}
+
+Set
+\begin{equation}\label{eq:physical}
+ \widehat\Psi(L^j)=E_j\rho_j \quad(j\ge0)
+\end{equation}
+and interpolate linearly on logarithmic axes. Its growth between any two radii is bounded below by the square of their ratio and above by a fixed finite power. Indeed each successive ratio of $\widehat\Psi$ is $(\frac{E_j}{E_{j-1}})r_{j,\epsilon_j}>L^2$ and there are only finitely many such ratios. For a set $U$ write $\cE(f;U)$ for the sum of squared differences over edges with both endpoints in $U$, counted once. We claim that
+\begin{equation}\label{eq:PI}
+ \sum_{B_Z(z,r)}|f-f_{B_Z(z,r)}|^2
+        \le C\widehat\Psi(r)\cE(f;B_Z(z,C'r)),
+\end{equation}
+where $f_U$ denotes the arithmetic mean.
+
+Take $L^{j-1}<r\le L^j$, $A=1$ in \eqref{eq:boxes}, and write $U=B_H(v,L^j)$. For each $\eta\in\Omega_j$, first compare $f(x,\eta)$ with $f(v,\eta)$ for $x\in U$. By Lemma~\ref{lem:rdiam}, the squared difference is at most $C\rho_j$ times the horizontal energy in the same label over a fixed enlargement of $U$. Summing over $x$ costs $O(E_j)$ and summing over $\eta$ uses disjoint edges in a fixed enlargement of the ball in $Z$.
+
+It remains to bound the variance across labels at $v$. Under the uniform product distribution on $\Omega_j$, write $\eta^{(i)}$ for $\eta$ with just digit $i$ independently resampled. Then
+\[
+ \operatorname{Var} f(v,\eta)\le
+ \frac12\sum_{i\in I_j}\EE\, |f(v,\eta)-f(v,\eta^{(i)})|^2 .
+\]
+Indeed reveal the digits in order, decompose the variance into the sum of squared martingale differences and apply conditional Jensen to the difference of conditional means for two independent choices of the next digit.
+
+For each $i$ take a point $v_i$ on the ray as in \eqref{eq:boxes}. Compare the two values at $v$ via the two at $v_i$. Each of the two horizontal differences squared is bounded by the energy in that label on an enlarged ball times $C\rho_{i-1}$ for $i\le j$ or $C\rho_j$ for an extra index, by Lemma~\ref{lem:rdiam}. Both $\eta$ and $\eta^{(i)}$ are uniform on $\Omega_j$. Writing $\cE_{\rm hor}$ for horizontal energy in the enlarged ball, the expected cost of the two horizontal comparisons for $i\le j$ is at most
+\[
+ \frac{C\rho_{i-1}}{|\Omega_j|}\cE_{\rm hor}.
+\]
+For an extra index the same estimate holds with $\rho_j$ replacing $\rho_{i-1}$. We have $\sum_{i=1}^j \rho_{i-1}\le C\rho_j$, and only boundedly many extra indices. In the differences at $v_i$ each edge between labels has coefficient $\frac{2}{m_i|\Omega_j|}$ in the expectation and occurs for just one digit. Hence
+\[
+ |\Omega_j|\operatorname{Var} f(v,\eta)
+       \le C\rho_j \cE(f;B_Z(z,C L^j)).
+\]
+Multiply by $|U|\lesssim E_j$. Using $\EE f(v,\eta)$ as a comparison constant on the rectangle proves \eqref{eq:PI}, since $E_j\rho_j\asymp\widehat\Psi(r)$. A direct path estimate handles $r=1$.
+
+\subsection{Annular capacity}
+
+There is a function $\phi$ equal to one on $B_Z(z,r)$, zero outside $B_Z(z,2r)$, with values in $[0,1]$ and
+\begin{equation}\label{eq:Cap}
+              \cE(\phi;Z)\le C V(r)/\widehat\Psi(r).
+\end{equation}
+We first allow a larger fixed outer factor. As in the Poincar\'e estimate, take $L^{j-1}<r\le L^j$. In $H$ mark the $j$-blocks meeting $B_H(v,2L^j)$ and assign one to their terminals. Give all other $j$-block terminals value zero and interpolate harmonically on every block. A marked block is constant one. Every block with a nonzero value is within $4L^j$ of $v$, and there are only boundedly many. Each nonconstant block has energy $\frac{1}{\rho_j}$.
+
+Copy this function onto the labels in \eqref{eq:boxes} with $A=5$ and use zero on all other labels. An edge between labels at a point where the horizontal function is nonzero changes an allowed digit. Hence these edges have zero energy. The total energy is bounded by
+\[
+       C P_j/\rho_j\ \le\ C' V(r)/\widehat\Psi(r).
+\]
+The support is in a ball of radius $C''r$ by \eqref{eq:boxes}. To reduce the factor, cover the inner ball by boundedly many balls of radius $\frac{r}{3C''}$ with centers in it, using \eqref{eq:volZ} and doubling. Take the maximum of their functions. Its energy is bounded by the sum and its support is in $B_Z(z,2r)$. At bounded radii use indicators.

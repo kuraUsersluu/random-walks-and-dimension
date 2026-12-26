@@ -1,0 +1,91 @@
+\section{An exact expansion without an angle bound}\label{sec:series}
+
+We now allow disconnected annuli. We keep the assumptions on the interfaces and require a path between the two terminals in every finite chain under consideration. In particular this holds for consecutive graph annuli in an infinite locally finite connected graph. Our aim is to express the resistance as a sum of nonnegative terms. Each term will involve finitely many adjacent annuli, and the number of annuli can grow with the order of the term.
+
+\subsection{A linear system on the interfaces}
+
+Let $\cK_i$ consist of the charges $w_i = a_i + b_i$ supported on the two boundaries of $A_i$, with the following conditions.
+\begin{itemize}
+    \item The restriction $a_i$ to $S_i$ and the restriction $b_i$ to $S_{i + 1}$ each have mass zero.
+    \item The sum of $w_i$ on each connected component of $A_i$ is zero.
+\end{itemize}
+Use the inner product given by $L_i^\dagger$ on $\cK_i$, taking the inverse on the orthogonal complement of the constants separately on each connected component. For a connected annulus $\cK_i = U_i + W_i$. In general the second condition ensures that the charge is the divergence of a flow. Keep $\nu_i - \eta_{i + 1}$ for the divergence of the optimal unit flow of the wired annulus. It is orthogonal to $\cK_i$, since adding any real multiple of a charge in $\cK_i$ preserves the two total currents and gives a feasible divergence.
+
+For $w = (w_i)$ in the Hilbert direct sum $\cK = \bigoplus_i \cK_i$, set
+\[
+    B_j w = b_{j - 1} + a_j, \qquad \delta_j = \eta_j - \nu_j, \qquad j \geq 1.
+\]
+The corrected currents agree at $S_j$ exactly when $B_j w = \delta_j$. Use the Euclidean inner product on $\cH_j = \ran B_j \subset \R^{S_j}$. We have $\delta_j \in \cH_j$, since one can send a unit flow through the pair of annuli and subtract the two optimal flows. The same argument gives simultaneous feasibility for every finite chain. Thus
+\begin{equation}\label{eq:system}
+    D_N = \min \left\{\sum_{i < N} \norm{w_i}_i^2 \colon B_j w = \delta_j,\ 1 \leq j < N \right\}.
+\end{equation}
+
+Define
+\[
+    Q_j = (B_j B_j^*)^{-1/2} B_j, \qquad z_j = (B_j B_j^*)^{-1/2} \delta_j.
+\]
+Here $B_j^*$ uses the energy inner product on $\cK$ and the Euclidean inner product on $\cH_j$. The inverse is taken on $\cH_j$, with the zero space contributing zero. Each $Q_j$ satisfies $Q_j Q_j^* = I_{\cH_j}$. In particular, the least norm solution of the single equation $Q_j w = z_j$ is $Q_j^* z_j$. Applying \eqref{eq:system} to the pair of annuli at $S_j$ gives
+\begin{equation}\label{eq:single}
+    \norm{z_j}^2 = d_j.
+\end{equation}
+
+Write $\cH = \bigoplus_{j \geq 1} \cH_j$ and $Qw = (Q_j w)_j$. Rows of the same parity use disjoint pairs of annuli. Thus
+\[
+    \sum_{j \text{ even}} \norm{Q_j w}^2 \leq \norm{w}^2, \qquad
+    \sum_{j \text{ odd}} \norm{Q_j w}^2 \leq \norm{w}^2.
+\]
+It follows that
+\begin{equation}\label{eq:C}
+    C = I - QQ^*
+\end{equation}
+is a self-adjoint contraction on $\cH$. Its diagonal blocks vanish, and its only possibly nonzero blocks are $C_{j,j + 1} = -Q_j Q_{j + 1}^*$ and their adjoints. Each row $Q_j$ is obtained from a pair of adjacent annuli. Neighboring rows give each off-diagonal block of $C$. Thus for $z=(z_j)_{j\ge1}$ every coordinate of $C^m z$ is a finite sum, even when $z$ is not square summable.
+
+\begin{theorem}\label{thm:series}
+    For an infinite chain with root $S_0 = \{o\}$,
+    \begin{equation}\label{eq:series}
+        \Reff(o,\infty)
+        = \sum_{i \geq 0} r_i + \frac12 \sum_{j \geq 1} d_j
+        + \frac12 \sum_{m \geq 0} \sum_{j \geq 1} \norm{[(I + C) C^m z]_j}^2.
+    \end{equation}
+    The equality holds in $[0,\infty]$. The term at $(m,j)$ uses only interfaces at distance at most $m + 1$ from $j$ and their incident annuli. For a finite chain the same formula holds for $R_{0,N}$ with the interface indices restricted to $1 \leq j < N$, the annular indices to $0 \leq i < N$, and $C$ replaced by its principal compression to those interfaces.
+\end{theorem}
+
+\begin{proof}
+    In \eqref{eq:system} replace $B_j w = \delta_j$ by $Q_j w = z_j$. For $y$ supported on the first $N - 1$ interfaces and any feasible $w$, we have
+    \[
+        \norm{w}^2 = \norm{w - Q^*y}^2 + 2\ip{z}{y} - \ip{y}{(I - C)y}.
+    \]
+    Take $w$ to vanish on all later annuli. The minimizing $w$ is perpendicular to the kernel of the finite row operator, so it has the form $Q^*y$ for such a $y$. Consequently
+    \begin{equation}\label{eq:dual}
+        D_N = \sup_{\supp y \subset \{1,\ldots,N - 1\}}
+        \{2\ip{z}{y} - \ip{y}{(I - C)y}\}.
+    \end{equation}
+    In particular, choosing $y_j = \frac12 z_j$ on these interfaces and zero elsewhere gives $D_N \geq \frac12 \sum_{j < N} d_j$, since $I - C \leq 2I$. If $\sum_j d_j = \infty$, both sides of \eqref{eq:series} are infinite. Every displayed coordinate of $(I + C) C^m z$ is still defined by a finite sum.
+
+    Suppose that $\sum_j d_j < \infty$. Then $z \in \cH$ by \eqref{eq:single}. Letting $N \to \infty$ in \eqref{eq:dual} gives the supremum over all $y \in \cH$ by density. To evaluate it, replace $I - C$ by $(1 + \varepsilon)I - C$ and let $\varepsilon \downarrow 0$. The expressions increase pointwise, so the limit commutes with the supremum. By completing the square and applying the spectral theorem,
+    \begin{align*}
+        \lim_{N \to \infty} D_N
+        & = \lim_{\varepsilon \downarrow 0} \ip{z}{((1 + \varepsilon)I - C)^{-1} z} \\
+        & = \int_{[-1,1]} \frac{1}{1 - s} \, d\ip{z}{E_C(s) z},
+    \end{align*}
+    where $E_C$ is the spectral resolution of $C$. The scalar identity
+    \[
+        \frac{1}{1 - s} = \frac12 + \frac12 \sum_{m = 0}^\infty (1 + s)^2 s^{2m}
+    \]
+    holds also at $s = -1$, with every summand zero, and at $s = 1$, with value $+\infty$. Integrate the identity by monotone convergence. Each integral of $(1 + s)^2 s^{2m}$ is $\norm{(I + C) C^m z}^2$. Adding $\sum_i r_i$ proves \eqref{eq:series}. The same calculation in \eqref{eq:dual} with the finite compression proves the finite case. The stated dependence on the interfaces follows from the block structure of $C$.
+\end{proof}
+
+\begin{proposition}\label{prop:tail}
+    For connected annuli, $\norm{C} \leq \sup_i \rho_i$. If $\rho = \sup_i \rho_i < 1$ and $\sum_j d_j < \infty$, the terms with $m \geq M$ in \eqref{eq:series}, including their factor $\frac12$, sum to at most
+    \[
+        \frac{1 + \rho}{2(1 - \rho)} \rho^{2M} \sum_j d_j, \qquad M \geq 1.
+    \]
+\end{proposition}
+
+\begin{proof}
+    In annulus $i$, $Q^*y$ is the sum of contributions from $Q_i^* y_i$ and $Q_{i + 1}^* y_{i + 1}$, with absent terms taken as zero. The first is perpendicular to $W_i$, the second to $U_i$, since the corresponding rows use only $a_i$ and $b_i$, respectively. Take complements inside $\cK_i = U_i + W_i$. The sum of the two complementary projections is $2I - P_{U_i} - P_{W_i}$. As in Lemma~\ref{lem:angle}, its spectrum lies in $[1 - \rho_i,1 + \rho_i]$. The two complements also have zero intersection and span $\cK_i$. Applying the same addition map argument to them, the squared norm of the sum of the two contributions lies between $1 - \rho_i$ and $1 + \rho_i$ times the sum of their squared norms. Summing in $i$ and using $\norm{Q_j^* y_j} = \norm{y_j}$ gives
+    \[
+        (1 - \rho) \norm{y}^2 \leq \norm{Q^* y}^2 \leq (1 + \rho) \norm{y}^2.
+    \]
+    This proves the norm bound by \eqref{eq:C}. For the tail, use $\norm{(I + C) C^m z} \leq (1 + \rho) \rho^m \norm{z}$ and sum the geometric series.
+\end{proof}

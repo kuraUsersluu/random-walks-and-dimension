@@ -1,0 +1,53 @@
+\section{The walk and the upper bound on its return cost}\label{sec:walk}
+
+The inclusions in Section~\ref{sec:coordinates} let us form a union $V$ of the rings $V_j$. At each level write $V_j^\times$ for the group of tuples with nonzero value in every coordinate. Use the group
+\[
+           G=\bigcup_{j\ge j_{r_0}} V_j\rtimes V_j^\times,\qquad
+              (y,a)(z,u)=(y+az,au),
+\]
+where each element denotes the affine map $x\mapsto ax+y$. The inclusions are understood in both factors. This group is locally finite as a union of nested finite groups. It is metabelian since both the translations and the multiplicative projection are abelian.
+
+For each step choose a level $\ell$ with $\PP(\ell>j)=s_j$. At the first level $j_{r_0}$ choose a uniform affine map over $V_{j_{r_0}}$. At any higher level $j$, choose a uniform affine map over $V_j$ with probability $2^{-D_j}$. Otherwise take multiplication by a uniform entry from a list of $\lceil\exp((\log j)^2)\rceil$ elements of $V_j^\times$, replacing the entry by its inverse with probability one half. The lists will be chosen successively in Section~\ref{sec:projection}. Finally precede and follow the affine map by independent translations by fair bits times the identity of the ring.
+
+This law is symmetric by inversion. It has full support by the uniform choices. Also $\EE B^2<\infty$. Indeed the information in the resulting step is bounded by the information in all choices specifying it. The choice of level $j$ costs $O(j)$ for large $j$ by~\eqref{eq:growth}. The conditional cost at that level is $O((\log j)^2)$ for a list entry or $O(D_j)$ for a uniform choice, which has probability $2^{-D_j}$. Both squared costs are summable with the corresponding probabilities.
+
+\subsection{The number of possible endpoints}
+
+Suppose that $\log D_j\asymp\log n$ as $n\to\infty$. There is a set $A_{n,j}$ of possible endpoints satisfying
+\begin{equation}\label{eq:support}
+       \log |A_{n,j}|\le(1+o(1))D_j\log2,
+       \qquad \PP(X_n\in A_{n,j})\ge\exp(-(1+o(1))ns_j).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:atom}
+       a_n\le(1+o(1))\big(D_j\log2+ns_j\big).
+\end{equation}
+Indeed $\log n=O(j)$ and $\log\log n\sim\log j$ by~\eqref{eq:size}. Put $k=\lfloor \frac{j}{2}\rfloor$. For the first $n$ steps forbid levels above $j$ and uniform affine choices above $k$. The discarded one-step mass is between $s_j$ and $s_j+2^{-D_k}$, so the event has probability $\exp(-(1+o(1))ns_j)$.
+
+On this event the translation coordinate takes at most $2^{D_j}$ values. The multiplier is a product of an element of $V_k^\times$ and powers of entries in lists from levels $k+1,\ldots,j$. Since the multipliers commute, the logarithm of the number of such products is at most
+\[
+            D_k\log2+\sum_{l=k+1}^j \lceil\exp((\log l)^2)\rceil\log(2n+1)=o(D_j)
+\]
+by~\eqref{eq:growth} summed over $j-k$ levels, with $M=O(\log\log j)$. Take $A_{n,j}$ to consist of the endpoints on this event. At least one atom has mass at least the probability of the event divided by $|A_{n,j}|$. This proves~\eqref{eq:atom}.
+
+\subsection{Interpolation between the dimensions}
+
+For large $n$ put
+\[
+                   x=\sqrt{nc/\log2}\,(\log\log n)^\gamma .
+\]
+Take $D_j\le x<D_{j+1}$. Then $D_j\sim x$ by~\eqref{eq:growth}, and $\log j\sim\log\log n$. Since $c_r\to c$,~\eqref{eq:atom} gives
+\[
+       \frac{a_n}{\sqrt{nc\log2}\,(\log\log n)^\gamma}
+                  \le (1+o(1))\left(\frac{D_j}{x}+\frac{x}{D_j}\right)
+                    =2+o(1).
+\]
+This proves the upper bound in~\eqref{eq:upper}.
+
+\subsection{Translation entropy}
+
+Write $u_i$ for the multiplier of step $i$ and $z_0=1$, $z_i=u_1\cdots u_i$. Conditional on all affine maps between the independent translations, the final translation coordinate is a known vector plus $\sum_{i=0}^n z_i\epsilon_i$ for independent fair bits $\epsilon_i$. Each interior bit is the sum of the adjacent final and initial bits, using disjoint pairs. The sum is uniform on the binary linear span of the $z_i$ by equality of the fiber sizes. In particular every conditional endpoint probability is at most
+\begin{equation}\label{eq:rank}
+                 2^{-\dim_{\mathbb F_2}\operatorname{span}\{z_0,\ldots,z_n\}}.
+\end{equation}
+This is the same source of entropy as in \papercite{fields}. With several field coordinates we will need to control projections of these spans.

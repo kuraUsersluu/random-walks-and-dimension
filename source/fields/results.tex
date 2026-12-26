@@ -1,0 +1,82 @@
+\section{The criterion for an upper bound on the logarithmic return cost}\label{sec:results}
+
+Let $X_n$ be the product in time order of $n$ independent increments of law $\mu$ on a countable group, with $X_0=e$. Write
+\[
+   a_n=-\log\|\mu^{*n}\|_\infty,\qquad
+   R(n)=-\log\mu^{*2n}(e).
+\]
+For symmetric $\mu$, Cauchy--Schwarz gives $a_{2n}=R(n)$. A law is generating if its support generates the group. It is Liouville if every bounded function satisfying $f(g)=\sum_x\mu(x)f(gx)$ is constant. For a discrete random variable $Y$ we use Shannon entropy $H(Y)$ with natural logarithms. When the step entropy is finite, subadditivity gives
+\[
+                h(\mu)=\lim_{n\to\infty}\frac{H(X_n)}n.
+\]
+
+Inside an algebraic closure of $\mathbb F_2$ put
+\[
+  K=\bigcup_{j\ge0}\mathbb F_{2^{\,2^j}},\qquad
+  G=\{x\mapsto ax+b:\ a\in K^\times,\ b\in K\}.
+\]
+The fields are nested since their degrees over $\mathbb F_2$ divide the next degrees. Each finite set in $G$ lies in the affine group of a finite field, so $G$ is locally finite. It is metabelian since the translations and the multiplicative quotient are both abelian.
+
+\begin{theorem}\label{thm:criterion}
+Let $u:\N_{\ge1}\to[1,\infty)$ be nondecreasing. The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For some $c>0$,
+\begin{equation}\label{eq:series}
+              \sum_{\ell\ge0}\exp\left(-c\frac{u(2^\ell)^2}{2^\ell}\right)<\infty .
+\end{equation}
+\item On some countable group there is a generating non-Liouville law with $a_n\lesssim u(n)$ for all $n\ge1$.
+\item On the fixed group $G$ there is a symmetric law $\mu$ of full support and finite entropy with $R(n)\lesssim u(n)$ for all $n\ge1$, $h(\mu)>0$ and a nonconstant bounded $\mu$-harmonic function.
+\end{enumerate}
+\end{theorem}
+
+Here and below $\lesssim$ and $\asymp$ allow constants independent of the time and scale variables. For the implication from \textup{(ii)} to \textup{(i)} we use \paperref{peres}{thm:tail}. It says that for any generating law on a countable group, divergence of $\sum_\ell\exp(-\frac{c a_{2^\ell}^2}{2^\ell})$ for every $c>0$ implies the Liouville property. This applies whenever \eqref{eq:series} fails for every $c$ and $a_n\lesssim u(n)$. Conversely, \textup{(iii)} implies \textup{(ii)} since $a_n$ is nondecreasing and $a_n\le a_{2n}=R(n)$. We prove \textup{(i)} implies \textup{(iii)}.
+
+In particular $u(n)=\sqrt{n\log\log n}$ for large $n$ satisfies the criterion. Any upper bound of smaller order forces the Liouville property. For a bound with long flat intervals, the series tests all dyadic times without requiring that $u$ be doubling.
+
+\subsection{The two estimates for the construction}
+
+The parameter $s_j$ below is the probability of a step chosen from a level higher than $j$. Write $s_{-1}=1$.
+\begin{theorem}\label{thm:profile}
+Suppose that $s_j>0$ for $j\ge0$ and
+\begin{equation}\label{eq:tails}
+    1\le s_{j-1}/s_j\le4,\qquad
+    \sum_{j\ge0}s_j<\infty,\qquad
+    \sum_{j\ge0}\exp(-c\,2^j s_j)<\infty
+\end{equation}
+for some $c>0$. There is a symmetric law on $G$ of full support and finite entropy with $h(\mu)>0$ and
+\begin{equation}\label{eq:profile}
+               R(n)\asymp\inf_{j\ge0}\big(2^j+n s_j\big)
+                           \qquad(n\text{ large}).
+\end{equation}
+\end{theorem}
+
+At level $j$ the logarithm of the number of possible affine transformations is comparable to $2^j$. Forbidding all higher steps accounts for $ns_j$ in~\eqref{eq:profile}. The additive coordinate stores one independent bit at each step until dependencies arise between its translated copies of $1$. The probability that a given time lies in a level $j$ interval too long for the available dimension is exponentially small in $2^j s_j$. Summing these losses over the levels gives the last series in~\eqref{eq:tails}.
+
+\subsection{Entropy at all times}
+
+We also give a construction for slower return costs, where the entropy rate may vanish. For dyadic $n=2^\ell$, $\ell\ge0$, and integers $N\ge1$, put
+\[
+            t_n=\frac{n}{u(n)},\qquad b_n=\frac{u(n)^2}n ,
+\]
+\begin{equation}\label{eq:k}
+   k(N)=\min\left\{k\in\N_{\ge1}:
+             \sum_{\substack{n\ \mathrm{dyadic}\\t_n\le N}}
+                         e^{-k b_n}\le\tfrac12\right\}.
+\end{equation}
+The sum is finite for every $k\ge1$ since $b_n\ge \frac{n}{N^2}$ on the summation range. The quantity $\frac{N}{k(N)}$ bounds entropy up to a constant by \paperref{budget}{thm:entropy} under a moment assumption on the information of one step.
+
+\begin{theorem}\label{thm:entropy}
+Suppose $u$ is as in Theorem~\ref{thm:criterion} and $u(n)\gtrsim n^\alpha$ for some $\alpha>0$. On the same fixed group $G$ there is a symmetric law of full support such that all positive moments of $-\log\mu(X_1)$ are finite and
+\[
+             R(n)\lesssim u(n),\qquad H(X_N)\asymp N/k(N).
+\]
+If also $u(n)\lesssim n^\beta$ for some $\beta<1$, the law can be chosen to satisfy
+\begin{equation}\label{eq:minorant}
+             R(n)\asymp\inf_{m\ \mathrm{dyadic}} u(m)(1+n/m).
+\end{equation}
+In particular $R(n)\asymp u(n)$ in this case if $\frac{u(n)}{n}$ is nonincreasing.
+\end{theorem}
+
+The order in~\eqref{eq:minorant} is the largest possible under the prescribed bound. For any symmetric walk, $R(n)$ is nondecreasing by contraction and subadditive by returning at an intermediate time. Thus $R(n)\le\lceil \frac{n}{m}\rceil R(m)$ for each $m$. When $\frac{u(n)}{n}$ is nonincreasing, $u(m)(1+\frac{n}{m})\ge u(n)$ both for $m\le n$ and for $m\ge n$, and the largest dyadic $m\le n$ gives a matching upper bound.
+
+We first prove Theorems~\ref{thm:criterion} and~\ref{thm:profile}, using the full rank when possible on every interval. In Section~\ref{sec:rates} we thin out the times at which we require independent vectors. We choose the lists once so that this works at every time horizon.

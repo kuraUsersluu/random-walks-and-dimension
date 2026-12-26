@@ -1,0 +1,78 @@
+\section{Pointwise estimates}
+
+\subsection{Small absolute values}
+
+Let
+\[
+ H=D\gamma-\tfrac12sD\theta^2+\frac{s}{2Dx^2},\qquad M=H-s/x .
+\]
+Completing the square and using $s\le C$ gives
+\begin{equation}\label{eq:margin}
+ M/D\ge \gamma-\tfrac12(1+\theta^2)(1-z/D).
+\end{equation}
+Dropping the nonpositive terms in \eqref{eq:negative}, it suffices for \eqref{eq:pointwise} that
+\[
+       s\xi(1+1/x)< M(1-\xi)+D\xi(1-v).
+\]
+Thus for $M>0$ it suffices that $M>\frac{x}{1-x}-Dx^2$, by $s\le1$, $\xi,v\le x^2$.
+
+If $U\ge \frac{D}{2}$, then $A\le \frac{d}{D}$ and
+\[
+ M/D\ge 1/6+5z/(6D)-\tfrac12\sqrt{dz/D}
+         \ge 1/6-3d/40>1/18 ,
+\]
+using $d\le\frac{22}{15}$. If $U<\frac{D}{2}$, then $D\ge4$, $\theta^2\le\frac{2}{D}$ and
+\[
+ M/D\ge1-\sqrt{z/8}-(1/2+1/D)(1-z/D)
+       \ge 1/4+3z/16-\sqrt{z/8}\ge1/12.
+\]
+The middle bound follows by replacing $\frac{1}{D}$ by $\frac{1}{4}$, since $(\frac{1}{2}+u)(1-uz)$ increases for $0\le u\le\frac{1}{4}$, $0\le z\le1$. For $D\ge4$ and $x\le\frac{1}{2}$ this suffices, as $\frac{x}{1-x}-Dx^2\le x-2x^2\le\frac{1}{8}$.
+
+When $D=3$ use $A<\frac{2}{5}$ in \eqref{eq:margin} to obtain
+\[
+ M/3\ge 1/6+5z/18-\tfrac12\sqrt{2z/5}
+      \ge 1/6-9/100 .
+\]
+For $x\le\frac{2}{5}$, $\frac{x}{1-x}-3x^2$ is increasing since $6x(1-x)^2<1$, and its value at $\frac{2}{5}$ is less than $3(\frac{1}{6}-\frac{9}{100})$. This completes the small-$x$ estimates.
+
+\subsection{A bound for the remaining spectral points}
+
+Since $\xi=1-BT$, equation~\eqref{eq:negative} gives
+\begin{equation}\label{eq:price}
+ F(-x)= (1+1/x)\frac sB-sT-\frac{\psi\xi(1-vx^2)}{xB}-R(1-T).
+\end{equation}
+Put
+\[
+ J=\frac{\xi v(1-x)}{B},\qquad
+ 0\le J\le J_0(x)=\frac{x^4}{1+x+x^2+x^3}.
+\]
+By \eqref{eq:sign},
+\begin{equation}\label{eq:envelopes}
+ \frac sB\le\min\left\{
+      C\left(1+\frac{J}{1-x}\right),\
+      \frac{m+d(1+J)}2
+             \right\}.
+\end{equation}
+Indeed $\frac{1-\xi v x}{B}=1+J$ and $\frac{1-vx^2}{B}\le1$. Using $J\le J_0(x)$ on the right, it suffices by \eqref{eq:price} to check
+\begin{align}
+ &\min\left\{
+      \frac{C}{x(1-x)(1+x^2)},\
+      (1+1/x)\frac{m+d}2+\frac{d x^3}{2(1+x^2)}
+             \right\} \nonumber\\
+  &\hspace{20mm}<
+ D\gamma-C\left(\tfrac12D\theta^2-1-\frac1{2Dx^2}\right)_+ .
+ \label{eq:sufficient}
+\end{align}
+Here we used $0\le T\le1$ and $H+s=D\gamma-s(\frac{D\theta^2}{2}-1-\frac{1}{2Dx^2})$.
+
+\subsection{Degrees at least five}
+
+For $D\ge5$, $d\le\frac{32}{25}$ and $m\le\frac{57}{50}$. The left side of \eqref{eq:sufficient} is at most $\frac{16}{5}$ on $\frac{1}{2}\le x<1$. For $\frac{1}{2}\le x\le\frac{13}{20}$ use the first term and the fact that the concave denominator is at least $\frac{5}{16}$ at both ends. For $x\ge\frac{13}{20}$ the second term is decreasing, since
+$x^2(\frac{x^3}{1+x^2})'=\frac{x^4(3+x^2)}{(1+x^2)^2}\le1$.
+Its value at $\frac{13}{20}$ using the indicated upper bounds is below $\frac{16}{5}$.
+
+If $U\le \frac{D}{2}$ the positive part on the right of \eqref{eq:sufficient} vanishes and $D\gamma\ge5(1-\frac{1}{\sqrt8})>\frac{16}{5}$. If $U>\frac{D}{2}$ the right side is at least
+\[
+ D-\tfrac12\sqrt{(D+7/5)z}-(D/3-1)(1-z/D).
+\]
+This expression decreases for $0\le z\le1$ and increases for $D\ge5$ by differentiation. At $z=1$ and $D=5$ it equals $5-\sqrt{\frac{8}{5}}-\frac{8}{15}>\frac{16}{5}$. This proves \eqref{eq:pointwise} in all degrees at least five.

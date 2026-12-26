@@ -1,0 +1,51 @@
+\section{Choosing the offsets}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+It remains to deduce (iii) from (i). For $j\ge1$ put
+\[
+              r_j=\left\lceil\sqrt{\frac{2^j}{u(2^j)}}\right\rceil ,
+                     \qquad b_j=\frac{u(2^j)}{r_j}.
+\]
+To apply~\eqref{eq:profile} at time $2^j$ we want $M(r_j)\le b_j$. The radii need not be increasing. The summability hypothesis gives
+\[
+     \sum_j\frac{r_j}{b_j}
+        =\sum_j\frac{r_j^2}{u(2^j)}
+        \le 2\sum_j\left(\frac{2^j}{u(2^j)^2}+\frac1{u(2^j)}\right)<\infty .
+\]
+Use dyadic condensation for the first sum and Cauchy--Schwarz with $2^{-\frac{j}{2}}$ for the second. In particular $b_j\ge1$ for all $j\ge j_0$.
+
+For integers $r\ge0$ take
+\begin{equation}\label{eq:lower}
+       B(r)=\min\left\{2^r,\ \inf_{j\ge j_0}
+                                    b_j 2^{(r-r_j)_+}\right\}.
+\end{equation}
+Every function inside this lower bound construction is nondecreasing and at most doubles in a single step. Hence $B(0)=1$ and $1\le \frac{B(r+1)}{B(r)}\le2$. Moreover
+\[
+             \sum_{r\ge1}\frac1{B(r)}
+             \le 1+\sum_{j\ge j_0}\frac{r_j+1}{b_j}<\infty .
+\]
+Here each constraint at $r_j$ contributes $\frac{1}{b_j}$ at all earlier positive radii and a geometric tail afterwards. Take $E$ to consist of the positions where $\lfloor\log_2 B(r)\rfloor$ increases. Then
+\[
+                         B(r)/2\le M(r)\le B(r).
+\]
+Theorem~\ref{thm:example} gives positive speed, nonconstant bounded harmonic functions and the two compression assertions for this one group. For any of the stated walks,
+\[
+            R(2^j)\lesssim r_j M(r_j)+2^j/r_j^2\le2u(2^j)
+                              \qquad(j\ge j_0).
+\]
+Even return probabilities decrease, and $R(2n)\le2R(n)$ by returning at the intermediate time. Thus $2^j\le n\le 2^{j+1}$ gives $R(n)\le 2R(2^j)\lesssim u(n)$. The finitely many earlier times are absorbed in the constant. The generators in Section~\ref{sec:action} give the required degree.
+\end{proof}
+
+\begin{corollary}\label{cor:powers}
+For every $\frac{1}{2}<\gamma\le1$ there is a group of derived length at most three with both Hilbert compression exponents equal to $\frac{1}{2}$, on which every symmetric finitely supported generating law has positive speed, $H(n)\asymp n$ and
+\[
+             R(n)\asymp
+              \begin{cases}
+                n^\gamma & \gamma<1,\\
+                n/\log^2 n & \gamma=1 .
+              \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+For $\gamma<1$ use $M(r)\asymp (r+1)^{\frac{2\gamma}{1-\gamma}-1}$. Such a set of offsets is obtained by taking the increases of the integer part of $(\frac{2\gamma}{1-\gamma}-1)\log_2(r+1)$ beyond a fixed radius where increments are at most one. The omitted initial indices only change the comparison constants. For $\gamma=1$ take every offset, so $M(r)=2^r$. In both cases $\sum \frac{1}{M(r)}$ converges. At $n\asymp r^3 M(r)$ the estimate for $R(n)$ is $\frac{n}{r^2}$. Substitution gives the result, using $r\asymp\log n$ in the second case.
+\end{proof}

@@ -1,0 +1,29 @@
+\section{Dependence on the lower digits and the scale exponent}\label{sec:scope}
+The cutoff calculation uses less information than the modulus estimate. The next proposition gives the precise part of the construction that carries over to other rules for the lower digits.
+
+\begin{proposition}\label{prop:extension}
+Let $1<p<\infty$, $\beta>p$, $\zeta=Q-\beta\ge1$, $s=p+\zeta-1$ and take $b$ large enough for Proposition~\ref{prop:trade}. Keep the alphabets \eqref{eq:products}, the two tests and the edges above $k$ of Section~\ref{sec:graph}. As before, the values $F_i$ at levels $1,\ldots,k$ depend only on the column and the lower $k$ digits. Suppose the following hold uniformly.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At each column the recorded digit at $i$ includes its raw digit and is determined by the column and the raw prefix $k,\ldots,i$, independently of all digits above $k$. For fixed raw prefix the recorded prefix through $i$ is constant throughout every $i$-cell. Horizontal edges between identical recorded labels occur exactly under the tests of Section~\ref{sec:graph} and preserve $F_1$. Switches at $i$ are restricted to $S_i$, change just that recorded digit and require all lower raw digits to be allowed. Switches at $i>1$ preserve $F_1$.
+\item Every tile of level $i\le k$ has intrinsic diameter at most $Cb^i$. The all-zero label is column-independent and has all primary values zero. For each $c=0,1$ there are at least $c_0 b^{sk}$ allowed strings, independent of the column, with every $F_i=c$. With unrestricted digits there are at least $c_0 b^{(Q-1)k}$ such strings for each value.
+\item All $F_i$ take values in $[0,1]$ and $F_2$ depends only on the prefix through level two and the column. For some $e_k\to0$ and every complete $k$-cell $I$,
+\[
+  \sum_{x\in I}\sum_w |F_1(w,x)-F_2(w,x)|^p
+  \le b^{\zeta k}e_k .
+\]
+\end{enumerate}
+Use $N,m,d_*,R_j$ as in \eqref{eq:scales} with any integers $L=L(k)\to\infty$ such that $L\le k$ and $M_+^L e_k\le1$. Attach the finite graphs as in Section~\ref{sec:infinite}. Then the volume bounds, the upper bound in Theorem~\ref{thm:main}\textup{(iii)}, the estimate \eqref{eq:trade} at the finite and infinite centres, and the transience assertion hold. At $q=p$ the Poincar\'e inequality of order $\beta$ and the elliptic Harnack inequality fail. The H\"older loss is at least $c_K\Lambda^{\lfloor\tau L\rfloor}$ with $\tau=\min(\frac{1}{8},\frac{\theta}{4})$.
+\end{proposition}
+\begin{proof}
+The tile proof above level $k$ uses the zero string and the tile bound below it. Counting raw digits then gives the volume estimates. The proof of \eqref{eq:horizontal} needs only the digit tests and preservation of $F_1$. At the last switch, comparison with $F_2$ and (c) bound the energy in place of \eqref{eq:switch} by
+\[
+ CR M_+^L b^{(\zeta-1)k} e_k\le C R^\zeta
+\]
+when $n>m$, and zero otherwise. The same replacement on small attached graphs gives $C b^{\zeta N_j}$ as in Section~\ref{sec:infinite}. The bridge comparison uses identical raw labels and test zero on both sides, so the support and volume arguments there apply verbatim. Proposition~\ref{prop:trade} uses the two families in (b) and the bound on jump distance inside a $k$-tile. Its proof and the transfer to the fixed centre therefore apply. For the failure of the inequalities the same test balls as in Section~\ref{sec:failure} have $E_{p,\lambda B}(F_1)\le C_\lambda R^\zeta e_k$, and (b) gives both the oscillation and the disjoint rows for harmonic replacement. Transience uses only the core.
+\end{proof}
+
+The dependence on the upper tests is essential for the conclusion about regularity. In the range $\beta\le p$, regardless of the digit rules, the distance cutoff with slope $\frac{1}{(K-1)R}$ has energy at most $C_KR^{Q-p}\le C_KR^{Q-\beta}$. For $\beta>p$ our two tests permit different projections in \eqref{eq:project}. The corresponding low-energy cutoff can change its choice of projection within a tile of diameter $O(b^k)=o(R_j)$. Continuity prevents this change, and \eqref{eq:trade} measures the cost.
+
+In the setting of general graphs, these examples preclude dropping the restrictions in \cite[Problem~12.1]{MS} for $p>1$ without further hypotheses. The obstruction persists with a bound on path lengths, and at $\zeta=1$ even with the quantitative lower bounds of Theorem~\ref{thm:critical}. The construction allows the digit tests to vary with the level. Additional symmetries or prescribed identifications between adjacent cells in specific self-similar graph families would require a separate verification.
+
+For a comparison in terms of the relative radius of the two balls, \paperref{modulus}{thm:main} gives necessary summability conditions on the modulus lower bounds when the Poincar\'e inequality fails. For $\zeta>1$ the examples in \paperref{profiles}{thm:main} realize the corresponding summable profiles. The cost of prescribing continuity of a cutoff also has a variational description, by \paperref{forest}{thm:main}.

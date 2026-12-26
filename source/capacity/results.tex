@@ -1,0 +1,63 @@
+\section{Ball modulus and large level sets}\label{sec:results}
+
+A lower bound on the modulus of paths joining two balls makes it costly to separate those balls by a function. A Poincar\'e inequality also tests functions whose two level sets occupy large fractions of the same ball. We give graphs where the first test is satisfied by many short disjoint paths and the second fails on the sign of a single integer. The random walk on these graphs has a precise return estimate at each fixed vertex despite this failure.
+
+Use open balls in a connected simple graph $G=(V,E)$ of bounded degree. Edges have unit length and unit conductance. For $1\le p<\infty$ put
+\[
+ \cE_{p,D}(f)=\sum_{\substack{\{u,v\}\in E\\ u,v\in D}}|f(u)-f(v)|^p,\qquad
+ \cE_p(f)=\cE_{p,V}(f).
+\]
+For a family $\Theta$ of nonconstant finite paths use the vertex modulus
+\[
+ \Mod_p(\Theta)=\inf_{\rho}\sum_{v\in V}\rho(v)^p,\qquad
+ \rho\ge0,\qquad \sum_{v\in\theta}\rho(v)\ge1\quad(\theta\in\Theta).
+\]
+We allow repeated vertices as in \cite[Section~2.1]{MS}. For $\zeta\in\R$ the condition $\BCL_p(\zeta)$ requires for every $\kappa>0$ constants $c,L>0$ with
+\begin{equation}\label{eq:bcl}
+ \Mod_p\{\theta:B_1\longleftrightarrow B_2,\ \diam\theta\le Lr\}
+ \ge c r^\zeta
+\end{equation}
+for any balls of common radius $r\ge1$ at set distance at most $\kappa r$ \cite[Definition~3.1]{MS}. Write $\PI_p(\beta)$ for the existence of $C,\Lambda\ge1$ such that, for $B=B(x,r)$, $r\ge1$, and every function $f$,
+\begin{equation}\label{eq:pi}
+ \sum_{v\in B}|f(v)-f_B|^p\le Cr^\beta\cE_{p,\Lambda B}(f),
+ \qquad f_B=\frac1{|B|}\sum_{v\in B}f(v),
+ \qquad \Lambda B=B(x,\Lambda r).
+\end{equation}
+For $p>1$ a function is $p$-harmonic in a region if it minimizes $p$-energy against changes on finite subsets, counting all edges incident to the changes. The elliptic Harnack inequality requires fixed $0<a<1$ and $C<\infty$ with $\sup_{B(x,aR)}u\le C\inf_{B(x,aR)}u$ for nonnegative $u$ that are $p$-harmonic in $B(x,R)$.
+
+\begin{theorem}\label{thm:main}
+Fix $Q>2$ and $1<\sigma<Q-1$. There is an infinite connected one-ended simple unweighted graph of bounded degree with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|B(x,r)|\asymp r^Q$ for every vertex $x$ and $r\ge1$.
+\item For any $A\ge1$, balls of radius $r\ge1$ at center distance at most $Ar$ admit at least $c_A r^{Q-1}$ vertex-disjoint connecting paths of length at most $C_A r$.
+\item For every $1\le p<\infty$ the graph satisfies $\BCL_p(Q-p)$ and fails $\PI_p(\beta)$ for every $0<\beta\le\sigma$.
+\item The elliptic Harnack inequality fails for each $1<p\le\sigma$. Simple random walk on the graph is transient.
+\end{enumerate}
+One graph works simultaneously for all the indicated exponents.
+\end{theorem}
+
+Murugan and Shimizu \cite[Theorem~4.2, p.~34]{MS} obtain $\PI_p(\alpha-\zeta)$ from relative upper volume growth of exponent $\alpha$ and \eqref{eq:bcl} when $1-p\le\zeta<1$. Their Problem~12.1 on p.~141 asks for a relaxation of the upper restriction.
+
+\begin{corollary}\label{cor:ms}
+For $1\le p<\infty$, $\zeta>1$ and $Q\ge p+\zeta$, relative volume growth of exponent $Q$ and $\BCL_p(\zeta)$ do not imply $\PI_p(Q-\zeta)$. This includes $Q=p+\zeta$.
+\end{corollary}
+\begin{proof}
+When $Q-\zeta>1$, use $\sigma=Q-\zeta$. For $Q-\zeta=1$ choose any $1<\sigma<Q-1$. Part (i) gives the relative bound since $\frac{|B(x,R)|}{|B(y,r)|}\lesssim (\frac{(d(x,y)+R)}{r})^Q$ for $1\le r\le R$. Part (iii) gives the stronger modulus exponent $Q-p\ge\zeta$.
+\end{proof}
+
+\subsection{The walk and the construction}
+
+The construction also makes sense for every $Q>1$. Write $S$ for the simple random walk matrix, with $\tau_U$ the first exit time from $U$.
+
+\begin{theorem}\label{thm:walk}
+For $Q>1$, choose $K\ge2$ and then $b$ sufficiently large in Section~\ref{sec:words}. The resulting graph satisfies
+\begin{align}
+ \EE_v\tau_{B(v,r)}&\asymp r^2 && (v\in V,\ r\ge1),\label{eq:exit}\\
+ cT^{-Q/2}\le S^{2T}(v,v)&\le C_v T^{-Q/2} &&(v\in V,\ T\ge1).\label{eq:heat}
+\end{align}
+It is recurrent exactly for $Q\le2$. If the exponent $\eta$ of \eqref{eq:eta} exceeds two, the terminal height of the walk tends almost surely to $+\infty$ or $-\infty$. The two events have equal probabilities at the root. The graph then carries a nonconstant bounded harmonic function, and the constants $C_v$ in \eqref{eq:heat} cannot be bounded uniformly over the vertices. For every $Q>3$ the parameters can be chosen to give these conclusions.
+\end{theorem}
+
+The labels on horizontal lines are integer paths read from coarse to fine levels. At each step many colors increase the absolute height by $K$ and a small number permit other increments. Paths with small terminal height make up a small fraction of the labels. Yet a change of terminal sign requires passing close to zero. In contrast, for two prescribed balls we can route paths keeping a common sequence of fine colors. Each such sequence gives a disjoint connecting path. This also permits lower bounds within a specified neighborhood of a walk, used for the reflected conductances on the cable system in Section~\ref{sec:cable}.
+
+The use of labels on lines and changes at selected positions is related to Barlow \cite[Section~2]{Ba}. Schioppa \cite[Section~2 and Lemma~4.104]{Sch} imposes conditions on the symbols that can change in a labeled graph. Here a switch checks two consecutive steps of an integer path. Throughout, constants in $\lesssim$ and $\asymp$ are independent of the vertices and radii unless a dependence is indicated.

@@ -1,0 +1,53 @@
+\section{Arbitrarily slow convergence to sublinear displacement}\label{sec:sparse}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slow}]
+Let $P$ denote the transition operator on counting $\ell^2$ of the fixed graph, and let $\rho=\|P\|$. For every $\epsilon>0$ we have
+\begin{equation}\label{eq:universal}
+    \PP_n(M_n\ge\epsilon n)
+          \le 2n\frac{\rho^n}{p_n}\exp(-\epsilon^2 n/2).
+\end{equation}
+Indeed, put $D=\frac{P}{\rho}$ and let $S_j$ be simple random walk on the line from zero. For $-1\le t\le1$,
+\[
+           t^j=\EE T_{|S_j|}(t),\qquad T_m(\cos u)=\cos(mu),
+\]
+by the characteristic function of $S_j$. Each $T_m$ is a polynomial of degree $m$ with norm at most one on the interval. Thus $T_m(D)\one_{\{o\}}$ has norm at most one and vanishes at distances greater than $m$. The norm of $D^j\one_{\{o\}}$ restricted to distances at least $\epsilon n$ is bounded by
+$\PP(|S_j|\ge\epsilon n)\le2\exp(-\frac{\epsilon^2 n^2}{2j})$ by the exponential moment bound $\cosh u\le e^{\frac{u^2}{2}}$. Pair against $D^{n-j}\one_{\{o\}}$ and sum over times to obtain \eqref{eq:universal}. For even $n$, $p_n^{\frac{1}{n}}\to\rho$ by the spectral theorem since nonzero spectral projections have positive constant diagonal. If odd returns occur, fix one odd $d$ with $p_d>0$ and use $p_d p_{n-d}\le p_n\le\rho^n$ for odd $n\ge d$. This proves convergence in probability, hence also in mean by $M_n\le n$. A sharper set estimate for even lengths is \paperref{pointwise}{prop:sets}.
+
+\subsection*{Choosing the lengths}
+
+For the reverse assertion, start at $k_1=32$. After $k_i$ is fixed choose $m_i$ large and define
+\[
+                   n_i=2\lceil i k_i^2 L_i\rceil,\qquad
+                   L_i=2k_i\log|\Gamma_{m_i}|.
+\]
+We can arrange
+\begin{equation}\label{eq:gap}
+      u(n_i)+\sum_{s<i}L_s+n_i^{1/3}+\log n_i\le L_i/i .
+\end{equation}
+Indeed at this stage $\frac{n_i}{L_i}\to 2i k_i^2$ as $m_i\to\infty$, and $u(n)=o(n)$. Take $k_{i+1}$ greater than both $32k_i$ and $4n_i$. In particular $u(n_i)=o(L_i)$ and $L_i=o(n_i)$.
+
+Fix $0<\delta<\frac{1}{2}$. For even $\frac{\delta n_i}{2}\le t\le n_i$, \eqref{eq:confine} with $r=\lceil n_i^{\frac{1}{3}}\rceil$ and \eqref{eq:gap} give $f(t)\le(1+o(1))L_i$. Conversely, for every $\frac{\delta n_i}{2}\le t\le n_i$, including odd times, \eqref{eq:little} gives
+$N_{k_i}(t)\ge c_\delta i L_i$ except on an event of probability at most $C\exp(-c_\delta i L_i)$. On the remaining paths \eqref{eq:mix} gives the uniform bound
+\[
+             \sup_y\PP_o(X_t=y\mid Z_0,\ldots,Z_t)
+                \le (2/|\Gamma_{m_i}|)^{2k_i}
+                =\exp(-(1-o(1))L_i),
+\]
+since $\log|\Gamma_{m_i}|=\frac{L_i}{2k_i}\to\infty$. Removing the conditioning preserves the last bound. Consequently $f(t)\sim L_i$ uniformly at the indicated even times.
+
+\subsection*{Bridge probabilities}
+
+Multiply the two unconditioned entry bounds at times $j$ and $n_i-j$ and divide by $p_{n_i}$. By symmetry of the kernel, for $\delta n_i\le j\le(1-\delta)n_i$ this gives
+\[
+              \sup_y\PP_{n_i}(X_j=y)\le\exp(-(1-o(1))L_i).
+\]
+At the even time $t=2\lfloor \frac{j}{2}\rfloor$ a return has probability
+$\frac{p_t p_{n_i-t}}{p_{n_i}}=\exp(-(1+o(1))L_i)$. It puts the walk in the unit ball at time $j$. Since a ball of radius $r$ contains at most $\exp(Cr)$ vertices for $r\ge1$, this proves \eqref{eq:nearsparse}. Taking $r=c L_i$ for small $c>0$ and using $\log n_i=o(L_i)$ gives the simultaneous central lower bound on distance.
+
+Finally let $R$ be the number of distinct integers visited by the cursor through time $n_i$. Conditional on its path the $R$ line lamps there are independent and uniform in $A\times B$. Hence
+\[
+           \PP_{n_i}(R>D L_i)
+                  \le |A\times B|^{-D L_i}/p_{n_i}\le e^{-L_i}
+\]
+for a sufficiently large fixed $D$. Since $R\le n_i+1<k_{i+1}$, the last assertion of Lemma~\ref{lem:short} yields $M_{n_i}\lesssim L_i$ on the complementary event. This completes the proof.
+\end{proof}

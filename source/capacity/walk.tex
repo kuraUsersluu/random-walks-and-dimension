@@ -1,0 +1,23 @@
+\section{Horizontal displacement and diffusive exit times}\label{sec:walk}
+
+Let $t(v)$ be the position of a vertex. For every finite walk $v_0,\ldots,v_T$,
+\begin{equation}\label{eq:span}
+ H_T:=\max_{k\le T}|t(v_k)-t(v_0)|
+ \ \le\ \max_{k\le T}d(v_k,v_0)
+ \ \le\ C(1+H_T).
+\end{equation}
+For the second bound take the first $m\ge1$ with $b^m>2H_T$. At most one position of level $>m$ occurs in the projected interval. Use the three cases in Lemma~\ref{lem:corridor} with free lower data, omitting the prescription of a suffix. Even if the walk uses the same higher switch many times, the argument joins its initial vertex to each of its vertices in $O(b^m)$ steps.
+
+At horizontal moves the position is a reflected simple random walk. Indeed, the next horizontal move from a positive position has either direction with probability $\frac{1}{2}$, and from zero it goes right. The probability of making such a move at each step is at least $\frac{1}{D}$, where $D$ bounds the degree. Thus up to time $T$ the horizontal positions are obtained from an initial part of a path with law $|t(v_0)+Y_k|$, where $Y$ is simple symmetric walk on $\Z$, $Y_0=0$, $k\le T$. This coupling needs no independence of the clock. It gives
+\begin{equation}\label{eq:max}
+ \PP_v(H_T\ge u)\le 2\exp(-u^2/(2T)).
+\end{equation}
+For instance, apply the maximal inequality to $\exp(\pm\lambda Y_k)$ and use $\cosh\lambda\le\exp(\frac{\lambda^2}{2})$. The same bound holds for the lazy walk $P=\frac{I+S}{2}$.
+
+By \eqref{eq:span} and \eqref{eq:max}, for all sufficiently large $r$ the walk stays inside $B(v,r)$ for $\lfloor c r^2\rfloor$ steps with probability at least $\frac{1}{2}$ for fixed small $c$. For the reverse bound, set $k=\lceil r\rceil$. If $t(v)\ge k$, at most $k^2$ horizontal moves are needed in expectation to displace the position by $k$ in either direction. If $t(v)<k$, the mean number needed to reach $t(v)+k$ is at most $4k^2$. Both bounds follow by stopping the square of the unrestricted walk minus time at the corresponding interval endpoints. The expected wait for each move is at most $D$, which proves \eqref{eq:exit}. Also the mass at time $T$ of a ball of radius $C\sqrt T$ about the start is bounded below. By reversibility with $\nu(v)=\deg v$ and Proposition~\ref{prop:volume},
+\[
+ S^{2T}(v,v)=\nu(v)\sum_z\frac{S^T(v,z)^2}{\nu(z)}
+ \gtrsim T^{-Q/2}.
+\]
+This proves \eqref{eq:exit} and the lower bound of \eqref{eq:heat} uniformly over all vertices.
+

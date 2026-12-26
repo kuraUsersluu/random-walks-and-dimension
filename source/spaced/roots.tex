@@ -1,0 +1,41 @@
+\section{Roots outside the unit circle}\label{sec:roots}
+
+It remains to treat the case in which all vertex coefficients have absolute value one. By a further unimodular change of exponents we may arrange that the last coordinate takes distinct values on the support. Indeed choose a primitive integral linear functional outside the finitely many hyperplanes of ties and complete its row to a unimodular matrix. After a monomial shift write the polynomial in the variables $(w,z)$, with $w$ of dimension $s-1$, as
+\[
+             p(w,z)= z^m+\cdots+b w^\alpha,\qquad b=\pm1.
+\]
+Here the coefficients are Laurent polynomials in $w$. The finiteness in Lemma~\ref{lem:rotation} holds in the Laurent ring in these coordinates as well, since a rotation transforms into a rotation by the corresponding monomial change. Write $\mathbb T^{s-1}$ for the product of unit circles with normalized Haar measure. For $s=1$ this is a single point.
+
+\begin{lemma}\label{lem:outside}
+Some nonempty open patch of $\mathbb T^{s-1}$ carries a smooth root $z=z(w)$ of $p(w,z)$ with $|z(w)|>1+\epsilon$ for a fixed $\epsilon>0$.
+\end{lemma}
+
+\begin{proof}
+The unit constant coefficient on this torus makes the product of the root moduli one. If a root has modulus greater than one anywhere, continuity of the multiset of roots gives the same strict inequality nearby. The discriminant is a nonzero Laurent polynomial by irreducibility in characteristic zero. Its zero set has empty interior on the torus, so we can take a simple root and use the implicit function theorem.
+
+We include the argument excluding the case of unimodular roots. This is the part of the multivariate Kronecker theorem needed here \cite[Theorem~2.4]{CLMM}. Suppose all $m$ roots have modulus one on the whole torus. For $k\ge1$ their power sum $S_k(w)$ is an integral Laurent polynomial by the Newton identities. Its absolute value is at most $m$ on the torus, so every coefficient has absolute value at most $m$. For a prime $q>2m$,
+\[
+        S_{kq}(w)\equiv S_k(w)^q\equiv S_k(w^q)\pmod q .
+\]
+The first congruence holds for symmetric polynomials in the roots by the multinomial formula, hence also after expressing them in elementary symmetric polynomials. The coefficient bound makes the two outer expressions equal over the integers.
+
+By the Newton identities again, the roots at $w^q$ are the $q$-th powers of those at $w$. This statement iterates. For $M$ the product of all primes at most $2m$, every positive integer $1+jM$ is a product of primes greater than $2m$, including the empty product. Thus at every point $x=(w,z)$ above the torus with $p(x)=0$ we have
+\[
+             0=p(x^{1+jM})=\sum_{a\in\supp p} p_a x^a (x^{Ma})^j
+             \qquad(j\ge0).
+\]
+The Vandermonde determinant implies $x^{Ma}=x^{Mb}$ for some distinct exponents $a,b$ in the support. Consequently $p$ divides the product of the binomials $x^{M(a-b)}-1$ over these pairs. Indeed, after clearing negative powers of $z$, the remainder on division by the monic polynomial $p$ vanishes at all $m$ roots for $w$ outside the discriminant. Its Laurent coefficients vanish on an open set of the torus and hence identically. By irreducibility $p$ divides one of the binomials, a contradiction.
+\end{proof}
+
+Shrink the patch to an angular box on which the root is real analytic and smooth up to the boundary. Make it so small that the quotient of two distinct points in the box does not belong to the projection onto the first $s-1$ coordinates of the exceptional set $E$ of Lemma~\ref{lem:rotation}. This is possible by finiteness.
+
+For $\theta\in(-2\pi,2\pi)^{s-1}$ and $a\in\Z^{s-1}$ set
+\[
+ w_a(\theta)=\exp\big(i(\theta+2\pi a)/N\big)
+\]
+coordinate by coordinate. Keep the indices for which the whole lifted angular box lies in the chosen angular patch, taking that patch inside a single period. There are $L\asymp N^{s-1}$ such indices for large $N$, by counting integers in each coordinate. For $s=1$ keep the unique empty index. Put
+\[
+                t_a(\theta)= z(w_a(\theta))^{-N}.
+\]
+All $|t_a|\le(1+\epsilon)^{-N}$. They are pairwise distinct on a dense open set. In fact equality for two different indices on any open box would give an identity
+$z(\zeta w)=\eta z(w)$ there with $\zeta\ne1$, $\zeta^N=1$ coordinatewise and $\eta^N=1$. Then $p(w,z)$ and $p(\zeta w,\eta z)$ share a root over each $w$ in an open set. Their resultant in $z$ vanishes identically, so they have a common factor over the cyclotomic field of coefficients. This contradicts the choice of the patch.

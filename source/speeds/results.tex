@@ -1,0 +1,87 @@
+\section{Distances on one fixed graph}\label{sec:results}
+
+Let $X_j$ be simple random walk from $o$ on a connected, locally finite, vertex-transitive graph. Put
+\[
+ p_n=\PP_o(X_n=o),\qquad
+ \PP_n(\,\cdot\,)=\PP_o(\,\cdot\mid X_n=o),\qquad
+ M_n=\max_{0\le j\le n}d(o,X_j),
+\]
+where $d$ counts edges and we use the bridge law $\PP_n$ only for $p_n>0$. In the examples the graph is an infinite Cayley graph, $o$ is its identity and every even length is admissible. Write $U\lesssim V$ for $U\le CV$ with a constant independent of time, and $U\asymp V$ for the two inequalities. Constants may depend on the fixed graph and the parameters of a theorem.
+
+Benjamini, Izkovsky and Kesten \cite[p.~8]{BIK} proposed a diffusive upper bound for the maximum distance of a bridge, possibly with a logarithmic factor. Lamplighters over $\Z^D$ give orders $n^{\frac{D}{D+2}}$ by \paperref{height}{thm:power}. We obtain a continuum of powers and a sharp statement about uniform rates.
+
+\begin{theorem}\label{thm:powers}
+For every $\frac{1}{3}\le\gamma<1$ there exists a Cayley graph such that for every fixed $0<\delta<\frac{1}{2}$ and even $n$,
+\begin{equation}\label{eq:central}
+ \PP_n\left(c n^\gamma\le
+       \min_{\delta n\le j\le (1-\delta)n} d(o,X_j)
+                  \le M_n\le C n^\gamma\right)
+       \ge 1-C\exp(-c n^\gamma).
+\end{equation}
+On the same graph $-\log p_n\asymp n^\gamma$ at even times. Put
+\[
+   \beta=\frac{2\gamma}{1+\gamma},\qquad
+   m_n(j)=\min\{j^\beta,(n-j)^\beta,n^\gamma\}.
+\]
+For $\gamma>\frac{1}{3}$ and integers $1\le h\le \frac{n}{2}$,
+\begin{equation}\label{eq:all}
+ \PP_n\left(c m_n(j)\le d(o,X_j)\le C m_n(j)
+                    \text{ for all }h\le j\le n-h\right)
+   \ge 1-C\exp(-c h^{2\beta-1}).
+\end{equation}
+The unconditioned mean distance and Shannon entropy both have order $j^\beta$ at time $j$.
+\end{theorem}
+
+For instance at $\gamma=\frac{1}{2}$ the distance grows on the scale $j^{\frac{2}{3}}$ until $j$ is of order $n^{\frac{3}{4}}$, then stays on the scale $\sqrt n$ up to the corresponding interval at the other end. The size of the maximum alone does not describe this initial growth.
+
+\begin{theorem}\label{thm:slow}
+On every fixed graph as above $\frac{M_n}{n}\to0$ in bridge probability and in mean. For any function $u(n)\ge1$ with $u(n)=o(n)$, there exist one infinite Cayley graph, even lengths $n_i\to\infty$ and numbers $L_i$ such that
+\[
+ u(n_i)=o(L_i),\qquad L_i=o(n_i),\qquad -\log p_{n_i}\sim L_i .
+\]
+For every fixed $0<\delta<\frac{1}{2}$ the bounds in \eqref{eq:central} hold at $n=n_i$ with $n^\gamma$ replaced throughout by $L_i$. For every $1\le r_i=o(L_i)$, uniformly over $\delta n_i\le j\le(1-\delta)n_i$,
+\begin{equation}\label{eq:nearsparse}
+                -\log\PP_{n_i}(d(o,X_j)\le r_i)\sim L_i .
+\end{equation}
+The examples for all $u$ have the same degree.
+\end{theorem}
+
+In particular the subexponential lower bound for a unit ball in \paperref{distance}{prop:near} cannot be given a common rate even at a fixed degree. The quantifiers matter. The graph is chosen after $u$, and is then fixed for the entire sequence.
+
+\subsection{Two time scales}
+
+Here is a functional version of Theorem~\ref{thm:powers}. Start with a continuous function $W$ on $[1,\infty)$ with $W(1)=1$ and
+\begin{equation}\label{eq:growth}
+       (y/x)^a\le W(y)/W(x)\le(y/x)^b
+              \qquad(1\le x\le y),\qquad 1\le a\le b<\infty.
+\end{equation}
+Define increasing functions $F,v$ by
+\begin{equation}\label{eq:clocks}
+             F(x^2W(x))=W(x),\qquad v(xW(x))=W(x).
+\end{equation}
+Both arguments increase continuously from one to infinity. The first function describes a bridge, the second the unconditioned walk. They satisfy
+\[
+                         v(\sqrt{n F(n)})=F(n).
+\]
+We take natural logarithms and use the convention $0\log 0=0$ in the entropy
+$\mathsf H(X_j)=-\sum_x\PP_o(X_j=x)\log\PP_o(X_j=x)$.
+
+\begin{theorem}\label{thm:functions}
+For every $W$ satisfying \eqref{eq:growth} there is an infinite Cayley graph with
+\begin{align}
+      -\log p_n&\asymp F(n) \quad(n\text{ even}),\label{eq:return}\\
+      \EE_o d(o,X_j)&\asymp\mathsf H(X_j)\asymp v(j)
+                                               \quad(j\ge1).\label{eq:ordinary}
+\end{align}
+Estimate \eqref{eq:central} holds with $F(n)$ in place of $n^\gamma$. For $a>1$, estimate \eqref{eq:all} holds with $m_n(j)=\min\{v(j),v(n-j),F(n)\}$ and with $\frac{v(h)^2}{h}$ in the exponent in place of $h^{2\beta-1}$.
+\end{theorem}
+
+Taking $W(x)=x^{\frac{2\gamma}{1-\gamma}}$ proves Theorem~\ref{thm:powers} from Theorem~\ref{thm:functions}. The form \eqref{eq:clocks} also allows one to start with the desired bridge scale. For $F(1)=1$ and $\frac{F(t)}{F(s)}$ between $(\frac{t}{s})^{\gamma_0}$ and $(\frac{t}{s})^{\gamma_1}$ for $t\ge s\ge1$, where $\frac{1}{3}\le\gamma_0\le\gamma_1<1$, set $W(\sqrt{\frac{t}{F(t)}})=F(t)$. Taking ratios verifies \eqref{eq:growth} with $a=\frac{2\gamma_0}{1-\gamma_0}$ and $b=\frac{2\gamma_1}{1-\gamma_1}$.
+
+\subsection{The construction and the estimates}
+
+We use the diagonal products of Brieussel and Zheng \cite[Sections~2.1--2.2]{BZ}, in the version with finite cycles introduced in \cite[pp.~9--11]{BZfinite}. In their notation our cycle lengths are $m_s=2k_s$. Each of the two possible switches at a given lamp is applied from a different point of the cycle. These points are opposite. A walk on the line drives all the cycles at once.
+
+At scale $k$ a whole configuration of lamps can be written in $O(W(k))$ steps. To change every lamp many times the walk must traverse intervals of length comparable to $k$. It usually does so about $\frac{j}{k^2}$ times in $j$ steps. Each traversal supplies randomness to order $k$ different lamps. Thus $\frac{j}{k}$ reaches $W(k)$ at the second time in \eqref{eq:clocks}. A bridge can instead keep the driving walk in a short interval. The logarithmic cost of confinement is of order $\frac{n}{k^2}$. This reaches $W(k)$ at the first time in \eqref{eq:clocks}.
+
+We prove the metric and probabilistic estimates separately. The upper bound on bridge distance will use a single cycle. If the walk traverses this cycle too often, returning all its lamps to their initial state is too unlikely even after division by $p_n$. If there are few traversals, one may shorten the entire word without changing any of the larger cycles. This argument also gives the same upper bound for every initial segment.

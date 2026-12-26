@@ -1,0 +1,160 @@
+\section{Exact resistance increments}\label{sec:increment}
+
+Fix a transient network of maximum degree $D$ and a finite set $F$ of edges whose resistances must remain unchanged. We first state the result with arbitrary initial resistances $1\le r_e\le M$. The step size $\ell$ is common to all the other edges.
+
+\begin{proposition}\label{prop:tuning}
+Given $B_0,\ell_0>0$, there is a constant $C=C(D,B_0,\ell_0)$ with the following property. If $0<\ell\le\ell_0$ and $0\le b\le B_0\ell$, then
+\[
+ R(r+\ell n)=R(r)+b
+\]
+for some integers $0\le n_e\le C(1+|F|)$ with $n_e=0$ on $F$.
+For fixed $D,B_0,\ell_0$, the order $1+|F|$ is optimal.
+\end{proposition}
+
+The main difficulty is the possible division of a current among many small branches near $F$. A single branch can carry only a fraction of order $\frac{1}{1+|F|}$ of the incoming current. A bound based on its squared current alone would lose another factor $1+|F|$. We use several branches together and count their contributions over all scales.
+
+\subsection{Energy comparisons}
+
+For any finite edge set $A$,
+\begin{equation}\label{eq:step}
+ \frac{\ell}{1+\ell}\sum_{e\in A} I_r(e)^2
+ \le R(r+\ell\one_A)-R(r)
+ \le \ell\sum_{e\in A} I_r(e)^2 .
+\end{equation}
+The right inequality tests the old current. By \eqref{eq:orth}, a trial flow $I_r+J$ has excess energy at least
+\[
+ \sum_{e\in A} \big[J(e)^2+\ell(I_r(e)+J(e))^2\big]
+ \ge \frac{\ell}{1+\ell}\sum_{e\in A} I_r(e)^2 ,
+\]
+where the last step completes the square. Also, for any $r'\ge r$,
+\begin{equation}\label{eq:stability}
+ \sum_e r_e|I_{r'}(e)-I_r(e)|^2\le R(r')-R(r) .
+\end{equation}
+Indeed, the energy of $I_{r'}$ at $r$ lies between $R(r)$ and $R(r')$. The weights $r_e$ in this estimate will control the edges that have already been used many times.
+
+\subsection{A small cut}
+
+Put $L=(D-2)(|F|+1)+1$, and let $S$ be the set of edges outside $F$ incident to at least one endpoint of an edge in $F$. Thus $|S|\le 2D|F|$.
+
+\begin{lemma}\label{lem:select}
+For $0<t<\frac{1}{D}$, at least one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Some edge outside $F$ has $\frac{t}{D-1}< |I_r(e)|\le t$.
+\item There is a set $A\subset S$ of at most $L$ edges such that
+\begin{equation}\label{eq:small}
+ \frac{t}{2L}<|I_r(e)|\le t \quad(e\in A),
+ \qquad \sum_{e\in A}|I_r(e)|>\frac t2 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Orient the nonzero currents positively. There is an edge carrying more than $t$ by the unit input. Only finitely many edges do so, by finite energy. Since the orientation is acyclic, choose one such edge $(v,w)$ from which no other such edge can be reached by a directed path. From $w$ follow only positive edges of $F$, and let $U$ be the set reached, including $w$. Then $v\notin U$, and $|U|\le |F|+1$.
+
+Every positive edge out of $U$ lies outside $F$ and carries at most $t$. Their sum exceeds $t$ since $(v,w)$ enters and the net divergence of $U$ is nonnegative. The number of these edges is at most
+\[
+ D|U|-2(|U|-1)-1=(D-2)|U|+1\le L .
+\]
+Here we used the connectivity of $U$ and the one incoming edge. If $U=\{w\}$, the largest outgoing current gives (i). Otherwise each vertex of $U$ is incident to an edge of $F$. Discarding outgoing currents at most $\frac{t}{2L}$ costs at most $\frac{t}{2}$ and gives (ii).
+\end{proof}
+
+\subsection{Choosing the increments}
+
+Suppose $b>0$. Start with $r^{(0)}=r$, and at step $i$ put
+\[
+ \delta_i=R(r)+b-R(r^{(i)}),\qquad I_i=I_{r^{(i)}},\qquad
+ t_i=c\sqrt{\delta_i/\ell},\qquad
+ c=\min\{1/2,1/(2D\sqrt{B_0})\}.
+\]
+As long as $0<\delta_i\le b$, we have $0<t_i<\frac{1}{D}$. At this step raise each chosen resistance by $\ell$.
+Use the following rules with
+\[
+ K=\left\lceil\frac{16L+4(D-1)^2}{c^2}\right\rceil .
+\]
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item In case (i) of Lemma~\ref{lem:select} choose the single edge in that assertion.
+\item Otherwise use $A$ from (ii). If some edge in $A$ has been chosen fewer than $K$ times, choose one such edge.
+\item If every edge in $A$ has been chosen at least $K$ times, choose a subset $A'\subset A$ satisfying
+\begin{equation}\label{eq:batch}
+ \min\left\{\sum_{e\in A} I_i(e)^2,\frac{t_i^2}{2}\right\}
+ \le \sum_{e\in A'} I_i(e)^2 \le t_i^2 .
+\end{equation}
+A summand at least $\frac{t_i^2}{2}$ suffices by itself. Otherwise add summands until reaching $\frac{t_i^2}{2}$ or exhausting $A$.
+\end{enumerate}
+In all three cases \eqref{eq:step} gives
+\begin{equation}\label{eq:decrease}
+ (1-c^2)\delta_i\le\delta_{i+1}
+ \le\left(1-\frac{c^2}{4L^2(1+\ell_0)}\right)\delta_i .
+\end{equation}
+Thus the process continues and $\delta_i\to0$.
+
+\subsection{The number of uses of an edge}
+
+The first $K$ uses of each edge require no estimate. Suppose an edge $e$ is selected by rule (1) at a time $i$ after at least $K$ uses. For every $j\ge i$, \eqref{eq:stability} gives
+\[
+ |I_j(e)|\ge |I_i(e)|-\sqrt{\delta_i/(K\ell)}
+             \ge \frac{t_i}{2(D-1)} .
+\]
+Every use of $e$ from step $i$ onward costs at least
+$\frac{c^2\delta_i}{4(D-1)^2(1+\ell_0)}$ by \eqref{eq:step}.
+Only $\delta_i$ remains. This bounds the total number of such uses by a constant depending only on $D,B_0,\ell_0$.
+Rule (2) never applies after $K$ uses. It remains to bound the total number of steps using rule (3).
+
+Fix a finite horizon $m$. Compare every use of rule (3) before $m$ to the \emph{same} current $I_m$, and put $J_e=|I_m(e)|$ for $e\in S$. On the set $A$ at step $i<m$ each resistance is at least $K\ell$. Consequently
+\begin{equation}\label{eq:near}
+ \left(\sum_{e\in A}|I_i(e)-I_m(e)|^2\right)^{1/2}
+ \le\sqrt{\delta_i/(K\ell)}\le\frac{t_i}{4\sqrt L}.
+\end{equation}
+Since $|A|\le L$ and $\sum_{e\in A}|I_i(e)|>\frac{t_i}{2}$, Cauchy--Schwarz implies
+\begin{equation}\label{eq:mass}
+ \sum_{e\in A}J_e>t_i/4,\qquad
+ \sum_{e\in A}J_e^2\le\frac94\sum_{e\in A} I_i(e)^2 .
+\end{equation}
+For the second inequality the norm of $I_i$ on $A$ is at least $\frac{t_i}{2\sqrt L}$, twice the error in \eqref{eq:near}.
+
+Arrange the positive $J_e$ in increasing order, allowing ties. On a line lay consecutive intervals of lengths $J_e$ in this order. On each interval let $w$ equal its length, with the right endpoint included. Then $w$ is nondecreasing and
+\begin{equation}\label{eq:count}
+ \int_0^{\sum_{e\in S}J_e}\frac{\dd x}{w(x)}
+       =\#\{e\in S:J_e>0\}\le |S|.
+\end{equation}
+This converts a bound in terms of current into a count of edges.
+
+Consider a step of rule (3). By \eqref{eq:mass} the set $A$ carries more than $\frac{t_i}{4}$ of $J$. All edges in $S$ with $J_e<w(\frac{t_i}{8})$ carry in total at most $\frac{t_i}{8}$. Thus
+\[
+ \sum_{e\in A}J_e^2\ge \frac{t_i}{8}\,w(t_i/8),\qquad
+ w(t_i/8)\le\max_{e\in A}J_e\le\frac54 t_i ,
+\]
+the last inequality following from \eqref{eq:near}. Equations \eqref{eq:mass} and \eqref{eq:batch} give
+\[
+ \sum_{e\in A'} I_i(e)^2\ge \frac{t_i\,w(t_i/8)}{18}.
+\]
+Since $t_i^2=\frac{c^2\delta_i}{\ell}$, the energy bound \eqref{eq:step} yields
+\[
+ t_i^2-t_{i+1}^2\ge\frac{c^2 t_i\,w(t_i/8)}{18(1+\ell_0)}.
+\]
+Dividing by $t_i+t_{i+1}\le2t_i$ and using monotonicity of $w$ gives a fixed cost per step,
+\[
+ \int_{t_{i+1}/8}^{t_i/8}\frac{\dd x}{w(x)}
+ \ge\frac{t_i-t_{i+1}}{8w(t_i/8)}
+ \ge\frac{c^2}{288(1+\ell_0)} .
+\]
+These intervals have disjoint interiors by \eqref{eq:decrease}, and each lies in the range of \eqref{eq:count} by \eqref{eq:mass}. Summing bounds the total number of steps of rule (3) before $m$ by $\frac{288(1+\ell_0)|S|}{c^2}$, independently of $m$.
+
+We have proved the linear bound on all counts. The limiting resistances are therefore bounded. Monotone convergence of the minima and \eqref{eq:decrease} prove the asserted equality in Proposition~\ref{prop:tuning}.
+
+\subsection{Sharpness on the tree}
+
+Protect all edges through level $H$ in the $D$-regular tree. With $a=D-1$ this gives $|F|=\frac{D(a^H-1)}{a-1}$. If every other edge is used at most $N$ times, the original equally splitting current gives
+\[
+ R(r+\ell n)-R(r)\le N\ell\sum_{j\ge H}\frac1{Da^j},
+ \qquad r_e=1.
+\]
+A fixed positive multiple of $\ell$ requires $N\ge c' a^H$. This completes the proof of Proposition~\ref{prop:tuning}.
+
+\subsection{Proof of Theorem~\ref{thm:up}}
+
+Delete one edge $uv$ of $K_{D+1}$. Its two deficient vertices $u,v$ have degree $a$ and resistance $\frac{2}{a}$ between them, since at potentials one and zero all other vertices have potential $\frac{1}{2}$. To replace an edge by $n$ copies in series use one edge from the original endpoint to the first copy, one between successive copies and one from the last copy to the other endpoint. For $n=0$ retain the edge. The resistance and terminal distance become
+\begin{equation}\label{eq:piece}
+ 1+(1+2/a)n,\qquad 1+3n .
+\end{equation}
+The graph stays simple and $D$-regular. Apply Proposition~\ref{prop:tuning} with $r_e=1$, $\ell=1+\frac{2}{a}$ and target resistance $\frac{1}{D(1-q)}$, using \eqref{eq:escape}. For $q\le q_1$ we can take $B_0=\frac{1}{D(1-q_1)}$ and $\ell_0=1+\frac{2}{a}$. Each copy uses $D+1$ new vertices, which gives the stated size bound. Bounded replacement size gives a quasi-isometry by the inclusion of the original vertices. Protecting the internal edges of an induced root ball preserves it. Distances between original vertices cannot decrease, and new vertices lie strictly beyond the ball.

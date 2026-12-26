@@ -1,0 +1,40 @@
+\section{The optimal order of entropy}\label{sec:results}
+
+Let $X_N$ start at the identity $e$ of a group and multiply on the right by independent increments having a common finitely supported symmetric law. Write
+\[
+       H(N)=-\sum_g\PP(X_N=g)\log\PP(X_N=g),\qquad
+       R(n)=-\log\PP(X_{2n}=e),
+\]
+with natural logarithms and $0\log 0=0$. We use $\lesssim$ and $\asymp$ for upper and two-sided estimates up to constants independent of time. For a nondecreasing $u:\N_{\ge1}\to[1,\infty)$ set
+\begin{equation}\label{eq:cost}
+             t_n=n/u(n),\qquad b_n=u(n)^2/n.
+\end{equation}
+In sums and infima involving these parameters, $n$ ranges over powers of two starting at $1$. Define
+\begin{equation}\label{eq:k}
+             k(N)=\min\left\{k\in\N_{\ge1}:
+                   \sum_{t_n\le N}e^{-k b_n}\le\tfrac12\right\}.
+\end{equation}
+The sum has a finite value at $k=1$ since $b_n=\frac{n}{t_n^2}\ge \frac{n}{N^2}$ on its range.
+
+\begin{theorem}\label{thm:entropy}
+Suppose $u(n)\ge n^{\frac{1}{3}}$ for all $n$. Under the bound $R(n)\lesssim u(n)$ every such walk satisfies
+\begin{equation}\label{eq:upper}
+                                H(N)\lesssim N/k(N).
+\end{equation}
+There is a single Cayley graph of degree four on which simple random walk satisfies
+\begin{equation}\label{eq:main}
+               R(n)\lesssim u(n),\qquad H(N)\asymp N/k(N)
+                      \qquad(n,N\ge1).
+\end{equation}
+The group has exponential growth and a locally finite normal subgroup with quotient $\Z$.
+\end{theorem}
+
+The upper bound is \paperref{budget}{thm:entropy}. Indeed the largest atom at time $N$ has mass at least the return probability at $2N$, by convolution. We prove the construction. For $u(n)=n^\gamma$, $\frac{1}{3}\le\gamma<\frac{1}{2}$, the result gives the upper order $N^{\frac{\gamma}{1-\gamma}}$ in Peres and Zheng \cite[Theorem~1.4]{PZ}. In this case the last $b_n$ in~\eqref{eq:k} is comparable to $N^{\frac{2\gamma-1}{1-\gamma}}$ and earlier values grow geometrically. At $u(n)=\sqrt n$ the order is $\frac{N}{\log\log N}$. For arbitrary $u$ there may be many separated times where the small terms $b_n$ are of comparable size.
+
+\subsection{From a single field to finite cycles}
+
+The construction of \paperref{offsets}{thm:rates} treats $u(n)\ge\sqrt n$ by attaching a field to every position of the cursor. A visit can add one bit there. An excursion from this position reaching distance $r$ changes the values used for future additions. At scale $r$ the number of available bits per position is roughly $\frac{u(n)}{r}$ when $r^2\asymp \frac{n}{u(n)}$. Two changes permit the full range in Theorem~\ref{thm:entropy}.
+
+First, the integer lamps used to generate scalar multiplication in \papercite{offsets} have a cost of their own. Here each cursor position controls one involution, a family of linear shears in characteristic two. Distant shears commute whenever a short cursor interval can see only one level. This fact bounds the number of possible products. Near a specified position, the shears at successive levels can act in different directions. A random choice of a new direction separates sums that could cancel in a fixed direction.
+
+Second, the number $\frac{u(n)}{r}$ can decrease when $r$ increases. A new scale may have less space per position than an earlier one. We take a diagonal product, as in the constructions with several scales in \cite[Section~2]{BZ}. Each factor uses a cycle only up to a chosen final scale. A factor of small total size continues to cost at most that size at all later scales. To control the factors with larger cycles, we arrange that many of them act identically on the portion already reached. Sections~\ref{sec:parameters} and~\ref{sec:group} make these choices precise. Section~\ref{sec:return} proves the return estimate. Sections~\ref{sec:visits}--\ref{sec:entropy} give the rank estimate that determines entropy.

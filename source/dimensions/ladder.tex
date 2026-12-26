@@ -1,0 +1,106 @@
+\section{A ladder with fixed entrance laws and resistances}\label{sec:design}
+
+Write $\beta=d-2>0$. Join $o$ to two vertices $1^+,1^-$ and, at each level $n\ge1$, join $n^+$ to $n^-$ and $n^\pm$ to $(n+1)^\pm$. This is a one-ended planar graph because the two infinite sides remain connected beyond every finite set. Fix the following numbers independently of the parameter that will control the heat kernel.
+\begin{equation}\label{eq:data}
+ R_n=\frac{1}{1+(n+1)^{-\beta}}\quad(n\ge0),\qquad
+ w_n=\frac{1-R_{n-1}}2\quad(n\ge1).
+\end{equation}
+Here $w_n$ is the desired probability of exiting at $n^-$. In particular $w_n\le\frac{1}{4}$. For $n\ge1$ set
+\begin{equation}\label{eq:mass}
+ m(o)=K,\quad
+ m(n^+)=K n^{1+\beta}(1-w_n),\quad m(n^-)=K n^{1+\beta}w_n .
+\end{equation}
+We choose $K$ large enough below. The parameter will be a continuous function $Q$ with $Q(1)=1$ and
+\begin{equation}\label{eq:Q}
+ (y/x)^{2\beta/(2+\beta)}\le Q(y)/Q(x)\le(y/x)^\beta
+ \qquad(1\le x\le y).
+\end{equation}
+We keep the resistance from $o$ to a grounded sphere fixed, while varying the resistance between its two vertices. Inside the finite ladder through rung $n$ prescribe that pair resistance to be
+\begin{equation}\label{eq:r}
+ r_n=\frac{Q(n)}{1-w_n},\qquad
+ r_n^0=\frac{R_{n-1}}{w_n(1-w_n)}=\frac{2n^\beta}{1-w_n}.
+\end{equation}
+The second value is the reference resistance with the two sides connected only at the root. The ratio $\frac{r_n}{r_n^0}=\frac{Q(n)}{2n^\beta}$ is nonincreasing and at most $\frac{1}{2}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.24cm,y=.92cm,thick,>=Stealth, every node/.style={font=\small}]
+ \coordinate (o) at (0,0);
+ \draw[navy] (0,0)--(1,1)--(4.5,1) (0,0)--(1,-1)--(4.5,-1);
+ \foreach \i in {1,2,3,4}{
+  \draw[ember] (\i,1)--(\i,-1);
+  \foreach \j in {-1,1}{\fill[navy] (\i,\j) circle(2.1pt);}
+ }
+ \fill[navy] (o) circle(2.1pt) node[left] {$o$};
+ \draw[navy,densely dashed] (4.5,1)--(4.9,1) (4.5,-1)--(4.9,-1);
+ \node[above] at (1,1) {$1^+$};
+ \node[below] at (1,-1) {$1^-$};
+ \node[above] at (2,1) {$n^+$};
+ \node[below] at (2,-1) {$n^-$};
+ \node[above] at (3,1) {$(n+1)^+$};
+ \node[below] at (3,-1) {$(n+1)^-$};
+ \node[ember,right] at (2,0) {$\ell_n$};
+ \node[above,lake] at (2.5,1) {$c_n^+$};
+ \node[below,lake] at (2.5,-1) {$c_n^-$};
+ \node[align=center,navy] at (3.5,0) {$m(j^+)\asymp j^{1+\beta}$\\[.35em]$m(j^-)\asymp j$};
+ \foreach \j in {1,-1}{\draw[white,line width=4pt] (1.5,\j)--(1.7,\j);
+ \draw[navy,densely dotted] (1.48,\j)--(1.72,\j);}
+\end{tikzpicture}
+\caption{The mass of each vertex is fixed. The resistance across the two sides inside the first $n$ levels varies like $Q(n)$. The masses in the figure refer to any level $j\ge1$.}
+\end{figure}
+
+\subsection{One step of the construction}
+
+The initial two conductances from $o$ are $\frac{1-w_1}{R_0}$ and $\frac{w_1}{R_0}$. Just before adding the first rung, the pair resistance is $r_1^0$. Put in the positive conductance $\ell_1=\frac{1}{r_1}-\frac{1}{r_1^0}$.
+
+Suppose the network has been built through rung $n$. With $n^\pm$ grounded, one unit from $o$ gives voltage $R_{n-1}$ at the source and extracts $1-w_n,w_n$ at the two boundary vertices. For a new extraction of $1-w_{n+1},w_{n+1}$ on these same vertices, choose the additive constant so that the root voltage is $R_n$. Put
+\[
+ \Delta_n=R_n-R_{n-1},\qquad
+ \delta_n=w_n-w_{n+1}=\Delta_n/2 .
+\]
+The boundary voltages must be
+\begin{equation}\label{eq:voltage}
+ U_n^+=\Delta_n-w_n r_n\delta_n,\qquad
+ U_n^-=\Delta_n+(1-w_n)r_n\delta_n .
+\end{equation}
+Indeed the change injects $\delta_n$ at $n^-$ and removes it at $n^+$, so $U_n^--U_n^+=r_n\delta_n$. Testing the new and old voltages against each other's charges gives
+$(1-w_n)U_n^++w_n U_n^-=\Delta_n$ by symmetry of the energy. Both voltages are positive, since
+\[
+ w_n r_n/2\le\frac{R_{n-1}}{2(1-w_n)}<\tfrac12 .
+\]
+Add the two edges along the two sides with conductances
+\begin{equation}\label{eq:vertical}
+ c_n^+=\frac{1-w_{n+1}}{U_n^+},\qquad
+ c_n^-=\frac{w_{n+1}}{U_n^-}.
+\end{equation}
+Grounding level $n+1$ now produces exactly the required currents and root voltage. A rung on that grounded level has no effect on either quantity.
+
+Before the new rung is added, the pair resistance at level $n+1$ is the series sum
+\[
+ F_n(r_n)=r_n+\frac{U_n^+}{1-w_{n+1}}+\frac{U_n^-}{w_{n+1}} .
+\]
+Here $F_n(r)$ denotes the affine function obtained by replacing $r_n$ by $r$ in both voltages. It has positive intercept and positive slope, since
+$\frac{1-w_n}{w_{n+1}}> \frac{w_n}{1-w_{n+1}}$. Moreover
+\[
+ F_n(r_n^0)=r_{n+1}^0 .
+\]
+To verify the last identity, two disjoint arms from $o$ of resistances $\frac{R_{n-1}}{1-w_n}$ and $\frac{R_{n-1}}{w_n}$ have pair resistance $r_n^0$. At the next step their resistances increase to $\frac{R_n}{1-w_{n+1}}$ and $\frac{R_n}{w_{n+1}}$ respectively, as is also seen by substitution in \eqref{eq:voltage}. Write $t_n=\frac{r_n}{r_n^0}$. Since $1>t_n\ge t_{n+1}$, positivity of the intercept gives
+\[
+ F_n(r_n)>t_nF_n(r_n^0)\ge r_{n+1}.
+\]
+The positive rung conductance $\ell_{n+1}=\frac{1}{r_{n+1}}-\frac{1}{F_n(r_n)}$ completes the induction. This proves \eqref{eq:sphere} and gives exactly \eqref{eq:data} for the killed Green functions.
+
+\subsection{Size of the conductances and the common data}
+
+We have $\Delta_n\asymp n^{-1-\beta}$, $w_n\asymp n^{-\beta}$ and $r_n\asymp Q(n)$. The two voltages in \eqref{eq:voltage} are comparable to $\Delta_n$ and $\Delta_n Q(n)$, respectively. Thus
+\begin{equation}\label{eq:orders}
+ c_n^+\asymp n^{1+\beta},\qquad c_n^-\asymp n/Q(n),
+ \qquad 0<\ell_n\lesssim 1/(nQ(n)).
+\end{equation}
+For the last estimate, $F_n(r_n)-r_n=O(\frac{Q(n)}{n})$ by the first two bounds. The inequalities in \eqref{eq:Q} give $|r_{n+1}-r_n|=O(\frac{Q(n)}{n})$ by \eqref{eq:r}. Divide $F_n(r_n)-r_{n+1}$ by $r_{n+1}F_n(r_n)$ to get the bound on $\ell_{n+1}$. The constants depend only on $\beta$. Since the two masses at level $n$ are comparable to $K n^{1+\beta}$ and $K n$, a common $K$ ensures $m\ge1$ and holding probabilities at least $\frac{1}{2}$.
+
+In particular, $V_n\asymp(n+1)^d$. The prescribed entrance laws and \eqref{eq:step} give
+\[
+ H_n-H_{n-1}=V_n\Delta_n\asymp n\qquad(n\ge1).
+\]
+Thus $H_n\asymp n^2$, and \eqref{eq:spherecost} gives $T_o(v)\asymp v^{\frac{2}{d}}$ by retaining the terms with $V_n\le \frac{v}{2}$ for the lower bound. Finally $R_n\uparrow1$. The expected total number of visits to $o$ is $K$ and the return probability is $1-\frac{1}{K}$. All quantities in Theorem~\ref{thm:ladder}\textup{(i)} and \textup{(ii)} are independent of $Q$.

@@ -1,0 +1,145 @@
+\section{Two networks with the same ball counts}\label{sec:ports}
+
+For the common metric data in Theorem~\ref{thm:same}, we first need two finite networks with different resistances. The following small example isolates the counting requirement. Connect $x$ to all vertices of a set of size $a$, and $y$ to all vertices of a disjoint set of size $a$. On the two sets use either a complete bipartite graph or two cliques joined by a perfect matching. The two distances from each interior vertex to the terminals are unchanged. From any interior vertex all other vertices are within distance two, so its degree determines the counts for every radius. Symmetry gives the resistances $\frac{2}{a}+\frac{1}{a^2}$ and $\frac{3}{a}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.92,line cap=round]
+\foreach \h in {0,1}{
+\begin{scope}[shift={({7.3*\h},0)}]
+\foreach \v in {-1,1}{
+\draw[navy] (0,0)--(1.45,.8*\v) (4,.8*\v)--(5.45,0);
+\draw[lake,thick] (1.45,.8*\v)--(4,.8*\v);
+}
+\ifnum\h=0
+\draw[lake,thick] (1.45,.8)--(4,-.8) (1.45,-.8)--(4,.8);
+\else
+\draw[ember,thick] (1.45,.8)--(1.45,-.8) (4,-.8)--(4,.8);
+\fi
+\foreach \v in {-1,1}{
+\fill[navy] (1.45,.8*\v) circle(2pt) (4,.8*\v) circle(2pt);
+}
+\fill[navy] (0,0) circle (2.5pt) (5.45,0) circle (2.5pt);
+\node[left] at (0,0) {$x$};
+\node[right] at (5.45,0) {$y$};
+\end{scope}}
+\node at (2.725,-1.35) {$R=\frac{5}{4}$};
+\node at (10.025,-1.35) {$R=\frac{3}{2}$};
+\end{tikzpicture}
+\caption{The six-vertex example. From each interior vertex there are three vertices at distance one and two at distance two.}
+\end{figure}
+
+We need an arbitrarily large change with the smaller resistance bounded. We will also need to insert other networks on the edges. For this purpose we record which sequences of heights can occur on walks.
+
+\subsection{Two networks of equal length}
+
+In a finite network with ordered terminals the \emph{height} is distance to the first terminal. We use networks in which every edge lies on a shortest path between the terminals. Orient each edge by increasing height. Its endpoints are necessarily in consecutive levels.
+
+Fix integers $d\ge1$, $n\ge2$ and put $w=a^d$. Take $K_{D,D}$ with an edge deleted, with the deficient vertices as its two terminals. We call these terminals the ports of the piece. The two intermediate layers have size $a$. Every edge is on a shortest path between the ports. The distance is three and the resistance is $\frac{2}{a}+\frac{1}{a^2}$ by symmetry. With one entry edge the length, edge count and resistance are respectively $4,D^2$ and $b=1+\frac{2}{a}+\frac{1}{a^2}$.
+
+Build half a network from a point $x$ as follows, with $h=0$ or $h=n-1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Append $h$ pieces in series, each with one entry edge from the preceding endpoint. For $h=0$ retain $x$ as the endpoint.
+\item Add one edge to the root of a full $a$-ary tree of depth $d$.
+\item At each leaf start a chain of $n-h$ pieces. Identify the first port with the leaf, using the incoming tree edge as its entry edge. Join successive pieces by single edges.
+\end{enumerate}
+The $w$ exits are all at distance $d+4n$. The resistance to the shorted exits and the number of edges in this half are
+\begin{equation}\label{eq:half}
+\begin{aligned}
+ u_h&=bh+1+\sum_{j=1}^d a^{-j}+\frac{b(n-h)-1}{w},\\
+ e_h&=D^2h+1+\frac{a(w-1)}{a-1}+w\big(D^2(n-h)-1\big).
+\end{aligned}
+\end{equation}
+The subtractions account for the entry at a leaf. Join two copies of the same type by a perfect matching between their exits. Write $\mathsf P$ for the network with $h=0$ and $\mathsf S$ for the network with $h=n-1$. The letters indicate where most pieces occur. In $\mathsf P$ the $w$ long chains run in parallel, while in $\mathsf S$ a long series precedes the branching. In either case their terminals have degree one, all other degrees are $D$, and the terminal distance is
+\[
+ \lambda=2(d+4n)+1 .
+\]
+Every edge lies on a shortest terminal path. The edge counts are $e_{\mathsf P}=2e_0+w$, $e_{\mathsf S}=2e_{n-1}+w$. Equal splitting among the exits gives the resistances
+\[
+ r_{\mathsf P}=2u_0+1/w\ \lesssim_D\ 1+n/w,\qquad
+ r_{\mathsf S}=2u_{n-1}+1/w\ \asymp_D\ n .
+\]
+Indeed shorting both exit sets gives a lower bound, and the resulting unit flow still satisfies conservation upon undoing the shorts. The resistance difference is positive since $u_{n-1}-u_0=b(n-1)(1-\frac{1}{w})$.
+
+\subsection{A choice of matching}\label{sec:match}
+
+Take indices $0,\ldots,a-1$. On the left, put one copy of $\mathsf P$ from $x$ to $L_0$ and a copy of $\mathsf S$ from $x$ to each other $L_i$. From every $L_i$ to every $U_j$ put a copy of $\mathsf P$ for $i=j$ and of $\mathsf S$ for $i\ne j$. These last $a^2$ copies form the left core. Make the reflected construction on the right with $y,L'_i,U'_j$. Between the two cores put the edges
+\[
+                         U_i U'_{\pi(i)} .
+\]
+Add one terminal leaf at $x$ and one at $y$. For the first choice of network $A_-$ use the identity permutation, and for $A_+$ transpose 0 and 1. All copies used have disjoint interiors.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.82cm,line cap=round,font=\small]
+\foreach \dy/\mode in {0/0,-3.65/1}{
+\begin{scope}[shift={(0,\dy)}]
+\foreach \i/\h in {0/1,1/-1}{
+\draw[navy,thin] (5.6,\h)--(7.4,{(1-2*\mode)*\h});
+\foreach \dx/\sgn in {0/1,13/-1}{
+\begin{scope}[shift={(\dx,0)},xscale=\sgn]
+\draw[ember,thick] (3.15,\h)--(5.6,-\h);
+\draw[lake,very thick] (3.15,\h)--(5.6,\h);
+\ifnum\i=0
+\draw[lake,very thick] (1,0)--(3.15,\h);
+\else
+\draw[ember,thick] (1,0)--(3.15,\h);
+\fi
+\foreach \xx in {3.15,5.6}\fill[navy] (\xx,\h) circle (2pt);
+\draw[navy] (0,0)--(1,0);
+\fill[navy] (0,0) circle (1.6pt) (1,0) circle (2.2pt);
+\end{scope}}
+}
+\node[below] at (1,0) {$x$};
+\node[below] at (12,0) {$y$};
+\node[above] at (3.15,1) {$L_0$};
+\node[above] at (5.6,1) {$U_0$};
+\node[above] at (7.4,1) {$U'_0$};
+\node[above] at (9.85,1) {$L'_0$};
+\node[below] at (3.15,-1) {$L_1$};
+\node[below] at (5.6,-1) {$U_1$};
+\node[below] at (7.4,-1) {$U'_1$};
+\node[below] at (9.85,-1) {$L'_1$};
+\end{scope}}
+\end{tikzpicture}
+\caption{The matching for $D=3$. Each thick green line is a copy of $\mathsf P$ and each brown line a copy of $\mathsf S$, of the same length. In the lower network every path between the two terminal leaves must cross a copy of $\mathsf S$. Unmarked crossings are not vertices.}
+\end{figure}
+
+Every interior degree is $D$. Both networks have length $L$, edge count $E$ and terminal resistances $R_-,R_+$ satisfying
+\begin{equation}\label{eq:base}
+\begin{aligned}
+ L&=4\lambda+3,\qquad E=2\big((a+1)e_{\mathsf P}+(a^2-1)e_{\mathsf S}\big)+a+2,\\
+ 2<R_-&\le 4r_{\mathsf P}+3,\qquad
+ 2+\frac{r_{\mathsf S}}{2(a^2-1)}\le R_+\le 4r_{\mathsf S}+3 .
+\end{aligned}
+\end{equation}
+To verify the bounds reduce each copy to its terminal resistance. In $A_-$ the channel through index zero uses only copies of $\mathsf P$. In $A_+$, removing the $\mathsf S$ connections separates $x$ from $y$. Short the component of $x$ to $x$ and its complement to $y$, excluding the two terminal edges. The cut uses at most $2(a^2-1)$ copies of $\mathsf S$. A single channel gives the upper bound. Concatenation of shortest paths in the pieces puts each edge of $A_\pm$ on a shortest terminal path. The voltage given by height divided by $L$ has energy $\frac{E}{L^2}$. It fails to be harmonic at $x$ since $x$ has one neighbor below and $a$ above. Dirichlet's principle gives $\frac{1}{R_\pm}<\frac{E}{L^2}$, hence $E R_\pm>L^2$.
+
+\subsection{The correspondence for a fixed source}\label{sec:words}
+
+We give a more precise statement than equality of ball counts. A position in a layered network is either a vertex with one contact, itself, or an oriented edge with two contacts, its low and high ends in that order. Its type records which of these it is and the heights of its contacts. A walk from one contact to another records a sequence of heights, one for each vertex visited. Positions of $A_-$ and $A_+$ have a fixed type-preserving bijection $\phi$ using identical names everywhere, with middle edges indexed from the left. Thus the edge position indexed by $i$ changes its right contact from $U'_i$ to $U'_{\pi(i)}$, although the vertex position $U'_i$ itself stays fixed.
+
+For a source position $z$ we keep this identification of $z$ and allow a permutation of the targets. The distinction matters when the source is inside a graph subsequently inserted on a middle edge.
+
+\begin{lemma}\label{lem:word}
+For each source position $z$ there is a type-preserving bijection $\tau_z$ of the target positions, with $\tau_z(z)=\phi(z)$, having the following property. For each target $v$ choose one contact of $z$ and one of $v$. A given finite sequence of heights is realized by a walk between these contacts in $A_-$ if and only if it is realized between the corresponding contacts of $\phi(z)$ and $\tau_z(v)$ in $A_+$. Walks of length zero are included.
+
+This remains true if each edge is first replaced by a copy of the same layered network in which every edge lies on a shortest terminal path. Attach each copy in increasing order of height, and use identical names within corresponding copies. The assertion also holds with the two outermost leaves and their edges omitted in the original pair.
+\end{lemma}
+
+\begin{proof}
+Treat the original edges as the special case of copies of length one. We refer to a copy inserted on a middle edge as a middle copy. For a source in the left half or in a middle copy, leave the left half and the middle copies fixed by their names. Assign $U_i$ to the left half and $U'_i$ to the right as vertex positions. All edges inside a middle copy belong to that copy. On the right core apply $\pi$ simultaneously to both indices, including on the vertices $U'_i,L'_i$. The type of the copy depends only on equality of the two indices, so the simultaneous permutation preserves it. On the remaining right part, from the $L'_i$ to $y$ and the terminal, leave edge positions and all vertices other than the $L'_i$ fixed. These assignments define $\tau_z$. In particular an edge of this last part can have a contact at $L'_i$ which, as its contact, stays at $L'_i$.
+
+After removing the last part, retaining the $L'_i$, the rule is an isomorphism preserving height. For targets in this subgraph, each excursion through the removed part goes from some $L'_i$ to some $L'_j$. If $i=j$, replay its heights on a shortest path from $L'_{\pi(i)}$ through $y$ to the terminal. If $i\ne j$, the excursion must visit $y$. Split there and use the two corresponding paths for the permuted indices. Each path contains all heights needed for its segment. This reproduces the full walk.
+
+For a target in the last part, even if its chosen contact is an $L'_i$, consider the last visit to any $U'_j$ and the first subsequent visit to any $L'_k$. These exist since the walk starts on the left or in a middle copy, possibly at its right contact. Reproduce the prefix to $U'_{\pi(j)}$ by the preceding argument. The intervening heights can be followed on a shortest path in the right core from $U'_{\pi(j)}$ to the \emph{original} $L'_k$. The suffix never visits another $U'_i$ and can be copied without changes. The inverse rule gives the converse, using $\pi^{-1}$ in place of $\pi$.
+
+For a source on the right interchange left and right in this argument, indexing middle copies from the right for the target bijection. For this choice of side the source belongs to the right half and is again matched by $\phi$. All arguments use only height order within the inserted copies, so no symmetry reversing a copy is required.
+\end{proof}
+
+\begin{corollary}\label{cor:ratio}
+For fixed $D$ and connected simple unweighted networks on at most $N$ vertices with two distinct terminals of degree $a$ and all other degrees $D$, the largest ratio of terminal resistances is of order $\sqrt N$ as $N\to\infty$ even under both of the following requirements. The two terminal distance functions must agree pointwise, and all ball counts about every vertex must agree under the same vertex bijection.
+\end{corollary}
+\begin{proof}
+If the common terminal distance is $m$, any resistance is at most $m$ by a path, at least $\frac{1}{a}$ by the terminal cut, and at least $\frac{m^2}{|E(G)|}$ by the normalized distance function. Thus the ratio is at most $\min(am,\frac{DN}{2m})$. For the reverse bound choose $n=w=a^d\to\infty$ and remove the terminal leaves from $A_\pm$. This subtracts two from each resistance. By \eqref{eq:base} the lower resistance is bounded and the other is at least $c_D n$. The vertex count is comparable to $n^2$ and successive choices have bounded ratio. Lemma~\ref{lem:word} for vertex positions gives equality of the counts by taking shortest walks, and distances to the terminals are determined by height. Choosing the largest $d$ allowed by the budget proves the assertion.
+\end{proof}

@@ -1,0 +1,69 @@
+\section{Visits inside a bridge}\label{sec:applications}
+
+Write $\PP_n$ for the bridge law, given return to the identity at time $n$ with $p_n>0$. Let $f_n$ be the probability of a first return at time $n$, and put
+\[
+ \ell=\left(\sum_{i\ge0}p_i/\rho^i\right)^{-1},\qquad
+ m_1=\sum_{i\ge1} i f_i/\rho^i,\qquad R_n=\#\{X_0,\ldots,X_{n-1}\}.
+\]
+We give quantitative bounds for a bridge to visit its starting point far from the two ends. They apply in particular to all symmetric finitely supported generating walks on $H\wr\Z$ with $H$ finite and nontrivial, the setting of the question following \cite[Example~6.6, p.~20]{Tang}. Denote by $\exp_r$ the $r$-fold exponential, inverse to $L_r$.
+
+\begin{corollary}\label{cor:first}
+For every walk in Theorem~\ref{thm:wreath}, uniformly over admissible lengths $n\ge2m$ and all sufficiently large $m$,
+\begin{equation}\label{eq:interior}
+ \sum_{i=m}^{n-m}\PP_n(X_i=e)\le
+ \begin{cases}
+ C\exp\!\left(-c m^{\gamma(1-\delta)/(1-\gamma)}\right)
+    &\text{under \eqref{eq:powerorder}},\\[3pt]
+ C\exp\!\left(-c\,\dfrac{\exp_r(\epsilon L_r(m)^{a/A})}{L_r(m)^a}\right)
+    &\text{under \eqref{eq:logorder}},
+ \end{cases}
+\end{equation}
+for some fixed $\epsilon>0$. In particular $\ell>0$, $m_1<\infty$, and the expansions of \paperref{expansion}{thm:expansion} apply to $\frac{f_n}{p_n}$, the expected range per step and the joint law of the two lists of returns. Along admissible lengths, $\frac{f_n}{p_n}\to\ell^2$ and $\frac{R_n}{n}\to\ell$ in bridge probability.
+\end{corollary}
+\begin{proof}
+Let $b_j=\frac{p_{2j}^2}{p_{4j}}$. Our walks are symmetric and irreducible on infinite groups and are invariant under left translations. By \paperref{transitive}{prop:tail} the left side of \eqref{eq:interior} is at most $C\sum_{j\ge\lfloor \frac{m}{2}\rfloor}b_j$. To bound the sum, use concavity for $1\le t\le j$ to get
+\[
+ -\log b_j=2h_P(j)-h_P(2j)\ge h_P(t)-\frac tj h_P(j).
+\]
+Indeed the slope from $t$ to $j$ for $t<j$ is at least the slope from $j$ to $2j$, and the latter is at most $\frac{h_P(j)}{j}$.
+
+Under \eqref{eq:powerorder} choose $t=\lfloor\eta j^{\frac{1-\delta}{1-\gamma}}\rfloor$. For small fixed $\eta>0$, $h_P(t)\ge 2(\frac{t}{j})h_P(j)$ since the ratio is bounded below by a constant times $\eta^{\gamma-1}$. Thus $-\log b_j\gtrsim j^{\frac{\gamma(1-\delta)}{1-\gamma}}$.
+
+Under \eqref{eq:logorder} choose $t=\lfloor\exp_r(\eta L_r(j)^{\frac{a}{A}})\rfloor$. For small fixed $\eta>0$ and large $j$ this is at most $j$, and
+\[
+ \frac{h_P(t)}{t}\ge\frac{c}{L_r(t)^A}
+       \ge \frac{c\eta^{-A}}{L_r(j)^a}
+       \ge 2\frac{h_P(j)}j.
+\]
+It follows that $-\log b_j\gtrsim\frac{\exp_r(\eta L_r(j)^{\frac{a}{A}})}{L_r(j)^a}$. This last function is increasing for large $j$ and grows faster than every fixed power of $\log j$. Indeed $L_r((\log j)^B)=o(L_r(j)^{\frac{a}{A}})$ for each fixed $B>0$.
+
+Both bounds imply $\sum_j\sqrt{b_j}<\infty$. In $\sum_{j\ge\lfloor \frac{m}{2}\rfloor} b_j$ apply the bound at $\lfloor \frac{m}{2}\rfloor$ to one square root and sum the others. In the second case use $L_r(\lfloor \frac{m}{2}\rfloor)\sim L_r(m)$ and take $\epsilon=\frac{\eta}{2}$. This proves \eqref{eq:interior}. Both bounds give $b_j=O_M(j^{-M})$ for every $M>0$, the decay hypothesis in \paperref{expansion}{thm:expansion}. They also imply the summability criterion of \paperref{transitive}{thm:criterion}, which together with \paperref{transitive}{thm:range} gives the convergence in probability.
+\end{proof}
+
+\paragraph{Finite lamps over the line.}
+For $H$ finite and nontrivial on the base $\Z$ one can take $\gamma=\delta=\frac{1}{3}$, giving the bound $C\exp(-c m^{\frac{1}{3}})$ in \eqref{eq:interior} for every choice of the original step law. Indeed $\rho=1$ and \eqref{eq:pathgap} gives $h_P(n)\gtrsim n^{\frac{1}{3}}$. For the reverse bound take the base function $u(x)=(1-\frac{|x|}{s})_+$ with $s=\lceil n^{\frac{1}{3}}\rceil$. We have $\|u\|_2^2\asymp s$ and $\langle u,(I-Q)u\rangle=O(\frac{1}{s})$, since a step has bounded length and the difference is $O(\frac{1}{s})$ at $O(s)$ sites. In the proof of Lemma~\ref{lem:lift} lift $\frac{u}{\|u\|_2}$ with the uniform unit vector on $H$. Every lamp overlap is one, so the quotient is at least $1-\frac{C}{s^2}$ with logarithmic support size $O(s)$. The same Jensen inequality gives $h_P(n)\lesssim s+\frac{n}{s^2}$. In particular the first-return limit in Corollary~\ref{cor:first} answers the question following \cite[Example~6.6]{Tang} for all finite symmetric generating sets.
+
+\begin{corollary}\label{cor:constant}
+Under Theorem~\ref{thm:sharp}, put
+\[
+ c_0=\frac{q'(1)}{q(1)}\pi^2\big(\log(d-1)\big)^2.
+\]
+Along admissible lengths,
+\begin{align*}
+ L_k(n)^2\left(\ell^2-\frac{f_n}{p_n}\right)&\longrightarrow c_0\ell m_1,\\
+ L_k(n)^2\left(\ell-\frac{R_n}n\right)&\longrightarrow
+                \tfrac12 c_0 m_1\quad\text{in }L^2(\PP_n).
+\end{align*}
+\end{corollary}
+\begin{proof}
+By \eqref{eq:constant}, $h_P(j)$ varies regularly with index one and $\frac{h_P(j)}{\sqrt j}\to\infty$. We verified rapid decay of $b_j$ in the preceding proof. By \paperref{expansion}{prop:regular}, with $j=\lfloor \frac{n}{2}\rfloor$,
+\[
+ 1-\frac{p_{n+2}}{\rho^2 p_n}\sim \frac{h_P(j)}j
+     \sim\frac{c_0}{L_k(n)^2},
+ \qquad
+ \frac j{h_P(j)}\left(\ell-\frac{R_n}n\right)
+     \longrightarrow \frac{m_1}2\quad\text{in }L^2(\PP_n).
+\]
+The first-return expansion of \paperref{expansion}{cor:leading} gives
+$\ell^2-\frac{f_n}{p_n}\sim\ell m_1(1-\frac{p_{n+2}}{\rho^2 p_n})$. These three relations yield the two limits.
+\end{proof}

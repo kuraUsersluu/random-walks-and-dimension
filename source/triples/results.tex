@@ -1,0 +1,49 @@
+\section{An interval for each exponent}\label{sec:results}
+
+Let $X_n$ be a random walk from the identity $e$ of an infinite finitely generated group. The increments are independent with a common symmetric, finitely supported generating law $\mu$. Use a word length $|\cdot|$ for a finite symmetric generating set. Write
+\[
+       L_\mu(n)=\EE |X_n|,\qquad
+       H_\mu(n)=-\sum_x\mu^{*n}(x)\log\mu^{*n}(x),\qquad
+       p_n=\mu^{*n}(e).
+\]
+All logarithms are natural, with $0\log0=0$. The three exponents, in the order used by Brieussel and Zheng \cite[Problem~9.3, p.~74]{BZ}, are defined by
+\begin{equation}\label{eq:exponents}
+ L_\mu(n)=n^{\alpha+o(1)},\qquad H_\mu(n)=n^{\beta+o(1)},\qquad
+                    -\log p_{2n}=n^{\gamma+o(1)}.
+\end{equation}
+Any two such word lengths are comparable. We write $\lesssim$ for a bound up to a constant independent of time and $\asymp$ for two such bounds.
+
+\begin{theorem}\label{thm:open}
+Let $\frac{1}{2}\le\beta\le1$. The triples of exponents in~\eqref{eq:exponents} are precisely those with
+\begin{equation}\label{eq:region}
+             \beta\le\alpha\le\frac{1+\beta}{2},
+                \qquad \frac{\beta}{1+\beta}\le\gamma\le\beta .
+\end{equation}
+Every such triple is realized by simple random walk on a nonbipartite Cayley graph of exponential growth. The graphs can all have the same degree, and $-\log p_n=n^{\gamma+o(1)}$ holds through all sufficiently large integers.
+\end{theorem}
+
+For example, when $\beta=\frac{2}{3}$, any speed exponent in $[\frac{2}{3},\frac{5}{6}]$ and any return exponent in $[\frac{2}{5},\frac{2}{3}]$ can be chosen together. In general the lengths of the two intervals are $\frac{1-\beta}{2}$ and $\frac{\beta^2}{1+\beta}$. The strict inequalities with $\frac{1}{2}<\beta<1$ give an open set in $(0,1)^3$, answering \cite[Problem~9.3]{BZ}.
+
+The two necessary bounds on speed follow from
+\begin{equation}\label{eq:general}
+          H_\mu(n)\lesssim 1+L_\mu(n),\qquad
+          L_\mu(n)^2\lesssim n(1+H_\mu(n)).
+\end{equation}
+The first is nonnegativity of relative entropy with respect to the probability proportional to $\exp(-C|g|)$ for large $C$. For the second let $K$ be the maximal step length. The polynomial identity
+\[
+       t^n=\EE T_{|Z_n|}(t),\qquad T_j(\cos s)=\cos(js),
+\]
+with $Z_n$ simple walk on $\Z$, follows by taking real parts of its characteristic function. Apply it to the self-adjoint walk operator. The norm of each polynomial operator is at most one, and a polynomial of degree less than $\frac{|g|}{K}$ cannot reach $g$. Therefore
+\[
+          \mu^{*n}(g)\le\PP(|Z_n|\ge|g|/K)
+                     \le2\exp(-|g|^2/(2nK^2)).
+\]
+Take negative logarithms, average and use Jensen's inequality.
+
+For returns, symmetry gives $p_{2n}=\sum_g\mu^{*n}(g)^2$, so $-\log p_{2n}\le H_\mu(n)$ by Jensen's inequality. If $\gamma<\frac{1}{2}$ take $\gamma<a<\frac{1}{2}$. We have $-\log p_{2n}\lesssim n^a$. For a symmetric law of finite entropy, Peres and Zheng \cite[Theorem~1.4]{PZ} deduce $H_\mu(n)\lesssim n^{\frac{a}{1-a}}$. Thus $\gamma\ge\frac{\beta}{1+\beta}$ by letting $a$ decrease to $\gamma$. For $\gamma\ge\frac{1}{2}$ this inequality follows from $\beta\le1$.
+
+\subsection{Combining the factors}
+
+The essential step in sufficiency is to realize the entire range of return exponents when speed and entropy have the same exponent. This is \paperref{recursive}{thm:main} for $\beta<1$. We then need a walk which supplies the required speed without raising the entropy or return exponent past its prescribed value. For speeds above $n^{\frac{3}{4}}$, integer lamps on a countable set give the required factor. At lower speeds we use the finite dihedral lamp construction of Brieussel and Zheng. At entropy exponent one we use binary lamps alone.
+
+Section~\ref{sec:products} gives a product operation with simple walk as its output. Section~\ref{sec:factors} gathers the factor estimates, including the parameter choices in the dihedral case. Section~\ref{sec:proof} completes the proof of Theorem~\ref{thm:open}. Section~\ref{sec:compression} prescribes a fourth exponent, the Hilbert compression, for the tuples in Amir's Question~6 \cite[p.~11]{Amir}.

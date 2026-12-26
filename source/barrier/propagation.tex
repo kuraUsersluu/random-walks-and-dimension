@@ -1,0 +1,166 @@
+\section{A decrease at one of the radii}\label{sec:propagation}
+
+At a scale $H,r$ as in \eqref{eq:scales} let $E$ and $E'$ be the following sets of good vertices. A vertex $y$ belongs to the indicated set if there are at least $M'$ good vertices $z$ satisfying the two conditions in its row.
+\[
+\begin{array}{c|cc}
+      &\text{distance}&\text{value}\\ \hline
+ E    &\dist_n(y,z)\le r & F(z)\ge e^{-20h}F(y)\\
+ E'   &\dist_n(y,z)\le3r & F(z)\ge e^{-40h}F(y)
+\end{array}
+\]
+The larger set $E'$ allows us to move the center while keeping the same $M'$ vertices. The next lemma gives a segment ending at a center in this set.
+
+\begin{lemma}\label{lem:drop}
+At some scale the following bounds hold together.
+\begin{align}
+ \phi(x,y)&\ge H^{-10^{-6}}\qquad(\dist_n(x,y)\le6r),\label{eq:overlap}\\
+ W_m\big(X_0\text{ good},\ X_m\in E',\ F_0\ge e^{2h}F_m\big)
+      &\ge H^{-100}.\label{eq:departure}
+\end{align}
+\end{lemma}
+
+The proof shows that if \eqref{eq:overlap} holds and \eqref{eq:departure} fails, then
+\begin{equation}\label{eq:next}
+       \phi(x,y)\ge H^{-1}\qquad (\dist_n(x,y)\le6\lfloor H\rfloor).
+\end{equation}
+This is exactly \eqref{eq:overlap} at the next scale. For the first scale use \eqref{eq:startphi}. At the final scale \eqref{eq:next} would contradict \eqref{eq:column}, since
+\[
+  n^{4+3/g}H^{-2}\le\sum_y\phi(o,y)^2\lesssim1/c_n
+                   \lesssim n^{3/2+3\delta/g}.
+\]
+Thus it suffices to prove this implication. We assume \eqref{eq:overlap} and the failure of \eqref{eq:departure} throughout the section.
+
+\subsection{Mass at centers with many nearby vertices}
+
+Write $\pi(x)=F(x)^2$ and let $M_r$ be the kernel of the uniform distribution on the retained ball of radius $r$ at each center. It is symmetric and stochastic. By the diagonal identity of Lemma~\ref{lem:energy}, applied to the polynomial $A$ in $Q$,
+\[
+ H^{-10^{-6}}\le(M_r A^2)(o,o)=(A M_r A)(o,o)=\langle F,M_r F\rangle.
+\]
+In the sum on the right, pairs $y,z$ with a bad endpoint contribute $O(H^{-490})$ by \eqref{eq:goodmass}. Pairs with $F(z)<e^{-20h}F(y)$ contribute $O(e^{-20h})$. Among the remaining pairs, a given $y\notin E$ has fewer than $M'$ choices of $z$. Cauchy--Schwarz with weights $M_r(y,z)$ bounds their total by
+\[
+      \left(\frac{M'}{V^{(n)}(r)}\|F\|_2^2\right)^{1/2}\|F\|_2.
+\]
+The part starting in $E$ is at most $\sqrt{\pi(E)}\,\|F\|_2$. By \eqref{eq:room} and $e^{-20h}=H^{-0.002}$ we obtain
+\begin{equation}\label{eq:pi}
+                         \pi(E)\ge H^{-10^{-5}} .
+\end{equation}
+
+\subsection{A reversible kernel with measure \texorpdfstring{$\pi$}{pi}}
+
+For $F(x)>0$ put $\theta(x)=\min(1,\frac{F(x)}{DF(x)})$ and take it zero elsewhere. The diagonal of $D$ is positive by positive semidefiniteness, transitivity and nonvanishing of $Q$. With $\Theta$ multiplication by $\theta$, write $\widetilde D=\Theta D\Theta$. Then
+\[
+ \widetilde D F\le F,\qquad
+ \|F-\widetilde D F\|_2\lesssim\|(D-I)F\|_2\lesssim1/n.
+\]
+Indeed $F-\Theta DF=(F-DF)_+$ and $(I-\Theta)F\le(DF-F)_+$. Use
+$F-\widetilde D F=F-\Theta DF+\Theta D(I-\Theta)F$.
+
+On the support of $\pi$ define
+\[
+ K_0(x,y)=\widetilde D(x,y)\frac{F(y)}{F(x)},\qquad
+ K(x,y)=K_0(x,y)+\one_{\{x=y\}}\left(1-\frac{\widetilde D F(x)}{F(x)}\right).
+\]
+This is a stochastic kernel reversible for $\pi$. Multiplication by $F$ takes it to $\widetilde D$ on the support plus a nonnegative diagonal, so $K$ is positive semidefinite on $\ell^2(\pi)$. At adjacent good vertices,
+\begin{equation}\label{eq:retained}
+      \pi(x)K(x,y)\ge \tfrac14 Q(x,y)F(x)F(y),\qquad
+      \tfrac{w_n}2\le F(y)/F(x)\le 2/w_n.
+\end{equation}
+These inequalities follow from $\theta\ge\frac{1}{2}$ there and $w_n F(y)\le DF(x)\le2F(x)$.
+
+By expanding $K^m-K_0^m=\sum_{i<m}K^i(K-K_0)K_0^{m-1-i}$ and using stationarity and $K_0\one\le\one$, the total difference of the two endpoint measures started at $\pi$ is at most
+\[
+            m\langle F,F-\widetilde D F\rangle
+               \lesssim m/n=o(H^{-100}).
+\]
+The measure $\pi(x)K_0^m(x,y)$ is bounded by $F(x)D^m(x,y)F(y)$, the endpoint mass for $W_m$. Hence failure of \eqref{eq:departure} and reversal give
+\begin{equation}\label{eq:nodrop}
+ \sum_{\substack{x\in E',\ y\ \mathrm{good}\\ F(y)\ge e^{2h}F(x)}}
+           \pi(x)K^m(x,y)\lesssim H^{-100}.
+\end{equation}
+
+\subsection{Neighbors of centers in \texorpdfstring{$E$}{E}}
+
+We prove that the retained edges crossing between $E$ and its complement satisfy
+\begin{equation}\label{eq:boundary}
+          \sum_{\substack{x\in E,\ y\notin E\\ B_n(x,y)>0}}
+                        (F(x)^2+F(y)^2)\lesssim w_n^{-3} H^{-10}.
+\end{equation}
+The main point is to obtain the full count defining $E$ at the neighbor as well. We use $K^m$ to detect a change in $F$ along a short path.
+
+Put $\lambda=e^{4h}$, $d(x)=\lfloor\log_\lambda F(x)\rfloor$ on the support, and for $l'\in\Z$ put
+\[
+       E_{l'}=\{x\in E:d(x)=l'\},\qquad v_{l'}=K^m\one_{E_{l'}} .
+\]
+The spectral bound $(1-t)t^{2m}\le \frac{C}{m}$ on $[0,1]$ gives
+\begin{equation}\label{eq:smoothed}
+   \sum_{l'}\langle v_{l'},(I-K)v_{l'}\rangle_\pi
+      \le C\pi(E)/m\lesssim1/m .
+\end{equation}
+Let $\tau_0=H^{-10}$. Except on a set of $\pi$-mass $O(\tau_0)$, every $y\in E$ has an index $l'$ with
+\begin{equation}\label{eq:mark}
+                |l'-d(y)|\le1,\qquad v_{l'}(y)\ge\tau_0 .
+\end{equation}
+Indeed let $U=\{y\in E:K^m\one_E(y)<6\tau_0\}$. Splitting off constants and using positivity gives
+\[
+        \pi(U)^2/\|\one\|_{\ell^2(\pi)}^2
+             \le\langle\one_U,K^m\one_U\rangle_\pi\le6\tau_0\pi(U).
+\]
+Under $\pi(x)K^m(x,y)$ the mass of pairs in $E$ with indices differing by at least two is $O(H^{-100})$ by \eqref{eq:nodrop} and reversal, since the values differ by a factor at least $\lambda$. Outside another set of mass $O(\frac{H^{-100}}{\tau_0})$ these pairs contribute less than $\tau_0$ in the row at $y$. This proves \eqref{eq:mark}.
+
+From each $y$ choose a uniform point of its retained ball of weighted radius $\frac{r}{2}$, and a uniform shortest path in the weighted distance to that point, padded at the end by holds to $r$ steps. This is possible since every edge has length at least one. At any fixed position the kernel $L$ from the start to that position has column sum one. To see this, its row sum is one, its column sum is constant by invariance, and $L\le C_{r,n}(\frac{I+B_n}{2})^r$ entrywise by the edge lower bound. As in Lemma~\ref{lem:energy}, for a nonnegative unit vector $v$ the absolute difference between the two sums is at most
+\[
+     \sum_{x,z}L(x,z)|v(x)^2-v(z)^2|
+                 \le C_{r,n}\sqrt{8r\cE_Q(v)} .
+\]
+For fixed $r$ take $\cE_Q(v)\to0$. Thus even after restricting the paths, their total weight through a specified oriented edge at a specified position, summed over starting points, is at most one.
+
+For $y$ satisfying \eqref{eq:mark}, fix such an index $l'$. Stop the path at the first bad vertex $z$ or the first with $F(z)<e^{-12h}F(y)$, whichever occurs first. We estimate the probability of stopping, summed over these $y$ with weights $F(y)^2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $z$ is bad, its predecessor $z_-$ satisfies $w_n e^{-12h}F(y)\le w_n F(z_-)\le DF(z)$. The column sum bound at each of at most $r$ positions gives a cost $O(w_n^{-2} r e^{24h}H^{-980})$ by \eqref{eq:goodmass}.
+\item If $z$ is good, then $F(z)\ge (\frac{w_n}{2})e^{-12h}F(y)$ by \eqref{eq:retained}. Also $z\in E'$ by using the original $M'$ vertices at $y$. Every point of $E_{l'}$ has value at least $e^{-8h}F(y)>e^{2h}F(z)$. If $v_{l'}(z)\ge\frac{\tau_0}{2}$, then the row at $z$ in \eqref{eq:nodrop} has conditional mass at least $\frac{\tau_0}{2}$. Thus the total cost is $O(\frac{w_n^{-2} r e^{24h}H^{-100}}{\tau_0})$.
+\item Otherwise $z$ is good and $v_{l'}$ has changed by at least $\frac{\tau_0}{2}$ along the prefix. On each traversed edge $x,x'$ we have $\pi(x)K(x,x')\ge c w_n^3 e^{-24h}F(y)^2$ by \eqref{eq:retained}. Cauchy--Schwarz along the prefix bounds $F(y)^2\tau_0^2$ by
+\[
+ C w_n^{-3} r e^{24h}\sum_{x,x'\ \mathrm{along\ the\ prefix}}
+           \pi(x)K(x,x')|v_{l'}(x)-v_{l'}(x')|^2 .
+\]
+At each position use the column bound and sum over all $l'$ to cover every possible choice at the starting point. Equation \eqref{eq:smoothed} gives a total cost $O(\frac{w_n^{-3}r^2e^{24h}}{m\tau_0^2})$.
+\end{enumerate}
+The sum of the three bounds is $o(H^{-10})$ by $r\le H$ and \eqref{eq:counts}. Hence, except for $y\in E$ of total $\pi$-mass $O(H^{-10})$, at least half the ball of weighted radius $\frac{r}{2}$ at $y$ consists of good vertices of value at least $e^{-12h}F(y)$. Each good retained neighbor $x$ of such $y$ belongs to $E$, since $F(x)\le \frac{2F(y)}{w_n}\le e^{8h}F(y)$ eventually and $V^{(n)}(\frac{r}{2})\ge2M'$. Every retained edge has length at most $\frac{r_0}{4}\le \frac{r}{4}$, so points within $\frac{r}{2}$ of $y$ lie within $r$ of $x$. Edges incident to the exceptional $y$ with good neighbors cost $O(w_n^{-3}H^{-10})$ by the degree bound $\frac{1}{w_n}$ and \eqref{eq:retained}. Edges with a bad endpoint $x$ cost $O(w_n^{-3}H^{-980})$ by \eqref{eq:goodmass} and $w_n F(y)\le DF(x)$. This proves \eqref{eq:boundary}.
+
+\subsection{Propagation of the inner product bound}
+
+Define a vector $u$, zero off $E$, by
+\[
+              u(x)=\sum_{|l'-d(x)|\le2}\lambda^{l'}v_{l'}(x)
+                  \quad(x\in E).
+\]
+We have $0\le u\le e^{8h}F$ and
+\begin{equation}\label{eq:lowenergy}
+      \langle F,u\rangle\gtrsim e^{-8h}H^{-2\cdot10^{-5}},\qquad
+                         \cE_{B_n}(u)\le H^{-9}.
+\end{equation}
+For the first estimate, positivity gives $\langle\one_E,K^m\one_E\rangle_\pi\ge\frac{\pi(E)^2}{\|\one\|_{\ell^2(\pi)}^2}$. Except for pair mass $O(H^{-100})$ the indices differ by at most one, and then $\lambda^{l'}\ge e^{-8h}F(x)$. Apply \eqref{eq:pi}.
+
+For the energy estimate, edges crossing the boundary cost $O(w_n^{-3}e^{16h}H^{-10})$ by \eqref{eq:boundary}. On edges $x,y$ in $E$ the indices differ by at most one by \eqref{eq:retained}. For common summation indices, $\lambda^{2l'}\le e^{16h}F(x)F(y)$. By \eqref{eq:retained} and \eqref{eq:smoothed}, squaring the differences and summing costs $O(\frac{e^{16h}}{m})$, since there are at most five summands per endpoint. An index present at $x$ but absent at $y$ satisfies $|l'-d(x)|=2$. Then every point of $E_{l'}$ has a value differing from $F(x)$ by a factor at least $\lambda$. Since $v_{l'}^2\le v_{l'}$, these terms cost at most
+\[
+ C e^{16h}\sum_{x\in E}\pi(x)\sum_{|l'-d(x)|\ge2} v_{l'}(x)
+                   \lesssim e^{16h} H^{-100}
+\]
+by \eqref{eq:nodrop} and reversal. The opposite direction has the same bound. This proves \eqref{eq:lowenergy}.
+
+Let $Ue_x$ be the corresponding $u$ constructed with root $x$. This operator is invariant, since the choices of paths and indices in the proof of \eqref{eq:boundary} do not enter its definition. Entrywise $0\le U\le e^{8h}A$, so $U$ is bounded. The diagonal identity of Lemma~\ref{lem:energy} holds with $U$ or $U^*$ in place of $Q^k$. In fact $A$ is a finite positive linear combination of powers of $Q$, so for fixed $n,H$ the same estimate of the diagonal difference tends to zero.
+
+Moving the last factor around the diagonal yields
+\begin{align*}
+ \tfrac12\sum_y B_n(o,y)\|U^*(e_o-e_y)\|_2^2
+     &=((I-B_n)UU^*)(o,o)=(U^*(I-B_n)U)(o,o)=\cE_{B_n}(u),\\
+ \langle U^*e_o,Ae_o\rangle&=\langle u,F\rangle .
+\end{align*}
+On each retained edge the row difference has norm at most $\sqrt{2\cE_{B_n}(u)}$ times its length. Thus for $\dist_n(o,y)\le6\lfloor H\rfloor$, summing along a shortest path gives
+$\|U^*e_o-U^*e_y\|_2\lesssim H\sqrt{\cE_{B_n}(u)}\le C H^{-\frac{7}{2}}$.
+The symmetry of $A$ gives $U^* e_y\le e^{8h}A e_y$. Consequently
+\[
+ \phi(o,y)\ge e^{-8h}\langle F,U^* e_y\rangle
+       \gtrsim e^{-16h}H^{-2\cdot10^{-5}}\ge H^{-1}.
+\]
+This proves \eqref{eq:next}, and hence Lemma~\ref{lem:drop}.

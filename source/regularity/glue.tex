@@ -1,0 +1,70 @@
+\section{An interior energy estimate}\label{sec:energy}
+
+Throughout Sections~\ref{sec:energy}--\ref{sec:holder} use \eqref{eq:powers} with the adjustment in Lemma~\ref{lem:finite} when needed. By convexity of the edge energy, a superharmonic function minimizes against increases supported on a finite subset of the superharmonic region. A subharmonic function minimizes against decreases. These comparisons use only the edges incident to the changes, also for functions with infinite global energy. Indeed the first variation in a supported direction is $p$ times the sum of that direction times the superharmonicity operator at its vertices. The minimum of two superharmonic functions is superharmonic, as is seen by testing the function attaining the smaller value at the given vertex. The maximum rule holds for subharmonic functions.
+
+\begin{lemma}\label{lem:cacc}
+If $v$ is nonnegative on $B(x,t)$ and subharmonic there, then for $0\le s<t$,
+\begin{equation}\label{eq:caccioppoli}
+ \cE_p(v;B(x,s))\le
+ \frac{C}{\Psi(t-s)}\sum_{B(x,t)} v^p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $B_s=B(x,s)$ and $\delta=t-s$. For bounded $\delta$ this follows directly by the degree and weight bounds. For large $\delta$ we construct $h$ equal to zero on $B_s$ and equal to $v$ well before leaving $B_t$. The construction will charge the differences of $h$ to the differences of $v$ in the intervening region and the last term in \eqref{eq:caccioppoli}.
+
+Put $\eta=\frac{1}{10000\lambda}$ and assume $\delta\ge \frac{100}{\eta}$. Define
+\[
+ \rho(y)=\max\left\{1,\eta\min\{\delta,(s+3\delta/4-d(x,y))_+\}\right\}.
+\]
+It is $\eta$-Lipschitz. From the finite set where $\rho>1$ choose greedily in decreasing order of $\rho$ a maximal family of disjoint balls $B(x_i,\frac{\rho_i}{5})$, $\rho_i=\rho(x_i)$. Then $B_i=B(x_i,\rho_i)$ cover that set. Each omitted center is within $\frac{2\rho_i}{5}$ of a selected center of no smaller radius. Take cutoffs $\phi_i$ as in \eqref{eq:Cap}. At \emph{each} point where $\rho=1$ add its singleton indicator, using $\rho_i=1$, $B_i=B(x_i,1)$ and taking the average at this index to mean just the value at $x_i$.
+
+The balls $20\lambda B_i$ have bounded overlap. In fact when two such balls meet, Lipschitz continuity implies
+\[
+ |\rho_i-\rho_j|\le20\lambda\eta(\rho_i+\rho_j),
+\]
+so the radii are within a factor two. Use the disjoint smaller balls for the non-singleton indices and the degree bound for the singleton indices. By the same argument, for each $i$ only boundedly many $j$ can have supports of $\phi_i,\phi_j$ meeting or at distance at most one. We write $i\sim j$ for this last relation, including $i=j$. For such a pair the centers are at distance at most $2\rho_i+2\rho_j+1\le7\rho_i$.
+
+Let $S=\sum_i\phi_i$ and $\psi_i=\frac{\phi_i}{S}$. The sum lies between one and a fixed constant. On an edge where $\psi_i$ can vary, the difference is bounded by the difference in $\phi_i$ plus a constant times the sum of the absolute differences in $\phi_j$ for $j\sim i$, by subtracting the two quotients. Thus
+\begin{equation}\label{eq:partition}
+ \cE_p(\psi_i)\le C\sum_{j\sim i}\cE_p(\phi_j)
+                \le C\,|B_i|/\Psi(\rho_i)
+\end{equation}
+by comparability of the radii, volumes and scales, also for the singleton indices.
+
+Set $a_i=0$ for $d(x,x_i)\le s+\frac{\delta}{4}$. For all other indices let $a_i$ be the average of $v$ on $B_i$ with the singleton convention. Define $h=\sum_i a_i\psi_i$. All terms affecting $B_s$ have coefficient zero. At distance at least $s+\frac{3\delta}{4}+2\eta\delta+1$ the only term is the singleton term with value $v$. In particular $v\wedge h$ differs from $v$ only strictly inside $B_t$, and equals zero on $B_s$.
+
+We now bound the energy of $h$ on the edges with at least one endpoint where $v\wedge h$ differs from $v$. On such an edge take any index $j$ active at either endpoint, meaning its partition function is positive there. For this edge $\{w,y\}$ the identity $\sum_i\psi_i=1$ gives
+\[
+ h(w)-h(y)=\sum_i(a_i-a_j)(\psi_i(w)-\psi_i(y)).
+\]
+Only boundedly many active $i$ occur. Pairs of indices both assigned zero can be dropped. For every remaining pair, both $20\lambda B_i$ and $20\lambda B_j$ lie in $B_t\setminus B_s$. Indeed one center is beyond $s+\frac{\delta}{4}$, they are within $7\eta\delta$ of one another, and the outermost active center is at distance at most $s+\frac{3\delta}{4}+4\eta\delta+3$. The choice of $\eta$ leaves room for the enlargements.
+
+If both coefficients are averages, compare with the mean on $B(x_i,10\rho_i)$, which contains both balls. Jensen's inequality, volume comparison and \eqref{eq:PI} give
+\[
+ |a_i-a_j|^p\le
+ \frac{C\Psi(\rho_i)}{|B_i|}
+               \cE_p(v;20\lambda B_i).
+\]
+Here the size of a singleton is comparable to $|B_i|$ whenever it is used. If one coefficient is assigned zero and the other is an average, both centers are within $7\eta\delta$ of the threshold $s+\frac{\delta}{4}$. Hence $\rho_i\asymp\delta$ with constants depending on $\lambda$, and
+\[
+             |a_i-a_j|^p\le\frac{C}{|B_i|}
+                                      \sum_{20\lambda B_i} v^p .
+\]
+In the sum over edges we can charge each of these bounds to $\cE_p(\psi_i)$, summing over at most a bounded number of $j$ for each $i$. By \eqref{eq:partition} and bounded overlap, the sum of the $p$-energies of $h$ on the indicated edges is at most
+\[
+ C\cE_p(v;B_t\setminus B_s)+
+                    \frac{C}{\Psi(\delta)}\sum_{B_t}v^p.
+\]
+
+Put $F(s)=\cE_p(v;B_s)$. On the interior edges of $B_s$ the competitor $v\wedge h$ has zero difference. On each other changed edge its absolute difference is bounded by the larger of the absolute differences of $v$ and $h$. Comparing $v$ with this downward perturbation gives
+\[
+ F(s)\le C(F(t)-F(s))+
+                 \frac{C}{\Psi(t-s)}\sum_{B_t}v^p .
+\]
+Consequently $F(s)\le \xi F(t)+C\Psi(t-s)^{-1}\sum_{B_t}v^p$ with a fixed $\xi<1$, valid also at small gaps. Apply this inequality to consecutive radii $s_i=t-\delta q^i$ with $\xi^{\frac{1}{\beta_+}}<q<1$. The error sum is bounded by
+\[
+ \frac{C(1-q)^{-\beta_+}}{\Psi(\delta)}
+       \sum_{i\ge0}(\xi q^{-\beta_+})^i \sum_{B_t}v^p
+\]
+by \eqref{eq:powers} and the extension below one. The remaining energy term tends to zero since $F(t)<\infty$. This proves \eqref{eq:caccioppoli}.
+\end{proof}

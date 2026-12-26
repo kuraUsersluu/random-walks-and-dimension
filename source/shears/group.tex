@@ -1,0 +1,39 @@
+\section{Four generators acting on the cycles}\label{sec:group}
+
+For a power of two $d$ put $F_d=\mathbb F_{2^d}$ inside one algebraic closure of $\mathbb F_2$. Then $F_d\subseteq F_{d'}$ when $d\le d'$ are powers of two. For $z,b\in F_d$ use the linear transformation of column vectors
+\begin{equation}\label{eq:shear}
+    S_z(b)v=v+b\det(w,v)w,\qquad w=(1,z)^{\mathsf T}.
+\end{equation}
+The added map has square zero. In particular
+\[
+             S_z(b)S_z(b')=S_z(b+b'),\qquad S_z(b)^2=I .
+\]
+For each $i\ge i_0$ and each power of two $1\le d\le d_i$, choose a direction parameter $z_{i,d}\in F_d$ and $i^4$ coefficients $b_{i,d,v}\in F_d$, $0\le v<i^4$. We specify them in Section~\ref{sec:choice}. The same choices are used wherever the pair $(i,d)$ occurs.
+
+\subsection{The group}
+
+Use a single cursor on $\Z$. For each selected $s$ take a cycle
+\[
+                        C_s=\Z/(32r_s)\Z
+\]
+and attach to each site a copy of the group of invertible affine maps of $F_{D_s^{(s)}}^2$. Work in the semidirect product of the Cartesian product of these finite groups by $\Z$, acting by translation of the sites in every cycle. More explicitly, if $g=(g_{s,x})$ and $h=(h_{s,x})$ are arrays of affine maps, the product of $(g,y)$ and $(h,y')$ has cursor $y+y'$ and array
+\[
+                     (g_{s,x}\circ h_{s,x-y})_{s,x}.
+\]
+All site indices in this formula are reduced modulo the corresponding cycle length.
+
+Let $G$ be the subgroup with the following four generators, described by right multiplication at cursor $y$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Shift the cursor by $1$ or $-1$, leaving the maps unchanged.
+\item At the site $x=y$ of every cycle compose on the right with translation by $(1,0)^{\mathsf T}$.
+\item For every $s$, $i_0\le i\le s$ and $0\le v<i^4$, at the site
+\begin{equation}\label{eq:site}
+             x=y-r_i-v\quad\text{in } C_s
+\end{equation}
+compose on the right with $S_{z_{i,d}}(b_{i,d,v})$ for $d=D_i^{(s)}$.
+\end{enumerate}
+The prescribed sites on each cycle in the last move are distinct. The two switches are involutions, with the last one nontrivial by the choices below. Together with the opposite shifts they give a symmetric generating set of size four. Already the shifts and the translation switch give exponential growth. During a sweep along $l$ consecutive sites, choose any subset at which to translate. A cycle longer than $l$ distinguishes all $2^l$ products.
+
+\subsection{The effect of a short word on a single site}
+
+Fix $s,x$ and follow the products of the linear parts of the current affine maps at $x$. Write $M$ for the current linear part. A translation switch at $x$ adds $M(1,0)^{\mathsf T}$ to the translation vector. A linear switch acts only at the offsets~\eqref{eq:site} and updates $M$ by right multiplication. If the cursor does not move far enough to reach offsets above level $i$, all updates during this part of the path have coefficients in $F_{D_i^{(s)}}$. An initial linear part outside this smaller field multiplies all the contributions by a common invertible matrix. Thus their linear independence over $\mathbb F_2$ may be tested with initial matrix $I$.

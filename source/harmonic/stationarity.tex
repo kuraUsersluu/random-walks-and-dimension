@@ -1,0 +1,51 @@
+\section{Reversibility of successive changes of root}\label{sec:stationarity}
+
+It remains to show that the distribution from Lemma~\ref{lem:limit} gives the stationary process of Proposition~\ref{prop:energy}. The choice of $\alpha_x$ used to describe the neighborhood of $x$ was arbitrary. To remove this choice we keep only the orbit of a normalized function under the permutations preserving $Q$ and fixing $o$.
+
+\subsection{The state and its transitions}
+
+Let $K$ be this group of permutations fixing $o$. It is compact for pointwise convergence. Indeed its restrictions to the finite sets $B_j(o)$ are permutations. A diagonal subsequence has consistent limiting permutations on all these sets, and the resulting bijection preserves every entry of $Q$. For a nonnegative function $h$ with $h(o)=1$ write $[h]$ for its orbit. The orbit space is a separable complete metric space. To see this, use on functions the complete $K$-invariant metric
+\[
+    d(h,g)=\sum_{j\ge1}2^{-j}\min\{1,\max_{y\in B_j(o)}|h(y)-g(y)|\},
+\]
+and on orbits take the minimum distance over representatives. Compactness makes this a metric. Given a Cauchy sequence of orbits, choose a subsequence with summable successive distances and representatives realizing those distances successively. These representatives converge, which proves completeness. Separability follows from that of the product space. The positive harmonic functions form a Borel set in this orbit space. Positivity can be tested on the finite sets $B_j(o)$, and the equations for $Qh=h$ can be tested by letting the finite sums for $Q-R_s$ converge to $h$ uniformly on each such set.
+
+For $h(y)>0$ put
+\[
+                   T_y h(v)=h(\alpha_y v)/h(y).
+\]
+When $h$ is positive harmonic, the transition from $[h]$ chooses
+\begin{equation}\label{eq:step}
+            \big([T_y h],h(y)\big)
+                 \quad\text{with probability } Q(o,y)h(y).
+\end{equation}
+The second entry is the mark. Replacing $h$ by a $K$-translate permutes the choices of $y$ and preserves the corresponding new orbits and marks. This follows because two maps carrying $o$ to the same vertex differ on the right by an element of $K$. The transition is measurable. For bounded continuous tests, restrict $y$ first to a finite $B_j(o)$. The resulting sums are invariant continuous functions of the positive representative and hence continuous on the corresponding orbits. Then take the pointwise limit in $j$. This defines a Markov transition with a mark as in Section~\ref{sec:ratios}.
+
+\subsection{Reversal of the edge measure}
+
+Let $h_x(v)=\frac{F(\alpha_x v)}{F_x}$ for $F_x>0$, and let $\Psi$ be bounded continuous on the product of two orbit spaces and $(0,\infty)$. Consider
+\begin{equation}\label{eq:edge}
+ \frac1A\sum_{x,z:F_xF_z>0} Q(x,z)F_x F_z
+                         \Psi([h_x],[h_z],F_z/F_x).
+\end{equation}
+Interchanging $x,z$ preserves the weights and inverts the mark. With $z=\alpha_x y$ we have $[h_z]=[T_y h_x]$. Thus \eqref{eq:edge} equals
+\[
+       \EE\sum_{y:h_x(y)>0} Q(o,y)h_x(y)
+                           \Psi([h_x],[T_y h_x],h_x(y)),
+\]
+where $x$ has law $\frac{F_x^2}{A}$.
+
+For fixed $y$, convergence of the expectation follows from Lemma~\ref{lem:limit} and uniform integrability by the second moment bound \eqref{eq:count}. The limiting function is positive, so the change of root is continuous there. To pass to the sum over all $y$, discard the terms with $Q(o,y)<s$ in the original expression. Their absolute contribution is at most
+\[
+                    \|\Psi\|_\infty\,\langle F,R_s F\rangle/A .
+\]
+Its upper limit tends to zero by \eqref{eq:tailcriterion} and \eqref{eq:approx}. On the limiting side $QH=H$ gives total weight one. We conclude that \eqref{eq:edge} tends to
+\[
+      \EE\sum_y Q(o,y)H(y)
+                           \Psi([H],[T_y H],H(y)).
+\]
+Consequently the joint law of the initial state, next state and mark in \eqref{eq:step}, started at $[H]$, is invariant under interchanging the states and inverting the mark. In particular the initial law is stationary.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:tilt}]
+Given $H$, start $X$ at $o$ with kernel $P^H$ in \eqref{eq:doob}. At time $i$ record the orbit of the function $\frac{H(\alpha_{X_i}\,\cdot)}{H(X_i)}$. By invariance of $Q$, the next recorded state and the ratio $\frac{H(X_{i+1})}{H(X_i)}$ have precisely transition \eqref{eq:step}. This conditional law depends only on the recorded state. The resulting marked chain is stationary and satisfies \eqref{eq:reversal}, as just proved. Lemma~\ref{lem:second} supplies \eqref{eq:harmonic}. Proposition~\ref{prop:energy} now gives $\sum_y Q(o,y)=1$, contradicting the assumption of Theorem~\ref{thm:tilt}. This proves \eqref{eq:tilt}.
+\end{proof}

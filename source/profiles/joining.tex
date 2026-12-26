@@ -1,0 +1,86 @@
+\section{Paths in the second construction}\label{sec:joining}
+\subsection{The initial scales}
+For $x\ne y$ write $r=d(x,y)$, let $A\ge3$ and put $\rho=\frac{r}{A}$. We work in open balls of radius $\rho$, so the lower bound will also hold for the prescribed closed balls. We seek modulus at least $c\Phi(A)r^\zeta$ on paths of length $O(r)$. The argument gives both vertex and edge modulus, by using the respective densities. The series \eqref{eq:series} and monotonicity give $\Phi(A)\lesssim A^{-S_*}$. A single geodesic has normalized modulus at least $c r^{-s}$, enough for bounded $\rho$ since $S_*=\zeta+\frac{\beta s}{d_0}>s$.
+
+Choose the integer $B\ge2$ in the attachment rule with $\frac{sB}{B-1}\le S_*$. Intrinsic and full distances within each piece are uniformly comparable. Indeed for two bridge labels at one attachment with highest differing digit $i$, the distance in either piece lies between $\frac{b^i}{4}$ and $C b^i$. The upper bound follows from the tile estimate. To change digit $i$ one must visit $S_i$, which both column zero and the core column $b^m$ miss by at least $\frac{b^i}{4}$. Replace excursions through other attached graphs by core walks, then excursions through the core by walks between the corresponding bridge endpoints. This gives the stated comparison.
+
+Move a centre to the core if it belongs to an attached graph of diameter less than $\frac{\rho}{4}-1$, using any of its bridges. This costs less than $\frac{\rho}{4}$. Aim at endpoint balls of radius $\frac{\rho}{2}$ about the resulting centres, which are at distance at most $2r$. For two core centres, connect them by a core walk of length $O(r)$ and replace its first $h$ digits everywhere by the same allowed suffix with $b^h\asymp\rho$ and $10b^h<\frac{\rho}{4}$. All retained moves are legal. The $\gtrsim\rho^s$ choices give disjoint paths and normalized modulus at least $c A^{-s}$. If the centres are in distinct remaining finite graphs $i<j$, the spacing gives
+\[
+ \rho\lesssim b^{N_i},\qquad r\gtrsim b^{B N_i},\qquad r\lesssim A^{B/(B-1)}.
+\]
+Indeed the column function shifted by $b^{m_i}$ on graph $i$ and unchanged in the core is $1$-Lipschitz. A geodesic in the original graph therefore has normalized modulus at least $c A^{-S_*}$.
+
+There remains a walk within one finite graph of length at most $C_1 r$, or a walk from a finite centre to the first bridge and then a core walk to the other centre. In the latter case follow a shortest path up to its first bridge, then use the distance comparison to finish inside the core. Thus both parts have length at most $C_1 r$ for fixed $C_1\ge2$. On the finite side choose $n$ to be the minimum of $N$ and the first positive integer with $b^n>4(C_1 r+1)$. Choose $h<n$ maximal with $100 b^h<\rho$. Since $\rho\lesssim b^N$, for sufficiently large $\rho$ we have
+\[
+ b^h\asymp\rho,\qquad b^n\lesssim r,\qquad
+ n'\ge n,\quad b^{n'}\asymp r,\quad n'-h\le \log_b A+C_{11}.
+\]
+Take $n'=\max(n,\lceil\log_b r\rceil)$. The extra levels $n+1,\ldots,n'$ will be used in the core if the finite graph ends below the scale of the walk. Set $u=\min(n,k)$. When $h<k$ we have $h\le u-1$ and can slide a block up to level $u$.
+
+Call a crossing between $x_0-1$ and $x_0$ with $b^n\mid x_0$, or a switch of level $j>n$, a high move. If $n=N$ there are none. Otherwise all high moves use a common column $x_0$. At a switch of level $j>n$, the largest power of $b$ dividing $x_0$ is $b^{j-1}$. Thus the two kinds of high moves, if both occur, test exactly the same digits. The digits above $n$ within that test stay fixed throughout the walk, since the only possible switch above $n$ occurs outside its tested range. In the bridge case the finite walk ends at column zero and stays inside the first $n$-cell, without any high move. We choose a common target at level $d$ by the following rule.
+
+\begin{itemize}
+\item For $n<k$, choose $d$ from $n+1,n+2$ avoiding the level of the single possible high switch. In the absence of a colour demand take $F_d$, except that if $d$ has the mark of a switching level $j>d$ with $j\le k$, use $G_d=F_{j+1}$. As in Section~6 the status of this mark and the chosen value are constant along the walk. At $d=k+1$ use the virtual primary value. A move demanding colour $c$ tests beyond $m$, so the only possible high switch then has level above $m$. All primary values above $n$ in the lower string stay fixed and $F_{n+1}=c$. Use that target in this case. In the bridge case use $F_{n+1}=0$.
+\item For $n\ge k$ choose $c$ passing the test on the fixed digits above $n$ inspected in any high move, or take $c=0$ if none are inspected. In particular use zero at a bridge. Take $d=k+1$ and the virtual target $c$.
+\end{itemize}
+In each case $1\le d-u\le2$.
+
+For the sliding case $h<k$, put $l_i=i-T(d-i)$ for $i\le u$. Use the least $v_0\le u-1$ with $l_{v_0}\ge3$. If none exists then $u\le T(3)+3$, so $\rho\lesssim b^h$ is bounded and we can use the geodesic. Otherwise set $v=\max(h,v_0)$. If $v>h$ then $l_v$ is bounded by the increment bound on $T$. The endpoints in this case will be joined to the lifted paths by individual walks of length $O(b^v)$, with no multiplicity gain needed at this scale.
+
+\subsection{The path pieces and their preserved digits}
+
+We describe the random choices used in the modulus estimate. Draw the initial suffix uniformly as a single string from the allowed set. All subsequent free digits and upper digits are independent of this string and of one another. The two ends of a path always use the same choices.
+
+When $h<k$, take an allowed common suffix below $l_v$ uniformly as in Lemma~\ref{lem:tail} and uniform free digits at the positions $l_v,\ldots,l_u-1$. At a level $i=v,\ldots,u$ keep the old prefix through $i$, insert the return block of length $T(d-i)$ with the specified target at $d$, and use the chosen digits below $l_i$. This is $Z_i$ of Section~\ref{sec:move}. The first replacement $Z_v$ is within $10 b^{v-1}$ of the original vertex. If $v=h$ this lies inside the required endpoint ball by choice of $h$. If $v>h$ attach the individual walks just mentioned.
+
+By Lemma~\ref{lem:slide}, the slide from $i$ to $i+1$ costs at most $20 b^i$ and retains the digits below $l_i$. In particular a previously closed digit at $i$ causes no obstruction. Its switch is reached within its own cell with all lower digits open. All changes in these slides are at indices at most $k$, so there is no additional colour test. The preserved digits at scale $i$ are uniform on at least
+\begin{equation}\label{eq:manypower}
+ c b^{s l_v} Z^{l_i-l_v}\ge c b^{s l_v} Z^{i-v}
+\end{equation}
+possibilities.
+
+If $n<k$, connect the two lifted ends at $u=n$ by following the original walk as in Lemma~\ref{lem:follow}. This preserves every digit below $l_{u-1}$, with length $O(b^u)$ because the original finite walk has length $O(b^n)$. A switch at $u$ is legal because its inserted holding run marks $u$ and its terminal reads the same target on both sides. For a switch at $j>u$ changing $F_u$, the mark $j$ at $u$ forces $G_u=F_{j+1}$ on both sides. Reverse one slide to place $\mathsf R$ at $u-1$ with a return block just below it. The primary value at $u-1$ now agrees on both sides, so one can make the original switch and undo the adjustment. Its temporary moves take place inside $(u-1)$-cells with the required lower digits open. At a move demanding $c$, all original primary values were $c$, the target is $c$, and the prefix retained at $u$ has that same value. The new block before its terminal digit has constant primary value $F_u=c$, and after the terminal digit it has the target value $c$. The move changes no lower control digit, hence lifts directly. In the bridge case use the same procedure to the bridge vertex. Since the initial bridge label had all primary values zero and all raw digits allowed for test zero, its replacement is again a bridge label.
+
+If $n\ge k$ and $h<k$, apply the slides at each required endpoint and then Lemma~\ref{lem:follow} at $u=k$ to the walk inside its $k$-tile leading to the standard string of value $c$. That walk has length $O(b^k)$ and no upper test. The target is the virtual value $c$. The only possible switch at or above $u$ is at $u$ itself, so the direct lifting argument of that lemma applies. The resulting lower string is the same at both ends, passes all lower tests and has constant primary values $c$. If instead $h\ge k$, start by choosing a uniform constant string of value $c$ from the two families of Section~\ref{sec:variant} and independent uniform digits in $A_i^c$ for $k<i\le h$. For this latter case write $v=h$, $l_v=h$ for use in the counting bounds. The endpoints are changed within their $h$-tiles.
+
+For $n\ge k$ process $i=\max(k,h)+1,\ldots,n$ in increasing order. At the midpoint of the $i$-cell set digit $i$ to an independent uniform choice in $A_i^c$, then return. All strictly lower digits already pass that test. Each trip has length $O(b^i)$ and leaves all lower digits fixed. Travel within the endpoint $n$-cells, crossing at $x_0$ when needed. If the higher digits differ, make the net high switch there. When both endpoints lie to the left of $x_0$ and a high switch is needed, go across, switch and come back. All high moves pass test $c$. The joining part has length $O(b^n)$ and preserves the first $n$ digits. In the bridge case go to column zero with the prepared string and cross there. The digits above $n$ pass test zero because they are the original higher digits at the bridge.
+
+\subsection{Continuing into the core}
+
+Let $y'$ be the old bridge endpoint in the core. The new core endpoint differs from $y'$ only in digits $1,\ldots,n$. Keep those new digits and give each index $n<i\le n'$ a fresh independent uniform digit in $A_i^0$, using a trip of length $O(b^i)$ inside its $i$-cell. In the core take a path from $y'$ to the other centre of length $O(r)$ by the comparison above. Substitute the prepared digits $1,\ldots,n'$ throughout this path, omitting switches there. The starting vertex is exactly the one just reached. This piece preserves the first $n'$ digits. To connect to the other centre, reverse the analogous midpoint trips for indices $n',\ldots,v+1$, thereby restoring the original digits at these indices. When restoring digit $i$, all strictly lower digits still pass test zero. The remaining endpoint at that column agrees above $v$ with the centre. If $v=h$ it is within the permitted ball. Otherwise attach a walk of length $O(b^v)$ by the core tile bound.
+
+The following count verifies the connection across the two constructions. At the new bridge the random lower string, in the case $h<k$, contains the chosen suffix below $l_v$ and every free choice through $l_u-1$. For $v\le i\le u$ these include the digits below $l_i$ in \eqref{eq:manypower}, which are all strictly below $i$. For $i>u$ we have in addition the independent choices at $u+1,\ldots,i-1$ from the upper tests or the core. In the case $h\ge k$ we start with at least $c b^{sh}$ equally likely strings at the first $h$ indices and then use the independent higher choices. Thus every midpoint trip at index $i>v$ on either side preserves a uniform string with at least $c b^{s l_v}Z^{i-v}$ possible values, absorbing one factor $Z$ into the constant. This holds also for the reverse core trips. The middle pieces at $u,n$ or $n'$ use the same estimate at the corresponding scale, with $l_{u-1}$ in place of $l_u$ when following a walk. In that case \eqref{eq:manypower} at $u-1$ loses at most one factor $Z$ from the stated lower bound.
+
+\subsection{Averaging}
+
+All pieces together have length $O(r)$ by geometric summation and stay in a fixed enlargement. For fixed $A$ and large enough $\rho$, in the sliding case we have $v=h$ and $l_v\ge h-O_A(1)$. The initially chosen suffix below $l_v$ then stays fixed throughout. The other case preserves all $h$ initial digits. Taking one path for each such choice gives $\gtrsim_A \rho^s$ vertex-disjoint paths. In particular, to test a cutoff at inner radius $R$ and outer radius $KR$, take centre distance $r=\lceil(K+2)R\rceil$ and $\rho=R$ with $A=\frac{r}{R}\le K+3$. Such a second centre exists in the stated range by the diameter bound. For bounded $R$ use a geodesic. Summing H\"older's inequality along the paths gives the capacity lower bound $c_K R^\zeta$.
+
+Let $\eta$ be an admissible edge or vertex density. Erase loops separately in each piece. For a fixed string preserved throughout a piece of length $O(b^i)$, H\"older's inequality bounds its $\eta$-length by $C b^{i(1-\frac{1}{p})}$ times the $\ell^p$ norm on the edges or vertices having that string. For edges both endpoints must have the string. The sets for different choices are disjoint. Averaging over the preserved choices and using H\"older once more therefore gives
+\[
+ \EE\,\ell_\eta(\text{piece})\le
+ C b^{i(1-1/p)} b^{-s l_v/p} Z^{-(i-v)/p}\|\eta\|_p .
+\]
+The individual attachments for $v>h$ obey the same bound at $i=v$ because $l_v$ is bounded in that case. At each scale there are boundedly many pieces. The concatenation has length in density at least one since its loop erasure belongs to the desired family. Consequently
+\[
+ 1\le C\left(\frac{b^{v(p-1)}}{b^{s l_v}}\right)^{1/p}
+       \sum_{a\ge0}\left(\frac{b^{p-1}}{Z}\right)^{a/p}\|\eta\|_p .
+\]
+The sum converges. In the sliding case with $l_v=v-T(d-v)$ we obtain
+\[
+ \|\eta\|_p^p\gtrsim b^{v\zeta-sT(d-v)}.
+\]
+As $n'\ge n\ge u$, $d\le n'+2$ and $v\ge h$, the integer $a=n'+2-v$ satisfies $d-v\le a\le C_{11}+2+\log_b A$. By monotonicity of $T$ and \eqref{eq:targetpower}, choosing $C_{10}\ge C_{11}+2$ gives
+\[
+ b^{v\zeta-sT(d-v)}
+ \gtrsim r^\zeta b^{-a\zeta-sT(a)}
+ \gtrsim r^\zeta\Phi(A).
+\]
+Without sliding we get $b^{h\zeta}\asymp \rho^\zeta$, which also suffices. This proves the claimed profile on the finite graphs and on the infinite graph.
+\subsection{Profiles with a strict power margin}
+
+If $\Phi(A)\lesssim A^{-S_*-\epsilon}$, take
+\[
+ T(a)=J_0+\left\lfloor(\beta/d_0+\epsilon')a\right\rfloor,\qquad
+ 0<\epsilon'<\min\{\beta/(2d_0),\epsilon/s\}.
+\]
+For large $J_0$ these lengths meet the increment bounds of \eqref{eq:growth}, \eqref{eq:smallseries} and \eqref{eq:targetpower}. The kernels $K_1,K_2,H_0$ above then have exponential moments by their displayed geometric sums. For some $\lambda>1$ we still have $\sum_n\lambda^n(K_1+K_2*H_0)_n<1$ by continuity at one. Hence $e_k\lesssim\lambda^{-k}$. We may take $L=\lfloor c k\rfloor$ with $0<c<1$ sufficiently small that $M_+^L e_k\le1$ for all large $k$. The bound $c_K\Lambda^{\lfloor\tau L\rfloor}$ now gives the loss $R_j^\delta$ for H\"older cutoffs. This proves Theorem~\ref{thm:alternative}.

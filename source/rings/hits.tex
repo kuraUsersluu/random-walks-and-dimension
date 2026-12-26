@@ -1,0 +1,29 @@
+\section{First hits of the opposite boundary}\label{sec:hit}
+
+In a connected annulus with left and right boundaries $S_i,S_{i + 1}$, use only the edges of this annulus and normalize the transition probabilities there. Let $H_{LR}$ be the matrix whose row at $x \in S_i$ is the law of the first hit of $S_{i + 1}$ from $x$. Define $H_{RL}$ in the other direction. In this section we write measures as row vectors, extend them by zero to the annulus and use $\ip{a}{b}_i=aL_i^\dagger b^{\mathsf T}$.
+
+\begin{proposition}\label{prop:hit}
+    The spectral radius of $H_{LR}H_{RL}$ on the space of measures of mass zero on $S_i$ is $\rho_i^2$, with value zero for the zero space. In particular, if
+    \begin{equation}\label{eq:overlap}
+        \inf_{x,x' \in S_i} \sum_{y \in S_{i + 1}} \min\{H_{LR}(x,y), H_{LR}(x',y)\} \geq \varepsilon > 0,
+    \end{equation}
+    then $\rho_i \leq \sqrt{1 - \varepsilon}$. The same conclusion holds for the reverse direction.
+\end{proposition}
+
+\begin{proof}
+    For $a \in U_i$ and $b \in W_i$, the potential $L_i^\dagger b^{\mathsf T}$ is harmonic off $S_{i + 1}$. Stopping at the first hit of this set gives
+    \[
+        \ip{a - aH_{LR}}{b}_i = 0.
+    \]
+    Since $aH_{LR} \in W_i$, it is the orthogonal projection of $a$ onto $W_i$. Reversing the roles of the boundaries shows that the round trip acts as
+    \[
+        P_{U_i} P_{W_i}|_{U_i} = (P_{W_i}|_{U_i})^* P_{W_i}|_{U_i}.
+    \]
+    The norm of $P_{W_i}|_{U_i}$ is $\rho_i$ by \eqref{eq:angle}. This proves the spectral formula.
+
+    By \eqref{eq:overlap} the $\ell^1$ distance between any two rows of $H_{LR}$ is at most $2(1 - \varepsilon)$. For $a \ne 0$ of mass zero, divide its positive and negative parts by $\frac{\norm{a}_{\ell^1}}{2}$. The images of the resulting probability measures are convex combinations of the rows. Hence $\norm{aH_{LR}}_{\ell^1} \leq (1 - \varepsilon)\norm{a}_{\ell^1}$. The reverse kernel is an $\ell^1$ contraction. The same argument applies when \eqref{eq:overlap} holds in the reverse direction.
+\end{proof}
+
+The angle bound and the size of $d_j$ describe different features of the walk. For example, suppose every path across each annulus passes through a common vertex of that annulus. Then $\rho_i = 0$, since all the rows of $H_{LR}$ agree. At one two-point interface, use conductances $(1,\varepsilon)$ from the center on the left and $(\varepsilon,1)$ to the center on the right. The resistance between the centers is $\frac{1 + \varepsilon}{2\varepsilon}$. Shorting the interface reduces it to $\frac{2}{1 + \varepsilon}$. Thus $d_j$ can be arbitrarily large even when all the angles are right angles.
+
+Conversely, take two identical rays from a common root with unit conductances on the rays. Connect the vertices at level $i$ by an edge of conductance $\varepsilon_i \downarrow 0$. Take one annulus between each pair of consecutive levels and include the cross edge at the inner level. By symmetry $d_j = 0$ for every $j$. The round trip matrices tend to the identity, so $\rho_i \to 1$.

@@ -1,0 +1,61 @@
+\section{The observation and the return probability}\label{sec:result}
+
+Let $X$ start at a vertex $o$ of an infinite connected locally finite graph. Distinct vertices are adjacent precisely when the transition probability between them is positive. We assume symmetry of the transition matrix $P$, so counting measure is reversible. Write $S_i$ for the sphere of graph radius $i$ about $o$, $B_i=\bigcup_{j=0}^i S_j$ and
+\[
+ \sigma_i=\inf\{n\ge0:X_n\in S_i\},\qquad
+ q_P(o)=\PP_o(X_n=o\text{ for some }n\ge1).
+\]
+The observation consists of the entire sequence $(\sigma_i)_{i\ge1}$.
+Equivalently we observe the process $M_n=\max_{k\le n}\dist(o,X_k)$,
+since $\{M_n\ge i\}=\{\sigma_i\le n\}$.
+
+Let $Y$ start at zero on $\Z$ and at each step move right, move left or stay put with probabilities $\frac{1}{8},\frac{1}{8},\frac{3}{4}$, respectively.
+
+\begin{theorem}\label{thm:main}
+Let $W:[1,\infty)\to[1,\infty)$ be nondecreasing with $W(2r)\le C W(r)$ and
+\[
+ \int_1^\infty\frac{dr}{rW(r)}<\infty .
+\]
+Given $\frac{3}{4}<q<1$, there is one infinite connected locally finite one-ended graph with $|B_R|\asymp R^2W(R)$ and a family of symmetric transition matrices supported on exactly this graph such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P(x,x)\ge\frac{1}{2}$ and for every member of the family
+\[
+ (\sigma_i)_{i\ge1}\ \stackrel{\mathrm{law}}{=}\
+ \big(\inf\{n\ge0:|Y_n|=i\}\big)_{i\ge1}.
+\]
+\item For $x\in S_i$ all the entries $P(x,y)$ with $y\in S_i$ and both sums $P(x,S_{i-1})$, $P(x,S_{i+1})$ are the same throughout the family. Here $S_{-1}=\varnothing$.
+\item The set of values of $q_P(o)$ contains $[q,1]$.
+\end{enumerate}
+\end{theorem}
+
+Thus one can take volume exponent two, for example with $W(r)=\log^2(er)$, or any prescribed exponent $d>2$ by taking $W(r)=r^{d-2}$. The individual ball sizes agree at every radius, including radii smaller than the scale at which the volume asymptotic becomes informative. The first observation fixes $P(o,o)=\frac{3}{4}$. A return at time two after leaving at time one has probability $\sum_{y\ne o}P(o,y)^2>0$. Hence taking the union over the graphs in Theorem~\ref{thm:main} gives exactly $(\frac{3}{4},1]$ for each such $W$. On a fixed graph the sum of squares is at least $\frac{1}{16|S_1|}$.
+
+The integrability hypothesis gives the sharp volume threshold for this conclusion. For clarity we record the network facts used in the proof. For symmetric jump rates $c(x,y)$ on distinct vertices, let
+\[
+ \cE_c(u)=\sum_{\{x,y\}}c(x,y)(u(x)-u(y))^2,\qquad
+ \operatorname{cap}_c(o)=\inf_{u(o)=1}\cE_c(u),
+\]
+where $u$ has finite support and each edge is counted once. If $P(x,y)=\frac{c(x,y)}{b}$ off the diagonal for some constant $b$, then
+\begin{equation}\label{eq:capacity}
+ \operatorname{cap}_c(o)=b(1-q_P(o)).
+\end{equation}
+Indeed the minimizer with $u=0$ off a finite ball is the probability of hitting $o$ before exiting, with boundary value one at $o$. It is harmonic elsewhere in the ball, so summing by parts gives its energy as $b$ times the probability of exiting before a positive-time return. Exhaustion gives \eqref{eq:capacity} since exit from each finite ball occurs almost surely. Also, any unit flow $\theta$ from $o$ to infinity satisfies
+\[
+ 1\le \operatorname{cap}_c(o)\sum_e\frac{\theta(e)^2}{c(e)}
+\]
+when its energy is finite. This follows by summing $\theta(e)\nabla u(e)$ over oriented edges, one orientation per edge, and applying Cauchy--Schwarz.
+
+\begin{proposition}\label{prop:threshold}
+If $|B_R|\lesssim R^2W(R)$ and the integral in Theorem~\ref{thm:main} diverges, then every symmetric walk on the graph is recurrent.
+\end{proposition}
+\begin{proof}
+Take $c=P$ off the diagonal and put $H_i=c(S_i,S_{i+1})$. A radial function decreasing from one at $o$ to zero at distance $N$ with successive drops proportional to $\frac{1}{H_i}$ has energy $\frac{1}{\sum_{i<N} H_i^{-1}}$. On a dyadic block
+\[
+ \sum_{i=R}^{2R-1}\frac1{H_i}
+ \ge\frac{R^2}{\sum_{i=R}^{2R-1}H_i}
+ \ge \frac{R^2}{|B_{2R}|}\gtrsim\frac1{W(R)} .
+\]
+The dyadic sum diverges by monotonicity of $W$, and \eqref{eq:capacity} applies.
+\end{proof}
+
+The construction uses two groups of vertices in each sphere. The conductances into and out of each group prescribe a law for the time spent there. We realize that law with unit vertex masses in Section~\ref{sec:realization}. We can then choose the conductances \emph{between} consecutive groups subject to fixed row and column sums. Section~\ref{sec:routing} uses this freedom to vary the return probability.

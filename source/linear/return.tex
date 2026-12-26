@@ -1,0 +1,57 @@
+\section{Passing from a quotient to the group}\label{sec:return}
+
+\subsection{Locating the entropy increase}
+
+Assume first that $H,N$ are as in \textup{(ii)} of Theorem~\ref{thm:linear}. Let $\tau$ be the first positive return time of the $\mu$-walk to $H$. The distribution of $X_\tau$ is symmetric by reversing the path and inverting its steps. It generates $H$, since every word ending in $H$ splits into successive returns. The coset chain is finite and irreducible, so $\tau$ has an exponential tail. For the increments $g_i$,
+\[
+ \EE|X_\tau|^2
+      \le\Big(\sum_{i\ge1} i^{-2}\Big)
+               \sum_{i\ge1} i^2\,\PP(\tau\ge i)\EE|g_1|^2<\infty.
+\]
+The event $\{\tau\ge i\}$ is independent of $g_i$. This moment is also finite in a word metric of $H$, since rewriting a word by following the finite coset representatives gives at most one letter from a fixed finite generating set of $H$ per letter of the original word. The induced law is non-Liouville. A bounded harmonic function restricts to a harmonic function for this law by stopping at $\tau$, and its value at every point of $G$ is the expectation of its value upon first hitting $H$.
+
+Non-Liouville implies positive asymptotic entropy. For clarity, if $H(X_n)=o(n)$ for a symmetric generating law, the entropy differences tend to zero along a subsequence. Each $H(X_{n+1})-H(X_n)$ is the mutual information of $g_1$ and $X_{n+1}$. It is the average over $s$ of the relative entropy of $\delta_s*\mu^{*n}$ with respect to $\mu^{*(n+1)}$. Each such relative entropy dominates the squared $\ell^2$ distance of the square roots by $\log t\le t-1$. Thus the probabilities have total variation distance tending to zero on the subsequence for each $s\in\supp\mu$. Testing their left translates by $y$ against a bounded harmonic function gives $f(ys)=f(y)$. Apply this argument to the induced law on $H$.
+
+Put $D=H/N$ and let $N_1=N$, $N_{i+1}=[N,N_i]$. Each $N_i/N_{i+1}$ is abelian and conjugation on it factors through $D$. The entropy rate on $D$ is zero. Indeed $D$ has polynomial growth, so comparison of the position distribution at time $n$ with the probability proportional to $\exp(-c|d|)$ gives an entropy rate at most $c$ times the finite first moment, for every $c>0$. As $N_i$ eventually becomes trivial, some step
+\[
+                         H/N_{i+1}\longrightarrow H/N_i
+\]
+strictly decreases the entropy rate. Proposition~\ref{prop:cubic} therefore provides a quotient of $H$ with an abelian normal subgroup containing at least $c m^3$ commuting cube independent elements represented by words of length $O(m)$ in $G$. In fact one lifts a fixed representative of $b$, and conjugates it by lifts of length at most $Cm$ of the selected elements of $D$. The bound on lift length follows by fixing lifts of the generators of $D$.
+
+\subsection{A bound for all symmetric walks}
+
+For any symmetric generating law $\nu$ on $G$, let
+\[
+            \cE_\nu(v)=\tfrac12\sum_g\nu(g)\|T_gv-v\|_2^2,
+                    \qquad T_gv(y)=v(g^{-1}y).
+\]
+Writing the fixed generators as words in $\supp\nu$ gives
+$\|T_gv-v\|_2\le C_\nu|g|\sqrt{\cE_\nu(v)}$ by telescoping.
+
+We claim that for all large $m$ and any finitely supported unit vector $v$ on $G$,
+\begin{equation}\label{eq:energy}
+        \cE_\nu(v)\le c_\nu/m^2
+              \quad\Longrightarrow\quad
+        \log|\supp v|\gtrsim m^3 .
+\end{equation}
+To prove this, choose $c_\nu$ small enough that all the representatives in $H$ just obtained move $v$ by at most $\frac{1}{2}$ in norm. Let $\pi$ denote the quotient map on $H$ giving the cube independent elements. Choose right coset representatives $t$ for $H$ in $G$ and send $ht$ to $\pi(h)$. This map intertwines left multiplication by $H$ with translation in the quotient. Push $|v|^2$ forward under this map. The square root of the resulting probability moves by at most $\frac{1}{2}$ under each of the cube independent translations. Indeed, its values are the $\ell^2$ norms of $v$ on the fibers, and the reverse triangle inequality contracts the distance. By \paperref{liouville}{lem:cube}, a probability with this property for $l$ commuting cube independent elements has entropy at least $(\frac{l}{2})\log 2$. Its support has size at most $|\supp v|$, proving~\eqref{eq:energy}.
+
+For the F\o lner estimate take $v=\frac{\one_A}{\sqrt{|A|}}$ with $A$ as in the definition at scale $r$. Direct telescoping in $\ell^1$ gives
+\[
+                \|T_gv-v\|_2^2=\frac{|gA\mathbin{\triangle} A|}{|A|}
+                                      \le |g|/r .
+\]
+With $m=\lfloor c r\rfloor$ for sufficiently small fixed $c>0$ the preceding quotient argument gives $\log |A|\gtrsim r^3$.
+
+For the return estimate, \paperref{liouville}{lem:test} gives a unit vector with
+\[
+       \log|\supp v|\lesssim1+R_\nu(n),
+         \qquad \cE_\nu(v)\lesssim(1+R_\nu(n))/n .
+\]
+Apply~\eqref{eq:energy} with $m=\lfloor n^{\frac{1}{5}}\rfloor$. If the energy condition holds, $1+R_\nu(n)\gtrsim m^3$. Otherwise $1+R_\nu(n)\gtrsim \frac{n}{m^2}$. This proves Theorem~\ref{thm:linear} under \textup{(ii)}.
+
+\subsection{Linear groups}
+
+We use the Tits alternative and the triangularization theorem for solvable linear groups in the form recalled in \cite[pp.~1--2 and Section~6]{EF}. A finitely generated linear group over a field either contains a nonabelian free subgroup or has a solvable subgroup of finite index. In the second case a further finite index subgroup can be conjugated to upper triangular form over an extension field. The kernel of the diagonal map is a subgroup of the unitriangular group, hence nilpotent, and the image is abelian. This is case \textup{(ii)}.
+
+If $G$ contains a free subgroup on two generators, its left translations by the two generators and their inverses split $G$ into disjoint four-regular trees. A finite set has at least twice its size in edges going outside, by counting internal edges in a forest. Telescoping back to $S$ shows that $\operatorname{Fol}_G(r)=\infty$ for large $r$. Integrating the edge bound on the superlevel sets of $|v|^2$ for a finite unit vector gives a positive constant lower bound on the sum of $\|T_g |v|^2-|v|^2\|_1$ over the four translations. Each term is at most $2\|T_gv-v\|_2$. The fixed word bound now gives $\cE_\nu(v)\gtrsim_\nu1$, so the return test gives $R_\nu(n)\gtrsim_\nu n$. This completes case \textup{(i)}.

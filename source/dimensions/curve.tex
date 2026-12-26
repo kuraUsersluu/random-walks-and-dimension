@@ -1,0 +1,119 @@
+\section{The stopping curve and the accumulated returns}\label{sec:curve}
+
+For this section write $s=\frac{1}{v}$ for the density bound and let $f=\frac{\one_{\{o\}}}{m(o)}$. We first show why all stopping means can be finite even when the expected number of returns is infinite.
+
+\begin{lemma}\label{lem:cost}
+For every $v>0$ there is a bounded admissible stopping time. Put $u_{s,0}=0$ and
+\[
+ u_{s,k+1}=(f+Pu_{s,k}-s)_+,\qquad u_s=\lim_{k\to\infty}u_{s,k}.
+\]
+Then $u_s$ is nonnegative and finitely supported. With $L=I-P$,
+\begin{equation}\label{eq:obstacle}
+ \sum_x m(x)u_s(x)=T_o(1/s),\qquad
+ Lu_s\ge f-s,\qquad Lu_s=f-s\ \text{on }\{u_s>0\}.
+\end{equation}
+The maximum of $u_s$ is attained at $o$. The density $\eta_s=f-Lu_s$ is nonnegative, integrates to one and is bounded by $s$.
+\end{lemma}
+\begin{proof}
+Choose a uniform time in $\{0,\ldots,n-1\}$ independently of the chain. By reversibility and first hitting $o$, the terminal density at $x$ is at most
+\[
+ \frac{1}{nm(o)}\sum_{k<n}P^k(x,o)
+ \le \frac{1}{nm(o)}\sum_{k<n}P^k(o,o).
+\]
+The last expression tends to zero. Indeed $P$ is a self-adjoint contraction on $\ell^2(m)$. Its fixed functions are constant by the identity
+\[
+ \cE(g):=\ip g{Lg}=\tfrac12\sum_{x,y}m(x)P(x,y)|g(x)-g(y)|^2
+\]
+and irreducibility. The only square-integrable constant is zero. Thus the range of $I-P$ is dense, and the averages $n^{-1}\sum_{k<n}P^k$ tend to zero by telescoping on this range and contraction. Apply this to the indicator of $o$.
+
+The filling rule in \paperref{stopping}{lem:filling} stops as much arriving mass as possible at each time and state, up to the cumulative allowance $s m(x)$. Its density of expected departures before time $k$ is $u_{s,k}$, because the density of all arrivals through time $k$ is $f+Pu_{s,k}$ by reversibility. Every other rule has greater or equal cumulative departure densities by induction. In the limit the filling rule has finite mean by the first paragraph. Its terminal density is $f+Pu_s-u_s=\eta_s$. On the positive set it equals $s$, so this set has mass at most $\frac{1}{s}$ and is finite by $m\ge1$. The fixed point equation gives \eqref{eq:obstacle}. At any positive site other than $o$, $u_s(x)=Pu_s(x)-s$, which excludes a maximum there.
+\end{proof}
+
+\begin{theorem}\label{thm:ray}
+There are unique sequences $v_0=m(o)<v_1<\cdots\uparrow\infty$ and $h_i>0$ with $\sum_i h_i=\infty$ such that
+\begin{equation}\label{eq:hinges}
+ T_o(v)=\sum_{i\ge0}h_i(1-v_i/v)_+.
+\end{equation}
+The continuous-time birth-and-death process on $\{0,1,\ldots\}$ with masses $\mu_i=v_i-v_{i-1}$, $v_{-1}=0$, and edge conductances $c_i=\frac{v_i}{h_i}$ from $i$ to $i+1$ is conservative. Its minimum mean times from zero under terminal bounds $\frac{\mu_i}{v}$ are exactly $T_o(v)$. Among conservative reversible rays with positive finite rates and positive masses of infinite sum these means determine the masses and rates uniquely. Also
+\[
+ \sum_{n\ge0}p_n(o,o)=\sum_{i\ge0}1/c_i .
+\]
+\end{theorem}
+
+Here a rate along an edge is its conductance divided by the mass at the departing vertex. The kernel $(1-v_i s)_+$ is the order-two kernel of the Williamson transform, see \cite[Definition~3.2 and Appendix~B]{MN}. The formula for the mean time to reach a level of a birth-and-death process appears in Karlin and McGregor \cite[p.~1131, between (41) and (42)]{KM}. The argument below gives local finiteness of the changes of slope and verifies equality of the optimization problems.
+
+\begin{proof}
+The function $s\mapsto T_o(\frac{1}{s})$ is finite, nonincreasing and convex by mixing rules at time zero. It vanishes precisely for $s\ge\frac{1}{m(o)}$, since otherwise some mass must leave $o$ immediately. On every interval $s\ge s_0>0$ the positive sets of the filling densities are nested inside the finite positive set at $s_0$. On any fixed such set $A$,
+\[
+ u_s|_A=(I-P_A)^{-1}(f-s)|_A .
+\]
+The restricted inverse exists because a finite set in an infinite irreducible chain is left in finite mean time. Thus the curve is piecewise affine with finitely many changes on $[s_0,\infty)$.
+
+For fixed $n$ choose a finite set $F$ containing the trajectory through time $n$ with probability at least $1-\epsilon$. Every admissible rule satisfies $\PP_o(T\le n)\le\epsilon+\frac{m(F)}{v}$. Taking $v\to\infty$ and then $n\to\infty$ shows $T_o(v)\to\infty$. Hence the positive slope changes occur at infinitely many points $\frac{1}{v_i}$ tending to zero. If the change at $\frac{1}{v_i}$ is $h_i v_i$, summing these changes from the interval where the curve vanishes gives \eqref{eq:hinges}. This proves uniqueness. Monotone convergence gives $\sum_i h_i=\infty$.
+
+On the proposed ray let $H(j)=\sum_{i<j}h_i$. Its generator satisfies
+\[
+ \mathcal L H(j)=\frac{c_j h_j-c_{j-1}h_{j-1}}{\mu_j}=1,
+\]
+omitting the second term at zero. Let $\sigma_k$ be the first hit of level $k$. Up to that time the process started at zero visits only finitely many states. The stopped drift identity gives
+\[
+ \EE_0(t\wedge\sigma_k)=\EE_0 H(X_{t\wedge\sigma_k})\le H(k),
+ \qquad \PP_0(\sigma_k\le t)\le t/H(k).
+\]
+Letting $k\to\infty$ rules out explosion, since the rates are bounded on each finite set. For fixed $k$ let $t\to\infty$ to obtain $\EE_0\sigma_k=H(k)$. For any admissible finite-mean stop, localize at $T\wedge t\wedge\sigma_k$ and use Fatou's lemma. Then
+\[
+ \EE_0 T\ge\EE_0 H(X_T)
+ =\sum_i h_i\PP_0(X_T>i)
+ \ge\sum_i h_i(1-v_i/v)_+ .
+\]
+For equality choose an independent level $J$ by $\PP(J>i)=(1-\frac{v_i}{v})_+$ and stop at $\sigma_J$. Its terminal law fills the available mass from zero outwards. For any conservative ray of the stated class the same calculation works with $v_i=\sum_{j\le i}\mu_j$ and $h_i=\frac{v_i}{c_i}$. Thus the slope changes determine its masses and rates. Finally integrate \eqref{eq:hinges} in \eqref{eq:green}, using $2\int_0^\infty(1-v_i s)_+\dd s=\frac{1}{v_i}$.
+\end{proof}
+
+The representation also works for an irreducible chain with invariant $m$ without reversibility, up to the last Green identity. In the uniform-time estimate replace $P^k(x,o)$ by $(P^*)^k(x,o)$. First hitting gives the same bound at $o$. The range of $I-P$ is dense since the fixed vectors of $P^*$ are constant by the same energy calculation. In the filling argument use $P^*$, which is again irreducible. These changes leave the slope and ray arguments intact.
+
+\subsection{A comparison at one starting point}
+
+We now use reversibility. For $t>0$ introduce the discounted return sum
+\[
+ G(t)=\ip f{(L+t^{-1}I)^{-1}f}
+     =\sum_{j\ge0}(1+1/t)^{-j-1}p_j(o,o),
+ \qquad
+ F(s)=2\int_s^\infty T_o(1/u)\dd u .
+\]
+The following estimates keep the coefficient of $F$ equal to one. That coefficient will matter when two discounted sums have the same logarithmic order.
+
+\begin{proposition}\label{prop:discount}
+For every $s,t>0$,
+\begin{align}
+ u_s(o)&=F(s)+sT_o(1/s),\label{eq:potential}\\
+ G(t)&\le F(s)+ts,\qquad
+ G(t)\ge u_s(o)\quad\text{if }u_s(o)\le ts . \label{eq:compare}
+\end{align}
+If $T_o(\frac{1}{s})=t$, then $\tfrac12u_s(o)\le G(t)\le u_s(o)$.
+\end{proposition}
+\begin{proof}
+The obstacle conditions \eqref{eq:obstacle} give
+\[
+ \cE(u_s)=u_s(o)-sT_o(1/s)
+ =\max_{g\ge0,\,g\in\ell^1(m)}
+       \{2g(o)-2s\|g\|_{1,m}-\cE(g)\}.
+\]
+Indeed, $\ell^1(m)\subset\ell^2(m)$ here, and the expression is at most
+$2\ip g{Lu_s}-\cE(g)=\cE(u_s)-\cE(g-u_s)$ with equality at $g=u_s$. Comparing optimizers at $s<r$ gives
+\[
+ 2(r-s)T_o(1/r)\le \cE(u_s)-\cE(u_r)\le2(r-s)T_o(1/s).
+\]
+Summing on partitions from $s$ to a cap where the optimum vanishes gives $\cE(u_s)=F(s)$ and \eqref{eq:potential}.
+
+The variational formula for $G(t)$ is the supremum over $g\in\ell^2(m)$ of
+\[
+ 2\ip f g-\cE(g)-t^{-1}\|g\|_2^2 .
+\]
+Split $f=Lu_s+\eta_s$ as in Lemma~\ref{lem:cost}. Completing the square for each of the two linear terms gives the upper bound $\cE(u_s)+t\|\eta_s\|_2^2\le F(s)+ts$. If $u_s(o)\le ts$, then $(L+t^{-1}I)u_s\le f$ by the equation on the positive set and the sign at zeros. The inverse has nonnegative entries by its geometric series, proving the lower bound in \eqref{eq:compare}.
+
+Finally, there is a unique $s$ with $T_o(\frac{1}{s})=t$ by \eqref{eq:hinges}. At this cap $\|u_s\|_2^2\le u_s(o)t$. Testing on scalar multiples of $u_s$ gives
+\[
+ G(t)\ge \frac{u_s(o)^2}{\cE(u_s)+t^{-1}\|u_s\|_2^2}\ge\tfrac12 u_s(o).
+\]
+The upper estimate is \eqref{eq:compare} at this same cap.
+\end{proof}

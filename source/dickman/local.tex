@@ -1,0 +1,69 @@
+\section{A prescribed number of steps}\label{sec:local}
+
+\subsection{The limiting process}
+
+Let $W$ be Brownian motion with time-one density $g$, independent of $Y$. In dimension zero omit $W$. The following convergence extends \cite[Propositions~1.3 and~2.2]{CSZ}.
+
+\begin{proposition}\label{prop:process}
+On each bounded time interval, in the Skorokhod $J_1$ topology,
+\[
+       \left(\frac{\tau_{\lfloor s a_N\rfloor}}{N},
+                    \frac{S_{\lfloor s a_N\rfloor}}{\sqrt N}\right)_{s\ge0}
+       \ \Longrightarrow\ (Y_s,W_{Y_s})_{s\ge0}.
+\]
+\end{proposition}
+\begin{proof}
+Retain first the steps longer than $\epsilon N$, where $0<\epsilon<1$. Up to time $H$ their number is binomial with parameters $\lfloor H a_N\rfloor$ and $\frac{R_N-R_{\lfloor\epsilon N\rfloor}}{R_N}$. By \eqref{eq:increment} it converges to a Poisson variable of mean $H\log(\frac{1}{\epsilon})$. Conditionally on a fixed count the locations are uniform without replacement on the time grid, and converge to independent uniform times in $[0,H]$ arranged in increasing order. The retained durations divided by $N$ converge to independent samples with density $\frac{1}{v\log(\frac{1}{\epsilon})}$ on $(\epsilon,1]$. Given a duration $i$ with $\frac{i}{N}\to v>0$, the displacement divided by $\sqrt N$ converges to the law of $W_v$, by Riemann summation in \eqref{eq:marks} and its moment bound. The joint convergence follows by conditioning, since this approximation is uniform on the retained range. At distinct interior jump times, convergence of the ordered times and jump sizes gives $J_1$ convergence by linear interpolation of the time changes between successive jumps.
+
+The limiting durations are the jumps of the Poisson process of points with intensity $\frac{\dd s\,\dd v}{v}$ on $[0,H]\times(0,1]$, restricted to $v>\epsilon$. The sum of all durations up to time $s$ has the stated Laplace transform of $Y_s$. Conditional on the durations, independent Gaussian displacements with covariances proportional to the durations give the law of $W$ run at this sum. The discarded limiting durations have expected sum $H\epsilon$, so their removal changes the clock by a quantity tending to zero in probability uniformly on $[0,H]$. Continuity of $W$ gives the same conclusion for the time-changed path.
+
+In the discrete process the expected sum of the discarded rescaled durations tends to $H\epsilon$ by \eqref{eq:increment}. For the discarded displacements, the expected squared norm at time $H$ after rescaling is bounded by a constant times that expected sum. The same bound divided by $u^2$ controls the probability that the norm ever exceeds $u$, since the squared norm is a submartingale and we may stop at the first crossing. Thus the discarded paths vanish in probability in the uniform norm as $N\to\infty$ and then $\epsilon\downarrow0$. Testing against bounded Lipschitz functions on path space proves the result.
+\end{proof}
+
+\subsection{The density}
+
+We give the argument for \eqref{eq:density} to identify the normalization used at $t=1$. Fix $s>0$. The Laplace transform tends to zero at infinity, so $Y_s$ has no atom at zero. Differentiating it shows that $t\,\PP(Y_s\in\dd t)$ is the convolution of the law of $Y_s$ with $s\one_{[0,1]}(v)\dd v$. Hence $Y_s$ has a density on $(0,\infty)$, and the first equality in \eqref{eq:density} gives a continuous version. It is jointly continuous in $s,t>0$ by weak continuity in $s$ and absence of atoms.
+
+For $0<t\le1$ the distribution function $F_s$ satisfies $t F_s'(t)=s F_s(t)$, so $F_s(t)=F_s(1)t^s$. As $u\to\infty$,
+\[
+       \int_0^u (1-e^{-v})\frac{\dd v}{v}
+         = (1-e^{-u})\log u-\int_0^u e^{-v}\log v\dd v
+         =\log u+\gamma+o(1).
+\]
+Thus $u^s\EE e^{-uY_s}\to e^{-\gamma s}$. Integration of the density on $(0,1]$ gives the same limit as $F_s(1)\Gamma(1+s)$. This proves \eqref{eq:density} there. Positivity extends one unit at a time by the first equality. Moreover for any $b>0$,
+\[
+  t f_s(t)\le s e^{bt}
+            \exp\left(-s\int_0^1(1-e^{-bv})\frac{\dd v}{v}\right).
+\]
+Taking $b$ large gives positivity, finiteness and continuity of $G_\theta(t)$ on $\R\times(0,\infty)$ by domination.
+
+\subsection{Marking one duration}
+
+\begin{proof}[Proof of \eqref{eq:local}, \eqref{eq:diagonal} and \eqref{eq:qspace}]
+Suppose $\frac{n}{N}\to t>0$ and $\frac{k}{a_N}\to s>0$. We also allow $s=0$ when $n=N$. By Proposition~\ref{prop:process} the pair $(\frac{\tau_{k-1}}{N},\frac{S_{k-1}}{\sqrt N})$ converges to $(Y_s,W_{Y_s})$, since there are no jumps at deterministic times. We take both sums at zero steps to be zero.
+
+On $\{\tau_k=n\}$ write $n=\sum_{j=1}^k T_j$. By exchangeability,
+\begin{equation}\label{eq:mark}
+ \frac{n a_N}{k} N^{d/2}Q_{N,k}(n,z)=
+ \sum_{i\le\min(n,N)}
+  \frac{i r_i}{\varphi(N)}
+       \EE_N\!\left[N^{d/2}p_i(z-S_{k-1})
+                    \one_{\{\tau_{k-1}=n-i\}}\right].
+\end{equation}
+For $i<\epsilon N$, with $\epsilon<\frac{t}{2}$, use \eqref{eq:compactbound} for the first $k-1$ steps at time $n-i$ and sum the spatial probabilities $p_i$. The contribution is bounded by
+\[
+       \frac{C}{N}\sum_{i<\epsilon N}\frac{i r_i}{\varphi(N)}
+         \le \frac{C'}N\sum_{i<\epsilon N}(N/i)^{1/2}\le C''\sqrt\epsilon .
+\]
+For $k=1$ this range contributes zero.
+
+On the remaining range $\frac{i r_i}{\varphi(N)}\to1$ uniformly. Put $g_v(y)=v^{-\frac{d}{2}}g(\frac{y}{\sqrt v})$ for $v>0$. By \eqref{eq:marks} we may replace $N^{\frac{d}{2}}p_i(z-S_{k-1})$ by $g_{\frac{i}{N}}(\frac{z-S_{k-1}}{\sqrt N})$ with uniform error $o(1)$, since the events in the sum are disjoint. If $\frac{z}{\sqrt N}\to y$, the limit of this part of \eqref{eq:mark} is
+\[
+ \EE\!\left[g_{t-Y_s}(y-W_{Y_s})
+           \one_{\{\epsilon\le t-Y_s\le1\}}\right]
+       = g_t(y)\,\PP(\epsilon\le t-Y_s\le1).
+\]
+For $s>0$ the two boundary events have probability zero. For $s=0$, $n=N$ makes the upper inequality automatic. The equality follows by Gaussian convolution conditional on $Y_s$. If $\frac{|z|}{\sqrt N}\to\infty$, tightness of $\frac{S_{k-1}}{\sqrt N}$ and the uniform decay of $g_v$ for $\epsilon\le v\le1$ give limit zero.
+
+Let $\epsilon\downarrow0$. For $s>0$ the probability tends to $\frac{t f_s(t)}{s}$ by \eqref{eq:density}. For $s=0$ it tends to one. In particular, taking $d=0$ gives \eqref{eq:local} and $nQ_{n,k}(n)\sim \frac{k}{a_n}$ when $\frac{k}{a_n}\to0$. At $t=1$ the factor $\frac{f_s(1)}{s}=\frac{e^{-\gamma s}}{\Gamma(1+s)}$ extends continuously to the value one at zero. This gives \eqref{eq:diagonal} by \eqref{eq:change}. In positive dimension $t^{\frac{d}{2}} g_t(y)=g(\frac{y}{\sqrt t})$ gives \eqref{eq:qspace}. The argument applies to every convergent subsequence of the parameters, including spatial escape to infinity, and proves the asserted uniformity.
+\end{proof}

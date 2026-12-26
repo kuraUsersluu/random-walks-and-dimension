@@ -1,0 +1,73 @@
+\section{The largest point mass}\label{sec:atoms}
+
+For the operator $P$ in~\eqref{eq:mu} write
+\[
+                       F(n)=-\log P^n(e,e)
+\]
+and use $F_K$ for $G_K$. Positivity and translation invariance give $P^n(e,e)=\sup_x P^n(e,x)$ by Cauchy--Schwarz. Thus $F$ is nondecreasing. Uniformly in all groups and $n\ge1$,
+\begin{equation}\label{eq:trivial}
+                         \log 2\le F(n)\le 5n\log 2 .
+\end{equation}
+Indeed the first coin for $p$ already gives two equally likely points. Omitting every letter gives the upper bound.
+
+\subsection{A comparison in a finite lamp group}
+
+Partial lists of switches occur between the complete runs of Lemma~\ref{lem:four}. A trace estimate allows us to keep these partial lists without assuming anything about their order.
+
+\begin{lemma}\label{lem:trace}
+Consider a deterministic list of letters in a finite group $G_K$, with an independent fair coin for each letter. If the list has $l$ disjoint contiguous parts of the form in Lemma~\ref{lem:four}, then for all sufficiently large $l$ every atom of the resulting product is at most
+\[
+                             \exp\big(-c F_K(\lfloor c l\rfloor)\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $T$ denote the product of the projections $P_u$ for this list in order. Each designated part contributes the product $V$ of the four projections in some order, by idempotence. With $\tr$ denoting the trace divided by $|G_K|$, the squared $\ell^2$ norm of the distribution is
+\[
+          \tr(TT^*)\le
+              \max_V\,\tr\big((VV^*)^l\big).
+\]
+For the equality with the norm use the constant diagonal of a convolution operator. For the inequality use the trace H\"older inequality with exponents $2l$ for the $2l$ occurrences of designated factors or their adjoints and operator norm for all intervening contractions. To recall this inequality, the product of the largest $j$ singular values of a matrix product is at most the product of the corresponding quantities for its factors, by taking the norm of the $j$th exterior power. Hence the sum of the largest $j$ log singular values is bounded by the analogous sum for the termwise products. This implies the inequality of the sums of singular values, by first summing $(x-t)_+$ for the log singular values and then integrating in $t$ against $e^t\dd t$. Zeros follow by a limit. Now bound the absolute trace by the sum of singular values and apply scalar H\"older. Normalization cancels since the reciprocal exponents sum to one.
+
+Uniformly over the orders,
+\begin{equation}\label{eq:energy}
+                  I-VV^*\ \ge\ c_0(I-P)
+\end{equation}
+as quadratic forms. Indeed for $h_0=h$ and $h_i=P_{u_i}h_{i-1}$ in the order in which $V^*$ acts,
+\[
+ \langle h,(I-VV^*)h\rangle
+    =\sum_{i=1}^4\|h_i-h_{i-1}\|^2
+    \ge c\sum_{u=r,s,b,p}\|(I-P_u)h\|^2 .
+\]
+The last inequality follows by inserting $h_{i-1}$ before applying $I-P_{u_i}$ and using the triangle inequality. Each word in the support of $P$ has length at most five. Telescoping its effect on $h$ and averaging the squared norms proves~\eqref{eq:energy}, since $T_u-I=2(P_u-I)$.
+
+Decrease $c_0$ to lie in $(0,1)$. The eigenvalue min--max principle and the binomial theorem give, for $J$ binomial with parameters $l,c_0$,
+\[
+   \tr\big((VV^*)^l\big)
+     \le \tr\big(((1-c_0)I+c_0P)^l\big)
+     =\EE P^J(e,e)
+     \le e^{-F_K(\lfloor c_1l\rfloor)}+e^{-c_2 l},
+\]
+where $0<c_1<\frac{c_0}{2}$ and $c_2>0$ is independent of $c_1$. Choose $c_1$ so small that $5c_1\log 2<\frac{c_2}{2}$. By~\eqref{eq:trivial} the last sum is at most $\exp(-\frac{F_K(\lfloor c_1 l\rfloor)}{2})$ for all large $l$. The maximum atom is bounded by the $\ell^2$ norm. This proves the lemma.
+\end{proof}
+
+\subsection{Many lamps at one scale}
+
+\begin{proposition}\label{prop:recursion}
+Suppose $k$ is a scale present and its lamps have group $G_{K'}$. For $\frac{n}{k^2}$ sufficiently large the cost in the parent group satisfies
+\begin{equation}\label{eq:recur}
+     F_{\rm parent}(n)\ \ge\
+             c\min\left\{\frac{n}{k^2},\
+                         k^d F_{K'}(\lfloor c n/k^2\rfloor)\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Run disjoint blocks of $B'k^2$ steps, as in Lemma~\ref{lem:four}. For each fixed lamp the conditional probability of success at each block given the past is at least $c'$. Hence the chance of fewer than $\frac{c n}{k^2}$ successful blocks is at most $\exp(-\frac{c n}{k^2})$. Indeed each success indicator $I$ has conditional expectation of $e^{-I}$ at most $1-c'(1-e^{-1})$. Iterate and apply Markov's inequality.
+
+The expected fraction of lamps below this threshold is at most the same exponential. Except on an event of probability at most twice this bound, at least half of $S_k$ meet the threshold. Condition on the entire cursor path and all the $b$ coins. This determines the successful lamps without revealing any pulse coin. Two lamps can share a pulse opportunity only if they have the same tag and one of their four sources is common. Each therefore conflicts with at most twelve others. Among the successful lamps select at least $c k^d$ having no common sources, by successively selecting one and discarding its neighbours.
+
+The products at these lamps are independent under the conditioning. For each, apply Lemma~\ref{lem:trace} with one designated part from each successful block. For any fixed endpoint the probability of all its selected lamp values is at most
+\[
+                   \exp\big(-c k^d F_{K'}(\lfloor c n/k^2\rfloor)\big).
+\]
+Add the exceptional probability. The factor in front of the exponentials can be absorbed by decreasing $c$ when the smaller exponent is sufficiently large. For the remaining bounded values use $F_{\rm parent}(n)\ge\log 2$ from~\eqref{eq:trivial}.
+\end{proof}

@@ -1,0 +1,66 @@
+\section{Reading the letters of a walk}\label{sec:crossings}
+
+Let a finite connected graph have three choices of move at each vertex, with equal probabilities. A choice may be a hold. There are $q$ distinguished vertices, called ports, indexed by $i$. One edge at each port is external. These edges pair port $i$ with port $\bar i$ under an involution of the indices. Give this crossing the label $g_i\in G$, with $g_{\bar i}=g_i^{-1}$. All other moves are internal and have label $e$. We allow $g_i=e$ on some external edges. For a starting vertex $v$ write $Y_n$ for the ordered product of labels read in $n$ steps.
+
+Assume that the internal graph is connected and that each internal move has a reverse of equal probability. Assume also that, starting at port $i$, the first external crossing departs at $j$ with probability
+\begin{equation}\label{eq:transition}
+                    \lambda\one_{\{i=j\}}+\frac{1-\lambda}{q},
+                           \qquad 0\le\lambda<1 .
+\end{equation}
+Write $\eta$ for the law of $g_j$ at a uniform port. Suppose it generates $G$.
+
+\begin{proposition}\label{prop:read}
+Uniformly over the starting vertices,
+\begin{align}
+       H_v(Y_n)&\asymp H_\eta(n),\label{eq:entropy}\\
+       \EE_v|Y_n|&\lesssim L_\eta(n),&
+       L_\eta(n)&\lesssim\EE_v|Y_n|+\sqrt n .\label{eq:distance}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+After the first external crossing, its arrival port is the port of departure for the reverse crossing. Thus~\eqref{eq:transition} says that with probability $\lambda$ the next crossing reverses the previous one, and with probability $1-\lambda$ its departure is a fresh uniform choice. Mark the fresh choices.
+
+One implementation is to mark an actual crossing from $j$, after entering at $i$, with probability
+\[
+             \frac{(1-\lambda)/q}{\lambda\one_{\{i=j\}}+(1-\lambda)/q}
+\]
+using an independent coin upon completion. The times $T_k$ of the $k$th marked crossings are then stopping times. Equivalently one can choose the type and the departure port before each segment and sample the segment conditional on that departure. The two descriptions agree by~\eqref{eq:transition}. In particular we make no independence assumption on the duration and the departure port.
+
+\subsection*{The product at a marked crossing}
+
+The successive fresh ports $U_1,U_2,\ldots$ are independent and uniform. The numbers of reversals following each fresh choice, and following the initial unmarked crossing, are independent of the fresh ports and of one another, with distribution $(1-\lambda)\lambda^l$ at $l\ge0$. The letter survives a completed run precisely when this number is even, with probability $\frac{1}{1+\lambda}$. Hence, before conditioning on any time,
+\begin{equation}\label{eq:stopped}
+              Y_{T_k}=A V_1\cdots V_{k-1} g_{U_k},
+          \qquad V_i\ \text{of law}\quad
+                      \frac{\lambda\delta_e+\eta}{1+\lambda}.
+\end{equation}
+All the displayed factors are independent. The initial factor $A$ is the first letter or $e$ according to the parity of the first run. Both end factors have bounded length and entropy. Lemmas~\ref{lem:floor} and~\ref{lem:lazy} give
+\[
+      \EE_v|Y_{T_k}|\asymp L_\eta(k),\qquad H_v(Y_{T_k})\asymp H_\eta(k).
+\]
+
+\subsection*{Elapsed time and distance}
+
+All times to the next crossing have a uniform exponential tail. Indeed a bounded number of steps suffices for a crossing with probability bounded below from each starting vertex. Conditioning on a possible departure port still gives such a tail since only finitely many pairs occur. The durations $T_{i+1}-T_i$ depend on $U_i,U_{i+1}$, the intervening number of reversals and fresh segment randomness. They have a common mean $c$ and are independent at separations of at least two, in the sense that collections with disjoint sets of inputs are independent. Their exponential moments at some fixed positive argument are bounded, by the geometric law of the number of reversals. The same bound holds for $T_1$.
+
+Consequently $\EE_v|T_k-ck|\lesssim\sqrt k$ by the variance bound. Take $k=\lfloor \frac{n}{c}\rfloor$. Every step has bounded length, so the two mean distances at $n$ and $T_k$ differ by $O(\sqrt n)$. Lemma~\ref{lem:floor} now gives~\eqref{eq:distance}.
+
+\subsection*{Entropy at a deterministic time}
+
+Take first $k=n+1$, so $T_k>n$. At time $n$ record the current vertex, whether there has been an external crossing, the last arrival port if any, and the number of marks. The record has entropy $O(\log n)$. Given the record, the product read from time $n$ to $T_k$ is independent of $Y_n$. Indeed the future walk starts at the recorded vertex and the rule for the next mark uses only the last arrival port and the next departure. Conditional entropy cannot decrease upon multiplication by an independent factor. Thus
+\[
+                      H_v(Y_n)\le H_v(Y_{T_k})+O(\log n).
+\]
+
+For the converse take $k=\lfloor \frac{n}{2c}\rfloor$. The probability of $T_k>n$ is $O(e^{-c' n})$. To see this, separate the durations of odd and even indices into independent sums and use exponential Markov with a small positive parameter in each sum. Their logarithmic moment generating function per term is $ct+O(t^2)$ near zero. The initial duration has an exponential tail as well.
+
+Record $T_k$ and the vertex there on $T_k\le n$, and a single failure symbol otherwise. On every successful record the suffix to time $n$ is independent of the stopped product by the strong Markov property. On failure the stopped product still has at most $(q+1)^{k+1}$ possible values by~\eqref{eq:stopped}. Hence
+\[
+               H_v(Y_{T_k})\le H_v(Y_n)+O(\log n)+O(ke^{-c'n}).
+\]
+Together the bounds prove the upper estimate of~\eqref{eq:entropy} and
+$H_\eta(n)\lesssim H_v(Y_n)+\log n$.
+
+To absorb this last logarithm one can work directly on $G\times V$, where $V$ is the set of vertices. A move from $v$ to $w$ with label $g$ takes $(x,v)$ to $(xg,w)$. This chain is symmetric and connected, since every letter can be read from a port and followed by an internal path to any chosen vertex. The path argument in Lemma~\ref{lem:floor} applies at every starting point. Indeed each component of the two-step chain is infinite, since every point at odd distance is adjacent to one reached at an even time and the degrees are bounded. Hence the entropy of the pair at time $n$ is at least $\tfrac12\log n-O(1)$. The vertex costs at most $\log |V|$ in entropy, giving the same bound for $Y_n$.
+\end{proof}

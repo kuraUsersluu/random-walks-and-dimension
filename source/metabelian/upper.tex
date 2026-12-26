@@ -1,0 +1,64 @@
+\section{Test functions on a nonsplit extension}\label{sec:upper}
+
+\subsection{A section over an abelian box}
+
+Choose coordinates $D\simeq\Z^a\times D_0$ with $D_0$ finite. Use generators of the cyclic factors and fixed lifts of them in $G$. For $d\in D$ write $\sigma(d)$ for the product of these lifts in a fixed order with the prescribed exponents. Use a fixed interval of representatives for exponents in each finite factor. Write $\bar s$ for the image of $s\in S$. Then
+\[
+              b(d,s)=\sigma(d)s\sigma(d\bar s)^{-1}\in M .
+\]
+For $d$ in $D_m=[-m,m]^a\times D_0$, each $b(d,s)$ can be written as in~\eqref{eq:sums} with a fixed finite set $E$, radius $Cm$ and total coefficient bound $Cm^2$.
+
+To verify this, replace $s$ by a fixed element of $M$ times $\sigma(\bar s)$, then put the lifted generators in their prescribed order by adjacent swaps. Each swap introduces one of finitely many commutators in $M$ and reduction of the finite exponents introduces fixed powers of the corresponding lifts in $M$. Move each correction immediately to the left. It is then acted on by the image of a prefix of length $O(m)$, since the moving corrections do not affect $D$. At most $O(m^2)$ swaps and reductions occur. This proves the representation and uses no splitting.
+
+\subsection{A measure on the kernel}
+
+Take integer $m\ge2$ and let $\xi$ on $\Z$ have probabilities proportional to $(1-\frac{|i|}{m})_+^2$. The $\ell^2$ distance between the square root of this probability and its unit shift is $O(\frac{1}{m})$ by summing squared differences. For independent copies indexed by $D_m\times S$ take the distribution $\rho$ on $M$ of
+\[
+                     \sum_{d\in D_m,\,s\in S}\xi_{d,s}\, b(d,s).
+\]
+The support lies among the sums counted by $V_E(Cm,Cm^{a+3})$. Proposition~\ref{prop:count} gives
+\[
+                        \log|\supp\rho|\lesssim W(m).
+\]
+This includes $M=0$ by taking $\rho$ to be the point mass at zero.
+
+For every $b=b(d,s)$ used in the sum one has
+\begin{equation}\label{eq:shift}
+           \sum_{z\in M}
+            \left(\sqrt{\rho(z+b)}-\sqrt{\rho(z)}\right)^2
+                      \lesssim m^{-2}.
+\end{equation}
+Indeed translating by $b$ can be implemented by increasing one integer variable by one. Before taking the sum the bound follows from the estimate on $\Z$ and independence. Passing to the sum replaces the square root of a probability on each fiber by its $\ell^2$ norm on that fiber, so the distance cannot increase.
+
+\subsection{The group vector}
+
+Let $\phi(d)$ be the product of $(1-\frac{|d_i|}{m})_+$ over the free coordinates, normalized in $\ell^2(D)$ and constant on the finite factor. Define
+\[
+                    v(z\sigma(d))=\sqrt{\rho(z)}\,\phi(d).
+\]
+These are unique coordinates on $G$, so $v$ is a unit vector with $\log|\supp v|\lesssim W(m)$, since $\log |D_m|=O(\log m)$. Right multiplication by $s$ sends $(z,d)$ to $(z+b(d,s),d\bar s)$. Subtract first the two cursor factors while keeping the shifted kernel factor and then apply~\eqref{eq:shift}. This gives
+\begin{align*}
+ \sum_{g\in G}|v(gs)-v(g)|^2
+   &\le2\sum_{d\in D}|\phi(d\bar s)-\phi(d)|^2\\
+   &\quad+2\sum_{d\in D_m}|\phi(d)|^2
+        \sum_{z\in M}
+            \left(\sqrt{\rho(z+b(d,s))}-\sqrt{\rho(z)}\right)^2
+         \lesssim m^{-2}.
+\end{align*}
+The first sum uses only a fixed shift of the normalized product of triangular factors.
+
+After inversion of the argument of $v$ the same estimate holds for left translations. Continue to write $v$ for the resulting vector. By telescoping,
+$\|T_gv-v\|_2\lesssim \frac{|g|_S}{m}$, so $\cE_\mu(v)\lesssim_\mu m^{-2}$ under the finite second moment hypothesis. This yields the upper bound on $\log V_\mu$ by enlarging $m$ by a fixed factor. Also $\sum_{s\in S}\|T_s v^2-v^2\|_1\lesssim\frac{1}{m}$ by Cauchy--Schwarz. Integration over the superlevel sets of $v^2$ shows that one nonempty such set $F$ satisfies
+\[
+                   \sum_{s\in S}|sF\mathbin{\triangle}F|
+                                      \lesssim |F|/m .
+\]
+Here the integral of the sizes is $\|v\|_2^2=1$. This gives the upper bound on $\log\operatorname{Fol}_G$ by the same change of scale.
+
+Put $P=\sum_g\mu(g)T_g$. For large $m$, convexity on the spectrum and the triangle inequality give
+\[
+       (1-C/m^2)^{2n}\le\|P^n v\|_2^2
+            \le\|v\|_1^2\mu^{*2n}(e)
+            \le |\supp v|\,\mu^{*2n}(e),
+\]
+since $P^n$ applied to any unit point mass has squared norm $\mu^{*2n}(e)$. Thus $R_\mu(n)\lesssim W(m)+\frac{n}{m^2}$. This completes the proof of Theorem~\ref{thm:metabelian}.

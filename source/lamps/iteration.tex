@@ -1,0 +1,62 @@
+\section{Iteration of the estimates}\label{sec:iteration}
+
+We now combine the two bounds on $h_P$. For $s=\lfloor n^{\frac{1}{4}}\rfloor$, use a nonnegative unit vector nearly attaining the best quotient on at most $s$ points, and take $t=s$ in \eqref{eq:lift}. Such vectors have quotient at least $\frac{\rho}{2}$ for large $s$ by finite approximation, and we may take a limit in their quotients. This gives
+\begin{equation}\label{eq:fromg}
+     h_P(n)\lesssim \sqrt n + n g(s)+n\,\frac{1+h_M(s)}s .
+\end{equation}
+For lower bounds we have $h_P(n)\ge c h_M(n)-C$ by Lemma~\ref{lem:lamps}. Also, for any function $F$ with $F(n)\to\infty$ and $F(n)\le n$,
+\begin{equation}\label{eq:scale}
+ n g(\lfloor F(n)\rfloor)\gtrsim F(n)
+          \quad\Longrightarrow\quad h_P(n)\gtrsim F(n).
+\end{equation}
+Indeed choose $L=\lfloor\epsilon F(n)\rfloor$ with $\epsilon>0$ sufficiently small in \eqref{eq:range}. Since $g$ is nonincreasing, $CL$ is absorbed by $cn g(L)$ in the exponent, and $e^{-cL}$ also decays exponentially in $F(n)$.
+
+\subsection{From returns to confinement}
+
+If $\rho=1$, then $g(L)\ge \frac{c}{L^2}$. For a function supported on $E$ take a shortest path from a vertex of largest absolute value to the exterior. The path has length at most $\#E\le L$. All its nonholding transition probabilities are bounded below by a fixed positive constant. Thus $\|u\|_2^2\le L\|u\|_\infty^2\le C L^2\langle u,(I-Q)u\rangle$ by Cauchy--Schwarz on the path. With $F(n)=n^{\frac{1}{3}}$ in \eqref{eq:scale} this gives
+\begin{equation}\label{eq:pathgap}
+                     h_P(n)\gtrsim n^{1/3}\qquad(\rho=1).
+\end{equation}
+
+For any $\rho$, any positive integer $t$ and $\#E\le L$,
+\[
+ \left(\frac{\|Q_E\|}{\rho}\right)^{2t}
+ \le \operatorname{tr}\big((Q_E/\rho)^{2t}\big)
+ \le L\exp(-h_Q(t)).
+\]
+The trace counts only paths confined to the set, and the unrestricted diagonal is constant. Whenever $h_Q(t)>\log L$ this gives
+\begin{equation}\label{eq:gfromh}
+ g(L)\ge c\min\left(1,\frac{h_Q(t)-\log L}{t}\right).
+\end{equation}
+For an upper bound use \eqref{eq:test} on the base with $t=\lfloor\epsilon\log L\rfloor$, where $\epsilon>0$ is fixed small enough that the ball of radius $t$ has size at most $L$. This gives $g(L)\le \frac{1+h_Q(t)}{t}$.
+
+These two estimates yield the following implications. Here $0<\gamma\le\delta<1$, $0<a\le A$ and $r\ge1$ is an integer. We use $L_r$ for the $r$-fold natural logarithm.
+\begin{align}
+ n^\gamma \lesssim h_Q(n)\lesssim n^\delta
+ &\quad\Longrightarrow\quad
+ (\log L)^{-(1-\gamma)/\gamma}\lesssim g(L)
+                              \lesssim(\log L)^{-(1-\delta)},\label{eq:powers}\\
+ \frac{n}{L_r(n)^A}\lesssim h_Q(n)\lesssim\frac{n}{L_r(n)^a}
+ &\quad\Longrightarrow\quad
+ \frac1{L_{r+1}(L)^A}\lesssim g(L)\lesssim\frac1{L_{r+1}(L)^a}.
+ \label{eq:logs}
+\end{align}
+In \eqref{eq:gfromh} take $t=\lceil(C'\log L)^{\frac{1}{\gamma}}\rceil$ in the first case with $C'$ large, and $t=\lceil(\log L)^2\rceil$ in the second. Then $h_Q(t)-\log L\ge \frac{h_Q(t)}{2}$. For the upper bounds use $t=\lfloor\epsilon\log L\rfloor$ as above.
+
+\subsection{The lamp groups and the successive bases}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wreath}]
+Start with groups of polynomial growth. Every symmetric finitely supported generating walk on such a group has norm one and $h(n)\le C\log(n+1)$. In fact the distribution at time $n$ has support of polynomial size, and its squared norm is the return probability at time $2n$. Apply Cauchy--Schwarz. On an infinite such base the ball of radius $t$ has size at most $C(1+t)^D$ for some $D\ge1$. Thus \eqref{eq:test} with $t=\lfloor L^{\frac{1}{2D}}\rfloor$ gives $g(L)\lesssim L^{-\epsilon}$ for some $\epsilon>0$.
+
+Consider first all expressions in $\mathcal W$, built solely from groups of polynomial growth. At each wreath product Lemma~\ref{lem:lift} gives norm one, by induction from the lamp group and the base. We may always include a holding step in the auxiliary lamp walk to ensure at least two possible increments, even for a lamp group of order two. We show at the same time that on each group obtained by a wreath product the logarithm $h$ for any of the walks lies between powers as on the left of \eqref{eq:powers}, or between the bounds on the left of \eqref{eq:logs}.
+
+If the base has polynomial growth and $h_M(n)\lesssim n^\delta$ for some $\delta<1$, then \eqref{eq:fromg} gives $h_P(n)\lesssim n^{\delta'}$ for some $\delta'<1$. The opposite inequality $h_P(n)\gtrsim n^{\frac{1}{3}}$ is \eqref{eq:pathgap}. For the other cases, \eqref{eq:powers} and \eqref{eq:logs} show that a base already obtained by a wreath product contributes a pair of bounds
+\begin{equation}\label{eq:pair}
+         \frac{1}{L_j(n)^A}\lesssim g(n)\lesssim\frac{1}{L_j(n)^a}
+\end{equation}
+for some $j\ge1$ and $0<a\le A$. A lamp with logarithmic bounds contributes a pair of the same form for $\frac{h_M(n)}{n}$, possibly with different $j,a,A$.
+
+Whenever at least one such pair occurs, take the largest index $j$ among the available pairs. In the upper bound \eqref{eq:fromg}, each term divided by $n$ is then at most $\frac{C}{L_j(n)^a}$ with the smallest upper exponent at this index. This uses $L_j(s)\asymp L_j(n)$ and the fact that a positive power of $L_i$ dominates any fixed power of $L_j$ when $i<j$. The lower bound $h_P(n)\gtrsim \frac{n}{L_j(n)^A}$ follows from a pair at that index. For a lamp pair apply $h_P(n)\ge c h_M(n)-C$. For a base pair take $F(n)=\frac{n}{L_j(n)^A}$ in \eqref{eq:scale} and use $g(\lfloor F(n)\rfloor)\ge g(n)$. This proves the induction.
+
+For a non-elementary hyperbolic initial base, Proposition~\ref{prop:hyperbolic} gives \eqref{eq:pair} at once with $j=1$ and $a=A=2$. The preceding argument with the largest index applies unchanged at each step, since the lamps belong to $\mathcal W$. Under the more general assumption \eqref{eq:lamporder}, we retain both exponents equal to two. At the first step Proposition~\ref{prop:hyperbolic} gives $g(n)\asymp \frac{1}{L_1(n)^2}$ on the base. If $g(n)\asymp \frac{1}{L_i(n)^2}$ at step $i$, then \eqref{eq:fromg} and \eqref{eq:lamporder} give the upper bound $h_P(n)\lesssim \frac{n}{L_i(n)^2}$. Equation~\eqref{eq:scale} gives the matching lower bound. Now \eqref{eq:logs} gives $g(n)\asymp \frac{1}{L_{i+1}(n)^2}$ on this new base for the next step. This proves \eqref{eq:hyperorder}.
+\end{proof}

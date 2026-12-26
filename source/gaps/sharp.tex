@@ -1,0 +1,101 @@
+\section{Graphs attaining the bounds}\label{sec:sharp}
+
+Recall $K=\frac{\ell_+-\ell_-}{c}$. We first describe a single large step in the graph construction. The gap in $\log M_i$ and the increase in resistance play different roles. We prescribe their sizes in units of $E_i=E(b_i)$ and $c E_i$, respectively.
+
+\begin{lemma}\label{lem:step}
+Assume \eqref{eq:general} and \eqref{eq:osc}. Along a subsequence of blocks suppose
+\begin{equation}\label{eq:stepdata}
+         \frac{A_j}{E_j}\to h>0,\qquad \frac{\ell_j}{c E_j}\to d\ge0 .
+\end{equation}
+For each $0<t<h$ take the even integer $n$ nearest $t E_j T_j$. Then
+\begin{equation}\label{eq:curve}
+                 (Y_n,Z_n)\longrightarrow (dt,\min(t,h-t)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here $\log n=b_j+O(\log E_j)$ and $r=E(\log n)\sim E_j$. Equation \eqref{eq:doubling} gives the asserted limit of $Z_n$, since the paired and individual logarithmic ratios differ by $O(1)$ at even times. It also gives $2Z_{\lfloor \frac{n}{2}\rfloor}\to t$ by \eqref{eq:step}. The interval $[\frac{n}{3r^2},n+1]$ lies between $M_{j-1}$ and $M_{j+1}$. Indeed $\frac{A_{j-1}}{\log E_j}\to\infty$ by \eqref{eq:general} and $A_j\sim hE_j$. Use \eqref{eq:stairs} at $j$ for the lower endpoint and at $j+1$ for the upper one. This gives
+\[
+          G_{n+1}-G_{\lfloor n/(2r^2)\rfloor}\le \ell_j+o(1).
+\]
+Equation \eqref{eq:ybound} yields $\limsup Y_n\le dt$.
+
+For the lower bound we need the contributions at all survival probabilities. Fix $0<\delta<\frac{1}{2}$. For $\delta n\le i\le n+1$, \eqref{eq:eivals} gives
+\[
+             -(i-2)\log\lambda_j(q)\le(t+o(1)) E_j .
+\]
+Since $A_j=(h+o(1))E_j$, the first term in \eqref{eq:two} dominates uniformly in $q$. At admissible indices,
+\begin{equation}\label{eq:one}
+              B_i(q)=(\sigma+o(1))\frac{\lambda_j(q)^{i-2}}{M_j H_j^2}.
+\end{equation}
+In \eqref{eq:marked} the indices below the even integer nearest $\frac{n}{r}$ contribute $2C_n+O(\frac{r}{A^2})$ as before. In addition, those with $\delta n\le i<\frac{n}{2}$ contribute
+\[
+                (1-2\delta+o(1))\frac n{M_j H_j^2}.
+\]
+Indeed in version (ii) the two adjacent powers in $U_{n-i}$ and $U_n$ cancel, leaving a factor $\lambda_j(q)^{-2}\to1$ in the product. In version (i) only even $i$ contribute, with twice the weight. The residual central term after the subtraction in \eqref{eq:marked} is nonnegative. Integrating as in Proposition~\ref{prop:local}, and using $\int_0^1 H_j^{-2}\dd q=\frac{1}{r_j}$, gives
+\[
+      Y_n\ge (1-2\delta+o(1))\frac{(\log n)n}{r^2 M_j r_j}-o(1)
+                \ \longrightarrow\ (1-2\delta)td
+\]
+for the expression on the right. Letting $\delta$ tend to zero proves \eqref{eq:curve}.
+\end{proof}
+
+\subsection{Inserting the steps at prescribed heights}
+
+We next realize a sequence of choices in \eqref{eq:stepdata}. Let $0\le h\le K$ be fixed, and choose numbers $\tau_k\in[0,K]$. When $h>0$ there will be distinguished steps, indexed by $j=j_k$, where
+\begin{equation}\label{eq:dist}
+ \begin{aligned}
+ A_j&=h E_j+O(1),&
+ \ell_j&=c\tau_k E_j+c\sqrt{E_j}+O(1),\\
+ \frac{r_j-c b_j}{E_j}&=\ell_-+c(K-\tau_k)+o(1),&
+ \frac{r_{j+1}-c b_{j+1}}{E_{j+1}}&=\ell_-+c(K-h)+o(1).
+ \end{aligned}
+\end{equation}
+The second line places the resistance at the start and end of a step. The value just after the increase, measured at $b_j$, is $\ell_++o(1)$. At all ordinary indices we take
+\begin{equation}\label{eq:ordinary}
+                  A_i=\sqrt{E_i}+O(1),\qquad \ell_i\sim c\sqrt{E_i}.
+\end{equation}
+When $h=0$ use only ordinary indices.
+
+We give the rounding and the interpolation explicitly. The permitted logarithms $b_i$ in \eqref{eq:parameters} have bounded gaps. Having chosen the depths of two successive blocks, we can choose the intervening number of short blocks to give any sufficiently large positive resistance increment within a bounded error. The error can be corrected at every step by rounding a target for the absolute resistance $r_{i+1}$. We start at a sufficiently large $b_i$ after a finite initial segment, using a string of short blocks to reach the desired initial resistance within $O(1)$.
+
+At ordinary indices we interpolate the target
+\begin{equation}\label{eq:target}
+    c y+(\ell_-+c\,g(s(y)))E(y),\qquad
+            s(y)=\int_{y_0}^y\frac{\dd v}{E(v)} .
+\end{equation}
+The function $s$ tends to infinity since $E(y)=o(y)$. A step in \eqref{eq:ordinary} changes $s$ by $o(1)$, and a distinguished step changes it by $h+o(1)$. Before the $k$th distinguished step let the continuous function $g$ run linearly from its current value to $0$, then to $K$, then to $K-\tau_k$, over three successive intervals of length $k$ in the variable $s$. Take the first block reaching the end of this prescription as $j_k$, keeping the target constant in $g$ until then. After the step set the new initial value of $g$ in \eqref{eq:target} to match the actual resistance $r_{j_k+1}$. For $h=0$ concatenate trips from $0$ to $K$ and back of lengths tending to infinity.
+
+On ordinary stretches the derivative of \eqref{eq:target} is $c+o(1)$ wherever defined, since $g$ is bounded, its slopes tend to zero and $E'(y)\to0$. Thus the rounded targets give positive increments satisfying \eqref{eq:ordinary}. At the distinguished indices the first line of \eqref{eq:dist} can be imposed directly. Since $\frac{E_{j+1}}{E_j}\to1$, it gives the second line and keeps the new starting value of $g$ within $o(1)$ of $K-h$. These estimates apply inductively by starting with sufficiently large $k,y_0$ and bounded initial $g\in[0,K]$.
+
+All gaps and resistance increments are between constant multiples of $\sqrt{E_i}$ and $E_i$ for large $i$, and $E_{i+1}\sim E_i$. Thus \eqref{eq:general} holds. To verify \eqref{eq:osc}, for $M_i\le n<M_{i+1}$ we have \eqref{eq:coarse} and $E(\log n)\sim E_i$. When $n\ge M_i\ell_i^3$ we also have
+\[
+                    G_n=r_{i+1}+O(1)
+\]
+by \eqref{eq:stairs}. Before this time $\log n=b_i+O(\log E_i)$. Up to $o(1)$, the upper bound on the normalized error throughout the interval is $\frac{r_{i+1}-cb_i}{E_i}$. The lower bounds before and after $M_i\ell_i^3$ are respectively
+\[
+             \frac{r_i-cb_i}{E_i},\qquad
+             \frac{r_{i+1}-cb_{i+1}}{E_{i+1}} .
+\]
+All three expressions lie in $[\ell_-,\ell_+]$ up to $o(1)$ by \eqref{eq:dist}--\eqref{eq:target}. The ordinary stretches visit both endpoints at $n=M_i$ up to $o(1)$ since there $G_{M_i}=r_i+O(1)$ by \eqref{eq:stairs}. This proves \eqref{eq:osc}.
+
+\subsection{Individual maxima and joint limits}
+
+For the constructed graphs,
+\begin{equation}\label{eq:maxima}
+          \limsup Z_n=h/2,\qquad
+          \limsup Y_n=h\limsup_{k\to\infty}\tau_k .
+\end{equation}
+To see this first take even $n$ with $T_i\le n<T_{i+1}$. We have $\log n=b_i+O(E_i)$ and $r\sim E_i$. Thus \eqref{eq:doubling} gives $\limsup Z_n\le \frac{h}{2}$. The interval of logarithms from $\log\lfloor \frac{n}{2r^2}\rfloor$ to $\log(n+1)$ has length $O(\log r)$. It crosses at most one of the points $b_j$, since all nearby gaps are at least a constant times $\sqrt r$. If it lies in one interval $[b_j,b_{j+1})$, \eqref{eq:coarse} gives an increment at most $\ell_j+O(1)$. If it crosses $b_j$, the lower estimate in \eqref{eq:stairs} at $j$ still gives $G_{\lfloor \frac{n}{2r^2}\rfloor}\ge r_j-o(1)$ since $\frac{M_{j-1}}{M_j}\le e^{-c_1\sqrt r}$ for some $c_1>0$. The upper bound is $r_{j+1}+O(1)$ as before. Therefore
+\[
+         \limsup_n\frac{G_{n+1}-G_{\lfloor n/(2r^2)\rfloor}}{cr}
+                    \le\limsup_k\tau_k .
+\]
+When $h=0$ the left side is zero. Proposition~\ref{prop:local} gives the upper bound for $Y_n$. For $h>0$ apply Lemma~\ref{lem:step} along distinguished indices with $\tau_k\to\limsup\tau_k$. Take $t=\frac{h}{2}$ for the maximum of $Z$ and let $t$ increase to $h$ for the supremum of $Y$. Adjacent differences tend to zero, proving \eqref{eq:maxima} on all times.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+For given $(u,v)$ in \eqref{eq:rate}, choose $h=2v$ and $\tau_k=\frac{u}{h}$ if $h>0$. If $v=0$, use $h=0$. This proves the assertion on individual maxima.
+
+For the full region take $h=K$ and a sequence $(\tau_k)$ with cluster set $[0,K]$. If $K>0$ and $0<z<\frac{K}{2}$, take $t=K-z$ and a subsequence with $\tau_k\to \frac{y}{K-z}$. By \eqref{eq:region} the latter value lies in $[0,K]$. Lemma~\ref{lem:step} gives $(y,z)$, and closedness supplies the two boundary segments. For $K=0$ the region is a single point.
+
+In the bipartite graph the paired ratios at even $n$ coincide exactly with the individual ones. In the nonbipartite graph the negative spectrum of $D_q J D_q$ lies above $-1+\delta_D$ uniformly in $q$. Its contribution to $B_n(q)$ is exponentially small compared with the lower bound \eqref{eq:lower}. The nonnegative part of the spectral integral at an odd time lies between its adjacent even values. Thus $\frac{B_{n+1}(q)}{B_n(q)}=1+O(\frac{r}{n})$ on both parities by the even comparison preceding \eqref{eq:step}. For \eqref{eq:scaled} the difference between paired and individual quantities is $o(1)$, including after multiplication by $\frac{x}{r^2}$. The adjacent comparisons already proved give the same limits separately on each parity.
+\end{proof}

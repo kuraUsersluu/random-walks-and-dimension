@@ -1,0 +1,69 @@
+\section{Moments of the time spent in a set}\label{sec:moments}
+
+We choose moment weights using the indices retained in \eqref{eq:rseq}. For integers $p\ge1$ define
+\[
+ Q(p)=1+\sum_{\substack{n\in\mathcal G\\ 2\cdot 4^{qn}\le p}}4^{3n}.
+\]
+This nondecreasing function tends to infinity, possibly very slowly. For nonnegative random times $Y$ put
+\[
+ \cT(Y)=\int_0^\infty\Phi(\PP(Y>t))\,dt,
+ \qquad
+ \|Y\|_*=\sup_{p\in\N,\ p\ge1}\frac{(\EE |Y|^p)^{1/p}}{pQ(p)}.
+\]
+For integer-valued $Y$ the integral agrees with the original sum. The second expression satisfies the triangle inequality. We claim
+\begin{equation}\label{eq:tools}
+ \cT(Y)\le C\|Y\|_*,
+ \qquad \cT(Y+Y')\le8(\cT(Y)+\cT(Y')).
+\end{equation}
+Indeed $\PP(Y>e\|Y\|_* pQ(p))\le e^{-p}$ when $0<\|Y\|_*<\infty$. Integration over the successive intervals with these endpoints reduces the first estimate to
+\[
+ \sum_{p\ge1}\big((p+1)Q(p+1)-pQ(p)\big)\Phi(e^{-p})<\infty .
+\]
+The constant term in $Q$ costs at most $\Theta(0)$. A jump at $2b$ with $b=4^{qn}$ costs at most
+\[
+ 4^{3n}\left(2b\Phi(e^{-(2b-1)})+\sum_{p\ge2b}\Phi(e^{-p})\right)
+ \le C4^{3n}\Theta(b)\le C n^2 4^{-n}.
+\]
+The first inequality uses monotonicity on $[b,2b-1]$ in the integral $\Theta(b)=\int_b^\infty\Phi(e^{-x})\,dx$. The last uses $h_n\le n^2$ for $n\in\mathcal G$. These costs are summable. For the second bound in \eqref{eq:tools} use
+\[
+ \PP(Y+Y'>2t)\le2\max\{\PP(Y>t),\PP(Y'>t)\},
+ \qquad \Phi(\min(1,2u))\le4\Phi(u).
+\]
+The last inequality follows from monotonicity of $\ell$. We will use the second bound only a fixed number of times, independently of the number of chambers.
+
+\begin{lemma}\label{lem:moments}
+Let $D$ be a finite domain in the constructed graph with $o\in D$, let $u=g_D(o,\cdot)$, and fix a set of vertices $E$. Suppose
+\begin{equation}\label{eq:test}
+ \sum_{x\in E}m(x)f(x)^2\le T\cE(f)
+ \qquad(f=0\text{ off }D).
+\end{equation}
+For the number $Y$ of visits to $E$ before exit from $D$ and each integer $p\ge1$,
+\[
+ \EE_o Y^p\le p!\,T^{p-1}\sqrt{m(E\cap D)}\,
+ \Big(\sum_{x\in E}m(x)u(x)^2\Big)^{1/2}.
+\]
+The same bound holds for visits stopped on exit from any $A\subseteq D$.
+\end{lemma}
+\begin{proof}
+Work in $\ell^2(D,m)$ and write $G=(I-P_D)^{-1}$, $\Pi f=\one_E f$. For $h=G\Pi f$, \eqref{eq:test} yields
+\[
+ \|\Pi h\|_2^2\le T\langle h,(I-P_D)h\rangle_m
+ =T\langle \Pi h,f\rangle_m .
+\]
+Hence $\|\Pi G\Pi \|\le T$. In the expansion of $Y^p$, order the $p$ visit times, allowing ties. Every ordered list occurs at most $p!$ times. Summation over the first time gives density $u$ and summation over each successive nonnegative gap gives $G$. The Markov property therefore gives
+\[
+ \EE_o Y^p\le p!\,\langle \Pi u,(\Pi G\Pi )^{p-1} \Pi \one\rangle_m .
+\]
+Cauchy--Schwarz proves the estimate. Earlier killing decreases $Y$ pointwise.
+\end{proof}
+
+A useful consequence is the following. If
+\[
+ \EE Y^p\le p!\,T^p e^{-a}\qquad(p\in\N,\ p\ge1,\ a\ge0),
+\]
+then
+\begin{equation}\label{eq:small}
+ \|Y\|_*\le T\sup_{p\ge1}\frac{e^{-a/p}}{Q(p)}=T\,\eta(a),\qquad
+ \lim_{a\to\infty}\eta(a)=0 .
+\end{equation}
+Indeed $p!\le p^p$. First take the supremum over all sufficiently large $p$, using $Q(p)\to\infty$, and then let $a$ increase for the remaining finite set.

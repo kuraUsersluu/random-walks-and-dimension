@@ -1,0 +1,105 @@
+\section{The cost of an intermediate visit}\label{sec:bound}
+
+In \eqref{eq:derivative} a marked visit close to either end of a path contributes to the factor $G_n^2$ in $R_n$. The remaining visits control the loss. We will prove the following local estimate, in which the short increment of $G$ can be much smaller than its global bound.
+\begin{proposition}\label{prop:local}
+Under the assumptions of Theorem~\ref{thm:rate},
+\begin{align}
+ -o(1)\le Z_n&\le 2Z_{\lfloor n/2\rfloor}+o(1)\le K-Z_n+o(1),\label{eq:zbound}\\
+ -o(1)\le Y_n&\le
+   \frac{G_{n+1}-G_{\lfloor n/(2r^2)\rfloor}}{cr}\,
+       2 Z_{\lfloor n/2\rfloor}+o(1).\label{eq:ybound}
+\end{align}
+\end{proposition}
+
+\subsection{Secant slopes}
+
+Fix $a>K$. In \eqref{eq:difflower} take $i=n-1$ and $j=\lfloor n e^{ar}\rfloor$. For even $n$ the sum is bounded above by the number of consecutive pairs times $U_n$. Thus for some $b_a>0$ and all large even $n$,
+\begin{equation}\label{eq:lower}
+                 U_n\ge b_a\frac{r e^{-ar}}{n A^2}.
+\end{equation}
+In particular even $B_n$ and $U_n$ are positive. For even $i$ with $\frac{n}{3r^2}\le i\le 4n$, use \eqref{eq:lower} at $i$ and \eqref{eq:local} at the even index nearest $\frac{i}{2}$. The logarithmic drops of the even $B$ and $U$ between these two indices are $O(r)$, by \eqref{eq:moment}. Log-convexity bounds the last drop by the mean drop. Thus $\frac{B_{i+2}}{B_i}$ and $\frac{U_{i+2}}{U_i}$ are $1+O(\frac{r}{i})$. The identity in \eqref{eq:moment} now gives
+\begin{equation}\label{eq:step}
+       U_{i+1}/U_i=1+O(r/i)\qquad (n/(2r^2)\le i\le 3n)
+\end{equation}
+on both parities. All these estimates are uniform in $q$.
+
+Take even $n$ and interpolate $F(i)=\log U_i(q)$ linearly between even indices. This function is convex and decreasing. For $m$ the even integer nearest $\frac{n}{\sqrt r}$, set
+\[
+               s=\frac{F(m)-F(n)}{n-m}.
+\]
+By \eqref{eq:local} at $m$ and \eqref{eq:lower} at $2n$, $F(m)-F(2n)\le(a+o(1))r$. Since $a>K$ is arbitrary, $0\le ns\le(K+o(1))r$. Convexity gives
+\[
+  0\le F(n)-F(2n)\le 2(F(n/2)-F(n))
+          \le ns\le F(m)-F(2n)-(F(n)-F(2n))+o(r).
+\]
+For $q=1$, division by $r$ and \eqref{eq:step} give \eqref{eq:zbound}, including the change from $E(\log(\frac{n}{2}))$ to $r$. Odd $n$ follow from the same adjacent comparison.
+
+\subsection{The contribution from the middle}
+
+For even $n$, differentiation and symmetry of convolution give the exact formula
+\begin{equation}\label{eq:marked}
+ \partial_q\log U_n
+ =2\sum_{1\le i\le n/2}B_i\frac{U_{n-i}}{U_n}
+            -\frac{B_{n/2}^2}{U_n}.
+\end{equation}
+The subtraction counts the central term of the convolution at $n$ once. Set
+\[
+            M=\frac{G_{n+1}-G_{\lfloor n/(2r^2)\rfloor}}r
+               \le L+o(1).
+\]
+We claim, uniformly in $q$, that
+\begin{equation}\label{eq:central}
+ -O(r/A^2)\le\partial_q\log U_n-2C_n
+ \le \left(M\,\frac{2(F(n/2)-F(n))}{r}+o(1)\right)\frac{r^2}{A^2}.
+\end{equation}
+
+Let $k$ be the even integer nearest $\frac{n}{r}$. For $i<k$, \eqref{eq:step} gives $\frac{U_{n-i}}{U_n}=1+O(\frac{ir}{n})$, since the sum of the absolute log increments is bounded. By \eqref{eq:local} at $k$, the resulting error in the sum is $O(\frac{r}{A^2})$. The difference $C_n-C_{k-1}$ is $O(\frac{r}{A^2})$ by \eqref{eq:diffupper}. This gives $2C_n+O(\frac{r}{A^2})$ from the indices below $k$ alone. The remaining contribution is nonnegative even after the subtraction.
+
+For even $l=k$ or $m$ write $s_l=\frac{F(l)-F(n)}{n-l}$, so $s_m=s$ and $s_k=O(\frac{r}{n})$ by the same estimates. For even $l\le i\le \frac{n}{2}$ convexity on $[l,n]$ gives
+\begin{equation}\label{eq:product}
+       \frac{U_i U_{n-i}}{U_n}\le U_l e^{s_l l}.
+\end{equation}
+Indeed the chord has value $F(l)-s_l(i-l)$ at $i$ and $F(n)+s_l i$ at $n-i$. To the left of $l$ the graph lies above the extended chord. For $j_0$ the smallest even integer at least $\frac{n}{r^2}$, \eqref{eq:difference} therefore gives
+\[
+ U_l e^{s_l l}\sum_{\substack{j_0\le j\le l\\ j\ \mathrm{even}}}e^{-s_l j}
+        \le \sum_{\substack{j_0\le j\le l\\ j\ \mathrm{even}}} U_j
+        \le (M+o(1))\frac r{A^2}.
+\]
+The reciprocal of the geometric sum is bounded by
+\[
+   e^{s_l j_0}\left(2s_l+\frac{2}{l-j_0+2}\right).
+\]
+This follows from $\frac{1}{1-e^{-v}}\le1+\frac{1}{v}$ and includes $s_l=0$ by continuity. Since $s_l j_0=O(\frac{1}{r})$, we have
+\begin{equation}\label{eq:chord}
+ U_k e^{s_k k}=O\left(\frac{r^2}{nA^2}\right),\qquad
+ U_m e^{sm}\le \left(2M\,\frac{ns}{r}+o(1)\right)\frac{r^2}{nA^2}.
+\end{equation}
+
+Group consecutive summands of \eqref{eq:marked} starting at even $i\ge k$. Before the factor two, each pair is at most $\frac{(1+o(1))U_iU_{n-i}}{U_n}$ by \eqref{eq:step}. This also bounds a last unpaired summand. The indices below $m$ cost $o(\frac{r^2}{A^2})$ by \eqref{eq:product} and the first estimate in \eqref{eq:chord}. There are at most $\frac{n}{4}+1$ pairs left. The second estimate gives the desired upper bound with $ns$ in place of $2(F(\frac{n}{2})-F(n))$.
+
+To obtain the sharper constant, suppose along a sequence of $n,q$ that
+\[
+                 ns-2(F(n/2)-F(n))\ge \eta r
+\]
+for some fixed $\eta>0$. The chord on $[m,n]$ exceeds $F$ by at least $\frac{\eta r}{2}$ at $\frac{n}{2}$. The difference is concave and nonnegative. For each fixed $0<\delta<\frac{1}{2}$ it is at least $\frac{\delta\eta r}{2}$ on $[\delta n,\frac{n}{2}]$ for large $n$. Thus the bound in \eqref{eq:product} with $l=m$ gains a factor $e^{-\frac{\delta\eta r}{2}}$ there. The remaining indices from $m$ to $\delta n$ cost $O(\frac{\delta r^2}{A^2})$ with an absolute constant for the fixed chain and scale. Sending $\delta$ to zero makes the whole middle contribution $o(\frac{r^2}{A^2})$. On sequences where the displayed difference is $o(r)$ the earlier bound already gives \eqref{eq:central}. Taking subsequences of the bounded nonnegative difference divided by $r$ proves uniformity.
+
+\subsection{Integration and the two intervals}
+
+The crude bound $|\partial_q\log U_n-2C_n|\le \frac{C r^2}{A^2}$ and \eqref{eq:partial} give
+\begin{equation}\label{eq:logsurvive}
+ \log U_n(q)=\log U_n(1)-2\log\big(1+(1-q)(G_n-1)\big)+O(r^2/x),
+\end{equation}
+since $\int_0^1 A^{-2}\dd q=\frac{1}{1+cx}$. Apply this at even indices nearest $\frac{n}{2}$ and $n$. The two logarithmic correction terms differ by $O(\frac{r}{x})$, so
+\[
+             \frac{F(n/2)-F(n)}r= Z_{\lfloor n/2\rfloor}+o(1)
+\]
+uniformly in $q$. Finally,
+\[
+ \log\frac1{R_n}=\int_0^1(\partial_q\log U_n-2C_n)\dd q
+                         +O(r^2/x^2),
+\]
+by \eqref{eq:partial}. This proves \eqref{eq:ybound} for even $n$. For odd $n$ the error in the unscaled logarithm is $O(\frac{r}{n})$ by \eqref{eq:step} and \eqref{eq:local}. Changing $n$ by one changes $M$ by $o(1)$, using \eqref{eq:scale} to bound the change of the lower cutoff and \eqref{eq:local} to bound the intervening mass. This proves Proposition~\ref{prop:local}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Since $M\le L+o(1)$, the proposition gives \eqref{eq:adjacent} and the upper bounds in \eqref{eq:rate} and \eqref{eq:region}. If $\liminf Z_n>0$, the ratios $\frac{p_n+p_{n+1}}{p_{2n}+p_{2n+1}}$ tend to infinity. Along powers of two the paired probabilities then decrease at least geometrically with ratio $\frac{1}{4}$ eventually. Monotonicity on even indices would give $\sum p_n<\infty$, a contradiction. Thus $\liminf Z_n=0$, and \eqref{eq:ybound} at even times gives $\liminf Y_n=0$. By \eqref{eq:local}, \eqref{eq:step} and \eqref{eq:scale}, the successive differences of both bounded sequences tend to zero. Each intermediate value between the lower and upper limits is therefore a subsequential limit.
+\end{proof}

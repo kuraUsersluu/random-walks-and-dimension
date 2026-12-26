@@ -1,0 +1,90 @@
+\section{Stability, prescribed functions and the size of the steps}\label{sec:scope}
+
+\subsection{Varying one generator}
+
+Zheng \cite[Section~2.1, p.~3344]{Zheng} formulates the stability problem for the speed and entropy functions on a fixed group. Hutchcroft \cite[p.~4]{Hutchcroft} asks about speed across Cayley graphs, including the distinction between linear and sublinear speed. The simultaneous part of Theorem~\ref{thm:transfer} gives a reduction for these problems.
+
+\begin{corollary}\label{cor:stability}
+Fix $m\ge3$ and take either $L$ or $H$. The following assertions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On each infinite finitely generated group the function is comparable for every two symmetric finitely supported rational generating laws.
+\item On each such group it is comparable for all simple walks on Cayley graphs of finite degree.
+\item On each such group it is comparable for pairs of uniform walks with generating sets
+\[
+         \{a,a^{-1},b\},\qquad \{a,a^{-1},h^{-1}bh\},
+\]
+where $a$ has order $m$, $b$ is an involution and both Cayley graphs are nonbipartite of girth $m$.
+\end{enumerate}
+The equivalence remains valid for stability of linear growth of the function. It also holds with the groups restricted to finitely presented groups.
+\end{corollary}
+\begin{proof}
+The implications from (i) to (ii) and from (ii) to (iii) are restrictions. For the converse apply Theorem~\ref{thm:transfer} to the two laws at once and compose the comparisons on the two sides of (iii). Linear growth is preserved by each comparison, and finite presentation passes to the new group.
+\end{proof}
+
+The group in (iii) may depend on the whole input pair. The reduction thus transfers a universal assertion or a counterexample. To deduce stability still requires an estimate on the effect of the conjugation. For $R$ the two inequalities already follow from Lemma~\ref{lem:order}. For $L$, \paperref{quantiles}{thm:graph} also transfers the comparisons to the $L^p$ size of the distance for every fixed $p>0$ and to each fixed quantile strictly between zero and one. The hypotheses there hold for each of the finite generating laws in the word metric.
+
+\subsection{Prescribing the three functions}
+
+Consider the joint problem for speed and entropy in \cite[Questions~1 and~2]{Amir} with the return cost as an additional function. The class of triples of functions $(L,H,R)$ up to $\asymp$ is the same for rational symmetric finitely supported generating laws as for the cubic walks of any one girth above. One may prescribe both Hilbert compressions as well. In particular the infimum of equivariant Hilbert compression for simple walks under $R(n)\lesssim n^\gamma$ in \cite[Problem~9.4]{BZ} is unchanged by the cubic restriction. This keeps the constant-factor hypothesis, even when $\frac{R(n)}{n^\gamma}$ has no limit.
+
+\begin{corollary}\label{cor:region}
+For simple walk on nonbipartite cubic Cayley graphs of any fixed girth $m\ge3$, the exact range of
+\[
+ L(n)=n^{\alpha+o(1)},\qquad H(n)=n^{\beta+o(1)},\qquad
+                   -\log\PP(X_n=e)=n^{\gamma+o(1)}
+\]
+with $\frac{1}{2}\le\beta\le1$ is
+\[
+       \beta\le\alpha\le\frac{1+\beta}{2},
+             \qquad \frac{\beta}{1+\beta}\le\gamma\le\beta.
+\]
+Every point occurs on a group of exponential growth, with the additional choices of compression in \paperref{triples}{thm:compression}.
+\end{corollary}
+\begin{proof}
+The necessary bounds and the examples with no girth restriction are \paperref{triples}{thm:open} and \paperref{triples}{thm:compression}. The walks there are uniform on finite symmetric generating sets, so Theorem~\ref{thm:transfer} applies. Multiplicative constants disappear on taking logarithms and dividing by $\log n$.
+\end{proof}
+
+\begin{corollary}\label{cor:budget}
+Let $u(n)\ge n^{\frac{1}{3}}$ be nondecreasing. For $N\ge1$ let $k(N)$ be the least positive integer $k$ such that
+\[
+               \sum_{\substack{n=2^j,\ j\ge0\\ n/u(n)\le N}}
+                     \exp\left(-k\,\frac{u(n)^2}{n}\right)\le\frac12 .
+\]
+For each $m\ge3$ there is a nonbipartite cubic Cayley graph of girth $m$ and exponential growth with
+\[
+                    R(n)\lesssim u(n),\qquad H(N)\asymp N/k(N).
+\]
+This attains the general upper order of entropy under the stated return bound.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:transfer} to the degree-four simple walk of \paperref{shears}{thm:entropy}. That theorem also gives the general upper bound. The new group has a finite-index subgroup with locally finite normal subgroup and abelian quotient. Indeed $K$ is a subgroup of a finite power of the original group, whose quotient by a locally finite normal subgroup is cyclic. Intersect $K$ with the corresponding product of normal subgroups.
+\end{proof}
+
+\subsection{Real weights and unbounded jumps}
+
+The departure probabilities from any finite network with rational transition probabilities are rational. Indeed the hitting equations have an invertible rational matrix after the absorbing states are removed. A uniform finite choice of labels has the same restriction. Approximating real weights at fixed time gives errors that can accumulate over arbitrarily many steps. Thus this exact simulation alone gives no uniform comparison for general real weights. A class of such comparisons follows by allowing independent changes of time.
+
+\begin{proposition}\label{prop:clock}
+In part \textup{(ii)} of Theorem~\ref{thm:transfer} the same cubic walks give the comparisons when $\mu_i$ on the right of~\eqref{eq:LH} and~\eqref{eq:cost} is replaced by
+\[
+              \sum_{j\ge0}\PP(T_i=j)\mu_i^{*j},
+          \qquad 0<\EE T_i<\infty ,
+\]
+where $T_i$ are nonnegative integer valued. Use the original word lengths on $G$ and the even return cost on the right. The new laws may generate proper subgroups, as for a constant clock of two steps on $\Z$ with nearest-neighbour steps.
+\end{proposition}
+\begin{proof}
+Suppress $i$ and write $S_n$ for the sum of $n$ independent copies of $T$. The new endpoint has law $\mu^{*S_n}$ conditional on this sum. Its mean length is $\EE L_\mu(S_n)$ and its entropy lies between $\EE H_\mu(S_n)$ and that quantity plus $H(S_n)$. Comparison with a geometric distribution of mean $n\EE T$ gives $H(S_n)\le1+\log(1+n\EE T)$. For $L$ and $H$ the lower estimates now follow from the law of large numbers and Lemma~\ref{lem:floor}. For the upper estimates divide $S_n$ into blocks of $n$ steps and one remainder. The expected number of blocks is bounded by $1+\EE T$, and each block costs at most a constant times the value at $n$ by the proof of Lemma~\ref{lem:floor}.
+
+The chance that $S_{2n}$ is even is $\frac{1+(\EE(-1)^T)^{2n}}{2}\ge\frac{1}{2}$. Thus for a large integer $C$ there is probability at least $\frac{1}{4}$ of an even count at most $2Cn$, giving a return probability at least $\frac{\mu^{*2Cn}(e)}{4}$. For some $c>0$, $\PP(S_{2n}<cn)$ is exponentially small, by counting the nonzero terms. At every larger count the return probability is at most $\mu^{*2\lfloor \frac{cn}{2}\rfloor}(e)$ by the argument of Lemma~\ref{lem:lazy}. Taking logarithms proves the comparison.
+\end{proof}
+
+For example a geometric time with $\PP(T=j)=(1-t)t^j$ gives full support. Its atom at $e$ is a nonconstant analytic function of $t$ on $(0,1)$, since the derivative at zero is $\mu(e)-1<0$. Hence the atom is irrational except on a countable set of parameters.
+
+Finite first moment of the step itself is insufficient. On $\Z$ take the equal mixture of the law with probabilities $\frac{2^{-|k|}}{3}$ at $k\in\Z$ and an independent fair sign times a magnitude with
+\[
+                         \PP(\text{magnitude}=4^j)=7\cdot 8^{-j},
+                              \qquad j\ge1 .
+\]
+This symmetric law has full support, rational probabilities and finite first moment. At $n=8^j$ the probability of at least one step of magnitude at least $4^j$ is bounded away from zero. Given the magnitudes, averaging over the sign of a largest step gives conditional expected distance at least that magnitude, by $|x+y|+|x-y|\ge2|y|$. Thus $L(n)\gtrsim n^{\frac{2}{3}}$ along these times, whereas $H(n)=O(\log n)$ by geometric comparison for the absolute value and one sign bit.
+
+Every symmetric finite-range group walk satisfies $L(n)^2\lesssim n(1+H(n))$. Indeed in the support metric expansion of $t^n$ in the Chebyshev polynomials $T_j$ has coefficients $\PP(|Z_n|=j)$ for simple walk $Z$ on $\Z$, by taking real parts at $t=\cos\theta$. The operator $T_j(P)$ has norm at most one and range at most $j$. Each endpoint at distance $d$ therefore has probability at most $\PP(|Z_n|\ge d)\le2\exp(-\frac{d^2}{2n})$. Averaging negative logarithms proves the bound. Hence no such walk can match even the first two functions of this example.

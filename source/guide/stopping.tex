@@ -1,0 +1,49 @@
+\section{Information from stopping and exit times}\label{sec:stopping}
+
+There is a way to determine $q$ from mean times alone, without choosing a metric. Let the chain on a countable state space be reversible with respect to $m$, with $0<m(x)<\infty$ for each state. At volume $v>0$ impose an upper bound on the probability of stopping at each vertex. Write
+\[
+     T_o(v)=\inf\{\EE_o\tau:\ \PP_o(X_\tau=x)\le m(x)/v
+                                      \text{ for all }x\}.
+\]
+Allow independent randomization and almost surely finite stopping times starting at zero, with the empty infimum equal to infinity. A terminal law satisfying the bound needs support of $m$-mass at least $v$. The exact formula of \paperref{stopping}{thm:green} is
+\begin{equation}\label{eq:stop}
+                  G=2m(o)\int_0^\infty T_o(v)\frac{\dd v}{v^2}.
+\end{equation}
+The factor $m(o)$ converts the Green density to the expected number of visits. For $v\le m(o)$ one may stop immediately. If $T_o(v)\asymp v(\log v)^\delta$ at infinity,~\eqref{eq:stop} and the integral test give recurrence exactly for $\delta\ge-1$.
+
+\subsection{One curve and several spectral dimensions}
+
+For $0<\gamma<1$ one can keep the entire function $T_o(v)\asymp v^\gamma$ and the measure $m$ fixed on a single planar ladder, while realizing every spectral dimension in
+\[
+                        \left[4-2\gamma,\frac2\gamma\right].
+\]
+This is \paperref{dimensions}{thm:ladder} with volume exponent $\frac{2}{\gamma}$. In particular $\gamma=\frac{4}{5}$ gives the interval $[\frac{12}{5},\frac{5}{2}]$. The law of the first exit location and the mean exit time from each root ball agree as well. The curve determines the sum of the return probabilities, while individual terms may decay at different rates.
+
+At the boundary $T_o(v)\asymp v$, consider an irreducible chain on a countably infinite space with $m(x)\ge1$. By \paperref{obstacle}{thm:critical} and \paperref{obstacle}{thm:tree}, the bounds
+\[
+        \frac{\log\log n}{n\log n}\lesssim p_{2n}
+                           \lesssim\frac{\log\log n}{n}
+\]
+are both attained in order along different sequences in one weighted tree. The constants can absorb the fixed mass $m(o)$.
+
+\subsection{A family of discounts}
+
+Replace $P$ by $zP$, $0<z<1$, sending the missing probability to a cemetery state. If $\xi$ is the killing time, require $\tau\le\xi$ and leave the cemetery mass unrestricted. Write $T_{o,z}$ for the corresponding minimum. Then \paperref{stopping}{thm:form} yields
+\[
+              \sum_{n\ge0}p_n z^n=2m(o)\int_0^\infty
+                                   T_{o,z}(v)\frac{\dd v}{v^2}.
+\]
+Knowing this function of $z$ determines every $p_n$ by uniqueness of power series. Varying the discount therefore distinguishes the walks on the ladder.
+
+Exit data also become more informative when the set can depend on the discount. For the first exit time $\tau_A$ from a set $A$, put
+\[
+         M_z(v)=\sup_{\substack{o\in A,\ A\text{ finite}\\m(A)\le v}}
+                    \EE_o\sum_{0\le n<\tau_A}z^n ,
+\]
+with zero for an empty supremum. The comparison in \paperref{exits}{thm:resolvent} reads
+\[
+       \frac{G}{m(o)}
+       \ \le\ \int_0^\infty\int_0^1 M_z(v)^2\dd z\,\frac{\dd v}{v^2}
+       \ \le\ \frac{4G}{m(o)} .
+\]
+Observing when the walk first reaches every successive sphere about $o$ records only the running maximum of its distance. By \paperref{passage}{thm:main}, the entire joint distribution of these times can stay fixed on one locally finite graph for a family of symmetric walks with every $q\in[q_0,1]$, for any prescribed $\frac{3}{4}<q_0<1$. The choices of route through a sphere can affect a return without affecting the running maximum.

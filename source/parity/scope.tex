@@ -1,0 +1,106 @@
+\section{Single-time limits and the negative spectrum}\label{sec:scope}
+
+\subsection{A test at one endpoint}
+In the divergent case, the negative part of the killed measure determines whether the single-time limit holds. More precisely, with $h$ from \eqref{eq:scale} and $\nu_-$ from \eqref{eq:parts}, for $0\le A\le1$ we have the equivalence
+\begin{equation}\label{eq:test}
+\begin{aligned}
+   (\xi_{2n},\xi_{2n+1})&\longrightarrow
+                     \big(C_\gamma(1+A),C_\gamma(1-A)\big)\\
+              &\Longleftrightarrow\qquad
+       \frac{\nu_-([1-x,1])}{h(1/x)}
+                  \longrightarrow\frac{A}{\Gamma(3-\gamma)}
+                            \qquad(x\downarrow0).
+\end{aligned}
+\end{equation}
+Indeed the first limit says $\frac{d_n^-}{h(n)}\to A$ by \eqref{eq:t}. Push the part of $\nu_-$ on $(0,1]$ forward under $t\mapsto-\log t$ and denote its mass on $[0,u]$ by $M(u)$. The spectral moments are now Laplace integrals. The limit for $d_n^-$ is equivalent to
+\[
+          \int_{[0,\infty)}e^{-Nu}\dd M(u)/h(N)\longrightarrow A
+\]
+for real $N\to\infty$, by monotonicity and uniform slow variation. To deduce the limit for $M$, proceed as in Lemma~\ref{lem:tauber}. The image of $\frac{e^{-Nu}\dd M(u)}{h(N)}$ under $u\mapsto e^{-Nu}$ has $j$th moment tending to $\frac{A}{(j+1)^{2-\gamma}}$. The same approximation with $\frac{\one_{[e^{-1},1]}(x)}{x}$ gives $\frac{M(\frac{1}{N})}{h(N)}\to \frac{A}{\Gamma(3-\gamma)}$.
+
+Conversely, if this last limit holds then
+\[
+   \frac1{h(N)}\int_{[0,\infty)}e^{-Nu}\dd M(u)
+                   =\int_0^\infty e^{-v}\frac{M(v/N)}{h(N)}\dd v
+                   \longrightarrow A .
+\]
+For $\frac{v}{N}$ sufficiently small use \eqref{eq:potter} to bound the quotient by $C(v^{2-\gamma-\frac{1}{2}}+v^{2-\gamma+\frac{1}{2}})$. The remaining integral vanishes in the limit by finiteness of the measure and exponential decay. Finally $-\log(1-x)\sim x$ gives \eqref{eq:test}.
+
+For $A=0$ this proves that a spectral gap at $-\rho$ is sufficient. In particular if $P(x,x)\ge\delta>0$ everywhere then $P-\delta I$ has nonnegative entries. Testing on absolute values shows that its norm equals the top of its spectrum, at most $\rho-\delta$. Thus $P\ge(2\delta-\rho)I$ as a quadratic form, and the killed compression also has the required gap after normalization. The construction with $a=0$ still has negative killed spectrum reaching $-1$ in \eqref{eq:killed}, because the measure on the left ray has full support. Hence the mass condition in \eqref{eq:test} is strictly weaker than separation of the spectral endpoints.
+
+\subsection{Recovering the negative part from ordinary returns}
+
+We prove Theorem~\ref{thm:difference}. Assume \eqref{eq:data} and $U(1)=\infty$. As in Section~\ref{sec:recover}, split the spectral measure of $\frac{P}{\rho}$ at the root, writing
+\[
+       a_n=s_n^++(-1)^n s_n^-,\qquad
+       s_n^\pm=\int_{[0,1]} t^n\dd\mu_\pm(t).
+\]
+Our first claim compares the negative spectral moments of the ordinary and killed chains,
+\begin{equation}\label{eq:negativecomparison}
+                       d_n^-=c^2 s_n^-+o(h(n)).
+\end{equation}
+In particular the endpoint test \eqref{eq:test} applies with $c^2\mu_-$ in place of $\nu_-$.
+
+By \eqref{eq:renew}, $U(-r)\to\frac{1}{c}$ as $r\uparrow1$. The alternating sums from the positive spectral parts have bounded derivatives, so
+\begin{align*}
+       \sum_{k\ge1} k s_k^- r^k
+          &=-rU'(-r)+O(1)\\
+          &=U(-r)^2\sum_{k\ge2} k d_k^- r^k+O(1).
+\end{align*}
+Take $r=e^{-\frac{1}{N}}$. The last sum is $O(N^2h(N))$ by $d_k^-=O(h(k))$ and \eqref{eq:abel}. The same bound holds for the first sum. Since $s_k^-$ is decreasing, the terms from $\frac{N}{2}$ to $N$ give $s_n^-=O(h(n))$ on taking $N=n$. Thus for $k\ge2$ the differences $w_k=d_k^--c^2s_k^-$ satisfy
+\begin{equation}\label{eq:cancel}
+  w_k=O(h(k)),\qquad
+  w_k-w_{k+1}=O(h(k)/k),\qquad
+  \sum_{k\ge2} k w_k e^{-k/N}=o(N^2 h(N)).
+\end{equation}
+The middle estimate follows by bounding $(1-t)t^{\lceil \frac{k}{2}\rceil}$ as in Section~\ref{sec:necessary}. For the last estimate we also used $N^2 h(N)\to\infty$.
+
+To remove the exponential weights give $e^{-\frac{k}{n}}$ signed mass
+\[
+                 \frac{k w_k e^{-k/n}}{n^2h(n)}.
+\]
+The total variation is uniformly bounded by \eqref{eq:abel}. Every fixed moment tends to zero by \eqref{eq:cancel} at $N=\frac{n}{j+1}$ for moment order $j$. Hence the integrals of continuous functions on $[0,1]$ tend to zero. If $|w_n|\ge\epsilon h(n)$ along a subsequence, the middle estimate of \eqref{eq:cancel} and uniform slow variation give a fixed $\delta>0$ such that on $n\le k\le (1+\delta)n$ all $w_k$ have the same sign and $|w_k|\ge\frac{\epsilon h(n)}{2}$. A nonnegative continuous function supported in $(e^{-(1+\delta)},e^{-1})$ and positive on a subinterval then has integral bounded away from zero in absolute value. This contradiction proves \eqref{eq:negativecomparison}.
+
+\subsection{First and second differences}
+By \eqref{eq:normal}, $h(n)=o(a_n)$ and $\frac{a_n}{n^2}=o(h(n))$, since $a_n\to0$ implies $G_n(\frac{1}{\rho})=o(n)$. In particular $s_n^+\sim a_n$. The positive spectral part satisfies
+\[
+  0\le s_n^+-2s_{n+1}^++s_{n+2}^+
+    =\int_{[0,1]}t^n(1-t)^2\dd\mu_+(t)
+    \le \frac C{n^2}s_{\lfloor n/2\rfloor}^+=o(h(n)).
+\]
+The first differences of $s_n^-$ and of both $d_n^\pm$ are $O(\frac{h(n)}{n})$ by the same argument with one power of $1-t$. Consequently
+\begin{align*}
+       a_n-2a_{n+1}+a_{n+2} &=4(-1)^n s_n^-+o(h(n)),\\
+       b_n-b_{n+1}          &=2(-1)^n d_n^-+o(h(n)).
+\end{align*}
+Equations \eqref{eq:negativecomparison} and \eqref{eq:normal} give \eqref{eq:diff}. Both the vanishing of the normalized second difference and the limit $\xi_n\to C_\gamma$ are equivalent to $d_n^-=o(h(n))$.
+
+The cost of replacing half the second difference by the first difference is
+\[
+  a_n-a_{n+1}-\tfrac12(a_n-2a_{n+1}+a_{n+2})
+      =\tfrac12(a_n-a_{n+2})\sim\gamma a_n/n .
+\]
+Indeed $s_n^+-s_{n+1}^+$ decreases in $n$, and $s_n^+\sim n^{-\gamma}L(n)$. Its difference at $n$ lies between the mean differences on $[n,\lfloor(1+\delta)n\rfloor]$ and $[\lfloor(1-\delta)n\rfloor,n]$. After division by $\frac{a_n}{n}$ these means tend to $\frac{1-(1+\delta)^{-\gamma}}{\delta}$ and $\frac{(1-\delta)^{-\gamma}-1}{\delta}$, respectively. Let $\delta\downarrow0$ and use $s_n^--s_{n+2}^-=O(\frac{h(n)}{n})=o(\frac{a_n}{n})$.
+
+Thus the replacement is valid in \eqref{eq:diff} exactly when $\frac{G_n(\frac{1}{\rho})^2}{n}\to0$. By \eqref{eq:partial} and \eqref{eq:g} this gives the stated alternatives, completing the proof. In particular for $\gamma<\frac{1}{2}$ even the prescription $a(s)=0$ in Theorem~\ref{thm:profile} gives a normalized first difference tending to infinity along even times. For $\rho=\gamma=1$ we recover the formula of \paperref{first}{thm:sign}. In this case odd returns occur, $p_{2n}^{\frac{1}{2n}}\to1$, and \eqref{eq:t} gives $\frac{G_n^2(f_n+f_{n+1})}{p_n+p_{n+1}}\to1$ as required there.
+
+\subsection{The size and the speed of the oscillations}
+The assignment in \eqref{eq:profile} permits nonconstant oscillations even on a fixed multiplicative scale. For example take $a(s)=\frac{1+\cos(\omega s)}{2}$. The integral in that equation becomes
+\[
+        \frac12+\frac12\operatorname{Re}\left(
+             e^{\mathrm i\omega\log n}
+             \int_0^\infty v^{-\mathrm i\omega}
+                     \frac{v^{1-\gamma}e^{-v}}{\Gamma(2-\gamma)}\dd v
+                                          \right).
+\]
+The integral in parentheses multiplying $e^{\mathrm i\omega\log n}$ tends to one as $\omega\to0$, by dominated convergence. For small fixed $\omega>0$, multiplication of $n$ by $e^{\frac{\pi}{\omega}}$ reverses the sign of the oscillatory part up to rounding errors. At the other extreme, the estimate for $d_n^--d_{n+1}^-$ in Section~\ref{sec:necessary} implies
+\[
+                 t_{m_n}-t_n\longrightarrow0
+                 \qquad\text{whenever }m_n/n\longrightarrow1 .
+\]
+Indeed summing the moment differences between these indices costs $o(h(n))$, and $\frac{h(m_n)}{h(n)}\to1$. Thus the interval description has a restriction on the speed of motion through the interval. The explicit integral in Theorem~\ref{thm:profile} arises from the choice of how much of the positive spectral measure to reflect. In the necessity proof a comparison of moments followed from nonnegativity of the odd first-return probabilities.
+
+\input{profiles}
+
+\subsection{The two renewal regimes}
+When $U(1)=\infty$, the identity $U'=F'U^2$ amplifies the derivative near one. In the constructed chains the positive holding at the root keeps $U(-r)$ bounded as $r\uparrow1$. This explains how the alternating term can remain visible in \eqref{eq:parts} while disappearing in the ordinary returns. When $U(1)<\infty$, the middle of the return convolution is negligible and the two end intervals already determine the single-time limit. At $\gamma=1$ either regime can occur, according to the convergence of $\sum \frac{L(n)}{n}$. For instance $L(n)=(\log n)^{-a}$ for large $n$ permits all the intervals of Theorem~\ref{thm:main} exactly when $a\le1$.

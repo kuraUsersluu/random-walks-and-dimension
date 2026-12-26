@@ -1,0 +1,69 @@
+\section{Simple walks with matching spheres}\label{sec:unweighted}
+
+\subsection{Increasing the mean exit time}
+
+Let $d,w$ satisfy \eqref{eq:range}. Set $\gamma = d-w+2 \geq 1$ and take a graph from Lemma~\ref{lem:base} with sphere sizes $A_n$. At each vertex of $S_n$ attach a finite binary tree of height
+\[
+    h_n = 1 + \lfloor (w-2) \log_2(n+1) \rfloor.
+\]
+There is one new neighbor of the attachment vertex and there are $2^{j-1}$ new vertices at distance $j$ from it, $1 \leq j \leq h_n$. The tree has $2^{h_n}-1 \asymp (n+1)^{w-2}$ new vertices. Each such addition can be drawn in a small sector at the attachment vertex. Finite additions of this form preserve the number of ends. They preserve recurrence and transience because each excursion into an added tree returns almost surely.
+
+The new sphere sizes satisfy
+\begin{equation}\label{eq:attachments}
+    |S_n| = A_n + \sum_{j = 1}^n 2^{j-1} A_{n-j} \one_{\{j \leq h_{n-j}\}}
+    \asymp (n+1)^{\gamma-1+w-2} = (n+1)^{d-1}.
+\end{equation}
+For the upper bound use $j \leq h_n$. For the lower bound take the term $j = h_{\lfloor \frac{n}{2}\rfloor}$ for large $n$. The degrees stay bounded, so $V(R) \asymp R^d$.
+
+If the old degree was $q$ and the attached tree has $s$ new vertices, the expected time to take one step along an old edge is $1 + \frac{2s}{q}$. Indeed, starting from a child whose subtree has $s$ vertices, the mean time to reach its parent is $2s-1$. To see this, let $s_1,\ldots,s_j$ be the sizes of the subtrees of its own children. By induction and the first step equation the mean time $u$ satisfies
+\[
+    (j+1)u = j+1 + \sum_{i=1}^j (2s_i-1+u), \qquad
+    u = 1 + 2\sum_{i=1}^j s_i = 2s-1.
+\]
+Thus each excursion from the attachment vertex has mean duration $2s$. The mean number of such excursions before an old edge is taken is $\frac{1}{q}$.
+
+Erasing the excursions gives the old walk. Counting full excursions up to the old walk's first visit to $S_R$ gives an upper bound for the new exit time. The conditional mean time per old step is at most $C R^{w-2}$, so the new mean is at most $C'R^w$ by Lemma~\ref{lem:base}. Conversely, until the old walk reaches $S_{\lfloor \frac{R}{2}\rfloor}$, all available trees are inside $B_R$ for large $R$, since their heights are $O_w(\log R)$. Apply \eqref{eq:annulus} with radius $\lfloor \frac{R}{2}\rfloor$. For each old step starting in this annulus the conditional expected time is at least $c R^{w-2}$. Summing these conditional expectations gives $T(R) \gtrsim R^w$.
+
+This gives all the recurrent examples and, when $d>w$, the transient examples. It remains to construct a transient graph with $T(R) \asymp V(R) \asymp R^d$ and to match the sphere data exactly.
+
+\subsection{A transient graph at the critical exponent}\label{sec:bridges}
+
+Take the tree with $b=d>2$ from Lemma~\ref{lem:base}, joining each level into a path. Call this graph $H$. Attach at $o$ a ray $v_0=o,v_1,v_2,\ldots$. At $v_k$ for $k \geq 1$ attach a finite binary tree as above, now of height $1+\lfloor(d-1)\log_2(k+1)\rfloor$. For each $m=2^j$, $j \geq 0$, add a path of length $32m^2+1$ between $v_m$ and the leftmost vertex of $S_m$ in $H$. Use disjoint new vertices in the interiors of the paths.
+
+Draw the ray to the left of $H$ and the connecting paths at their respective heights. The trees on the ray can be drawn to its left. The resulting graph is planar. Both $H$ and the ray have one end and are connected to each other outside any fixed finite ball by all sufficiently distant paths. The finite trees and the finitely many paths meeting the ball leave at most finitely many additional vertices in components disjoint from these two tails. Thus the graph has one end. It is transient since it contains the transient graph $H$.
+
+The connecting paths preserve the old root distances, since both endpoints have the same radius. A vertex $i$ edges along the path from $v_m$ has radius $m+\min\{i,32m^2+1-i\}$. Each new vertex has exactly one neighbor one level closer to $o$, with a horizontal edge between the two middle vertices. The paths add at most $O(\log(n+1))$ vertices to $S_n$. Applying the calculation of \eqref{eq:attachments} to the ray with the new heights gives $|S_n| \asymp (n+1)^{d-1}$. By transience and \eqref{eq:time}, $T(R) \lesssim R^d$.
+
+For the lower bound, we need many vertices $x$ with $\PP_x(\sigma_o < \tau_R)$ bounded below. Set $M=\lfloor \frac{R}{16}\rfloor$ and take $\frac{M}{4} \leq k \leq \frac{M}{2}$. For large $R$ the trees attached at $v_1,\ldots,v_{M-1}$ are entirely in $B_R$. Start at $v_k$ and stop at $v_0$ or $v_M$. Also stop with failure if the walk enters a connecting path from $v_m$ and reaches distance
+\[
+    \ell_m = \min\{R-m,32m^2+1\}
+\]
+along that path before returning. This counts every exit along the path and every crossing to $H$ as a failure. Near the midpoint the distance to $o$ can start decreasing, so we may count some further paths as failures as well.
+
+At $v_m$ the two ray edges have equal weight. Conditional on entering the connecting path, the chance of failure before returning is $\frac{1}{\ell_m}$. After we ignore excursions that return, the chance of failure before the next ray step is
+\[
+    \frac{1}{2\ell_m+1} \leq \frac{1}{2\ell_m}.
+\]
+Given no failure at this step, the two ray directions are still equally likely. Thus we can start with a simple symmetric walk on $\{0,\ldots,M\}$ and test for failure at each visit to such an $m$. The mean number of visits to $m$ before reaching either endpoint, starting at $k$, is
+\begin{equation}\label{eq:interval}
+    \frac{2\min(k,m)(M-\max(k,m))}{M} \leq 2m.
+\end{equation}
+Indeed, as a function of $k$ this expression vanishes at both endpoints and is linear on either side of $m$. At $m$ its value exceeds the average of the two neighbors by one. Thus the total probability of failure is at most
+\begin{align*}
+    \sum_{m=2^j<M} \frac{m}{\ell_m}
+    & \leq \sum_{j\geq 0} \frac{1}{32\cdot 2^j} + \frac{\sum_{2^j<M} 2^j}{R-M} \\
+    & \leq \frac{1}{16}+\frac{2}{15}<\frac{1}{4}.
+\end{align*}
+The unrestricted interval walk hits 0 first with probability $1-\frac{k}{M} \geq \frac{1}{2}$. Hence from $v_k$, and from every vertex in its attached tree, the chance of hitting $o$ before exit is at least $\frac{1}{4}$. The trees for $\frac{M}{4} \leq k \leq \frac{M}{2}$ together have order $R^d$ vertices. Use \eqref{eq:green} and $g_R(o) \geq \frac{1}{m(o)}$ to obtain $T(R) \gtrsim R^d$.
+
+\subsection{Matching the sizes and the sums of degrees}
+
+We finish the proof of Theorem~\ref{thm:classification}. In each graph constructed above, every non-root vertex has exactly one neighbor in the preceding layer. Put $b_n=\lceil(n+1)^{d-1}\rceil$. Write $A_n$ for the size of $S_n$ before the final change and $H_n$ for the number of horizontal edges in that sphere. Choose a positive integer $K$ such that $A_n,H_n \leq K b_n$ for $n \geq 1$ in both graphs.
+
+For each $n \geq 1$, attach new children only to the original vertices in $S_{n-1}$. First add $K b_n-H_n$ pairs of children, with both members of a pair joined to the same parent and to each other. Then add single leaves to make the total size of $S_n$ equal to $4K b_n$. There is room since at least $3K b_n$ new vertices are available. Distribute the pairs and single leaves as evenly as possible among the old parents. As $A_{n-1}\asymp b_n$, the new degrees are bounded. Each leaf or triangle is a finite attachment at one vertex, preserving planarity, one-endedness and the type of the walk.
+
+Each old step now takes a bounded mean time. Before reaching a new point in $S_R$ the walk must have reached an old point of $S_{R-1}$. Thus
+\[
+    T_{\mathrm{old}}(R-1) \leq T_{\mathrm{new}}(R) \leq C T_{\mathrm{old}}(R).
+\]
+For $n \geq 1$, after the change the degree sum on $S_n$ is $|S_n|+|S_{n+1}|+2K b_n$. At the root the degree is $|S_1|$. These quantities agree on the two graphs, as required. \hfill$\square$

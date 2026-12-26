@@ -1,0 +1,99 @@
+\section{Limits at the two parities}\label{sec:results}
+
+Let $P$ be an irreducible Markov chain on a countably infinite set, reversible for a measure assigning positive finite mass to each state. Fix a state $o$. Write
+\[
+ T=\inf\{n\ge1:X_n=o\},\qquad
+ p_n=\PP_o(X_n=o),\qquad f_n=\PP_o(T=n),\qquad
+ G_n(z)=\sum_{k=0}^n p_k z^k .
+\]
+Use $G_n=G_n(1)$. We assume
+\begin{equation}\label{eq:data}
+ p_n\sim \rho^n n^{-\gamma}L(n),\qquad
+ 0<\rho\le1,\quad \gamma>0 ,
+\end{equation}
+where $L$ is positive, measurable and slowly varying at infinity. Thus $\frac{L(tx)}{L(x)}\to1$ for each $t>0$. The asymptotic holds through all integer times. In particular the chain is aperiodic. At all sufficiently large times put
+\begin{equation}\label{eq:ratio}
+                       \xi_n=G_n(1/\rho)^2\,\frac{f_n}{p_n}.
+\end{equation}
+
+Already for $\rho=1$ and $p_n\sim \frac{L_0}{n}$, $L_0>0$, it is possible that
+\[
+       \xi_{2n}\longrightarrow1+a,\qquad
+       \xi_{2n+1}\longrightarrow1-a
+\]
+for any prescribed $0\le a\le1$. The mean of the two quantities must tend to one. This is consistent with the two-time estimate in \paperref{first}{thm:classification}. Indeed $G_n\sim L_0\log n$, $\frac{p_{2n}}{p_{4n}}\to2$, and that estimate gives $\frac{G_n^2(f_n+f_{n+1})}{p_n+p_{n+1}}\to1$. We determine the possible deviations at the individual times, including when the deviations have no limit.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:data}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $G_n(\frac{1}{\rho})\to\infty$, then $0<\gamma\le1$. Put
+\[
+              C_\gamma=\frac1{\Gamma(\gamma)\Gamma(2-\gamma)} .
+\]
+There is a nonempty closed interval $I\subset[0,1]$, possibly a singleton, such that the set of all subsequential limits of $(\xi_{2n},\xi_{2n+1})$ is
+\begin{equation}\label{eq:interval}
+      \big\{ \big(C_\gamma(1+t),C_\gamma(1-t)\big):t\in I\big\}.
+\end{equation}
+\item If $G_\infty(\frac{1}{\rho})<\infty$, then $\xi_n\to1$.
+\end{enumerate}
+Conversely, fix any data $\rho,\gamma,L$ in \eqref{eq:data}. If $\sum_{n\ge1} n^{-\gamma}L(n)$ diverges, every interval in \textup{(i)} occurs. If this series converges, any prescribed value $G_\infty(\frac{1}{\rho})>1$ occurs.
+
+All these choices can be realized on $\Z$ with $o=0$, jumps only to the two neighbors or the present site, $P(0,0)>0$, and
+\begin{equation}\label{eq:elliptic}
+                \inf_{x\in\Z}\min\{P(x,x-1),P(x,x+1)\}>0 .
+\end{equation}
+For $\rho=1$ the left half-line has no holding and
+\begin{equation}\label{eq:l2}
+\begin{aligned}
+ \sum_{x<0}\big\|P(x,x+\cdot)-(1/2,0,1/2)\big\|_2^2
+   +\sum_{x>0}\big\|P(x,x+\cdot)-(1/4,1/2,1/4)\big\|_2^2 <\infty ,
+\end{aligned}
+\end{equation}
+where each row is displayed in the order $-1,0,1$.
+\end{theorem}
+
+The constant $C_\gamma$ equals $H(1-\gamma)$ in \paperref{first}{thm:classification}, by the gamma reflection formula when $\gamma<1$ and $H(0)=1$ otherwise. In the divergent case $1-\gamma$ is the index of regular variation of $G_n(\frac{1}{\rho})$. The next assertion gives more information on the order in which the deviations can occur.
+\begin{theorem}\label{thm:profile}
+Fix $\rho,\gamma,L$ as in \eqref{eq:data} with $\sum n^{-\gamma}L(n)=\infty$. For every measurable $a:\R\to[0,1]$, one can choose a chain on $\Z$ with \eqref{eq:data}, \eqref{eq:elliptic} and the other transition properties in Theorem~\ref{thm:main} such that
+\begin{equation}\label{eq:profile}
+ \frac{\xi_n}{C_\gamma}
+   =1+(-1)^n\int_0^\infty
+          a(\log n-\log v)\frac{v^{1-\gamma}e^{-v}}{\Gamma(2-\gamma)}\dd v
+     +o(1).
+\end{equation}
+\end{theorem}
+
+If $a(s+t)-a(s)\to0$ as $s\to\infty$ for every fixed $t$, dominated convergence replaces the integral by $a(\log n)+o(1)$. For an interval $[A,B]\subset[0,1]$ take
+\[
+              a(s)=\frac{A+B}2+\frac{B-A}2\sin(\log s)
+                      \qquad(s\ge1)
+\]
+and extend it constantly to the left. The change from $2n$ to $2n+1$ in $\log\log n$ tends to zero, and this increasing sequence is unbounded with increments tending to zero on either parity. Thus Theorem~\ref{thm:profile} implies the realization of \eqref{eq:interval}. Proposition~\ref{prop:profile} characterizes the chains admitting the integral formula by a condition on spectral mass in short intervals.
+
+\subsection*{A test using ordinary returns}
+We will also give a test using only the return probabilities and their second differences. Define
+\[
+            a_n=\rho^{-n}p_n,\qquad b_n=\rho^{-n}f_n,\qquad
+            c=1-\sum_{n\ge1}(-1)^n b_n .
+\]
+The first-return decomposition gives $\sum b_n\le1$ by \eqref{eq:renew} below. Since odd returns are possible, $c>0$.
+
+\begin{theorem}\label{thm:difference}
+Under \eqref{eq:data}, suppose $G_n(\frac{1}{\rho})\to\infty$. Then
+\begin{equation}\label{eq:diff}
+ b_n-b_{n+1}
+     =\frac{c^2}2\big(a_n-2a_{n+1}+a_{n+2}\big)
+         +o\left(\frac{a_n}{G_n(1/\rho)^2}\right).
+\end{equation}
+In particular $\xi_n\to C_\gamma$ if and only if
+\[
+            G_n(1/\rho)^2\frac{a_n-2a_{n+1}+a_{n+2}}{a_n}
+                        \longrightarrow0 .
+\]
+One can replace $\frac{a_n-2a_{n+1}+a_{n+2}}{2}$ in \eqref{eq:diff} by $a_n-a_{n+1}$ exactly when $\gamma>\frac{1}{2}$, or $\gamma=\frac{1}{2}$ and $L(n)\to0$.
+\end{theorem}
+
+\subsection*{Two spectral endpoints}
+The first-return probabilities are moments of the chain killed at $o$. Its positive spectral endpoint determines the mean over the two parities. Its negative endpoint can contribute a term of the same order with an alternating sign. In the divergent case the renewal identity allows this term to be much smaller in the ordinary return probabilities.
+
+We construct the killed chain first. One half-line supplies a measure symmetric about zero. The other supplies the rest of the positive part. The freedom to divide the positive part between the half-lines gives the function $a$ in \eqref{eq:profile}. We use orthogonal polynomials to obtain nearest-neighbor transitions, and a norm estimate for monic polynomials to prove \eqref{eq:elliptic} and \eqref{eq:l2}.

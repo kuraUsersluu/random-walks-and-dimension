@@ -1,0 +1,49 @@
+\section{Comparison of the Fourier integrals}\label{sec:ratio}
+
+\begin{proof}[Proof of the return ratio in Theorem~\ref{thm:comparison}]
+Write $\psi=\widehat\nu$ and retain $\phi=\widehat\mu$. We first work under $\PP_{\mu,N}$. Take a centered Gaussian family $W(h)$ indexed by $h\in A_\mu$ with covariance $\EE[W(h)W(k)]=\langle h,k\rangle_\mu$. One can define it by assigning independent standard normals to an orthonormal basis and extending linearly in $L^2$.
+
+For each $g\in G$ we have
+\[
+    2N(1-\operatorname{Re}\chi(g))
+       =Y_N(g)^2+N(1-\operatorname{Re}\chi(g))^2.
+\]
+The last term tends to zero in probability, since $N(1-\operatorname{Re}\chi(g))$ is bounded in $L^1$ by~\eqref{eq:word}. Using Theorem~\ref{thm:gaussian} on finite sets and $\sum_g(\nu(g)-\mu(g))=0$, we obtain
+\begin{align}
+    N(\psi-\phi)
+       &=-\sum_g(\nu(g)-\mu(g))\,N(1-\operatorname{Re}\chi(g)) \notag\\
+       &\ \xrightarrow{\ \mathrm{law}\ }\ -\tfrac12 Q,\qquad
+             Q=\sum_g(\nu(g)-\mu(g))\,W(v_g)^2 . \label{eq:quadratic}
+\end{align}
+Indeed the expected absolute tail on either side outside a finite set $E$ is at most
+\[
+    C_\mu\sum_{g\notin E}|\nu(g)-\mu(g)|\ell_\mu(g)^2,
+\]
+by~\eqref{eq:word} and $\EE W(v_g)^2=\|v_g\|_\mu^2\leq\ell_\mu(g)^2$. This bound tends to zero as $E$ increases to $G$.
+
+Since $\phi\to1$ in probability, $\frac{N(\psi-\phi)}{\phi}$ has the same limit in law. The functions $(1+\frac{x}{N})_+^N$ converge to $e^x$ uniformly on compact intervals. Consequently,
+\[
+    \left(\frac{\psi_+}{\phi}\right)^N
+                  \xrightarrow{\ \mathrm{law}\ }e^{-\frac12 Q}.
+\]
+Restricting the numerator integral to $\{\phi>0\}$ and then truncating the nonnegative integrands at a fixed height gives
+\begin{equation}\label{eq:lower}
+    \liminf_{N\to\infty}\frac{I_N(\nu)}{I_N(\mu)}
+       \geq\liminf_{N\to\infty}\EE_{\mu,N}\left(\frac{\psi_+}{\phi}\right)^N
+       \geq\EE e^{-\frac12 Q}.
+\end{equation}
+
+To evaluate this expectation, let $(e_j)$ be orthonormal eigenvectors for the nonzero eigenvalues $\lambda_j$ of $T-I$, repeated according to multiplicity. By~\eqref{eq:operator},
+\[
+    Q=\sum_j\lambda_j W(e_j)^2\qquad\text{in }L^1 .
+\]
+To justify the change of basis, first work in finite dimension. Replacing $v\otimes v$ by $W(v)^2$ extends linearly to the quadratic form of any symmetric matrix in the Gaussian coordinates. Its $L^1$ norm is at most the trace norm of the matrix, as seen by diagonalizing. Thus the map extends by continuity to self-adjoint trace class operators. Both expansions of $T-I$ converge in trace norm and have the same image.
+
+The variables $W(e_j)$ are independent standard normals, $\sum_j|\lambda_j|<\infty$ and $\inf_j(1+\lambda_j)>0$ when there are nonzero eigenvalues. Integration of the one-dimensional Gaussian densities gives
+\[
+    \EE e^{-\frac12 Q}=\prod_j(1+\lambda_j)^{-\frac12}=(\det T)^{-\frac12}.
+\]
+Indeed the product over negative eigenvalues is finite and follows by monotone convergence. The remaining factors follow by bounded convergence and independence.
+
+Interchanging $\mu$ and $\nu$ in~\eqref{eq:lower} replaces $T$ by $T^{-1}$ on the same space with the equivalent inner product $\langle\cdot,\cdot\rangle_\nu$. Its determinant is $(\det T)^{-1}$, since each eigenvalue $1+\lambda_j$ becomes $(1+\lambda_j)^{-1}$. We obtain the matching upper bound and hence $\frac{I_N(\nu)}{I_N(\mu)}\to\frac{1}{\sqrt{\det T}}$. Formula~\eqref{eq:period} supplies the two period factors.
+\end{proof}

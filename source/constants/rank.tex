@@ -1,0 +1,105 @@
+\section{The rank retained on a random interval}\label{sec:rank}
+
+Extend the sequence of steps to a two-sided independent sequence. Place step $l$ on the edge from $l-1$ to $l$ in $\Z$. For level $j$, cut each edge with level higher than $j$. The remaining intervals have finite length almost surely. Length counts vertices. For $I=[l,k]\cap\Z$ set
+\[
+   U(I)=\operatorname{span}_{\mathbb F_2}
+           \{1,u_{l+1},u_{l+1}u_{l+2},\ldots,u_{l+1}\cdots u_k\},
+                 \qquad r(I)=\dim U(I).
+\]
+Only internal edges enter this definition. On an interval of level $j$ the span lies in $K_j$.
+
+Use $\EE_j$ for expectation on a level $j$ interval $I$ beginning immediately after a cut. Thus $|I|$ is geometric on $\{1,2,\ldots\}$ with parameter $s_j$. For $j_0\le i<j$ this interval is a concatenation of a geometric number of level $i$ intervals with parameter $\frac{s_j}{s_i}$. Their internal data are independent with the level $i$ law and independent of this number. Indeed the first edge with level greater than $i$ ends each such interval. Its conditional level exceeds $j$ with probability $\frac{s_j}{s_i}$, independently of the preceding data. In particular for any nonnegative function $f$ of one interval and its internal data,
+\begin{equation}\label{eq:renewal}
+     s_j\EE_j\sum_{\substack{I'\subseteq I\\ \text{level }i}} f(I')
+                         =s_i\EE_i f(I').
+\end{equation}
+Here and below the sum is over full intervals in the partition at the indicated level.
+
+\subsection{A lower bound for the rank at one extension}
+
+Put $b_j=\lfloor(1-\frac{1}{\log j})D_j\rfloor$. When $j>j_0$ let $I_1,\ldots,I_q$ be the consecutive level $j-1$ intervals inside $I$. When $j=j_0$ use singletons. Call the interval bad if
+\begin{equation}\label{eq:bad}
+              r(I)<\min\left(b_j,\sum_{t=1}^q r(I_t)\right).
+\end{equation}
+
+\begin{lemma}\label{lem:lists}
+One can choose the lists so that at every level
+\begin{equation}\label{eq:badbound}
+                  s_j\EE_j[|I|\one_{\{I\text{ bad}\}}]\lesssim j^{-4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+As in \paperref{fields}{lem:loss}, choose the lists successively, and at level $j>j_0$ initially sample independent uniform entries in $K_j^\times$. Weight the interval law by $s_j|I|$ to obtain a probability measure. This is the law of the interval containing time zero, forgetting the location of zero within it. Indeed an interval of length $l$ has $l$ possible starting points for this event, each with a cut immediately before it of probability $s_j$.
+
+For $j>j_0$, on either side of zero, among the edges of level at least $j$, each ends the interval with probability $\frac{s_j}{s_{j-1}}\ge\frac{1}{4}$. Hence the number of separating edges of level $j$ has bounded second moment under the weighted law. The probability of a repeated list index among them is $O(j^{-4})$. At $j_0$ all multipliers are drawn uniformly, so no list or repetition estimate is needed.
+
+Condition on the levels, the lower-level transformations, the choices of lists or uniform affine maps and the list indices and signs. In the absence of a repeated index the multipliers on the separating edges are independent uniform elements of $K_j^\times$, averaging over the current list. Relative to the start of $I$ the successive subspaces are $c_t U(I_t)$, where $c_1=1$ and $c_2,\ldots,c_q$ are independent uniform multipliers. In fact each new $c_t$ is the product of its predecessor, a known internal product and one new uniform multiplier.
+
+Choose fixed subspaces inside the $U(I_t)$ with dimensions summing to the right hand side of~\eqref{eq:bad}. There are at most $2^{b_j}$ tuples of vectors in these subspaces. For each nonzero tuple the vanishing of its weighted sum either is impossible or specifies one of the random multipliers upon fixing all the others. Its probability is at most $\frac{1}{2^{D_j}-1}$. A union bound gives failure probability at most $2^{1+b_j-D_j}$. This and the repetition bound give~\eqref{eq:badbound} on average over the new list. Choose a list doing at least as well as the average. Only the lists up to level $j$ enter this argument.
+\end{proof}
+
+\subsection{A decreasing fraction of the interval length}
+
+For $j\ge j_0$ define
+\[
+                 t_j=c(\log j)^{2\gamma-1}(1+1/\log j).
+\]
+These fractions decrease and are less than one for large $j_0$ since $c<1$. We will prove, for $j$ running through powers of two starting at $j_0$,
+\begin{equation}\label{eq:cap}
+        s_j\EE_j\min(r(I),t_j |I|)\ge t_j-(\log j)^{-4}.
+\end{equation}
+The small extra term in $t_j$ is useful at $\gamma=\frac{1}{2}$, where the leading fraction is constant.
+
+First take $i\le l\le 2i$ with $i\ge j_0$. We claim that
+\begin{equation}\label{eq:long}
+          s_l\EE_l[|I|\one_{\{t_i|I|> b_l\}}]
+                       \lesssim \frac1{l(\log l)^{10}}.
+\end{equation}
+In fact~\eqref{eq:tail} gives
+\[
+       \frac{s_l b_l}{t_i}\ge \log l+15\log\log l
+\]
+for large $j_0$. To see this, $(\frac{\log i}{\log l})^{1-2\gamma}=1+O(\frac{1}{\log l})$ uniformly in this range, and $\frac{b_l}{D_l}=1+O(\frac{1}{\log l})$. For $k=\lfloor \frac{b_l}{t_i}\rfloor$ the left hand side of~\eqref{eq:long} equals $(1+k s_l)(1-s_l)^k$ by the geometric law, which gives the estimate.
+
+For $j=j_0$, outside the bad and long intervals we have $r(I)\ge t_j |I|$ by~\eqref{eq:bad} since each singleton has rank one. Thus~\eqref{eq:badbound} and~\eqref{eq:long} imply~\eqref{eq:cap}.
+
+Suppose~\eqref{eq:cap} holds at $i$ and let $j=2i$. On every intermediate level $i<l\le j$ use the same fraction $t_i$. On a level $l$ interval $J$ which is good and satisfies $t_i|J|\le b_l$,
+\[
+   \min(r(J),t_i|J|)\ge
+         \sum_{\substack{J'\subseteq J\\\text{level }l-1}}
+                      \min(r(J'),t_i|J'|).
+\]
+Indeed the sum is bounded by $t_i|J|$, by $b_l$, and by the sum of the ranks. On the other intervals lose at most $|J|$. Summing through the levels shows that
+\begin{equation}\label{eq:rankloss}
+           r(I)\ge \sum_{\substack{I'\subseteq I\\\text{level }i}}
+                        \min(r(I'),t_i|I'|)-E(I)
+\end{equation}
+where $E(I)$ is the sum of lengths of all bad or long intervals at the intermediate levels. By~\eqref{eq:renewal},~\eqref{eq:badbound} and~\eqref{eq:long},
+\[
+       s_j\EE_j E(I)\lesssim
+               \sum_{l=i+1}^j\left(l^{-4}+\frac1{l(\log l)^{10}}\right)
+                    \lesssim(\log j)^{-10}.
+\]
+
+At this point we decrease the fraction to $t_j$. A level $i$ interval has
+\[
+        \EE_i\big[t_j |I'|-\min(r(I'),t_i|I'|)\big]\le0 .
+\]
+Indeed $t_i-t_{2i}\gtrsim_c(\log i)^{-3}$ by the formula for $t_i$, so the induction hypothesis suffices. The displayed variable has second moment at most $\frac{2}{s_i^2}$ since its absolute value is at most $|I'|$. Given the number $q$ of level $i$ intervals in $I$, the expected positive part of the sum of these variables is therefore at most $\frac{\sqrt{2q}}{s_i}$ by independence. Since $\EE_j q=\frac{s_i}{s_j}$,~\eqref{eq:rankloss} gives
+\[
+        s_j\EE_j (t_j|I|-r(I))_+
+           \le\sqrt{2s_j/s_i}+s_j\EE_j E(I)
+                      \le(\log j)^{-4}
+\]
+for large $j_0$. This proves~\eqref{eq:cap}.
+
+\subsection{Restriction to a finite walk}
+
+Inside each level $j$ interval mark the times at which the next vector of the ordered list defining $U(I)$ increases the rank. The marks form a stationary set of times, and the probability of a mark at zero is $s_j\EE_j r(I)$. Indeed sum over the possible positions of zero relative to the cut before its interval. This counts every mark once.
+
+If $[0,n]$ lies in one such interval, the marked vectors there remain independent after restriction, since changing the initial time multiplies them by a common nonzero scalar. The probability of a cut among the $n$ edges is at most $n s_j$. Thus~\eqref{eq:cap} implies
+\[
+      \EE\dim\operatorname{span}\{z_0,\ldots,z_n\}
+        \ge(n+1)\big(t_j-(\log j)^{-4}-n s_j\big).
+\]
+Choose $j$ the smallest power of two at least $3\log_2 n$. Then $n s_j=o((\log j)^{-4})$ and $\log j\sim\log\log n$. Equation~\eqref{eq:rank} yields the lower bound in~\eqref{eq:exact}, completing Theorem~\ref{thm:sharp}.

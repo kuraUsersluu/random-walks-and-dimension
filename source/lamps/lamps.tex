@@ -1,0 +1,60 @@
+\section{A lower bound for returns on a wreath product}\label{sec:lamps}
+
+Write a state of $H\wr B$ as $(\eta,x)$ where $x\in B$ and $\eta:B\to H$ differs from the identity at only finitely many points. A step $(\xi,y)$ on the right takes this state to
+\[
+   \big((\eta(z)\xi(x^{-1}z))_{z\in B},xy\big).
+\]
+A step may thus change several lamps and move the position. Here $B$ is infinite, $H$ is nontrivial and both are finitely generated. Let $P$ be the walk driven by any symmetric finitely supported probability law generating the wreath product, and $Q$ its projection onto $B$. Then $Q$ is symmetric, finitely supported and generating. We use its support to define the word metric on $B$ unless another generating set is specified. On $H$ fix any symmetric finitely supported generating walk $M$ with $\|M\|=1$ and at least two possible increments. The proof of Theorem~\ref{thm:wreath} verifies this assumption at each step of the construction.
+
+We first give a function that nearly attains the spectral radius on a ball. For any of the walks $J$, let $K=\frac{I+\frac{J}{\|J\|}}{2}$ and $s_j=K^j(e,e)$. The spectrum of $K$ lies in $[0,1]$. In its binomial expansion at time $2t$, half the weight is at even powers of $\frac{J}{\|J\|}$, whose diagonal entries decrease with the even index. Thus
+\[
+  s_{2t}\ge\tfrac12 e^{-h_J(t)},\qquad
+  \frac{s_{2t+1}}{s_{2t}}\ge s_{2t}^{1/(2t)}
+                    \ge1-\frac{h_J(t)+\log 2}{2t}
+\]
+by log-convexity. The nonnegative unit vector $v=\frac{K^t\one_{\{e\}}}{\sqrt{s_{2t}}}$ is supported in the ball of radius $t$ for the steps of $J$. It satisfies
+\begin{equation}\label{eq:test}
+ \frac{\langle v,Jv\rangle}{\|J\|}
+       =2\frac{s_{2t+1}}{s_{2t}}-1\ge1-\frac{1+h_J(t)}t .
+\end{equation}
+The error tends to zero by the root limit, also for a finite group.
+
+\begin{lemma}\label{lem:lift}
+The norms of $P$ and $Q$ coincide. For any nonnegative unit vector $u$ on the base with finite support $E$ and $\langle u,Qu\rangle\ge\frac{\|Q\|}{2}$, for every sufficiently large integer $t$ and all $n\ge1$,
+\begin{equation}\label{eq:lift}
+  h_P(n)\le C t\,\#E+Cn\left(1-\frac{\langle u,Qu\rangle}{\|Q\|}
+                              +\frac{1+h_M(t)}t\right).
+\end{equation}
+The constants and the lower threshold for $t$ are independent of $u$.
+\end{lemma}
+
+\begin{proof}
+For a function $g$ on the wreath product put $u(x)=\|g(\cdot,x)\|_2$. Each fixed step from position $x$ acts bijectively on the configurations, so Cauchy--Schwarz gives $|\langle g,Pg\rangle|\le\langle u,Qu\rangle$. Thus $\|P\|\le\|Q\|$.
+
+Conversely let $u$ be as in the lemma and take $v$ from \eqref{eq:test} for $J=M$. Write $R_s v(h)=v(hs)$ on the lamp group. For each of the finitely many lamp multipliers $s$ in the steps of $P$,
+\begin{equation}\label{eq:overlap}
+  1-\langle v,R_s v\rangle=\tfrac12\|v-R_s v\|_2^2
+     \le C\langle v,(I-M)v\rangle\le C(1+h_M(t))/t .
+\end{equation}
+Indeed the form is the weighted average of the squared differences divided by two for the generators of $M$. Write each $s$ as a fixed word in them and telescope using the isometries $R_s$.
+
+Choose a fixed finite set $D\subset B$ containing the identity and the supports of all $\xi$ in steps of $P$. From a position in $E$ only lamps in $ED$ can change. Define a nonnegative unit vector by
+\[
+ g(\eta,x)=u(x)\one_{\{\supp\eta\subset ED\}}
+                         \prod_{z\in ED}v(\eta(z)).
+\]
+At most $\#D$ factors change in a step. Taking inner products in the lamp coordinates and using \eqref{eq:overlap} gives
+\[
+ \langle g,Pg\rangle\ge (1-C(1+h_M(t))/t)\langle u,Qu\rangle,\qquad
+ \log\#\supp g\le C t\,\#E .
+\]
+The support estimate uses $\#\supp v\le C^t$ and $\#(ED)\le\#E\,\#D$. Letting $t\to\infty$ and taking the supremum in $u$ proves the reverse norm inequality. Write $\rho$ for the common norm.
+
+For large $t$ we have $\frac{\langle g,Pg\rangle}{\rho}\ge\frac{1}{4}$. Jensen's inequality for the spectral measure and the Cauchy--Schwarz bound $P^{2n}(x,y)\le P^{2n}(e,e)$ give
+\[
+   (\langle g,Pg\rangle/\rho)^{2n}
+    \le \langle g,(P/\rho)^{2n}g\rangle
+    \le \#\supp g\, e^{-h_P(n)}.
+\]
+Taking logarithms proves \eqref{eq:lift}.
+\end{proof}

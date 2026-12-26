@@ -1,0 +1,156 @@
+\section{Propagation along retained paths}\label{sec:paths}
+
+\subsection{The two sets of vertices}
+Truncate the average defining $F$ to $|u|\le l(1-\frac{1}{b})$, with $b$ as in \eqref{eq:lengths}, and call the resulting column $J$. Put $J_i=L^iJ$. We use the bounds
+\begin{align}
+ 0\le J_i&\le2F\quad(0\le i\le2T),&
+ \|J_{i+1}-J_i\|_2&\lesssim1/n\quad(0\le i<2T),\nonumber\\
+ T\|(LF-e^{1/(16T)}F)_+\|_2&\lesssim R^{-490}.               \label{eq:J}
+\end{align}
+As in \paperref{barrier}{eq:goodmass}, shifting a retained index by at most $2T$ changes its log weight by at most $\frac{8Tb^2}{l}$. For a shift by one the log increase is at most $\frac{4b^2}{l}\le\frac{1}{16T}$. Beyond the truncation the total of the positive coefficient differences, including the new rightmost term and before the normalization, is at most $2e^{-b}$ by monotonicity. These bounds and \eqref{eq:diag} give the pointwise and positive-part estimates. The difference estimate uses the total variation of the truncated coefficients.
+
+Call a vertex regular if $F>0$ and $LF\le2F$ there. A good vertex is a regular vertex with $J_i\ge \frac{F}{2}$ for $0\le i\le2T$. Write $\mathcal G$ for the set of good vertices and $\pi(y)=F(y)^2$. Then
+\begin{equation}\label{eq:bad}
+ \|\one_{\mathrm{not\ regular}} LF\|_2\lesssim1/n,\qquad
+ \pi(\mathcal G^c)\lesssim R^{-980}+n^{-2}.
+\end{equation}
+The first estimate and the analogous one for $F$ follow from \eqref{eq:norm}. All terms with $|u|\le l(1-\frac{2}{b})$ occur in each $J_i$ with at least $0.99$ of their coefficient in $F$. The omitted part has norm $O(e^{-\frac{b}{2}})$ by \eqref{eq:diag}, giving the second estimate. We will test regularity at every step of a retained path. We test goodness only at selected points, since the length of the path can be large even for fixed $R$.
+
+Let $E$ consist of good $y$ with at least $M$ witnesses within distance $r$. Let $E'$ consist of regular $y$ with at least $M$ witnesses within distance $3r$. Thus $E\subset E'$. The eligibility condition from Section~\ref{sec:capacity} uses all the good points of $E'$ as candidates.
+
+At $R=R_0$ we have $\pi(E)\ge c_0$ for some fixed $c_0>0$. Indeed average $\phi(o,y)$ over the $r$-ball. Writing $M_r$ for the uniform ball kernel, this average equals $\langle F,M_r F\rangle$. To see this, move one factor $A$ around the diagonal of $M_r A^2$, using the diagonal identity in the proof of \paperref{barrier}{lem:energy} for each power of $Q$. The average is bounded below by \eqref{eq:start}. Pairs with a nongood endpoint contribute $O(R^{-490}+n^{-1})$ by \eqref{eq:bad} and contraction of $M_r$. Orient the other pairs from higher to lower $F$, counting at most twice. Those with ratio of lower to higher value less than $t_0^{-2}$ cost $O(t_0^{-2})$. Pairs still remaining with the higher vertex outside $E$ contribute $O(\frac{M}{V(r)})$ by bounding each product by the larger square. The rest cost at most $2\pi(E)$. This proves the claim.
+
+\subsection{A decrease or a larger radius}
+For a path of length $k$ let $W_k$ assign the mass
+\[
+                 F(x_0)\left(\prod_{i=1}^k L(x_{i-1},x_i)\right)F(x_k).
+\]
+Use $X_i$ for coordinates. Consider the event
+\begin{equation}\label{eq:drop}
+ \mathcal A=\{X_0\in\mathcal G,\ X_k\text{ eligible},\
+                          F(X_0)\ge t_3 F(X_k)\}.
+\end{equation}
+\begin{proposition}\label{prop:propagate}
+Suppose the current stage precedes the last, \eqref{eq:overlap} holds and $\pi(E)\ge \frac{c_0}{2}$. If $W_k(\mathcal A)<\beta$, then \eqref{eq:overlap} holds at the next stage. For its set $E_{\rm next}$,
+\[
+               \pi(E_{\rm next})\ge\pi(E)-C R^{-\alpha}.
+\]
+\end{proposition}
+\begin{proof}
+We first deduce a bound on the mass of points from which the column value can rise by a factor $t_3$ under a reversible kernel. We then follow a fixed retained path while varying the root of the column. The bound on rises will be used at each point of a portion of the path where the value is low.
+
+\subsection*{The reversible kernel}
+Use the construction leading to \paperref{barrier}{eq:nodrop}. On $\{F>0\}$ let $\Theta$ multiply by $\min(1,\frac{F}{LF})$, taking the multiplier zero elsewhere. Write $\widetilde L=\Theta L\Theta$ and put
+\[
+ P(y,z)=\widetilde L(y,z)\frac{F(z)}{F(y)}
+       +\one_{\{y=z\}}\left(1-\frac{(\widetilde L F)(y)}{F(y)}\right)
+                   \quad(F(y)F(z)>0).
+\]
+The diagonal of $L$ is positive by transitivity and positive semidefiniteness. We have $\widetilde L F\le F$ and
+$\|F-\widetilde L F\|_2\lesssim\frac{1}{n}$, using $F-\Theta LF=(F-LF)_+$ and $(I-\Theta)F\le(LF-F)_+$. Thus $P$ is stochastic, reversible for $\pi$ and positive semidefinite on $\ell^2(\pi)$ by conjugation with $F$. For regular retained neighbors,
+\begin{equation}\label{eq:conductance}
+ \pi(y)P(y,z)\ge (w/4) F(y)F(z),\qquad
+                w/2\le F(z)/F(y)\le2/w.
+\end{equation}
+The mass of paths starting with measure $\pi$ and using the added diagonal part in $k$ steps is at most $k\langle F,F-\widetilde L F\rangle\lesssim \frac{k}{n}$. The remaining paths have mass bounded by $W_k$ by telescoping.
+
+Use $H_1,H_2$ from Lemma~\ref{lem:exception} and define
+\[
+             E''=\{y\in E':H_1(y)<F(y)/(2t_0^2)\}.
+\]
+By reversal and the hypothesis $W_k(\mathcal A)<\beta$,
+\begin{equation}\label{eq:rise}
+ \sum_{y\in E''}\pi(y)
+       P^k(y,\{z\in\mathcal G:F(z)\ge t_3F(y)\})\lesssim\beta.
+\end{equation}
+Indeed the bound just proved handles eligible $y$. Nongood $y$ cost at most $\pi(\mathcal G^c)$, and good but ineligible $y$ in $E''$ satisfy $H_2(y)\ge \frac{F(y)}{2t_0^2}$. Their cost is at most $4t_0^4\|H_2\|_2^2=o(\beta)$ by \eqref{eq:H}.
+
+\subsection*{A range of starting values}
+For $m\in\Z$ let $E_m=E\cap\{2^m\le F<2^{m+1}\}$, $v_m=P^k\one_{E_m}$ and $\tau=t_0^{-2}$. By $(1-u)u^{2k}\lesssim\frac{1}{k}$ on $[0,1]$,
+\begin{equation}\label{eq:smoothed}
+            \sum_m\langle v_m,(I-P)v_m\rangle_\pi\lesssim1/k .
+\end{equation}
+Except on a set of $\pi$-mass $O(R^{-\alpha})$, every $y\in E$ admits $m$ with
+\begin{equation}\label{eq:bin}
+                    2^{m+1}\ge F(y),\qquad v_m(y)\ge\tau.
+\end{equation}
+To prove this, let $U_0$ consist of the $y\in E$ with
+$P^k(y,\{z\in E:F(z)\ge F(y)\})<t_0^{-\frac{3}{2}}$.
+Reversibility bounds the mass of pairs in $U_0\times U_0$ by $2t_0^{-\frac{3}{2}}\pi(U_0)$. Projection onto constants and positivity of $P^k$ bound it below by $\frac{\pi(U_0)^2}{\|F\|_2^2}$. Also $\pi(E\setminus E'')\le4t_0^4\|H_1\|_2^2$. On $E''$ the points where the probability in \eqref{eq:rise} exceeds $\frac{t_0^{-\frac{3}{2}}}{2}$ have mass $O(\beta t_0^{\frac{3}{2}})$. Together the three costs are $O(R^{-\alpha})$. For each remaining $y$ the interval $[F(y),t_3 F(y))$ meets $O(\log R)$ dyadic bins receiving total probability at least $\frac{t_0^{-\frac{3}{2}}}{2}$ from points of $E$. Some bin then gives \eqref{eq:bin}.
+
+\subsection*{Varying the root along a fixed path}
+Use a subscript $x$ to indicate that the preceding objects are constructed from $F_x$. For fixed $y$, summing in $x$ gives the same bounds as for the column at $o$ summed over vertices. This is the equality of row and column sums proved in Proposition~\ref{prop:green}. For example the summand in \eqref{eq:rise}, with column $x$ at $y$, is bounded by $F_x(y)^2$ and hence by a fixed multiple of $A(y,x)$ since the columns have bounded norm. Likewise \eqref{eq:bad} uses the polynomials $A$ and $LA$. The $H_i$ are bounded for fixed parameters by a constant times the sum of $F$ on a ball of radius $6r$ by their construction in Lemma~\ref{lem:exception}. This gives the required polynomial domination also for the squares.
+
+For edge estimates first sum over all retained neighbors $z$ of $y$ and then apply the same identity. Omitting all but a specified neighbor can only decrease the sum. Thus by \eqref{eq:H}, \eqref{eq:conductance} and \eqref{eq:smoothed},
+\begin{align}
+ \sum_x |H_{1,x}(y)-H_{1,x}(z)|^2 &\lesssim r^{-2} R^{2\theta-\delta},
+                                                         \label{eq:Hedge}\\
+ \sum_{\substack{x:\ y,z\text{ regular}\\\text{for }x}}
+ F_x(y)F_x(z)\sum_m |v_{m,x}(y)-v_{m,x}(z)|^2
+                     &\lesssim 1/k .                     \label{eq:vedge}
+\end{align}
+For the last domination use $\sum_m v_{m,x}\le1$ and bounded degree. The argument does not require the chosen edge to represent every edge under the group action.
+
+Fix $z_*$ with $\dist(o,z_*)\le6rR^\theta$. Take a shortest retained path from $o$ to $z_*$. Mark $o$, then every $\lfloor \frac{r}{2}\rfloor$ steps, and include $z_*$. There are $O(R^\theta)$ marks. Start with the columns $x$ for which $o\in E_x$ and \eqref{eq:bin} holds at $o$. Write $f=F_x(o)$ in each column and assign it weight $f^2$. Their total weight is at least $\pi(E)-O(R^{-\alpha})$. Fix an index $m$ as in \eqref{eq:bin} for each of them. We require along the path
+\begin{equation}\label{eq:safe}
+ y\text{ regular for }x,\qquad F_x(y)\ge f/t_5,\qquad
+                            v_{m,x}(y)\ge3\tau/4 .
+\end{equation}
+In addition, at a mark $y$ require that $\ball(y,r)$ contain at least $M$ good vertices for this column of value at least $\frac{f}{t_0^2}$. This count holds initially by $o\in E_x$. To propagate it from a mark to the next, take a uniform target in $\ball(y,\frac{r}{2})$ and a fixed shortest path to each target. We refer to these as branches. On a branch use $\frac{\tau}{2}$ instead of $\frac{3\tau}{4}$ in \eqref{eq:safe}.
+
+We bound the weight discarded up to the first failure of a condition. On the main path we charge the first failures in \eqref{eq:safe} up to any failure of a count. For a branch we require that the preceding main path and the count at its initial mark have succeeded. This ensures that each point of the prefix considered is within $\frac{r}{2}$ of a preceding mark where the count holds.
+
+\subsection*{Regularity and changes in the smoothed function}
+If a first failure vertex is nonregular, then $(LF_x)(y)\ge \frac{w f}{t_5}$ by its predecessor. By \eqref{eq:bad} this costs $O(\frac{t_5^2}{n^2})$ per position. If instead the first failure is regular and the $v_{m,x}$ condition fails, every vertex through the failure has $F_x\ge \frac{wf}{2t_5}$ by \eqref{eq:conductance}. The change of $v_{m,x}$ is at least $\frac{\tau}{4}$, also on a branch since it starts at a successful mark. On a path of length at most $d$, Cauchy--Schwarz bounds $f^2$ for these columns by
+\[
+ C d\, t_5^2\tau^{-2}\sum_{yz\ \mathrm{in\ the\ prefix}}
+          F_x(y)F_x(z)|v_{m,x}(y)-v_{m,x}(z)|^2 .
+\]
+Use \eqref{eq:vedge}, summing over all bins to include the choice at $o$. The cost is at most $\frac{C d^2 t_5^2}{k\tau^2}$. Take $d=6r R^\theta$ on the main path and $d=r$ on each branch, measuring the latter from the mark. Thus the total cost, averaging over targets at each mark, is bounded by
+\[
+ C\left(\frac{r R^\theta t_5^2}{n^2}
+       +\frac{r^2 R^{2\theta} t_5^2}{k\tau^2}\right)=O(R^{-\alpha})
+\]
+by \eqref{eq:room} and \eqref{eq:lengths}.
+
+\subsection*{A low value of the column}
+The remaining first failure has $F_x(y)<\frac{f}{t_5}$ and satisfies both other conditions. For this estimate use the whole main prefix from $o$, followed by the branch when considering a branch failure. The total length is at most $7rR^\theta$.
+
+First exclude the columns with
+\[
+           \max_y H_{1,x}(y)\ge \frac{wf}{8t_5 t_0^2}
+\]
+along this prescribed path. Their total weight is at most
+\[
+ C t_5^2 t_0^4
+       \left(\|H_1\|_2^2+(r R^\theta)^2 r^{-2} R^{2\theta-\delta}\right)
+       \lesssim R^{8\alpha+4\theta-\delta}.
+\]
+Indeed estimate the maximum by the value at $o$ plus the sum of absolute differences, square by Cauchy--Schwarz and use \eqref{eq:Hedge}. This cost is $O(R^{-2\theta})$.
+
+Up to and including the failure, every vertex has $F_x(y)\ge\frac{wf}{2t_5}$, so $H_{1,x}(y)<\frac{F_x(y)}{2t_0^2}$ on the remaining columns. Whenever also $F_x(y)\le \frac{f}{t_4}$, the witnesses counted at the preceding mark put $y$ in $E'_x$, hence in $E''_x$. All vertices of $E_{m,x}$ have values at least $\frac{f}{2}>t_3 F_x(y)$ by \eqref{eq:bin} and $\frac{t_4}{t_3}>2$. Since $v_{m,x}(y)\ge\frac{\tau}{2}$, \eqref{eq:rise} and the change of root show that at each prescribed position
+\begin{equation}\label{eq:position}
+ \sum_{x:\ F_x(y)\le f/t_4} f^2\lesssim t_5^2\tau^{-1}\beta ,
+\end{equation}
+where we count only columns still under consideration at that position.
+
+Write $d=7rR^\theta$. Direct summation of \eqref{eq:position} bounds the failed weight by $C d\,t_5^2\tau^{-1}\beta$. A second bound uses the entire decrease. Along each failed prefix the decreases of $\min(F_x(y),\frac{f}{t_4})$ total at least
+$\frac{f}{t_4}-\frac{f}{t_5}\ge \frac{f}{2t_4}$. Each decrease ends at a vertex counted in \eqref{eq:position}. Multiply by $f$ and apply Cauchy--Schwarz to the sum over columns and positions. By \eqref{eq:edge} and \eqref{eq:position} the two bounds together give
+\[
+ \sum_{x\ \mathrm{failed}} f^2
+ \lesssim\min\left\{d\,t_5^2\tau^{-1}\beta,\
+       t_4\sqrt{ds}\sqrt{d\,t_5^2\tau^{-1}\beta}\right\}
+ \lesssim R^{-2\theta}.
+\]
+For $sr\ge1$ use $\beta=\frac{R^{-7\theta}}{r}$ in the first term. For $sr\le1$ use $\beta=\frac{R^{-7\theta}}{sr^2}$ in the second. These calculations use $t_i\le R^{2\alpha}$ and $\alpha=\frac{\theta}{1000}$. Summing over the main path and the averaged branches at $O(R^\theta)$ marks costs $O(R^{-\theta})$.
+
+\subsection*{Completion of the counts}
+At each prescribed branch target the additional weight of columns reaching it successfully but failing goodness there is $O(t_5^2(R^{-980}+n^{-2}))$ by \eqref{eq:bad}. If fewer than half the targets are good and of value at least $\frac{f}{t_5}$, the probability of a failure on the random branch, including this last test, is at least $\frac{1}{2}$. Discarding such columns therefore costs at most twice the averaged estimates. Otherwise there are at least $\frac{V(\frac{r}{2})}{2}\ge M$ good targets of such value in the ball of radius $r$ at the next mark. Their values are at least $\frac{f}{t_5}\ge \frac{f}{t_0^2}$, proving the next count. This justifies the use of the counts throughout by discarding columns at their first failed mark.
+
+We have proved that, among columns with $o\in E_x$, all except weight $O(R^{-\alpha})$ have $F_x(z_*)\ge \frac{f}{t_5}$. Therefore
+\[
+ \phi(o,z_*)=\sum_x F_x(o)F_x(z_*)\ge c_0/(4t_5)
+              \ge (R^{1+\theta})^{-\alpha}
+\]
+for $R_0$ sufficiently large. Transitivity proves \eqref{eq:overlap} at the next stage. Finally, using \eqref{eq:bad} at that stage, the weight where $o$ or the successful target is now nongood is $O(t_5^2(R^{-980}+n^{-2}))$. Average over $z_*$ in $\ball(o,r R^\theta)$. Except for weight $O(R^{-\alpha})$, the origin is good and at least half that ball consists of good vertices of value at least $\frac{f}{t_5}$. These suffice for the new count with the new threshold. Changing the root back gives the asserted estimate of $\pi(E_{\rm next})$.
+\end{proof}

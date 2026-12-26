@@ -1,0 +1,42 @@
+\section{Simultaneous domination of moments}\label{sec:domination}
+
+\begin{proof}[Proof of Theorem~\ref{thm:measure}]
+We first retain distinct exponents and impose the conclusion at a finite nonempty set $S\subset(0,n)\setminus\Lambda$. Consider the vectors
+\[
+ \big(\epsilon(s)H_\tau(s)\big)_{s\in S}
+\]
+of all real signed measures $\tau$ satisfying the two bounds \eqref{eq:budgets} and the zero conditions. They form a compact convex set $K$ in $\R^S$. For compactness use the measures $(1+t^n)\dd\tau$ on $[0,\infty]$, with variation at most two. The variation integrals against the two continuous nonnegative weights $\frac{1}{1+t^n}$ and $\frac{t^n}{1+t^n}$ are lower semicontinuous for weak star convergence. All specified moments are continuous after division by $1+t^n$. A possible atom at infinity contributes zero to these moments and may be removed.
+
+\smallskip
+\noindent\emph{A finite set of targets.}
+Let $v_s=|H_\mu(s)|$. For any nonnegative nonzero vector $\alpha$ take $A$ from \eqref{eq:target}. Let $\gamma_*$ minimize $E$ and $P$ minimize \eqref{eq:dist} there. Proposition~\ref{prop:contact} supplies $d$ positive interpolation points for $P$. Using the individual interpolants $P_s$ from Lemma~\ref{lem:interpolation} we obtain
+\begin{align*}
+ \sum_{s\in S}\alpha_s v_s
+ &\le \int\sum_{s\in S}\alpha_s |t^s-P_s(t)|\dd|\mu|(t)\\
+ &= \int |A(t)-P(t)|\dd|\mu|(t)
+ \le E(\gamma_*)\int W_{\gamma_*}\dd|\mu|
+ \le E(\gamma_*).
+\end{align*}
+The equality is \eqref{eq:alignment}. By Proposition~\ref{prop:two}, the last quantity is the maximum of $\alpha\cdot w$ on $K$.
+
+It follows that $v\in K-\R_+^S$. Indeed a separating linear functional for a point outside this closed convex set would have nonnegative coefficients, since the set contains each negative coordinate ray from any of its points. Among $w\in K$ with $w\ge v$ choose one maximizing the sum of its coordinates. Then $w$ is on the boundary of $K-\R_+^S$, as otherwise all coordinates could be increased. A nonzero supporting functional there again has nonnegative coefficients. Proposition~\ref{prop:two} for those coefficients identifies its maximizer with a measure on $d+1$ points, using both moment budgets in full. Its orientation works for every exponent by Lemma~\ref{lem:atomic}. This proves the finite assertion, including for complex $\mu$.
+
+\smallskip
+\noindent\emph{All intermediate powers.}
+If all the target moments of $\mu$ vanish, the oriented optimizer for any single target suffices. Otherwise include a point of nonzero moment in an increasing sequence of finite target sets with dense union in $(0,n)\setminus\Lambda$. Take a subsequence of the resulting measures along which all the nodes and the masses weighted by $1+t^n$ converge in $[0,\infty]$ and $\R$, respectively. As in Proposition~\ref{prop:two}, the limiting finite part annihilates the prescribed powers and satisfies the inequalities on the dense set. It is nonzero by the retained target. The determinant \eqref{eq:det} forces at least $d+1$ distinct nodes carrying nonzero mass, ignoring zero when $0\notin\Lambda$. Thus all nodes are retained, both variation integrals still equal one, and the orientation is preserved. Continuity in the exponent gives \eqref{eq:dom} throughout the interval.
+
+\smallskip
+\noindent\emph{Multiple zeros.}
+For completeness, the evaluation matrices for the functions $t^\lambda(\log t)^i$, ordered by increasing $\lambda$ and then $i$, are invertible on any $d$ distinct positive nodes. A nonzero linear combination has at most $d-1$ distinct positive zeros. To see this put $y=\log t$, divide by the first exponential, and differentiate. This lowers the degree of the first polynomial by one and preserves the degrees of the remaining polynomials. Induction on $d$ and Rolle's theorem prove the assertion. The same argument works after adjoining a new power, and a node at zero is allowed when the first function is the constant, by expansion along its row. With fewer than $d$ nodes use the first corresponding number of functions.
+
+Replace each repeated positive exponent by distinct nearby exponents, all in $(0,n)$ and preserving their order between groups. Use successive divided differences within each group, multiplied by the factorial of their order. After division by $1+t^n$ these functions converge uniformly on $[0,\infty]$ to the specified powers times logarithms divided by $1+t^n$. Indeed the exponent derivatives are continuous in the uniform norm on each compact exponent interval inside $(0,n)$, by the bounds on $t^\lambda|\log t|^i$ at both ends. Retain the constant if present.
+
+The errors of $\mu$ on this perturbed basis tend to zero. Cancel them by adding masses at $d$ fixed distinct positive nodes. Their weights tend to zero by invertibility of the limiting evaluation matrix. Divide the resulting measure by the maximum of one and its two variation integrals. This divisor tends to one. Apply the distinct-exponent result and take the limit of the $d+1$ weighted atoms as above. The uniform convergence of the divided differences preserves all zero constraints. If $\mu$ has no nonzero target moment, first replace it by any nonzero real annihilator on $d+1$ distinct positive nodes scaled to satisfy \eqref{eq:budgets}. The enlarged evaluation matrix shows that its other moments do not vanish. Thus in all cases there is a nonzero target to retain. The zero count just proved prevents loss of any node, and the product signs pass to the limit at each fixed exponent outside $\Lambda$.
+\end{proof}
+
+If $\lambda\in(0,n)$ has multiplicity $m$, dividing the bound by $|s-\lambda|^m$ and taking $s\to\lambda$ also gives
+\[
+ \left|\int t^\lambda(\log t)^m\dd\mu\right|
+ \le\left|\int t^\lambda(\log t)^m\dd\sigma\right|.
+\]
+The same dominating measure thus controls the first unconstrained derivative at every interior zero.

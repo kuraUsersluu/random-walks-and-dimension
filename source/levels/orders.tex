@@ -1,0 +1,25 @@
+\section{Power sums of the endpoint probabilities}\label{sec:orders}
+
+Let $p_m$ be the mass at time $n$ of each point whose last nonzero coordinate is $m$, using $m=0$ for the origin. There are $2^{m-1}$ such points for $m\ge1$. Set $F_{-1}=0$. The uniform law at the maximum gives
+\[
+               p_m=\sum_{k\ge m}2^{-k}(F_k^n-F_{k-1}^n).
+\]
+For $1<q<\infty$ multiply by $2^{\frac{m}{q}}$ to obtain
+\[
+           2^{m/q} p_m
+                \le \sum_{k\ge m}2^{-(k-m)/q}(2^{-k/q'}F_k^n).
+\]
+Conversely the event $M_n\le m$ implies $Y_n\in V_m$, so
+\[
+           2^{-m/q'}F_m^n
+                \le \sum_{k\le m} 2^{-(m-k)/q'}(2^{k/q}p_k).
+\]
+The two geometric sequences are summable. Taking $\ell^q$ norms and applying the triangle inequality to the shifted sequences gives, with constants depending only on $q$,
+\begin{align*}
+        \sum_x\PP(Y_n=x)^q
+              &\asymp_q\sum_{m\ge0}2^m p_m^q
+               \asymp_q\sum_{m\ge0}(2^{-m/q'}F_m^n)^q\\
+              &=(2e^{-b_s})^{q-1}\sum_{m\ge0}w_m(s)^{q-1},
+                  \qquad s=q'n .
+\end{align*}
+Taking logarithms proves~\eqref{eq:orders}. At two the collision of two independent endpoints has probability $e^{-b_{2n}}$ by symmetry. At infinity the largest atom is the origin by the mixture formula, so $H_\infty(Y_n)=-\log\max_x\PP(Y_n=x)=b_n$.

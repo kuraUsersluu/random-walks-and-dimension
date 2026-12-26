@@ -1,0 +1,100 @@
+\section{Bounds from a single starting point}\label{sec:bounds}
+
+We prove the necessary part of Theorem~\ref{thm:range}. Recall $h(n)=p_{2n}(o,o)=\|P^nf\|_2^2$. This sequence decreases, and $0\le p_{2n+1}(o,o)\le h(n)$ by Cauchy--Schwarz and contraction. Consequently for $t\ge2$
+\begin{equation}\label{eq:partial}
+ G(t)=\sum_{j\ge0}(1+1/t)^{-j-1}p_j(o,o)
+ \asymp\sum_{0\le j\le t}h(j).
+\end{equation}
+The discount is bounded below through time $2t$. For the upper bound group the terms in blocks of $2\lfloor t\rfloor$ steps, use the first block's even sum in each block and sum the geometric weights.
+
+\subsection{At and above exponent one}
+
+First suppose $1<\gamma\le\infty$ and write $\frac{1}{\infty}=0$. Choose $s$ by $T_o(\frac{1}{s})=t$. Then $s=t^{-\frac{1}{\gamma}+o(1)}$ and
+\[
+ t s\le u_s(o)=2\int_s^\infty T_o(1/u)\dd u+ts
+             =t^{1-1/\gamma+o(1)} .
+\]
+For finite $\gamma$ the upper estimate follows by integrating $C_\delta u^{-\gamma-\delta}$ near zero for each $\delta>0$. For $\gamma=\infty$ use $u_s(o)\le \frac{t}{m(o)}$ from the total mass of departures. Proposition~\ref{prop:discount} and \eqref{eq:partial} give the same order of growth for $\sum_{j\le t}h(j)$. Monotonicity gives $h(n)\le n^{-\frac{1}{\gamma}+o(1)}$. For a lower estimate subtract the sum through $n$ from the sum through $\lceil n^{1+\epsilon}\rceil$. The second sum dominates the first by a factor tending to infinity. Each intervening term is at most $h(n)$. Dividing by $\lceil n^{1+\epsilon}\rceil$ and taking $\epsilon\downarrow0$ proves the exponent $\frac{1}{\gamma}$.
+
+The same proof with constant-factor bounds gives, for $1<\gamma<\infty$,
+\[
+ T_o(v)\asymp v^\gamma\quad\Longrightarrow\quad h(n)\asymp n^{-1/\gamma}.
+\]
+Indeed the partial sums are now comparable to $n^{1-\frac{1}{\gamma}}$, and the subtraction works at a fixed sufficiently large multiple of $n$. For $T_o(v)\asymp v$ the comparison gives $\sum_{j\le n}h(j)\asymp\log n$. Determining the exponent of the individual terms at this boundary requires a more precise subtraction. For the pointwise order under $T_o(v)\asymp v$ see \paperref{obstacle}{thm:critical} and \paperref{obstacle}{thm:tree}. On the same class of chains they give sharp lower and upper orders $\frac{\log\log n}{n\log n}$ and $\frac{\log\log n}{n}$, both attained on different sequences of times on one tree.
+
+\begin{proposition}\label{prop:critical}
+If $T_o(v)=v^{1+o(1)}$, then $h(n)=n^{-1+o(1)}$.
+\end{proposition}
+\begin{proof}
+For small $s$, \eqref{eq:potential} gives $F(s)\le u_s(o)\le C_\delta s^{-\delta}$ for every $\delta>0$. By \eqref{eq:compare} with $s=\frac{1}{t}$, $G(t)\le F(\frac{1}{t})+1=t^{o(1)}$ in the sense of a subpower upper bound. Thus $\sum_{j\le n}h(j)=n^{o(1)}$ and $h(n)\le n^{-1+o(1)}$.
+
+Fix $\epsilon>0$ and take
+\[
+ t_0=n^{1+\epsilon},\quad r=n^{-1-2\epsilon},
+ \qquad t_1=n^{1+4\epsilon},\quad s=n^{-1-3\epsilon}.
+\]
+For large $n$, $u_s(o)\le t_1s=n^\epsilon$ and $2s<r$. By \eqref{eq:compare},
+\begin{align*}
+ G(t_1)-G(t_0)&\ge F(s)-F(r)-n^{-\epsilon}\\
+ &\ge 2sT_o(1/(2s))-n^{-\epsilon}\ge n^{-o(1)} .
+\end{align*}
+The last expression means a lower bound by $n^{-\delta}$ eventually for each $\delta>0$. In the series for the difference the terms before $2n$ contribute at most $(\frac{2n}{t_0})n^{o(1)}$ up to a constant, since $1-(1+\frac{1}{t_0})^{-j-1}\le\frac{j+1}{t_0}$. Every later return density is bounded by $h(n)$ and the remaining weights sum to at most $t_1$. Thus $h(n)\ge n^{-1-4\epsilon-o(1)}$. Let $\epsilon\downarrow0$.
+\end{proof}
+
+To realize the exponents $\gamma\ge1$ in discrete time, take a ray with masses $m(0)=1$, $m(i)=2^{i-1}$ for $i\ge1$ and conductances $c_i=\frac{2^i}{h_i}$ between $i$ and $i+1$. At distinct neighbors the transition probability is conductance divided by the mass at departure. Assign the remainder to holding. Take $h_i=C2^{i\gamma}$ for finite $\gamma\ge1$, and $h_i=C2^{i^2+i}$ for $\gamma=\infty$. A further choice $h_i=\frac{C2^i}{(1+i)^2}$ gives a transient example at $\gamma=1$. In each case a fixed sufficiently large $C$ ensures holding at least $\frac{1}{2}$. The proof of Theorem~\ref{thm:ray} applies in discrete time since $\sum_{i<j}h_i$ as a function of $j$ has one-step drift one. Thus
+\[
+ T_o(v)=\sum_i h_i(1-2^i/v)_+,\qquad
+ \sum_{n\ge0}p_n(o,o)=\sum_i h_i/2^i .
+\]
+For $2^j\le v<2^{j+1}$ with $j\ge1$ the term indexed by $j-1$ gives a lower bound $\frac{h_{j-1}}{2}$ and the sum through $j$ bounds the cost above. These bounds give the stated exponents. The return series distinguishes the two choices at $\gamma=1$.
+
+\subsection{Below exponent one}
+
+We first suppose $T_o(v)\asymp v^\gamma$, $0<\gamma<1$, and prove the pointwise bounds
+\begin{equation}\label{eq:point}
+ n^{-(2-\gamma)/\gamma}\lesssim h(n)\lesssim n^{-(2-\gamma)} .
+\end{equation}
+By \eqref{eq:green}, $g=\sum_{j\ge0}p_j(o,o)<\infty$. Since $u_s$ is bounded above by $\sum_{j\ge0}P^j f$ by iteration, $u_s(o)\le g$. Take $s=\frac{g}{n}$ in \eqref{eq:compare}. The exact integral gives
+\[
+ 0\le g-G(n)\le g-u_s(o)
+       \le 2\int_0^{g/n}T_o(1/u)\dd u\lesssim n^{\gamma-1}.
+\]
+In the difference of the two return sums, the discount lost at each time between $n$ and $2n$ is bounded below by a positive constant. The even terms there give $n h(n)\lesssim g-G(n)$. This proves the upper bound.
+
+For the opposite direction we distribute the allowance among observation times $n_j=2^j n$. Set
+\[
+ H(n)=\sum_{j\ge0}\sqrt{n_j h(n_j)} .
+\]
+The preceding upper bound gives convergence. For every $v>0$,
+\begin{equation}\label{eq:dyadic}
+ T_o(v)\le n+v H(n)^2 .
+\end{equation}
+Indeed, reserve the fraction $w_j=\frac{\sqrt{n_j h(n_j)}}{H(n)}$ of each state's allowance for time $n_j$. Of the mass $\nu_j(x)$ arriving still unstopped at $x$, stop $\min\{\nu_j(x),\frac{w_jm(x)}{v}\}$ there using an independent coin. The fractions sum to one. Since $\nu_j(x)\le P^{n_j}(o,x)$, the remaining mass satisfies
+\[
+ \sum_x(\nu_j(x)-w_jm(x)/v)_+
+ \le\frac{v}{w_j}\sum_x\frac{P^{n_j}(o,x)^2}{m(x)}
+ =\frac{v}{w_j}h(n_j).
+\]
+Multiplication by the next waiting time $n_{j+1}-n_j=n_j$ and summation give \eqref{eq:dyadic} and almost sure termination.
+
+Choose $v=C n^{\frac{1}{\gamma}}$ with $C$ large enough that $T_o(v)\ge2n$ for large $n$. Then
+\[
+ H(n)^2\gtrsim n^{1-1/\gamma}.
+\]
+Whenever $h(k)\le C_r k^{-r}$ for some $r>1$, summing the resulting geometric series gives $H(n)^2\lesssim_r n^{1-r}$. This precludes $a>\frac{1}{\gamma}$. At times $k\ge n$ we also have $h(k)\le\min\{h(n),C_r k^{-r}\}$. Split the sum at $k=(\frac{C_r}{h(n)})^{\frac{1}{r}}$. The initial geometric sum is bounded by a constant times $\sqrt{k h(n)}$ and the remaining one by a constant times $k^{\frac{1-r}{2}}$. Hence
+\[
+ H(n)^2\lesssim_r h(n)^{(r-1)/r},\qquad
+ h(n)\gtrsim_r n^{-r(1-\gamma)/(\gamma(r-1))}.
+\]
+Use $r=2-\gamma$ for \eqref{eq:point}. Letting $r\uparrow a$ gives the upper bound for $b$ in \eqref{eq:range}.
+
+For the weaker hypothesis $T_o(v)=v^{\gamma+o(1)}$, $0\le\gamma<1$, use the upper exponent $\gamma+\epsilon<1$ in the estimate for $g-G(n)$. This yields $a\ge2-\gamma$, including $\gamma=0$. When $\gamma>0$ the lower exponent $\gamma-\epsilon>0$ in \eqref{eq:dyadic} gives $H(n)^2\gtrsim_\epsilon n^{1-\frac{1}{\gamma-\epsilon}}$. Let $\epsilon\downarrow0$ in both comparisons with $H(n)$ to conclude necessity in Theorem~\ref{thm:range}.
+
+\begin{remark}\label{rem:log}
+For $0<\gamma<1$ and $T_o(v)\asymp v^\gamma(\log v)^\delta$ the same estimates give
+\[
+ n^{-(2-\gamma)/\gamma}(\log n)^{2\delta/\gamma}
+ \lesssim h(n)\lesssim n^{-(2-\gamma)}(\log n)^\delta.
+\]
+For the upper bound integrate $u^{-\gamma}(\log(\frac{1}{u}))^\delta$ up to $\frac{g}{n}$. For the lower bound use $v=C n^{\frac{1}{\gamma}}(\log n)^{-\frac{\delta}{\gamma}}$ in \eqref{eq:dyadic}, with $C$ large so $H(n)^2\ge \frac{n}{v}$. At $k=D n^{\frac{1}{\gamma}}(\log n)^{-\frac{\delta}{\gamma}}$ the square of the tail in $H(n)$ is at most $C' k^{\gamma-1}(\log k)^\delta$ by the upper estimate and geometric summation. Choose $D$ large so this is at most $\frac{n}{4v}$ for large $n$. The first part of $H(n)$ is at most a constant times $\sqrt{k h(n)}$, giving the result.
+\end{remark}

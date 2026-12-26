@@ -1,0 +1,21 @@
+\section{Moment assumptions and visits inside a bridge}\label{sec:scope}
+
+\subsection{The two ends and the midpoint}
+
+For the transient walks in this paper, \paperref{transitive}{thm:range} makes \eqref{eq:ratio} equivalent to convergence of the range per step of a bridge to $\ell$ in probability. It is also equivalent to convergence in total variation of the two lists of visits to zero read from the two ends, up to the midpoint, to independent copies of the ordinary list of positive return times. These equivalences apply since the walks are symmetric, transitive and of spectral radius one. They connect Theorem~\ref{thm:main} to the bridge questions in \cite[Open Problems~1--3]{BIK} and \cite[Conjecture~6.11]{Tang}. The counterexamples concern walks with unbounded steps. The finite support conclusions of \paperref{harmonic}{thm:main} apply to both simple random walks and other finitely supported symmetric irreducible laws.
+
+The necessary condition $n b_n\to0$ for \eqref{eq:ratio} follows from \paperref{transitive}{thm:criterion}. Indeed the expected number of visits to zero in the middle of a bridge must vanish as the excluded end intervals grow. For length $4n$ each even time from $n$ to $2n$ has visit probability at least $b_n$ by log-convexity of the even returns. On the plane, $n b_n\to0$ holds automatically under transience by Section~\ref{sec:smoothing}. Theorem~\ref{thm:plane} shows that the middle sum can nevertheless diverge along a sequence. The mechanism is visible in \eqref{eq:split}. A whole interval contributes a harmonic sum on the plane. For a reversible chain without transitivity, \paperref{transitive}{prop:obstruction} exhibits a related failure even with ordinary returns decaying faster than every negative power.
+
+For ordinary returns there is also a comparison between walks. If two symmetric generating laws on $\Z^d$ differ by a signed measure whose total variation has finite second moment, \paperref{perturbation}{thm:lattice} computes the limiting ratio of their even returns from their periods and their covariance forms in the directions of finite variance. A comparison of these return probabilities alone still leaves the middle of the bridge to be controlled for a first-return estimate.
+
+\subsection{Growth of the moment function}
+
+In the positive direction of Theorem~\ref{thm:plane} only the eventual lower bound on $\Psi$ is needed. The upper bound is used on the intermediate boxes in \eqref{eq:ordinary}. Without a growth restriction, values of $\Psi$ on other intervals can force recurrence even when its lower limit in \textup{(ii)} is zero.
+
+For instance take $R_1>e$ and $R_{k+1}=\exp(\exp(R_k^4))$. Set $\Psi=1$ below $R_1$ and $\Psi(r)=\exp(R_k^3)$ on $[R_k,R_{k+1})$. At $r=\frac{R_{k+1}}{2}$ the ratio $\frac{\log\Psi(r)}{\log\log r}$ tends to zero. Nevertheless every symmetric walk on the plane with finite $\Psi$-moment is recurrent. Indeed the tail probability beyond $R_k$ is at most $C e^{-R_k^3}$. Hence
+\[
+  1-\widehat P(t)\le \tfrac12 R_k^2|t|^2+2C e^{-R_k^3}
+           \lesssim R_k^2|t|^2
+     \quad(e^{-R_k^3/4}\le |t|\le1/R_k).
+\]
+The integral of $(1-\widehat P(t)^2)^{-1}$ over this annulus is bounded below by a constant times $\frac{\frac{R_k^3}{4}-\log R_k}{R_k^2}$, which tends to infinity. Fourier inversion of the even powers proves recurrence. Thus the small values of $\Psi$ alone cannot govern the converse without some control between them.

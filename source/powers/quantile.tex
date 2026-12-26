@@ -1,0 +1,47 @@
+\section{A convex Fourier transform}\label{sec:quantile}
+
+Use the convention
+\[
+              \widehat\mu(t)=\sum_{k\in\Z}\mu(k)e^{ikt},
+              \qquad -\pi\le t\le\pi .
+\]
+The inversion formula gives $p_n=\pi^{-1}\int_0^\pi\widehat\mu(t)^n\dd t$. For any symmetric law the even roots $p_{2n}^{\frac{1}{2n}}$ tend to one, since $\widehat\mu$ is continuous and equals one at zero. The right side of~\eqref{eq:class} has even roots tending to the essential supremum of $U$, proving necessity.
+
+We record the circle version of the convexity criterion, in the normalization of our construction. See Gneiting \cite[eqs.~(13)--(14) and Theorem~4]{Gn}.
+
+\begin{lemma}\label{lem:circle}
+Let $Q:[0,1]\to[0,1]$ be continuous, convex and nonincreasing, with $Q(0)=1$. Define
+\begin{equation}\label{eq:law}
+              \mu(k)=\int_0^1Q(u)\cos(\pi k u)\dd u\qquad(k\in\Z).
+\end{equation}
+These numbers form a symmetric probability law with $\widehat\mu(t)=Q(\frac{|t|}{\pi})$. If $Q$ is nonconstant, $\mu(1)>0$. If $Q$ is strictly convex on some interval $(0,a)$ with $a>0$, then $\mu(k)>0$ for every $k$.
+\end{lemma}
+\begin{proof}
+The integrable derivative $-Q'$ is nonnegative and nonincreasing almost everywhere. Indeed the assertion and the integral formula for differences of $Q$ hold first in the interior by convexity, then up to the endpoints by continuity and monotone convergence. For $k\ge1$ integration by parts gives
+\[
+                \pi k\,\mu(k)=\int_0^1(-Q'(u))\sin(\pi k u)\dd u.
+\]
+Pair successive intervals of length $\frac{1}{k}$ starting at zero. Each pair contributes a nonnegative integral of the difference of two values of $-Q'$ times a positive sine. A remaining interval has positive sine as well. This proves nonnegativity. The first sine is positive in the interior when $k=1$, and strict convexity near zero gives a strictly positive contribution on the first pair when $k\ge2$. Also $\mu(0)>0$.
+
+For completeness, the Fej\'er averages at zero are
+\[
+       \sum_{|k|<m}(1-|k|/m)\mu(k)
+          =\int_0^1 Q(u)\frac{\sin^2(m\pi u/2)}
+                                      {m\sin^2(\pi u/2)}\dd u .
+\]
+The kernel has integral one by expanding the square of a geometric sum. Its integral on $[\epsilon,1]$ tends to zero for $\epsilon>0$. Continuity gives limit one, so monotone convergence yields $\sum_k\mu(k)=1$. The same kernels applied at every point recover the continuous periodic extension of $Q(\frac{|t|}{\pi})$, which therefore equals the absolutely convergent Fourier series of $\mu$.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:moments}]
+Take $V$ independent and uniform on $(0,1)$. The product $UV$ gives the desired moments. Its tail on $0\le x\le1$ is
+\[
+            \PP(UV>x)=\EE\big[(1-x/U)_+\one_{\{U>0\}}\big],
+\]
+where the term on $U=0$ is defined as zero. This is a scale mixture of uniform laws, the description of decreasing densities recalled in \cite[pp.~1--2]{PW}. The displayed function is convex, continuous and strictly decreasing, since $\PP(U>x)>0$ for every $x<1$. Its inverse on $[0,\PP(U>0)]$ is a decreasing convex function $Q$. Indeed applying the decreasing inverse to the convexity inequality for the tail gives precisely the chord inequality for $Q$. Extend $Q$ by zero to $1$ if necessary. The extension remains convex and continuous, with $Q(0)=1$ and $Q(1)=0$.
+
+The distribution of $Q(V)$ equals that of $UV$. Apply Lemma~\ref{lem:circle} and Fourier inversion to obtain
+\[
+                p_n=\int_0^1 Q(u)^n\dd u=\EE (UV)^n
+                       =\frac{\EE U^n}{n+1}.
+\]
+\end{proof}

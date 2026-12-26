@@ -1,0 +1,110 @@
+\section{A weighted estimate for medians}
+
+Constants denoted by $C,c$ in the proof may change from line to line. They depend only on $p,\beta,Q,C_0$. We use the elementary doubling consequence of \eqref{eq:vd} that a ball contained in another ball of at most four times its radius has at least $2\theta$ times the mass of the larger ball, for a fixed $\theta>0$. This includes radii below $1$ or above the diameter, by truncating radii to $[1,\diam G]$ in volume estimates. A median of $f$ on $B$ is a number $m_B$ for which both $\{f\le m_B\}$ and $\{f\ge m_B\}$ occupy at least half of $B$.
+
+Choose $\alpha>Q+1$ sufficiently large in terms of $p,\beta,Q$ as specified in Section~\ref{sec:localcharge} for the series tests. For Theorem~\ref{thm:endpoint} take $\alpha=Q+2$. Define
+\[
+ w_{z,t}(u)=(1+d(z,u)/t)^{-\alpha},\qquad
+ \Gamma_f(\{u\})=\frac12\sum_{v\sim u}|f(v)-f(u)|^p .
+\]
+For $\Lambda\ge 8$ and $D\ge1$, let $K_{\Lambda,D}$ be the best constant in
+\begin{equation}\label{eq:worst}
+  |B(z,t)|t^{-\beta}(b-a)^p\le K_{\Lambda,D}\int_{\Lambda B} w_{z,t}\,d\Gamma_f
+\end{equation}
+over all graphs, all $B=B(z,t)$ with $1\le t\le D\wedge\diam G$, and all $f,a,b$ for which $a<b$ and each of $\{f\le a\},\{f\ge b\}$ occupies at least a fraction $\theta$ of $B$. A path of length at most $2t$ inside $B$ through its centre connects two such values. Using $|B(z,t)|\le Ct^Q$, H\"older's inequality on this path gives $K_{\Lambda,D}\le C \max(1,D^{\zeta+p-1})$. The weight will allow $\Lambda$ to be arbitrarily large without worsening the constants in later median estimates.
+
+Write $\M_\mu \nu(z)=\sup_{s>0}\frac{\nu(B(z,s))}{\mu(B(z,s))}$ for the centred maximal function of a finite nonnegative measure $\nu$ relative to a constant multiple $\mu$ of counting measure. We use
+\begin{equation}\label{eq:max}
+ \mu\{\M_\mu \nu>\eta\}\le C\eta^{-1}\nu(V).
+\end{equation}
+For any finite subset of the level set, choose one witnessing ball per centre and extract disjoint balls greedily in decreasing order of radii. Their triples cover the subset, so doubling gives \eqref{eq:max}.
+
+\begin{lemma}\label{lem:weak}
+If \eqref{eq:pi} fails, then $\sup_{D\ge1} K_{\Lambda,D}=\infty$ for each fixed $\Lambda\ge8$.
+\end{lemma}
+
+\begin{proof}
+Suppose $K=\sup_D K_{\Lambda,D}<\infty$. For two nested balls with radii comparable within a factor four, their medians satisfy \eqref{eq:worst} with $a,b$ the ordered medians and $B$ the larger ball, provided its radius is in range. This follows from the choice of $\theta$. For an upper bound here we may discard the weight.
+
+Fix $B=B(z,t)$, $1\le t\le\diam G$, and $u\in B$. Compare the medians on $B$ and $B(u,t)$ via the median on $B(z,2t)$, truncating the last radius at the diameter. Then halve the radius of $B(u,t)$ until reaching a singleton. For each comparison with larger radius $s$, the integral in \eqref{eq:worst} is bounded by
+\[
+  C_\Lambda |B'|\,\M_{\#}\big(\Gamma_f|_{(2\Lambda+1)B}\big)(u),
+\]
+where $B'$ is the larger ball in that comparison. Indeed $\Lambda B'\subset (2\Lambda+1)B$ and $\Lambda B'\subset B(u,(\Lambda+2)s)$, with $|B(u,(\Lambda+2)s)|\le C_\Lambda |B'|$ by doubling. Summing the geometric series in $s^{\frac{\beta}{p}}$ gives
+\[
+ |f(u)-m_B|\le C_\Lambda K^{1/p}t^{\beta/p}
+   \left(\M_{\#}\big(\Gamma_f|_{(2\Lambda+1)B}\big)(u)\right)^{1/p}.
+\]
+Applying \eqref{eq:max} yields
+\[
+ \eta^p\#\{u\in B:|f(u)-m_B|>\eta\}
+   \le C_\Lambda K t^\beta E_{(2\Lambda+2)B}(f).
+\]
+The extra radius includes every edge incident to the support of the restricted measure.
+
+Apply this estimate with threshold $2^{j-1}$ to each of $g_j^\pm=\min\{2^j,(\pm(f-m_B)-2^j)_+\}$. For either sign at least half the values are zero, so zero is a median. The corresponding level set contains $\{\pm(f-m_B)\ge 2^{j+1}\}\cap B$. On each edge $\sum_{\pm,j\in\mathbb Z}|\Delta g_j^\pm|^p\le|\Delta f|^p$ because all the positive and negative dyadic intervals have disjoint interiors. Summing over both signs and all $j$ controls $\sum_B|f-m_B|^p$, and Jensen's inequality replaces $m_B$ by $f_B$ at cost at most $2^p$. This proves \eqref{eq:pi}. Radii exceeding a finite diameter are handled by using the diameter.
+\end{proof}
+
+The enlargement in \eqref{eq:pi} can always be reduced to two. In fact let $s=\frac{t}{40\lambda}$, and first take $s\ge2$. Cover $B=B(o,t)$ by balls of radius $s$ with centres in $B$ forming a maximal $\frac{s}{2}$-separated set containing $o$. The number of centres is bounded in terms of $\lambda$ and the doubling data. The graph joining centres at distance at most $3s$ is connected, by following geodesics in $B$ back to $o$. For each such pair compare both means to the mean on the ball of radius $5s$ at one centre. The corresponding $\lambda$-dilates lie in $2B$ and the averaging balls have volume comparable to $|B|$ by doubling. Thus \eqref{eq:pi} and Jensen's inequality bound each difference of means by $C_\lambda (\frac{t^\beta E_{2B}(f)}{|B|})^{\frac{1}{p}}$. Summing the local inequalities and the differences along the chains proves the assertion. For $s<2$ use paths through $o$ and the uniform degree bound. The same proof with centres in an open ball gives the estimate for open balls, since all test dilates are strictly inside the double ball.
+
+\section{Normalized functions and separated centres}\label{sec:normal}
+
+Assume \eqref{eq:pi} fails and fix finite $L\ge2$ and $T\ge1$. These will later serve a finite set of values of $A$ at once. Choose $\Lambda=4L+8$. By Lemma~\ref{lem:weak}, choose $D_i\to\infty$ so that $K_i=K_{\Lambda,D_i}\to\infty$. Take $G_i,B_i=B(o_i,R_i),f_i$ realizing at least half the best ratio in \eqref{eq:worst}. Clipping the function to $[a,b]$ and rescaling its values puts $f_i$ in $[0,1]$. Both $0$ and $1$ are attained on a fraction at least $\theta$ of $B_i$, and
+\[
+  K_i\int_{\Lambda B_i} w_{o_i,R_i}\,d\Gamma_{f_i}\le 2|B_i|R_i^{-\beta}.
+\]
+When $p=1$, replace $f_i$ by $\one_{\{f_i>u\}}$ for some $0<u<1$ preserving this inequality. Indeed, integrating the left side over the thresholds gives its original value, edge by edge. Both extreme proportions are preserved. For such functions always use a median taking one of the two values. The path estimate after \eqref{eq:worst} implies $R_i\to\infty$.
+
+Suppress the index $i$ on the graph, the function and the ball. Divide all distances by $R_i$, henceforth denoting the rescaled distance by $d$. Write $h=\frac{1}{R_i}$, so $B_i=B(o,1)$, and put
+\[
+  \mu=|B_i|^{-1}\#,\qquad
+  \nu= \frac{K_i R_i^\beta}{|B_i|}\one_{B(o,\Lambda)}w_{o,1}\Gamma_f .
+\]
+Then $\nu(V)\le2$ and $\mu(B(o,1))=1$. When $d(o,z)\le2$ and $h\le s\le1$, relative volume growth gives $\mu(B(z,s))\ge cs^Q$ by comparison with $B(z,3)$. Under \eqref{eq:ar} we also have $\mu(B(z,s))\le Cs^Q$ for all $z$ and $s\ge h$.
+The weights are now computed using rescaled distance. For a closed interval $I=[a,b]\subset[0,1]$, define $\nu_I$ by replacing $f$ with $\min\{b,\max\{a,f\}\}$ in $\nu$. For intervals with disjoint interiors,
+\begin{equation}\label{eq:split}
+ \sum_I\nu_I\le\nu ,
+\end{equation}
+as follows by adding the lengths cut out by the intervals on the range of each edge.
+
+We shall compare medians on nested balls, with the larger ball $B(z,s)$ satisfying
+\[
+ d(o,z)\le2,\qquad h\le s\le 1/2.
+\]
+If the smaller radius is at least $\frac{s}{4}$, and $I$ is contained between the two medians, \eqref{eq:worst} applied to the clipped function gives
+\begin{equation}\label{eq:local}
+  \mu(B(z,s))s^{-\beta}|I|^p \le C\int\!\big(w_{z,s}+s^\alpha\big)\,d\nu_I .
+\end{equation}
+In fact $B(z,\Lambda s)\subset B(o,\Lambda)$ and
+\[
+ \frac{w_{z,s}(u)}{w_{o,1}(u)}
+ \le \left(\frac{3+d(z,u)}{1+d(z,u)/s}\right)^\alpha
+ \le C\big(w_{z,s}(u)+s^\alpha\big).
+\]
+The factor $s^\alpha$ thus accounts for the far part of the weighted energy. No constant in \eqref{eq:local} depends on $\Lambda$.
+
+For $z$ as above and $h\le s\le \frac{1}{2}$, summation over the ball of radius $s$ and successive doubled annuli yields
+\begin{equation}\label{eq:annuli}
+ \int w_{z,s}\,d\nu
+  \le C \mu(B(z,s))\M_\mu\nu(z)\sum_{j\ge0}2^{-j(\alpha-Q)}
+  \le C\mu(B(z,s))\M_\mu\nu(z).
+\end{equation}
+Taking $I$ to be the whole interval between consecutive medians, and halving the radius down to a singleton, we obtain
+\begin{equation}\label{eq:point}
+ |f(z)-m_{B(z,s)}|
+ \le Cs^{\beta/p}\big(1+\M_\mu\nu(z)\big)^{1/p}.
+\end{equation}
+Here $\nu(V)\le2$ and $s^\alpha\le C\mu(B(z,s))$ control the extra term in \eqref{eq:local}.
+
+By \eqref{eq:max}, $\mu(B_i)=1$ and the two positive proportions, there are sets $X_0,X_1\subset B_i$, each of $\mu$-measure bounded below by a constant $c>0$, such that for every $x\in X_0$, $y\in X_1$,
+\[
+ f(x)=0,\quad f(y)=1,\qquad
+ \M_\mu\nu(x)+\M_\mu\nu(y)\le C .
+\]
+Write $r=d(x,y)$. Then $c\le r\le2$. Indeed, if $r\le\frac{1}{4}$, compare the medians on $B(x,r)$ and $B(y,r)$ via $B(x,2r)$ using \eqref{eq:local} and \eqref{eq:annuli} at $x$. Together with \eqref{eq:point} at $x$ and $y$ this gives $1\le Cr^{\frac{\beta}{p}}$.
+
+Let $A$ be sufficiently large in terms of $p,\beta,Q,C_0$, and put $\rho=\frac{r}{A}$. For this fixed $A$, take $i$ sufficiently large that the mesh $h$ is at most $\rho$, using the uniform lower bound on $r$. For $z\in B(x,4\rho)$ compare $B(z,8\rho)$ to $B(x,12\rho)$. Applying \eqref{eq:local}, \eqref{eq:annuli} and \eqref{eq:point} at $x$ gives
+\begin{equation}\label{eq:base}
+ m_{B(z,8\rho)}\le C\rho^{\beta/p}\le 1/8 .
+\end{equation}
+For $z\in B(y,4\rho)$ the analogous lower bound is $\frac{7}{8}$.

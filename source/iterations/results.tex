@@ -1,0 +1,81 @@
+\section{Varying the compression with fixed walk exponents}\label{sec:results}
+
+Write $X_n$ for simple random walk from the identity $e$ of a finitely generated group with a finite symmetric generating set. Denote the word length by $|\cdot|$ and put
+\[
+     L(n)=\EE |X_n|,\qquad
+     H(n)=-\sum_x\PP(X_n=x)\log\PP(X_n=x),\qquad
+     R(n)=-\log\PP(X_{2n}=e).
+\]
+Logarithms are natural and $0\log0=0$. The Hilbert compression exponent $\alpha_2^*$ is the supremum of $u\ge0$ for which a Lipschitz map $F$ to a Hilbert space satisfies
+\[
+                \|F(g)-F(h)\|\ge c|g^{-1}h|^u\qquad(g\ne h)
+\]
+for some $c>0$. Restriction to orbit maps of affine isometric actions gives the equivariant exponent $\alpha_2^\#$.
+
+\begin{theorem}\label{thm:main}
+Let $\frac{1}{3}\le\gamma<1$, $\sigma=\max(\frac{1}{2},\gamma)$ and
+\[
+    \chi=
+     \frac{1-\gamma}{2\gamma}\quad(\gamma\le1/2),\qquad
+    \frac{1-\gamma}{2\gamma}\le\chi\le 1-\gamma\quad(\gamma\ge1/2).
+\]
+There is a Cayley graph of degree $32$ and exponential growth with
+\begin{align*}
+       L(n)&=n^{\sigma+o(1)},&H(n)&=n^{\sigma+o(1)},\\
+       R(n)&=n^{\gamma+o(1)},& R(n)&\le C n^\gamma
+\end{align*}
+and $\alpha_2^\#=\alpha_2^*=\chi$. The group has a locally finite normal subgroup with infinite dihedral quotient.
+\end{theorem}
+
+The two statements about $R$ serve different purposes. The exponent can be used in a joint prescription of speed, entropy and return. The uniform upper bound on $R$ is the hypothesis of Brieussel and Zheng \cite[Problem~9.4]{BZ} on lower bounds for compression. We return to this distinction in Section~\ref{sec:scope}.
+
+The construction uses the four generators of \paperref{recursive}{sec:group} and the two estimates for sparse sets of lamps and simultaneous random changes in \paperref{reccompression}{lem:sparse} and \paperref{reccompression}{lem:low}. We vary the number of times a lamp group is used inside another. Each inner group has just one scale, and the last group has a spectral gap independent of its size. This permits the length of a long element and the number of independent copies of that element to grow at different rates.
+
+\subsection{Parameters of one chain}
+
+Put $w=\frac{2\gamma}{1-\gamma}$. Choose a real $d$ by
+\[
+     d=1\quad(w\le2),\qquad 1\le d\le 2\gamma\quad(w\ge2).
+\]
+Write $\theta=\frac{d}{2}$ and
+\[
+              \tau=\min\left(w,\frac1{1-\theta}\right).
+\]
+We will obtain
+\begin{equation}\label{eq:answer}
+                  \frac1\chi=w-(d-1)\tau .
+\end{equation}
+For $w\ge2$ we have $\tau=\frac{1}{1-\theta}$ since $d\le2\gamma$. The right hand side decreases continuously from $w$ to $\frac{1}{1-\gamma}$ as $d$ increases from $1$ to $2\gamma$. For $w\le2$ it is $w$.
+
+At the outer level use all sufficiently large scales
+\[
+                         k=k_i=2^{i^2+12i}.
+\]
+For each $k$ take a separate chain of $h$ scales $K_0,\ldots,K_{h-1}$, with $K_0=k$. When $w=1$ use $h=1$. Otherwise take
+\[
+ h=1+\left\lfloor\tfrac12\log_2\log_2 k\right\rfloor,\qquad
+ K_j=2^{\lfloor(\tau-1)(1-\theta)\theta^{j-1}\log_2 k\rfloor}
+                  \quad(1\le j<h).
+\]
+We start the outer scales sufficiently late that every $K_j$ is at least $2^{12}$. This is possible since $\theta\ge\frac{1}{2}$ and $\theta^{h-1}\log k\gtrsim\sqrt{\log k}$. Put
+\begin{equation}\label{eq:prod}
+          A_j=\prod_{0\le i<j} K_i,\qquad A=A_h,\qquad
+          M=\max\left(1,\left\lfloor
+                      \frac{k^w}{A^d\exp((\log\log k)^2)}\right\rfloor\right).
+\end{equation}
+The last group will have logarithmic order comparable to $M$.
+
+We record the estimates used in the proofs. A comparison constant may depend on the fixed exponents, but is uniform over all scales and depths. Uniformly in $0\le j<h$ we have
+\begin{align}
+   & K_{j+1}\le 2 K_j^\theta\quad(j+1<h),
+                & K_j^2 A_j^{2-d}&\le k^2, \label{eq:steps}\\
+   & K_j^{d/(1-\theta)} A_j^d\le k^w\quad(1\le j<h),
+                & A&=k^{\tau+o(1)}. \label{eq:prod2}
+\end{align}
+Indeed the exponents of $k$ giving $A_j$ before rounding are $0$ for $j=0$ and $\tau-(\tau-1)\theta^{j-1}$ for $j\ge1$. In particular $K_j A_j^{1-\theta}\le k^{\tau(1-\theta)}$ for $j\ge1$. Use $\tau(1-\theta)\le1$, $d\tau\le w$ and the loss of at most $2^h$ from rounding.
+
+For $w>1$, $\frac{k^w}{A^d}$ is at least $k^{d(\tau-1)\theta^{h-1}}$, which dominates $\exp((\log\log k)^2)$. For $w=1$ the last group has $M=1$. Consequently
+\begin{equation}\label{eq:vol}
+            MA^d=k^{w+o(1)},\qquad C^h MA^d\lesssim_C k^w
+\end{equation}
+for each fixed $C$. The first quantity is the order on the exponent scale of the total logarithmic size at $k$. The distance of a long element in the proof of the upper bound on compression will instead have order $MA=k^{w-(d-1)\tau+o(1)}$.

@@ -1,0 +1,84 @@
+\section{Switching lamps along the projected walk}\label{sec:range}
+
+For a finite nonempty $E\subset B$, write $Q_E$ for the compression of $Q$ to $E$. Define
+\[
+ g(L)=\inf_{1\le\#E\le L}(1-\|Q_E\|/\rho).
+\]
+We will use two mechanisms for reducing return probabilities. A trajectory with large projected range can incur a loss at many independent lamps. Confinement to a small set incurs a loss controlled by $g(L)$. The classical switch--walk--switch model selects independent uniform lamps at each move. In our setting this independence is recovered on a random selection of the steps.
+
+\begin{lemma}\label{lem:lamps}
+There are constants $c,C>0$ such that, for every integer $1\le L\le n$ and all sufficiently large $n$,
+\begin{equation}\label{eq:range}
+ \begin{aligned}
+ e^{-h_P(n)}&\le C e^{-cL}+C\exp(CL-cn g(L)),\\
+ h_P(n)&\ge c h_M(n)-C .
+ \end{aligned}
+\end{equation}
+There are also a fixed $m\ge1$ and a fixed $p\in(0,1)$ giving the following estimate. Let $\Omega$ retain each base vertex independently with probability $p$. Write $F=\frac{I+\frac{Q}{\rho}}{2}$ and compress $F^m$ to $\Omega$, extending by zero on the complement. Then for $N=\lfloor \frac{4n}{m}\rfloor$,
+\begin{equation}\label{eq:percolation}
+ e^{-h_P(n)}\le Ce^{-cn}+
+      C\,\EE\!\left[\big((F^m)_\Omega\big)^N(e,e)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider $K=\frac{I+\frac{P}{\rho}}{2}$, a symmetric entrywise nonnegative operator of norm one. Its row sums may exceed one. We retain the time constant for a later application. For a fixed positive integer $m$ take $N=\lfloor \frac{4n}{m}\rfloor$. The binomial expansion of $K^{4n}$ places at least a quarter of the total weight on even indices at most $2n$, by symmetry. Since the spectrum of $K$ is in $[0,1]$,
+\[
+ e^{-h_P(n)}\le4K^{4n}(e,e)\le4K^{mN}(e,e).
+\]
+
+Let $A$ be the operator that stays at the current position and applies one step of $M$ to the lamp there. The largest atom of $M$ has weight $\beta<1$ by our choice of the lamp walk. Since the support of the original law generates the group and $K$ contains the identity step, for some fixed $m$ and $0<\delta<1$ we have
+\begin{equation}\label{eq:split}
+ K^m=\delta A+(1-\delta)J
+\end{equation}
+with $J$ a symmetric entrywise nonnegative convolution operator. Indeed each of the finitely many switches has a word of length at most $m$, padded by identities. The projection $S$ of $J$ onto the base satisfies
+\[
+ \delta I+(1-\delta)S=((I+Q/\rho)/2)^m .
+\]
+In particular $S$ has norm one by nonnegativity of its entries and the top of its spectrum. For functions supported in $E$ the inequality $1-t^m\ge1-t$ on $[0,1]$ gives
+\begin{equation}\label{eq:formgap}
+ I-S\ \ge\ \frac{I-Q/\rho}{2(1-\delta)},\qquad
+ \|S_E\|\le1-\frac{g(L)}{2(1-\delta)}\quad(\#E\le L).
+\end{equation}
+Here again the top of the spectrum of the compression equals its norm.
+
+In the expansion of the $N$ factors in \eqref{eq:split}, the scalar weights of words with $k$ letters $J$ sum to $\binom Nk (1-\delta)^k\delta^{N-k}$. Conditional on this choice of $k$, all orders have equal scalar weight. Projecting a fixed word and requiring only a return of the position gives total path weight $S^k(e,e)\le1$. This justifies use of the binomial tail bound even though the path weights of $J$ need not sum to one. For some fixed $\epsilon>0$, the terms outside
+\[
+                   \epsilon N\le k\le (1-\epsilon)N
+\]
+therefore cost at most $Ce^{-cN}$. For example the lower tail follows by testing $e^{-k}$, of mean $(\delta+(1-\delta)e^{-1})^N$, and the upper tail by testing $e^{-(N-k)}$.
+
+Fix a remaining $k$ and a sequence of $k$ full increments from $J$ whose projected positions return to the origin. We use these increments in their prescribed order. Their product of weights does not depend on the intervening switches. The $N-k$ letters $A$ lie in $k+1$ gaps, including the initial and terminal gaps. Each gap is at a single projected position and the gap counts are uniform over all weak compositions of $N-k$ into $k+1$ parts.
+
+Suppose at least $L$ distinct positions occur. Mark one gap at each of $L$ such positions. Given the gap counts, let $l$ of the marked gaps be nonempty. In each of these retain one random switch and fix the outcomes of all the other switches. For the final configuration to be trivial, each of the $l$ retained multipliers has at most one acceptable value. The other multipliers at its site are already fixed, even when $H$ is noncommutative. The probability of these simultaneous requirements is at most $\beta^l$ by independence.
+
+For any $a\le k$ specified gaps the probability they are all empty is
+\[
+       \frac{\binom{N-a}{k-a}}{\binom Nk}\le(k/N)^a
+\]
+by counting the weak compositions of $N-k$ into the remaining parts. The same bound holds for $a=k+1$ since $N-k>0$. Expanding the product over the marked gaps gives
+\[
+ \EE\beta^l
+   =\EE\prod_{\text{marked gaps}}\big(\beta+(1-\beta)\one_{\{\text{gap empty}\}}\big)
+   \le(\beta+(1-\beta)k/N)^L\le e^{-cL}.
+\]
+Summing over all fixed $J$ sequences uses only $S^k(e,e)\le1$.
+
+In particular, with $L$ equal to the number of distinct projected positions, the factor $e^{-cL}$ is the probability that the path stays in $\Omega$ for $p=e^{-c}$. On summing over increments this replaces $S^k(e,e)$ by $(S_\Omega)^k(e,e)$ averaged over $\Omega$. Restoring all $k$ in the binomial sum gives $\big((F^m)_\Omega\big)^N$ since $\delta I+(1-\delta)S=F^m$. Here the newly included term at $k=0$ uses the identity on $\Omega$, extended by zero off $\Omega$. This proves \eqref{eq:percolation}.
+
+To obtain the first inequality in \eqref{eq:range}, retain the bound $e^{-cL}$ for at least $L$ distinct positions. For fewer than $L$ projected positions, ignore all lamp constraints. In the graph on $B$ from nonzero displacements of $S$, the range is a connected set containing the origin. The support of $S$ includes every nonidentity step of $Q$, by the positive identity contribution before subtracting $\delta I$. Thus the graph is infinite and connected. A range of size less than $L$ is contained in a connected set of size $L$. The number of such sets containing the origin is at most $\Delta^{2L}$ where $\Delta$ bounds the degree, since traversing a spanning tree twice visits the entire set in $2(L-1)$ steps. For each such $E$ the total projected weight returning without leaving it is at most $\|S_E\|^k$. By \eqref{eq:formgap} this gives the second term of \eqref{eq:range}. Combining the bounds and using $N\asymp n$ proves the first inequality.
+
+For the second inequality we use all $N-k$ random switches, including those at repeated positions. Fix the order of the two types and the full increments from $J$, as before. At a site with $a\ge1$ switches, the other lamp multipliers are fixed. The probability to end at the identity there is the coefficient at the identity of a product
+\[
+             W=U_0 M U_1 M\cdots M U_a
+\]
+on the lamp group, where each $U_i$ is right translation. We claim that
+\begin{equation}\label{eq:insertions}
+          W(e,e)\le\sqrt{M^{2a}(e,e)}=\exp(-h_M(a)/2).
+\end{equation}
+This follows from the trace H\"older inequality. We include the short argument in this case. On finite convolution sums let $\tau(F)=F(e,e)$. It is tracial by summing over the intermediate point and replacing it by its inverse. The inequality $|\tau(CD)|^2\le\tau(CC^*)\tau(D^*D)$ follows from Cauchy--Schwarz. By cyclicity and this inequality it suffices to bound $\tau(W^*W)$ by $\tau(M^{2a})$. Here $\tau(W^*W)$ is a trace of a word of length $2a$ in letters of the form $UM$ and their adjoints, after absorbing $U_0$ into the first letter and cancelling $U_a$ around the trace.
+
+Take a word of length $2a$ maximizing the absolute trace over this finite alphabet closed under adjoints. Among maximizers take one having a longest cyclic block alternating between some letter and its adjoint. Start the word at this block and split into two halves $C,D$. By Cauchy--Schwarz both $CC^*$ and $D^*D$ maximize as well. In $CC^*$ the alternating block has length at least twice the smaller of $a$ and the former block length, counting cyclically across the join from the end to the beginning. Maximality forces length $2a$. Such a word has trace $\tau(M^{2a})$ by cyclicity and unitarity. This proves \eqref{eq:insertions}.
+
+The switches at distinct sites are independent under the conditioning. Since $h_M$ is concave with $h_M(0)=0$, the sum of $h_M(a)$ over the sites is at least $h_M(N-k)$. In the retained interval of $k$ this is at least $c h_M(n)$ by concavity and monotonicity. The earlier binomial tail is exponentially small in $n$, and $h_M(n)=o(n)$. This proves the second inequality.
+\end{proof}

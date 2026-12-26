@@ -1,0 +1,40 @@
+\section{Critical scales and the region of the test}\label{sec:scope}
+
+\subsection{The logarithmic threshold for uniformity}
+
+At the critical power the logarithmic factor in Lemma~\ref{lem:strict} is sharp. For every integer $d\ge2$ take the ordinary cube $[0,1]^d$ with volume measure, the gradient energy and $p=\beta=d$. Its least volume exponent is $d$, and distance cutoffs give \eqref{eq:cut}. The segment argument of Proposition~\ref{prop:pinch}, with Jensen's inequality for the $d$-th power along the segment, gives
+\[
+ \int_D|u-u_D|^d\dd z\le 2^d\diam(D)^d\int_D|\nabla u|^d\dd z
+\]
+on each relative ball $D$. For any two centers at distance $r$, the infimum of total energy in \eqref{eq:global} is comparable to $(\log A)^{1-d}$, uniformly in the pair.
+
+Indeed, about $x$ use a cutoff equal to one up to distance $\frac{r}{A}$, zero beyond $\frac{r}{2}$, and linear in the logarithm of the distance between them. Its energy is at most
+\[
+ C_d(\log(A/2))^{-d}\int_{r/A}^{r/2}\frac{\dd s}{s}
+ \le C'_d(\log A)^{1-d}.
+\]
+For the other direction, take $t=\frac{2^{-j}r}{2}$, $j\ge0$. On the segment from $x$ to $y$ take the relative ball $D_t$ of radius $\frac{t}{2}$ centered at distance $t$ from $x$. The balls $D_t,D_{\frac{t}{2}}$ contain a common relative ball of radius $\frac{t}{16}$ centered at distance $\frac{5t}{8}$ from $x$ on the segment. Its volume is at least $c_d t^d$. Comparing both averages to the average on that ball gives
+\[
+ |u_{D_t}-u_{D_{t/2}}|\le C_d\left(\int_{D_t\cup D_{t/2}}|\nabla u|^d\dd z\right)^{1/d}.
+\]
+The balls have bounded overlap since their distances from $x$ lie between $\frac{t}{2}$ and $\frac{3t}{2}$. Repeat the construction from $y$. The initial balls coincide and the terminal balls lie in the prescribed balls once $t<\frac{r}{2A}$. Summing and applying H\"older's inequality over the $O(\log A)$ steps yields
+\[
+ 1\le C_d(\log A)^{1-1/d}\cE(u)^{1/d}.
+\]
+In this example the sum in \eqref{eq:series} diverges like the harmonic series for the optimal constants. Localization is possible although the uniform lower bound fails.
+
+\input{interval}
+
+\subsection{Concentration away from the test balls}
+
+For $\alpha>\beta$, even optimal decay of the global constants can coexist with complete loss of local energy. In the circle of Proposition~\ref{prop:circle} a cutoff about $o$ already forces $c_A\le C A^{\beta-\alpha}$. Yet an interval function with different constant values at its two ends separates small balls on opposite sides of $o$ with no energy near $o$. More explicitly, in the original arc distance take centers at $t$ and $1-t$, $t\downarrow0$. At any fixed aperture $A\ge3$ the prescribed arcs have radii at most $\frac{2t}{3}$. Every fixed enlargement about the first center at the scale of the separation eventually lies within the two intervals of constancy. The same holds after taking the power $\frac{p}{\beta}$ of the metric. This persists in the Ahlfors regular examples of Proposition~\ref{prop:pinch}, using centers near the two identified points.
+
+For counting measure on graphs with volume comparable to $r^Q$ and annular cutoff energy bounded by $Cr^{Q-\beta}$ at $r\ge1$, \paperref{globalmod}{thm:main} gives the global implication for $Q\le\beta$ and one-ended examples for every $Q>\beta\ge p\ge1$. In those examples even prescribed finite enlargements depending on the radius can fail. For local bounds, \paperref{modulus}{thm:endpoint} uses paths restricted to a local region and obtains the implication under relative upper volume growth of exponent $Q$ when $Q-\beta<1$, as well as at $Q-\beta=p=1$.
+
+\subsection{Small scales and the local exponent}
+
+In the continuum the accumulation of errors in Proposition~\ref{prop:pair} depends on the modulus of continuity. For instance, with a fixed contraction ratio $b\in(0,1)$, mere continuity allows a modulus as slow as $\frac{1}{\log(\frac{1}{t})}$ at small $t$. The estimate $\frac{2^j}{\log(\frac{1}{b^j})}$ then grows. Theorem~\ref{thm:log} accelerates the contraction when the constants in \eqref{eq:local} permit this. Removing quantitative continuity by this method would require control of the sum of the remaining differences beyond a common bound on each one. A uniform global constant permits direct truncation instead, as in Theorem~\ref{thm:uniform}.
+
+The other restriction comes from Lemma~\ref{lem:select}. For $\theta>1$ a cover of an interval by $n$ equal pieces has total $\theta$-power of lengths tending to zero. The covering argument needs $\theta\le1$ while summation needs $\varepsilon>0$. At equality $\alpha=\beta+1$, Theorem~\ref{thm:localnegative} shows that no refinement of the argument can yield the same conclusion for $\beta\ge p$ in this generality. In the geodesic case $\beta=p$ even requiring energy in $B(x,r)$ itself still allows counterexamples for $\alpha>p+1$, by \paperref{capacity}{prop:cap} with $\sigma=p$ in \paperref{capacity}{thm:main}. That stronger condition places the paths used in the lower bound inside the ball up to the second center.
+
+The special geometry of generalized Sierpi\'nski carpets provides additional information. Murugan \cite[Theorems~1.2 and 4.9]{M} proves the discrete estimates and the continuum Poincar\'e and annular capacity upper bounds for the corresponding energies for every $1<p<\infty$. Thus the carpet application mentioned after \cite[Question~1.5]{EB} admits the desired estimates independently of the abstract converse.

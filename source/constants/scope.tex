@@ -1,0 +1,45 @@
+\section{The distribution of the favorable times}\label{sec:scope}
+
+\subsection{Sharpness on the dyadic sequence}
+
+Even for the sum taken only at the times $2^l$, the threshold in Theorem~\ref{thm:series} cannot in general be increased. Take $\gamma=\frac{1}{2}$ in Theorem~\ref{thm:sharp}, so $h=c\log2$. We show that, for $d>h$,
+\[
+                   \sum_{l\ge0}\exp\left(-\frac{a_{2^l}^2}{4d\,2^l}\right)
+                                =\infty .
+\]
+For an integer $k$ take $J=\lceil\exp(\frac{2^k(\log2)}{c})\rceil$. Uniformly for $J\le j\le 2J$,
+\[
+      D_j s_j\sim 2^k\log2,\qquad
+           n_j\sim 2^{2j-k}.
+\]
+Thus for $l=2j-k$,~\eqref{eq:cost} gives
+\[
+                     a_{2^l}^2/(4\cdot2^l)
+                          \le (1+o(1))(\log2)D_j s_j
+                          \sim h\log J .
+\]
+These $J+1$ distinct indices contribute at least $J^{1-\frac{h}{d}+o(1)}$.
+
+\subsection{Sparse times and estimates at every time}
+
+In~\eqref{eq:many} the number of contributing scales matters. For example, let $n_i=2^{2^{i^2}}$ for $i\ge1$, put $n_0=0$, and take $u(n)=\sqrt{i n_i}$ on $n_{i-1}<n\le n_i$. Then
+\[
+        \sum_{l\ge0}\exp(-u(2^l)^2/2^l)
+                    \le\sum_{i\ge1}\sum_{k\ge0}e^{-i2^k}<\infty .
+\]
+By \paperref{fields}{thm:criterion} there is a symmetric walk of finite entropy with $h>0$ and $a_n\lesssim u(n)$, since $u$ is nondecreasing. Yet $\frac{a_{n_i}}{\sqrt{n_i\log\log n_i}}\to0$.
+
+At the other extreme, suppose one prescribes an upper bound for $a_n$ at every sufficiently large $n$. Theorem~\ref{thm:rate} applies in particular to $a_n\le(K+o(1))\sqrt n(\log\log n)^\gamma$. In our examples the successive dimensions differ by a factor of two. Taking the better of the bounds in~\eqref{eq:cost} at $j$ and $j+1$ gives
+\[
+       \limsup_{n\to\infty}\frac{a_n}{\sqrt n(\log\log n)^\gamma}
+                       \le\frac{3}{\sqrt2}\sqrt{c\log2}.
+\]
+Indeed for $t=\frac{n}{n_j}$ between $1$ and $4+o(1)$, the two numerators in units of $D_j\log2$ are bounded by $1+t+o(1)$ and $2+\frac{t}{2}+o(1)$. The maximum of their lower envelope divided by $\sqrt t$ is $\frac{3}{\sqrt2}$ at $t=2$. Thus these confinement estimates give a lower bound of $\frac{2}{9}$ for the optimal coefficient under the stronger return hypothesis and the information moment condition in Theorem~\ref{thm:rate}. Nested finite fields have gaps between successive dimensions since each proper extension has degree at least two. The construction of \paperref{interlaced}{thm:optimal} obtains the optimal coefficient $\frac{1}{4}$ under this stronger hypothesis. It gives actual limits for both normalized quantities, by using products of finite fields and doubling the individual degrees at different levels. For finitely supported laws, \paperref{offsets}{cor:log} obtains the orders $\sqrt n(\log\log n)^\gamma$ for $a_n$ and $n(\log\log n)^{2\gamma-1}$ for entropy, on finitely generated solvable groups.
+
+For $a_n\sim2\sqrt{hn\log\log n}$ with $h>0$ equal to the entropy rate, the summand of Theorem~\ref{thm:series} at $d=h$ is $j^{-1+o(1)}$. Both convergence and divergence occur by \paperref{interlaced}{thm:clocks}. The examples change the cost at the next order by moving a small fraction of the mean of an independent clock to very large times.
+
+\subsection{The step entropy}
+
+The block argument pays for a prescribed endpoint using just one block. It works equally for all step laws, even when the law has infinite entropy. Converting a bound on the information in each finite observation to one on the full step requires control of the information omitted from the observation.
+
+Even among symmetric laws on countable abelian groups, a step with large information can contribute to the entropy at time $N$ with a probability too small to affect the largest atom. For $0\le\gamma<\frac{1}{2}$, \paperref{peres}{prop:slow} gives examples with $a_n\lesssim\sqrt n$ and unbounded $\frac{(\log\log n)^{1-2\gamma}H(X_n)}{n}$ whenever the weight $(\log\log(e^e+B))^{1-2\gamma}$ in the moment condition is replaced by an asymptotically smaller weight at least one. The examples of Theorem~\ref{thm:sharp} have finite second moment of $B$, so their entropy growth at the stated rate persists after this source of large entropy is excluded.

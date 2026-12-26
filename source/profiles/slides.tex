@@ -1,0 +1,31 @@
+\section{Moving a block through a string}\label{sec:move}
+
+Fix a level $n$ and a choice $a\in\{0,1\}$. For a label the target is $F_n$ if $a=0$ and $G_n$ otherwise. At each level $h<n$ put
+\begin{equation}\label{eq:lh}
+ k=n-h,\qquad l_h=h-T(k).
+\end{equation}
+When we use a sequence of levels $m\le h<n$, assume $l_m\ge3$. Then $l_{h+1}\ge l_h+1$. Make two common choices.
+\begin{itemize}
+\item an open suffix below $l_m$ as in Lemma~\ref{lem:tail},
+\item one free digit at each position from $l_m$ upwards as far as needed.
+\end{itemize}
+For a vertex $z$, let $Z_h(z)$ be at the same horizontal position, with the original prefix through $h$, followed by
+\begin{equation}\label{eq:insert}
+ \Ch\,\Hold^{T(k)-2}\,\Tip_{a,e},\qquad e\equiv n\pmod D,
+\end{equation}
+then the chosen digits below $l_h$. Thus $F_{l_h}$ and every subsequent primary value are the target, and $d(z,Z_h(z))\le10 b^{h-1}$ by Lemma~\ref{lem:diam}.
+
+\begin{lemma}\label{lem:slide}
+For $m\le h<h+1<n$ one can join $Z_h(z)$ to $Z_{h+1}(z)$ in at most $20 b^h$ steps, preserving all digits below $l_h$ and all digits above $h$. Each step can be taken within distance $12 b^h$ of $z$.
+\end{lemma}
+\begin{proof}
+We describe successive digit changes, omitting any change that leaves the digit fixed. For a change at $i$ travel to the midpoint of the $i$-cell containing the given position, then return after the switch. Each trip costs at most $2b^i+1$. All digits below $h$ are open initially, and the only inserted digits are open. Thus condition (iii) holds at every change. Both the outward and return journeys stay inside the $i$-cell, so horizontal travel is permitted even if the original digit at $h$ is closed.
+
+First replace the old digit at $h$ by $\Ch$. Before the terminal digit of the original block, every prefix through $i$ with $l_h<i<h$ has mark $h$ from the original $\Ch$ at $h-1$. Changes in these primary values are therefore permitted. The terminal digit at $l_h$ still reaches the original target since $n>h$. Below it the free digits and common suffix give identical primary values. In particular $F_1$ is unchanged.
+
+Next replace the original $\Ch$ at $h-1$ by $\Hold$. The block now starts one step earlier. Before its terminal digit all primary values in the block agree with those before this change, namely $F_{h+1}$. The terminal digit still works because its new length $T(k)+1$ lies in the interval $[T(k-1),T(k)+1]$ and $(h+1)+(k-1)=n$.
+
+Finally advance the terminal digit one level at a time from $l_h$ to $l_{h+1}$. To move it from $i$ to $i+1$, first put the same terminal symbol at $i+1$ in place of $\Hold$. Every intermediate length is in $[T(k-1),T(k)+1]$, so $F_{i+1}$ becomes the target. The old terminal digit at $i$ is now inactive because it follows another terminal digit. Thus $F_i$ and all finer primary values stay unchanged. Replace the old terminal digit by the prescribed free digit. This also keeps all finer primary values unchanged. This verifies conditions (i) and (ii) at every step.
+
+Every changed index is at most $h$ and used at most twice. Summing the costs gives the length estimate. All trips stay within the original $h$-cell and all labels agree with the original above $h$. Thus Lemma~\ref{lem:diam} gives the distance estimate.
+\end{proof}

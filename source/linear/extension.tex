@@ -1,0 +1,70 @@
+\section{Entropy across an abelian extension}\label{sec:extension}
+
+Write $X_n$ for the product of $n$ independent increments in a group $\Gamma$ with common distribution $\mu$. For a projected walk on a quotient $Q$, denote its position by $Y_n$ and its step distribution by $\mu_Q$. We assume finite entropy, and use
+\[
+         h(\mu)=\lim_n H(X_n)/n=\inf_{n\ge1}H(X_n)/n
+\]
+by subadditivity of Shannon entropy. For a law of finite second moment on a finitely generated group, finite entropy follows by comparison with a probability proportional to $\exp(-C|g|)$ for sufficiently large $C$.
+
+Consider an extension
+\[
+                    1\longrightarrow M\longrightarrow\Gamma
+                         \longrightarrow Q\longrightarrow1
+\]
+with $M$ abelian, written additively. Assume that the conjugation action of $Q$ on $M$ factors through a quotient $D$ of $Q$, where $D$ is finitely generated abelian. Fix a word length on $D$. For a finite set $E\subset M$, let $V_E(m,l)$ count the possible sums
+\begin{equation}\label{eq:sums}
+           \sum_{e\in E,\, |d|\le m} n_{d,e}\,d\cdot e,
+           \qquad n_{d,e}\in\Z,\qquad \sum_{d,e}|n_{d,e}|\le l .
+\end{equation}
+
+\begin{proposition}\label{prop:extension}
+Let $\Gamma$ be finitely generated and $\mu$ a symmetric generating law of finite second moment. Then $h(\mu)=h(\mu_Q)$ if either of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For every finite $E\subset M$,
+\[
+               \lim_{\delta\downarrow0}\limsup_{n\to\infty}
+                 \frac{\log V_E(\delta\sqrt n,n)}{n}=0 .
+\]
+\item The action factors through a finitely generated abelian group of rank at most two.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Two elementary probability bounds}
+
+First, for any group law of finite entropy,
+\begin{equation}\label{eq:typical}
+                 -n^{-1}\log \mu^{*n}(X_n)\longrightarrow h(\mu)
+                         \quad\text{in probability}.
+\end{equation}
+Indeed for fixed $k$, split into independent products over consecutive blocks of length $k$ and a final shorter block. The probability of the whole product is at least the product of the probabilities of the observed block products. Dividing the negative logarithms by $n$, the upper bound converges in $L^1$ to $\frac{H(X_k)}{k}$ by the law of large numbers. Thus the limsup of the expectation of the positive part of the difference in~\eqref{eq:typical} is at most $\frac{H(X_k)}{k}-h(\mu)$. Let $k\to\infty$ and use convergence of the means for the negative part.
+
+Second, for the projected walk $Z_i$ on $D$ and every $\delta>0$,
+\begin{equation}\label{eq:confine}
+           \liminf_{n\to\infty}
+              \PP(\max_{i\le n}|Z_i|\le\delta\sqrt n)>0 .
+\end{equation}
+Here is an elementary proof in the free coordinates, whose Euclidean norm gives the word length up to a constant factor and a bounded error. For a path of $l$ steps the probability of staying within $C\sqrt l$ of the starting point is at least $\frac{1}{2}$ for a fixed $C$, by the second moment maximal inequality in each coordinate. Take an even number $2b$ of blocks of length $l=\lfloor \frac{n}{2b}\rfloor$. Pair them consecutively. Divide the ball of radius $C\sqrt l$ into at most $J_\eta$ cells of diameter $\eta\sqrt l$, for any fixed $\eta>0$. In each pair require both paths to stay in this ball relative to their starting points, and their displacements to lie in opposite cells. More precisely, the first displacement and the negative of the second must be in the same cell. By symmetry and Cauchy--Schwarz the probability per pair is at least $\frac{1}{4J_\eta}$. On these events the displacement throughout is bounded by
+$(b\eta+2C)\sqrt l$ in the free coordinates. Choose $b$ large, then $\eta$ small, and require the fewer than $2b$ remaining steps to take fixed values of positive probability. This proves~\eqref{eq:confine}.
+
+\subsection{Coding the quotient and counting the possible lifts}
+
+\begin{proof}[Proof of Proposition~\ref{prop:extension}]
+Fix $\epsilon>0$ and choose $k$ with $H(Y_k)\le k(h(\mu_Q)+\epsilon)$. Record the projection of each $k$-step product. If the product in $\Gamma$ is outside a fixed finite list, record the whole product as well. For a sufficiently large list the extra record has entropy at most $k\epsilon$ per block since $H(X_k)<\infty$. Record any shorter final product in full.
+
+These independent block records have, with probability tending to one, at most
+$\exp(n(h(\mu_Q)+3\epsilon))$ possible joint values. Indeed apply the law of large numbers to the negative log probabilities of the records and keep the values of probability at least $\exp(-n(h(\mu_Q)+3\epsilon))$.
+
+For each projection occurring in the finite list, fix one representative on the list. In each full block from the list replace the actual product by this representative. All other products are known. Thus the actual product in block $i$ has the form $e_i g_i$ with known $g_i\in\Gamma$ and $e_i$ in a fixed finite set $E\subset M$ including zero. Moving all errors to the left gives
+\[
+            X_n=\left(\sum_i Z_{(i-1)k}\cdot e_i\right)\prod_i g_i
+\]
+with a zero error for any shorter final block. All the displayed positions in $D$ are determined by the records because the errors lie in the kernel.
+
+In case \textup{(i)} choose $\delta$ so small that for large $n$ the number of error sums on the event in~\eqref{eq:confine} is at most $\exp(\epsilon n)$ by~\eqref{eq:sums}. In case \textup{(ii)} take $D$ to have rank at most two. The projected walk is recurrent. Indeed by the second moment bound a ball of radius $C\sqrt n$ holds at least half the probability at time $n$, and its size is $O(n)$. Symmetry and Cauchy--Schwarz give $\PP(Z_{2n}=e)\gtrsim \frac{1}{n}$. The last conclusion implies recurrence by the geometric distribution of the number of returns in the transient case. The expected number of distinct points visited by time $n$ is therefore $o(n)$, since the probability of a new point at time $i$ is the probability of no return through time $i$ by reversing the increments. With probability tending to one the displayed positions thus take at most $\eta n$ distinct values for any fixed $\eta>0$. Given the records it suffices to specify the multiplicities of the at most $|E|\eta n$ terms. There are at most
+\[
+              \binom{n+\lfloor |E|\eta n\rfloor}{n}
+\]
+choices, at most $\exp(\epsilon n)$ for small enough $\eta$.
+
+In both cases a set of size at most $\exp(n(h(\mu_Q)+4\epsilon))$ carries probability bounded below by a positive constant for all large $n$. By~\eqref{eq:typical} this implies $h(\mu)\le h(\mu_Q)+4\epsilon$. Indeed if $h(\mu)$ were larger, every point in a set of probability tending to one would have mass at most $\exp(-n(h(\mu_Q)+4\epsilon+c))$ for some $c>0$. Let $\epsilon\to0$ and use $H(Y_n)\le H(X_n)$.
+\end{proof}

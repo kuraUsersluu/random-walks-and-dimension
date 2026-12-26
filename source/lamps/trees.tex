@@ -1,0 +1,127 @@
+\section{The leading constant for a regular tree}\label{sec:trees}
+
+We prove the first step of Theorem~\ref{thm:sharp}. Throughout this section $B$ has a Cayley graph which is the $d$-regular tree, $d\ge3$. We use distance in this tree, put $b=d-1$ and denote the simple walk by $T$. Orient edges toward a fixed end, so that each vertex has one parent and $b$ children. The operator sending $f$ to its value at the parent divided by $\sqrt b$ is an isometry. Its sum with its adjoint is $\frac{dT}{\sqrt b}$, so $\|T\|\le \rho_d=\frac{2\sqrt b}{d}$.
+
+On the forward subtree of depth $r$ at a vertex, put the same value at each of the $b^j$ descendants at level $j$,
+\[
+ b^{-j/2}\sin\frac{(j+1)\pi}{r+2},\qquad 0\le j\le r,
+\]
+and zero elsewhere. If $u$ is the resulting normalized vector, adding the values at the parent and children gives
+\begin{equation}\label{eq:treequot}
+            \langle u,(T/\rho_d)u\rangle=\cos\frac{\pi}{r+2}.
+\end{equation}
+This proves equality in the norm bound and supplies our trial functions.
+
+\subsection{Radial steps}
+
+Write $Q$ for the projection of the generating walk to this tree group. Its step distribution is assumed constant on every sphere. Thus $Q$ is a finite convex combination of operators $T_j$ averaging over spheres of radius $j$ about the current vertex. We have $T_0=I$, $T_1=T$ and
+\[
+             dT T_j=T_{j-1}+bT_{j+1},\qquad j\ge1 ,
+\]
+by separating the first edge according to whether it is retraced. Consequently $Q=q(\frac{T}{\rho_d})$ for a polynomial $q$. To record its behavior at the spectral edge, set $t=\cos\theta$. The polynomial for $b^{\frac{j}{2}}T_j$ evaluated at $t$ is
+\[
+     \cos(j\theta)+\frac{d-2}{d}\cos\theta\,
+                                    \frac{\sin(j\theta)}{\sin\theta}.
+\]
+The expression has the stated values for $j=0,1$ and satisfies the recurrence with coefficients $2t,-1$. For $j\ge1$, $\frac{\sin(j\theta)}{\sin\theta}$ is the sum of the exponentials of frequencies $j-1,j-3,\ldots,1-j$, with values at multiples of $\pi$ taken by continuity. It follows that
+\[
+          q(\cos\theta)=\sum_{l\ge0} c_l\cos(l\theta),\qquad c_l\ge0.
+\]
+Some positive odd radius occurs, by irreducibility and bipartiteness of the tree. Thus $c_1>0$. It follows that $\rho=\|Q\|=q(1)$, since $1$ belongs to the spectrum of $\frac{T}{\rho_d}$. With
+\[
+          \kappa=\frac{q'(1)}{q(1)}
+                   =\frac{\sum_l l^2 c_l}{\sum_l c_l}>0
+\]
+we obtain, for $-1\le t<1$,
+\begin{equation}\label{eq:radial}
+                 0<1-\frac{q(t)}{q(1)}\le\kappa(1-t).
+\end{equation}
+Indeed $1-\cos(l\theta)\le l^2(1-\cos\theta)$.
+
+Apply \eqref{eq:treequot} with $r=\lfloor\frac{(1-\epsilon)\log n}{\log b}\rfloor$, for fixed $0<\epsilon<1$. The lifted vector of Lemma~\ref{lem:lift} with $t=\lfloor n^{\frac{\epsilon}{2}}\rfloor$ then satisfies
+\[
+   \frac{\langle g,Pg\rangle}{\rho}\ge
+     1-\kappa\left(1-\cos\frac{\pi}{r+2}\right)-o(r^{-2}),\qquad
+   \log\#\supp g\le C n^{1-\epsilon/2}.
+\]
+Here \eqref{eq:radial} bounds the base loss, and the lamp loss in \eqref{eq:overlap} is $o((\log n)^{-2})$ since $\log t\sim(\frac{\epsilon}{2})\log n$ and $h_M(t)=o(\frac{t}{(\log t)^2})$. The last display of the proof of Lemma~\ref{lem:lift} gives
+\begin{equation}\label{eq:treesup}
+      \limsup_{n\to\infty}\frac{(\log n)^2 h_P(n)}n
+                    \le \kappa\pi^2(\log b)^2
+\end{equation}
+on letting $\epsilon$ tend to zero.
+
+\subsection{Sparse subtrees after a bounded enlargement}
+
+For the opposite inequality we use the following result of An and Pan \cite[Proposition~7, p.~12]{AP}. For $0<\eta<\frac{\pi}{\sqrt2}$ there are $a>0$ and $\lambda_0>0$ such that, for $0<\lambda<\lambda_0$ and
+\[
+             r=\left\lfloor\frac{\pi/\sqrt2-\eta}{\sqrt\lambda}\right\rfloor,
+\]
+a connected subtree $D$ with $\sup_{x\in D}\#(D\cap B(x,r))<a b^r$ satisfies $\|T_D\|<\rho_d(1-\lambda)$. Here $B(x,r)$ is the closed tree ball and $T_D$ is the compression of the original simple walk. We have used that the top of its spectrum equals its norm. We give a direct proof using a cutoff on a sequence of vectors, then apply the result to components of sets enlarged by a fixed distance.
+
+Compress the isometry toward the fixed end above to $D$ and call the resulting contraction $S$. Then $\frac{T_D}{\rho_d}=\frac{S+S^*}{2}$. Since each vertex has fewer than $a b^r$ descendants at distance $r$ in $D$, summing the squares over descendants gives $\|S^r\|^2\le a$. For a unit vector $u$ write
+\[
+             v_i=(I-S^*S)^{1/2}S^i u\quad(i\ge0),\qquad v_{-1}=0 .
+\]
+Assume $a<1$. Then $\|S^i\|\to0$ and telescoping gives
+\[
+ \sum_{i\ge0}\|v_i\|^2=1,\qquad \sum_{i\ge r}\|v_i\|^2\le a,\qquad
+ \sum_{i\ge0}\|v_i-v_{i-1}\|^2
+       =2\big(1-\operatorname{Re}\langle u,Su\rangle\big).
+\]
+Indeed the adjacent inner products sum to $\langle u,Su\rangle$.
+
+Let $s=\lceil a^{\frac{1}{4}}r\rceil$ and multiply the sequence by a cutoff equal to one through index $r$, decreasing linearly to zero at $r+s$. The norm of the difference sequence increases by at most $\frac{\sqrt a}{s}$, by the product rule and the tail bound. The new sequence has norm at least $\sqrt{1-a}$ and vanishes at $-1$ and $r+s$. On the intervening path the least singular value of the difference operator with these zero boundary conditions is $2\sin(\frac{\pi}{2(r+s+1)})$, by diagonalizing the tridiagonal second difference with sine vectors. This holds also for vector entries by summing over coordinates. Thus
+\[
+ \sqrt{2(1-\operatorname{Re}\langle u,Su\rangle)}
+       \ge 2\sqrt{1-a}\sin\frac{\pi}{2(r+s+1)}-\frac{\sqrt a}{s}.
+\]
+Multiplying the right side by $r$, its limit as $r\to\infty$ tends to $\pi$ as $a\downarrow0$. Choose $a$ small enough that this limit exceeds $\pi-\sqrt2\eta$. For $\lambda$ small we obtain $1-\operatorname{Re}\langle u,Su\rangle>\lambda$ uniformly, since $r\sqrt{2\lambda}\le\pi-\sqrt2\eta$. This proves the claimed bound.
+
+Let $\Omega$ retain vertices independently with probability $0<p<1$ as in \eqref{eq:percolation}. For a fixed nonnegative integer $l$ let $\Omega^{+l}$ be all vertices within distance $l$ of $\Omega$. Denote the component of $x$ in $\Omega^{+l}$ by $D_x$, empty if $x\notin\Omega^{+l}$. For every $a>0$ and sufficiently large $r$,
+\begin{equation}\label{eq:dense}
+   \PP\big(\#(D_x\cap B(x,r))\ge a b^r\big)\le \exp(-c b^r).
+\end{equation}
+To prove this, root the tree at $x$. Fix $h$ so large that the vertices at depths below $r-h$ number at most $\frac{a b^r}{2}$. For a second fixed integer $J>l$ consider the disjoint descendant trees starting at depth $r-h-J$. In each such tree count candidates for membership in $D_x$ at depths $r-h$ through $r$. Require only that the vertices on the ancestral path between relative depths $l$ and $J$ belong to $\Omega^{+l}$. All the radius $l$ balls tested lie in this descendant tree. Thus the counts in the different trees are independent. For any candidate the probability of passing these tests is at most
+\[
+          (1-(1-p)^{\# B(x,l)})^{\lfloor(J-l)/(2l+1)\rfloor}
+\]
+by taking disjoint balls. With $J$ sufficiently large this makes the sum of the expectations at most $\frac{a b^r}{4}$. Each count is bounded by a constant $C_{h,J,d}$ independent of $r$. The probability that their sum reaches $\frac{a b^r}{2}$ is at most $\exp(-c b^r)$. Indeed for $0\le Z\le C_{h,J,d}$ and small fixed $s>0$ we have $\EE e^{sZ}\le\exp(\frac{3s\EE Z}{2})$ by the chord bound on the exponential. This proves \eqref{eq:dense}.
+
+Delete from $\Omega$ every vertex within distance $l$ of an $x$ with $\#(D_x\cap B(x,r))\ge (\frac{a}{2})b^r$, and denote the remaining set by $E$. Each vertex has deletion probability at most $C e^{-c b^r}$ by \eqref{eq:dense}. For any $y\in E^{+l}$ the component at $y$ in $E^{+l}$ is contained in $D_y$, and $y$ is within $l$ of a retained vertex. Thus the component bound in each such ball is at most $(\frac{a}{2})b^r$. The result of An and Pan gives
+\begin{equation}\label{eq:pruned}
+       \|T_{E^{+l}}\|\le\rho_d(1-\lambda)
+\end{equation}
+by taking the direct sum of the component compressions.
+
+\subsection{The loss for the projected operator}
+
+Set $A=\frac{T}{\rho_d}$ and $f(t)=\frac{1+\frac{q(t)}{q(1)}}{2}$, so $F=f(A)$ in \eqref{eq:percolation}. We have $0\le f\le1$, $f(t)<1$ for $t<1$ in $[-1,1]$ and $f'(1)=\frac{\kappa}{2}$. For every fixed $\epsilon>0$ small enough, there is an integer $j\ge1$ such that
+\begin{equation}\label{eq:smooth}
+ 1-f(t)^m\ge (1-\epsilon)\frac{m\kappa}2(1-t) f(t)^{2j}
+                  \qquad(-1\le t\le1).
+\end{equation}
+Near one this follows from the derivative, and on the remaining compact interval a sufficiently large $j$ works by strict inequality there. Take $l=j\deg f$ in the enlargement above. For a unit vector $u$ supported in $E$, the vector $F^j u$ is supported in $E^{+l}$. Put $v=1-\langle u,F^m u\rangle$. Then \eqref{eq:smooth} and \eqref{eq:pruned} give
+\[
+ v\ge (1-\epsilon)\frac{m\kappa}2\lambda\|F^j u\|_2^2
+     \ge (1-\epsilon)\frac{m\kappa}2\lambda(1-2jv).
+\]
+The last inequality uses $1-t^{2j}\le2j(1-t^m)$ on $[0,1]$. Consequently $\|(F^m)_E\|\le1-\frac{(1-2\epsilon)m\kappa\lambda}{2}$ for sufficiently small $\lambda$.
+
+The expected contribution in \eqref{eq:percolation} of paths visiting a deleted vertex at some observation time $0\le i\le N$ is bounded by
+\[
+ \sum_{i=0}^N\sum_x F^{mi}(e,x)\,\PP(x\in\Omega\setminus E)\,
+                        F^{m(N-i)}(x,e)\le C(N+1)e^{-c b^r}.
+\]
+Here we dropped the other restrictions and used $F^{mN}(e,e)\le1$. The remaining contribution is at most $\|(F^m)_E\|^N$. Choose
+\[
+ \lambda=\left(\frac{(\pi/\sqrt2-\eta)\log b}{(1+\epsilon)\log n}\right)^2,
+ \qquad r=\left\lfloor\frac{(1+\epsilon)\log n}{\log b}\right\rfloor .
+\]
+Then $b^r\ge \frac{n^{1+\epsilon}}{b}$. As $mN\sim 4n$, \eqref{eq:percolation} gives
+\[
+ \liminf_{n\to\infty}\frac{(\log n)^2 h_P(n)}n
+   \ge 2(1-2\epsilon)\kappa
+                   \left(\frac{(\pi/\sqrt2-\eta)\log b}{1+\epsilon}\right)^2.
+\]
+Letting $\epsilon,\eta$ tend to zero gives the reverse bound in \eqref{eq:treesup}. This proves the leading term for one wreath product.

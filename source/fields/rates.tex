@@ -1,0 +1,79 @@
+\section{A single choice of lists for all entropy scales}\label{sec:rates}
+
+We now prove Theorem~\ref{thm:entropy}. The first modification makes the return cost as large as the prescribed bound permits when the bound lies between powers. The second preserves part of the rank even when the intervals of a given level are typically too long for the available dimension.
+
+\subsection{The upper bound and a truncation}
+
+First assume
+\begin{equation}\label{eq:powers}
+                 c n^\alpha\le u(n)\le C n^\beta,\qquad
+                       0<\alpha\le\beta<1 .
+\end{equation}
+The general case reduces to this one by replacing $u(n)$ by $\min(u(n),n^{\frac{2}{3}})$. Indeed at a changed dyadic time $n$ the new summand in~\eqref{eq:k} is at most $\exp(-k n^{\frac{1}{3}})$. The new $k(N)$ is at most a constant times the old one by taking a large constant multiple of the old multiplier, squaring the original sum term by term and summing this additional bound. The reverse comparison holds as well, since each old summand at a changed time is at most $\exp(-k n^{\frac{1}{3}})$ even if the time drops out of the new sum.
+
+For $n$ dyadic put $i_n=\lfloor\log_2 u(n)\rfloor$. Instead of the tails in Section~\ref{sec:scales} choose
+\begin{equation}\label{eq:newtails}
+       s_{-1}=1,\qquad
+       s_j=\min\left\{1,\inf_{\substack{n\ \mathrm{dyadic}\\ i_n\le j}}
+                                        \frac{u(n)}n\right\}
+                  \quad(j\ge0),
+\end{equation}
+with an empty infimum equal to infinity. These tails are positive, nonincreasing and satisfy
+\[
+                e^{-C'(1+j)}\lesssim s_j\lesssim e^{-c'j}.
+\]
+For the lower bound use $c n^\alpha\le u(n)<2^{j+1}$ on the indicated range. For the upper bound take a dyadic $n$ comparable to $(\frac{2^j}{C})^{\frac{1}{\beta}}$ with $C n^\beta\le2^j$ for large $j$.
+
+Use the law of Section~\ref{sec:law} with these tails and lists of sizes
+\[
+                  M_j=\left\lceil C_1 D_j^2 (s_{j-1}/s_j)^2\right\rceil .
+\]
+Here $C_1$ is at least the constant needed for~\eqref{eq:characters}. Although the ratios of successive tails can now be large, $\log M_j=O_D(1+j)$. All positive moments of the step information $-\log\mu(\xi_1)$ are finite. Indeed this information is at most the negative logarithm of the probability of the choices producing the step. The contribution of specifying the level has finite moments since $q_j=s_{j-1}-s_j$ decays at least exponentially and $q_j(\log(\frac{1}{q_j}))^p\lesssim_p\sqrt{q_j}$ for each $p>0$, with value zero at $q_j=0$. The other choices cost $O_D(1+j)$ on a list step and $O(D_j)$ on a uniform affine step, the latter of conditional probability $2^{-D_j}$.
+
+For lists satisfying~\eqref{eq:characters}, Section~\ref{sec:return} gives~\eqref{eq:profile} without a ratio condition on the tails. By~\eqref{eq:newtails} this infimum is comparable to
+\[
+              \inf_{m\ \mathrm{dyadic}} u(m)(1+n/m).
+\]
+Indeed for the upper bound take $j=i_m$ for each $m$. Conversely if $i_m\le j$ then $2^j\ge \frac{u(m)}{2}$, and the option $s_j=1$ gives cost at least $n$, which suffices by taking $m=1$ in the last display. In particular $R(n)\lesssim u(n)$ by using the largest dyadic $m\le n$. Since $a_n\le R(n)$ by symmetry, \paperref{budget}{thm:entropy} gives $H(X_N)\lesssim \frac{N}{k(N)}$. Its moment hypothesis holds by choosing $p>1$ with $\frac{1}{p+1}\le\alpha$.
+
+\subsection{Checking several spacings at one time}
+
+Keep the two-sided intervals of Section~\ref{sec:rank}. At a time $x\in\Z$ in a level $j$ interval $I$, for each spacing $l=1,2,4,\ldots$ select the points
+\[
+            x+al\in I,\qquad |a|\le D_j/8,\quad a\in\Z .
+\]
+Take $D\ge8$. These points number at most $\frac{D_j}{2}$. Within each child of $I$, use only the subspace spanned by the partial products at these selected points, still relative to the start of the child. Require that the sum of these subspaces after multiplication by the $c_i$ of Section~\ref{sec:rank} be direct. Let $E_j(x)$ be the event that this fails for some spacing. The comparison with $\frac{D_j}{2}$ uses the number of selected points even when the full interval is very long.
+
+We can fix the lists to satisfy~\eqref{eq:characters} and
+\begin{equation}\label{eq:tags}
+                      \sum_{j\ge0}\PP(E_j(x))\le 1/4
+                              \qquad(x\in\Z).
+\end{equation}
+To see this, work at zero by stationarity and choose the lists successively. As in Lemma~\ref{lem:loss}, the number of separating level $j$ edges in the interval containing zero now has second moment $O((\frac{s_{j-1}}{s_j})^2)$, so the probability of a repeated index is $O(D_j^{-2})$. In the absence of a repetition, condition as there. For each spacing, Lemma~\ref{lem:sum} gives failure probability at most $2^{1-\frac{D_j}{2}}$, averaged over the new list. Spacings larger than $|I|$ select only zero. The expected number of spacings to check is at most
+\[
+                 1+\EE\log_2 |I|\lesssim 1+\log(1/s_j)
+                                         \lesssim 1+j
+\]
+since $\EE|I|\le\frac{2}{s_j}$. The union bound therefore gives $O(D_j^{-2}+(1+j)2^{-\frac{D_j}{2}})$ on average. As before, some list satisfies twice this bound and the character condition simultaneously. The sum over $j$ is at most $\frac{1}{4}$ for large $D$.
+
+\subsection{Selecting independent times on a finite path}
+
+Fix $N$ and take $l$ the least power of two at least $k(N)$. Retain a time $x\in[0,N]\cap\Z$ if no $E_j(x)$ occurs and at every level $j$ the interval containing $x$, restricted to $[0,N]$, extends at most $\frac{l D_j}{8}$ to either side of $x$. We show that the latter conditions alone exclude a given $x$ with probability at most $\frac{1}{4}$.
+
+Only levels with $\frac{lD_j}{8}<N$ need to be tested. For each such level the failure probability is at most $2\exp(-\frac{l D_j s_j}{8})$ by the independent cuts on either side. On these levels the infimum in~\eqref{eq:newtails} uses only times with $t_n\le N$. Indeed if $t_n>N$, the first dyadic time with this property has a predecessor with $\frac{N}{2}<t_m\le N$, since $t_{2m}\le2t_m$. Hence
+\[
+         u(n)\ge u(m)=b_m t_m\ge \frac{N\log 2}{2 k(N)}
+\]
+by~\eqref{eq:k}. Thus $i_n\le j$ would imply $\frac{lD_j}{8}\ge N$ for sufficiently large fixed $D$.
+
+Since $l\ge k(N)$ and $\frac{2^j}{t_n}\ge 2^{j-i_n-1} b_n$ for $i_n\le j$, the sum of failure probabilities is at most
+\[
+   2\sum_{j\ge0}\exp(-D2^j/8)
+     +2\sum_{h\ge0}\sum_{\substack{n\ \mathrm{dyadic}\\t_n\le N}}
+                    \left(e^{-k(N)b_n}\right)^{D2^h/16}.
+\]
+For $D\ge16$ the inner sum is at most $(\frac{1}{2})^{\frac{D2^h}{16}}$ by~\eqref{eq:k}. This gives the required $\frac{1}{4}$ bound by taking $D$ large, independently of $N$.
+
+By~\eqref{eq:tags} the expected number retained is at least $\frac{N+1}{2}$. Among the $l$ residue classes modulo $l$ choose one containing the most retained times. The corresponding $z_x$ are linearly independent. To prove this, start with singletons and proceed up the levels. In a given interval containing one such $x$, every other chosen time lies among the points tested at $x$ for spacing $l$, by the restriction on the length to each side. The child spans on the chosen times therefore have direct sum at this level, and independence inside each child gives independence on the interval. Eventually all times belong to one interval. A change of reference point for the products multiplies all the vectors by a common nonzero scalar and preserves the assertion.
+
+It follows from~\eqref{eq:rank} that $H(X_N)\ge \frac{(\log2)(N+1)}{2l}$. This proves Theorem~\ref{thm:entropy}.

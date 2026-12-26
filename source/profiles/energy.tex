@@ -1,0 +1,75 @@
+\section{Energy of the last value}
+
+\subsection{A discounted sum of changes}
+
+Fix $N\ge2$ and consider the labels with $w_{N+1}=2$ and all higher digits zero. Denote by $W_m$ their prefixes through $m$. At depth $n=N-m$, $0\le n<N$, set
+\[
+ a_n=\sum_{w\in W_m}|F_m-F_{m+1}|^p,\qquad
+ g_n=\sum_{w\in W_m}|F_m-G_m|^p.
+\]
+Extend both sequences by zero outside this range. Only level $N$ can have an initialization, and $a_0=1$. A mark $j=m+r$ contributing to $g_n$ has a unique continuation from $j$ through $m$ given by \eqref{eq:mark}. It contributes $|F_j-F_{j+1}|^p$. For $j>N$ this is zero, so
+\begin{equation}\label{eq:g}
+ g_n\le \sum_{r\ge1} a_{n-r}.
+\end{equation}
+
+We claim
+\begin{equation}\label{eq:last}
+ b^{-d_0(N-1)}a_{N-1}\longrightarrow0
+ \qquad (N\to\infty).
+\end{equation}
+At depth $n\ge1$ the contributions of $\ReadPrevious,\ReadSecondary$ to $a_n$ are $a_{n-1}$ and $g_{n-1}$. For a terminal digit at depth $n$, use $m$ now for the level immediately preceding its block, so that the block starts at $m-1$ and ends at $m-t=N-n$. The change is from $F_m$ to $Y$, where $Y$ is $F_{m+k}$ or $G_{m+k}$. Since all values are binary,
+\[
+ |F_m-Y|^p\le\sum_{r=0}^{k-1}|F_{m+r}-F_{m+r+1}|^p
+                         +|F_{m+k}-G_{m+k}|^p .
+\]
+In fact a change requires at least one discrepancy on the right. The prefix through $m+r$ has at most $CM^r$ continuations through $m$ by \eqref{eq:products}. At levels above $N$ all discrepancies are zero. For each $k,t$ there are only two candidate blocks, one for each $a$, since \eqref{eq:target} prescribes $e$. Enlarging the sum in $t$ we obtain
+\begin{align}
+ a_n&\le a_{n-1}+g_{n-1}\notag\\
+ &\quad +C\sum_{k\ge1}\sum_{t\ge T(k)}
+ \left(\sum_{r=0}^{k-1} M^r a_{n-t-r}
+                  +M^k g_{n-t-k}\right).
+ \label{eq:rec}
+\end{align}
+The constant $C$ is independent of $N,b,T$. In particular no factor depending on $k$ is needed in the discrepancy estimate, because the values are binary.
+
+To see the effect of the discount explicitly, write $\widetilde a_n=b^{-d_0n}a_n$ and likewise $\widetilde g_n=b^{-d_0n}g_n$. Use convolution on the nonnegative integers with $\delta_j$ the unit mass at $j$. By \eqref{eq:g}, $\widetilde g\le H*\widetilde a$ with
+\[
+ H=\sum_{r\ge1} b^{-d_0r}\delta_r,\qquad
+ \|H\|_1=(b^{d_0}-1)^{-1}.
+\]
+As $M b^{-d_0}=b^\beta$, \eqref{eq:rec} gives $\widetilde a\le\delta_0+K*\widetilde a$ with
+\begin{align*}
+ K={}& b^{-d_0}\delta_1*(\delta_0+H)\\
+ &+ C\sum_{k\ge1}\sum_{t\ge T(k)}
+ b^{-d_0 t}\left(\sum_{r=0}^{k-1}b^{\beta r}\delta_{t+r}
+             + b^{\beta k}\delta_{t+k}*H\right).
+\end{align*}
+First choose $b$ large enough that $b^{-d_0}(1+\|H\|_1)<\frac{1}{4}$ as well as satisfying the earlier conditions. The mass of the second line is bounded by $C'\sum_k b^{\beta k-d_0 T(k)}$. Now choose the lengths by Lemma~\ref{lem:choose}, also meeting the requirement in Lemma~\ref{lem:tail}, so that $\|K\|_1<\frac{1}{2}$. As $K$ has no constant term, iteration gives
+\[
+ \widetilde a\le \sum_{j\ge0} K^{*j}.
+\]
+This is a summable majorant independent of $N$, proving \eqref{eq:last}.
+
+\subsection{Failure of the inequalities}
+
+Put $f(x,w)=F_1(w)$. Given $\lambda\ge2$, fix an integer $k\ge1$ with $\frac{b^k}{2}>20\lambda$. Let $m$ tend to infinity with $N=m+k$. Choose the centre at position zero with the prefix
+\[
+ w_i=0\ (i>N+1),\qquad w_{N+1}=2,\quad w_N=3,
+ \quad w_{N-1}=\cdots=w_m=1
+\]
+and with zeros below $m$. Take a ball $B$ of radius $R=20b^m$ at this centre. No switch at a level $\ge N$ is available in $\lambda B$, since the first such position is $\frac{b^N}{2}$. Only level-one switches can change $f$. At each fixed position the number of edges changing $f$ in this cylinder is at most $M_+ a_{N-1}$, because any such pair has a member with $F_1\ne F_2$. Hence for every $q\ge1$,
+\begin{equation}\label{eq:energy}
+ E_{q,\lambda B}(f)\le C_\lambda R a_{N-1}=o(R^\zeta)
+\end{equation}
+by \eqref{eq:last}, since $k$ is fixed and $f$ is binary.
+
+Lemma~\ref{lem:diam} shows that $B$ contains all completions of the specified prefix through $m$ at all positions $0\le x<b^m$. On this prefix $F_m=1$. Use the block \eqref{eq:block} of length $T(k+1)$ with $a=0$ and $e\equiv N+1\pmod D$ for a return to $F_{N+1}=0$. Alternatively use the same number of digits equal to $1$. Then append the suffixes of Lemma~\ref{lem:tail} with $l=m-T(k+1)$. Each value of $f$ occurs at least $c b^m P_{l-1}\gtrsim_\lambda R^Q$ times in $B$. This and \eqref{eq:energy} contradict \eqref{eq:pi} for every $q\ge1$, since $\beta+\zeta=Q$.
+
+For $1<q\le p$, the elliptic Harnack inequality would bound the supremum of every nonnegative $q$-harmonic function on a concentric subball of fixed relative radius $\theta\in(0,1)$ by a uniform multiple of its infimum there. Here $q$-harmonicity means minimality of the $q$-energy against finitely supported variations in the given ball, counting every incident edge. Given $\theta$, take $\lambda>\frac{2}{\theta}$. Minimize $E_{q,\lambda B}$ with values $f$ fixed outside the concentric ball of radius $\frac{\lambda R}{2}$, and denote a minimizer by $u$. One exists by truncation to $[0,1]$ and compactness. It is $q$-harmonic on the latter ball since all its incident edges lie in $\lambda B$ for large $R$. We have $E_{q,\lambda B}(u-f)\le 2^q E_{q,\lambda B}(f)=o(R^\zeta)$.
+
+Now use just the open suffixes in the two families above. All digits of the resulting labels are open. On the resulting subset $V'$ of $B$ both values of $f$ occur at least $c b^m U_{l-1}\gtrsim_\lambda R^{1+\sigma}=R^{p+\zeta}$ times. From each vertex of $V'$ travel horizontally to the right until leaving the ball of radius $\frac{\lambda R}{2}$. This uses at most $\lambda R+2$ edges and ends where $u-f$ vanishes. Each horizontal edge is used by at most $R+1$ such paths since the centre is at position zero. H\"older's inequality along them yields
+\[
+ \sum_{v\in V'}|u(v)-f(v)|^q
+ \le C_\lambda R^q E_{q,\lambda B}(u-f)=o(R^{p+\zeta}).
+\]
+Thus $\sup_B u\to1$ and $\inf_B u\to0$. As $B$ lies in the subball of relative radius $\theta$, this proves (iv).

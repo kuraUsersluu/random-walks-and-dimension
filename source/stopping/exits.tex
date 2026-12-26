@@ -1,0 +1,61 @@
+\section{Forward and reversed exit times}\label{sec:exits}
+
+We return to a countable space and a substochastic matrix $K$ with $mK\le m$. This makes $K^*$ substochastic as well. Let
+\[
+ A_a=\{x:u_a(x)>0\},\qquad \tau_A=\inf\{n\ge0:X_n\notin A\},
+\]
+where $u_a$ is constructed from $K^*$ by \eqref{eq:iteration}. The sets $A_a$ decrease with $a$. Each state from which the filling rule ever sends out positive mass receives its full terminal allowance. Thus $m(A_a)\le \frac{1}{a}$. Exit includes killing and has time zero for an initial position outside $A$.
+
+\begin{theorem}\label{thm:exits}
+Use the same sets $A_a$ in both integrals below, and specify the transition matrix by a superscript. Then
+\begin{align}
+ \sum_{n\ge0}\ip f{K^n f}
+    &=\int_0^\infty\EE_\sigma^{K^*}\tau_{A_a}\dd a,
+       \label{eq:reverse}\\
+ 2\int_0^\infty t_{\sigma,K}(a)\dd a
+    &=\int_0^\infty\EE_\sigma^K\tau_{A_a}\dd a.
+       \label{eq:forward}
+\end{align}
+Both identities hold with infinite values allowed.
+\end{theorem}
+
+\begin{proof}
+First suppose $X$ is finite and both $K$ and $K^*$ have row sums bounded by $z<1$. The map $u\mapsto(f+K^*u-a)_+$ contracts in the supremum norm, so its fixed point is unique and continuous in $a\ge0$. The positive sets change only finitely often by nesting. On an open interval with $A_a=A$, write $R_A=(I-K_A)^{-1}$ for the inverse on the principal restriction. Extend operators by zero on the complement, and use $\one$ without a subscript for the constant one. Then
+\[
+ u_a=R_A^*(f-a\one),\qquad
+ -\frac{d}{da}\ip f{u_a}=\ip f{R_A^*\one}=\EE_\sigma^{K^*}\tau_A .
+\]
+At $a=0$ the primitive equals $\ip f{(I-K^*)^{-1}f}=\ip f{(I-K)^{-1}f}$, and it vanishes for $a\ge\max f$. This proves \eqref{eq:reverse}. In the forward direction,
+\[
+ t(a)=\ip{\one}{u_a}=\ip f{R_A\one}-a\ip{\one}{R_A\one},
+ \qquad t(a)-at'(a)=\EE_\sigma^K\tau_A .
+\]
+Integration by parts gives \eqref{eq:forward}, since $t$ is continuous and piecewise affine, finite at zero and zero for large $a$.
+
+For general $K$, use $z_j K_{D_j}$ with $D_j\uparrow X$ finite and $0<z_j\uparrow1$. Send initial mass outside $D_j$ to the cemetery. The filling iterates increase pointwise after extension by zero. Taking the supremum over the iteration index shows that the optimum means increase and the positive sets increase to $A_a$ for each $a$. For the forward exit times use a common trajectory of $K$ with independent uniforms to implement the extra killing. Every finite portion within the limiting positive set lies in an approximating positive set for all large $j$ and survives the extra killing almost surely. The exit times therefore increase to their required limits. Apply the same argument separately to $K^*$, and use monotone convergence on both sides of both formulas.
+\end{proof}
+
+\subsection{Connection with the Gittins index}
+
+The reversed exit formula has a classical optimal stopping interpretation. For the chain with matrix $K^*$,
+\[
+ u_{a,n}(x)=\sup_{\tau\le n\wedge\xi}
+     \EE_x^{K^*}\sum_{k<\tau}(f(X_k)-a).
+\]
+Indeed, the first decision gives exactly \eqref{eq:iteration}. The forward problem minimizes a mean with a constraint on where to stop. In the reversed problem $a$ is a charge per step, and a rule maximizes net reward.
+
+For clarity we identify \eqref{eq:reverse} at a fixed discount with the Gittins index representation in Wang \cite[(2.1), Lemma~3.1 and Proposition~3.3, (3.10)]{Wang}. Take $K=zP$ with $0<z<1$, a stochastic $P$ with invariant $m$, and bounded $f$. Use the unrestricted chain $P^*$ and reward $f(X_k)$ discounted by $z^k$. With retirement payment $M$ the value is
+\[
+ V_x(M)=\sup_\tau\EE_x^{P^*}
+       \left[\sum_{k<\tau}z^k f(X_k)+z^\tau M\right].
+\]
+Subtract $M$ and set $a=(1-z)M$. The remaining running reward is $f-a$, with the same discount, so $V_x(M)-M=u_a(x)$. The discounted tail tends uniformly to zero upon truncation. The smallest optimal time is $\tau_{A_a}$, by stopping when the continuation value first fails to exceed the retirement payment. A common positive constant added to all rewards and its discounted perpetuity added to $M$ leaves this comparison unchanged.
+
+Formula (3.10) of \cite{Wang} at zero retirement payment now reads
+\[
+ V_x(0)=\int_0^\infty\EE_x^{P^*}
+             [1-z^{\tau_{A_{(1-z)M}}}]\dd M
+       =\int_0^\infty\EE_x^{P^*}
+             \sum_{k<\tau_{A_a}}z^k\dd a .
+\]
+If rewards are shifted to make them strictly positive, use the shifted payment as the lower endpoint and subtract it from the value. Averaging over $\sigma$ recovers \eqref{eq:reverse} in this setting. Formula \eqref{eq:forward} supplies the link to the minimum mean in the forward chain.

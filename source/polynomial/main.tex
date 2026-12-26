@@ -1,0 +1,24 @@
+\input{../common.tex}
+\title[Midpoint returns and polynomial growth]{Midpoint returns of random walk bridges from a subgraph of polynomial growth}
+\subjclass[2020]{Primary 60J10. Secondary 60G50, 60J45, 05C81}
+\keywords{Random walk bridge, transitive Markov kernel, polynomial growth, capacity, return probability}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+Suppose a symmetric transitive walk has a subgraph of polynomial growth of degree $D\ge3$, obtained by retaining an invariant set of transitions of probability bounded away from zero. We bound the probability of a return at the midpoint of a bridge of length $4n$ by
+$C n^{-1-\frac{D-2}{2D-3}}\log^\lambda(2+n)$, with $\lambda=3$ in degree three and $\lambda=2-\frac{1}{2D-3}$ in higher degrees.
+There is no restriction on the lengths of the remaining jumps. For cubic growth the exponent of $n$ is $-\frac{4}{3}$. The proof compares a decrease along the walk over $R^2$ steps with the largest change of a column along a path of $R$ retained edges. A bound for the Green sum on a ball supplies the gain in the comparison.
+\end{abstract}
+\maketitle
+\input{results}
+\input{columns}
+\input{green}
+\input{decrease}
+\input{paths}
+\input{propagation}
+\input{proof}
+\input{scope}
+\begin{thebibliography}{99}
+\companionrefs
+\end{thebibliography}
+\end{document}

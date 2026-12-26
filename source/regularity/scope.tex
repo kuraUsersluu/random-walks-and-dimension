@@ -1,0 +1,57 @@
+\section{Sharp boundaries of the conclusions}\label{sec:scope}
+
+\subsection{Finite graphs and the outer radius}
+
+The upper growth estimate in Proposition~\ref{prop:autoscale} needs room for a ball where the cutoff is identically zero. On a finite graph the exterior of $2B$ may be a single vertex or even empty. This also accounts for the strict inequality $K>2$ in Lemma~\ref{lem:finite}.
+
+\begin{proposition}\label{prop:sharpK}
+For each $p>1$ there is a family of finite graphs and normalized increasing scales satisfying \eqref{eq:VD}, \eqref{eq:PI} and \eqref{eq:Cap} uniformly for which \eqref{eq:HC} fails uniformly for every $1<K\le2$. For $K<2$ the energy estimate alone already fails.
+\end{proposition}
+\begin{proof}
+Fix an integer $h>p$. Use nearest-neighbor cubes $G=\{0,\ldots,L\}^h$ with unit weights and diameter $M=hL$, taking $L$ large. They satisfy
+\[
+ V_x(r)\asymp\min(r,M)^h\quad(r\ge1)
+\]
+and \eqref{eq:PI} with scale $r^p$, uniformly in $L$. Indeed a ball is between the intersections of the cube with boxes of coordinate radii $\frac{r}{h}$ and $r$ about the same center. The larger box lies in the ball of radius $hr$. For any ordered pair in the larger box change the coordinates in order. The path has length at most $2hr$, and an edge in direction $i$ occurs for at most the size of the box times the number of choices of coordinate $i$, hence at most $3r$ times the size of the box. Averaging the $p$th powers of pair differences and using H\"older's inequality along each path gives \eqref{eq:PI}. A distance cutoff decreasing linearly from radius $r$ to $2r$ gives \eqref{eq:Cap} at scale $r^p$.
+
+Keep $\Psi(r)=r^p$ up to $\frac{M-1}{2}$, then increase it linearly to $M^h$ at $\frac{M}{2}$, and continue with $M^h(\frac{2r}{M})^p$ for larger $r$. This only increases the scale, so \eqref{eq:PI} persists. In the transition interval a vertex outside $2B$ must be at distance $M$ from the center. There is at most one, the opposite corner if the center is a corner. A cutoff taking value one everywhere except at this point costs at most $h$, and $\frac{V_x(r)}{\Psi(r)}\gtrsim1$ in the interval. For $r\ge \frac{M}{2}$ the exterior is empty.
+
+Take $z$ to be a corner and $R=\frac{M}{2}$. A cutoff as in \eqref{eq:HC} must vanish at the opposite corner $w$, even for $K=2$. A uniform H\"older estimate forces $\phi\le\frac{1}{2}$ on $B(w,cM)$ for a fixed $c>0$. For $K<2$ this follows directly from the required zeros. Since $\phi=1$ on $B(z,R)$, the original Poincar\'e inequality at scale $M^p$ gives
+\[
+ c' M^h\le\sum_G|\phi-\phi_G|^p\le C M^p\cE_p(\phi).
+\]
+The required energy is bounded by $\frac{C_K V_z(R)}{\Psi(R)}=O_K(1)$, a contradiction as $M\to\infty$.
+\end{proof}
+
+The same scales show why the growth hypothesis matters in the finite version of Corollary~\ref{cor:transfer}. Replace $L$ by $2L$ in the cube and retain the original $\Psi$ for that pair. The coordinate doubling maps give uniform quasi-isometries. Now the complement of $B(z,M)$ contains a ball of radius $\frac{M}{4}$ at the far corner. At radius $\frac{M}{2}$ the last argument rules out even \eqref{eq:Cap} on this larger graph.
+
+\subsection{Single transition probabilities}
+
+The two extra conditions of Theorem~\ref{thm:kernel} are independent. On the integer line with unit conductances add a positive holding weight $(1+|x|)^{-1}$ at every $x$. The walk now admits a one-step return everywhere, but the estimate at time one fails. Instead, attach a single triangle at zero, with unit edges and no holding weights. Odd returns are possible everywhere and their least lengths grow without bound. At the first possible odd time the prohibition on immediate reversals gives exponential decay, whereas the desired on-diagonal lower bound decays at most polynomially. In both cases the three analytic conditions hold by Corollary~\ref{cor:transfer} at scale $r^2$, starting from the line where paths and linear cutoffs give the estimates directly.
+
+\subsection{The Poincar\'e assumption and ball modulus}
+
+For a common volume $V_x(r)\asymp r^{d_f}$ through the diameter and $\Psi(r)=r^\beta$, Theorem~\ref{thm:elliptic} gives cutoff energy at most $C_K R^{d_f-\beta}$ with no condition $d_f-\beta<1$. Murugan and Shimizu \cite[Definition~3.1, Theorems~4.2 and 5.9, Problem~12.1]{MS} ask to relax that restriction when the input includes a lower bound on the $p$-modulus of paths joining two balls. Their modulus hypothesis tests all pairs of balls of radius $R$, with $1\le R<\frac{\diam G}{A}$ for a fixed $A\ge1$, at set distance at most $\kappa R$. It uses paths of diameter at most $L(\kappa)R$. The corresponding center distance is at most $(\kappa+2)R$. Their two conclusions concern obtaining a Poincar\'e inequality and obtaining H\"older cutoffs. Theorem~\ref{thm:elliptic} separates these steps. Once the Poincar\'e inequality is available, the cutoff assertion under the upper capacity bound holds throughout the exponent range. For $\beta=p$ the cutoff itself can even be taken Lipschitz by linear interpolation in the distance to the center.
+
+For $\beta>p$ and $\zeta=d_f-\beta\ge1$, the missing Poincar\'e hypothesis can change the conclusion. The examples of \paperref{switches}{thm:main} have $V_x(r)\asymp r^{d_f}$ and the upper capacity estimate. For each fixed $\kappa$, they supply at least $c_\kappa r^{p+\zeta-1}$ vertex-disjoint paths of length at most $C_\kappa r$ between balls of radius $r$ at center distance at most $\kappa r$. H\"older's inequality charges any admissible path density at least $(C_\kappa r)^{1-p}$ in $p$-energy per path. This gives the ball modulus lower bound of order $r^\zeta$, yet the cutoffs of that energy have no common modulus of continuity in units of $r$. By Theorem~\ref{thm:elliptic} these graphs fail the required Poincar\'e inequality. The controlling extra information can instead be supplied by quantitative estimates as the relative radius of the balls decreases, as in \paperref{modulus}{thm:main}. For instance, when $\zeta>1$, an edge $p$-modulus lower bound
+\[
+ c A^{-d_f-p\beta/(\zeta-1)} r^\zeta
+\]
+between balls of radius $\frac{r}{A}$ at center distance $r$, for all $A\ge3$ and all sufficiently large $r$ along paths confined to a fixed enlargement of $B(x,r)$ about the first center, forces \eqref{eq:PI}. Indeed the dyadic series of that theorem has terms bounded away from zero. With the same volume and upper capacity hypotheses this yields \eqref{eq:HC}.
+
+The distinction can also be expressed using capacities with more general boundary sets. Under \eqref{eq:PI}, for disjoint $E,F\subset B$ with $|E|,|F|\ge\eta |B|$, every $f$ equal to zero on $E$ and one on $F$ satisfies
+\[
+ \cE_p(f;\lambda B)\ge c\,\eta |B|/\Psi(r).
+\]
+Indeed one of the two sets differs from $f_B$ by at least $\frac{1}{2}$. The dyadic argument in Lemma~\ref{lem:fraction} uses level sets of precisely this kind. Even a large level set need not contain a ball of comparable radius, as the alternating vertices of a long path illustrate.
+
+In fact the displayed inequality, for every $\eta\in(0,\frac{1}{2}]$ with a common $c>0$, implies \eqref{eq:PI}. Choose a median $a$ of $u$ on $B$. For $v=(u-a)_+$, the set $\{v=0\}\cap B$ has size at least $\frac{|B|}{2}$. For each $j\in\Z$ apply the inequality with this zero set and $\{v\ge2^{j+1}\}\cap B$ to the function $2^{-j}((v-2^j)_+\wedge 2^j)$, omitting empty upper sets. Then
+\[
+ \begin{aligned}
+ \sum_B v^p
+ &\le C_p\sum_{j\in\Z}2^{jp}|B\cap\{v\ge2^{j+1}\}|\\
+ &\le C\Psi(r)\sum_{j\in\Z}\cE_p((v-2^j)_+\wedge2^j;\lambda B)
+ \le C\Psi(r)\cE_p(v;\lambda B).
+ \end{aligned}
+\]
+On each edge the unnormalized truncated differences have the same sign and sum to the original difference. Applying the bound also to $(a-u)_+$ and passing from $a$ to the mean proves \eqref{eq:PI}.

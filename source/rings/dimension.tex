@@ -1,0 +1,126 @@
+\section{A critical family with fixed dimensions}\label{sec:example}
+
+The loss at a single interface can determine the recurrence transition when summed over all scales. We give an example for which the volume, the mean exit time and the return probabilities can all be estimated at the root.
+
+\begin{theorem}\label{thm:family}
+    For every $d > 2$ and $b \in \R$ there is a weighted graph of degree at most four with root $o$ and connected dyadic annuli such that $\rho_i = 0$, $\sum_i r_i < \infty$ and $d_j \asymp j^{-b}$ as $j \to \infty$. With $m(x)$ the sum of the conductances at $x$, the walk satisfies
+    \begin{align*}
+        m(B(o,r)) & \asymp r^d, \qquad
+        \EE_o \tau_{B(o,r)^c} \asymp r^d (\log r)^{-b}, \\
+        \PP_o(X_{2n} = o) & \asymp \frac{1}{n(\log n)^b}.
+    \end{align*}
+    The estimates are for $r,n \geq 2$, with constants depending only on $d,b$. The walk is recurrent if and only if $b \leq 1$.
+\end{theorem}
+
+\begin{proof}
+    Take $h_0 = o$ and put $h_j$ at distance $3 \cdot 2^{j - 1}$ from $o$ for $j \geq 1$. Join $h_{j - 1}$ to $h_j$ by two paths of equal length, with disjoint interiors. Use the difference of the prescribed distances for their length. Their vertices at distance $2^j$ form $S_j$, and $S_0 = \{o\}$. Set
+    \[
+        K_j = 2^{(d - 2)j}, \qquad
+        \varepsilon_j = \frac{j^b}{2(K_j + j^b)}.
+    \]
+    From $h_{j - 1}$ to $S_j$ give the two path segments effective conductances $K_j(1 - \varepsilon_j)$ and $K_j\varepsilon_j$, respectively. From $S_j$ to $h_j$ interchange these conductances. On a segment of length $l$ with effective conductance $c$, each edge has conductance $lc$.
+
+    \begin{figure}[ht]
+        \centering
+        \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,font=\small]
+            \draw[navy,line width=2.3pt] (0,0)--(3,0.95);
+            \draw[ember,line width=.8pt] (3,0.95)--(6,0);
+            \draw[ember,line width=.8pt] (0,0)--(3,-0.95);
+            \draw[navy,line width=2.3pt] (3,-0.95)--(6,0);
+            \draw[gray,dashed] (3,-1.2)--(3,1.2);
+            \fill (0,0) circle (2.2pt) node[left] {$h_{j - 1}$};
+            \fill (6,0) circle (2.2pt) node[right] {$h_j$};
+            \fill (3,.95) circle (2.2pt) node[above right] {$S_j$};
+            \fill (3,-.95) circle (2.2pt);
+            \node[anchor=west,navy] at (7.2,.4) {$K_j(1 - \varepsilon_j)$};
+            \node[anchor=west,ember] at (7.2,-.4) {$K_j\varepsilon_j$};
+        \end{tikzpicture}
+        \caption{The thicker segments have higher conductance. The two preferred paths end at different points of the interface.}
+    \end{figure}
+
+    Each annulus from $S_j$ to $S_{j + 1}$ passes through $h_j$, so $\rho_j = 0$. The resistance between $h_{j - 1}$ and $h_j$ is
+    \[
+        l_j = \frac{1}{2 K_j \varepsilon_j(1 - \varepsilon_j)} \asymp j^{-b}.
+    \]
+    Wiring $S_j$ reduces it to $\frac{2}{K_j}$. Thus $r_0 = K_1^{-1}$, $r_i = K_i^{-1} + K_{i + 1}^{-1}$ for $i \geq 1$, and
+    \[
+        d_j = l_j - \frac{2}{K_j}
+        = \frac{(1 - 2\varepsilon_j)^2}{2 K_j \varepsilon_j (1 - \varepsilon_j)}
+        \asymp j^{-b}.
+    \]
+    The recurrence assertion follows from Corollary~\ref{cor:criterion}.
+
+    Let $Y_j$ contain all vertices strictly between $h_{j - 1}$ and $h_j$ on the two paths. Since the two segments of each path have lengths comparable to $2^j$, we have
+    \[
+        m(Y_j) \asymp 2^{2j} K_j = 2^{dj}, \qquad m(h_{j - 1}) \lesssim 2^{dj}.
+    \]
+    These estimates imply the volume assertion. Let $\Omega_N$ be the component of $o$ after removing $h_N$. It is the open ball of radius $3 \cdot 2^{N - 1}$. Write $V_N = 2^{dN}$, $t_N = V_N N^{-b}$, and let $g_N$ be the unit current potential from $o$ to $h_N$ with $h_N$ grounded.
+
+    On $Y_j \cup \{h_{j - 1}\}$ the potential is at most $\sum_{i = j}^N l_i$. It is at least $l_N$ throughout $Y_{N - 1}$. For $p = 1,2$, the triangle inequality gives
+    \[
+        \norm{g_N}_{L^p(m)} \leq \sum_{i = 1}^N l_i
+        \left(\sum_{j = 1}^i m(Y_j \cup \{h_{j - 1}\})\right)^{1/p}
+        \lesssim \sum_{i = 1}^N i^{-b} 2^{di/p} \lesssim V_N^{1/p} N^{-b}.
+    \]
+    The last estimate follows by splitting at $\lfloor \frac{N}{2} \rfloor$. The lower bound on $Y_{N - 1}$ gives the reverse estimate for $N \geq 2$. The killed Green formula of Section~\ref{sec:green} now gives
+    \begin{equation}\label{eq:exit}
+        \EE_o \tau_{\{h_N\}} = \norm{g_N}_{L^1(m)} \asymp t_N, \qquad
+        \norm{g_N}_{L^2(m)} \asymp \sqrt{V_N} N^{-b}.
+    \end{equation}
+    The radii of the balls $\Omega_N$ double, so monotonicity gives the exit time estimate at all radii.
+
+    We also have $\max_{x \in \Omega_N}\EE_x \tau_{\{h_N\}} \lesssim t_N$. Indeed, each earlier $h_j$ must be visited on the way from $o$ to $h_N$. Its expected remaining time is at most the expectation from $o$. From $x \in Y_j$, first wait until hitting either endpoint of the two paths. For this stopped walk the Green density from $x$ has its maximum at $x$, equal to the resistance to the grounded endpoints. This is at most the resistance of one whole path, $2 l_j$. The extra mean time is bounded by $2 l_j m(Y_j) \lesssim t_N$.
+
+    For the lower bound on the return probability, choose $n \leq \frac12 \EE_o \tau_{\{h_N\}}$. The Markov property gives
+    \[
+        \EE_o \tau_{\{h_N\}} \leq n +
+        \PP_o(\tau_{\{h_N\}} > n) \max_{x \in \Omega_N} \EE_x \tau_{\{h_N\}}.
+    \]
+    Hence $\PP_o(X_n \in \Omega_N) \gtrsim 1$. Write $P$ for the transition operator and $e_o = \frac{\one_{\{o\}}}{m(o)}$. By reversibility and Cauchy--Schwarz,
+    \[
+        \frac{\PP_o(X_{2n} = o)}{m(o)} = \norm{P^n e_o}_{L^2(m)}^2
+        \geq \frac{\PP_o(X_n \in \Omega_N)^2}{m(\Omega_N)} \gtrsim V_N^{-1}.
+    \]
+
+    To prove the upper bound, spread one unit of mass over $Y_N$ with density $f_N = \frac{\one_{Y_N}}{m(Y_N)}$ relative to $m$. Let $v_N$ be the potential of this charge with $h_N$ grounded. For every $x \in Y_N$, the resistance to $h_N$ is at most $2 l_N$ along its path. The maximum principle applied to each unit charge at $x$ gives $0 \leq v_N \leq 2 l_N$. Extend both potentials by zero beyond $h_N$. Their sink currents cancel at $h_N$, so on the full graph
+    \[
+        e_o - f_N = (I - P)(g_N - v_N), \qquad
+        \norm{g_N - v_N}_{L^2(m)} \lesssim \sqrt{V_N} N^{-b}.
+    \]
+    Since $P$ preserves nonnegative functions, $0 \leq P^n e_o \leq (I + P) P^n e_o$ pointwise. The operator is self-adjoint on $L^2(m)$ and has norm at most one. Therefore
+    \begin{align*}
+        \norm{P^n e_o}_{L^2(m)}
+        & \leq 2 \norm{f_N}_{L^2(m)} +
+        \sup_{\abs{s} \leq 1} \abs{s}^n (1 - s^2) \norm{g_N - v_N}_{L^2(m)} \\
+        & \lesssim V_N^{-1/2} + n^{-1} \sqrt{V_N} N^{-b}.
+    \end{align*}
+    The factor $1 - s^2$ controls both ends of the spectrum.
+
+    For each sufficiently large $n$, take the least $N$ with $\EE_o \tau_{\{h_N\}} \geq 2n$. By \eqref{eq:exit} and the bounded ratios $\frac{t_N}{t_{N - 1}}$, we have $n \asymp t_N$, $N \asymp \log n$ and $V_N \asymp n(\log n)^b$. Both probability bounds now have the required order.
+\end{proof}
+
+Thus the root volume exponent and the exit time exponent are both $d$. The spectral dimension, defined as $-2\lim_{n \to \infty} \frac{\log \PP_o(X_{2n} = o)}{\log n}$, is two throughout the family. The volume estimate here uses the reversible measure. The number of vertices in a ball grows linearly.
+
+
+\begin{corollary}\label{cor:prob}
+    Write $\tau_o^+ = \inf\{n \geq 1 \colon X_n = o\}$. For the family of Theorem~\ref{thm:family},
+    \[
+        \PP_o(\tau_o^+ < \infty)
+        = 1 - \frac{1}{2K_1 \displaystyle\sum_{j \geq 1} l_j}, \qquad
+        l_j = j^{-b} + \frac{3K_j + 2j^b}{K_j(2K_j + j^b)},
+    \]
+    where $K_j = 2^{(d - 2)j}$ and the reciprocal of infinity is zero. For fixed $d > 2$,
+    \[
+        \PP_o(\tau_o^+ = \infty)
+        = \frac{b - 1}{2K_1} + O_d\big((b - 1)^2\big) \qquad (b \downarrow 1).
+    \]
+\end{corollary}
+
+\begin{proof}
+    Each $h_j$ separates the earlier paths from the later ones. Exhaustion at the vertices $h_j$ gives $\Reff(o,\infty) = \sum_j l_j$. The two initial segments have length two and their total conductance is $K_1$, so $m(o) = 2K_1$. By \cite[(2.4) and Theorem~2.3]{LP}, the escape probability is the reciprocal of $m(o)\Reff(o,\infty)$. Substituting $\varepsilon_j$ in $l_j$ gives the displayed expression. The second summand lies between zero and $\frac{2}{K_j}$. For $b > 1$ we therefore have
+    \[
+        \sum_{j \geq 1} l_j = \sum_{j \geq 1} j^{-b} + O_d(1)
+        = \frac{1}{b - 1} + O_d(1)
+    \]
+    by comparison with the integral of $x^{-b}$ on $[1,\infty)$. Taking the reciprocal proves the expansion.
+\end{proof}

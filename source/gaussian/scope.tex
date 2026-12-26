@@ -1,0 +1,106 @@
+\section{Critical growth and the information needed for an exact return}\label{sec:effective}
+
+\subsection{Logarithmic corrections}
+
+For $\gamma\ge0$ let $W(r)=r(1+\log r)^\gamma$. The constructions give
+\[
+ |B(x,r)|\asymp r^2(1+\log r)^\gamma,\qquad
+ P^{2n}(x,x)\asymp\frac1{n(1+\log n)^\gamma}.
+\]
+The volume exponent, the mean exit time exponent and the spectral dimension defined by $-2\lim_{n\to\infty}\frac{\log P^{2n}(x,x)}{\log n}$ are all two. Nevertheless the substitution $t=1+\log r$ gives $I(W)=\int_1^\infty t^{-\gamma}\dd t$. Thus the return is certain for $\gamma\le1$ and every $q\in(q_*,1)$ occurs for $\gamma>1$. Further logarithmic factors enter the same integral. For pure powers $W(r)=r^{Q-1}$ the integral diverges exactly for $1\le Q\le2$.
+
+\subsection{Finite digits}
+
+For the tree formula with $I(W)<\infty$, fix $H,h$ and the first $k$ digits. Put
+\[
+ G_k=\sum_{j=0}^H a^{-j}
+       +a^{-H}\left(T_0+h+\sum_{i=1}^k 2^{-i}\delta_i\right),
+ \qquad e_k=a^{-H}2^{-k}.
+\]
+Over all completions by zeros and ones the exact interval of possible returns is
+\[
+ \left[1-\frac1{G_k},\,1-\frac1{G_k+e_k}\right],
+ \qquad\text{of width }\frac{e_k}{G_k(G_k+e_k)}.
+\]
+Indeed the remaining digits fill the entire interval $[0,2^{-k}]$ and both constant tails are allowed. The midpoint minimizes the largest possible absolute error, which is exactly half the width. The construction of Section~\ref{sec:common} has the same calculation with $G_k$ obtained by multiplying the truncation of \eqref{eq:common} by $D$ and $e_k=\frac{2D\Delta\,2^{-k}}{N}$.
+
+In the tree construction, with $h$ fixed, the first unknown length occurs at column $x_{k+1}$. Reaching this column requires at least $H+1+x_{k+1}$ steps, since every path from $o$ first enters an array through a leaf and every step between columns costs at least one. A degree completion connects only twins at the same position. Hence even the law of the walk up to any fixed number of steps can be shared by graphs with a nondegenerate interval of eventual returns. For a prescribed compact interval one can instead increase $H$ to match the entire finite observation inside the initial tree.
+
+\subsection{A criterion for computable realizations}
+
+The preceding error bound treats $S$ as known. For general profiles the tail of \eqref{eq:S} can be a separate obstacle. A real number is computable if an algorithm gives rational approximations to any prescribed accuracy. A computable graph here has a numbering of its vertices with an algorithm listing all neighbors of any given vertex. We take the root as specified.
+
+\begin{theorem}\label{thm:computable}
+Suppose $I(W)<\infty$ and the integer sequence $m(2^k)$ is computable. For fixed $D$ and $B_0$ the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $S$ in \eqref{eq:S} is computable.
+\item Every computable $q\in(q_*,1)$ is realized by a computable graph as in Theorem~\ref{thm:real}.
+\item Some computable infinite $D$-regular graph with \eqref{eq:v} and \eqref{eq:p} has a computable root return probability.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose first that (iii) holds. Every finite partial sum of $G(o,o)$ is computable by listing all finite paths of the relevant lengths. The full sum is computable by $q(o)<1$. Hence its positive series has a computable tail bound, by searching for a partial sum within a prescribed error using an upper approximation to $G(o,o)$. The paired heat kernel lower bound from Section~\ref{sec:necessary} gives
+\[
+ \begin{aligned}
+ \sum_{n=4^k}^{4^{k+1}-1}
+     \big(P^n(o,o)+P^{n+1}(o,o)\big)
+ &\ge \frac{c\,4^k}{2^{k+1}W(2^{k+1})}\\
+ &\ge c'\,2^{k-m(2^k)}.
+ \end{aligned}
+\]
+The last step uses doubling of $W$ and the dyadic floor in \eqref{eq:levels}. Summing over $k$ counts each return term at most twice. A fixed integer exceeding $\frac{2}{c'}$ therefore converts the Green tail bound to a tail bound in \eqref{eq:S}. This proves (i). The constant can depend on the graph. This is an existence statement for an algorithm at that graph.
+
+For (i) implying (ii), the sequence $L_i$ is computable by searching for the first $k$ with $m(2^k)\ge i$. A fixed bound $J$ on multiplicities suffices to compute all switches in a given column, since $L_i$ and $x_i$ tend to infinity in nondecreasing order. The finite initial graph in Lemma~\ref{lem:equal} is computable. For $\rho=1$ choose $H$ by a search until a certified lower bound on
+\[
+ y=N\left(\frac1{D(1-q)}-R_{\rm in}\right)-T_0
+\]
+exceeds two. At each successive $H$ compute a lower bound within one of $y$ and advance immediately if this test fails. The search terminates by \eqref{eq:prefix}.
+
+To avoid any equality test at a dyadic rational, allow the three digits $0,1,2$ in \eqref{eq:length}. The voltage proof is unchanged. Choose an integer $h$ nearest to a rational approximation of $y-1$ within $\frac{1}{16}$, so $z_0=y-h\in[\frac{1}{4},\frac{7}{4}]$. Given $z_{i-1}$ in this interval, approximate it within $\frac{1}{16}$ and choose $\delta_i=0,1,2$ according as the approximation lies below $\frac{3}{4}$, between $\frac{3}{4}$ and $\frac{5}{4}$, or above $\frac{5}{4}$, including ties in the middle range. Then
+\[
+ z_i=2z_{i-1}-\delta_i\in[1/4,7/4],
+ \qquad z_0=\sum_{i=1}^k 2^{-i}\delta_i+2^{-k}z_k.
+\]
+Indeed in the lower range $z_{i-1}\le\frac{13}{16}$, in the upper range $z_{i-1}\ge\frac{19}{16}$, and in the middle range $\frac{11}{16}\le z_{i-1}\le\frac{21}{16}$. The invariant interval follows in each case. The remainder tends to zero. Thus the lengths are computable integers and \eqref{eq:master} gives the desired $q$. Encode a bit label by the finite set of its nonzero positions, path interiors by their input and output labels and a path index, and completing vertices by their twin pair and local indices. These data give a decidable list of vertices and computable neighbor lists. This proves (ii), which implies (iii) by taking any rational in the nonempty interval.
+\end{proof}
+
+\begin{corollary}\label{cor:oracle}
+Under the hypotheses of Theorem~\ref{thm:computable}, fix any computable infinite $D$-regular graph satisfying \eqref{eq:v} and \eqref{eq:p}. On this graph an algorithm with access to arbitrarily accurate rational approximations of $S$ can approximate $q(o)$ to any prescribed accuracy, and conversely. In particular, if $S$ is computable, every such graph has a computable return probability.
+\end{corollary}
+
+\begin{proof}
+In the block calculation above the paired upper bound gives the reverse inequality up to a constant. Indeed for $4^k\le n<4^{k+1}$ each paired term is at most $\frac{C}{2^kW(2^k)}$. Each return term in the tail is counted once or twice, so
+\[
+ \sum_{n\ge4^K}P^n(o,o)\asymp
+ \sum_{k\ge K}2^{k-m(2^k)}\qquad(K\ge0).
+\]
+The initial sums on each side are computable. Approximating either full sum thus gives a tail bound on the other side, using a fixed integer larger than the comparison factors. Adding a finite initial sum gives the desired approximation. Finally $G(o,o)=\frac{1}{1-q(o)}$ is finite, so one can pass between approximations of $G(o,o)$ and $q(o)$. The integer factors are allowed to depend on the fixed graph.
+\end{proof}
+
+\begin{corollary}\label{cor:integral}
+For a continuous computable $W$ with $I(W)<\infty$, conditions \textup{(ii)} and \textup{(iii)} in Theorem~\ref{thm:computable} are each equivalent to computability of $I(W)$, without a hypothesis on dyadic floors. Corollary~\ref{cor:oracle} holds with $I(W)$ in place of $S$.
+\end{corollary}
+\begin{proof}
+Approximate $W(2^j)$ to within $\frac{1}{4}$ by a rational $r_j$ and interpolate linearly between the dyadic values
+\[
+ \widetilde W(2^k)=\max(1,r_0,\ldots,r_k).
+\]
+By monotonicity and doubling, $\widetilde W\asymp W$ everywhere, with computable dyadic floors for $\widetilde W$. The geometric requirements on graphs are unchanged up to comparison constants. By \eqref{eq:S}, the tail of the new series over $k\ge K$ is comparable to $\int_{2^K}^{\infty}\frac{1}{W(r)}\dd r$. Each partial sum of the new series is computable, as is each finite integral on $[1,2^K]$ by upper and lower Riemann sums for a monotone integrand. A tail bound for either positive sum gives one for the other with a fixed integer factor. Thus approximations to the new series and to $I(W)$ determine each other to arbitrary accuracy. Apply Theorem~\ref{thm:computable} and Corollary~\ref{cor:oracle} to $\widetilde W$.
+\end{proof}
+
+\begin{example}\label{ex:undecidable}
+There is a computable, continuous $W$ with $W(2r)\le4W(r)$, volume exponent two and $I(W)<\infty$ for which none of the three conditions holds.
+
+Let $\mathcal H$ consist of the indices $e\ge0$ of programs halting on their own index in a fixed effective enumeration. This set can be enumerated by running all simulations in parallel. It is undecidable, since a program halting exactly when a proposed decider says its input does not belong to $\mathcal H$ gives a contradiction at its own index. At stage $j\ge0$ record newly detected indices $e$ with $2(e+1)\le j$ whose simulations halt within $j$ steps, recording each index only once. Form a nondecreasing sequence $b_k$ starting at $k=0$ by repeating each successive $j=0,1,\ldots$ exactly
+\[
+ j+1+\sum_{e\text{ recorded at }j}2^{j-2(e+1)}
+\]
+times. These repetition counts are computable positive integers. Put $W(2^k)=2^{k+b_k}$ and interpolate linearly between dyadic points. The doubling bound holds at the endpoints since $b_{k+1}-b_k\le1$ and therefore holds throughout each interpolated interval. The initial $j+1$ repetitions guarantee $b_k=O(\sqrt{k+1})$, giving $\frac{\log V(r)}{\log r}\to2$. Yet \eqref{eq:S} gives
+\[
+ S=1+\sum_{k\ge0}2^{-b_k}
+  =1+\sum_{j\ge0}(j+1)2^{-j}
+               +\sum_{e\in\mathcal H}4^{-(e+1)}
+  =5+\sum_{e\in\mathcal H}4^{-(e+1)}.
+\]
+This is finite. The last real is noncomputable, since after removing the digits before position $e+1$ the remaining terms following that position total at most $\frac{4^{-(e+1)}}{3}$. An approximation of sufficiently high accuracy would decide that digit, hence membership in $\mathcal H$. The graph with $h=0$ and all digits zero is computable for this profile. Theorem~\ref{thm:computable} forces its exact return probability, and that of every computable realization satisfying the two geometric bounds, to be noncomputable.
+\end{example}

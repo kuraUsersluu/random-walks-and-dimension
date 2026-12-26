@@ -1,0 +1,53 @@
+\section{Three choices of lamps}\label{sec:results}
+
+Let $G$ be a finitely generated group with a word length $|\cdot|$. Start a random walk $X_n$ at the identity and multiply on the right by independent increments of law $\mu$. Throughout, $\mu$ is symmetric and its finite support generates $G$. Write
+\[
+   L(n)=\EE |X_n|,\qquad H(n)=-\sum_g\mu^{*n}(g)\log\mu^{*n}(g),
+   \qquad R(n)=-\log\mu^{*2n}(e).
+\]
+We use natural logarithms, with $0\log 0=0$. Constants in $\lesssim$ and in the two-sided comparison $\asymp$ may depend on the group, generating set and walk. Estimates in $n$ are for $n\ge2$.
+
+The Hilbert compression exponent $\alpha_2^*(G)$ is the supremum of $a\in[0,1]$ such that a Lipschitz map $F$ from $G$ to a Hilbert space satisfies
+\[
+    \|F(x)-F(y)\|\ge c |x^{-1}y|^a\qquad(x\ne y)
+\]
+for some $c>0$. Restricting to orbit maps of affine isometric actions gives $\alpha_2^\#(G)$. We write $\alpha_2(G)$ when we prove that both exponents coincide.
+
+Our base group is the ordinary lamplighter $B=C_2\wr\Z$, with $C_2=\Z/2\Z$. For $1<d<2$ we give a transitive action of $B$ on a countable set $S$ with balls of order $r^d$ at one distinguished point. Denote the resulting permutational wreath product by
+\[
+                  G_d(\Lambda)=\Lambda^{(S)}\rtimes B.
+\]
+We use three lamp groups $\Lambda$. The first two groups $G_d(\Lambda)$ have derived length at most three and the third at most four. All have exponential growth since they map onto $B$.
+
+\begin{theorem}\label{thm:finite}
+Let $\frac{1}{2}<\beta<1$. On $G_{2\beta}(C_2)$ every walk as above satisfies
+\[
+        L(n)\asymp H(n)\asymp n^\beta,\qquad
+        R(n)\asymp n^{\beta/(1+\beta)}.
+\]
+The group has $\alpha_2=\frac{1}{2\beta}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+Let $\frac{1}{2}<\beta<1$. On $G_{2\beta}(\Z)$ every walk as above satisfies
+\begin{align*}
+        L(n)&\asymp n^{(1+\beta)/2},\qquad H(n)\asymp n^\beta\log n,\\
+        R(n)&\asymp n^{\beta/(1+\beta)}(\log n)^{1/(1+\beta)}.
+\end{align*}
+The group has $\alpha_2=\frac{1}{1+\beta}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:equal}
+Let $\frac{3}{4}<\beta<1$. On $G_{4\beta-2}(B)$ every walk as above satisfies
+\[
+        L(n)\asymp H(n)\asymp n^\beta,\qquad
+        R(n)\asymp n^{(4\beta-1)/(4\beta+1)}.
+\]
+The group has $\alpha_2=\frac{1}{2\beta}$.
+\end{theorem}
+
+Amir and Vir\'ag \cite[Theorems~1--3]{AV} use actions of groups of tree automorphisms to prescribe speed or entropy. For switch-walk-switch laws, Amir \cite[Theorem~4]{A} obtains the speed and entropy orders in Theorems~\ref{thm:main} and~\ref{thm:equal}. Kotowski and Vir\'ag \cite[Sections~3--4]{KV} use confinement of a walk on the line to control inverted orbits on bubble graphs. For integer lamps on those graphs, Saloff-Coste and Zheng \cite[Example~5.11]{SCZ} obtain the return order of Theorem~\ref{thm:main}, with their parameter equal to $\frac{1}{2\beta-1}$.
+
+Peres and Zheng \cite[Proposition~1.8 and Section~5]{PZ} prove the joint return and entropy estimates of Theorem~\ref{thm:main} for particular walks on these bubble examples.
+
+We give a different action with explicit control of word length. The same short word makes every lamp in a prescribed box accessible, and the box contains every lamp that a walk confined on the line can use. We use this fact to evaluate all four quantities together. The lower bounds for speed and entropy use independent switches extracted from convolution powers of an arbitrary generating law. To estimate compression we let the lamps in the box take arbitrary values and measure their sizes separately.

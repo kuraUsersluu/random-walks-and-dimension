@@ -1,0 +1,103 @@
+\section{The two uniform bounds and their scope}\label{sec:scope}
+
+The extension proposed in \cite[p.~5]{CSZ} involves a distinction between limits at positive times and estimates near zero. At positive rescaled times the single replacement of $\log N$ by $a_N$ gives \eqref{eq:renewal}. Near zero the normalization at $n$ can differ substantially from the one at $N$. We now characterize the weights for which this replacement also gives the analogue of \cite[(1.19)]{CSZ}.
+
+\begin{proposition}\label{prop:uniform}
+Fix $a_N(\lambda_N-1)\to\theta\in\R$. The estimate
+\begin{equation}\label{eq:csz}
+     U_{N,\lambda_N}(n)\le C_T\,\frac{a_N}{N}G_\theta(n/N)
+                       \qquad (1\le n\le TN)
+\end{equation}
+holds for every fixed $T>0$ and all sufficiently large $N$ if and only if, for some $c>0$ and all $N\ge n$ with $n$ sufficiently large,
+\begin{equation}\label{eq:average}
+       R_N-R_n+\varphi(n)
+             \ge c\,\big(1+\log(N/n)\big)\sqrt{\varphi(n)\varphi(N)} .
+\end{equation}
+Under this condition \eqref{eq:csz} holds also for $n^{\frac{d}{2}}U_{N,\lambda_N}(n,z)$ uniformly in $z$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:density} and \eqref{eq:far}, for $0<t\le1$,
+\[
+       G_\theta(t)=t^{-1}G_{\theta+\log t}(1)
+                    \asymp\frac{1}{t(1+\log(1/t))^2}.
+\]
+Thus for $N\ge n$ and $n$ sufficiently large, \eqref{eq:twosided} gives
+\[
+      \frac{N U_{N,\lambda_N}(n)}{a_N G_\theta(n/N)}
+           \asymp
+        \frac{\varphi(n)\varphi(N)(1+\log(N/n))^2}
+             {(R_N-R_n+\varphi(n))^2}.
+\]
+This proves necessity by taking $T=1$, and sufficiency in this range by \eqref{eq:uspace}. Larger $n$ are covered by \eqref{eq:renewal} and \eqref{eq:uspace}. For the finitely many small $n$, $U_{N,\lambda_N}(n)=O(\frac{1}{R_N})$ by the finite convolution sum. Taking one fixed large $n$ in \eqref{eq:average} gives $R_N\ge c'\sqrt{\varphi(N)}\log N$, which suffices for those terms too.
+\end{proof}
+
+The two criteria \eqref{eq:criterion} and \eqref{eq:average} are independent, even among weights with $R_\infty=\infty$. The first measures the cost of restricting each of many summands to a smaller interval. The second compares the average of $\varphi$ on a logarithmic interval with its values at the two ends.
+
+\begin{example}\label{ex:decreasing}
+Take $r_i=\frac{\varphi(i)}{i}$ with $\varphi(i)=(1+\log i)^{-\frac{1}{2}}$. Then $R_n\sim 2\sqrt{\log n}$. For $\frac{n}{m}$ large, monotonicity gives
+\[
+       a_n\log(R_n/R_m)\ge\frac{R_n-R_m}{\varphi(n)}
+                         \ge c\log(n/m),
+\]
+so \eqref{eq:super} holds. On the other hand \eqref{eq:average} fails for fixed large $n$ as $N\to\infty$, since the right side has order $(\log N)^{\frac{3}{4}}$. Already at $n=1$ the renewal mass is of order $(\log N)^{-\frac{1}{2}}$ while the proposed upper bound is of order $(\log N)^{-1}$. This discrepancy also occurs along growing times by taking $\log n\sim\sqrt{\log N}$ in the ratio above.
+\end{example}
+
+\begin{example}\label{ex:convex}
+On $[4,\infty)$ interpolate linearly between the values $h(4^j)=\frac{1}{j!}$, $j\ge1$. The function $h$ is positive, decreasing and convex, since the successive slopes are
+\[
+                   -\frac{j}{3\cdot4^j(j+1)!}.
+\]
+Put $\varphi(x)=h(\log x)^{-2}$ for $x\ge e^4$, extend it by one below $e^4$ and take $r_i=\frac{\varphi(i)}{i}$. On $[4^j,4^{j+1}]$ one has $\frac{|h'|}{h}\le \frac{j}{3\cdot4^j}$ away from the endpoints. Integration over any bounded interval at large arguments proves slow variation.
+
+For $4\le u<v$, convexity bounds $h$ from above by its chord, so
+\[
+             \int_u^v \frac{\dd y}{h(y)^2}
+                    \ge\frac{v-u}{h(u)h(v)},
+\]
+with equality on a single linear piece. For $u=\log n$, $v=\log N$ the integral is comparable to $R_N-R_n$, by comparison on each interval $[\log(i-1),\log i]$. This proves \eqref{eq:average} when $v-u\ge1$ and uniform slow variation covers shorter intervals.
+
+Let $n_j=\lceil \exp(4^j)\rceil$. The integral on the $j$th linear piece equals $3\cdot4^j j!(j+1)!$. Rounding the endpoints changes this by a negligible relative amount. These integrals grow at least geometrically, so
+\[
+     R_{n_{j+1}}\asymp 4^j j!(j+1)!,\qquad
+     a_{n_{j+1}}\asymp \frac{4^j}{j+1},\qquad
+     \log\frac{R_{n_{j+1}}}{R_{n_j}}=O(\log j).
+\]
+The product of the last two quantities is $o(4^j)$ whereas $\log(\frac{n_{j+1}}{n_j})\sim3\cdot4^j$. Thus \eqref{eq:criterion} fails and so does \eqref{eq:super}.
+\end{example}
+
+\subsection{Information beyond the renewal measure}
+
+The exponential tilt in Lemma~\ref{lem:tilt} bounds every coefficient without solving for its mean. When $\frac{k}{a_n}\to\infty$ and $k=o(n)$, one can choose the tilt so that the mean duration is exactly $\frac{n}{k}$. Applied to $w_i=r_i$, the single-length version of \paperref{conditioned}{thm:tilted} gives a relative equivalent for $R_n^k Q_{n,k}(n)$ and a Gumbel limit for the largest duration conditioned on $\tau_k=n$. The hypotheses hold by \eqref{eq:weights}. At $\frac{k}{a_n}\to s>0$, \paperref{conditioned}{thm:critical} gives the corresponding Poisson--Dirichlet law for the ranked durations divided by $n$.
+
+For a random walk, the weights may instead be known only through two consecutive lengths. A distribution supported on the even integers can satisfy $r_i+r_{i+1}\sim \frac{2\varphi(i)}{i}$, yet every odd coefficient of every convolution vanishes. In this case one may divide the durations by two. More generally the paired versions of the conditional results just cited retain both possible total lengths. For a reversible chain whose ordinary even returns are comparable to $\frac{L(n)}{n}$ with $L$ slowly varying, \paperref{correction}{thm:local} estimates the bridge visit counts directly from the return probabilities, without requiring a pointwise equivalent for the individual excursion weights.
+
+\subsection{A fixed number of consecutive times}
+
+For the conditional list with a prescribed number of durations, the scalar normalizing sum through the transition is computed in \paperref{conditioned}{sec:critical}. To use that convention for the interval ending at $n$, start the list of possible totals at $n-h+1$. We now include a separate cutoff $N$, spatial displacements and the sum over all counts. An interval ending at $n$ lies below the cutoff whenever $n\le N$, so the exact identity \eqref{eq:change} survives.
+
+\begin{corollary}\label{cor:average}
+Let $h\ge1$ be a fixed integer. In place of \eqref{eq:weights} assume $r_i\ge0$ and
+\[
+               \frac1h\sum_{j=0}^{h-1}r_{i-j}
+                        \sim\frac{\varphi(i)}i,\qquad
+           R_n=\sum_{i=1}^n r_i,\qquad a_n=R_n/\varphi(n).
+\]
+In each conclusion of Theorems~\ref{thm:main}--\ref{thm:space}, Theorems~\ref{thm:log} and~\ref{thm:super}, and Proposition~\ref{prop:uniform}, replace $Q_{N,k}(n,z)$ by
+\[
+                  \frac1h\sum_{j=0}^{h-1} Q_{N,k}(n-j,z),
+\]
+and likewise for the scalar masses and the weighted sums. Here terms at nonpositive times are zero. All these conclusions remain valid.
+\end{corollary}
+\begin{proof}
+We detail the changes, including the endpoint $\frac{k}{a_n}\to0$. Grouping consecutive indices in blocks of $h$ gives the same Riemann sums as before, since $i r_i\le C\varphi(i)$ and $\frac{\varphi(i-j)}{\varphi(i)}\to1$ for fixed $j$. The increments \eqref{eq:increment} and all weak limits are unchanged. The proof of Lemma~\ref{lem:tilt} used only the upper bound on the individual weights. For a target $n-j$ retain the tilt and normalization at $n$ and divide by $(n-j)^p$ in place of $n^p$. The changed exponential factor $e^{\frac{b(n-j)}{n}}$ is at most $e^b$. Thus all local upper bounds hold at each time in the interval.
+
+Apply \eqref{eq:mark} at each of the $h$ targets, averaging their left sides with the factors $n-j$. Their replacement by $n$ gives a relative change $O(\frac{h}{n})$ when the average is positive. For the last duration write $i=n-\tau_{k-1}$. The possible weights on the right are now
+\[
+                  \frac{(i-j)r_{i-j}}{\varphi(N)}
+                      \one_{\{1\le i-j\le N\}},
+                     \qquad 0\le j<h.
+\]
+The estimate for $i<\epsilon N$ is unchanged up to a constant. For $\epsilon N\le i\le N$ the average of these weights tends to one uniformly, and all the spatial densities have the same approximation by \eqref{eq:marks}. If $N<i<N+h$, the contribution is bounded by a constant times the probability that $\frac{\tau_{k-1}}{N}$ lies within $\frac{h}{N}$ of $\frac{n}{N}-1$. This tends to zero by absence of atoms of the limiting law when $s>0$. For $s=0$ we use $n=N$, so $i>N$ is impossible. This proves the local limits. The weighted sums follow by the same proof, using the exact change of cutoff for the average.
+
+For the lower bound \eqref{eq:long}, the duration filling the gap can now take $h$ consecutive values. Their average probability is at least $\frac{c'}{n a_n}$ for every gap in $[\frac{2n}{3},n]$, and the long duration remains unique. The proofs of both deviation theorems therefore apply to the average. As the two-sided estimate \eqref{eq:twosided} is unchanged, the characterization of \eqref{eq:csz} also follows.
+\end{proof}

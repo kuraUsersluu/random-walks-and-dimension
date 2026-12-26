@@ -1,0 +1,63 @@
+\section{A lower bound for the energy on a ball}\label{sec:capacity}
+
+\begin{lemma}\label{lem:capacity}
+Suppose $V(R)\asymp R^D$ with $D>2$. If $v\in\ell^2$ is at least $A>0$ on the ball of radius $r\ge1$ about $o$, then
+\begin{equation}\label{eq:capacity}
+                     \cE_B(v)\gtrsim A^2 r^{D-2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $K=\frac{I+B}{2}$. On the component of $o$ this is a symmetric positive semidefinite transitive Markov kernel of finite range with a common lower bound for its positive entries. We use the bound
+\begin{equation}\label{eq:retained}
+                 K^i(x,y)\lesssim(1+i)^{-D/2}.
+\end{equation}
+For completeness, the spectral projection argument of \paperref{amenable}{lem:growth} gives this estimate as follows.
+
+Let $E$ be the projection for $K$ on $[1-t,1]$, $0<t<1$, and let $M=E(o,o)$. For $v_x=E\one_{\{x\}}$, transitivity and commutation give
+\[
+  \|v_x\|_2^2=M,\qquad
+  \sum_y K(x,y)\|v_x-v_y\|_2^2=2((I-K)E)(x,x)\le2tM .
+\]
+On each edge $K(x,y)\ge \frac{w}{2}$. Thus within distance $\frac{c}{\sqrt t}$ of $o$, for $c>0$ small,
+\[
+                 E(o,x)=M-\tfrac12\|v_x-v_o\|_2^2\ge M/2.
+\]
+Sum squares using $M=\sum_x E(o,x)^2$. The volume hypothesis gives $M\lesssim t^{\frac{D}{2}}$. For $i\ge1$ integrate the estimate against $i(1-t)^{i-1}\dd t$ on $(0,1)$ to obtain $K^i(o,o)\lesssim i^{-\frac{D}{2}}$. The integral bound follows by $(1-t)^{i-1}\le \exp(-(i-1)t)$. Cauchy--Schwarz for $K^i$ gives the asserted estimate at every pair of vertices.
+
+Let $u$ be the indicator of the ball of radius $r$. By stochasticity up to time $r^2$ and the preceding estimate afterwards,
+\[
+ \sum_{i\ge0}\langle u,K^i u\rangle
+       \lesssim r^2 V(r)+V(r)^2\sum_{i>r^2} i^{-D/2}
+       \lesssim r^{D+2}.
+\]
+The sum equals $\|(I-K)^{-\frac{1}{2}}u\|_2^2$ by spectral integration. Consequently
+\[
+             A V(r)\le\langle u,v\rangle
+                 \lesssim r^{(D+2)/2}\cE_K(v)^{1/2}.
+\]
+Use $\cE_B(v)=2\cE_K(v)$ and $V(r)\asymp r^D$.
+\end{proof}
+
+We next relate the energy at exponent $\frac{j}{2}$ to the values at exponent $j$. We include the diagonal argument since the retained graph may have several components.
+
+\begin{lemma}\label{lem:flat}
+For $j$ even, let $\epsilon$ be as in \eqref{eq:e}. If the components of $B$ are infinite, $\epsilon>0$ and
+\begin{equation}\label{eq:flat}
+            Q^j(o,y)\ge a_j/2
+                 \qquad\text{for }\dist(o,y)\le c/\sqrt \epsilon ,
+\end{equation}
+where $c>0$ depends on $w$.
+\end{lemma}
+\begin{proof}
+As in \paperref{barrier}{lem:energy}, for each fixed $m$ and bounded operator $A$ invariant under the transitive group preserving $Q$, the diagonals of $Q^m A$ and $A Q^m$ agree. Indeed choose nonnegative unit vectors $v$ with $\cE_Q(v)\to0$ using the norm assumption. Both diagonals are constant. Averaging them with weights $v(x)^2$ and interchanging the two indices in one sum bounds their difference in absolute value by
+\[
+     \|A\|\sum_{x,y}Q^m(x,y)|v(x)^2-v(y)^2|
+          \le\|A\|\sqrt{8\cE_{Q^m}(v)}
+          \le\|A\|\sqrt{8m\cE_Q(v)} .
+\]
+Here we used Cauchy--Schwarz and $1-t^m\le m(1-t)$ on $[0,1]$. Apply this identity with $m=\frac{j}{2}$ and $A=(I-B)Q^{\frac{j}{2}}$ to obtain
+\[
+             \epsilon=\sum_y B(o,y)\left(1-Q^j(o,y)/a_j\right).
+\]
+The unit vectors $\frac{Q^{\frac{j}{2}}\one_{\{x\}}}{\sqrt{a_j}}$ have squared distance $2(1-\frac{Q^j(x,y)}{a_j})$ at $x,y$. Along each retained edge the squared distance is at most $\frac{2\epsilon}{w}$ by transitivity. If $\epsilon=0$, the entire component gives identical vectors and $Q^j(o,\cdot)$ is constant positive there, contrary to square summability. The triangle inequality now proves \eqref{eq:flat}.
+\end{proof}

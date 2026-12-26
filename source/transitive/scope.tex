@@ -1,0 +1,83 @@
+\section{The role of growth and transitivity}\label{sec:scope}
+
+\subsection{Summing midpoint probabilities}
+
+Inequality~\eqref{eq:majorant} gives a quantitative version of \eqref{eq:middle} when $\sum_i b_i<\infty$.
+
+\begin{proposition}\label{prop:tail}
+For all $m\ge2$ and admissible $n\ge2m$,
+\begin{equation}\label{eq:tail}
+ \sum_{j=m}^{n-m}\frac{p_jp_{n-j}}{p_n}
+ \le C\sum_{i\ge\lfloor m/2\rfloor} b_i .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Keep $j\le \frac{n}{2}$ by symmetry. With $i=\lfloor \frac{j}{2}\rfloor$, the parity comparison at the start of Section~\ref{sec:concavity} bounds the summand by $\frac{C a_i a_{\lfloor \frac{n}{2}\rfloor-i}}{a_{\lfloor \frac{n}{2}\rfloor}}$. The constant may absorb finitely many initial lengths. Apply \eqref{eq:majorant} and sum over $j$.
+\end{proof}
+
+For example Theorem~\ref{thm:actions} gives an upper bound $C m^{1-\frac{d}{2}}$ for $d>2$. Section~\ref{sec:products} gives the corresponding product estimates.
+
+In the lamplighter question following \cite[Example~6.6, p.~20]{Tang}, the bounds $h(n)\asymp n^{\frac{1}{3}}$ for a finite nontrivial lamp over $\Z$ give $b_n\le C\exp(-c n^{\frac{1}{3}})$ by Section~\ref{sec:concavity}. These estimates hold for every finite symmetric generating set. A qualitative estimate for \eqref{eq:middle} in this example is already implicit in \cite[proof of Theorem~2, (2.11), (2.27)--(2.29)]{BIK}. Indeed for even $n$ their split at $\tau=2\lfloor \frac{n}{g(\frac{n}{2})}\rfloor$ with $g(n)=C n^{\frac{1}{3}}$ bounds the middle sum by a constant times $\sum_{j\ge m-1}p_j+n p_\tau$. For the symmetry step, bound the sum by twice the sum through $\frac{n}{2}$ inclusive. Here $\tau\asymp n^{\frac{2}{3}}$ and $n p_\tau\to0$. The exponent $n^{\frac{1}{3}}$ used here is the finite-lamp estimate recorded in \cite[Example~6.6]{Tang}. The extra factor $(\log n)^{\frac{2}{3}}$ in the exponent in \cite[(1.20)]{BIK} does not apply to a finite lamp over $\Z$.
+
+For iterated wreath products the logarithmic estimates of \paperref{lamps}{thm:wreath} give the explicit interior bounds of \paperref{lamps}{cor:first}. More generally, under any of the assumptions of Corollary~\ref{cor:orders}, $b_j$ decays faster than every power of $\frac{1}{j}$. This is the hypothesis of \paperref{expansion}{thm:expansion}, which gives asymptotic expansions to every order for $\frac{f_n}{p_n}$, the expected range per step and the joint law of the two lists. Already $\sum_j j b_j<\infty$ suffices for $\EE_n[(\frac{R_n}{n})^2]=\frac{f_n}{p_n}+O(\frac{1}{n})$ by \paperref{expansion}{thm:variance}.
+
+\subsection{A limitation of the test with one summand}
+
+The single number $b_n$ bounds a whole family of summands in \eqref{eq:majorant}. Conversely, \eqref{eq:even} implies
+\begin{equation}\label{eq:necessary}
+                         n b_n\longrightarrow0.
+\end{equation}
+Indeed at index $2n$ each term from $\lceil \frac{n}{2}\rceil$ through $n$ is at least the central one, $\frac{a_n^2}{a_{2n}}=b_n$, by log-convexity. Thus the elementary estimates leave a gap between \eqref{eq:necessary} and $\sum b_n<\infty$. For unbounded steps a transitive counterexample already occurs on $\Z^2$. By \paperref{moments}{thm:plane}, a transient symmetric irreducible law there can satisfy \eqref{eq:necessary} with $\liminf \frac{f_n}{p_n}=0$. The law may even have finite moments of every positive order of $\log\log(e^e+|X_1|)$. In the absence of transitivity the next example also gives decay of all ordinary returns faster than every power of $\frac{1}{n}$.
+
+\begin{proposition}\label{prop:obstruction}
+There is a transient reversible nearest-neighbor chain on the nonnegative integers with holding probabilities at least $\frac{1}{2}$ and spectral radius one for which
+\[
+ n\,\frac{p_{2n}^2}{p_{4n}}\longrightarrow0,\qquad
+ \liminf_{n\to\infty}\frac{f_n}{p_n}=0 .
+\]
+All the $p_n$ are positive and decay faster than any negative power.
+\end{proposition}
+\begin{proof}
+Take a large integer $N_1$ and $N_{j+1}=\lceil\exp(4N_j)\rceil$. For $j\ge1$ set
+\[
+ \lambda_j=\frac1{j+3},\qquad w_j=(\log N_j)^{-1/2},\qquad
+ I_j(n)=\int_0^{N_j^{-1/2}} e^{-nx}(1-e^{-N_jx})\dd x .
+\]
+Consider the moments
+\begin{equation}\label{eq:mixture}
+ p_n=\frac1Z\sum_{j\ge1} w_j e^{-n\lambda_j} I_j(n),
+ \qquad Z=\sum_{j\ge1}w_j I_j(0).
+\end{equation}
+Here $0<Z<\infty$. These are moments of a probability measure $\mu$ supported on $[\frac{1}{2},1]$, obtained by mapping $x$ to $e^{-\lambda_j-x}$ with weight $Z^{-1}w_j(1-e^{-N_jx})\dd x$ on the indicated interval. Its support reaches one without an atom there. For every $M>0$, $e^{-n\lambda_j}\le C_M n^{-M}(j+3)^M$. Since $\sum_j w_j N_j^{-\frac{1}{2}}(j+3)^M<\infty$, the moments have the claimed decay.
+
+Uniformly for $n\ge1$,
+\begin{equation}\label{eq:Ij}
+ I_j(n)\asymp\min(N_j^{-1/2},n^{-1})\min(1,N_j/n).
+\end{equation}
+For the lower bound integrate on the upper half of the interval from zero to the first minimum. For the upper bound use the interval length when $n\le\sqrt{N_j}$, and integrate $e^{-nx}\min(1,N_jx)$ on the positive half-line otherwise. Thus $\frac{n I_j(n)^2}{I_j(2n)}$ is bounded uniformly and tends to zero for each fixed $j$. By Cauchy--Schwarz,
+\[
+ n\,\frac{p_n^2}{p_{2n}}\le
+           \frac1Z \sum_{j\ge1} w_j\,\frac{n I_j(n)^2}{I_j(2n)}
+             \longrightarrow0 ,
+\]
+since $\sum_j w_j<\infty$.
+
+At $n=N_j$ we have $p_n\asymp \frac{w_j e^{-n\lambda_j}}{n}$. Indeed the $j$th summand has this order by \eqref{eq:Ij}. The earlier terms sum to at most $e^{-n\lambda_{j-1}}$ after normalization for $j\ge2$, and the later ones are bounded by $C N_{j+1}^{-\frac{1}{2}}$. Both are negligible since $\lambda_{j-1}-\lambda_j\ge \frac{c}{j^2}$. Keeping just the $j$th summand in both numerator factors now gives
+\[
+ \sum_{\lceil\sqrt n\rceil\le i\le n/2}
+          \frac{p_i p_{n-i}}{p_n}
+    \ge c w_j\sum_{\lceil\sqrt n\rceil\le i\le n/2}\frac1i
+    \longrightarrow\infty .
+\]
+If $f_i\ge c' p_i$ eventually, the renewal identity $\sum_{i=1}^n f_i p_{n-i}=p_n$ would bound this sum uniformly.
+
+It remains to realize the moments by a walk. Orthonormalize $1,x,x^2,\ldots$ in $L^2(\mu)$ with positive leading coefficients, obtaining $q_0=1,q_1,\ldots$. They form a basis by polynomial approximation on a compact interval. Multiplication by $x$ has a real symmetric tridiagonal matrix $J$ in this basis. The off-diagonal entries $J_{i,i+1}$ are positive by comparison of leading coefficients, and $J_{ii}\ge\frac{1}{2}$. Every finite leading compression has all eigenvalues strictly below one since $\mu\{1\}=0$. The three-term recurrence evaluated at one gives
+\[
+ v_i=q_i(1)
+     =\frac{\det(I-J_{[0,i-1]})}{\prod_{k=0}^{i-1}J_{k,k+1}}>0,
+ \qquad Jv=v ,
+\]
+where the empty determinant and product are one. Thus $P(i,j)=\frac{J_{ij}v_j}{v_i}$ defines an irreducible Markov chain, reversible for mass $v_i^2$ at $i$. Diagonal conjugation identifies its operator with $J$, so the root moments are precisely \eqref{eq:mixture}. Their summability proves transience.
+\end{proof}
+
+At the times $N_j$, the factor $e^{-n\lambda_j}$ cancels from every product divided by the ordinary return. A full interval of indices then contributes a harmonic sum, even though its central summand passes \eqref{eq:necessary}. The example is a weighted half-line with a distinguished endpoint. It shows that even superpolynomial decay together with \eqref{eq:necessary} leaves room for large middle sums when transitivity is absent. For transitive walks of finite range, the estimates in \paperref{amenable}{thm:amenable} and \paperref{harmonic}{thm:main} use direction and energy estimates for translates of a truncated Green kernel to control the entire sum. For these walks \paperref{barrier}{thm:main} gives the uniform rate $b_n\lesssim n^{-\frac{3}{2}}$ in the transient case, hence an $O(m^{-\frac{1}{2}})$ bound on the entire middle sum by \eqref{eq:tail}.

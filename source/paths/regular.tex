@@ -1,0 +1,117 @@
+\section{Equality for simple random walk on regular graphs}\label{sec:regular}
+
+For a regular graph the transition probabilities between consecutive distance classes are integer multiples of the reciprocal degree. This gives a restriction on the extremal path even when the graph is not transitive.
+
+\begin{theorem}\label{thm:regular}
+Consider simple random walk on a connected locally finite regular simple graph, with $r,k,l$ as in Theorem~\ref{thm:exact}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $r\le4$, equality in \eqref{eq:equality} holds precisely on the single edge at $r=1$ and on the four-cycle with opposite endpoints at $r=2$. Both give equality for all the indicated times.
+\item For each fixed $r\ge3$, there are only finitely many choices of the graph with marked vertices $o,x$ up to isomorphism and of the times $k,l$ giving equality. The list can be determined by a finite calculation.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Distances at most four}
+
+\begin{proof}[Proof of \textup{(i)}]
+Theorem~\ref{thm:equality} gives a partition into distance classes with both extreme classes singletons. Every edge joins consecutive classes. At distance one this gives the single edge. At distance two, all vertices in the middle class have both endpoints as their only neighbors, forcing the four-cycle by regularity. In each case the reflection invariant path is unique even before optimization.
+
+Suppose $r=3$ or $4$. The reflection invariant path is determined by $q=Q(1,0)=Q(r-1,r)$ in $(0,1)$. If the graph has degree $D$, then $q=\frac{1}{D}$ since a vertex of $S_1$ has exactly one neighbor in $S_0$. At $r=4$ we also have $Q(2,1)=Q(2,3)=\frac{1}{2}$, so $D$ is even.
+
+Write $H_j=Q^j(0,r)$ and $U_j=Q^j(0,0)$. At $r=3$, the two-step kernel on $\{0,2\}$ has rows $(q,1-q)$ and $(q(1-q),1-q(1-q))$. Thus $U_{2i+2}=q(1-q)+q^2U_{2i}$ and $H_{2i+1}=q(1-U_{2i})$. At $r=4$ the two-step probabilities from any even site to the middle site equal $1-q$, and the difference of the endpoint probabilities is multiplied by $q$ every two steps. Hence
+\[
+ \begin{array}{c|cc}
+ & H_j\quad(j\equiv r\bmod 2)&U_n\quad(n\text{ even})\\ \hline
+ r=3 & (q-q^j)/(1+q)&(q+q^n)/(1+q)\\
+ r=4 & (q-q^{j/2})/2&(q+q^{n/2})/2
+ \end{array}
+ \qquad(j,n>0).
+\]
+Put $(a,b)=(k-1,l-1)$ for $r=3$ and $(a,b)=(\frac{k}{2}-1,\frac{l}{2}-1)$ for $r=4$. The probability $\frac{H_k H_l}{U_n}$ is
+\[
+ \frac{(1-q^a)(1-q^b)}{1+q^{a+b+1}}
+ \begin{cases}
+ q/(1+q),&r=3,\\
+ q/2,&r=4 .
+ \end{cases}
+\]
+At an interior maximum the logarithmic derivative vanishes. Substituting $q=\frac{1}{D}$ and multiplying by $q$ gives
+\[
+ F_D(a,b):=\frac{a}{D^a-1}+\frac{b}{D^b-1}
+     +\frac{a+b+1}{D^{a+b+1}+1}
+ =\begin{cases}
+ D/(D+1),&r=3,\\
+ 1,&r=4 .
+ \end{cases}
+\]
+This sum decreases strictly in each of $D,a,b$ for integers $D\ge2$ and $1\le a\le b$, by comparing consecutive terms in each fraction.
+
+At $r=3$ both $a,b$ are even. For $D\ge3$ use $F_3(2,2)<\frac{3}{4}$. For $D=2$ and $a=2$ the first term alone is $\frac{2}{3}$, while for $a\ge4$ we have $F_2(4,4)<\frac{2}{3}$. At $r=4$ and $D\ge4$ use $F_4(1,1)<1$. For $D=2$ the sum exceeds one if $a=1$ or if $a=2$ and $b\le3$, since $F_2(2,3)>1$. All remaining sums are less than one by $F_2(2,4)<1$ and $F_2(3,3)<1$. Thus no such path is extremal.
+\end{proof}
+
+
+\subsection{A finite calculation at each fixed distance}
+
+\begin{proof}[Proof of \textup{(ii)}]
+We first bound the graph size and the shorter time $k$. Then we exclude all large $l$ by varying just the two transition probabilities next to the endpoints. We finish with an exact test for the remaining candidates.
+
+\smallskip
+\noindent\emph{The graph and the shorter time.}
+On any reflection invariant path let $\pi$ be the stationary probability, and continue to write $H_j=Q^j(0,r)$ and $U_j=Q^j(0,0)$. Along times of the appropriate parity,
+\[
+             H_j\uparrow 2\pi(0),\qquad U_{2i}\downarrow 2\pi(0).
+\]
+Indeed two walks from ordered sites of the same parity stay ordered if run together after meeting, since they cannot cross in one step. Compare walks started at zero and with the two-step law from zero. This proves monotonicity. The two-step kernel on each parity class is irreducible with positive diagonal, so its limit is the stationary probability conditioned on that class. The two classes have equal stationary mass and $\pi(0)=\pi(r)$.
+
+At equality the graph is finite by Theorem~\ref{thm:equality}. If it has $N$ vertices, the distance process has $\pi(0)=\frac{1}{N}$ by regularity. The number of edges between $S_i$ and $S_{i+1}$ is a positive multiple of $D$. This holds for $i=0$, and follows at successive layers by subtracting the preceding count from $D|S_i|$. Thus every interior layer contains at least two vertices and
+\[
+               \mathcal R(k,l,r)=H_k H_l/U_n\le 2/N\le 1/r .
+\]
+For comparison take the reflection invariant path with $Q(1,0)=Q(r-1,r)=\frac{2}{3}$ and equal transition probabilities at the other interior sites. Its reversible weights are $\frac{3}{2}$ at $1,r-1$ and one elsewhere. For this path
+\[
+ \mathcal R(k,l,r)\ge \frac{H_k H_l}{U_{k+l}}
+        \ge \frac{H_k^2}{U_{2k}}\ge \frac{H_r^2}{U_{2r}}>0,
+ \qquad
+ \lim_{k\to\infty}\frac{H_k^2}{U_{2k}}=\frac{2}{r+2}>\frac1r .
+\]
+The positive lower bound limits $N$. Calculating along the allowed parity until the middle ratio exceeds $\frac{1}{r}$ bounds $k$.
+
+\smallskip
+\noindent\emph{The longer time.}
+There are now finitely many graphs with marked vertices and finitely many $k$ to consider. Discard the graphs without a partition satisfying \eqref{eq:layers} for some reflection invariant path. For each remaining path vary $q=Q(1,0)=Q(r-1,r)$ in $(0,1)$, adjusting the other entry of each of these two rows to keep its sum one. We show that at the given $q$ the derivative of $\frac{H_k H_l}{U_{k+l}}$ is nonzero for all sufficiently large $l$.
+
+All eigenvalues are simple, by the three-term recurrence starting at zero and reversibility. They occur in opposite pairs by bipartiteness. The positive eigenvalues below one form a nonempty list $1>\lambda_1>\cdots>\lambda_m>0$ since $r\ge3$. An eigenvector has endpoint values in ratio $\epsilon_i=\pm1$ by reflection and simplicity. Consequently, for $l$ of the prescribed parity,
+\[
+ \frac{H_l}{U_{k+l}}=
+ \frac{1+\sum_i \epsilon_i c_i\lambda_i^l}
+      {1+\sum_i c_i\lambda_i^{k+l}},
+\]
+where $c_i>0$ is the ratio of the spectral mass at $\lambda_i$ to that at one for the unit vector at zero. The two members of each opposite pair contribute equally. The eigenvalues and the masses depend smoothly on $q$ by simplicity, and all values and first derivatives at rational $q$ are algebraic and computable by the characteristic equation and the recurrence.
+
+Write $\lambda=\lambda_1$ and take its right eigenvector $v$ with $v(0)=1$. The first two rows give $v(1)=\lambda$ and $v(2)=\frac{\lambda^2-q}{1-q}$. Differentiate the eigenvalue equation and pair it with $v$ in $\ell^2(\pi)$ at the given $q$. By reflection the two varying rows contribute equally, so
+\[
+ \lambda'\sum_i\pi(i)v(i)^2
+   =2\pi(1)\lambda(1-v(2))
+   =2\pi(1)\lambda\frac{1-\lambda^2}{1-q}>0 .
+\]
+Clear the squared denominator in the derivative of $\frac{H_k H_l}{U_{k+l}}$ using the displayed spectral ratio. The numerator is a finite sum of terms $(A+Bl)\beta^l$ with $0<\beta\le1$. Its constant term at $\beta=1$ is $H_k'$. If this vanishes, the coefficient of $l\lambda^l$ is
+\[
+        H_k c_1(\epsilon_1-\lambda^k)\frac{\lambda'}{\lambda}\ne0 ,
+\]
+and all other bases are smaller than $\lambda$. Thus the derivative is eventually nonzero. An effective cutoff follows by dividing by the largest surviving exponential. Each smaller term is bounded by $C(1+l)b^l$ with $0<b<1$, which decreases once $b(l+2)<l+1$. Beyond this point compare the sum of these bounds with half the absolute value of the leading polynomial, once the latter is positive and nondecreasing in absolute value. This bounds $l$ since an extremal path must have derivative zero.
+
+\smallskip
+\noindent\emph{Testing a remaining candidate.}
+For its rational path $Q$ one needs only a polynomial inequality. Put $\Lambda=\{j:0\le j<r,\ j\equiv r\bmod2\}$. The path is optimal exactly when some $P\in\mathcal P_\Lambda$ satisfies
+\[
+ \left|\frac{t^k}{H_k}+\frac{t^l}{H_l}-P(t)\right|
+           \le 1+\frac{t^n}{U_n}\qquad(t\ge0).
+\]
+Indeed in \eqref{eq:exact} set $t=U_n^{\frac{1}{n}}z$ in this inequality and multiply by $\sqrt{\frac{H_kH_l}{U_n}}$. The coefficients of $z^k,z^l$ are positive reciprocals, so the upper bound matches the candidate. Conversely at equality the two terms in the arithmetic--geometric mean step of Theorem~\ref{thm:exact} are equal. Thus the minimizing $a$ satisfies
+\[
+ aH_k/U_n^{k/n}=a^{-1}H_l/U_n^{l/n}=\sqrt{H_kH_l/U_n}.
+\]
+Rescaling a best approximant gives the required polynomial.
+
+The proof of Theorem~\ref{thm:equality} gives equality in the polynomial bound at each absolute eigenvalue of $Q$. The sign there is the ratio of endpoint values of an eigenvector at the nonnegative eigenvalue. These values determine $P$ uniquely by interpolation on any $|\Lambda|$ of the nodes, by Lemma~\ref{lem:signs}. For the resulting algebraic coefficients the two polynomial inequalities on the half-line can be checked at zero and at the positive real roots of their derivatives, since both leading coefficients after taking the difference from the upper bound are positive. All these tests use only real algebraic numbers.
+\end{proof}
+

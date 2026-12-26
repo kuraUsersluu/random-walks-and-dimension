@@ -1,0 +1,75 @@
+\section{The rank of every projection}\label{sec:projection}
+
+Choose the levels and step data on the edges of the integer line independently. Step $i$ lies on the edge from $i-1$ to $i$. At level $j$, cut the edges whose step level is greater than $j$. The resulting intervals of vertices are finite almost surely. Their lengths count vertices. We call them level $j$ intervals. They form nested partitions, with singletons at level $j_{r_0}-1$.
+
+On an interval $I=[l,k]\cap\Z$ let
+\[
+             U(I)=\operatorname{span}_{\mathbb F_2}
+                       \{1,u_{l+1},u_{l+1}u_{l+2},\ldots,u_{l+1}\cdots u_k\}.
+\]
+For a level $j$ interval this space lies in $V_j$. Let $r_I(S)$ denote the binary rank after projection onto a set $S$ of coordinates of $V_j$. Write $D_j(S)$ for the sum of the degrees in $S$. When $T$ is a set of level $j$ coordinates write $\pi T$ for the set of their predecessors at level $j-1$. At a copy operation the two new labels have the same predecessor. The projection of a subspace of $V_{j-1}$ onto $T$ after inclusion has exactly the rank of its projection onto $\pi T$.
+
+For transitions to levels $j_r<j\le j_{r+1}$ put
+\[
+                      \eta=\rho=1/\sqrt{\log r}.
+\]
+The first level $j_{r_0}$ uses the value at $r_0$. Thus the transition ending a stage uses that stage's value, while the tail probability at the same level is defined by the next stage.
+
+We also use intervals clipped to finite windows of certain lengths. Put
+\[
+               \mathcal M=\{\lceil\exp(\sqrt h)\rceil:\ h=1,2,\ldots\}.
+\]
+For large $m\in\mathcal M$ use the three levels
+\begin{equation}\label{eq:window}
+   L=\min\{l:W_l\ge m\},\quad
+   b=\max\{l:W_l\le m/(\log L)^8\},\quad
+   J=\min\{l:ms_l\le e^{-(\log L)^2}\}.
+\end{equation}
+By~\eqref{eq:size} and~\eqref{eq:growth},
+\begin{equation}\label{eq:band}
+       L-b=O((\log\log L)^3),\qquad
+       J-L=O((\log L)^2(\log\log L)^2),\qquad
+       m s_{b}\asymp(\log L)^9.
+\end{equation}
+Indeed on the existing levels in $[\frac{L}{2},2L]$ the ratios in~\eqref{eq:growth} are at least $1+\frac{c_1}{(\log\log L)^2}$ for an absolute $c_1>0$. The upper ratio gives $W_L\asymp m$ and $W_{b}\asymp \frac{m}{(\log L)^8}$. Use these definitions only when $W_{j_{r_0}}\le \frac{m}{(\log L)^8}$. Clipping means intersecting each interval with $\{0,\ldots,m-1\}$, ignoring empty intersections and forming the subspaces using the clipped intervals.
+
+\begin{lemma}\label{lem:projection}
+One can choose the lists so that for every $j>j_{r_0}$ the following inequality holds simultaneously for all $S$ on the level $j$ interval $I$ of time zero, except with probability $O(j^{-4})$.
+\begin{equation}\label{eq:projection}
+     r_I(S)\ge\min_{T\subseteq S}
+        \left((1-\eta)D_j(S\setminus T)+\sum_a r_{I_a}(\pi T)\right).
+\end{equation}
+Here the $I_a$ are the consecutive intervals of level $j-1$ inside $I$. At the first level we have
+\[
+              r_I(\text{all})\ge\min((1-\eta)D_j,|I|)
+\]
+with the same exception probability.
+
+For each $m\in\mathcal M$ as in~\eqref{eq:window}, the same lists give~\eqref{eq:projection} for all clipped intervals at levels $b<j\le J$, except on an event of probability $O_A(L^{-A})$ for each $A>0$.
+\end{lemma}
+\begin{proof}
+Choose lists in increasing order of $j$, sampling the new list independently and uniformly in $V_j^\times$. This is the interval argument of \paperref{fields}{lem:loss} with a count for each possible support of a relation. On either side of time zero, among edges of level at least $j$, the probability of a level greater than $j$ is $\frac{s_j}{s_{j-1}}\ge\frac{1}{\Lambda}$ for $j>j_{r_0}$. Hence the number of separating edges of level $j$ inside $I$ has bounded second moment. The probability of a repeated list index on these edges is $O(\exp(-(\log j)^2))$, by the choice of the list length.
+
+Condition on the levels, the lower level maps, the choices between uniform maps and lists, and the list indices and signs. In the absence of a repeated index, the separating multipliers are independent uniform elements of $V_j^\times$ when averaged over the new list and uniform choices. Consequently
+\[
+                   U(I)=\sum_a c_a U(I_a)
+\]
+with $c_1=1$ and $c_2,c_3,\ldots$ independent uniform elements of $V_j^\times$. Indeed each successive multiplier is the preceding one times a known internal product and a fresh uniform element. This argument applies at the first level with singleton subintervals and only uniform choices.
+
+Fix $S$. Project the subspaces into $S$ before multiplying by the $c_a$. The external direct sum of these projections has dimension $R(S)=\sum_a r_{I_a}(\pi S)$. Consider the linear map taking a tuple to the sum of its multiples by $c_a$. Its image has dimension $r_I(S)$. For a nonzero tuple let $A\subseteq S$ be the union of the supports of its entries. The number of tuples supported in $A$ is $2^{R(S)-R(S\setminus A)}$ by projecting further to $S\setminus A$.
+
+A fixed tuple with support union $A$ lies in the kernel with probability at most $2^{|A|-D_j(A)}$. Indeed in each coordinate in $A$ either vanishing is impossible, or the equation specifies one of the uniform nonzero scalars in that coordinate after the others are fixed. The scalar choices in different coordinates are independent.
+
+Put
+\[
+      H_S=\max_{A\subseteq S}
+        \big(R(S)-R(S\setminus A)-(1-\eta)D_j(A)\big)\ge0.
+\]
+Write $h_j$ for the number of coordinates and $d_*$ for their minimum degree. The expected number of nonzero kernel vectors is at most $2^{H_S+2h_j-\eta d_*}$ by summing over nonempty $A$. Failure of~\eqref{eq:projection} implies kernel dimension greater than $H_S$ and therefore more than $2^{H_S-1}$ nonzero kernel vectors. Markov's inequality and a union bound over $S$ give failure probability at most $2^{1+3h_j-\eta d_*}$. This is $O(\exp(-(\log j)^2))$, since in stage $r$ we have $h_j\le M^r$ and $d_*\ge 2^{\frac{r(r-1)}{2}}$. The first-level argument gives the asserted bound there, using projection onto the sole coordinate.
+
+For the clipped intervals at a fixed level $j$ in the indicated range, consider each possible left endpoint separately. It is zero or follows a cut of level $j$. Given this event the number of separating edges to its right before the next cut has bounded second moment. Clipping can only decrease this number. The same argument thus bounds the expected number of failures on the window, averaged over the new list, by $O((1+ms_j)\exp(-(\log j)^2))$. Here $1+(m-1)s_j$ is the expected number of left endpoints.
+
+Since $j\sim L$ in the band,~\eqref{eq:band} gives $ms_j=O((\log j)^9)$ and $\log m=O(j)$. There are at most $O(j^2)$ such $m$ in $\mathcal M$. Summing, the average probability of any clipped failure at this level is $O(j^2(\log j)^9\exp(-(\log j)^2))$. Choose a list for which this probability and the ordinary failure probability at zero are both at most three times their average bounds. Markov's inequality gives such a choice, and no later list changes the estimates. Summing over the levels in~\eqref{eq:band} proves the last assertion.
+\end{proof}
+
+Call an interval defective if the conclusion for that interval fails. By stationarity the probability that any fixed time belongs to a defective interval of level $j$ is $O(j^{-4})$.

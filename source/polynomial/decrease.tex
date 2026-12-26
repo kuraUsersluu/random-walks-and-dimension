@@ -1,0 +1,105 @@
+\section{A decrease over several steps}\label{sec:decrease}
+
+The next estimate compares two ways to count continuations of a path along which $F$ decreases. A lower estimate follows if the continued kernel stays close to its diagonal value on a chosen set near the lower endpoint of the decrease. For the upper estimate, a quick recovery of half the logarithmic decrease reduces the ratio of the old endpoint weight to the new one. In its absence we use the Green sum of Section~\ref{sec:green}.
+
+Fix $m\ge1$ and a set of paths of length $m$ whose two endpoints are good and satisfy $F_0>F_m$. On this set put $h=\frac12\log(\frac{F_0}{F_m})$, and put $h=0$ elsewhere. Define
+\[
+             \Gamma=W_m[h(1-e^{-h})] .
+\]
+This quantity measures the square of a small decrease and is proportional to the size of a large logarithmic decrease. All these integrals are finite for fixed $m$, by the finite row sum of $H^m$ and the endpoint weights. Since $W_m[1]\lesssim1$ for $m\le T$, splitting at $h=1$ gives
+\begin{equation}\label{eq:h}
+                   W_m[h]\lesssim\sqrt{\Gamma}+\Gamma.
+\end{equation}
+
+\begin{lemma}\label{lem:decrease}
+For each possible lower endpoint $y=X_m$ with $h>0$, choose a probability $\mu_y$ supported on good vertices $z$ with $F(z)\ge \frac{F(y)}{2}$. Suppose that, for fixed numbers $\Delta\ge0$ and $G>0$,
+\begin{align}
+ (H^i\mu_y)(y)&\ge(1-\Delta)b_i\qquad(\lceil T/2\rceil\le i\le T),\label{eq:target}\\
+ \sum_{i=0}^T(H^i\mu_y)(z)&\le G\qquad (z\in\supp\mu_y).\label{eq:after}
+\end{align}
+If $\Delta+(\frac{m}{T})(\frac{n}{T})^{1+g}$ is sufficiently small, then
+\begin{equation}\label{eq:decrease}
+ \Gamma\lesssim
+    \Delta^2+\frac{m^2}{T^2}\left(\frac nT\right)^{2+2g}
+       +\frac{m\sigma}{\sqrt T}\left(\frac nT\right)^{1+g}
+       +\frac{m\sigma G}{T^{3/2}c_n}+n^{-100}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $s=\lfloor \frac{T}{8}\rfloor$ and $S=\sum_{i=\lceil \frac{T}{2}\rceil}^T b_i\ge \frac{T c_n}{2}$. We can assume $m\le s$. The sum
+\begin{equation}\label{eq:compare}
+    \sum_{i=\lceil T/2\rceil}^T W_m[h (H^i\mu_{X_m})(X_m)]
+                \ge(1-\Delta) W_m[h] S
+\end{equation}
+counts paths continued from $y=X_m$ with $i$ additional transitions of $H$, carrying the factor $\mu_y$ at the new endpoint. The factor $F_m$ remains at $y$. Terms with $h=0$ are omitted.
+
+We recall the two path estimates used below. Let $\tau$ be the first positive $t$ with $F_{m+t}\ge e^h F_m$ on paths with $h>0$. For a crossing at $t$ write
+\[
+        q_t=W_{m+t}\left[h\one_{\{\tau=t,\ h>0\}}\frac{F_m}{F_{m+t}}\right].
+\]
+At a crossing $\frac{F_m}{F_{m+t}}\le e^{-h}$. Thus we may bound $q_t$ by replacing $\frac{hF_m}{F_{m+t}}$ by the initial weight $h e^{-h}\le1$. The first inequality of \paperref{barrier}{lem:prefix} gives
+\begin{equation}\label{eq:early}
+     \sum_{t=1}^s e^{-\kappa t}q_t\le W_m[h e^{-h}]+O(n^{-200})
+              = W_m[h]-\Gamma+O(n^{-200}).
+\end{equation}
+For $m\le u\le s$, consider disjoint events specified through time $m+t$, $u\le t\le T$, all requiring $h>0$, $\tau>u$ and $J_i(X_{m+t})\ge \frac{F_m}{4}$ for all $0\le i\le2T$. Their total mass with initial factor $h F_0$, transitions $H$ and the other factor $F_m$ evaluated at time $m$ is at most
+\begin{equation}\label{eq:prefix}
+                          C m\sigma/\sqrt u .
+\end{equation}
+In fact the proof of the second inequality of \paperref{barrier}{lem:prefix} gives $\frac{C m\sigma\sqrt{u+m}}{u}$ before simplifying. It groups the $u$ possible starting positions by residue modulo $m$. Within each group the successive starting values of $\log F$ decrease by at least the corresponding $h$, so the sum of the heights is bounded by twice the maximum change in $\log F$. Integration uses \paperref{barrier}{lem:maximum}. Here $u\ge m$, giving \eqref{eq:prefix}.
+
+\subsection*{Paths with an early crossing}
+
+For good crossing vertices, the tail of the masses $q_t$ from $u+1$ to $s$ is bounded by \eqref{eq:prefix}, since $J_i(X_{m+t})\ge \frac{F_{m+t}}{2}\ge \frac{F_m}{2}$. For bad crossing vertices, $h F_m\le h e^{-h}F_{m+t}\le F_{m+t}$. Their mass at a given time is at most
+$\langle H^{m+t} F,\one_{\mathrm{bad}}F\rangle\lesssim n^{-200}$.
+For $u<m$ bound the full sum by \eqref{eq:early}, dropping the discount at a cost of a constant factor. Summing the tails gives
+\begin{equation}\label{eq:times}
+        \sum_{t=1}^s t q_t
+        \lesssim m W_m[h]+m\sigma\sqrt T+n^{-190}.
+\end{equation}
+After a crossing at $t\le s$, the remaining factor in \eqref{eq:compare} is bounded by $b_{i-t}$ by \eqref{eq:diag}. Since $b_i\le c_i\le c_n(\frac{n}{i})^{1+g}$ through time $T$ for $i\ge1$,
+\[
+        \sum_{i=\lceil T/2\rceil}^T b_{i-t}
+                \le e^{-\kappa t} S+C c_n(n/T)^{1+g}t .
+\]
+Indeed there are at most $t$ extra terms with index at least $\frac{T}{4}$ and the discount costs at most $\kappa t S$. This bounds the early part of \eqref{eq:compare} by
+\[
+      (W_m[h]-\Gamma+O(n^{-200}))S
+            +C c_n (n/T)^{1+g}\big(mW_m[h]+m\sigma\sqrt T+n^{-190}\big).
+\]
+
+\subsection*{The paths with no such crossing}
+
+On $\tau>s$ stop at the first $t\ge s$ with $X_{m+t}\in\supp\mu_{X_m}$. Every contributing path stops by $t=i$. These disjoint prefixes satisfy the hypotheses of \eqref{eq:prefix} with $u=s$. From the stopping vertex, summation over all remaining lengths costs at most $G$ by \eqref{eq:after}. The total is bounded by $\frac{C m\sigma G}{\sqrt T}$. This is the reason that the Green estimate is needed only from points in the support.
+
+Combine the two upper bounds with \eqref{eq:compare} and divide by $S\ge \frac{T c_n}{2}$. The terms involving $W_m[h]$ that remain on the right are bounded by
+\[
+           C\left(\Delta+\frac mT(n/T)^{1+g}\right)
+                              (\sqrt\Gamma+\Gamma)
+\]
+by \eqref{eq:h}. Absorb the term linear in $\Gamma$ by smallness and use Young's inequality on the square root. This proves \eqref{eq:decrease}.
+\end{proof}
+
+\begin{corollary}\label{cor:one}
+Put $\beta=1-2g=\frac{1}{2D-3}$. Uniformly for the indices \eqref{eq:range},
+\begin{equation}\label{eq:one}
+        \sigma\lesssim (n/j)^{3/2} n^{-\beta/2} L^{5/2-\lambda}/B_n,
+         \qquad \cE_B(F)\lesssim (n/j)^3 n^{-\beta} L^{4-2\lambda}/B_n^2.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use all decreases between good endpoints at $m=1$ and $\mu_y=e_y$. Thus $\Delta=0$ and $G\lesssim1$ by Lemma~\ref{lem:green}. Since $T\gtrsim \frac{n^{\frac{4}{5}}}{L}$, $\frac{(\frac{n}{T})^{1+g}}{T}\lesssim n^{-\frac{1}{2}}L^{\frac{5}{2}}$. Substitution in \eqref{eq:decrease} and \eqref{eq:record} gives
+\begin{align*}
+ \Gamma &\lesssim n^{-1}L^5+
+       \frac{\sigma}{\sqrt T}(n/T)^{1+g}
+          +\frac{\sigma n^{1+g}}{B_n T^{3/2}L^\lambda}\\
+ &\lesssim n^{-1}L^5+
+       \sigma (n/j)^{3/2} n^{-\beta/2} L^{3/2-\lambda}/B_n.
+\end{align*}
+The ratio of the middle term in the first line to the last one is $\frac{B_n L^\lambda}{T^g}=o(1)$.
+
+On a good retained edge the smaller value of $F$ is at least $\frac{w}{2}$ times the larger, by $HF\le2F$. Hence its squared difference, weighted by $B(x,y)$, is bounded by a constant times $H(x,y)F(x)F(y)h(1-e^{-h})$ in the decreasing orientation. Retained edges meeting bad vertices cost $O(n^{-300})$ by \eqref{eq:bad}, since $wF(x)\le HF(y)$ on these edges and the degree is bounded. Thus $\cE_B(F)\lesssim\Gamma+n^{-300}$.
+
+To control \eqref{eq:sigma}, orient the pairs with both values positive and distinct toward the smaller value, and put $v=\log(\frac{F(x)}{F(y)})>0$. For $v>100L$, the product $F(x)F(y)v^2=F(x)^2 e^{-v}v^2$ contributes $O(n^{-50})$ in total by the bounded row sums. For $v\le100L$, bad endpoints cost at most $C L^2\langle\one_{\mathrm{bad}}F,HF\rangle$, and on good pairs $v^2\lesssim L h(1-e^{-h})$. We have proved $\sigma^2\lesssim L\Gamma+n^{-50}$. The preceding estimate for $\Gamma$ now gives the first bound in \eqref{eq:one} by absorption, since $\beta\le\frac{1}{3}$. Substitution gives the second.
+\end{proof}

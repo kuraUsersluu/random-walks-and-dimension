@@ -1,0 +1,54 @@
+\section{Common neighbors and even returns}
+
+On a bipartite graph $a=0$, so \eqref{eq:scalar} follows from $b\ge c$. Equality requires $p_{k+1}=p_{2k}$, which forces the spectral measure at $o$ to be supported on $\{0,\pm1\}$. In particular $p_2=p_4$. As $P^2(o,z)\le\frac{1}{D}$ and $\sum_zP^2(o,z)=1$, equality in
+\[
+ p_4=\sum_z P^2(o,z)^2\le1/D=p_2
+\]
+forces every two-step endpoint to have the same neighbor set as $o$. The two-step endpoints are then $D$ vertices, all adjacent to the same $D$ neighbors. These two sets are disjoint since the graph has no loops. All their degrees are saturated, so by connectedness the graph is $K_{D,D}$. On $K_{D+1}$ all neighbors have equal transition probabilities from $o$ at time $k$, so the Cauchy--Schwarz step is exact and \eqref{eq:scalar} is an equality.
+
+Throughout the proof of Proposition~\ref{prop:scalar} we may therefore work on a nonbipartite graph other than $K_{D+1}$. In this case $p_2>p_4$ and $b>c$. Degree one has already been covered. At degree two the remaining graphs are odd cycles of length at least five. For $k=3$ on any such cycle we have $a=0$, giving strictness immediately.
+
+\begin{lemma}\label{lem:counts}
+For the remaining graphs and times put
+\[
+ L^2=
+ \begin{cases}
+ 8/5,&D=2,\\
+ 2D^2/3,&D\ge3,
+ \end{cases}
+ \qquad L>0 .
+\]
+For $D\ge3$ we have $p_2-p_4\le L^2(p_4-p_6)$. For $D=2$ we have $p_4-p_6=L^2(p_6-p_8)$.
+\end{lemma}
+\begin{proof}
+On an odd cycle of length at least five, closed walks of even length at most eight have zero displacement when lifted to the line. A nonzero even multiple of the cycle length would have absolute value at least ten. Thus $p_4=\frac{3}{8}$, $p_6=\frac{5}{16}$ and $p_8=\frac{35}{128}$, as required.
+
+Now suppose $D\ge3$. Let $R=D^2 P^2$ and write $R_x$ for its column at $x$. The integer $r_z=R(o,z)$ counts common neighbors of $o$ and $z$. The columns have the same Euclidean norm by transitivity. Expanding the squared differences gives
+\[
+ p_4-p_6=\frac1{2D^6}\sum_z r_z\|R_o-R_z\|_2^2,
+ \qquad
+ p_2-p_4=\frac1{D^4}\sum_z r_z(D-r_z).
+\]
+Indeed $\sum_z r_z=D^2$ and $\sum_z r_z\langle R_o,R_z\rangle=R^3(o,o)$. We compare the two sums at $0<r_z<D$. The coordinates at $o$ and $z$ alone give
+\[
+ \tfrac12\|R_o-R_z\|_2^2\ge (D-r_z)^2.
+\]
+If $r_z=D-1$ never occurs, the bound $(D-r_z)^2\ge2(D-r_z)$ at all entries under consideration proves more than required. Otherwise no two vertices have the same neighbor set. Indeed the equivalence classes of vertices with identical neighbor sets have a common size by transitivity. Every neighbor set and every intersection of two neighbor sets is a union of classes, so this size divides both $D$ and $D-1$.
+
+Let $K$ count the vertices $z\ne o$ with $r_z>0$. Since
+\[
+ \sum_{z\ne o}r_z=D(D-1),\qquad r_z\le D-1\quad(z\ne o),
+\]
+we have $K\ge D$. If $K=D$, each of these vertices has $D-1$ neighbors in the neighbor set of $o$. Every pair therefore shares at least $D-2>0$ neighbors. In the graph joining distinct two-step endpoints this gives a clique of size $D+1$. Its vertices have degree $D$ in that graph, so it is a component. The two-step graph is connected by nonbipartiteness, hence the original graph is $K_{D+1}$, contrary to assumption.
+
+Now sum over the $K\ge D+1$ vertices, writing $h_z=D-r_z$. We have $r_z h_z\ge D-1$ with equality at $h_z=1$, the only case where $2h_z-3$ is negative. Consequently
+\[
+ \begin{aligned}
+ \sum_z r_z h_z(2h_z-3)
+ &\ge (D-1)\sum_z(2h_z-3)\\
+ &=(D-1)\big((2D-3)K-2D(D-1)\big)\\
+ &\ge(D-1)(D-3)\ge0 .
+ \end{aligned}
+\]
+Thus $\sum_z r_z(D-r_z)^2\ge\tfrac32\sum_z r_z(D-r_z)$, as needed.
+\end{proof}

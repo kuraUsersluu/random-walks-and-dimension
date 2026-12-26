@@ -1,0 +1,33 @@
+\input{../common.tex}
+\title[Midpoint returns on transitive graphs]{A sharp bound for midpoint returns of random walk bridges on transitive graphs}
+\subjclass[2020]{Primary 60G50. Secondary 60J10, 60B15, 05C81, 47B39}
+\keywords{Return probability, random walk bridge, spectral radius, first return, reversible Markov chain}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+For a transient symmetric transitive walk of finite range we prove
+$\frac{p_{2n}^2}{p_{4n}}=O(n^{-\frac{3}{2}})$, where $p_j$ is the probability of return at time $j$.
+The left side is the conditional probability of a visit at the midpoint of a bridge of length $4n$.
+For infinite range the estimate holds when the spectral radius is less than one or when the transitions above a fixed positive threshold form a graph with a component of superpolynomial growth.
+It implies the conjectured return bound of Tang, the first-return ratio limit, and a bound of order $m^{-\frac{1}{2}}$ for the expected number of visits at distance at least $m$ from both ends of a bridge.
+The proof uses sums of path weights on a finite time interval.
+An estimate for the running maximum controls the number of positions from which the path stays below a given level.
+At spectral radius one we obtain an additional inverse power of the volume of a ball with radius determined by successive return probabilities.
+\end{abstract}
+\maketitle
+\input{results}
+\input{reduction}
+\input{maximum}
+\input{departure}
+\input{visits}
+\input{smooth}
+\input{applications}
+\input{extended}
+\input{propagation}
+\input{packing}
+\input{scope}
+\begin{thebibliography}{99}
+\input{references}
+\companionrefs
+\end{thebibliography}
+\end{document}

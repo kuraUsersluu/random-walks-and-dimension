@@ -1,0 +1,40 @@
+\section{Powers and the logarithmic boundary}\label{sec:powers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+For $a>0$ let $Z_a$ have the gamma density $\frac{z^{a-1}e^{-z}}{\Gamma(a)}$ on $(0,\infty)$ and put $Z_0=0$. A change of variables gives
+\[
+                        \EE e^{-nZ_a}=(1+n)^{-a}.
+\]
+Take $U=e^{-Z_{\frac{d}{2}-1}}$ in Theorem~\ref{thm:moments}. If $d>2$, the variable $U$ has positive density throughout $(0,1)$. The tail of $UV$ is then strictly convex on $(0,1)$, since its derivative there is $-\EE[U^{-1}\one_{\{U>x\}}]$, strictly increasing in $x$. Its inverse is strictly convex as well, giving full support by Lemma~\ref{lem:circle}. Equation~\eqref{eq:green} gives the asserted return probability.
+\end{proof}
+
+There is an explicit integral for the step law. Write
+\[
+         G_a(x)=\frac1{\Gamma(a)}\int_0^x z^{a-1}e^{-z}\dd z
+                              \qquad(a>0).
+\]
+The product $UV$ above has the distribution of $\exp(-Z_{\frac{d}{2}})$ by equality of moments on $[0,1]$, which follows by uniform polynomial approximation. Its decreasing quantile is
+\begin{equation}\label{eq:gamma}
+              Q(u)=\exp\big(-G_{d/2}^{-1}(u)\big),\qquad 0<u<1 .
+\end{equation}
+Substitution into~\eqref{eq:law} determines every step probability without inverting a Fourier series numerically. At $d=2$ the quantile is $1-u$, giving
+\[
+           \mu(0)=\tfrac12,\qquad
+           \mu(k)=\frac{1-(-1)^k}{\pi^2 k^2}\quad(k\ne0).
+\]
+
+\begin{proposition}\label{prop:critical}
+For $a>0$ there is a symmetric law of full support on $\Z$ with
+\begin{equation}\label{eq:log}
+        p_n=\frac1{(1+n)(1+\log(1+n))^a}\qquad(n\ge0).
+\end{equation}
+Each walk has spectral dimension two and is recurrent exactly for $a\le1$.
+\end{proposition}
+\begin{proof}
+Draw $A$ with the distribution of $Z_a$. Conditional on $A$ draw $U$ with the law of $e^{-Z_A}$. Then
+\[
+          \EE U^n=\EE(1+n)^{-A}
+                      =(1+\log(1+n))^{-a}.
+\]
+Apply Theorem~\ref{thm:moments} to this mixture. It gives one fixed law of the increments. Full support follows from the same strict convexity argument, since every open subinterval of $(0,1)$ has positive $U$-probability. The logarithm of the extra factor is $o(\log n)$, so~\eqref{eq:dimension} gives two. The integral test in~\eqref{eq:green} gives the asserted threshold.
+\end{proof}

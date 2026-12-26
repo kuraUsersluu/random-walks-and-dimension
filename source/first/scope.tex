@@ -1,0 +1,45 @@
+\section{The information retained by the criterion}\label{sec:scope}
+
+\subsection{A single time and a fixed window}
+
+Slow variation controls how $G_n$ accumulates, while \eqref{eq:convcriterion} measures what happens after conditioning on a return. The two pieces of information separate even at $G_n\sim c\log n$. The graphs of \paperref{gaps}{thm:main} can have precisely the same leading term for $G_n$ and any lower limit in $[0,1]$ for the paired ratio. In those examples the transition between two spectral contributions accounts for the excess of intermediate visits. A bound on $\frac{p_{2n}}{p_{4n}}$ rules out that mechanism by controlling the full short interval in Lemma~\ref{lem:window}. The examples with lower limit one show that the bound can also fail when the criterion holds.
+
+Passing from a pair of times to one time introduces a separate obstruction. For instance, on the square lattice allow a hold of probability $\lambda\in(0,1)$ at the origin only. All other moves follow simple random walk. The resulting reversible walk is aperiodic and $f_{2n+1}=0$ for $n\ge1$. To see the return asymptotics, let $p^0,f^0$ denote the unmodified probabilities. Then
+\[
+ p^0_{2n}=\frac{\binom{2n}{n}^2}{16^n}\sim\frac1{\pi n},
+ \qquad f_{2n}=(1-\lambda)f^0_{2n},\qquad f_1=\lambda .
+\]
+The first formula follows by projecting onto the two diagonals, whose increments are independent signs. Theorem~\ref{thm:classification} applied to the unmodified chain gives $s_n^0\sim\frac{\pi}{\log n}$ and $f^0_{2n}\sim\frac{\pi}{n\log^2 n}$. Since $s_n=(1-\lambda)s_n^0$ for $n\ge1$, the integrated identity in Section~\ref{sec:inverse} gives
+$G_n\sim\frac{\log n}{(1-\lambda)\pi}$. Indeed,
+\[
+  G_n s_n\le1,\qquad
+      n+1=\sum_{i=0}^n p_i\sum_{j=0}^{n-i}s_j
+          \le G_n\sum_{j=0}^n s_j\sim G_n n s_n.
+\]
+In fact the paired criterion holds for this modified walk. Write $U^0$ for the original generating function and $C=\frac{1}{(1-\lambda)\pi}$. Since $F(z)=\lambda z+(1-\lambda)F^0(z)$,
+\[
+ U(z)=\frac{U^0(z)}{1-\lambda+\lambda(1-z)U^0(z)},\qquad
+ U'(z)=\frac{(1-\lambda)(U^0)'(z)+\lambda U^0(z)^2}
+                {(1-\lambda+\lambda(1-z)U^0(z))^2}.
+\]
+The formula for $p^0_{2n}$ gives $U^0(z)=O(\log(\frac{1}{1-z}))$ and $(1-z)(U^0)'(z)\to\frac{1}{\pi}$ as $z\uparrow1$. Hence $(1-z)U'(z)\to C$. On $[0,1]$ this gives
+\[
+ \frac1n\sum_{k\ge1} k p_k e^{-k/n}\delta_{e^{-k/n}}
+                  \ \Longrightarrow\ C\,\dd x .
+\]
+Indeed the moments of order $h\ge0$ tend to $\frac{C}{h+1}$ by taking $z=e^{-\frac{h+1}{n}}$, and polynomials approximate continuous functions uniformly. Testing on $[e^{-b},e^{-a}]$ with weight $\frac{1}{-x\log x}$ gives $\sum_{an\le k\le bn}p_k\to C\log(\frac{b}{a})$ for $0<a<b$. Averaging the nonincreasing pairs $u_{2n}$ just before and after $2n$ now gives $u_{2n}\sim \frac{C}{n}$. Thus $G_{2n}^2 f_{2n}\sim u_{2n}$ by the formulas above, and $v_{2n}=v_{2n-1}=f_{2n}$ for $n\ge2$. The paired ratio tends to one. In~\eqref{eq:signed} we have $c=2\lambda$, whence
+\[
+     p_{2n}\sim p_{2n+1}\sim\frac{C}{2n},
+     \qquad
+     G_{2n}^2\frac{p_{2n}-p_{2n+1}}{p_{2n}}
+                           \longrightarrow\frac1{2\lambda^2}.
+\]
+The obstruction at individual times therefore persists even though neighboring ordinary returns are asymptotically equal.
+
+More generally, \paperref{parity}{thm:main} gives aperiodic examples even with $p_n\sim \frac{c}{n}$ for any fixed $c>0$. The two single-time ratios can tend to $1+t$ and $1-t$ for any $0\le t\le1$. The mean and distributional conclusions hold at both widths $b=1,2$. The first-return conclusion at $b=1$ fails for $t>0$. For $b=1$ the estimate $p_n\sim \frac{c}{n}$ gives \eqref{eq:shape}, and splitting the convolution at $\epsilon n$ from either end gives $(p*p)_n\sim2G_n p_n$. The middle contributes $O_\epsilon(\frac{1}{n})$. Thus even the limiting law and the exponential moments in Theorem~\ref{thm:criterion} can hold for $b=1$ while the single-time limit fails. The extra assumption on $v$ enters precisely when the long gap is shifted to the specified time. The spectral correction in \eqref{eq:signed} quantifies the missing information. For other regularly varying returns the second difference in \paperref{parity}{thm:difference} separates the alternating term from the smooth change of the positive moments.
+
+\subsection{Duration and spatial symmetry}
+
+For fixed $b$, the scale $G_n$ and the estimate $u_n$ both use the same length up to bounded shifts. In \eqref{eq:short} the endpoint with distance less than $a$ leaves a remainder of length at most $a+b$. If the window is allowed to grow, control of $\frac{G_{a+b}}{G_n}$ and of the return mass under shifts of order $a+b$ becomes necessary for this argument. The comparison with two independent gap lists still works whenever $\frac{v_{n-i-j}}{u_n}\sim s_a^2$ uniformly for $i,j\le a$ as in~\eqref{eq:listweight}, and $s_aG_a\to1$ with $2a=o(n)$. The criterion thus identifies particular estimates to test for growing windows.
+
+For irreducible symmetric transient transitive walks on countably infinite sets an independent route is to bound the mass of the middle of the convolution using the geometry or symmetry of the walk. The relation to the range of a bridge and the distribution of visits at its two ends is given in \paperref{transitive}{thm:range}. The hatted sums in Corollary~\ref{cor:tilt} are essential in this application, since the weight cancels at a fixed length in $\frac{f_n}{p_n}$ but changes the total mass used to normalize this ratio.

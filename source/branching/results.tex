@@ -1,0 +1,39 @@
+\section{Two entropy rates}\label{sec:results}
+
+Let $X_n$ be a random walk from the identity on a countable group, with independent right increments of a finitely supported law $\mu$. Write $p_n=\mu^{*n}$. For a probability $\nu$ of finite support the R\'enyi entropy of order $\alpha\ge0$, $\alpha\ne1$, is
+\[
+     H_\alpha(\nu)=\frac1{1-\alpha}\log\sum_{x\in\supp\nu}\nu(x)^\alpha .
+\]
+In particular $H_0$ is the logarithm of the support size. Use natural logarithms and take $H_1$ to be Shannon entropy. All sums of powers below omit zero probabilities. Following Golubeva, Pan and Tamuz \cite[p.~2]{GPT}, put $h_\alpha=\lim_n \frac{H_\alpha(p_n)}{n}$. The limit exists by subadditivity, since the entropy of two independent endpoints adds and taking their product cannot increase it.
+
+For $t\le1$ consider the convex function
+\begin{equation}\label{eq:pressure}
+ \Lambda(t)=\lim_{n\to\infty}\frac1n\log\EE\exp\big(t[-\log p_n(X_n)]\big)
+           =\lim_{n\to\infty}\frac1n\log\sum_x p_n(x)^{1-t}=t h_{1-t}.
+\end{equation}
+Fellin, Kl\"otzer and Sava-Huss \cite[Section~6, pp.~46--47]{FKS} ask whether this function can fail to be differentiable in $(0,1)$ for a finitely supported law generating the group as a semigroup. Their motivation concerns the distribution of a large sample of endpoints.
+
+Fix $b>1$. In the first sampling scheme take $\lfloor b^n\rfloor$ independent copies of $X_n$. In the second take a supercritical Galton--Watson tree of finite offspring mean $b$. Put independent increments of law $\mu$ on the edges independently of the tree. Use the ordered products from the root to level $n$. In either case let $\widehat p_n(x)$ be the number of occurrences of $x$ divided by the sample size. All almost sure assertions for the tree are on survival. Put $c=\log b$. For $0\le\alpha<1$ write $T=1-\alpha$ and
+\begin{equation}\label{eq:prediction}
+             \Psi_\alpha(c)
+          = c+\frac1T\min_{0\le t\le T}\{\Lambda(t)-ct\}.
+\end{equation}
+If $0<t_0<T$ and $\Lambda'_-(t_0)<c<\Lambda'_+(t_0)$, the minimum is at $t_0$. Thus $\Psi_\alpha(c)=c-\frac{\Lambda^*(c)}{T}$, with $\Lambda^*(c)=\sup_{t\le1}(ct-\Lambda(t))$. This is the intermediate case of \cite[eq.~(2), p.~5]{FKS}, since $\Lambda'_+(0)=h_1$ by \cite[Proposition~4.1]{FKS}. For independent sampling and for a tree with no childless vertices and finite offspring variance, Theorems~1.1 and~1.2 of \cite{FKS} give $\Psi_\alpha(c)$ as an almost sure upper bound on the limiting upper empirical entropy rate, with equality under differentiability on $(0,T)$. The authors conjecture equality also in the strict gap between the two derivatives.
+
+\begin{theorem}\label{thm:corner}
+For every $0<t_0<1$ there exist a lamplighter group with finite lamps over $\Z$, a finitely supported law generating it as a semigroup and an integer $b\ge2$ such that
+\[
+                       \Lambda'_-(t_0)<\log b<\Lambda'_+(t_0).
+\]
+The function $\alpha\mapsto h_\alpha$ has different one-sided derivatives at $1-t_0$. In each sampling scheme almost surely, simultaneously for all $0\le\alpha<1-t_0$, the limit
+\[
+                   \lim_{n\to\infty}\frac{H_\alpha(\widehat p_n)}n
+\]
+exists. This holds for every offspring law of mean $b$ in the tree case. The two limits are equal and strictly less than $\Psi_\alpha(\log b)$. At any fixed such $\alpha$ the difference can be made arbitrarily large.
+\end{theorem}
+
+We use the group $(C_m\times C_M)\wr\Z$ with $C_j=\Z/j\Z$. Index the lamps by the edges $[i,i+1]$ of the line. The group operation adds the configuration of the second factor translated by the cursor of the first, and adds the two cursor positions. The cursor steps right with probability $p\in(0,1)$ and left otherwise. On every crossing it adds an independent uniform element of $C_m$ to the first lamp on the edge. On a right crossing it also adds an independent uniform element of $C_M$ to the second lamp there. The law is finitely supported. Both pure shifts are available, and going right and back realizes an arbitrary lamp at one edge. Translation gives all lamps.
+
+The main term of the sum in~\eqref{eq:pressure} comes from crossing a long interval in one of two directions. A right crossing makes both lamps uniform throughout the interval. A left crossing may keep many second lamps at zero. We prove that each direction gives its own convex function of $t$. At the prescribed $t_0$ the two functions agree and their slopes are separated. For the empirical rate we take the minimum in~\eqref{eq:prediction} for each direction first and then take the larger of the two results. This order of the operations gives a strict loss.
+
+Section~\ref{sec:intervals} separates the directions and Section~\ref{sec:sampling} proves the sampling estimates. In Section~\ref{sec:corners} we choose the law, compute the limit and evaluate the loss. The final section treats further corners and the information carried by the two directions.

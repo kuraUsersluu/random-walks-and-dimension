@@ -1,0 +1,137 @@
+\section{Fourier estimates on the boundary of the strip}\label{sec:boundary}
+
+The change $x\mapsto\frac{1}{x}$ replaces $s,\lambda$ by $1-s,1-\lambda$, preserving the norm, $|B(s)|$ and $V(s)$. Throughout this section $0<s\le\frac{1}{2}$. We use
+\[
+ W=\sum_{\lambda\in\Lambda}\sin(\pi\lambda),\qquad L=1+V(s).
+\]
+All comparisons below have absolute constants. The elementary inequalities for the cosine on a bounded interval give
+\begin{equation}\label{eq:comparisons}
+ V(s)\asymp\sum_{\lambda\in\Lambda}
+       \frac{s^3\sin(\pi\lambda)}{(s^2+\lambda^2)^2},
+ \qquad c s^3 W\le V(s)\le C W/s .
+\end{equation}
+Indeed for $\lambda\le\frac{1}{2}$ use $1-ab=(1-a)+a(1-b)$ with $a=\cos\pi s$, $b=\cos\pi\lambda$, separating $a\le\frac{1}{2}$ if necessary. For $\lambda\ge\frac{1}{2}$ the denominator before squaring is between one and two.
+
+We shall integrate on the lines $z=b+it$ with $b=0,1$. On the closed strip $B$ is analytic and $|B|\le1$, with equality on both lines. For each factor the squared modulus of the denominator minus that of the numerator is $\sin(\pi\operatorname{Re}z)\sin(\pi\lambda)$. The analytic multiplier
+\begin{equation}\label{eq:chi}
+ \chi_s(z)=e^{z^2}\frac{(z/s)^2}{(1+z/s)^6}
+                      \frac{(1-z)^2}{(2-z)^2}
+\end{equation}
+has $\chi_s(s)\asymp1$. It vanishes to order two at both boundary points on the real axis. These zeros allow uniform estimates even when some exponents approach the edges of the strip.
+
+\begin{lemma}\label{lem:boundary}
+For $b=0,1$ take either of the functions
+\begin{equation}\label{eq:kernels}
+ K_b(t)=\chi_s(z)B(z)
+ \quad\text{or}\quad
+ K_b(t)=\frac{s\chi_s(z)}{(z-s)B(z)},\qquad z=b+it.
+\end{equation}
+With $\widehat K_b(y)=(2\pi)^{-1}\int_{\R}K_b(t)e^{-ity}\dd t$ one has
+\begin{equation}\label{eq:fourier}
+ \|\widehat K_b\|_{L^p(\R)}
+ \le C s^{1-1/p} L^{1/p-1/2}\qquad(1\le p\le\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $B(b+it)=e^{i\theta_b(t)}$ with a smooth choice of argument on each line. Thus $K_b=A_b e^{\pm i\theta_b}$, with $A_b$ given by $\chi_s$ or $\frac{s\chi_s}{z-s}$. We prove
+\[
+ \|\widehat K_b\|_\infty\le Cs/\sqrt L,\qquad
+ \|\widehat K_b\|_1\le C\sqrt L .
+\]
+Interpolation by $\int |f|^p\le\|f\|_\infty^{p-1}\|f\|_1$ suffices for the other indices.
+
+\smallskip
+\noindent\emph{Amplitude and phase.}
+On $[u,2u]$, $0<u\le1$, the supremum of $|A_b|$ plus the integral of $|A_b'|$ is bounded by
+\begin{equation}\label{eq:amplitude}
+ \begin{cases}
+ C\min\{(u/s)^2,(s/u)^4\},& b=0,\\
+ Cs^4 u^2,& b=1.
+ \end{cases}
+\end{equation}
+This follows by taking absolute values in \eqref{eq:chi}. On this interval differentiation of each factor costs at most $\frac{C}{u}$ times its modulus, including for $\frac{s}{z-s}$. On $[j,j+1]$, $j\ge1$ integral, both bounds may be replaced by $Cs^4 e^{-\frac{j^2}{2}}$. The same estimates hold on reflected intervals.
+
+Logarithmic differentiation of \eqref{eq:BV} gives
+\[
+ \theta_b'(t)=(-1)^{b+1}\pi\sum_{\lambda\in\Lambda}
+    \frac{\sin(\pi\lambda)}{\cosh(\pi t)-(-1)^b\cos(\pi\lambda)}.
+\]
+In the second derivative all terms have the same sign for $t>0$. For $0<t\le2$,
+\begin{equation}\label{eq:curvature}
+ |\theta_0''(t)|\asymp
+   \sum_{\lambda\in\Lambda}\frac{t\sin(\pi\lambda)}{(t^2+\lambda^2)^2},
+ \qquad |\theta_1''(t)|\ge cWt .
+\end{equation}
+In particular $s^2|\theta_0''(s)|\asymp V(s)$. For $t\ge1$ both second derivatives have magnitude at least $cW e^{-\pi t}$.
+
+\smallskip
+\noindent\emph{The supremum norm.}
+If $V(s)\le1$, integration of \eqref{eq:amplitude} and the Gaussian tail bounds suffices. Suppose $V(s)>1$. On any interval where a real phase has $|\theta''|\ge d>0$, the integral of $A(t)e^{i(\pm\theta(t)-yt)}$ has modulus at most
+\[
+ C d^{-1/2}\left(\sup |A|+\int |A'|\right).
+\]
+Indeed the part where the first derivative of the full phase has modulus at most $\sqrt d$ has length at most $\frac{2}{\sqrt d}$. On each remaining interval integrate by parts once, using monotonicity of the reciprocal derivative. This proves the stated form of the second derivative estimate uniformly in $y$.
+
+Divide $(0,1]$ into dyadic intervals $[u,2u]$. For $b=0$ equations \eqref{eq:comparisons} and \eqref{eq:curvature} give the lower bounds
+\[
+ |\theta_0''(t)|\ge
+ \begin{cases}
+ cV(s)u/s^3,&u\le s,\\
+ cV(s)s/u^3,&u\ge s .
+ \end{cases}
+\]
+Multiplying their inverse square roots by \eqref{eq:amplitude} bounds the integral on each interval by
+\[
+ \frac{Cs}{\sqrt{V(s)}}
+ \begin{cases}
+ (u/s)^{3/2},&u\le s,\\
+ (s/u)^{5/2},&u\ge s.
+ \end{cases}
+\]
+The two geometric sums are uniformly bounded. For $b=1$ the bound per interval is $\frac{Cs^4 u^{\frac{3}{2}}}{\sqrt W}$. On either line the integrals over $[j,j+1]$, $j\ge1$, sum in absolute value to at most
+\[
+ \frac{Cs^4}{\sqrt W}\sum_{j\ge1}e^{-j^2/2+\pi(j+1)/2}.
+\]
+Since $V(s)\le \frac{C W}{s}$, these estimates and their reflections give the claimed supremum bound.
+
+\smallskip
+\noindent\emph{The integral norm.}
+A translation of the Fourier transform does not change its integral norm. On the line $b=0$ we remove the linear phase $\pm t\theta_0'(s)$. This avoids paying for a large almost constant first derivative. For $t\ne0$ we have
+\begin{equation}\label{eq:difference}
+ |\theta_0'(t)-\theta_0'(s)|
+ \le \frac{C V(s)}s
+       \max\{(s/t)^2,(t/s)^2\}.
+\end{equation}
+For $|t|\le1$, the difference in each summand is bounded by
+\[
+ C\sin(\pi\lambda)
+ \frac{|t^2-s^2|}{(t^2+\lambda^2)(s^2+\lambda^2)}
+ \le C\frac{s^2\sin(\pi\lambda)}{(s^2+\lambda^2)^2}
+          \max\{(s/t)^2,(t/s)^2\}.
+\]
+For $|t|\ge1$ use $|\theta_0'(t)|\le|\theta_0'(s)|\le \frac{CV(s)}{s^3}$.
+
+Denote the function after removal of the linear phase by $\widetilde K_0$. The bounds on $A_0$ give $\|A_0\|_2\le C\sqrt s$ and $\|A_0'\|_2\le \frac{C}{\sqrt s}$ by integration on $|t|\le s$ and its complement. For the phase term, multiplication of \eqref{eq:difference} by $|A_0|$ gives at most
+$C V(s)s^{-1}\min\{1,(\frac{s}{t})^2\}$.
+Consequently
+\[
+ \|\widetilde K_0\|_2\le C\sqrt s,\qquad
+ \|\widetilde K_0'\|_2\le CL/\sqrt s .
+\]
+On the line $b=1$, $|\theta_1'(t)|\le \frac{CW}{t^2}$ for $t\ne0$. The zero of $A_1$ at zero gives
+\[
+ \|K_1\|_2\le Cs^4,\qquad \|K_1'\|_2\le Cs^4(1+W).
+\]
+These satisfy the preceding two bounds as well since $s^3W\le C V(s)$.
+
+For either resulting function $K$, Plancherel and Cauchy--Schwarz give
+\[
+ \|\widehat K\|_1^2
+ \le \int_\R\frac{\dd y}{1+(sy/L)^2}
+       \int_\R(1+(sy/L)^2)|\widehat K(y)|^2\dd y
+ \le C\frac Ls\left(s+\frac{s^2}{L^2}\frac{L^2}{s}\right)
+ \le CL.
+\]
+This proves \eqref{eq:fourier}.
+\end{proof}

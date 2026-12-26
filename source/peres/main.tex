@@ -1,0 +1,27 @@
+\input{../common.tex}
+\title[Endpoint concentration and tail information]{Endpoint concentration and tail information for random walks on groups}
+\subjclass[2020]{Primary 60B15. Secondary 60J10, 60J50, 94A17}
+\keywords{Liouville property, asymptotic entropy, return probability, mutual information, tail sigma-field}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+Let $a_n$ be the negative logarithm of the largest atom of a random walk on a countable group. We bound the information retained by its endpoint about the first increment by a sum over the preceding dyadic scales. In particular, if the tail is nontrivial then $\sum_j\exp(-\frac{C a_{2^j}^2}{2^j})<\infty$ for some $C<\infty$. This strengthens the critical concentration criterion of Zhao and requires no symmetry, moment or entropy assumption. If $a_n=O(\sqrt n)$, the information about each fixed finite observation of the first step is $O(\frac{1}{\log\log n})$. For finitely supported laws this gives an entropy bound of order $\frac{n}{\log\log n}$. The proof compares the posterior likelihoods from a block and its two halves.
+\end{abstract}
+\maketitle
+\input{results}
+\input{posterior}
+\input{blocks}
+\input{tail}
+\input{entropy}
+\input{scope}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{G}
+A.~Gournay, \href{https://arxiv.org/abs/1403.1195v5}{\emph{The Liouville property and Hilbertian compression}}. arXiv:1403.1195v5 (2015).
+\bibitem{PZ}
+Y.~Peres and T.~Zheng, \href{https://arxiv.org/abs/1609.05174v2}{\emph{On groups, slow heat kernel decay yields Liouville property and sharp entropy bounds}}. arXiv:1609.05174v2 (2017).
+\bibitem{Z}
+G.~Zhao, \href{https://doi.org/10.5281/zenodo.25166324}{\emph{The critical return probability criterion for the Liouville property}}. Zenodo, version~1, 13 December 2026.
+\companionrefs
+\end{thebibliography}
+\end{document}

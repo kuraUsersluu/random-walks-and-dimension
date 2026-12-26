@@ -1,0 +1,64 @@
+\section{The spectral density for an exact return law}\label{sec:local}
+
+We now assume~\eqref{eq:exact}. Equality of all moments on $[0,1]$ determines the distribution of $Q$ under Lebesgue measure. By monotonicity and continuity it is the decreasing quantile of $e^{-C^{\frac{1}{\alpha}} S_\alpha}$, where $\EE e^{-tS_\alpha}=e^{-t^\alpha}$. Thus $b_s=Cs^\alpha$ for all $s>0$. Write
+\[
+         B=b_s,\qquad y_*=(1-\alpha)B,\qquad
+         \sigma^2=\alpha y_*,\qquad w=\sqrt B\log B .
+\]
+These four quantities refer to the time $s$ under consideration. We let $s$ increase to infinity with $\alpha,C$ fixed.
+
+\begin{lemma}\label{lem:normal}
+For every fixed $r>0$ we have
+\begin{equation}\label{eq:normal}
+             h_r(L_s)=\log\sigma+\tfrac12\log(2\pi)
+                           +\frac{\log r}{2(r-1)}+o(1),
+\end{equation}
+using $\frac{1}{2}$ for the last constant at $r=1$. Uniformly for $|y-y_*|\le2w$,
+\begin{equation}\label{eq:derivatives}
+   \ell(y):=\log f_s(y)
+       =-\log(\sqrt{2\pi}\sigma)-\frac{(y-y_*)^2}{2\sigma^2}+o(1),
+   \qquad |\ell'|\lesssim\frac{\log B}{\sqrt B},\qquad
+          |\ell''|\lesssim B^{-1}.
+\end{equation}
+For all fixed $r>0$ and $k,M>0$,
+\begin{equation}\label{eq:outside}
+        \int_{|y-y_*|>w/2}(1+y)^k f_s(y)^r\dd y=O(B^{-M}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the integral representation~\paperref{stable}{eq:kanter}, which is Kanter's formula as stated by Simon \cite[p.~3, eq.~(2)]{Simon}. In the notation of that representation let $K=\frac{k(\theta)}{k_0}$, with $\theta$ uniform on $(0,\pi)$. Write $z=-\log Q(e^{-y})$, and put
+\[
+             t=(1-\alpha)\alpha^{\alpha/(1-\alpha)}
+                         (C^{1/\alpha}/z)^{\alpha/(1-\alpha)} .
+\]
+The parameter $t$ increases with $y$ and satisfies
+\begin{equation}\label{eq:exactchange}
+       e^{-y}=\EE e^{-tK},\qquad
+       s z=\alpha B(t/y_*)^{-(1-\alpha)/\alpha}.
+\end{equation}
+The explicit sines in $k$ give $K=1+\frac{\alpha\theta^2}{2}+O(\theta^4)$ at zero, with $K$ bounded away from one outside every neighborhood of zero. Consequently, as $t\to\infty$,
+\begin{equation}\label{eq:t}
+      y=t+\tfrac12\log(2\pi\alpha t)+O(1/t),\qquad
+      \frac{\dd y}{\dd t}=1+O(1/t),\qquad
+      \frac{\dd^2 y}{\dd t^2}=O(1/t^2).
+\end{equation}
+Indeed near zero take $v=\sqrt{K-1}$, so $\frac{\dd\theta}{\dd v}=\sqrt{\frac{2}{\alpha}}+O(v^2)$ by the smooth even expansion. The Gaussian integral gives $\EE e^{-tK}=e^{-t}(2\pi\alpha t)^{-\frac{1}{2}}(1+O(\frac{1}{t}))$. Inserting $(K-1)^j$ costs $O(t^{-j})$ relative to this integral, for $j=1,2$. The other part is exponentially smaller. The derivatives are the mean and negative variance of $K$ under the exponential weight, proving~\eqref{eq:t}.
+
+Consider the function
+\[
+               \Phi(t)=t+\alpha B(t/y_*)^{-(1-\alpha)/\alpha}.
+\]
+It has minimum $B$ at $y_*$, with second derivative $\frac{1}{\sigma^2}$ there. On $[\frac{y_*}{2},2y_*]$ the third derivative is $O(B^{-2})$ and $\Phi(t)-B$ is comparable to $\frac{(t-y_*)^2}{B}$. Below this interval the excess is at least a fixed multiple of $B$, and above it the excess increases at least linearly from a fixed multiple of $B$. By~\eqref{eq:exactchange},
+\[
+                        \ell(y)=B-\Phi(t)-(y-t).
+\]
+For $|y-y_*|\le2w$ we have $|t-y|=O(\log B)$ by~\eqref{eq:t}. Taylor's formula gives the claimed value of $\ell$ with error $O(\frac{(\log B)^3}{\sqrt B})$, and the derivative estimates follow by the chain rule.
+
+For $t\ge1$ the derivative $\frac{\dd y}{\dd t}$ is bounded. Since $y\ge t$, the bounds on $\Phi-B$ give~\eqref{eq:outside} there by Gaussian and exponential integration. On $t<1$ the $y$ interval is bounded and $\frac{sz}{B}\to\infty$ uniformly. This proves~\eqref{eq:outside} on the entire half-line. Thus integration on $|y-y_*|\le \frac{w}{2}$ using~\eqref{eq:derivatives} gives
+\[
+                 \int_0^\infty f_s^r
+                     \sim (\sqrt{2\pi}\sigma)^{1-r}/\sqrt r .
+\]
+For Shannon entropy the same Gaussian integration gives $\frac{\EE(L_s-y_*)^2}{\sigma^2}\to1$. The discarded entropy is negligible by $-f_s\log f_s\lesssim \sqrt{f_s}$ and~\eqref{eq:outside}. These facts give~\eqref{eq:normal}.
+\end{proof}

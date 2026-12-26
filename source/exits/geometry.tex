@@ -1,0 +1,70 @@
+\section{A family with uniform volume growth}\label{sec:geometry}
+
+Choose
+\[
+    0<\eta<\min\left\{\frac1{d+1},\frac{d-2}{d-1}\right\}.
+\]
+For integer $m\ge m_0$ put
+\[
+    h_m=\lfloor\eta m\rfloor,\quad q_m=m-h_m,\quad
+    K_m=2^{h_m},\quad L_m=2^{q_m}.
+\]
+We take $m_0$ sufficiently large, depending only on $d$, so that $h_{m_0}\ge1$. Both indices are nondecreasing, and at a step exactly one increases by one. A \emph{slab} at level $m$ consists of $K_m$ consecutive copies of $Q_{q_m}$ for each $v\in W_{h_m}$. We call this sequence of blocks the row $v$. A block is indexed by $(s,v)$ with $0\le s<K_m$. A vertex in the block has coordinates
+\[
+    (x,u,v),\qquad x=2^m+sL_m+a,\quad (a,u)\in Q_{q_m}.
+\]
+Thus $2^m\le x<2^{m+1}$. We specify a list of allowed connections between blocks. Every listed connection must be present in one of the forms below.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+    \item Within a row, join consecutive blocks from the right face of one to the left face of the next.
+    \item If $s>0$ and $s=2^{i-1}(2t+1)$, join the left faces of blocks $(s,v)$ and $(s,v')$ when $v,v'$ differ only in letter $i$.
+    \item Between slabs $m$ and $m+1$, join the right end of row $v$ to the left end of row $v'$ if $v'$ extends $v$, allowing equality.
+\end{enumerate}
+
+A \emph{full connection} puts in all edges between the indicated faces for which the longer fine word $u$ extends the shorter one. For equal lengths the words must agree. A \emph{path connection} uses just the all-zero fine word on each face and joins these two vertices by a fresh $J_l$ of dyadic length $1\le l\le L_m$. In (c) use the smaller slab index $m$ for this bound. We call $l=L_m$ the long connection. No interior vertex of a path connection is used in another connection.
+
+Finally add $o$ adjacent to the all-zero fine vertex on each of the two initial left faces with row labels $(0,\ldots,0)$ and $(1,0,\ldots,0)$. For a word of length $h_m$ we denote these two labels by $0_m$ and $1_m$.
+
+\begin{lemma}\label{lem:regular}
+    All choices of the listed connections give one-ended, simple, bounded degree graphs satisfying \eqref{eq:vol}. All vertices belonging to slabs up to level $m$, including their outgoing path connections, have distance at most $C2^m$ from $o$. A vertex in a block of slab $m$ has distance at least $2^m-2^{m_0}$ from $o$.
+\end{lemma}
+
+\begin{proof}
+    The degree bound follows from the bound on the alphabet sizes. All blocks in a slab communicate since one can change every coarse letter in a sweep through the block columns. Each slab and all its outgoing connections are finite, and every tail of slabs is connected. This proves the assertion about ends. A sweep uses at most $C K_m$ block visits, each costing at most $C L_m$, even if every connection is long. This gives the upper distance bound by a geometric sum. For the lower bound, the longitudinal coordinate $x$ changes by at most one on any edge between block vertices. It extends to a $1$-Lipschitz function on the paths and their pendants, with $x(o)=2^{m_0}$. The lower bound follows.
+
+    First take the center $z$ in a block of slab $m$. For $1\le r\le L_m$, the lower volume bound follows within that block. At scale $s=2^i L_m$, $0\le i\le h_m$, consider $2^i$ aligned consecutive block columns containing $z$, and fix all coarse letters above $i$. The resulting blocks contain
+    \[
+        2^i M_i L_m M_{q_m}\asymp s^d
+    \]
+    vertices. The sweep argument within these columns bounds their diameter in the graph by $Cs$. This gives the lower bound up to radius $C'2^m$ for any fixed $C'$. For larger radii one can first reach the root and then fit a whole slab of scale comparable to $r$ in the ball, by the distance bound. The same reasoning applies at the root, adjusting the constant at the finitely many initial scales.
+
+    For the upper bound, if $r\ge2^{m-2}$, all reached slabs have $2^{m'}\le C r$ by the coordinate bound. There are $K_{m'}M_{h_{m'}}\asymp K_{m'}^d$ blocks in a slab, each with a bounded number of incident connections. The total size including outgoing paths is at most $C K_{m'}^d L_{m'}^d=C2^{dm'}$. This proves the bound by summation and also treats the root.
+
+    Suppose $r<2^{m-2}$. All block vertices reached by paths of length less than $r$ lie in at most two adjacent slabs by the coordinate bound. Their block lengths are comparable to $L=L_m$. To count the blocks meeting the ball, replace every path connection by the corresponding full connection. Distances between block vertices can only decrease. In each of the two slabs the accessible column indices belong to intervals of length at most $C(1+\frac{r}{L})$. Choose $i\ge1$ with $2^i\asymp 1+\frac{r}{L}$ strictly larger than these lengths. In each interval only one column at most can allow a change of a coarse letter above $i$. Crossing the interface between slabs preserves all common coarse letters and may add or remove just the last one. At the initial slab a path via $o$ can in addition change the first coarse letter and preserves all fine letters. Consequently there are at most $C M_i$ choices for the coarse word, even if the path crosses the interface repeatedly. There are at most $C(1+\frac{r}{L})^d$ accessible blocks.
+
+    If $r\ge L$, count whole blocks and their incident connections to get $Cr^d$. If $r<L$, only boundedly many blocks and connections are reached. For a fixed block, the fine coordinates $a$ occur in an interval of length at most $2r$. Choose $j$ with $2r<2^j\le4r$. At most one position in each reached block can change a fine letter above $j$. The full connections preserve all common fine letters, and only one additional last letter can vary across the slab interface. Thus at most $C M_j$ fine words occur, giving at most $Cr^d$ vertices in total. The parts of incident paths reached from their endpoints have the same bound by Lemma~\ref{lem:wire}.
+
+    If $z$ is inside a path connection, apply Lemma~\ref{lem:wire} there, and bound the rest by balls of radius $r$ about its two endpoints. For the lower bound beyond a sufficiently large constant times the length of the connection, a ball of radius $\frac{r}{2}$ about an endpoint is contained in the given ball. This proves \eqref{eq:vol}.
+\end{proof}
+
+\subsection{The costs of connections}
+
+We will repeatedly use two estimates. Define
+\[
+    \epsilon=1-(d+1)\eta>0,\qquad \delta=d-2-(d-1)\eta>0.
+\]
+The sum of the conductances of all long connections within and leaving slab $m$, counting a path by its end-to-end conductance, is at most
+\begin{equation}\label{eq:weak}
+    C K_m^d/L_m\le C 2^{-\epsilon m}.
+\end{equation}
+The second estimate concerns full connections. Send a uniform unit flow along a row, using all fine words in parallel. To cross to a prescribed child row, preserve the uniform distribution, dividing equally among extensions if $q_m$ increases. The total cost along that row and through this last connection is at most
+\begin{equation}\label{eq:strong}
+    C K_m L_m/M_{q_m}\le C 2^{-\delta m}.
+\end{equation}
+
+\begin{lemma}\label{lem:resistance}
+    A finite sequence of rows, one in each of several consecutive slabs, joined longitudinally by full connections throughout, has resistance diameter bounded by a constant independent of its length. The same holds if the sequence ends in the part of a slab with the last coarse letter fixed, all connections inside that part being full, and the incoming row having a full connection to one of its left faces.
+\end{lemma}
+\begin{proof}
+    Send a point mass to a uniform face by Lemma~\ref{lem:block}. Between uniform faces use \eqref{eq:strong} and sum over the intervening slabs. In the last slab the first $h_m-1$ coarse letters can be set during a sweep of the first half. Between any two blocks of that part there is a simple path of at most $C K_m$ blocks within the part. Across a full lateral connection a uniform mass can be moved at energy cost $\frac{1}{M_{q_m}}$. Moving across any visited block costs at most $\frac{L_m}{M_{q_m}}$. Thus the cost of this last transport is bounded by the same estimate \eqref{eq:strong}. Join to the final vertex by Lemma~\ref{lem:block}. The square root of energy satisfies the triangle inequality, and the bound follows by the unit flow principle.
+\end{proof}

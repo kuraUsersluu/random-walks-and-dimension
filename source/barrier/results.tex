@@ -1,0 +1,97 @@
+\section{Return to the starting point}\label{sec:results}
+
+Let $P$ be a symmetric irreducible Markov kernel on a countably infinite set. Assume that a transitive group of permutations preserves $P$. Start the walk at $o$, let $\PP_n$ be its law conditional on $X_n=o$, and put
+\[
+ p_n=P^n(o,o),\qquad \rho=\|P\|_{2\to2},\qquad
+ a_n=p_{2n}\rho^{-2n},\qquad d_n=\log\frac{a_n}{a_{n+1}}.
+\]
+We use counting measure. The sequence $d_n$ is nonnegative and decreases to zero, by the spectral theorem. All even times are admissible. Statements about other lengths $n$ are restricted to $p_n>0$.
+
+\begin{theorem}\label{thm:main}
+Suppose the walk is transient. Assume at least one of the following conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\rho<1$.
+\item Each row of $P$ has finite support.
+\item For some $w>0$, the graph with edges $xy$ for $x\ne y$ and $P(x,y)\ge w$ has a component of superpolynomial volume growth.
+\end{enumerate} There exists $C<\infty$ such that for $n\ge1$,
+\begin{equation}\label{eq:main}
+ \frac{p_{2n}}{\rho^{2n}}
+ \le \PP_{4n}(X_{2n}=o)
+ =\frac{p_{2n}^2}{p_{4n}}
+ \le a_n\exp(n d_n)
+ \le C n^{-3/2}.
+\end{equation}
+The exponent $\frac{3}{2}$ is sharp both at $\rho=1$ and at $\rho<1$.
+\end{theorem}
+
+The two inequalities to the left of the power bound follow from $a_{2n}\le a_n$ and $a_{2n}\ge a_n\exp(-n d_n)$. The last bound controls the probability of a return even after conditioning on a second return at twice the time. A bound on $\frac{p_n}{\rho^n}$ alone leaves the denominator $\frac{p_{4n}}{\rho^{4n}}$ uncontrolled.
+
+\begin{corollary}\label{cor:middle}
+Under the assumptions of Theorem~\ref{thm:main},
+\begin{align}
+ p_n &\le C\rho^n n^{-3/2},\label{eq:power}\\
+ \EE_n\#\{i:m\le i\le n-m,\ X_i=o\}&\le C m^{-1/2}\qquad (1\le m\le n/2),\label{eq:middle}\\
+ \frac{\PP_o(T_o=n)}{p_n}
+    &\longrightarrow \left(\sum_{j\ge0}p_j\rho^{-j}\right)^{-2},
+   \qquad T_o=\inf\{j\ge1:X_j=o\}.\label{eq:first}
+\end{align}
+\end{corollary}
+\begin{proof}
+Cauchy--Schwarz between consecutive even times gives \eqref{eq:power} from \eqref{eq:main}. For $i\le \frac{k}{2}$, log-convexity gives
+\[
+  \PP_{2k}(X_{2i}=o)=a_i\frac{a_{k-i}}{a_k}
+       \le\frac{a_i^2}{a_{2i}}\le C i^{-3/2}\qquad(i\ge1).
+\]
+In period one, the normalized odd returns $\frac{p_{2k+1}}{\rho^{2k+1}}$ are asymptotic to $a_k$ by \paperref{transitive}{eq:odd}. Hence the same upper bound with a changed constant holds at time $2i$ or $2i+1$ up to half the length on bridges of either parity. In period two only even times occur. Sum from both ends and use \paperref{transitive}{thm:criterion} for \eqref{eq:first}.
+\end{proof}
+
+For simple random walk on locally finite vertex-transitive graphs, \eqref{eq:power} and \eqref{eq:first} prove Conjectures~1.1 and~1.4 of Tang \cite[pp.~1--3]{Tang}. The estimate \eqref{eq:middle} bounds the probability of any visit in the indicated interval. Combined with the description of endpoint returns in \paperref{transitive}{thm:range}, it gives Tang's Conjecture~6.11 on the two lists of visits at the ends of the bridge. The same theorem gives convergence in probability of the range divided by $n$, as in \paperref{harmonic}{thm:main}.
+
+For the unconditional bound \eqref{eq:power} a stationary chain on a finite set suffices, as shown in \paperref{power}{thm:power}. We need an estimate at a parameter determined by the observed ratios $\frac{a_n}{a_{n+1}}$, which may exceed one by much more than $\frac{1}{n}$. We work with a fixed number of steps and control the change in the two endpoint weights when a segment of path is moved along that interval.
+
+\subsection{The kernel estimate}
+
+Let $Q$ be a symmetric positive semidefinite kernel of norm one on counting $\ell^2$ with nonnegative entries and a transitive group of symmetries. For the rest of the proof set
+\[
+        a_i=Q^i(o,o),\qquad d_i=\log(a_i/a_{i+1}),\qquad
+        c_i=a_i\exp(i d_i).
+\]
+These definitions agree with the preceding ones on taking $Q=\frac{P^2}{\rho^2}$ on the component of $o$. Every nonzero spectral projection of $Q$ has constant positive diagonal, so $a_i^{\frac{1}{i}}\to1$. The moment representation on $[0,1]$ gives $d_i\downarrow0$ and $c_i$ nonincreasing.
+
+When $Q$ is stochastic, fix $w>0$ and join distinct vertices $x,y$ if $Q(x,y)\ge w$. The resulting graph has finite degree and isomorphic components. Denote the distance within a component by $\dist$, taking distance infinity between components, and the cardinality of a closed ball of radius $R$ by $V(R)$. Superpolynomial growth means that $\frac{V(R)}{R^D}\to\infty$ for every $D>0$.
+
+We will also use a distance that takes account of all positive entries of $Q$. Give a step from $x$ to $y\ne x$ length $Q(x,y)^{-\frac{1}{2}}$ if $Q(x,y)>0$ and use the shortest path distance for these lengths. Write $W(R)$ for the cardinality of a closed ball. This choice of length is the factor in the bound on a single difference obtained from a weighted sum of squares. We have $W(R)\ge V(\sqrt w\,R)$, and $W(R)$ is finite since a path of length at most $R$ uses at most $R$ steps with probabilities at least $R^{-2}$.
+
+\begin{theorem}\label{thm:kernel}
+The following estimates hold for $n\ge1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:large} If $1<\sum_y Q(o,y)<\infty$, then $c_n\le C n^{-\frac{3}{2}}$.
+\item\label{it:sharp} Suppose $Q$ is stochastic and for some $w>0$ a component of this graph has superpolynomial growth. For each $0<\delta<1$ there are $\xi>0$ and $C<\infty$ such that
+\begin{equation}\label{eq:volume}
+     c_n\le \frac{C}{n^{3/2}}\,
+                  W\left(\frac{\xi}{\sqrt{d_n+1/n}}\right)^{-\delta}.
+\end{equation}
+In particular for every $N\ge0$,
+\begin{equation}\label{eq:improved}
+                   c_n\le C_N n^{-3/2}(d_n+1/n)^N .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The hypothesis concerns only the transitions above a fixed threshold. The smaller entries may have total mass arbitrarily close to one and may move between different components. Their contribution to $W$ can improve the bound. No moment condition on their lengths is imposed. The radius constant in \eqref{eq:volume} may depend on $Q,w,\delta$. The last assertion follows by bounding $W(R)$ below by a multiple of $R^{\frac{2N}{\delta}}$ for $R\ge1$. For a prescribed $\delta$, the same proof of \eqref{eq:volume} needs only a sufficiently high polynomial lower bound on $V$, as detailed in Corollary~\ref{cor:high}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:kernel}]
+The support of $P^2$ has one or two components according to the period. Each component is infinite and transitive, and their norms agree, so $Q=\frac{P^2}{\rho^2}$ restricted to one component has norm one. For $\rho<1$ its row sum is $\rho^{-2}$ and part~\textup{(i)} applies.
+
+Suppose $\rho=1$. In case \textup{(c)} let $V_P(R)$ be the volume for the threshold $w$ on $P$, and take threshold $w^2$ on $Q$. Each shortest retained path of length at most $2R$ has an even initial segment missing at most the last edge. Each pair of steps in this segment is a transition of $Q$ of weight at least $w^2$. A vertex has at most $\frac{1}{w}$ retained neighbors, so at integral radii
+\[
+                       V_P(2R)\le(1+1/w)V(R).
+\]
+Part~\textup{(ii)} applies. In case \textup{(b)} take the threshold to be the least positive entry of $Q$, which exists by finite row support and transitivity. By \paperref{amenable}{sec:growth}, either the volume growth is superpolynomial or $a_n\asymp n^{-\frac{D}{2}}$ for a positive integer $D$. In the former case use part~\textup{(ii)} with $N=0$. In the latter, transience implies $D\ge3$, and
+\[
+           \tfrac n2 d_n\le\log(a_{\lfloor n/2\rfloor}/a_n)=O(1).
+\]
+Thus $c_n\le C a_n$. Sharpness follows from the examples in Section~\ref{sec:scope}.
+\end{proof}
+
+Sections~\ref{sec:reduction}--\ref{sec:applications} prove part~\textup{(i)} and a preliminary bound for part~\textup{(ii)}. The proof of \eqref{eq:volume} in Sections~\ref{sec:extended}--\ref{sec:packing} starts with the same path estimates. It uses a drop over several steps and counts visits to a set of possible endpoints. All constants may depend on the kernel and the fixed parameters in the conclusion under consideration. The letters $c,C$ denote positive constants whose values may change. We write $\lesssim$ for an upper bound up to such a constant and $\asymp$ for two such bounds.

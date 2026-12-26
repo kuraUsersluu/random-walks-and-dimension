@@ -1,0 +1,70 @@
+\section{Exact mean exit times below the volume exponent}\label{sec:strict}
+
+Suppose $2\le w<d$. We prescribe the drift of $r^w$ at every vertex. We use two different allocations of the current that gives this drift. One spreads the current evenly among all descendants and the other concentrates it on pairs of paths.
+
+\subsection{The graph and a common equation}
+
+Take an even integer $M\ge4$. Use a rooted tree with sphere sizes
+\[
+ N_n=M\cdot 2^{\lfloor(d-1)\log_2((C+n-1)/C)\rfloor},
+ \qquad n\ge1 .
+\]
+Choose $C=C(d)$ large enough that $\frac{N_{n+1}}{N_n}$ is one or two. The root has $M$ children and every vertex of $S_n$ has $\frac{N_{n+1}}{N_n}$ children. Order each generation cyclically, keeping the children of each parent together in the cyclic order of the parents. Join every positive sphere into a cycle in this order. Drawing the cycles concentrically and the children in the sector of their parent gives a planar graph. It has one end and maximum degree at most $\max\{M,5\}$. Distances from $o$ are still the tree levels, and
+\[
+ V(n)=1+\sum_{j=1}^{n-1}N_j\asymp_d M n^d \qquad(n\ge2)
+\]
+once we assign unit mass to every vertex.
+
+Send one unit out of the root, divided equally. At a vertex $x$ receiving $b_x$, send $b_x+1$ to its children in any strictly positive proportions. Thus the current has a source of one at every vertex. Put $a_n=n^w-(n-1)^w$ and give the edge into $x\in S_n$ conductance $\frac{b_x}{a_n}$. Since $b_x\le n-1+\frac{1}{M}$ and $a_n\ge2n-1$, the two vertical sums satisfy
+\[
+ \frac{b_x}{a_n}\le\frac{n-3/4}{2n-1}<\frac12,\qquad
+ \frac{b_x+1}{a_{n+1}}\le\frac{n+1/4}{2n+1}<\frac12 .
+\]
+The remaining conductance required at $x$ to give $m(x)=1$ is positive. Whenever we fill this amount with cycle edges, the resulting symmetric matrix satisfies
+\begin{equation}\label{eq:unit}
+ (P-I)r^w(x)=(b_x+1)-b_x=1
+\end{equation}
+away from the root, and the same equation holds at the root. The function $R^w-r^w$ therefore solves the mean exit time equation on $B_R$, with zero boundary value on $S_R$. By uniqueness,
+\begin{equation}\label{eq:all}
+ \EE_x\tau_R=R^w-r(x)^w \qquad (x\in B_R).
+\end{equation}
+
+\subsection{Equal division}
+
+First divide the current equally among all children at each vertex. The two vertical sums are constant on each level. Assign half the remaining amount to each incident cycle edge. The total current into $S_n$ is $V(n)$ by summing over the sources. Thus $C_n=\frac{V(n)}{a_n}$. Proposition~\ref{prop:inverse} gives transience, since
+\[
+ \sum_{n\ge1}\frac{1}{C_n}
+ =1+\sum_{n\ge2}\frac{a_n}{V(n)}
+ \le 1+\frac{C(d,w)}{M}\sum_{n\ge2}n^{w-1-d}<\infty .
+\]
+
+\subsection{Concentration on pairs of paths}
+
+Pair consecutive vertices of $S_1$. We maintain a partition of each cycle into consecutive pairs with equal incoming current within a pair. When each parent has one child, inherit the pairing. At a doubling into level $n$, put
+\[
+ \epsilon_n=\frac{2^{-n}}{N_{n-1}}.
+\]
+In a pair of parents $x,y$ in cyclic order, each sends $\epsilon_n$ to one child and the remainder to its other child. In their four consecutive positions arrange the incoming currents as
+\[
+ \epsilon_n,\quad b_x+1-\epsilon_n,\quad
+ b_y+1-\epsilon_n,\quad \epsilon_n .
+\]
+Pair the middle two children. Pair the last child with the first child of the next block of four, including across the end of the cyclic list. Thus every new pair has equal incoming currents, and the children of each parent remain consecutive. The ordering only chooses which child gets which current on the fixed graph.
+
+On each cycle give the edges outside the pairing a common conductance $\eta_n>0$ smaller than $\frac{2^{-n}}{N_n}$ and smaller than every remaining amount at that level. Use the edge of a pair to fill the rest at both of its endpoints. Equality of their incoming currents ensures that the two amounts agree. This proves \eqref{eq:all} for the second matrix.
+
+Remove the cycle edges outside the pairs and every edge assigned current $\epsilon_n$ at a doubling. The total removed conductance is at most
+\[
+ \sum_{n\ge1}N_n\eta_n+
+ \sum_{n:\,N_n=2N_{n-1},\,n\ge2}\frac{N_{n-1}\epsilon_n}{a_n}<\infty .
+\]
+Each vertex at a positive level now has exactly one continuing child. Partners continue to partners. Each new pair born at a doubling by the removal of both parent edges starts a separate infinite ladder.
+
+For $j\ge1$ take $u_j=1$ up to level $j$. On the surviving descendants of $S_j$ let $u_j$ decrease linearly to zero over the next $j N_j$ levels and vanish thereafter. Set it to zero everywhere else. The retained cycle edges have zero energy and there are $N_j$ retained edges carrying a nonzero difference at each step of the decrease. Since every conductance is at most one, their total energy is at most $\frac{1}{j}$. On the removed edges the energy tends to zero by dominated convergence, since $0\le u_j\le1$ and $u_j\to1$ at each vertex. Formula~\eqref{eq:dirichlet} proves recurrence on the full graph. Taking $M=4$ gives maximum degree five.
+
+\begin{corollary}\label{cor:interval}
+For $2\le w<d$ and any $0<q<1$, the graph can be chosen so that the return probabilities of symmetric walks satisfying \eqref{eq:all} on it include the interval $[q,1]$.
+\end{corollary}
+\begin{proof}
+For equal division the resistance to infinity is at most $1+O_{d,w}(\frac{1}{M})$, so take $M$ large enough to make the return probability at most $q$. Convex combinations of the two transition matrices preserve the support, unit masses and \eqref{eq:unit}. By \eqref{eq:dirichlet} the escape probability is the infimum of affine functions of the parameter over finitely supported functions equal to one at $o$. Hence it is concave and upper semicontinuous, and comparison with the chord gives continuity at the endpoints as well as in the interior.
+\end{proof}

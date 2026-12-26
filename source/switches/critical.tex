@@ -1,0 +1,56 @@
+\section{A prescribed ball modulus profile}\label{sec:profile}
+
+At the exponent $\zeta=1$, the lengths of the interpolation blocks can be adjusted to prescribe the lower bound for modulus. We do this independently of the upper tests, retaining the fixed-centre obstruction for $\beta>p$.
+
+\begin{theorem}\label{thm:critical}
+Let $p>1$, $\beta=Q-1\ge p$ and $\zeta=1$. Suppose $\Phi:[3,\infty)\to(0,1]$ is nonincreasing and
+\begin{equation}\label{eq:series}
+ \sum_{j\ge2}\frac{2^{j(Q-1)}}{\big(1+\log(1/\Phi(2^j))\big)^{p-1}}<\infty .
+\end{equation}
+There are finite graphs and one infinite graph as in Theorem~\ref{thm:main}\textup{(i)--(iv)}, with \textup{(v)} at $q=p$, such that for all $A\ge3$ and distinct $x,y$, writing $r=d(x,y)$, the edge and vertex $p$-moduli of the paths in $B(x,C_*r)$ joining $B(x,\frac{r}{A})$ to $B(y,\frac{r}{A})$ are at least
+\[
+ c_* \Phi(A) r^\zeta .
+\]
+Here $c_*>0$ and $C_*>1$ are independent of $A,x,y$ and of the graph. For $\beta>p$ the lower bound \eqref{eq:trade} on regular cutoffs is retained.
+\end{theorem}
+
+\begin{proof}
+Set $p_0=p=s$ in the construction. The energy estimate at this exponent and the harmonic replacement argument in Section~\ref{sec:failure} require only the summable majorant from Lemma~\ref{lem:small}. We choose $H,b,J$ as in its proof and adapt the lengths $T_D$ to the desired profile.
+
+We first estimate modulus in terms of a single interpolation length. The geometric constants below are independent of the lengths $T_D$. Write $\rho=\frac{r}{A}$. For any bounded range of $\rho$ the original geodesic alone has normalized modulus, after division by $r^\zeta$, at least $c r^{-s}\gtrsim A^{-s}$. We may therefore assume $\rho$ is larger than any fixed constant needed for the choice of $h$ and the selected level $v$.
+
+In a finite graph, apply Section~\ref{sec:paths} to an original path of length at most $C_4 r$ with $C_4$ fixed. Choose $n$ as in that section using $C_4r$ in place of $Ar$, and choose $h<n$ maximal with $C_5 b^h<\rho$ for a sufficiently large fixed $C_5$. This permits shrinking the endpoint balls by a fixed factor if necessary. We use these choices when $\rho\le C_6 b^N$ with $C_6$ fixed. They give
+\[
+ b^h\asymp\rho,\qquad b^n\lesssim r,\qquad n-h\le\log_b A+C_7 .
+\]
+When a lift is used, $v$ is the largest selected level at most $h$ and $d\le n+2$. Thus
+\begin{equation}\label{eq:Da}
+ D=d-v\le\log_b A+C_8
+\end{equation}
+with $C_8$ a fixed integer. If $l=v-T_D<2$, then $r=A\rho\le C A b^{T_D}$, so the original geodesic gives normalized modulus at least $c A^{-s}b^{-sT_D}$. If $l\ge2$, there are at least
+\[
+ c b^{s(l-1)}\ge c'\rho^s b^{-sT_D}
+\]
+disjoint paths. The lift of Section~\ref{sec:lift} has at most $1+\frac{C r}{b^{v-1}}$ groups and length at most $C(1+T_D)r$. The two preliminary walks within $k$-tiles in Section~\ref{sec:large}, when used, both have length $O(b^k)=O(r)$ before lifting. The estimate applies to each of them with the same $D$. When no interpolation is used, omit $T_D$ in these bounds.
+
+All these paths stay within distance $C r$ of the starting centre, even for large $T_D$. Indeed the original walk meets at most two $n$-cells and can vary at most one digit above $n$. The replacements use these cells and higher prefixes. Thus they stay in a connected union of a bounded number of $n$-tiles, each of diameter $O(b^n)$. H\"older's inequality on the disjoint paths gives in all cases the normalized lower bound
+\begin{equation}\label{eq:profilecost}
+ c A^{-s}b^{-sT_D}(1+T_D)^{1-p}
+ \ge c A^{-s}\exp(-C_9 T_D).
+\end{equation}
+
+For the infinite graph use Section~\ref{sec:infinite}, moving an endpoint into the core only if its attached graph has $\diam G_j+1<\frac{\rho}{4}$. The resulting centres are within $2r$ of one another. If both are in one part, use \eqref{eq:metrics} and the finite estimates or the core construction without interpolation. If they are in distinct remaining finite graphs with indices $i<j$, then $\rho\lesssim b^{N_i}$ while $r\gtrsim b^{2N_i}$ by the gap between their column intervals. Thus $r\lesssim A^2$, and the original geodesic gives normalized modulus at least $c A^{-2s}$.
+
+For one remaining finite graph and the core, use Section~\ref{sec:across} with $2r$ for the upper bound on the original path length and $C_5 b^h<\rho$ as above. On the finite side $\rho\lesssim b^N$, and \eqref{eq:Da} still holds after increasing $C_8$ by a fixed amount. Only the finite side can require interpolation. The small-$l$ estimate again uses the original geodesic. Otherwise the finite part of each lifted path stays in one $n$-tile. The corresponding core endpoint of the new bridge is within intrinsic distance $C b^n$ of the old one, so the path in the core has length $O(r)$ even after substituting its prescribed suffix. Thus \eqref{eq:profilecost} holds, with a single fixed enlargement $C_*$ in every case.
+
+Finally write $W(A)=1+\log(\frac{1}{\Phi(A)})$. By monotonicity and \eqref{eq:series},
+\[
+ W(A)\gtrsim A^{(Q-1)/(p-1)},\qquad
+ \sum_{D>C_8} b^{D(Q-1)} W(b^{D-C_8})^{1-p}<\infty .
+\]
+For the second assertion round $b^{D-C_8}$ down to a dyadic power, obtaining distinct dyadic indices. Choose for all sufficiently large $D$
+\[
+ T_D=\left\lfloor\frac{W(b^{D-C_8})}{2 C_9}\right\rfloor .
+\]
+The displayed series supplies the first summable drift term of \eqref{eq:driftmass}. For the second, use $T_D\gtrsim b^{\frac{D(Q-1)}{p-1}}$ and the strict inequality in \eqref{eq:choice}, which bounds it by a polynomial times a decaying geometric sequence. These lengths exceed $2B_D$ eventually. Taking the tail sufficiently far out and enlarging the finitely many earlier lengths gives the small drift norm used in Lemma~\ref{lem:small}. That lemma still gives a summable majorant, so the choice of scales \eqref{eq:scales} and all later estimates apply. Under \eqref{eq:Da} we have $C_9 T_D\le \frac{W(A)}{2}+O(1)$, where the additive constant covers the initial choices. Since $s\log A\le \frac{W(A)}{2}+O(1)$, the bound in \eqref{eq:profilecost} is at least $c\Phi(A)$. The separate polynomial bounds also dominate $c\Phi(A)$.
+\end{proof}

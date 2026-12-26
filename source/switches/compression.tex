@@ -1,0 +1,107 @@
+\section{The cost of a common modulus of continuity}\label{sec:flow}
+
+Throughout this section assume $s<Q-1$, or equivalently $\beta>p$. In this range the two upper tests differ.
+Fix $K>1$ and write $R=R_j=b^{d_*}$. Choose fixed positive integers $c_1,c_2$ so that $Cb^{-c_1}<\frac{1}{4}$ and $b^{c_2}>2K$, where $C$ is from Lemma~\ref{lem:tile}. Set
+\[
+ n_0=d_*-c_1,\qquad D=d_*+c_2,\qquad X=b^D .
+\]
+For large $j$ one has $m<n_0<D<N$. We prove a bound for each integer $1\le t\le n_0-m$. Put $q=n_0-t$. The top $t$ variable digits are $q+1,\ldots,n_0$.
+
+\begin{proposition}\label{prop:trade}
+There are constants $C_K,c_K>0$ and
+\[
+ \Lambda=\frac{3/2}{\left(1+4(3^{1/(p-1)}-1)/b\right)^{p-1}}>1
+\]
+such that for every $t$ in this range,
+\begin{equation}\label{eq:trade}
+ \frac{\capc^\omega(z_j,R,K)}{R^\zeta}
+ \ \ge\ c_K\,\Lambda^t
+ \left(1-C_K b^t\omega(Cb^k/R)\right)_+^p .
+\end{equation}
+Here $b$ is chosen sufficiently large in terms of $p,Q,\beta$.
+\end{proposition}
+
+\begin{proof}
+We use horizontal edges from column zero to $X-1$, interspersed with switches and a limited number of replacements of the entire lower string at one column. We call a replacement a jump. It has graph distance at most $Cb^k$ by Lemma~\ref{lem:tile}. Jumps will be paid for by continuity, and all actual edges by energy.
+
+\subsection*{Choices of labels}
+Take the two column-independent sets of lower strings of constant values $0,1$ from Section~\ref{sec:control}. Restrict to equal sizes at least $c b^{sk}$ and pair them bijectively. A sample consists of a pair index and one raw digit at each level $k<i\le n_0$. For $k<i\le q$ choose in $A_i^0$. For $q<i\le n_0$ choose in $A_i^0\cup A_i^1$. Freeze all higher digits at zero. Use the uniform measure on these samples. Their number $P$ satisfies
+\begin{equation}\label{eq:P}
+ P\gtrsim b^{sk}\prod_{i=k+1}^{n_0}a_i\,(3/2)^t
+ \asymp R^s (3/2)^t .
+\end{equation}
+All initial vertices, including those with adjustments described below, belong to the same $n_0$-tile as $z_j$ and are within $\frac{R}{4}$ of it. The terminal vertices lie outside $B(z_j,KR)$ by horizontal displacement.
+
+\subsection*{Compression near selected columns}
+
+For each $m<i\le n_0$ fix a map to $A_i^0\cap A_i^1$. For $i\le q$ map from $A_i^0$ with all fibres of size two. For $i>q$ map from the union with all fibres of size three. On the edge from $x$ to $x+1$ put $y=x+\frac{1}{2}$. Use the image of digit $i$ exactly when
+\begin{equation}\label{eq:compress}
+ \dist(y,\mathcal L_i)< b^i/2,\qquad
+ \mathcal L_i=\begin{cases}
+ (b^{q+1}/2)\Z,&m<i\le q,\\
+ (b^{i+1}/2)\Z,&q<i\le n_0 .
+ \end{cases}
+\end{equation}
+Else use the original digit. The first line uses one common grid, so the number of jumps will depend only on $t$.
+
+The state of a digit changes at a column of $S_i$, because the endpoints of its compression intervals differ by $\frac{b^i}{2}$ from multiples of $b^i$. At most one digit changes at a column. For a switch at $i>q$, all the digits $m<d<i$ are compressed on both incident horizontal edges. Indeed its column is a multiple of $\frac{b^i}{2}$, hence lies on every grid $\mathcal L_d$ for $d<i$. Thus either lower string can be used. At $m<i\le q$ the lower digits pass test zero and we use the string of value zero.
+
+A horizontal edge through a boundary of level $H\le q$ passes test zero with the zero-valued lower string. When $H>q$, every variable digit $m<i<H$ is compressed on that edge, since the right column is a multiple of $b^H$. Only the digit at $H$, if variable, may require a specified colour. Choose one passing colour and use that member of the lower pair. The remaining digits above $n_0$ are zero. In particular all actual steps satisfy the full test including \eqref{eq:demand}.
+
+Keep the string of value zero except on horizontal edges with $H>q$ for which value one is needed. Jump immediately before and after those edges as necessary. A switch at an endpoint of such an edge can be performed with the zero-valued string, placing the jumps between that switch and the edge. There are at most $\frac{2X}{b^{q+1}}\le C_K b^t$ jumps. Every movement between consecutive columns preserves the full recorded string because both members of the lower pair are available independently of the column.
+
+\subsection*{A moment bound}
+
+Let $J_0(y)$ and $J_1(y)$ be the numbers of compressed digits in the two ranges of \eqref{eq:compress}. At each used horizontal position the probability of any fixed horizontal edge is bounded by
+\[
+ P^{-1}2^{J_0(y)}3^{J_1(y)} .
+\]
+Indeed either member of the lower pair determines its index, and all remaining multiplicities are bounded by the fibre sizes of the compression maps. At a switch column use the preceding horizontal position for the same bound, with a factor two for the two orientations. Changing the member of a pair before the switch still identifies its index.
+
+Average first over all integer $0\le x<X$, writing $y=x+\frac{1}{2}$. For $i>q$ compression implies
+\[
+ \lfloor x/b^i\rfloor\bmod b\in\{0,b/2-1,b/2,b-1\}.
+\]
+These upper digit conditions are independent under this average and independent of $x\bmod b^{q+1}$. The latter residue determines $J_0(y)$. Its events are nested, and for $a\ge1$,
+\[
+ \Pr(J_0\ge a)\le 2 b^{-a}.
+\]
+Indeed at least $a$ compressed digits require distance less than $\frac{b^{q-a+1}}{2}$ from the common grid. A period of length $\frac{b^{q+1}}{2}$ has at most $b^{q-a+1}$ such positions when $a\le q-m$, and the event is empty otherwise. For $b>2^{\frac{1}{p-1}}$ this gives
+\begin{equation}\label{eq:moment}
+ \frac1X\sum_{x=0}^{X-1}
+ \left(2^{J_0(y)}3^{J_1(y)}\right)^{1/(p-1)}
+ \le C_p\left(1+\frac{4(3^{1/(p-1)}-1)}b\right)^t .
+\end{equation}
+
+Let $\nu_e$ be the probability that actual edge $e$ is used, ignoring the jumps. No such edge is used twice by a sample. At each horizontal position these probabilities sum to one, and at each column the probabilities for switches sum to at most one. With $p'=\frac{p}{p-1}$, bounding $\nu_e^{p'}$ by $\nu_e$ times the maximum probability to power $p'-1$ at that position yields
+\[
+ \sum_e\nu_e^{p'}
+ \le C P^{-1/(p-1)} X
+ \left(1+\frac{4(3^{1/(p-1)}-1)}b\right)^t .
+\]
+For every admissible cutoff $u$, telescope between the first and last vertices of each sample, subtract the jump costs and average. H\"older's inequality gives
+\[
+ 1-C_K b^t\omega(Cb^k/R)
+ \le\sum_{e=\{v,w\}}\nu_e |u(v)-u(w)|
+ \le\left(\sum_e\nu_e^{p'}\right)^{1/p'} E_p(u)^{1/p}.
+\]
+Use \eqref{eq:P}, $X\asymp_K R$ and $s+1-p=\zeta$ to get \eqref{eq:trade}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(iv)} on the finite graphs]
+
+For fixed $t$, let $j\to\infty$. The jump term in \eqref{eq:trade} goes to zero since $\frac{R}{b^k}\to\infty$. The lower limit is at least $c_K\Lambda^t$. Sending $t\to\infty$ proves the first assertion for the same radii for every common modulus.
+
+For $\omega(u)=H u^\theta$ take
+\[
+ \tau=\min(1/8,\theta/4),\qquad t=\lfloor\tau L\rfloor .
+\]
+Then $t\le n_0-m$ eventually and $b^t(\frac{b^k}{R})^\theta\to0$. When $\zeta=1$ the factor $\Lambda^t$ is bounded below by a constant times $k^{\frac{\tau\log\Lambda}{2\log M_+}}$. When $\zeta>1$ it is bounded below by a constant times $b^{\frac{k\tau(\zeta-1)\log\Lambda}{2\log M_+}}$. Since $k\le\log_b R\le 2k$, either case in \eqref{eq:extra} follows, for example with
+\[
+ \delta=\frac{\tau\log\Lambda}{4\log M_+}
+ \begin{cases}
+ 1,&\zeta=1,\\
+ \zeta-1,&\zeta>1.
+ \end{cases}
+\]
+\end{proof}

@@ -1,0 +1,127 @@
+\section{An estimate at all radii for unbounded steps}\label{sec:radius}
+
+We give a refinement when the one-step distance has finite second moment. Only this section uses results on volume growth or isoperimetric profiles. In the case of superpolynomial growth we make the dependence on a recent preprint explicit.
+
+\begin{proposition}\label{prop:remove}
+Under the assumptions of Theorem~\ref{thm:small}, suppose $\EE D_1^2<\infty$ and
+\begin{equation}\label{eq:quadratic}
+                       p_j(r)\le A r^2/j \qquad(j\ge1,\ r\ge1).
+\end{equation}
+Then $p_n(r)\,\EE M_n\le Cr$ for all $n\ge1$ and $r\ge1$, with $C$ depending only on $A$ and the second moment.
+\end{proposition}
+\begin{proof}
+Take $n\ge2$ and repeat the level argument of Theorem~\ref{thm:small} with the restriction $T\le\lfloor \frac{n}{2}\rfloor$. The lower bound after integration is $p_n(r)\,\EE M_{\lfloor \frac{n}{2}\rfloor}$. If the crossing step has length at most $r$, the interval in that proof has length at most $5r+d(X_n,X_{n+1})$, using $r$ in place of $J_n$.
+
+If the crossing is at time $t$ with step length $b_t=d(X_{t-1},X_t)>r$, the levels crossed at that step form a set of length at most $b_t$. Conditional on the path to time $t$, the probability of the required short final displacement is $p_{N-t}(2r)\le\frac{8Ar^2}{n}$ since $N-t\ge \frac{n}{2}$. The integrated contribution from large crossing steps is therefore at most
+\[
+            \frac{8Ar^2}{n}\sum_{t\le n/2}\EE[b_t\one_{\{b_t>r\}}]
+                         \le 4Ar\,\EE D_1^2 .
+\]
+Finally $\EE M_n\le3\EE M_{\lfloor \frac{n}{2}\rfloor}$ by splitting into at most three blocks. The case $n=1$ follows from the moment assumption.
+\end{proof}
+
+\subsection{Polynomial growth}
+
+We give a direct proof of the requisite upper bound for the mean, including the case of linear volume growth where \eqref{eq:quadratic} can fail.
+
+\begin{proposition}\label{prop:polynomial}
+Under the assumptions of Theorem~\ref{thm:graph}, suppose the ball volumes have a polynomial upper bound. Then $\EE M_n\lesssim\sqrt n$ and $p_n(r)\,\EE M_n\lesssim r$ for every $r\ge1$ and $n\ge1$.
+\end{proposition}
+\begin{proof}
+Write $V(r)$ for the ball volume. By Tessera and Tointon \cite[Corollary~1.4, pp.~3--4]{TT}, $V(r)\asymp r^D$ for some $D\ge1$ and $r\ge1$. Indeed for a sufficiently large integer $a$ the polynomial upper bound implies $V(a)\le a^bV(1)$ with $b$ fixed and $a$ above the threshold of their corollary. Then $\frac{V(ka)}{V(a)}$ is comparable to a function of $k$ with finitely many monomial pieces. Its last piece gives the estimate for multiples of $a$, and monotonicity fills the gaps. The inequality $D\ge1$ follows from the existence of paths to arbitrarily distant vertices.
+
+First replace the kernel by its lazy version $\frac{I+P}{2}$. Until the last paragraph of the proof, write $P$ for this lazy kernel. Thus $P(o,o)\ge\frac{1}{2}$ and the spectrum of $P$ lies in $[0,1]$. Let $H_n$ be the entropy of $X_n$ with natural logarithms and $L_n=\EE D_n$. Comparison to the probability proportional to $\exp(-\frac{d(o,x)}{1+L_n})$ gives
+\[
+                         H_n\le D\log(1+L_n)+C .
+\]
+The normalizing sum is at most $C(1+L_n)^D$ by summing over annuli of width $1+L_n$.
+
+For the lower bound put $E_t=\one_{[0,t]}(I-P)$ and $v=\|E_t\delta_o\|^2$. As in Lemma~\ref{lem:projection} the mean squared step of $x\mapsto E_t\delta_x$ is at most $2tv$. The fixed transition paths used there bound its Lipschitz constant by $C\sqrt{tv}$. Thus for $d(o,x)\le \frac{c}{\sqrt t}$ with $c$ small,
+\[
+     \langle E_t\delta_o,\delta_x\rangle
+           =v-\tfrac12\|E_t\delta_o-E_t\delta_x\|^2\ge v/2 .
+\]
+Summing its square gives $v\ge \frac{V(\frac{c}{\sqrt t})v^2}{4}$, whence $v\le Ct^{\frac{D}{2}}$ for $t>0$. Integration against the spectral measure of $I-P$ at $\delta_o$ gives $P^{2n}(o,o)\lesssim n^{-\frac{D}{2}}$, since $(1-t)^{2n}\le e^{-2nt}$ for $0\le t\le1$. Hence
+\[
+            H_n\ge-\log\sum_x P^n(o,x)^2
+                     =-\log P^{2n}(o,o)\ge (D/2)\log n-C .
+\]
+
+To control the change in the mean, put $\nu_y=P^j(y,\cdot)$ and $\nu=P^{j+1}(o,\cdot)$. Conditional entropy at the first step gives
+\[
+    H_{j+1}-H_j
+       =\sum_y P(o,y)\sum_z\nu_y(z)\log\frac{\nu_y(z)}{\nu(z)}
+       \ge \tfrac12\sum_y P(o,y)\|\nu_y-\nu\|_1^2 .
+\]
+The inequality follows by grouping the points according to the sign of $\nu_y-\nu$ and applying Jensen's inequality. For two-point laws it follows by Taylor's formula since the second derivative in the first success probability is at least four. In particular $H_j$ increases.
+
+We have $\sup\operatorname{spec}(P)=1$, since a strict spectral gap would give linear growth of $-\log P^{2n}(o,o)$, contradicting the entropy upper bound and $L_n\le n L_1$. Thus the mass transport identity proved in Section~\ref{sec:graphs} applies. Interchanging $o$ and $y$ by this identity and using symmetry, we get
+\[
+  2(L_{j+1}-L_j)
+     =\sum_{y,z}P(o,y)(\nu_y(z)-\nu_o(z))(d(o,z)-d(y,z)).
+\]
+Indeed the term with $\nu_y$ equals $L_{j+1}-L_j$, and the term with $\nu_o$ is its negative. The absolute distance difference is at most $d(o,y)$. To estimate the difference of the two laws, compare them with their mixture $\nu$. Since $P(o,o)\ge\frac{1}{2}$, the entropy bound controls both terms. Explicitly,
+\[
+ \sum_y P(o,y)\|\nu_y-\nu_o\|_1^2
+    \le2\sum_yP(o,y)\|\nu_y-\nu\|_1^2+2\|\nu_o-\nu\|_1^2
+    \le12(H_{j+1}-H_j).
+\]
+Thus $L_{j+1}-L_j\le C\sqrt{H_{j+1}-H_j}$ by Cauchy--Schwarz and the finite second moment. For $a=\lfloor \frac{n}{2}\rfloor\ge1$, summing and applying Cauchy--Schwarz yields
+\[
+        L_n\le L_a+C\sqrt{n(H_n-H_a)}
+             \le L_a+C\sqrt{n\left(1+\log(1+L_n/\sqrt n)\right)} .
+\]
+At a time attaining the maximum of $\frac{L_j}{\sqrt j}$ over $1\le j\le n$, the first term divided by the square root of that time is at most $\frac{1}{\sqrt2}$ times the maximum, unless the maximum occurs at time one. This bounds the maximum uniformly since $\sqrt{1+\log(1+x)}=o(x)$.
+
+Theorem~\ref{thm:small} gives $\EE M_n\lesssim\sqrt n$ for the lazy walk, using $\EE J_n\le\sqrt{n\EE D_1^2}$. In $2n$ steps the lazy walk makes at least $n$ original steps with probability at least one half, independently of the original trajectory. Its expected maximum bounds that of the original walk at time $n$ up to a factor two. The original kernel also has spectrum reaching one since its lazy version does. Proposition~\ref{prop:occupation} finishes the proof.
+\end{proof}
+
+\subsection{Superpolynomial growth}
+
+We state the additional input as an explicit hypothesis. For the simple walk kernel $S$ of the graph and $v\ge1$, let
+\[
+         \Phi(v)=\inf_{0<|A|\le v}\frac{\langle\one_A,(I-S)\one_A\rangle}{|A|}.
+\]
+Consider the estimate
+\begin{equation}\label{eq:profile}
+       \Phi(w)\ge c(w/v)^{-1/8}\Phi(v)\qquad(w\ge v\ge1)
+\end{equation}
+with a constant $c>0$ independent of $w,v$.
+
+\begin{corollary}\label{cor:radius}
+Under the assumptions of Theorem~\ref{thm:graph}, suppose that \eqref{eq:profile} holds. Then
+\[
+                       p_n(r)\,\EE M_n\le Cr \qquad(n\ge1,\ r\ge1).
+\]
+\end{corollary}
+\begin{proof}
+For $\|P\|<1$ use $p_n(r)\le C_0^{1+r}\|P\|^n$ and $\EE M_n\le n\EE D_1$. If $n\ge C_1 r$ with $C_1$ sufficiently large, the probability is exponentially small in $n$. Otherwise the factor $n$ is absorbed in $C_1r$.
+
+In the remaining case take the closure of the action in the automorphism group for pointwise convergence. It remains transitive and preserves $P$. The mass transport identity from Section~\ref{sec:graphs} holds for the closure. The action is unimodular also in the group sense. Indeed for a compact open vertex stabilizer $K$ and another stabilizer $gKg^{-1}$, their indices over the intersection are the sizes of the two paired stabilizer orbits, which are equal by mass transport. Thus the two stabilizers have the same Haar measure. Compactness of $K$ follows by restriction to the finite balls about its fixed vertex.
+
+Write $\Lambda_P(v)$ for the infimum of $\langle f,(I-P)f\rangle$ over unit vectors supported on at most $v$ vertices. For each graph neighbor of $o$ choose a time at which $P$ can reach it. Transitivity gives $S\le C\sum_{j=1}^k P^j$ entrywise for a fixed $k$. Comparing energies and using $1-t^j\le j(1-t)$ on $[-1,1]$ yields
+\[
+          \langle f,(I-S)f\rangle\le C'\langle f,(I-P)f\rangle,
+          \qquad \Lambda_P(v)\ge (2C')^{-1}\Phi(v)^2 .
+\]
+For the second inequality apply the definition of $\Phi(v)$ to the level sets of $|f|^2$ and integrate. The integral of their boundary weights is
+\[
+      \tfrac12\sum_{x,y} S(x,y)\big||f(x)|^2-|f(y)|^2\big|
+                  \le\sqrt{2\langle f,(I-S)f\rangle}
+\]
+by Cauchy--Schwarz for $\|f\|_2=1$. Since $\sup\operatorname{spec}(P)=1$, finite support approximation now gives $\Phi(v)\to0$.
+
+For integer $r\ge1$, let $v_r$ be the first positive integer with $\Phi(v_r)\le \frac{c_0}{r}$, using the constant $c_0$ of Hutchcroft \cite[Theorem~1.8, p.~8]{Hutchcroft}. It is the smallest size of an orbit of outgoing edges at $o$ under the stabilizer, divided by twice the degree. In particular $v_r\ge2$ since $\Phi(1)=1$. Hutchcroft's estimate for the closed unimodular action and the symmetric invariant kernel $P$ gives, for integers $\ell\ge1$,
+\[
+        p_j(r)\le 2^{1-\ell/2}
+   \quad\text{if}\quad
+        j\ge \frac{\ell\log 2}{\Lambda_P(2^{\ell+1}v_r)} .
+\]
+Using \eqref{eq:profile} at $v=\frac{v_r}{2}$ and $\Phi(\frac{v_r}{2})>\frac{c_0}{r}$, we get
+\[
+            \Lambda_P(2^{\ell+1}v_r)\ge c_1 2^{-\ell/4}r^{-2}.
+\]
+Since $\ell 2^{\frac{\ell}{4}}\le C 2^{\frac{\ell}{2}}$, it suffices to have $j\ge B2^{\frac{\ell}{2}}r^2$ for a fixed $B$. Take the largest such integer $\ell\ge1$ when one exists and use $p_j(r)\le1$ otherwise. This proves \eqref{eq:quadratic}, also for real $r\ge1$ by rounding up. Apply Proposition~\ref{prop:remove}.
+\end{proof}
+
+Zhao \cite[Theorem~1, p.~2, (4)]{Zhao} states \eqref{eq:profile} for every connected locally finite transitive graph of superpolynomial growth, with any positive exponent in place of $\frac{1}{8}$. The relevant specialization takes both kernels there to be simple walk, so the comparison of energies has constant one. The author describes the proof as a candidate proof. Corollary~\ref{cor:radius} makes explicit the resulting implication for general invariant kernels on such graphs. For a finitely generated group of superpolynomial growth, \eqref{eq:quadratic} itself is the case $p=2$ of \cite[Corollary~2, p.~3, (7)]{Zhao}. Neither the uniform estimate with $\EE J_n$ nor the comparison of quantiles and moments uses this input.

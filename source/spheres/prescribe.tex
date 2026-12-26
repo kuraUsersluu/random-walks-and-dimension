@@ -1,0 +1,107 @@
+\section{The time scale and the exact return probability}\label{sec:prescribe}
+
+The time scale read from the graph $Z$ is $\widehat\Psi(L^j)=E_j\rho_j$, where $\rho_j=\prod_{i=1}^j r_{i,\epsilon_i}$. The series governing the resistance in Proposition~\ref{prop:resbounds} is
+\[
+ T_\epsilon=\sum_{j\ge0}\frac{E_j\rho_j}{V(L^j)} .
+\]
+Recall that $N=s a^h$ counts the leaves of the prefix. The constants in Proposition~\ref{prop:resbounds} are independent of $N$, so we can still increase the depth $h$ when we choose the finite replacements below.
+
+We first replace the two choices at each stage by a real interval. This lets us set the size of the series before choosing the signs. We then recover an exact probability by changes on individual edges.
+
+\subsection{Rounding to the two network choices}
+
+Put $R_{0,-}=R_{0,+}=1$ and $R_{j,\pm}=\prod_{i=1}^j r_{i,\pm}$. Suppose
+\[
+ x_0=1,\qquad r_{j,-}\le x_j/x_{j-1}\le r_{j,+}.
+\]
+Choose the plus sign at $j$ if $\rho_{j-1}r_{j,+}\le x_j$, and the minus sign otherwise. With $A=\max_j \frac{r_{j,+}}{r_{j,-}}$ we have
+\begin{equation}\label{eq:round}
+                A^{-1}x_j\le\rho_j\le x_j .
+\end{equation}
+Indeed a plus sign preserves the lower bound by induction. After a minus sign we have $\rho_{j-1}r_{j,+}>x_j$ and the lower bound follows on multiplying by $\frac{r_{j,-}}{r_{j,+}}$. For the upper bound a minus sign uses $r_{j,-}\le \frac{x_j}{x_{j-1}}$. The constant $A$ is finite by Lemma~\ref{lem:choice}.
+
+For a prescribed $\Psi$ put $v_j=\frac{\Psi(L^j)}{E_j}$. In view of \eqref{eq:gap},
+\begin{equation}\label{eq:margin}
+ \theta r_{j,-}< v_j/v_{j-1}<r_{j,+}/\theta ,
+\end{equation}
+and both inequalities hold also with $V$ in place of $\Psi$. If $J(\Psi)=\infty$, choose $x_j=v_j$. Then $T_\epsilon=\infty$, which gives recurrence by Proposition~\ref{prop:resbounds}, and $\widehat\Psi\asymp\Psi$ uniformly.
+
+\subsection{Continuous choice for a finite resistance}
+
+Suppose $J(\Psi)<\infty$ and take $m$ with $\sum_{j>m}\frac{\Psi(L^j)}{V(L^j)}\le1$. For $b\in\R$ put
+\begin{equation}\label{eq:taper}
+ \begin{aligned}
+ b_j&=\operatorname{sgn}(b)\big(|b|-(j-m)_+\log\theta\big)_+,\\
+ x_j(b)&=\max\{R_{j,-},\,\min\{e^{b_j}v_j,R_{j,+}\}\},\\
+ S(b)&=\sum_{j\ge0}\frac{E_j x_j(b)}{V(L^j)}.
+ \end{aligned}
+\end{equation}
+Here $t_+=\max(t,0)$. The multiplier is $e^b$ through scale $m$ and returns to one in finitely many further steps. Since $|b_j-b_{j-1}|\le\log\theta$, \eqref{eq:margin} puts the successive ratios of $e^{b_j}v_j$ between $r_{j,-}$ and $r_{j,+}$. Pointwise maxima and minima preserve these inequalities. Hence $x_0(b)=1$, the rounding rule applies, and $x_j(b)=v_j$ for all sufficiently large $j$.
+
+The function $S$ is nondecreasing and continuous. For $|b|\le B'$ the series is dominated by $e^{B'}J(\Psi)$. At negative infinity dominated convergence gives
+\[
+ \lim_{b\to-\infty}S(b)
+   =\sum_{j\ge0}\frac{E_j R_{j,-}}{V(L^j)}
+   \le\sum_{j\ge0}\theta^{-j}=\frac{\theta}{\theta-1}.
+\]
+At positive infinity each summand tends to $\frac{E_j R_{j,+}}{V(L^j)}\ge\theta^j$, so $S(b)\to\infty$. Both bounds use \eqref{eq:margin} for $V$.
+
+By \eqref{eq:round} and Proposition~\ref{prop:resbounds}, after rounding $x_j(b)$ the resistance with constant exterior resistance $r\ge1$ satisfies
+\begin{equation}\label{eq:scalar}
+ \frac{c_1 r}{N} S(b)\le \mathcal R_\epsilon(r)
+     \le R_*+\frac{C_1 r}{N} S(b)
+\end{equation}
+with constants independent of $b,\Psi,r,h,N$. The continuity used here concerns the real sum $S$ before rounding.
+
+\subsection{A common finite list for the exact adjustment}
+
+We use \paperref{tuning}{lem:grid} and \paperref{tuning}{lem:interp} in the following forms.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Outside a finite protected edge set $F$ one can replace an edge by any of $K+1$ finite simple networks at resistances
+\[
+    w(z)=w(0)+z\ell,\quad 0\le z\le K,\qquad
+    1\le w(0)\le M_D,\qquad 0<\ell<1.
+\]
+The degree of each old endpoint is preserved and each new vertex has degree $D$. Both $K$ and $K\ell$ can exceed any specified finite bounds. Each network can have girth and terminal distance above any fixed threshold, and contains an odd cycle. All terminal distance functions agree. For any fixed source there is a permutation of targets preserving their terminal distances and matching distances from the source.
+\item In a transient graph of maximum degree $D$, use these resistances on all edges outside $F$ and resistance one on $F$. Once $K\ge 2N_0+2$ with $N_0$ depending only on $D,|F|$, every resistance between the two common settings $z=0$ and $z=\lfloor \frac{K}{2}\rfloor$ can be realized by a separate choice of index on each unprotected edge.
+\end{enumerate}
+
+The second result uses only the size of the protected set and the bound $\ell\le1$. In particular the same list works for graphs with arbitrarily large initial resistance.
+
+Write $R(q)=\frac{1}{D(1-q)}$ for $q<1$. Choose $\kappa>0$ with $\kappa C_1 M_D\le\frac{1}{2}$. Now fix the depth $h$ so large that the required tree levels are present, $h>2m_0+2$ for the prescribed neighborhood radius $m_0$, and
+\[
+ \kappa N\big(R(q_0)-R_*\big)\ge
+            2\left(1+\frac{\theta}{\theta-1}\right),
+ \qquad N=s a^h .
+\]
+This fixes the protected set $F$ and $N_0$. Choose the single list in (1) with girth and terminal length exceeding $\max(g,2m_0+2)$, $K\ge2N_0+2$ and
+\[
+ \kappa c_1 w(\lfloor K/2\rfloor)\ge
+                 \frac{R(q_0)}{R(q_0)-R_*}.
+\]
+Such a choice is possible since $K\ell$ can be arbitrarily large. These choices precede the choice of $\Psi$ or $q$.
+
+For an admissible transient pair with $q\ge q_0$, select $b$ satisfying
+\begin{equation}\label{eq:target}
+                  S(b)=\kappa N\big(R(q)-R_*\big) .
+\end{equation}
+The two limits of $S$ give existence. Use \eqref{eq:scalar} at the two common settings. At the lower one,
+\[
+ \mathcal R_\epsilon(w(0))\le R_*+\tfrac12(R(q)-R_*)<R(q).
+\]
+At the upper one,
+\[
+ \mathcal R_\epsilon(w(\lfloor K/2\rfloor))
+ \ge\frac{R(q_0)}{R(q_0)-R_*}\big(R(q)-R_*\big)\ge R(q),
+\]
+since $\frac{R}{R-R_*}$ decreases. The graph before adjustment is transient by \eqref{eq:scalar}. Thus (2) realizes $R(q)$ exactly. If $J(\Psi)=\infty$, take the signs already chosen for this case and the constant setting zero. Reduction of the finite networks and the identity $\frac{1}{1-q}=D\Reff(o,\infty)$ in \paperref{tuning}{lem:network} give the required probabilities.
+
+\subsection{The common metric data after adjustment}\label{sec:common}
+
+Every unprotected edge, including those at height zero, receives one of the finite replacements, even at index zero. They have a common size bound. Each resulting graph has one end and satisfies \eqref{eq:volZ} with common constants, by the same bounded-distance comparisons as before.
+
+First compare with the graph having all indices zero and the \emph{same signs}. Distances between old vertices are obtained by giving every unprotected edge its common terminal length. Distances from an old vertex to a new point are fixed by the two distances to the entrances. For a new center, all distances outside its own replacement are therefore fixed as well. For the targets inside that replacement, take the permutation in (1). If a shorter external route exists, its length is the minimum over choices of exit and entry terminals, using their fixed distances from the source and target and the distance between the terminals in the full graph. All these lengths are matched by the same permutation. Thus the ball counts agree even for arbitrary, unrelated choices on all the edges.
+
+Next compare the all-zero graphs across different signs. Use a consistent orientation of each unprotected edge by its role within the graph attached at that height. For the all-zero setting each edge graph, with its replacements included, depends only on the lower height. The height-zero connections with their replacements and the fixed prefix form a common rule at the sole height-zero base point. Lemma~\ref{lem:labels} therefore gives equality of all ball counts and of all distances from the prefix to individually identified vertices. Combining the two comparisons proves (i). The comparison through the all-zero setting lets the final choices depend on individual edges of the infinite graph.
+
+A short cycle meeting any replacement either lies within it or traverses it in full. The only remaining short cycles lie in $B$. Any center within distance $m_0$ of $B$ sees its whole radius-$m_0$ ball in the unchanged prefix. For a more distant center any extra edge beyond a breadth-first tree of the ball would give a cycle of length at most $2\lfloor m_0\rfloor+1$ outside $B$. Thus these balls are regular tree balls. This proves (ii). Finally each vertex has an odd closed walk of uniformly bounded length, by the odd cycle in each replacement and the fixed finite prefix. Padding by two-step backtracks gives a single odd length working everywhere.

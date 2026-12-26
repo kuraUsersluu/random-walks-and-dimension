@@ -1,0 +1,91 @@
+\section{Additional data that determine the return scale}\label{sec:scope}
+
+The ladder fixes a stopping curve at one vertex and leaves open the possibility of very different transition probabilities from points in the same sphere. Two assumptions give complementary positive results. Bounds on the optimal means from every starting state determine the order of the heat kernel. A Markov distance process can even determine the individual return probabilities from first entrance means and volumes.
+
+\subsection{Uniform estimates over starting vertices}
+
+Let $\Psi:[1,\infty)\to[1,\infty)$ be an increasing homeomorphism, and put $V=\Psi^{-1}$. Assume both $\Psi$ and $V$ are doubling. Thus both grow at least as a positive power in the relative sense. For instance, if $V(2t)\le B V(t)$, then $\Psi(Bv)\ge2\Psi(v)$.
+
+\begin{theorem}\label{thm:scale}
+The following upper estimates are equivalent when required uniformly over all starting states.
+\begin{align}
+ T_x(v)&\lesssim\Psi(v) &&(v\ge1),\label{eq:time}\\
+ p_{2n}(x,x):=\frac{P^{2n}(x,x)}{m(x)}&\lesssim\frac1{V(n)}
+       &&(n\ge1).\label{eq:hk}
+\end{align}
+Under these upper estimates and for a specified $x$, the lower estimate $T_x(v)\gtrsim\Psi(v)$ for all sufficiently large $v$ is equivalent to $p_{2n}(x,x)\gtrsim\frac{1}{V(n)}$ for all sufficiently large $n$. The equivalence preserves uniformity in the starting states.
+\end{theorem}
+
+\begin{proof}
+Assuming \eqref{eq:hk}, reversibility and Cauchy--Schwarz give
+\begin{equation}\label{eq:cs}
+ \frac{P^{2n}(x,y)}{m(y)}
+ \le\sqrt{p_{2n}(x,x)p_{2n}(y,y)}
+ \le C/V(n).
+\end{equation}
+Stopping at $2\lceil\Psi(Cv)\rceil$ is feasible in \eqref{eq:cost} for $C\ge1$ large enough. Doubling gives \eqref{eq:time}.
+
+Conversely suppose \eqref{eq:time}. For a finite set $A$ with $m(A)=s\ge1$, write $\tau_A=\inf\{j\ge0:X_j\notin A\}$. A rule from any $x\in A$ with terminal bound $\frac{1}{2s}$ and mean at most $C\Psi(2s)$ stops outside $A$ with probability at least $\frac{1}{2}$. The probability of exiting by time $\lceil4C\Psi(2s)\rceil$ is therefore at least $\frac{1}{4}$. Iteration gives
+\begin{equation}\label{eq:uniformexit}
+ \sup_{x\in A}\EE_x\tau_A\lesssim\Psi(s).
+\end{equation}
+For the matrix with nonnegative entries $\sum_{k\ge0}P_A^k$ both its row sum and its $\ell^2(m)$ operator norm are at most the supremum on the left, the latter by symmetry in $\ell^2(m)$ and Cauchy--Schwarz. Inverting on $A$ yields
+\begin{equation}\label{eq:fk}
+ \|g\|_{2,m}^2\lesssim\Psi(m(A))\cE(g)
+ \quad(g=0\text{ off }A),\qquad
+ \cE(g)=\ip g{(I-P)g}.
+\end{equation}
+
+To pass from \eqref{eq:fk} to a return estimate, let $P_{\rm L}=\frac{I+P}{2}$ and $f_j(y)=\frac{P_{\rm L}^j(x,y)}{m(y)}$. Put $u_j=\|f_j\|_{2,m}^2\le1$. The function $g=(f_j-\frac{u_j}{4})_+$ has support of mass at most $\frac{4}{u_j}$ and
+\[
+ \|f_j-g\|_{2,m}^2\le(u_j/4)\|f_j\|_{1,m}=u_j/4 .
+\]
+Hence $\|g\|_{2,m}^2\ge \frac{u_j}{4}$. The truncation decreases each edge difference in absolute value, so $\cE(g)\le\cE(f_j)$. The nonnegative spectrum of $P_{\rm L}$ gives
+\[
+ u_j-u_{j+1}\ge \tfrac12\cE(f_j)
+               \gtrsim u_j/\Psi(4/u_j).
+\]
+The number of steps spent with $2^{-k-1}<u_j\le2^{-k}$ is at most $C\Psi(2^k)$ by doubling. Since $\Psi(Bv)\ge2\Psi(v)$, the sum of these bounds through $k$ is at most $C'\Psi(2^k)$. Thus $u_j\lesssim \frac{1}{V(j)}$, by the doubling of $V$ and comparison of $j$ with $C'\Psi(2^k)$.
+
+To pass back to $P$, use its spectral measure $\rho_x$ at the unit point vector. Nonnegativity of the odd return probability gives
+\[
+ \int_{[-1,0)}|\lambda|^{2n+1}\,d\rho_x
+ \le\int_{[0,1]}\lambda^{2n+1}\,d\rho_x .
+\]
+Split the even moment at $-\frac{1}{2}$ and at zero. On $[-1,-\frac{1}{2}]$ bound $|\lambda|^{2n}$ by $2|\lambda|^{2n+1}$. On $[0,1]$ use $\lambda\le\frac{1+\lambda}{2}$. This yields
+\[
+ P^{2n}(x,x)\le 2^{-2n}+3P_{\rm L}^{2n}(x,x).
+\]
+Since $V$ grows at most polynomially and $m(x)\ge1$, this proves \eqref{eq:hk}.
+
+To compare lower bounds assume both upper estimates. Suppose first that $T_x(v)\ge c\Psi(v)$ for large $v$. Choose a constant $B_1$ with $c\Psi(B_1V(n))>2n$ by iterating the lower growth inequality. Stopping at $2n$ cannot meet the cap $\frac{1}{B_1 V(n)}$. Hence \eqref{eq:cs}, using its first inequality and \eqref{eq:hk} at $y$, gives $p_{2n}(x,x)\gtrsim\frac{1}{V(n)}$.
+
+Finally suppose this last lower bound holds. Sum the even return probabilities divided by $m(x)$ over times $2j$ with $n\le j\le2n$. Their sum is at least $\frac{c_1 n}{V(n)}$ by doubling. For any admissible stopping time $T$ from $x$, on $\{T\le n\}$ condition on $T$ and the terminal state. For fixed $T=t\le n$ the remaining times $2j-t$ are distinct members of $[n,4n]$. Bound their sum by the entire interval before summing the terminal probabilities over $t$. This gives a bound using only the marginal terminal law. By invariance,
+\[
+ \sum_{j=n}^{2n}\frac{\PP_x(X_{2j}=x,\ T\le n)}{m(x)}
+ \le\sum_y\frac{m(y)}v\sum_{k=n}^{4n}\frac{P^k(y,x)}{m(x)}
+ \le \frac{4n}v .
+\]
+On $\{T>n\}$ condition at deterministic time $n$. For $k\in[n,3n]$, the supremum of $\frac{P^k(y,x)}{m(x)}$ is $O(\frac{1}{V(n)})$ by splitting at the two half times, using Cauchy--Schwarz and \eqref{eq:hk}. The contribution from $\{T>n\}$ is thus at most $\frac{C n\PP_x(T>n)}{V(n)}$. Take $v=B_2 V(n)$ with $\frac{4}{B_2}<\frac{c_1}{2}$. We obtain $\PP_x(T>n)\ge c_2$ and hence $T_x(B_2 V(n))\ge c_2 n$. Taking $n=\lfloor\Psi(\frac{v}{B_2})\rfloor$ and using monotonicity and doubling proves the desired lower estimate.
+\end{proof}
+
+For instance, suppose $T_x(v)\asymp v^{\frac{2}{d}}$ uniformly for large $v$. In the upper estimate at small $v$ use monotonicity. Then $p_{2n}(x,x)\asymp n^{-\frac{d}{2}}$, and recurrence is equivalent to $d\le2$. The same proof applies to radii and a time scale if volumes satisfy $m(B(x,r))\asymp r^{d_f}$ and $T_x(v)\asymp v^{\frac{d_w}{d_f}}$ uniformly. The resulting spectral dimension is $\frac{2d_f}{d_w}$. Here $d_w$ specifies the scale of the optimal times. 
+
+The ladders in Theorem~\ref{thm:ladder} violate this uniform upper estimate in a quantifiable way. Let $A_n$ be the minus side between levels $\frac{n}{2}$ and $2n$, with $m(A_n)\asymp n^2$. By Section~\ref{sec:kernel}, starting at $n^-$ the walk stays in $A_n$ through $c n^2Q(n)$ steps with probability at least $\frac{1}{2}$. With $v=4m(A_n)$ the entire allowance there is $\frac{1}{4}$. Every admissible rule therefore satisfies
+\[
+ T_{n^-}(4m(A_n))\gtrsim n^2Q(n),\qquad
+ T_o(4m(A_n))\asymp n^{4/d}.
+\]
+The ratio tends to infinity for every $d>2$.
+
+\subsection{First entrance probabilities and the Markov property}
+
+On a locally finite support, suppose that for each $n$ the two transition probabilities from $x\in S_n$ to $S_{n-1}$ and to $S_{n+1}$ depend only on $n$. Then the distance from the root is itself a birth-and-death chain, reversible for the masses $m(S_n)$. In continuous time this is the no-killing case of weak spherical symmetry in Keller, Lenz and Wojciechowski \cite[Definition 2.3, Theorem 1 and Lemma 3.3]{KLW}. The direct discrete-time argument is to sum transition probabilities over each neighboring sphere and use detailed balance.
+
+Write $b_n$ for the total edge conductance from $S_n$ to $S_{n+1}$. On the projected chain, the mean time from $n$ to $n+1$ is $\frac{V_n}{b_n}$. Indeed, the function $i\mapsto\sum_{j<i} \frac{V_j}{b_j}$ has one-step drift one, by differencing at consecutive sites. Stopping at a fixed sphere proves the assertion. Therefore $m(B_n)$ and $\EE_o\tau_{n+1}$ determine every $b_n$ and the whole transition matrix of the distance process. In particular they determine the root return probabilities at all times. On our ladders the outward probabilities on the two sides are of orders one and $\frac{1}{Q(n)}$. Thus the entrance laws in \eqref{eq:sphere} leave the two outward probabilities free to differ.
+
+This distinction is also relevant to radial multigraph models. Giasemidis, Wheater and Zohren \cite[Section~5, Theorems~8 and 12]{GWZ} study a half-line with parallel edges. For volume exponent $d_H<4$ they obtain $d_s\le d_H$ when the spectral dimension exists, and $d_s=\frac{2d_H}{2+\rho}$ when the resistance exponent $\rho$ of their equation~(107) exists. The projected model has a single state per level. In the present family even the complete sequence of killed root resistances and the entrance measures does not recover the spectral dimension on the original graph.
+
+A stronger observation of the stopping problem is available by killing independently at every step with probability $1-z$. Knowledge of the optimal means for every $0<z<1$ recovers $\sum_{n\ge0}z^n p_n(o,o)$ by \paperref{stopping}{thm:form} with the symmetric sub-Markov matrix $zP$ and initial law $\delta_o$. This determines every coefficient. Thus the different spectral dimensions in Theorem~\ref{thm:ladder} force a difference for some discount even though the entire undiscounted curve is common.
+
+One can instead keep the discount fixed and vary the domain and starting point. By \paperref{stopping}{prop:pair}, for $0<z<1$ the curve from $x$ for the restriction of $zP$ to $\{x,y\}$ determines $P(x,y)$ when $m$ is known. In particular, for the ladder one such observation per edge suffices to recover all conductances. The known masses then give both directions of every transition and the holding probabilities.

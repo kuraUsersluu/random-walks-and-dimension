@@ -1,0 +1,81 @@
+\section{Counting the deleted loops}\label{sec:completion}
+
+We now bound the total weight of original paths yielding one remaining path. Fix the number $j$ of selected sites, the total number $m$ of deleted loops and their lengths $d_1,\ldots,d_m$ with $1\le d_a\le S$ and $v_{d_a}>0$. List the lengths in reverse order of operations and from left to right within each operation. These data fix $h=\sum_a d_a$. The number of loops deleted at an individual site is still free.
+
+\begin{lemma}\label{lem:reverse}
+Fix $\delta=\frac{1+q}{2}$. For each remaining path and the given data, the total weight of original paths in our class giving those data, divided by the weight of the remaining path, is at most
+\begin{equation}\label{eq:count}
+       \frac{R^j}{j!}\,Q^{j(r-1)-m}\delta^{|m-j(r-1)|}
+                    \prod_{a=1}^m v_{d_a},
+       \qquad R=(\ell+o(1))n ,
+\end{equation}
+where $R$ can be chosen uniformly over the data.
+\end{lemma}
+\begin{proof}
+Undo the operations in reverse order. At a selected first visit, specify the numbers $i,k$ in \eqref{eq:deleted} and the places of the $k$ retained loops among the $r-1+i$ examined loops. The retained loops are already on the path as the first $k$ returns from this visit. Their places determine where to insert the missing loops. Use the next $r-1+i-k$ lengths from the list. For length $d$, normalize the $A$-weight of each first-return loop by dividing by $v_d$. These normalized choices sum to one at every starting site. Their omitted factors have product $\prod_a v_{d_a}$ on every completed history.
+
+We need to sum over all possible $m$, even when the expected number of thick points grows slowly. For this purpose, at the operation with parameters $i,k$ multiply the normalized weights by
+\[
+                 (Q\delta)^{-k}(Q/\delta)^i.
+\]
+By \eqref{eq:deleted}, the product of these factors in any completed history is
+\begin{equation}\label{eq:charge}
+       Q^{m-j(r-1)}\delta^{-\sum(i+k)}
+           \ge Q^{m-j(r-1)}\delta^{-|m-j(r-1)|}.
+\end{equation}
+We will divide by this lower bound at the end.
+
+\subsection*{Choices at one site}
+
+Compute $L_x,K_x$ on the current path, including the loops inserted so far. For a possible selection of $x$ we have $k\le K_x$, since the $k$ retained loops all have length greater than $S$. A valid history also has $K_x<r-1$. For $i=0$ there are at most $\binom{r-1}k$ placements. If $i>0$ the last examined loop was deleted and the current count is $L_x=r-1$. Thus there are at most $\binom{r-2+i}k$ placements in this case. Put $a=\frac{Q}{\delta}$, which stays below one by a fixed margin since $Q\to q$. For each $0\le k\le K_x$, the sum of the modified weights at this site, including normalized loop choices, is at most
+\[
+    (Q\delta)^{-k}
+    \left[\binom{r-1}k+\one_{\{L_x\ge r-1\}}
+                   \sum_{i\ge1}\binom{r-2+i}k a^i\right].
+\]
+Here we enlarged the condition on $L_x$ to keep the bound nondecreasing under insertion. Splitting the available positions into groups of sizes $r-1$ and $i-1$ gives
+\begin{align*}
+ \sum_{i\ge1}\binom{r-2+i}k a^i
+ &=\sum_{t=0}^k\binom{r-1}{k-t}
+                    \sum_{i\ge t+1}\binom{i-1}t a^i\\
+ &=\sum_{t=0}^k\binom{r-1}{k-t}
+                    \left(\frac a{1-a}\right)^{t+1}\\
+ &\le\binom{r-1}k\frac a{1-a}(1-a)^{-k}.
+\end{align*}
+The last inequality uses $\binom{r-1}{k-t}\le\binom{r-1}k\binom kt$. For $k\ge1$ the resulting bound, including the $i=0$ term, is at most $\binom{r-1}k C^k$ for a sufficiently large fixed $C$ depending only on $q$. For $k=0$ the extra term is bounded by a constant times $\one_{\{L_x\ge r-1\}}$. Consequently the total at $x$ is at most
+\[
+                w(x)=W_C(x)+C'\one_{\{L_x\ge r-1\}} .
+\]
+On every original path in the class, the sum of $w(x)$ over visited sites is bounded by a deterministic $R=(\ell+o(1))n$ by \eqref{eq:typical} and $H_{r-1}\le \frac{n}{r-1}$.
+
+\subsection*{Choices of successive sites}
+
+Keep only histories that can occur under the deletion rule. The selected first visits occur in strictly decreasing order on the fixed remaining path. At each stage consider the portion of that path strictly before the preceding selection in reverse order, or the whole path for the first selection. This portion is unchanged by the insertions made so far. List its first visits from right to left. When $x$ is selected, record the sum of the current weights $w$ of the candidates passed over and of $x$ itself.
+
+The recorded sums in a completed history total at most $R$. Indeed the first visits passed over or selected in different operations are disjoint, and each weight is nondecreasing as insertions produce the original path. This argument allows the weights at later stages to depend on all loops inserted earlier.
+
+Let $v$ be $R$ minus the sums already recorded. If $s\ge1$ selections remain, write $w_i$ for the successive candidate weights at this stage and $t_i=\sum_{h\le i}w_h$. The total modified weight of all continuations is at most $\frac{v^s}{s!}$ by induction. With no selections left the weight is at most one. For the induction step the bound at each candidate gives
+\[
+       \sum_{i:t_i\le v} w_i\frac{(v-t_i)^{s-1}}{(s-1)!}
+             \le\int_0^v\frac{(v-t)^{s-1}}{(s-1)!}\dd t
+             =\frac{v^s}{s!},
+\]
+with integrand one at $s=1$. Taking $v=R$ and $s=j$, dividing by the lower bound in \eqref{eq:charge} and restoring the omitted loop weights proves \eqref{eq:count}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:restore}]
+Write $Z_n=u_n$ for bridges and $Z_n=1$ for the unconditioned walk. Our class has total $A$-weight $\eta Z_n$. For each list of lengths, multiply \eqref{eq:count} by the weight of the remaining path and sum over the distinct remaining paths of length $n-h$. Lemma~\ref{lem:restore} bounds their total by a constant times $e^{(z+\tau_n)h}W_n$. Since $h$ is fixed by the list, summing over all lists of size $m$ gives
+\[
+       \sum_{1\le d_1,\ldots,d_m\le S}
+               e^{(z+\tau_n)\sum_a d_a}\prod_a v_{d_a}=Q^m.
+\]
+This cancels $Q^{-m}$ in \eqref{eq:count}. Thus
+\begin{align*}
+       \eta Z_n
+       &\lesssim W_n\sum_{j\ge0}\frac{(R Q^{r-1})^j}{j!}
+                 \sum_{m\ge0}\delta^{|m-j(r-1)|}\\
+       &\le W_n\frac{1+\delta}{1-\delta}
+                         \exp\big(R Q^{r-1}\big).
+\end{align*}
+By \eqref{eq:cost}, $R Q^{r-1}=(1+o(1))n\ell q(z)^{r-1}$. Divide by $Z_n$ and use $\frac{W_n}{Z_n}=\PP(M_n<r)$ to obtain \eqref{eq:restore}.
+\end{proof}

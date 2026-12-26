@@ -1,0 +1,77 @@
+\section{Local probabilities up to the transition}\label{sec:critical}
+
+We use the uniform convergence and Potter bounds for slowly varying functions proved in \paperref{parity}{sec:series}. Thus for every $\eta>0$ and all sufficiently large $x,y$,
+\begin{equation}\label{eq:potter}
+      \varphi(y)/\varphi(x)\le C_\eta\max((y/x)^\eta,(x/y)^\eta).
+\end{equation}
+Grouping consecutive integers in blocks of size $d$ gives $W_n-W_{\lfloor tn\rfloor}\sim\varphi(n)\log(\frac{1}{t})$ for $0<t<1$. Taking $t$ small proves $a(n)\to\infty$, and the same relation proves slow variation of $W_n$ and $a(n)$. For any fixed $\eta>0$, the upper bound $i w_i\le C_\eta\varphi(n)(\frac{n}{i})^\eta$ holds throughout $1\le i\le n+d-1$, by enlarging the constant to cover small indices.
+
+Let $X$ have probabilities $\frac{w_i}{W_{n+d-1}}$ on $1\le i\le n+d-1$ and write $S_j$ for the sum of $j$ independent copies, with $S_0=0$. This notation suppresses dependence on $n$. We will compute
+\[
+         \frac{Z_{n,k}}{W_{n+d-1}^k}=\sum_{r=0}^{d-1}\PP(S_k=n+r).
+\]
+For $k=O(a(n))$, $\frac{W_{n+d-1}^k}{W_n^k}=1+o(1)$ since each of the $d-1$ additional weights is $O(\frac{W_n}{na(n)})$.
+
+\subsection{Two marked entries}
+
+For a law $p$ on the positive integers put $p^{[r]}(i)=i^r p(i)$. Squaring the sum of $j$ entries gives
+\begin{equation}\label{eq:twomarks}
+ \begin{aligned}
+ l^2 p^{*j}(l)
+   &=j(p^{[2]}*p^{*(j-1)})(l)\\
+   &\quad+j(j-1)(p^{[1]}*p^{[1]}*p^{*(j-2)})(l).
+ \end{aligned}
+\end{equation}
+The second term is absent for $j=1$, and the zeroth convolution power is unit mass at zero. For the law of $X$, \eqref{eq:potter} with $\eta=\frac{1}{4}$ gives
+\[
+         \|p^{[2]}\|_\infty\le Cn/a(n),\qquad
+             \|p^{[1]}\|_2^2\le C n/a(n)^2.
+\]
+By Cauchy--Schwarz the second bound controls the supremum of $p^{[1]}*p^{[1]}$. Consequently for $l\ge \frac{n}{2}$,
+\begin{equation}\label{eq:upper}
+          \PP(S_j=l)\le\frac Cn
+                     \left(\frac j{a(n)}+\frac{j^2}{a(n)^2}\right).
+\end{equation}
+This bound will make a small part of the one-mark identity negligible.
+
+\subsection{The limit of the sum}
+
+If $\frac{k}{a(n)}\to\alpha\ge0$, then
+\begin{equation}\label{eq:dickman}
+     S_{k-1}/n\ \Longrightarrow\ Y_\alpha,\qquad
+     \EE e^{-\lambda Y_\alpha}
+       =\exp\left(\alpha\int_0^1(e^{-\lambda x}-1)\frac{\dd x}{x}\right)
+        \qquad(\lambda>0).
+\end{equation}
+Indeed $a(n)\EE(1-e^{-\frac{\lambda X}{n}})$ tends to $\int_0^1\frac{(1-e^{-\lambda x})\dd x}{x}$ by grouping blocks of size $d$. The terms $i\le\delta n$ cost $O_\lambda(\sqrt\delta)$ by \eqref{eq:potter}. Taking the $(k-1)$st power of the Laplace transform proves the claim.
+
+For $\alpha=0$ the limit is zero. For $\alpha>0$, $Y_\alpha$ is the Dickman subordinator at time $\alpha$. We include the calculation of the constant in \cite[Theorem~1.1]{CSZ} needed here. Differentiating \eqref{eq:dickman} shows that the law $\mu$ of $Y_\alpha$ satisfies
+\[
+          x\mu(\dd x)=\alpha\big(\mu*\one_{[0,1]}\big)(x)\dd x .
+\]
+The Laplace transform is asymptotic to $e^{-\gamma\alpha}\lambda^{-\alpha}$ as $\lambda\to\infty$. In fact $\int_0^\lambda\frac{(1-e^{-t})\dd t}{t}-\log\lambda\to\gamma$, by integration by parts and $\Gamma'(1)=-\gamma$. Thus there is no atom at zero, and the measure identity gives a density elsewhere. For $0<x<1$ the distribution function $H$ satisfies $xH'(x)=\alpha H(x)$ almost everywhere. Hence $H(x)=C x^\alpha$ there. Matching Laplace transforms at infinity gives
+\begin{equation}\label{eq:prob}
+                  \PP(Y_\alpha\le1)=e^{-\gamma\alpha}/\Gamma(1+\alpha).
+\end{equation}
+This formula also holds at $\alpha=0$.
+
+\subsection{One marked entry}
+
+Mark an entry with weight equal to its size. Set $w_i=0$ for $i\le0$. Then
+\[
+ \sum_{r=0}^{d-1}(n+r)\PP(S_k=n+r)=\frac{k}{W_{n+d-1}}
+    \sum_{l=0}^{n+d-2}\PP(S_{k-1}=l)
+             \sum_{r=0}^{d-1}(n+r-l)w_{n+r-l}.
+\]
+For $l\le(1-\delta)n$ the inner sum is $(d+o(1))\varphi(n)$ uniformly for fixed $0<\delta<\frac{1}{2}$. The remaining part before the factor $\frac{k}{W_{n+d-1}}$ is at most
+\[
+      \frac{C}{n}\sum_{i\le\delta n+d}i w_i
+                    \le C'\sqrt\delta\,\varphi(n)
+\]
+for large $n$, by \eqref{eq:upper} and \eqref{eq:potter}. Here $\frac{k}{a(n)}$ is bounded. For $k=1$ the remaining part vanishes. By \eqref{eq:dickman} and \eqref{eq:prob}, sending $\delta$ to zero gives
+\begin{equation}\label{eq:uniform}
+      Z_{n,k}\sim\frac{d k\varphi(n)}{n} W_n^{k-1}
+                 \frac{e^{-\gamma\alpha}}{\Gamma(1+\alpha)}
+                 \qquad(k/a(n)\to\alpha\in[0,\infty)).
+\end{equation}
+This proves the normalizing constants in Theorems~\ref{thm:small} and~\ref{thm:critical}. Equivalently one may use $\frac{k}{a(n)}$ in place of $\alpha$ in the last factor, uniformly for $\frac{k}{a(n)}$ bounded, by subsequences.

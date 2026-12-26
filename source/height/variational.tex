@@ -1,0 +1,105 @@
+\section{Return costs from the spectral profile of the base}\label{sec:variational}
+
+For the proof of Theorem~\ref{thm:twice} we require a more precise estimate than counting all connected sets in \eqref{eq:count}. A connected set admitting a small Dirichlet eigenvalue contains sets with relatively few boundary edges. We count just these sets and estimate how much the Dirichlet eigenvalue can change when all such large sets are excluded.
+
+Return to any infinite base group $G$ with $b=|S|$ and write
+\[
+ \Lambda(v)=\inf_{1\le |U|\le v}\lambda(U),\qquad
+ Z_N(a)=\EE\big[\one_{\{Y_N=e\}}e^{-aR_N}\big],\quad a>0.
+\]
+Thus $Z_N(\log q)=p_N$. The profile uses the normalized transition matrix $K$, including its factor $\frac{1}{b}$.
+
+\begin{theorem}\label{thm:variational}
+For every $a>0$ and $0<\epsilon<a$ there is a constant $C=C(a,\epsilon,b)$ such that, for all $N\ge2$,
+\begin{equation}\label{eq:variational}
+ Z_N(a)\le C N\sum_{v=1}^\infty
+ \exp\left(-(a-\epsilon)v-
+ \frac{N\Lambda(v)}{(1+C\sqrt{\Lambda(v)})^2}\right).
+\end{equation}
+If $\Lambda(v)\to0$, then as $N\to\infty$ through lengths with $\PP(Y_N=e)>0$,
+\begin{equation}\label{eq:varlim}
+ -\log Z_N(a)\sim \inf_{v\in\N,\ v\ge1}\big(av+N\Lambda(v)\big).
+\end{equation}
+\end{theorem}
+
+\subsection{Removing the large components of level sets}
+
+Write $\partial U$ for the set of undirected edges with exactly one endpoint in $U$. Fix $0<\gamma<1$. Suppose $D\subseteq G$ has the property that every finite connected $U\subseteq D$ with $|U|>v$ satisfies
+\begin{equation}\label{eq:expansion}
+ |\partial U|>\gamma |U|.
+\end{equation}
+We claim that the killed transition operator on $D$ satisfies
+\begin{equation}\label{eq:sweep}
+ 1-\|K_D\|_{2\to2}\ge
+ \frac{\Lambda(v)}{(1+C_\gamma\sqrt{\Lambda(v)})^2},
+ \qquad C_\gamma=\sqrt{2}\,b/\gamma .
+\end{equation}
+
+Let $u$ be a nonnegative finitely supported unit vector on $D$, extended by zero. For every $t\ge0$, keep just the components of $\{u>t\}$ of size greater than $v$. These sets decrease with $t$ and are the superlevel sets $\{h>t\}$ of a function $0\le h\le u$. Indeed set $h(x)$ equal to the supremum of the thresholds at which $x$ is retained, with an empty supremum taken as zero. Each retained component persists for a small increase in $t$ by finiteness. If $x\sim y$ and $u(x)\ge u(y)$, then at every $t<u(y)$ the two vertices lie in the same component. Thus
+\[
+ h(y)=\min(h(x),u(y)),\qquad
+ 0\le h(x)-h(y)\le u(x)-u(y).
+\]
+In particular $\cE_K(h),\cE_K(u-h)\le\cE_K(u)$. On each component of $\{u-h>0\}$ the function $h$ is constant by the same identity. Such a component cannot contain more than $v$ vertices, since at its constant threshold it would have been retained. Summing on these components gives
+\[
+ \Lambda(v)\|u-h\|_2^2\le\cE_K(u-h)\le\cE_K(u).
+\]
+On the other hand \eqref{eq:expansion} applies to all components of $\{h^2>t\}$. Integrate their boundary sizes over $t$ to obtain
+\[
+ \gamma\|h\|_2^2
+ \le \sum_{\{x,y\}}|h(x)^2-h(y)^2|
+ \le \big(b\cE_K(h)\big)^{1/2}\big(2b\|h\|_2^2\big)^{1/2}.
+\]
+Therefore $1\le\|u-h\|_2+\|h\|_2\le
+(\Lambda(v)^{-\frac{1}{2}}+C_\gamma)\sqrt{\cE_K(u)}$.
+Taking absolute values of a vector bounds the absolute quadratic form of $K_D$ by its quadratic form on the resulting nonnegative vector. Density proves \eqref{eq:sweep} also for infinite $D$. Here $\Lambda(v)>0$, since from any point of a set of $v$ vertices one can follow a simple path to the exterior in at most $v$ steps. Telescoping from a maximum of $|u|$ on that set gives $\Lambda(v)\ge \frac{1}{bv^2}$.
+
+\subsection{Counting sets and rooting a closed walk}
+
+Independently declare every vertex open with probability $e^{-a}$. By independence, $Z_N(a)$ is the joint probability that the walk returns to $e$ at time $N$ and all its visited sites are open. For each $x$ let $M(x)$ be the largest size of a finite connected open set $U$ containing $x$ with $|\partial U|\le\gamma |U|$. Use zero if no such set exists and infinity if the sizes are unbounded.
+
+The number of connected sets $U$ containing $x$ with $|U|=m$ and $|\partial U|\le\gamma m$ is at most
+\[
+ \binom{m+\lfloor\gamma m\rfloor}{\lfloor\gamma m\rfloor}.
+\]
+To see this, explore from $x$, testing previously unexamined neighbors in a fixed order and expanding only from vertices in $U$. Record success for each included vertex, starting with $x$, and failure for each excluded vertex examined. There are $m$ successes and at most $\lfloor\gamma m\rfloor$ failures. Padding with failures to the indicated length preserves decoding, since the exploration ends when the queue empties. The bound is at most $\exp(\epsilon m)$ for all $m$ if $\gamma$ is sufficiently small, by $\binom nk\le(\frac{en}{k})^k$ for $k>0$. Hence
+\begin{equation}\label{eq:bad}
+ \PP(M(x)\ge v)\le C e^{-(a-\epsilon)v}
+ \qquad(v\ge1).
+\end{equation}
+This estimate concerns just the open sites.
+
+For $v\ge1$ let $D_v$ consist of the open $x$ with $M(x)\le v$. It satisfies \eqref{eq:expansion}. For a returning walk through open sites put
+\[
+ V=\max\{1,M(Y_0),\ldots,M(Y_{N-1})\}.
+\]
+If $V=v$, the whole walk stays in $D_v$. When $v>1$ it visits some $x$ with $M(x)\ge v$. For $v>1$, summing over a time $j$ of such a visit gives the upper bound
+\begin{equation}\label{eq:reroot}
+ \sum_{j=0}^{N-1}\sum_{x\in G}
+ \EE\!\left[K_{D_v}^j(e,x)\one_{\{M(x)\ge v\}} K_{D_v}^{N-j}(x,e)\right]
+ =N\EE\!\left[\one_{\{M(e)\ge v\}}K_{D_v}^N(e,e)\right]
+\end{equation}
+for this part of $Z_N(a)$. Killed kernels are extended by zero off their domain, including at time zero. For the equality, translate by $x^{-1}$ inside each expectation. The open-site law and the walk are invariant, and summing over $x^{-1}$ concatenates the two transitions in reverse order. This step avoids counting all possible positions of a large open set. By \eqref{eq:sweep} and \eqref{eq:bad}, the last expression is at most the $v$th summand in \eqref{eq:variational}, including the prefactor. For $V=1$ use \eqref{eq:sweep} on $D_1$, enlarging the constant.
+
+Almost surely $M(x)<\infty$ for all $x$ by \eqref{eq:bad}. Summing over $v$ proves \eqref{eq:variational}.
+
+\subsection{The first order of the return cost}
+
+Assume $\Lambda(v)\to0$ and first take $N$ even. Let $J_N$ denote the infimum in \eqref{eq:varlim}. Since $\Lambda(v)\ge\frac{1}{bv^2}$ we have $J_N\gtrsim N^{\frac{1}{3}}$. Also $J_N=o(N)$ by first fixing $v$, letting $N$ tend to infinity and then letting $v$ increase. A minimizing integer $v$ therefore satisfies $v=O(J_N)$ and $\Lambda(v)=o(1)$. The proof of \eqref{eq:contain} applies with $a$ in place of $\log q$ and yields
+\[
+ -\log Z_N(a)\le av+\log v-N\log(1-\Lambda(v))
+                 \le (1+o(1))J_N .
+\]
+Here one may approach the infimum defining $\Lambda(v)$ by finite sets of sizes at most $v$.
+
+For the lower bound fix $0<\xi<1$ and choose $0<\epsilon<\frac{a\xi}{2}$ in \eqref{eq:variational}. For all sufficiently large $v$, the exponent with its sign reversed is at least
+\[
+ (1-\xi)\big(av+N\Lambda(v)\big)+\epsilon v.
+\]
+The remaining finite set of $v$ contributes at most $C_\xi N e^{-c_\xi N}$ including the prefactor. Thus $-\log Z_N(a)\ge(1-\xi)J_N-O_\xi(\log N)$ for large $N$. Letting $\xi$ tend to zero proves \eqref{eq:varlim} for even lengths.
+
+The lower bound on $-\log Z_N(a)$ works without change for odd $N$. If the base admits a return of odd length $l$, concatenating two returns and bounding the size of the union of their ranges by the sum gives
+\[
+ Z_N(a)\ge Z_{N-l}(a)Z_l(a)\qquad(N>l,\ N\text{ odd}).
+\]
+Since $0\le J_N-J_{N-l}\le l$ by $0<\Lambda(v)\le1$, the upper bound follows from the even case.

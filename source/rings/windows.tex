@@ -1,0 +1,86 @@
+\section{Small resistance across prescribed numbers of annuli}\label{sec:counter}
+
+Ebrahimnejad and Lee \cite[Theorems~1.5 and~3.17]{EL} show that recurrence can coexist with summable resistances on dyadic scales. In particular, for rational $d>3$ and $0<\epsilon<1$, their examples are recurrent unimodular random planar graphs of uniform volume growth $r^d$ with
+\[
+ \Reff(\overline B(o,r),V\setminus\overline B(o,2r))
+ \lesssim_\epsilon r^{-1+\epsilon}
+\]
+at the root almost surely, where $\overline B$ denotes a closed ball. The discussion after their Theorem~1.5 explains the obstruction to joining the currents with uniformly spread boundary distributions. We now allow the outer radius in the resistance measurement to grow arbitrarily fast relative to the inner radius.
+
+\begin{theorem}\label{thm:counter}
+Fix any real $d>2$ and any sequence $(l_k)_{k\ge1}$ of positive integers. There is an infinite connected one-ended simple graph of bounded degree on which simple random walk is recurrent and
+\begin{equation}\label{eq:uniform}
+ |B(x,r)|\asymp_d r^d\qquad(x\in V,\ r\ge1).
+\end{equation}
+For a specified root $o$ let $S_0=\{o\}$ and $S_k$ be the sphere of radius $2^k$ for $k\ge1$. The corresponding annuli are connected and
+\begin{equation}\label{eq:windows}
+ R_{k,k+l}\asymp_d 2^{-(d-2)k}
+ \qquad(k\ge1,\ 1\le l\le l_k).
+\end{equation}
+If \eqref{eq:uniform} is required only at $o$, the graph can also be chosen planar.
+\end{theorem}
+
+In particular we can replace $l_k$ by $\max(k,l_k)$ to include every fixed length eventually. The order in \eqref{eq:windows} is the smallest possible under the root volume upper bound and bounded degree. Indeed every unit flow must cross each of the $2^k$ disjoint level cuts up to distance $2^{k+1}$. These cuts contain at most $C 2^{kd}$ edges altogether, so Cauchy--Schwarz gives resistance at least $c 2^{-(d-2)k}$.
+
+\subsection{Two branches}
+
+The graph has two branches with a common root. Inside each branch the levels are numbered $n=1,2,\ldots$. In alternation we reduce one branch or the other to a single vertex at selected levels. Choose integers $m_1\ge4$ and
+\[
+ m_{j+1}>\max\Big\{m_j+2,\ \max_{1\le k\le m_j}(k+l_k)\Big\}.
+\]
+Mark the level $3\cdot 2^{m_j-1}$ in the first branch for even $j$ and in the second for odd $j$. Also mark level zero in both branches. Thus within a branch consecutive positive marked levels differ by at least a factor four. Every prescribed interval of annulus indices $k,\ldots,k+l_k-1$ contains at most one $m_j$.
+
+In a given branch write $D(n)$ for the distance on the integer line from $n$ to its nearest marked level, and put
+\[
+ t(n)=\lfloor\log_2\max(1,D(n))\rfloor,\qquad
+ b_i=2^{\lfloor(d-1)i\rfloor-\lfloor(d-1)(i-1)\rfloor}.
+\]
+At level $n$ take all words of length $t(n)$ with letter $i$ in $\{0,\ldots,b_i-1\}$. The empty word gives a single vertex. For $n=0$ identify the two empty words at the root. Join two words at consecutive levels whenever the longer extends the shorter, using equality for equal lengths. Since consecutive lengths differ by at most one, the vertical degrees are bounded. At a positive level $n=2^{i-1}(2a+1)$ with $i\le t(n)$ join any two words differing only in letter $i$. The degree bound still depends only on $d$. Denote the level size in this branch by
+\[
+ M(n)=2^{\lfloor(d-1)t(n)\rfloor}\asymp_d \max(1,D(n))^{d-1}.
+\]
+
+Within a branch the part of each annulus from level $2^k$ to level $2^{k+1}$ is connected, even assigning edges within the last level to the next annulus. Every vertex has an inward neighbor. It suffices to connect two words at level $2^k$ differing only in a single letter $i\le t(2^k)\le k$. Follow the two words forward, appending the same letters whenever necessary. Either the differing letter is deleted, or it can be changed at an allowed level strictly before $2^{k+1}$, since $2^k$ consecutive levels contain an allowed position for $i$. The initial piece through level two is connected through the root. The same argument shows each tail beyond any level is connected.
+
+\subsection{Connections between the branches}
+
+We use a path of dyadic length $L$ with finite graphs attached at individual interior vertices. For $d>2$, \paperref{exits}{lem:wire} gives such a graph $J_L$ of degree bounded in terms of $d$, diameter at most $C_d L$, size comparable to $L^d$ and
+\[
+ |B_{J_L}(z,r)|\asymp_d r^d\qquad(z\in J_L,\ 1\le r\le L).
+\]
+One attaches a block of scale $2^i$ at path position $a$ when $2^i$ is the largest power of two dividing $a$. Each block meets the path in one point, so the resistance between endpoints is exactly $L$. Take $C_d\ge1$.
+
+Choose an integer $b\ge4$ with $C_d2^{-b}\le\frac{1}{8}$. For $k\ge b$ join the all-zero words of the two branches at level $2^k+2^{k-2}$ by a fresh copy of $J_{L_k}$, where $L_k=2^{k-b}$. For $1\le k<b$ join the branches by a single edge between their all-zero words at level $2^k$. These connections preserve the distances of all branch vertices from $o$. Every internal vertex of a joining graph has distance strictly between $2^k$ and $2^{k+1}$ since its distance to either endpoint is at most $\frac{2^k}{8}$. Thus the dyadic annuli are connected. Past any fixed finite ball, the two branch tails communicate by infinitely many connections. All remaining initial pieces are finite, so the graph has one end.
+
+\subsection{Uniform volume}
+
+The estimate at the root follows first. Each branch has at most $C_d n^{d-1}$ vertices at level $n$, and summing $|J_{L_k}|\lesssim_d 2^{dk}$ up to the ball radius preserves the desired upper bound. In each dyadic interval $[2^k,2^{k+1}]$ at least one branch has no positive mark. The positions of the marks ensure $D(n)\ge \frac{n}{4}$ throughout that interval in this branch. Summing its level sizes proves the lower bound.
+
+We give the local estimates at a vertex of level $n$ within one branch. For $1\le r<\frac{n}{8}$, paths of length less than $r$ in the branch stay in an interval of levels of length at most $2r$. If $D(n)\le4r$, the total size of these levels is at most $C_d r^d$. Otherwise the smallest and largest word lengths there differ by at most two. Choose $i$ with $2r<2^i\le4r$. All positions allowing a change of a letter of index greater than $i$ are multiples of $2^i$, so at most one such position occurs. Appending or deleting letters affects only the last two variable positions. Thus at most a bounded number of letters beyond $i$ can vary, giving at most $C_d r^{d-1}$ words per level.
+
+In this radius range the interval meets at most one connection level. Indeed the levels used for consecutive connections grow by a factor at least two. A path crossing into the other branch has to start there at the corresponding endpoint, and a return through this connection leads back to the same vertex. Hence the intrinsic bounds for the two branches and the bound for the part of $J_{L_k}$ reached from its endpoints give the upper bound on the graph. For $r\ge \frac{n}{8}$, use $B(x,r)\subseteq B(o,9r)$.
+
+For the lower bound suppose $r\le2n$, taking $r$ sufficiently large. Within $\frac{r}{4}$ steps along the branch one can reach a level $n'$ with $D(n')\ge \frac{r}{16}$. Indeed take $n'=n$ if possible. Otherwise the nearest mark $p$ satisfies $p\ge n-\frac{r}{16}\ge\frac{7r}{16}$, and $n'=p+\lceil \frac{r}{8}\rceil$ works by the spacing of positive marks. Choose $i$ with $\frac{r}{256}<2^i\le \frac{r}{128}$. For the next $2^{i+1}$ levels the word length is at least $i$. Sweep forward through the first $2^i$ of these levels, changing each of the first $i$ letters as desired at its allowed position. There are then $2^{\lfloor(d-1)i\rfloor}$ different prefixes and all can be retained over the next $2^i$ levels. The distance used is at most $\frac{r}{4}+2^{i+1}+i<r$, giving the required number of vertices. For $r>2n$ use $B(o,\frac{r}{2})\subseteq B(x,r)$.
+
+Finally for $x$ inside a joining graph use its intrinsic bounds and, for the upper estimate, the two endpoint balls. For the lower bound between $L_k$ and $2C_d L_k$ use monotonicity, and beyond this range use an endpoint ball of radius $\frac{r}{2}$. This proves \eqref{eq:uniform}.
+
+\subsection{Current and recurrence}
+
+For $1\le l\le l_k$ at least one branch has no mark in $[2^k,2^{k+l}]$. In this branch $D(n)\ge \frac{n}{4}$ throughout, by the position of every possible exterior mark. Send one unit along this branch, distributing it uniformly over all edges joining consecutive levels. The incoming and outgoing distributions at any intermediate level are both uniform, by the prefix rule. The energy is
+\[
+ \sum_{n=2^k}^{2^{k+l}-1}\frac1{\max(M(n),M(n+1))}
+ \lesssim_d \sum_{n\ge2^k}n^{1-d}\lesssim_d 2^{-(d-2)k},
+\]
+as required for \eqref{eq:windows}.
+
+Suppose a unit flow to infinity had finite energy. Let $q_k$ be the signed current crossing from the first branch to the second on the $k$th joining path. The net current into each finite attachment is zero, so the path carries $q_k$ throughout. Thus
+\[
+ \sum_{k\ge b}|q_k|\le
+ \left(\sum_{k\ge b}L_k^{-1}\right)^{1/2}
+ \left(\sum_{k\ge b}L_k q_k^2\right)^{1/2}<\infty .
+\]
+The net forward currents in the two branches change only at these connection levels and tend to limits $a$ and $1-a$. At every marked positive level in either branch the cut to the next level is a single edge. Each branch has infinitely many such cuts, forcing both limits to vanish. The contradiction proves recurrence by \cite[Theorem~2.11]{LP}.
+
+\subsection{The planar version}
+
+Keep the same levels and prefix edges. Inside each level replace the horizontal edges by a path joining all words in lexicographic order. Draw each branch in a separate vertical strip with the all-zero words facing the gap. Extensions of a fixed prefix are consecutive, so the edges in each strip can be drawn without crossing. Use a bare path of the same length for each connection in the gap. This preserves the degree bound, one-endedness, root volume growth, connectedness of the dyadic annuli and both flow arguments. It proves the last assertion of Theorem~\ref{thm:counter}.

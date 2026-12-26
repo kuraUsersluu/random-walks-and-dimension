@@ -1,0 +1,15 @@
+\section{The construction with triangles}\label{sec:triangles}
+
+For $m=3$ we use the same network without its terminal edges. Replace every vertex by a triangle. Its three star arms are all $\frac{1}{3}$. Put the ports at position $2$ of the top triangles. A chain of $l$ unit $b$-edges with $l-1$ intermediate triangles between two old vertices has resistance
+\[
+           \frac13+l+(l-1)\frac23+\frac13=\frac{5l}3
+\]
+between their star centres. Thus a common scaling realizes all the required resistances with at least a hundred intermediate triangles on each edge. We can again make the number of positions arbitrarily large. The equal arms added at the ports preserve~\eqref{eq:response}.
+
+Orient each chain arbitrarily. At an intermediate triangle use position $1$ for the incoming edge and $0$ for the outgoing edge, leaving $2$ fixed by $b$. We may reverse this choice without changing the resistances. On one chain take consecutive intermediate triangles
+\[
+                P_{-1}, P_0,P_1,\ldots,P_7
+\]
+well away from the ends. Reverse the choices at $P_2$ and $P_4$. We need at most one further reversal, as follows.
+
+The graph before replacement contains a cycle since it is finite with minimum degree two. Choose a triangle on the corresponding subdivided cycle, at least ten triangles from any junction or previous designated triangle. Require that no colouring by $\Z/3\Z$ increases by one under $a$ and stays constant along every internal $b$-edge. Such a colouring would force the sum of the changes of position around this cycle to vanish modulo three. At the chosen triangle the change can be either $1$ or $-1$, so choose its orientation to make the sum nonzero. This fixes the internal moves. Use the same convention on ports and unused positions as in Section~\ref{sec:cycles}.

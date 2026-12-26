@@ -1,0 +1,66 @@
+\section{Passage times between successive spheres}\label{sec:layers}
+
+We work first in continuous time and write $L$ for the positive Laplacian, so the generator is $-L$. The reference walk on $\Z$ has rate $\frac{1}{2}$ in each direction. For its absolute value let $f_i(s)$ be the Laplace transform of the time from the first visit to $i$ until the first visit to $i+1$. These times are independent. Conditioning on the first jump from $i$ gives
+\begin{equation}\label{eq:target}
+ f_0(s)=\frac1{1+s},\qquad
+ f_i(s)=\frac{1+f_{i-1}(s)f_i(s)}{2(1+s)}
+       =\frac1{2(1+s)-f_{i-1}(s)}.
+\end{equation}
+For general birth-and-death processes, Karlin and McGregor \cite[p.~1131, above (41), and p.~1133, (45)]{KM} express the transform from $m$ to $n>m$ as a quotient $\frac{Q_m(-s)}{Q_n(-s)}$ of the associated orthogonal polynomials and give the product from zero. Fill \cite[Theorem~1.1]{Fill} gives a product formula for the time to reach $d$ from zero in an irreducible continuous-time chain on the nonnegative integers whose upward jumps have size one.
+
+\subsection{Transitions between groups}
+
+Take $S_0=\{o\}$. For $i\ge1$ split $S_i$ into two nonempty finite groups indexed by $a=1,2$. Assign to group $a$ at level $i$ two positive numbers $K_{i-1}^a,K_i^a$, the total rates from this group to $S_{i-1},S_{i+1}$, respectively. Take $K_0^1=K_0^2=\frac{1}{2}$. For each $i\ge1$ choose a strictly positive two-by-two matrix $C_i$ with both row sums and column sums given by $(K_i^1,K_i^2)$. In particular $C_i(a,b)$ will be the total rate from group $a$ at level $i$ to group $b$ at level $i+1$.
+
+Within a group, temporarily suppress $i,a$ and write
+\[
+ A=K_{i-1}^a+K_i^a,\qquad h=K_{i-1}^a/K_i^a .
+\]
+Choose a symmetric positive definite matrix $T$ on the group with nonpositive off-diagonal entries, eigenvalues at most two and
+\[
+ w=T\one>0,\qquad \one^Tw=A,\qquad \nu=w/A .
+\]
+Use jump rates $-T(x,y)$ for distinct vertices of this group, and no jumps to the other group at the same level. Restoring the indices on $\nu$, set
+\begin{equation}\label{eq:cut}
+ c(x,y)=C_i(a,b)\nu_i^a(x)\nu_{i+1}^b(y)
+\end{equation}
+across consecutive groups, with $c(o,y)=K_0^b\nu_1^b(y)$ at the first cut. Use these same rates in reverse. There are no other edges.
+
+Each vertex in a group has total rate $w(x)$ to other levels, so $T$ is exactly the diagonal block of $L$. In particular all jump rates out of individual vertices are bounded by two. The graph is locally finite, the sets $S_i$ are its distance spheres, and the complement of each root ball $B_i$ is connected because each consecutive pair of spheres is joined completely.
+
+Given the destination group, the history strictly before the jump and the time of the jump, the arrival vertex has law $\nu$. This follows from the product in \eqref{eq:cut}, with the same rule for the first jump from the root. From this arrival law the time to leave the group has density $\nu^T e^{-tT}w$ and transform
+\begin{equation}\label{eq:transform}
+ g(s)=\frac1A w^T(sI+T)^{-1}w.
+\end{equation}
+The probabilities of moving outward and inward upon leaving are $\frac{1}{1+h}$ and $\frac{h}{1+h}$. These probabilities and the conditional distributions of the destination group given the direction are independent of the time spent in the group. Indeed the exit rates to all possible groups have the same proportions at every vertex.
+
+\begin{lemma}\label{lem:passage}
+Suppose the transform at each group of level $i\ge1$ satisfies
+\begin{equation}\label{eq:need}
+ g(s)=\frac{1+h}{2(1+s)-(1-h)f_{i-1}(s)} .
+\end{equation}
+Then the successive sphere passage times are independent with transforms $f_i$. The conclusion holds for every choice of the matrices $C_i$ with the specified marginals.
+\end{lemma}
+\begin{proof}
+The time to leave the root is exponential with mean one. Suppose that, starting from the entrance distribution of \emph{each} group at $i-1$, the time to reach level $i$ has transform $f_{i-1}$. Write $F_a$ for the transform from entrance into group $a$ at $i$ to the first visit to $i+1$, at a fixed $s\ge0$. Given an inward departure from group $a$, let $D_{ab}$ be the expectation of $e^{-s t}$ times the indicator of a return to level $i$ in group $b$, where $t$ is the time from that departure until the return. The induction hypothesis gives
+\[
+ \sum_b D_{ab}=f_{i-1}(s).
+\]
+All passages are almost surely finite since the levels up to any fixed index have finite union. Conditioning on the first departure from the group gives
+\[
+ F_a=\frac{g(s)}{1+h}\left(1+h\sum_b D_{ab} F_b\right),
+\]
+with $g,h$ for that group. The linear part has maximum row sum strictly less than one. By \eqref{eq:need} the constant vector $F_a=f_i(s)$ solves the equation, since
+\[
+ \big(2(1+s)-(1-h)f_{i-1}(s)\big)f_i(s)
+ =1+h f_{i-1}(s)f_i(s).
+\]
+Uniqueness completes the induction. At the first visit to level $i$ the conditional law of the next passage duration is therefore the same in both groups, independently of all previous passage durations. This proves independence.
+\end{proof}
+
+Differentiation of \eqref{eq:target} gives $-f_i'(0)=2i+1$. Since $T^{-1}w=\one$, \eqref{eq:transform} gives the size of the group as $-Ag'(0)$. By \eqref{eq:need} this requires
+\begin{equation}\label{eq:size}
+ |S_i^a|=(2i+1)K_i^a-(2i-1)K_{i-1}^a,\qquad
+ |B_i|=(2i+1)(K_i^1+K_i^2),
+\end{equation}
+where $S_i^a$ denotes the group. The second formula follows by summation, using $|B_0|=1$. The next section realizes the prescribed transforms under conditions that make all these sizes integers.

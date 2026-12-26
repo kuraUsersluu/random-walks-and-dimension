@@ -1,0 +1,104 @@
+\section{Distances at all times for growth degree above two}\label{sec:early}
+
+A short initial segment of the bridge is unlikely to visit only a small number of base vertices. To use this information later in the bridge we prove a monotonicity property for the Laplace transform of the number of nonidentity lamps.
+
+\begin{lemma}\label{lem:slow}
+Under the hypotheses of Theorem~\ref{thm:all}, for the unconditioned walk and all integers $k\ge1$,
+\[
+ \PP\big(|\supp\eta_k|\le c k\big)\le C e^{-c k^\delta}.
+\]
+\end{lemma}
+\begin{proof}
+We first prove the bound for $R_k$. If a set $U$ has at most $k$ vertices, then from any starting point $x$, Lemma~\ref{lem:base} gives
+\begin{equation}\label{eq:occupy}
+ \sum_{j\ge0}\PP_x(Y_j\in U)
+ \le\sum_{j\ge0}\min\{1,Ck(1+j)^{-D/2}\}
+ \le C_1 k^{2/D}.
+\end{equation}
+The sum is split at $k^{\frac{2}{D}}$ and $D>2$. Likewise the expected total number $M$ of visits to the starting point, counting time zero, is finite. In $l$ successive steps the expected number of distinct positions at times $1,\ldots,l$ is at least $\frac{l}{M}$. Indeed after the first visit in this interval to each position, its expected number of visits including that one is at most $M$.
+
+Take $l=\lceil 2MC_1 k^{\frac{2}{D}}\rceil$ and divide the first $k$ steps into $m=\lfloor \frac{k}{l}\rfloor$ full blocks and a possible remainder. For any full block the vertices seen up to its start form a set of size at most $k$. Conditional on the past, by \eqref{eq:occupy} the expected number of new vertices in the block is at least
+$\frac{l}{M}-C_1 k^{\frac{2}{D}}\ge \frac{l}{2M}$. This number is at most $l$, so its probability of being at least $\frac{l}{4M}$ is at least $\theta=\frac{1}{4M}$. Let $J$ be the number of blocks attaining this value or more. Successive conditioning gives
+\[
+ \EE e^{-J}\le (1-\theta(1-e^{-1}))^m,\qquad
+ \PP(J\le \theta m/2)\le e^{-c m}.
+\]
+For large $k$, $m\gtrsim k^\delta$ and $ml\ge \frac{k}{2}$. Distinct blocks count disjoint sets of new vertices. This proves $\PP(R_k\le c k)\le C e^{-c k^\delta}$.
+
+Conditional on the base path, $|\supp\eta_k|$ is binomial with $R_k$ trials and success probability $1-\frac{1}{q}$. Applying the same exponential bound to the binomial variable on $R_k>c k$ proves the result.
+\end{proof}
+
+\begin{lemma}\label{lem:monotone}
+On any group $W$, let $X_j$ be a symmetric finitely supported random walk from $e$, and let $\varphi:W\to[0,1]$ be positive definite with $\varphi(e)=1$. For even $N$ with $p_N>0$ the sequence
+\[
+ u_j=\EE_N\varphi(X_{2j}),\qquad 0\le j\le N/2,
+\]
+is log-convex and symmetric about $\frac{N}{4}$. In particular it is nonincreasing up to $\frac{N}{4}$.
+\end{lemma}
+\begin{proof}
+Use the Hilbert space obtained from symbols $v_x$, $x\in W$, with inner products $\langle v_x,v_y\rangle=\varphi(x^{-1}y)$, by factoring out the vectors of zero norm and completing. Left multiplication gives orthogonal operators $\pi(g)v_x=v_{gx}$. On the tensor product of $\ell^2(W)$ with this space, use left and right translations
+\[
+ L_g\one_x=\one_{gx},\quad R_g\one_x=\one_{xg^{-1}},\qquad
+ A=\sum_g\mu(g)L_g\otimes\pi(g),\qquad
+ B=\sum_g\mu(g)R_g\otimes I,
+\]
+where $\mu$ is the step distribution. The operators $A,B$ commute and are self-adjoint by symmetry of $\mu$. For $v=\one_e\otimes v_e$, expanding gives
+\begin{align*}
+ \langle v,A^{2j}B^{N-2j}v\rangle
+ &=\sum_x \PP(X_{2j}=x)\PP(X_{N-2j}=x)\varphi(x)\\
+ &=p_N u_j .
+\end{align*}
+This proves symmetry. The left side equals $\|A^jB^{\frac{N}{2}-j}v\|^2$. For an interior index it also equals
+\[
+ \left\langle A^{j-1}B^{N/2-j+1}v,\ A^{j+1}B^{N/2-j-1}v\right\rangle .
+\]
+Cauchy--Schwarz gives $u_j^2\le u_{j-1}u_{j+1}$. The terms are positive since the vertex $e$ has positive mass at every even time under this bridge. Symmetry and log-convexity imply the asserted monotonicity.
+\end{proof}
+
+For the walk on $F\wr G$ take
+\begin{equation}\label{eq:pd}
+ \varphi(\eta,x)=\exp(-\lambda|\supp\eta|),\qquad \lambda>0 .
+\end{equation}
+To check positive definiteness, the lamp support of $(\eta,x)^{-1}(\xi,y)$ has size equal to the number of sites where $\eta$ and $\xi$ differ. For any finite list of states only finitely many sites are involved. At one site use the vectors
+$\sqrt{e^{-\lambda}}v_*+\sqrt{1-e^{-\lambda}}v_z$, $z\in F$, where $v_*$ and the $v_z$ are orthonormal. Their inner products are one for equal symbols and $e^{-\lambda}$ otherwise. Tensoring over the sites gives the required Gram matrix.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Take $N$ even. For even $k\le \frac{N}{2}$ and an event $E$ determined by the first $k$ steps, the diagonal bound at time $N-k$ and concavity give
+\begin{equation}\label{eq:density}
+ \PP_N(E)\le \frac{p_{N-k}}{p_N}\PP(E)
+     \le \exp\big(k f(N)/N\big)\PP(E).
+\end{equation}
+By \eqref{eq:cost}, for $k\le \epsilon N^\alpha$,
+\[
+ k f(N)/N\le C k^\delta k^{2/D} N^{\alpha-1}
+             \le C\epsilon^{2/D} k^\delta ,
+\]
+since $\frac{2\alpha}{D}=1-\alpha$. Thus for sufficiently small fixed $\epsilon$, Lemma~\ref{lem:slow} and \eqref{eq:density} show that
+\begin{equation}\label{eq:early}
+ \PP_N(|\supp\eta_k|\le c_1 k)\le C e^{-c_2 k^\delta}
+                  \qquad(2\le k\le \epsilon N^\alpha,\ k\text{ even}).
+\end{equation}
+
+Let $k_0$ be the largest even integer at most $\epsilon N^\alpha$, with $N$ large enough that $k_0\ge2$. Set $\lambda=k_0^{\delta-1}$. At $k_0$ the expected value of \eqref{eq:pd} is at most
+\[
+ C e^{-c_2 k_0^\delta}+e^{-c_1 k_0^\delta}\le C' e^{-c_3 k_0^\delta}
+\]
+by \eqref{eq:early}. By Lemma~\ref{lem:monotone} the same upper bound holds at every even $k$ with $k_0\le k\le N-k_0$. Consequently
+\[
+ \PP_N(|\supp\eta_k|\le c_3 k_0/2)\le C' e^{-c_3 k_0^\delta/2}
+\]
+there. Reversing a bridge preserves its law. These estimates, \eqref{eq:early} and \eqref{eq:traversal} give for some $c>0$
+\[
+ \PP_N(d(e,X_j)< c m_N(j))\le C e^{-c m_N(j)^\delta}
+                         \qquad (0\le j\le N).
+\]
+Here the bound extends to odd times by moving one step to an even time and adjusting constants for bounded $m_N(j)$.
+
+Summing from $h$ to $N-h$ costs at most
+\[
+ C\sum_{i\ge\lfloor h\rfloor} e^{-c i^\delta}
+    +CN e^{-c N^{\alpha\delta}}
+ \le C' e^{-c' h^\delta}.
+\]
+For the upper bound, use $d(e,X_j)\le \min(j,N-j)$ and the upper estimate on $H_N$ in Theorem~\ref{thm:power}. For odd $N$ apply \eqref{eq:odd} to the failure of the lower bound, observing that $m_{N+l}(j)\ge m_N(j)$ on $0\le j\le N$ and $[h,N-h]\subseteq[h,N+l-h]$. The same upper estimate holds by Theorem~\ref{thm:power}. Enlarging constants covers the remaining bounded lengths.
+\end{proof}

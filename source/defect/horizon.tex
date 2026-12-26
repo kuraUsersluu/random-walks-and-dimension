@@ -1,0 +1,67 @@
+\section{A single minimizer at every time horizon}\label{sec:time}
+
+For $T=\inf\{n\ge1:X_n=o\}$ put
+\[
+ F_G(z)=\EE_o[z^T\one_{\{T<\infty\}}].
+\]
+The first observations of Theorem~\ref{thm:firstcycle} admit a strengthening from eventual return to the distribution of $T$.
+
+\begin{theorem}\label{thm:time}
+For either observation in Theorem~\ref{thm:firstcycle}, let $C_L$ be the extremizing graph in that theorem, with $L=2h+1$ or $2k$ respectively. Every graph $G$ realizing the observation satisfies
+\[
+ \PP_o^G(T\le n)\ \ge\ \PP_o^{C_L}(T\le n)
+ \qquad(n\ge0).
+\]
+Simultaneous equality for all $n$ characterizes $C_L$ up to rooted isomorphism.
+\end{theorem}
+
+\begin{proof}
+For a rooted covering $M\to G$, a return on $M$ projects to a return on $G$. Thus $\PP_o^G(T\le n)\ge\PP_o^M(T\le n)$ for every $n$. Retain a single identification or a single same-level edge as in the proof of Theorem~\ref{thm:first}. The resulting covering graph $M$ has a path of length $m\ge0$ from $o$ to a unique cycle of length $l\ge3$, with regular branches filling the unused degrees. In either problem
+\[
+ d=2m+l\in\{L-1,L\}.
+\]
+We compare $M$ first with the cycle through the root of length $d$, then, if necessary, with the cycle of length $d+1$.
+
+Let $u=u(z)$ be the generating function of the hitting time of one fixed neighbor in the $D$-regular tree. It has nonnegative coefficients, $u(0)=0$ and
+\[
+ Du=z(1+a u^2).
+\]
+Indeed a first step to another neighbor requires two successive hits at distance one. The generating function for a return to the tree root is $zu$, and for hitting a fixed vertex at distance $j$ it is $u^j$ by successive hits along the geodesic. Hence the lifted walk count of Section~\ref{sec:counts}, with time weights $z^n$, gives
+\[
+ \frac{1}{1-F_M(z)}
+ =\frac1{1-zu}\left(1+\frac{2u^d}{1-u^l}\right),
+ \qquad
+ F_M(z)=zu+2(1-zu)\frac{u^d}{1-u^l+2u^d}.
+\]
+Here $\frac{1}{1-F_M(z)}$ sums returns including time zero by renewal. The formula for $C_d$ has $m=0$ and $l=d$.
+
+The coefficient of $z^n$ in $\frac{F_G(z)}{1-z}$ is the return probability by time $n$. The change of variable gives the useful cancellation
+\[
+ \frac{1-zu}{1-z}=\frac{1+u}{1-au}.
+\]
+For $m\ge1$, subtraction gives
+\begin{equation}\label{eq:earlier}
+ \frac{F_M(z)-F_{C_d}(z)}{1-z}
+ =\frac{2u^{d+l}(1+u)}{1-au}\,
+   \frac{1-u^{2m}}{(1-u^l+2u^d)(1+u^d)} .
+\end{equation}
+For the second comparison,
+\begin{equation}\label{eq:adjacent}
+ \frac{F_{C_d}(z)-F_{C_{d+1}}(z)}{1-z}
+ =\frac{2u^d}{1-au}\,
+   \frac{1-u^2}{(1+u^d)(1+u^{d+1})} .
+\end{equation}
+
+To check the sign coefficient by coefficient, write the last fraction on either right hand side as $B(u)=\sum_{j\ge0}b_j u^j$. It has $b_0=1$. In \eqref{eq:earlier}, $a\ge2$, $l\ge3$ and $d\ge5$ give
+\[
+ \sum_{j\ge0}|b_j|a^{-j}
+ \le\frac{1+2^{-2}}{(1-2^{-3}-2\cdot 2^{-5})(1-2^{-5})}<2
+\]
+by expanding the denominators geometrically. For \eqref{eq:adjacent} the bound is $\frac{1+2^{-2}}{(1-2^{-3})(1-2^{-4})}<2$, since $d\ge3$. Consequently every coefficient of $\frac{B(u)}{1-au}$ is positive, as
+\[
+ [u^j]\frac{B(u)}{1-au}
+ =a^j\left(1+\sum_{i=1}^j b_i a^{-i}\right)
+ \ge a^j\left(1-\sum_{i\ge1}|b_i|a^{-i}\right)>0.
+\]
+The remaining factors have nonnegative coefficients in $u$. Substitution of $u(z)$ preserves coefficientwise nonnegativity, proving both comparisons. Equality at all horizons implies equality in the limit, so Theorem~\ref{thm:firstcycle} proves uniqueness.
+\end{proof}

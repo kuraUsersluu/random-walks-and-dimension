@@ -1,0 +1,59 @@
+\section{Words changing a sparse set of lamps}\label{sec:write}
+
+A pure change at scale $k$ has trivial cursor, binary fields and all other lamp fields. We first prescribe such changes for elements of $E(H_k)$.
+
+\begin{lemma}\label{lem:sparse}
+At $m\ge1$ specified sites of $S_k$ prescribe elements of $E(H_k)$ of word length at most $L$, with $L\ge1$. For every $\delta>0$ the pure change realizing them can be written with length at most
+\[
+                       C_\delta k^{1+\delta}m^t L .
+\]
+In particular the full direct product $E(H_k)^{S_k}$ occurs as a subgroup.
+\end{lemma}
+
+\begin{proof}
+We first separate the sites into classes. At scale $k$ require that the sets of lamps affected by all four sources of two distinct sites in the class be disjoint. This costs a bounded number of colours, since each set has bounded size and each lamp belongs to only a bounded number of sets. For each smaller scale $h$ also record the integer
+\[
+                     \left\lfloor\frac{x\bmod 128h}{h}\right\rfloor
+\]
+for the horizontal position $x$ of the site, using least nonnegative residues. The number of classes is at most $C128^i$ for $k=k_i$, hence at most $C_\delta k^\delta$.
+
+Fix a class and choose for each source its representative $z$ in $[0,128k)$. Each desired word is even in all four letters. We will apply these words in parallel, one letter at a time, keeping the entire field $f$ identical at every use of the same source for the same target. This last condition is useful on the other scales. At $h<k$, the source is congruent to $x$ modulo $128h$. Two sources of the class can affect the same lamp there only by the same generator, since their horizontal residues lie in one interval of length $h$ and distinct sources at that lamp are separated by at least $4h$. At $h>k$ the pulse positions are confined to $[0,128k)$, again too short to use two different generators at a lamp. Hence all changes at other scales cancel by even parity, as do the changes of the marker field. At scale $k$ cancellation away from the targets follows from the source properties and the colouring.
+
+For one letter of each word we need at most $m$ pulses with prescribed sources and labels. Put
+\[
+                      T=\max(1,k m^{-1/d}).
+\]
+Use all binary coefficient lists on the indices with $T<l_j\le \frac{k}{8}$. For each such list put, on $[0,k)$,
+\[
+              f_c(y)=\sum_{j:\,T<l_j\le k/8}
+                                 c_j'\left\lfloor\frac{y}{2l_j}\right\rfloor
+                                               \pmod 2 ,
+\]
+where $c_j'$ denotes the chosen coefficient, and put zero elsewhere. This field can be set and erased in $O(k)$ steps. Its folded values are given by the same formula on the full line because $\frac{k}{2l_j}$ is even. At any prescribed $z$ the components of $\xi_k(z,f_c)$ with $l_j>T$ are an invertible triangular function of the coefficients. The contribution to component $j$ from the term with denominator $2l_j$ is one per unit coefficient, since the two arguments differ by $2l_j$. For smaller denominators their difference after division is even. Assign each required pulse to its unique coefficient list giving the requested high components.
+
+For each list sweep through all assigned $z$ in order. At $z$ correct the remaining components by toggling the necessary bits at $z-l_j$ for $l_j\le T$, apply the pulse, then undo these toggles. This costs $O(T)$ per pulse since all edits are within an interval of length $T$ and the $2q_k$ relevant residues are distinct. The same prescription works across the origin on a finite cursor cycle. Each source used for a particular target therefore sees a field independent of the other requests. Return the cursor and field to their initial states. There are $O((\frac{k}{T})^{d-1})$ lists, including the empty choice, so the cost is at most
+\[
+                    C\big(k(k/T)^{d-1}+m T\big)\lesssim k m^{1-1/d}.
+\]
+In the case $T=1$ we used $m\lesssim k^d$. Repeat for the remaining letters and all classes to prove the lemma.
+\end{proof}
+
+For $g$ in a parent group write $\lambda_k^*(j)$ for the $j$th largest word length of a lamp at scale $k$, using every site including those with length zero. We use the following form of the covering argument for words.
+
+\begin{lemma}\label{lem:write}
+Let $R\ge1$. Suppose $g$ has a word whose cursor stays within $[-R,R]$ on the lifted line. In a finite group the same conclusion below holds with $R=K$ for any $g\in G_K$, $K>0$. With some fixed $A$ and every $\delta>0$,
+\begin{equation}\label{eq:cost}
+     |g|\lesssim_\delta R^{d+\delta}
+         +\sum_{k\le AR} k^{1+\delta}
+             \max_{1\le j\le |S_k|}j^t\lambda_k^*(j),
+\end{equation}
+where the sum is over the scales present.
+\end{lemma}
+
+\begin{proof}
+Use \paperref{recursive}{lem:box} for a word confined to the interval in the hypothesis, with the same $d$ and the same scales. It gives a word costing $C^{1+i}R^d$, where $i$ counts the scales up to $AR$, reproducing the cursor, both binary fields and all lamp fields at $k>AR$. Its other lamps have lengths at most $C^{1+i}$. Here the cursor and the field $f$ can be supplied at the end without pulses, as in the proof there. The first part then ends with $f=0$ and cursor at zero. For a finite group at $R=K$, all scales are small. Reproduce the markers by toggling at their representatives on the whole cycle and supply $f$ and the cursor at the end. Split the marker toggles by the same colours of the positions modulo $128h$ used in Lemma~\ref{lem:sparse}, now for every scale present. Each lamp sees only one letter per colour, and the length is $O(C^{1+i}K)$.
+
+Insert corrections before the final word for $f$ and the cursor. The required difference, taking the inverse of the first part on the left, has trivial markers. At each scale $k\le AR$ its source parities can therefore be written separately by the first step of \paperref{recursive}{lem:write}. In detail, the sum of the parities over the labels at each source position is zero since it is read from the markers modulo $128k$. The cited construction makes one pulse for each odd source and label, leaving all other scales, both binary fields and the cursor unchanged, at cost $C^{1+i}k^d$. Each lamp at scale $k$ receives at most four letters in that step. Its remaining change now has even parities and length at most its original length plus $4+C^{1+i}$.
+
+Order these corrections by the original lamp lengths. For ranks $j$ through $\min(2j-1,|S_k|)$ with $j$ a power of two, use Lemma~\ref{lem:sparse} with error exponent $\frac{\delta}{3}$ and length bound $\lambda_k^*(j)+4+C^{1+i}$. There are $O(\log k)$ such batches, and $k |S_k|^t\lesssim k^d$. Since $C^{1+i}=R^{o(1)}$ and the scales grow at least geometrically, the terms independent of the original lamp lengths sum to $O_\delta(R^{d+\delta})$. Absorb the number of batches into the remaining error exponent in the other terms. This proves \eqref{eq:cost}.
+\end{proof}

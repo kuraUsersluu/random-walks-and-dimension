@@ -1,0 +1,73 @@
+\section{Limits of the first-return ratio under a leading equivalent}\label{sec:limits}
+
+We now assume \eqref{eq:general} with a stronger separation of consecutive masses,
+\begin{equation}\label{eq:fast}
+               A_j/\log b_j\longrightarrow\infty .
+\end{equation}
+The errors $\varepsilon_j$ in \eqref{eq:eivals} and \eqref{eq:two} can then be taken to be $O_N(b_j^{-N})$ for every $N>0$. Indeed the proofs apply with $w_j$ enlarged to $w_j+b_j$. Write $\lambda_i=\lambda_i(1)$ and $\theta_i=\lambda_i(0)$. For $T_j\le t<T_{j+1}$ define
+\[
+       v=t\log(\lambda_{j+1}/\lambda_j),\qquad
+       \eta_j=\frac{\log(\lambda_j/\theta_j)}
+                      {\log(\lambda_{j+1}/\lambda_j)}.
+\]
+By \eqref{eq:eivals} and the fact that $\frac{T_j}{T_{j+1}}$ decreases faster than every negative power of $b_j$,
+\begin{equation}\label{eq:shift}
+  T_j\log(\lambda_{j+1}/\lambda_j)=1+\varepsilon_j,\qquad
+  T_j\log(\lambda_j/\theta_j)=\frac{\ell_j}{r_j}+\varepsilon_j,
+       \qquad \eta_j\sim\ell_j/r_j.
+\end{equation}
+The second formula uses $\frac{r_{j+1}}{r_j}-1=\frac{\ell_j}{r_j}$, which is at least $\frac{1}{r_j}$. The analogous logarithm for block $j+1$ satisfies $t\log(\frac{\lambda_{j+1}}{\theta_{j+1}})=o(1)$ uniformly.
+
+Since the powers in \eqref{eq:two} are $t-2$, the fraction of the two-term sum for $p_t$ due to block $j$ is
+\[
+   \frac{1}{1+\exp(v-A_j-2\log(\lambda_{j+1}/\lambda_j))}
+      =\frac{1+o(1)}{1+\exp(v-A_j)}.
+\]
+The corresponding terms of $G_t^2 f_t$ differ from the terms of $p_t$ by factors $(1+o(1))e^{-\eta_j v}$ and $1+o(1)$, respectively, since $G_t\sim r_j\sim r_{j+1}$. Hence at admissible times
+\begin{equation}\label{eq:ratio}
+          X(t)=(1+o(1))\frac{e^{-\eta_j v}+e^{v-A_j}}{1+e^{v-A_j}}.
+\end{equation}
+The error is uniform and multiplicative. The two terms for $p_t$ have equal size at $v=A_j+o(1)$ in the continuous interpolation. Before that time, the shift in \eqref{eq:shift} has acted for a duration measured by $v$.
+
+\begin{lemma}\label{lem:interval}
+Under \eqref{eq:general} and \eqref{eq:fast} the cluster set on each admissible parity is
+\[
+        [e^{-L},1],\qquad
+        L=\limsup_{j\to\infty}\frac{A_j\ell_j}{r_j},\qquad e^{-\infty}=0 .
+\]
+\end{lemma}
+\begin{proof}
+For $v\ge A_j+\sqrt{A_j}$, \eqref{eq:ratio} tends uniformly to one. For smaller $v$ the ratio is at least
+$\exp(-\eta_j(A_j+\sqrt{A_j}))+o(1)$. Thus the lower limit is at least $e^{-L}$. Choose a subsequence with $\eta_j A_j\to L$. At $v=A_j-\sqrt{A_j}$ the ratio tends to $e^{-L}$. For any $0<w<L$ put $v=\frac{w}{\eta_j}$. This tends to infinity and remains below $A_j$ by a fixed fraction along the subsequence, so the limit is $e^{-w}$. Taking $t$ near $T_j$ gives one.
+
+In each choice of $v$ we round $t=\frac{v}{\log(\frac{\lambda_{j+1}}{\lambda_j})}$ to an integer of the desired parity. The change in $v$ is $O(\frac{1}{T_j})$. All prescribed $v$ tending to infinity above are at most polynomial in $b_j$, while the available upper endpoint is asymptotic to $\frac{T_{j+1}}{T_j}$. Thus rounding is possible inside the chosen interval.
+\end{proof}
+
+\subsection{Power choices for the logarithms of the masses}
+
+Fix $\gamma>1$, $\kappa>0$ and $\beta>0$. Choose
+\begin{equation}\label{eq:basic}
+        d_i=1+\lfloor\kappa i^\gamma\rfloor,\qquad
+        t_i=\lceil\beta i^{\gamma-1}\rceil,\qquad B=\kappa\log a .
+\end{equation}
+By \eqref{eq:parameters},
+\begin{equation}\label{eq:powers}
+\begin{aligned}
+ b_i&=Bi^\gamma+O(1),& A_i&\sim B\gamma i^{\gamma-1},\\
+ \ell_i&\sim C_*\beta i^{\gamma-1},&
+ r_i&\sim (C_*\beta/\gamma)i^\gamma.
+\end{aligned}
+\end{equation}
+Therefore \eqref{eq:general} and \eqref{eq:fast} hold with $\beta=\frac{c B\gamma}{C_*}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use \eqref{eq:basic} with $\beta=\frac{c B\gamma}{C_*}$. By \eqref{eq:powers},
+\[
+                    \frac{A_j\ell_j}{r_j}\sim B\gamma^2 j^{\gamma-2}.
+\]
+For $0<s<1$ take $\gamma=2$ and $\kappa=-\frac{\log s}{4\log a}$. For $s=1$ take $\gamma=\frac{3}{2}$, and for $s=0$ take $\gamma=3$, in both cases with any $\kappa>0$. Proposition~\ref{prop:twoterms}, Lemma~\ref{lem:interval} and \eqref{eq:doubling} give \eqref{eq:goal}.
+
+For the paired ratio \eqref{eq:paired}, the bipartite case uses just the even term, with $\frac{G_{t+1}}{G_t}\to1$. In the nonbipartite case \eqref{eq:two} applies with the same truncation at $t$ and $t+1$. The four eigenvalues there tend to one, giving $\frac{p_{t+1}}{p_t}\to1$ and $\frac{f_{t+1}}{f_t}\to1$. Hence the paired and individual ratios have the same limits.
+
+The divergence of $G_t$ gives recurrence by the strong Markov property. The sequence $p_{2n}=\|P^n\one_{\{o\}}\|_2^2$ is decreasing, so $p_{2n}\le \frac{G_{2n}}{n}$. Also $p_{2k+1}\le\sqrt{p_{2k}p_{2k+2}}$ by Cauchy--Schwarz. For fixed $\delta>0$, the difference $G_{2\lfloor n^{1+\delta}\rfloor}-G_{2n}\sim c\delta\log n$ is therefore at most $2n^{1+\delta}p_{2n}$. Letting $\delta$ decrease to zero yields $p_{2n}=n^{-1+o(1)}$ and the stated spectral dimension.
+\end{proof}

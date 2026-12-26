@@ -1,0 +1,22 @@
+name: Mathematical or formalization correction
+description: Identify a gap, a counterexample or a difference between a paper and its Lean statement.
+body:
+  - type: textarea
+    id: location
+    attributes:
+      label: Statement or proof
+      description: Give the article and theorem, page, Lean declaration or file link. Include the version if available.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Step or hypothesis in question
+      description: Describe the gap, the counterexample or the difference between the written and formal statements.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction or reproducible example
+      description: A short calculation, a proposed replacement or a Lean example is welcome.

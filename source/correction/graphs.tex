@@ -1,0 +1,21 @@
+\section{Graphs with a bounded but oscillating remainder}\label{sec:graphs}
+
+\begin{proof}[Examples for Theorem~\ref{thm:bounded}]
+Use the two regular graphs built from ordered layers in \paperref{gaps}{sec:layers}. We recall the parameters needed here. Write $a=D-1$. A block of depth $d_i$ has two layers of $Da^r$ vertices at each depth $0\le r\le d_i$, one on each side. Its total mass is $M_i=\frac{2D(a^{d_i+1}-1)}{a-1}$ and $b_i=\log M_i$. In the projection onto layers the resistance to the first central layer of this block is $r_i$. The distance in resistance to the next center is $\ell_i=r_{i+1}-r_i=C_*t_i+O_D(1)$, with a fixed $C_*>0$ and $t_i$ the number of intervening short blocks. All visits to the initial vertex are preserved.
+
+In the computations below $G_n$ first denotes the sum of the unnormalized probabilities. The logarithms of successive block masses here have a fixed limiting spacing. We use only the estimate for the chain killed at a center from \paperref{gaps}{lem:cumulative}, and verify its size directly for this choice of spacing. Take $d_i=mi$ with a large integer $m$, and put $B=cm\log a$. Then $b_{i+1}-b_i=m\log a+O_D(1)$. Starting with the second block, round the absolute target $r_i=cb_i$ by choosing the number of intervening short blocks. This gives
+\[
+        r_i=cb_i+O_D(1),\qquad \ell_i=B+O_{D,c}(1)\quad(i\ge2).
+\]
+All required increments are positive and larger than the minimum allowed once $m$ is sufficiently large. The first resistance $r_1$ is bounded uniformly.
+
+The estimate of the squared Green column in the proof of \paperref{gaps}{lem:cumulative} gives a bound $C M_{i-1}B^2$ for all large $i$, with $C$ independent of $m$. Indeed $\frac{M_{i+1}}{M_i}\ge 4$ for large $m$, $\ell_i\asymp B$ for $i\ge2$ and the error terms $O(B^3+b_{i+1})$ in that recursion are bounded by $C M_i B^2$. Summation for the chain killed at the center and reversal after the first hit, as in that lemma, give
+\[
+          r_i-C\frac{M_{i-1}B^2}{n}\le G_n\le r_i+C\frac n{M_i}.
+\]
+On $[M_i,M_{i+1})$ this implies $G_n=c\log n+O_{D,c,m}(1)$, by taking $i$ in the lower bound and $i+1$ in the upper. At the two specific times $M_i$ and $\lfloor B^3 M_i\rfloor$ it gives
+\[
+              G_{\lfloor B^3 M_i\rfloor}-G_{M_i}\ge B-O_{D,c}(1),
+\]
+by taking the indices in reverse order. If $n(p_n+p_{n+1})\to2c$, summing pairs would give limit $3c\log B$ for this difference at fixed $m$. Choose $m$ so large that the lower bound is strictly greater than $3c\log B$. The estimates give recurrence and hence $\rho=1$, since $\rho<1$ would force the Green sum to converge. The dichotomy just proved gives the two strict signs on either graph.
+\end{proof}

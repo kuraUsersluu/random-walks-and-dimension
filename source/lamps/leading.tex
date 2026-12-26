@@ -1,0 +1,108 @@
+\section{Preservation of the leading constant}\label{sec:leading}
+
+The remaining steps of Theorem~\ref{thm:sharp} use only an asymptotic for ordinary returns on the base. We first record the concentration estimate needed for the proof.
+
+\begin{lemma}\label{lem:matrix}
+Let $\Pi$ be an orthogonal projection on $\R^d$ with diagonal entries at most $\alpha>0$. Let $D$ be diagonal with independent entries in $[0,1]$. For each integer $k\ge1$ and $\epsilon>0$,
+\[
+ \PP\big(\|\Pi(D-\EE D)\Pi\|>\epsilon\big)
+          \le d\left(\frac{Ck\alpha}{\epsilon^2}\right)^k
+\]
+with an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+For the coordinate vectors $e_i$ set $A_i=(\Pi e_i)(\Pi e_i)^*$. Thus $\sum_i A_i=\Pi$ and $A_i^2\le\alpha A_i$. By Jensen's inequality the $2k$th moment of the norm is bounded by that with $\EE D$ replaced by an independent copy $D'$. The differences of the paired diagonal entries are independent and symmetric. Thus we can multiply each
+\[
+                 B_i=(D_{ii}-D'_{ii})A_i
+\]
+by an independent random sign without changing their joint law. Conditional on the $B_i$, we may replace the signs by independent standard Gaussians $g_i$ divided by $\EE|g_i|$, increasing the moment by Jensen's inequality conditional on the Gaussian signs.
+
+Put $Y=\sum_i g_i B_i$ and note $\sum_i B_i^2\le\alpha I$. Gaussian integration by parts gives
+\[
+ \EE_g\operatorname{tr}Y^{2k}
+   =\sum_i\sum_{j=0}^{2k-2}
+      \EE_g\operatorname{tr}(B_iY^j B_iY^{2k-2-j})
+   \le(2k-1)\alpha\,\EE_g\operatorname{tr}Y^{2k-2}.
+\]
+Indeed in an eigenbasis of $Y$ each trace in the sum is at most $\operatorname{tr}(B_i^2 Y^{2k-2})$. For $k>1$ apply the weighted arithmetic-geometric mean inequality to $|\lambda_u|^j|\lambda_v|^{2k-2-j}$ and use symmetry of $|(B_i)_{uv}|^2$. For $k=1$ equality holds. Iteration from $\operatorname{tr} I=d$, followed by $\|Y\|^{2k}\le\operatorname{tr}Y^{2k}$ and Markov's inequality, proves the bound.
+\end{proof}
+
+\begin{proposition}\label{prop:leading}
+In the setting of Lemma~\ref{lem:lift} let $r\ge1$ be an integer and $A,c_0>0$. If $h_M(n)=o(\frac{n}{L_{r+1}(n)^A})$, then
+\[
+ h_Q(n)\sim c_0\,\frac n{L_r(n)^A}
+ \quad\Longrightarrow\quad
+ h_P(n)\sim c_0\,\frac n{L_{r+1}(n)^A}.
+\]
+\end{proposition}
+
+\begin{proof}
+For an upper bound on $h_P$, choose $s=\lfloor\epsilon\log n\rfloor$ with $\epsilon>0$ small enough that the base ball $E$ of radius $s+1$ has at most $n^{\frac{1}{4}}$ vertices. The vector $Q^s\one_{\{e\}}$ and its image under $Q$ are supported there. Therefore, by log-convexity of even moments,
+\[
+ \frac{\|Q_E\|}{\rho}
+    \ge\left(\frac{Q^{2s+2}(e,e)}{\rho^2 Q^{2s}(e,e)}\right)^{1/2}
+    \ge \exp\!\left(-\frac{h_Q(s)}{2s}\right).
+\]
+Lift a nonnegative unit top eigenvector of $Q_E$ as in Lemma~\ref{lem:lift} with $t=\lfloor n^{\frac{1}{4}}\rfloor$. The overlap loss is $o(\frac{1}{L_{r+1}(n)^A})$ by the hypothesis on the lamp, and the logarithm of the support size is $O(\sqrt n)$. The bound from Jensen's inequality there yields
+\[
+       h_P(n)\le n\frac{h_Q(s)}s + o(n/L_{r+1}(n)^A)
+           \sim c_0\frac n{L_{r+1}(n)^A}.
+\]
+
+\smallskip
+\noindent\emph{A spectral projection on the base.}
+For the other bound, use $F,m,N,\Omega$ of \eqref{eq:percolation}. Write $D_n$ for the base ball of radius $m(N+1)$ and $K_n$ for the compression of $\frac{Q}{\rho}$ to $D_n$. All paths starting at $e$ and counted in \eqref{eq:percolation} stay in $D_n$, even at intermediate steps between observation times. Hence we may replace $F^m$ there by
+\[
+                   W_n=((I+K_n)/2)^m .
+\]
+Fix $0<\epsilon<\frac{1}{2}$ and put
+\[
+ t=\big\lceil (\log n)(\log\log n)^{A+2}\big\rceil,\qquad
+ \lambda=(1-\epsilon)\frac{h_Q(t)}{2t},
+ \qquad \Pi=\one_{(1-\lambda,1]}(K_n).
+\]
+Then $\lambda\to0$, $\frac{h_Q(t)}{\log n}\to\infty$ and $L_r(t)\sim L_{r+1}(n)$. For each $x\in D_n$ we have
+\begin{equation}\label{eq:diag}
+ \Pi(x,x)\le(1-\lambda)^{-2t} K_n^{2t}(x,x)
+     \le \exp\big(-h_Q(t)-2t\log(1-\lambda)\big)\le n^{-3}
+\end{equation}
+for all large $n$. The second inequality drops the restriction of paths to $D_n$, and the last uses $-2t\log(1-\lambda)=(1-\epsilon+o(1))h_Q(t)$.
+
+\smallskip
+\noindent\emph{Vertices with an entirely retained neighborhood.}
+Choose a fixed radius $l$ so large that $p^{\#B(e,l)}<\frac{\epsilon}{16}$, possible since $p<1$ and $B$ is infinite. Let $D$ be the diagonal indicator on $D_n$ of vertices $x$ for which $B(x,l)\subset\Omega$ in the full base. Then $\EE D=p^{\#B(e,l)} I$. Color $D_n$ with at most $\#B(e,2l)$ colors so that vertices of the same color are farther apart than $2l$. Greedy coloring suffices, and within each color class the diagonal entries are independent. Apply Lemma~\ref{lem:matrix} to each class, taking zeros outside the class, $k=n$ and threshold $\frac{\epsilon}{(16\#B(e,2l))}$. By \eqref{eq:diag} and $\#D_n\le C^n$, except on an event of probability at most $\exp(-c n\log n)$,
+\begin{equation}\label{eq:mask}
+                       \|\Pi D\Pi\|\le\epsilon/8 .
+\end{equation}
+
+Suppose on this event of high probability that the compression of $W_n$ to the retained vertices has a nonnegative unit vector $u$ with
+\begin{equation}\label{eq:high}
+  1-\langle u,W_n u\rangle
+              <(1-\epsilon)\big(1-(1-\lambda/2)^m\big).
+\end{equation}
+On the complement of $\Pi$, the spectrum of $W_n$ is bounded above by $(1-\frac{\lambda}{2})^m$, so $\|\Pi u\|_2^2>\epsilon$. On the other hand, extend $u$ by zero to the entire base. As $1-t^m\ge1-t$ on $[0,1]$,
+\[
+   \langle u,(I-F)u\rangle\le 1-\langle u,W_n u\rangle,
+   \qquad
+   \|F^l u-u\|_2^2\le l\,\langle u,(I-F)u\rangle=o(1).
+\]
+For every $x$ outside the indicated set of $D$, some $y\notin\Omega$ satisfies $\dist(x,y)\le l$. The entry $F^l(y,x)$ is bounded below by a positive constant depending on $l$ and the fixed walk, by padding with holding steps. Since all entries and $u$ are nonnegative,
+\[
+ c_l\|(I-D)u\|_2^2
+    \le \sum_{y\notin\Omega}\sum_{x\in D_n}F^l(y,x)^2 u(x)^2
+    \le \sum_{y\notin\Omega}(F^l u)(y)^2=o(1).
+\]
+Here $u$ vanishes outside $\Omega$. But then $\|\Pi u\|_2\le\|\Pi D\|+o(1)\le\sqrt{\frac{\epsilon}{8}}+o(1)$ by \eqref{eq:mask}, a contradiction.
+
+Therefore \eqref{eq:high} fails for every such unit vector once $n$ is large. Nonnegativity allows us to test the norm on these vectors. On the exceptional event the norm is at most one. Thus \eqref{eq:percolation} gives
+\[
+ e^{-h_P(n)}
+  \le Ce^{-cn}+C\exp\big(-N(1-\epsilon)(1-(1-\lambda/2)^m)\big).
+\]
+Since $mN\sim4n$ and $\lambda\to0$, the exponent in the second term is asymptotic to $-\frac{(1-\epsilon)^2c_0 n}{L_{r+1}(n)^A}$. Letting $\epsilon$ decrease to zero completes the proof.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:sharp}]
+Section~\ref{sec:trees} proves the claim at the first step. Apply Proposition~\ref{prop:leading} successively with $A=2$ and $r=1,\ldots,k-1$, using the projections of the original walk at each step.
+\end{proof}

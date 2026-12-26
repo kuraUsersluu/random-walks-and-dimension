@@ -1,0 +1,15 @@
+\section{An estimate from one downward step}\label{sec:applications}
+
+\begin{proposition}\label{prop:weak}
+Part~\textup{(i)} of Theorem~\ref{thm:kernel} holds. Under the hypotheses of part~\textup{(ii)}, $c_n\le C_\delta n^{-\frac{3}{2}+\delta}$ for each $\delta>0$.
+\end{proposition}
+\begin{proof}
+In the stochastic case take $0<\delta<\frac{1}{2}$ and $\nu=\frac{3}{2}-\delta$.
+In each case suppose the conclusion fails. Use the indices of Section~\ref{sec:reduction} and take $j=2\lfloor \frac{n}{4}\rfloor$. Equation~\eqref{eq:flat} at $\frac{j}{2}$ verifies the slope assumption of Proposition~\ref{prop:smooth}.
+
+For row sum greater than one, use $\epsilon=1$ in \eqref{eq:smooth}. This gives a uniform bound on $n^{\frac{3}{2}}c_n$. In the stochastic case $\epsilon^{-1}=n^{o(1)}$ by Lemma~\ref{lem:energy}, hence $c_n\le n^{-\frac{3}{2}+o(1)}$. In particular $n^{\frac{3}{2}-\delta}c_n\to0$ along the chosen indices. Both conclusions contradict their selection.
+\end{proof}
+
+The preliminary estimate for part~\textup{(ii)} uses the norm of a single column of $Q^j$. On a graph of polynomial growth, \paperref{core}{prop:energy} instead bounds the energy of this column on a ball. Combined with the first alternative in \eqref{eq:smooth}, it gives a summable bound as soon as one component of the retained graph has superquadratic growth. The proof of \eqref{eq:smooth} applies even if there are several such components.
+
+For \eqref{eq:volume} we use a longer initial segment. The larger decrease it can produce pays for a comparison of kernels at different times. We shall also count visits to many possible endpoints. This makes the sum of the weights after the first such visit small.

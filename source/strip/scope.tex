@@ -1,0 +1,21 @@
+\section{The weight, the signs and the stochastic case}\label{sec:scope}
+
+\subsection{Changing the weight}
+The estimate extends by substitution to the denominator $x^a+x^b$, $a<b$, provided the real exponents belong to $(a,b)$. Divide by $x^a$ and set $t=x^{b-a}$. The new exponents are $\frac{s-a}{b-a}$ and $\frac{\lambda-a}{b-a}$, and the norm acquires a factor $(b-a)^{-\frac{1}{p}}$. A denominator bounded above and below by fixed multiples of $x^a+x^b$ gives the same order with the corresponding comparison constants. The role of the two tails is visible in \eqref{eq:dual}. A change of the powers at zero or infinity changes the exponents for which the two boundary transforms are integrable. Merely preserving the behavior at one end does not preserve the set of targets. For instance $\frac{x^s}{1+x^b}$ is unbounded at infinity for $s>b$.
+
+\subsection{From spectral measures to walks}
+The upper bound in Theorem~\ref{thm:extremal} uses just the vanishing moments and two integrals of the total variation. The lower estimates for both normalized moments, up to absolute constants, hold on a single reflection symmetric path of length $r$ by \paperref{paths}{thm:measure} and the spectral construction in \paperref{paths}{sec:reduction}. In detail, a measure satisfying \eqref{eq:cost} and the prescribed zeros is dominated at every intermediate power by one on $\lfloor \frac{r}{2}\rfloor+1$ nonnegative nodes. Splitting the positive nodes into opposite pairs gives a spectral representation in dimension $r+1$. Orthonormalizing the monomials produces a tridiagonal matrix on the path with positive adjacent entries. For its associated reflection invariant transition matrix $Q$, the eigenvector ratios at the two ends are one. The scalar needed to make the matrix stochastic cancels in
+\[
+ \frac{Q^a(0,r)}{Q^n(0,0)^{a/n}}\qquad(a=k,l).
+\]
+These two normalized entries therefore satisfy the lower bounds. Their product is the probability of reaching $r$ at time $k$ in the bridge from zero. Thus \paperref{paths}{cor:rate} realizes the exponent $\frac{\pi}{2}$ on reversible paths in the midpoint regime of \eqref{eq:moderate}.
+
+Transitivity would impose equality of the diagonal moments at all vertices. For $k=l=r=3$ the maximum for simple random walk on connected locally finite vertex-transitive simple graphs is $\frac{12}{61}$, attained on the cube by \paperref{pointwise}{thm:three}. On reflection invariant reversible paths the maximum is $\frac{1}{5}$ by \paperref{paths}{sec:scope}. In the regime $k=l$, $\frac{r}{\sqrt k}\to\infty$, $\frac{r}{k}\to0$, the strip estimate gives a lower bound $\frac{\pi}{2}-o(1)$ for $-\frac{n\log\PP_n(X_k=x)}{r^2}$, with $n=2k$ and $r=d(o,x)$, for a reversible transitive walk conditioned to return to $o$ at time $n$. The same bound when the parity differs follows by increasing the distance threshold by one in the list of vanishing moments. On the line, taking $r$ of the same parity as $k$, the bridge probability equals
+\[
+ \frac{\binom{k}{(k+r)/2}^2}{\binom{2k}{k}} .
+\]
+Stirling's formula and expansion of $(1+u)\log(1+u)+(1-u)\log(1-u)=u^2+O(u^4)$ give its negative logarithm as
+\[
+ \frac{r^2}{k}+\tfrac12\log k+O(1+r^4/k^3).
+\]
+Along $r=o(k)$ with $\frac{k\log k}{r^2}\to0$, the normalized exponent therefore tends to two. The best universal coefficient for simple random walks on vertex-transitive graphs in this regime lies between $\frac{\pi}{2}$ and two. An improvement of the lower endpoint would have to use a property beyond reversibility and agreement of the endpoint moments.

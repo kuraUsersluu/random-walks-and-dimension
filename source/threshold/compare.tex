@@ -1,0 +1,83 @@
+\section{The shape of the multiplier}\label{sec:compare}
+
+\subsection{An interval and a truncation}
+
+By~\eqref{eq:angle-add}, \eqref{eq:angular-level} and the sumset inequality,
+\[
+              2b\le|A_h+A_h|\le(2+o(1))b.
+\]
+Use the second circle theorem with $A=A_h$, so that $k\cdot A_h\subset I$ with $|I|=(1+o(1))b$. The interval contains zero. Write $\|t\|_{\mathbb T}$ for distance to the nearest integer. For each fixed positive integer $J$ we have
+\begin{equation}\label{eq:confine}
+     A_{Jh}\subset\{t:\|kt\|_{\mathbb T}\le 2(J+2)b\}.
+\end{equation}
+In fact the $(J+1)$-fold sum $A_h+\cdots+A_h$ has measure at least $(J+1)b$ by the sumset inequality applied successively, since every intermediate sum is contained in the corresponding angle set. Its image under multiplication by $k$ lies within distance $2(J+1)b$ of zero. If $t$ violated~\eqref{eq:confine}, then $t+A_h$ would be disjoint from this sum. Both sets would lie in $A_{(J+1)h}$ with combined measure at least $(J+2)b$, contradicting~\eqref{eq:angular-level}.
+
+Moreover,
+\[
+          \{t:\|kt\|_{\mathbb T}\le b/2\}\subset A_h-A_h\subset A_{2h}.
+\]
+Indeed the preimage of $I$ under multiplication by $k$ has measure $|I|$ and differs from $A_h$ in measure $o(b)$. Its intersection with its translate by $t$ has measure at least $\frac{b}{2}$ whenever $\|kt\|_{\mathbb T}\le \frac{b}{2}$. Thus $A_h$ meets its translate by $t$, proving the first inclusion. The second follows from symmetry and~\eqref{eq:angle-add}.
+
+Averaging $1-\varphi$ over this preimage of $[-\frac{b}{2},\frac{b}{2}]$ now gives
+\begin{align}
+ \sum_{k\nmid j} w_j+
+     \sum_{\ell\in\Z}w_{k\ell}\min\{1,\ell^2b^2\}
+   &\le A h^2 .\label{eq:trunc-moment}
+\end{align}
+Indeed the average of $e^{2\pi ijt}$ there is zero if $k\nmid j$ and is $\frac{\sin(\pi\ell b)}{\pi\ell b}$ for $j=k\ell$, with value one at $\ell=0$. Use $1-\frac{\sin x}{x}\ge c_0\min\{x^2,1\}$ with an absolute $c_0>0$.
+
+Define the two even trigonometric polynomials
+\[
+     f(t)=\sum_{|\ell|\le1/b}w_{k\ell}e^{2\pi i\ell t},
+     \qquad
+     F(t)=\sum_{\ell\in\Z}w_{k\ell}e^{2\pi i\ell t}.
+\]
+Thus $F(t)=k^{-1}\sum_{r=0}^{k-1}\varphi(\frac{t+r}{k})\ge0$ and $\int_{\mathbb T} F=w_0$. By~\eqref{eq:trunc-moment} and $b\asymp p_1h$,
+\begin{equation}\label{eq:derivative-trunc}
+    \|\varphi-f(k\,\cdot)\|_\infty+\|F-f\|_\infty\le A h^2,
+     \qquad \|f''\|_\infty\le A h^2/b^2\le A/p_1^2 .
+\end{equation}
+
+\subsection{Excluding critical points and comparing the transforms}
+
+For a sufficiently large absolute $K$, the polynomial $f$ has no critical value in
+\[
+                         [\sqrt h,1-Kh^2].
+\]
+Suppose $f'(t_0)=0$ and $x=f(t_0)$ belongs to this interval. Taylor's estimate and~\eqref{eq:derivative-trunc} yield $|\varphi(t)-x|\le A h^2$ for every $t$ with $\|kt-t_0\|_{\mathbb T}\le p_1 h$. The measure of these points is $2p_1h$. By the quantile approximation, for a fixed absolute $A_0$ the law of $e^{-aS_\alpha}$ assigns at least $2p_1h$ to $[x-A_0 h^2,x+A_0 h^2]$. Take $K>2A_0+1$. Throughout this interval, the argument $z$ satisfies $\frac{h^2}{4}\le-\log z\le10L$ for all small $\alpha$, and by~\eqref{eq:stable-density-upper} the density is bounded by
+\[
+       \frac{U'(-\log z)}{z}\le \frac{A p_1}{z\sqrt{-\log z}}
+       \le A p_1\left(h^{-1/2}+\frac1{\sqrt K\,h}\right).
+\]
+The last bound follows by splitting at $z=\frac{1}{2}$. The resulting mass is strictly smaller than $2p_1h$ for large fixed $K$ and then small $\alpha$, a contradiction.
+
+Fix an integer $J$ so large that $f(t)>1-Kh^2$ implies $\varphi(s)\ge\cos(Jh)$ whenever $ks=t$. This is possible by~\eqref{eq:derivative-trunc}. Put $\rho=2(J+2)b$. By~\eqref{eq:confine}, all such $t$ satisfy $\|t\|_{\mathbb T}\le\rho$. On $[0,\rho]$ we have $f(t)=1+O_J(h^2)$ by Taylor's estimate at zero. On $(\rho,\frac{1}{2}]$, every critical value is below $\sqrt h$. In particular $f(\frac{1}{2})<\sqrt h$ by evenness and periodicity. It follows that $f$ decreases from $\rho$ to its first crossing of $\sqrt h$ and is at most $\sqrt h$ thereafter. Otherwise an interior critical point of value at least $\sqrt h$ would exist, either before the crossing or at a subsequent maximum. Since $f\ge-Ah^2$, by~\eqref{eq:derivative-trunc}, it differs by $O(\sqrt h)$ uniformly from an even function nonincreasing on $[0,\frac{1}{2}]$. Explicitly, keep $f$ from $\rho$ to that first crossing, use the constant 1 on $[0,\rho)$ and zero after the crossing.
+
+Denote this monotone approximation by $M(t)$ on the circle. Uniform distance cannot increase under decreasing rearrangement, by comparison of the level sets. Multiplication by $k$ preserves Haar measure. Since the decreasing rearrangement of $M(k\,\cdot)$ is $u\mapsto M(\frac{u}{2})$, we obtain
+\[
+  \|\widetilde Q(u)-M(u/2)\|_\infty
+       \le\|\varphi-M(k\,\cdot)\|_\infty\le A\sqrt h .
+\]
+Using the bounds on $\|\widetilde Q-Q\|_\infty$ and $\|F-M\|_\infty$ gives
+\[
+                 \|F(t)-Q(2\|t\|_{\mathbb T})\|_\infty\le A\sqrt h
+\]
+in essential supremum. The two integrals differ by at most $p_1h^4$ since $\int_{\mathbb T} F=w_0=\int_0^1\widetilde Q(u)\dd u$. The negative part of $F(t)-Q(2\|t\|_{\mathbb T})$ is bounded by both $A\sqrt h$ and $Q(2\|t\|_{\mathbb T})$ since $F\ge0$. Doubling its integral and adding the difference of the means gives
+\begin{align*}
+ \int_{\mathbb T}|F(t)-Q(2\|t\|_{\mathbb T})|\dd t
+     &\le p_1 h^4+2\int_0^1\min(A\sqrt h,Q(u))\dd u\\
+     &\le p_1 h^4+2\sqrt A\,h^{1/4}e^{-C2^{-\alpha}}
+      =O(p_1\alpha^3).
+\end{align*}
+Here the second line uses the stable Laplace transform at $\frac{1}{2}$ and $C\alpha\to\frac{1}{2}$. As each Fourier coefficient of $F$ is nonnegative, we have proved uniformly in $n\ge1$ that
+\begin{equation}\label{eq:approx-positivity}
+          \int_0^1 Q(u)\cos(\pi n u)\dd u\ge-A p_1\alpha^3.
+\end{equation}
+
+Finally use the frequency selected at the end of Proposition~\ref{prop:smallalpha}. With $y_0=\frac{e^{-\epsilon}}{4L}$ and $\omega=\pi n$ the nearest positive multiple of $\pi$ to $\frac{1}{U(y_0)}$, we have $\delta=\frac{1}{\omega}\asymp_\epsilon \frac{p_1}{\sqrt L}$ by~\eqref{eq:stable-density-upper}, $y(\delta)\sim y_0$ and $\beta(\delta)\to2$. The normalized sine integral in~\eqref{eq:sign} is at most $-c_\epsilon\alpha$ for some $c_\epsilon>0$, since $2d\le1-\gamma_{\rm E}-2\epsilon$ in the notation of that formula. Its multiplier is
+\[
+      \delta^2g(\delta)=\delta\, e^{-y(\delta)}y(\delta)\beta(\delta)
+                    \asymp_\epsilon p_1 L^{-3/2}.
+\]
+This contradicts~\eqref{eq:approx-positivity} and proves Theorem~\ref{thm:abelian-sharp}. This completes the proof of Theorem~\ref{thm:asymptotic}.
+\hfill$\square$

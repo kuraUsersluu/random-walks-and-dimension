@@ -1,0 +1,59 @@
+\section{The weighted sum}\label{sec:weighted}
+
+\begin{proof}[Proof of \eqref{eq:renewal} and \eqref{eq:uspace} on compact time intervals]
+Take $\frac{n}{N}\to t>0$ and $a_N(\lambda_N-1)\to\theta$. In
+\[
+ \frac{N}{a_N}n^{d/2}U_{N,\lambda_N}(n,z)
+    =\frac1{a_N}\sum_{k\ge1}\lambda_N^k N n^{d/2} Q_{N,k}(n,z)
+\]
+the terms for $\frac{k}{a_N}$ in a compact subinterval of $(0,\infty)$ give the Riemann sum for $e^{\theta s}f_s(t)$ times $g(\frac{z}{\sqrt n})$, up to $o(1)$, by \eqref{eq:local} and \eqref{eq:qspace}. The summands before multiplication by $\frac{1}{a_N}$ are bounded by $C(\frac{k}{a_N})e^{-\frac{k}{a_N}}$ by \eqref{eq:compactbound} with $A$ sufficiently large. This controls both tails uniformly. The result follows by continuity and positivity of $G_\theta(t)$, first for $d=0$ and then for all $d$.
+\end{proof}
+
+\subsection{Times below the cutoff}
+
+For $n\le N$, put $x=\frac{\lambda_N R_n}{R_N}$ as in Theorem~\ref{thm:small}. The exact reduction
+\[
+              U_{N,\lambda_N}(n,z)=\sum_{k\ge1}x^k Q_{n,k}(n,z)
+\]
+changes the parameter from $a_N(\lambda_N-1)$ to $a_n(x-1)$. In fact,
+\begin{equation}\label{eq:parameter}
+        a_n(x-1)=\frac{R_n}{R_N}
+        \left(\frac{R_n}{R_N}\frac{\varphi(N)}{\varphi(n)}
+                    a_N(\lambda_N-1)
+                    -\frac{R_N-R_n}{\varphi(n)}\right).
+\end{equation}
+If $\frac{n}{N}\to t\in(0,1]$ and $a_N(\lambda_N-1)\to\theta$, the right side tends to $\theta+\log t$ by \eqref{eq:increment}. Correspondingly \eqref{eq:density} gives
+\[
+                   G_\theta(t)=t^{-1}G_{\theta+\log t}(1).
+\]
+If $\frac{n}{N}\to0$ and $a_N(\lambda_N-1)$ is bounded above, then $a_n(x-1)\to-\infty$. Indeed when $\frac{R_n}{R_N}\ge\frac{1}{2}$ this follows from \eqref{eq:gap}, and otherwise $x\le\frac{1}{2}+o(1)$. In particular the new parameter stays bounded above in the whole range.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small} and the remaining part of Theorem~\ref{thm:space}]
+For subsequences with a finite limit of $a_n(x-1)$ apply the preceding compact-interval proof with cutoff $n$ and parameter $x\to1$. This gives \eqref{eq:all} and \eqref{eq:uspace}.
+
+Suppose now that $a_n(1-x)\to\infty$. Eventually $0<x<1$. Use the probability weights
+\[
+                  k x^{k-1}(1-x)^2,\qquad k\ge1 .
+\]
+Their mean is $\frac{1+x}{1-x}=o(a_n)$. Under these weights $\frac{k}{a_n}\to0$ in probability. The quantity
+\[
+      \frac{n a_n}{k} n^{d/2} Q_{n,k}(n,z)
+\]
+is uniformly bounded by \eqref{eq:bound} and differs from $g(\frac{z}{\sqrt n})$ by $o(1)$ whenever $\frac{k}{a_n}\to0$. Taking the weighted average therefore gives
+\[
+      n^{d/2}U_{N,\lambda_N}(n,z)
+        =\frac{x}{n a_n(1-x)^2}\big(g(z/\sqrt n)+o(1)\big)
+\]
+uniformly in $z$. Since $\frac{f_s(1)}{s}=\frac{e^{-\gamma s}}{\Gamma(1+s)}$ is bounded on $(0,\infty)$ with limit one at zero,
+\begin{equation}\label{eq:far}
+                  G_{-b}(1)\sim b^{-2}\qquad (b\to\infty)
+\end{equation}
+by the substitution $v=bs$ in \eqref{eq:potential}. This proves both assertions also in the second case.
+
+Finally let $\lambda_N=1+O(\frac{1}{a_N})$. If $\frac{n}{N}$ stays bounded away from zero, then $x\to1$, $a_n(x-1)$ is bounded and $R_N-R_n=O(\varphi(n))$. Both sides of \eqref{eq:twosided} are comparable to $\frac{a_n}{n}$. If $\frac{n}{N}\to0$, then \eqref{eq:gap} gives
+\[
+         1-x\sim\frac{R_N-R_n}{R_N},\qquad
+         \frac{x}{a_n}=\frac{\lambda_N\varphi(n)}{R_N}.
+\]
+The equivalent just proved gives \eqref{eq:twosided} in this case as well.
+\end{proof}

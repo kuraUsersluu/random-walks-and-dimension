@@ -1,0 +1,74 @@
+\section{Changing the return probability on one graph}\label{sec:routing}
+
+\subsection{The totals through each group}
+
+Choose a large integer $D$ and set $H_0=1$. For $j\ge0$ define
+\[
+ H_i=2^{D+j+\lfloor\log_2 W(2^j)\rfloor}-1,\qquad
+ 2^j\le i<2^{j+1}.
+\]
+These odd integers at least double at every change, and
+$H_i\asymp 2^D i W(i)$ for $i\ge1$, uniformly in $D\ge1$ with constants depending only on the doubling constant. In particular
+\begin{equation}\label{eq:sum}
+ \sum_{i\ge1}\frac1{H_i}\lesssim 2^{-D}
+ \sum_{i\ge1}\frac1{iW(i)}<\infty .
+\end{equation}
+Take $D$ sufficiently large that $\frac{H_i}{2}\ge 10^{11}i$ for all $i\ge1$.
+
+We split $H_i=K_i^1+K_i^2$ so that \emph{both} series $\sum_i\frac{1}{K_i^a}$ diverge. Start with $K_0^a=\frac{1}{2}$ and $K_1^a=\frac{H_1}{2}$ for both $a$. Use successive intervals $[n_j,n_{j+1})$ of indices, with $n_1=2$ and $n_{j+1}$ a power of two such that
+\[
+ n_{j+1}-n_j\ge H_{n_j-1}.
+\]
+On each interval keep one of the two $K_i^a$ fixed at its preceding value and assign every increment of $H_i$ to the other, called the active group. Alternate the active group at successive intervals, and denote its index at $i\ge2$ by $a_i$.
+
+The fixed group contributes at least one to its reciprocal series on the interval. At any increase of $H_i$ the active value is at least $\frac{H_i}{2}$ and at least twice its own preceding value. Thus all $K_i^a$ remain positive half-integers with odd numerator and satisfy Proposition~\ref{prop:block}. Apply that proposition once to each group. By \eqref{eq:size},
+\[
+ |B_i|=(2i+1)H_i\asymp i^2W(i).
+\]
+All choices below use these same vertices, within-group transitions and row sums $w$. Only the matrices $C_i$ in \eqref{eq:cut} vary.
+
+\subsection{A recurrent choice}
+
+Take $0<\epsilon_i<\min_a K_i^a$ with $\sum_{i\ge1}\epsilon_i<\infty$ and use
+\[
+ C_i^{(0)}=
+ \begin{pmatrix}
+ K_i^1-\epsilon_i & \epsilon_i\\
+ \epsilon_i & K_i^2-\epsilon_i
+ \end{pmatrix}.
+\]
+We show that the root has zero capacity. Take a function constant on each group and equal to one on $B_N$. Beyond $N$ let its value on group $a$ decrease to zero with successive drops proportional to $\frac{1}{K_i^a}$ for $N\le i<M$, and keep it zero thereafter. The energy along edges continuing in the same group is at most
+\[
+ \sum_{a=1}^2\left(\sum_{i=N}^{M-1}\frac1{K_i^a}\right)^{-1}.
+\]
+For fixed $N$ this tends to zero as $M\to\infty$. The remaining energy is at most $2\sum_{i\ge N}\epsilon_i$, which tends to zero with $N$. This proves the assertion.
+
+\subsection{A transient choice}
+
+Now take
+\[
+ C_i^{(1)}(a,b)=\frac{K_i^a K_i^b}{H_i}.
+\]
+A flow of size $u$ from group $a$ to group $b$ can be distributed over the corresponding edges in the proportions $\nu_i^a(x)\nu_{i+1}^b(y)$. Its energy there is $\frac{u^2}{C_i^{(1)}(a,b)}$. Since incoming and outgoing distributions at any group are the same, conservation of total flow at each group implies conservation at every vertex.
+
+Send half a unit from the root to each first group. Send both halves on to group $a_2$ at level two and then the whole unit through $a_i$ at every level $i\ge2$. The fixed distributions $\nu$ make these choices compatible at each intermediate vertex. The first cut costs one, and the second costs $\frac{1}{K_1^{a_2}}=\frac{2}{H_1}$. For $i\ge2$ a step with $a_i=a_{i+1}$ costs
+\[
+ \frac{H_i}{(K_i^{a_i})^2}\le\frac4{H_i}.
+\]
+At a switch from $a_i$ to $a_{i+1}$ it costs at most $\frac{2}{K_i^{a_{i+1}}}$. The latter denominator has been fixed throughout the interval just ended. At the first switch it is $\frac{H_1}{2}$, and at the end of $[n_j,n_{j+1})$ for $j\ge2$ it is at least $\frac{H_{n_j-1}}{2}$, since that group was active in the preceding interval. These lower bounds grow at least geometrically. Hence by \eqref{eq:sum} the total flow energy is at most
+\[
+ 1+O_W(2^{-D}).
+\]
+In particular we may choose $D$ so that the capacity is larger than $4(1-q)$.
+
+\subsection{Interpolation and the discrete clock}
+
+For $0\le t\le1$ use $C_i^{(t)}=(1-t)C_i^{(0)}+tC_i^{(1)}$. These matrices have strictly positive entries and fixed row and column sums. Their rates $c_t$ leave all rates within spheres and the total rates in either direction at each vertex unchanged. The capacity is the infimum of affine functions of $t$, one for each finitely supported potential. It is concave, upper semicontinuous and finite, hence continuous also at the endpoints by comparison with its chord. The first endpoint is zero and the second exceeds $4(1-q)$.
+
+Use the discrete matrix $P_t=I-\frac{L_t}{4}$. The diagonal entries are at least $\frac{1}{2}$. By \eqref{eq:capacity}, $q_{P_t}(o)=1-\frac{\operatorname{cap}_{c_t}(o)}{4}$, giving the whole required interval.
+
+Finally, running $P_t$ at the times of an independent Poisson process of rate four gives the continuous-time walk with Laplacian $L_t$. The same operation on $Y$ gives the reference walk of Section~\ref{sec:layers}. Conditional on the discrete passage counts $N_i=\sigma_{i+1}-\sigma_i$, the joint Laplace transform of the first $m$ continuous passage durations is
+\[
+ \prod_{i=0}^{m-1}\left(\frac4{4+s_i}\right)^{N_i}.
+\]
+By Lemma~\ref{lem:passage} its expectation agrees for the two walks. The joint generating functions of the counts therefore agree on the open unit cube, hence have identical coefficients. Taking partial sums proves equality of the joint laws in Theorem~\ref{thm:main}.

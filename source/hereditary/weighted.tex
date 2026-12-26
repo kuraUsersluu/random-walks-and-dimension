@@ -1,0 +1,24 @@
+\section{A continuous weight on the full interval}
+
+We finish Theorem~\ref{thm:failure} by filling the gaps in $A$. Local uniform convergence implies that
+\[
+ F(x)=\sup_{j\ge1}|Q_j(x)|
+\]
+is finite and continuous on $[0,1)$. Indeed on each compact subinterval it is the uniform limit of the maxima of $|g|,|Q_1|,\ldots,|Q_m|$ as $m\to\infty$. Set
+\[
+ w(x)=\frac{\sqrt{1-x}}{1+\dist(x,A)^{1/2}e^{F(x)}}\quad (0\le x<1),
+ \qquad w(1)=0 .
+\]
+Then $w$ is continuous on $[0,1]$ and positive except at one. On the complement of $A$ we have
+\[
+ |Q_j(x)-g(x)|^p w(x)
+ \le \frac{2^p\sup_{s\ge0}s^pe^{-s}}{\dist(x,A)^{1/2}} .
+\]
+The integral of $\dist(x,A)^{-\frac{1}{2}}$ over a gap of length $\ell$ is at most $4\sqrt\ell$. The gap between $I_j$ and $I_{j+1}$ has length at most $y_{j+1}-y_j\le2^{-j-1}$, so the majorant is integrable. Dominated convergence off $A$ and the unweighted estimates on $A$ give convergence of $Q_j$ to $g$ in $L^p(w\dd x)$.
+
+On $I_j$ for $j\ge1$ the weight is $\sqrt{1-x}\ge \sqrt{1-e^{-t_j}}\ge 2^{-\frac{j+1}{2}}$, whereas
+\[
+ |h(x)|=\frac{|b_j|c_j}{|I_j|}\le C2^{-j}.
+\]
+The weight has a positive minimum on $I_0$. Extending $h$ by zero outside $A$, we have $|h|\le C_M w$ almost everywhere. The square root in the numerator also ensures that $\frac{h(x)}{w(x)}\to0$ as $x\uparrow1$. Consequently $f\mapsto\int_0^1 f h\dd x$ remains continuous on every $L^p(w\dd x)$. Its values on $g$ and on the powers in $\Lambda$ are unchanged. This proves the weighted assertion.
+

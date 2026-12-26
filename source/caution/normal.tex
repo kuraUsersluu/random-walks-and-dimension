@@ -1,0 +1,58 @@
+\section{A fixed cycle before reduction modulo an integer}\label{sec:normal}
+
+We first use the infinite group $\Gamma$ of Section~\ref{sec:affine} at the lamps of a single cycle of length $2k$. Its switches are those of Section~\ref{sec:cycles}. Let $g_x(n)$ be the state of the lamp at $x$ at time $n$. Write
+\[
+                    \rho_d=\frac{\|w\|_2}{2\sqrt{d-1}} .
+\]
+These numbers are bounded above and below by absolute positive constants.
+
+\begin{lemma}\label{lem:clt}
+For fixed $d,k$, at each of the $2k$ lamps we have
+\[
+       \frac{k}{\sqrt n}v(g_x(n))\ \longrightarrow\ \rho_d Y
+                         \quad\text{in distribution},
+\]
+where $Y$ is standard Gaussian on $E$. The rescaled vectors have uniformly bounded second moments for fixed $d,k$.
+\end{lemma}
+\begin{proof}
+First take a product of $m$ independent pairs $a_i b_i$ with $a_i,b_i$ independent uniform elements of $A,B$. The translation part of the product is a sum of martingale differences
+\[
+                   \xi_i=U_{i-1} a_i w\one_{\{b_i=b\}},
+\]
+where $U_{i-1}$ is the linear part of the preceding product. The conditional expectation vanishes because $-I\in A$. The differences have norm at most $\|w\|_2$. The linear parts form an irreducible random walk on the finite group of permutations and their negatives $\{\pm\pi:\pi\in\mathfrak S_d\}$, with identity in the support. Its uniform distribution is stationary.
+
+For every $z\in E$ the conditional variances of $\langle z,\xi_i\rangle$ are functions of $U_{i-1}$ and their averages converge in probability to
+\begin{equation}\label{eq:variance}
+                \frac{\|w\|_2^2}{2(d-1)}\|z\|_2^2 .
+\end{equation}
+Indeed some fixed power of the transition matrix has all entries positive, so iterating contracts total variation geometrically towards the uniform distribution. For a bounded function of the states centred under that distribution, the expected product at two times is then bounded in absolute value by a constant times a geometric function of their difference. This proves convergence of the averages in mean square. The uniform average of the covariance commutes with coordinate permutations, so has equal diagonal entries and equal off-diagonal entries. It kills constants and has trace $\frac{\|w\|_2^2}{2}$, giving~\eqref{eq:variance}.
+
+For completeness put $D_i=\langle z,\xi_i\rangle$, and write $s_i^2$ for its conditional variance given the preceding pairs. The conditional expectation of
+\[
+                    \exp\left(\mathrm i D_i/\sqrt m+s_i^2/(2m)\right)
+\]
+differs from one by $O_{d,z}(m^{-\frac{3}{2}})$ by Taylor's formula. Products of the first $j\le m$ factors are bounded in modulus by a constant. Telescoping the expectations of the partial products shows that the full product has expectation tending to one. Since $m^{-1}\sum_i s_i^2$ tends to~\eqref{eq:variance} and is bounded, this proves convergence of the characteristic functions of the translation vectors divided by $\sqrt m$ to the centred Gaussian with covariance $\frac{\|w\|_2^2}{2(d-1)}$ times the identity on $E$.
+
+Conditional on the cursor path at time $n$, the product at $x$ is such a product with possibly one $B$-letter at the start and one $A$-letter at the end. The end letter does not change the translation. The initial letter acts by an orthogonal map and adds a bounded vector, so does not affect the isotropic limit. By~\eqref{eq:runs} the number $m$ of full pairs divided by $n$ tends almost surely to $\frac{1}{2k^2}$. Applying the preceding convergence conditionally and averaging proves the limit in the lemma. Orthogonality of the martingale differences and $m\le n+1$ give the moment bound.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+For each positive integer $k$ we can choose $h\ge 2k$ and a threshold $n_0$ such that for every $n\ge n_0$,
+\begin{align}
+    k\,\EE\max_x\|v(g_x(n))\|_w &\le C\sqrt n,\label{eq:upper}\\
+    \PP\left(\sum_x\frac{\|v(g_x(n))\|_2}{\|w\|_2}
+                   \le \tfrac14\sqrt n\right)&\le 1/k \label{eq:lower}
+\end{align}
+with an absolute $C$.
+\end{proposition}
+\begin{proof}
+The marginal limits of Lemma~\ref{lem:clt} imply the upper bound by the same Gaussian union bound as in Lemma~\ref{lem:gaussian}. More explicitly, for each $a>0$ the limit superior of the tail of the maximum after rescaling is bounded by the sum of the limiting marginal tails, capped at one. The Gaussian norm has no atoms, and uniform integrability for fixed $k,d$ follows from the second moment bound and equivalence of norms. Integrating first on a bounded interval and then sending its endpoint to infinity proves~\eqref{eq:upper} with an absolute constant for all sufficiently large $n$.
+
+For each $x$ we have
+\[
+         \frac{k\|v(g_x(n))\|_2}{\sqrt n\|w\|_2}
+                  \ \longrightarrow\ \frac{\|Y\|_2}{2\sqrt{d-1}}
+                          \quad\text{in distribution}.
+\]
+The latter tends in probability to $\frac{1}{2}$ as $h\to\infty$ by the law of large numbers for squared Gaussian coordinates. Choose $h$ so large that its probability of being at most $\frac{1}{4}$ is less than $\frac{1}{4k^2}$. For large $n$ the corresponding probability at each lamp is at most $\frac{1}{2k^2}$. A union bound now gives~\eqref{eq:lower}.
+\end{proof}

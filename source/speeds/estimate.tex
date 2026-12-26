@@ -1,0 +1,48 @@
+\section{Estimates at one level}\label{sec:estimate}
+
+We keep the free parameters \eqref{eq:params}. The following consequences isolate the information about one cycle needed below. For even $n$ put $f(n)=-\log p_n$, with $f(0)=0$.
+
+\begin{proposition}\label{prop:one}
+For each cycle $i$, abbreviate $k=k_i$, $L=L_i$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For any set $E$ of at most $m$ group elements and $t\ge1$,
+\begin{equation}\label{eq:small}
+       \PP_o(X_t\in E)\le C e^{-c t/k^2}
+                      +m\exp\big(-c\min\{t/k,L\}\big).
+\end{equation}
+\item For any $s>0$ the probability of both returning at time $n$ and having $k N_k(n)\ge s$ is at most
+\begin{equation}\label{eq:manyreturn}
+            \PP_o(X_n=o,\ kN_k(n)\ge s)
+                         \le\exp(-c\min\{s,L\}).
+\end{equation}
+\item For any integer $r\ge2$ with $2r+1<k_{i+1}$ and each even $n\ge2$,
+\begin{equation}\label{eq:confine}
+             f(n)\le\sum_{s\le i}L_s+C(r+n/r^2).
+\end{equation}
+Here one may also use $i=0$ with empty sum.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (i) discard the event in \eqref{eq:little}. On all remaining cursor paths, \eqref{eq:atom} bounds each atom, and we may sum over $E$. For (ii) apply \eqref{eq:atom} on the indicated event of the cursor, using only that cycle $i$ must return to its initial configuration.
+
+For (iii) restrict the first $\frac{n}{2}$ cursor steps to $[-r,r]$. The probability of this event is at least
+\[
+       \left(\cos\frac{\pi}{2r+2}\right)^{n/2}\ge e^{-C n/r^2}.
+\]
+Indeed the positive cosine eigenfunction of the killed walk, equal to one at zero, is bounded by one. On this event, for $s>i$ no two integers in the interval coincide or are opposite on cycle $s$. The line lamps determine the complete configuration there. Hence the number of possible states at time $\frac{n}{2}$ on the event is at most
+\[
+          (2r+1)|A\times B|^{2r+1}\exp\left(\sum_{s\le i}L_s\right).
+\]
+Apply Cauchy--Schwarz to their probabilities and use $p_n=\sum_x\PP_o(X_{\frac{n}{2}}=x)^2$. This proves \eqref{eq:confine}, including the coefficient one on the sum.
+\end{proof}
+
+We shall also use the entropy lower bound
+\begin{equation}\label{eq:entropy}
+              \mathsf H(X_t)\gtrsim\min\{t/k,L\}
+                              \quad\text{if }t\ge C_0 k^2.
+\end{equation}
+Conditioning on the cursor path decreases entropy on average. Outside the event in \eqref{eq:little}, of probability at most $\frac{1}{2}$ for sufficiently large $C_0$, the conditional entropy is at least the negative logarithm of the largest conditional atom. Apply \eqref{eq:atom}. In the other direction, on our graph
+\begin{equation}\label{eq:entropyupper}
+          \mathsf H(X_t)\le C(1+\EE_o d(o,X_t)).
+\end{equation}
+For example, the probability proportional to $\exp(-C' d(o,x))$ is well defined for $C'$ larger than the logarithm of the degree. Nonnegativity of the relative entropy with respect to this probability gives \eqref{eq:entropyupper}.

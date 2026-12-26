@@ -1,0 +1,89 @@
+\section{The possible cluster sets}\label{sec:necessary}
+
+\subsection{Renewal and moment representations}
+Put
+\[
+        a_n=\rho^{-n}p_n,\quad b_n=\rho^{-n}f_n,\quad
+        U(z)=\sum_{n\ge0}a_n z^n,\quad F(z)=\sum_{n\ge1}b_n z^n .
+\]
+For $|z|<1$, decomposition at the first return gives
+\begin{equation}\label{eq:renew}
+               U(z)=\frac1{1-F(z)},\qquad F'(z)=\frac{U'(z)}{U(z)^2}.
+\end{equation}
+In particular $F(1)=1-\frac{1}{U(1)}$, with $\frac{1}{\infty}=0$.
+
+Use the Hilbert space of the reversible measure, and let $e_x$ be the normalized indicator of $x$. Then $P$ is self-adjoint and $\|P\|=\rho$. Indeed \eqref{eq:data} and \eqref{eq:potter} give $p_{2n}^{\frac{1}{2n}}\to\rho$. For each state $x$, choose $k$ with $P^k(o,x)P^k(x,o)>0$. We have
+\[
+           p_{2n+2k}\ge P^k(o,x)P^{2n}(x,x)P^k(x,o).
+\]
+Thus the spectral measure of each $e_x$ is supported on $[-\rho,\rho]$, which proves the upper bound for the norm. The reverse bound follows at $o$.
+
+Let $K$ be the compression of $\frac{P}{\rho}$ to the complement of $o$, and let $v$ be the projection of $(\frac{P}{\rho})e_o$ onto this complement. Avoiding $o$ at the $n-1$ intermediate times gives
+\begin{equation}\label{eq:killed}
+                 b_n=\langle v,K^{n-2}v\rangle\qquad(n\ge2).
+\end{equation}
+Splitting the spectral measure of $v$ at zero and reflecting the negative part, we obtain finite positive measures $\nu_+,\nu_-$ on $[0,1]$, with any mass at zero assigned to $\nu_+$. Thus
+\begin{equation}\label{eq:parts}
+       d_n^\pm=\int_{[0,1]} t^{n-2}\dd\nu_\pm(t),\qquad
+       b_n=d_n^++(-1)^n d_n^- \qquad(n\ge2).
+\end{equation}
+Both sequences decrease. The power series of the negative part has bounded derivative on the positive radius, since
+\begin{equation}\label{eq:alternate}
+       \sum_{n\ge2}(-1)^n t^{n-2}r^n=\frac{r^2}{1+rt}
+                    \qquad(0<r<1,\ 0\le t\le1).
+\end{equation}
+In particular $rF'(r)=\sum_{n\ge2} n d_n^+ r^n+O(1)$.
+
+\subsection{Divergence of the return series}
+Suppose $U(1)=\infty$. For later use define the scale of the positive part by
+\begin{equation}\label{eq:scale}
+ h(x)=
+ \begin{cases}
+ \displaystyle
+ \frac{1-\gamma}{\Gamma(\gamma)\Gamma(1-\gamma)}
+        \frac{x^{\gamma-2}}{L(x)},&0<\gamma<1,\\[6pt]
+ \displaystyle\frac{L(x)}{x g(x)^2},&\gamma=1 .
+ \end{cases}
+\end{equation}
+We claim that $d_n^+\sim h(n)$. With $r=e^{-\frac{1}{N}}$, \eqref{eq:abel} gives
+\[
+ rU'(r)\sim\Gamma(2-\gamma)N^{2-\gamma}L(N),\qquad
+ U(r)\sim
+ \begin{cases}
+    \Gamma(1-\gamma)N^{1-\gamma}L(N),&0<\gamma<1,\\
+    g(N),&\gamma=1 .
+ \end{cases}
+\]
+On dividing the first estimate by the square of the second and using \eqref{eq:renew} we obtain
+\begin{equation}\label{eq:derivative}
+                      rF'(r)\sim \Gamma(\gamma) N^2 h(N).
+\end{equation}
+This tends to infinity. Apply Lemma~\ref{lem:tauber} to $d_n^+$ with $\lambda=\gamma$ and slowly varying function $x^{2-\gamma}h(x)$. This proves the claim. Also \eqref{eq:partial} and \eqref{eq:g} give
+\begin{equation}\label{eq:normal}
+                    G_n(1/\rho)^2 h(n)/a_n\longrightarrow C_\gamma .
+\end{equation}
+
+Write $t_n=\frac{d_n^-}{h(n)}$ for large $n$. At odd times $d_n^-\le d_n^+$ by nonnegativity of $b_n$. At even times use $d_n^-\le d_{n-1}^-$. Thus $0\le t_n\le1+o(1)$. Also
+\[
+    0\le d_n^--d_{n+1}^-
+      =\int_{[0,1]} t^{n-2}(1-t)\dd\nu_-(t)
+      \le \frac{C}{n}d_{\lfloor n/2\rfloor}^-=O(h(n)/n),
+\]
+since $\sup_{0\le t\le1}(1-t)t^{\lceil \frac{n}{2}\rceil}\le \frac{C}{n}$. As $\frac{h(n+1)}{h(n)}\to1$, it follows that $t_{n+1}-t_n\to0$. A bounded sequence with this property has the entire interval between its limit inferior and limit superior as its cluster set. Indeed every interior value is crossed with arbitrarily small steps. Both parities have the same cluster set. Now \eqref{eq:parts} and \eqref{eq:normal} give
+\begin{equation}\label{eq:t}
+             \xi_n=C_\gamma\big(1+(-1)^n t_n\big)+o(1),
+\end{equation}
+which proves the necessity of \eqref{eq:interval}.
+
+\subsection{Convergence of the return series}
+Suppose $U(1)=G_\infty(\frac{1}{\rho})<\infty$. We use a direct estimate valid for all $\gamma$ in this case. Conditional on $X_n=o$, the probability of any visit at a time $m<i<n-m$ is at most
+\[
+             \sum_{m<i<n-m}\frac{a_i a_{n-i}}{a_n}
+                     \le C\sum_{i>m}a_i
+\]
+for large $n$. This uses the uniform bound $a_{n-i}\le C a_n$ for $i\le \frac{n}{2}$. For fixed $m$ and $n>2m$, the conditional probability of no visit in the two end intervals $1,\ldots,m$ and $n-m,\ldots,n-1$ equals
+\[
+            1-2\sum_{i=1}^m b_i\frac{a_{n-i}}{a_n}
+               +\sum_{i,j=1}^m b_i b_j\frac{a_{n-i-j}}{a_n}.
+\]
+Indeed split at the first return from the left and the first return from the right, using reversibility. Each fixed-shift ratio tends to one. Let $n$ tend to infinity and then let $m$ increase. It follows that $\frac{b_n}{a_n}\to(1-F(1))^2=U(1)^{-2}$ and hence $\xi_n\to1$.

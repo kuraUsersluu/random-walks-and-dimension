@@ -1,0 +1,53 @@
+\section{A test for even return probabilities}\label{sec:concavity}
+
+Put $h(n)=-\log a_n$ and $d_n=h(n)-h(n-1)$ for $n\ge1$. These differences decrease to zero and $h(0)=0$. Split \eqref{eq:middle} according to the parity of the index $i$. The even indices at length $2n$ give the necessary condition
+\begin{equation}\label{eq:even}
+ \lim_{m\to\infty}\limsup_{n\to\infty}
+ \sum_{i=m}^{\lfloor n/2\rfloor}a_i\,\frac{a_{n-i}}{a_n}=0.
+\end{equation}
+It also suffices. Indeed there is nothing to add in the bipartite case. In the other case, for length $2n$ or $2n+1$ write each summation index as $2i$ or $2i+1$ and use symmetry to retain only indices up to half the length. By \eqref{eq:odd} and $\frac{a_{k+1}}{a_k}\to1$, each term is bounded by a constant times $\frac{a_i a_{n-i}}{a_n}$, uniformly for large $m,n$. The lower index becomes at least $\lfloor \frac{m}{2}\rfloor$.
+
+For $1\le i\le \frac{n}{2}$, concavity gives
+\begin{equation}\label{eq:increments}
+ i d_n\le h(n)-h(n-i)\le i d_{\lfloor n/2\rfloor}.
+\end{equation}
+For each fixed $i$, $a_i e^{i d_n}\to a_i$. Equation \eqref{eq:tilt} therefore says that the tails of the finite sums $\sum_{i=0}^n a_i e^{i d_n}$ are small uniformly as $n\to\infty$. The upper bound of \eqref{eq:increments} implies \eqref{eq:even} from this statement, by using the finite sum at $\lfloor \frac{n}{2}\rfloor$. Conversely, the lower bound and \eqref{eq:even} control the tails through $\lfloor \frac{n}{2}\rfloor$. The terms $a_i e^{i d_n}$ are nonincreasing for $i\le n$. Their sum after $\lfloor \frac{n}{2}\rfloor$ is at most three times their sum from $\lfloor \frac{n}{4}\rfloor$ to $\lfloor \frac{n}{2}\rfloor$. This proves the converse.
+
+For $i\le \frac{n}{2}$, the sum of the last $i$ increments through $n$ is no larger than that through $2i$. Consequently
+\begin{equation}\label{eq:majorant}
+   a_i\,\frac{a_{n-i}}{a_n}\le a_i\,\frac{a_i}{a_{2i}}=b_i.
+\end{equation}
+Since $a_i\le b_i$, summability of $b_i$ gives transience by summability of the even returns, with the odd returns controlled by Cauchy--Schwarz. Equation \eqref{eq:even} follows at once. This completes the proof of Theorem~\ref{thm:criterion}.
+
+\subsection{Bounds on the logarithm}
+
+The following consequence of concavity avoids subtracting asymptotic estimates with different leading constants. For $1\le t\le n$,
+\begin{equation}\label{eq:deficit}
+ -\log b_n=2h(n)-h(2n)
+       \ge h(t)-\frac{t}{n}\big(h(2n)-h(n)\big)
+       \ge h(t)-\frac{t}{n}h(n).
+\end{equation}
+Indeed $h(n)-h(t)\ge(1-\frac{t}{n})(h(2n)-h(n))$ and $h(2n)\le2h(n)$.
+
+For a positive integer $r$ write $L_r(n)$ for the $r$-fold natural logarithm, used only for sufficiently large $n$.
+\begin{corollary}\label{cor:orders}
+Each of the following sets of bounds implies $n^M b_n\to0$ for every $M>0$, and hence \eqref{eq:tang}. All parameters in the bounds are fixed.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\frac{h(n)}{\log n}\to\infty$ and $h(n)\lesssim n^\delta$ for some $\delta<1$.
+\item $h(n)\gtrsim n^\gamma$ and $h(n)=o(\frac{n}{(\log n)^{\frac{1-\gamma}{\gamma}}})$ for some $0<\gamma<1$.
+\item For some $A>0$ and $r\ge1$,
+\[
+ h(n)\gtrsim \frac n{L_r(n)^A},\qquad
+ h(n)=o\left(\frac n{L_{r+1}(n)^A}\right).
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In \textup{(i)} use $t=\lfloor n^{\frac{1-\delta}{2}}\rfloor$ in \eqref{eq:deficit}. In \textup{(ii)} take $t=\lceil(K\log n)^{\frac{1}{\gamma}}\rceil$ for any fixed $K>0$. The first term on the right is at least $cK\log n$ with $c$ independent of $K$, and the second is $o_K(\log n)$. Let $K$ increase. In \textup{(iii)} take $t=\lfloor(\log n)^2\rfloor$. Since $L_r(t)\asymp L_{r+1}(n)$, the first term dominates the second and grows faster than $\log n$. These choices give $-\log b_n$ growing faster than $\log n$.
+\end{proof}
+
+For instance, the two bounds in the discussion after \cite[Example~6.6]{Tang} give $h(n)\asymp n^{\frac{1}{3}}$, which suffices by \textup{(i)}. More generally if $c n^\gamma\le h(n)\le C n^\delta$ for $0<\gamma\le\delta<1$, using $t=\lfloor\epsilon n^{\frac{1-\delta}{1-\gamma}}\rfloor$ with $\epsilon$ small gives
+\[
+       b_n\le \exp\big(-c' n^{\gamma(1-\delta)/(1-\gamma)}\big).
+\]
+The return estimates in \paperref{lamps}{thm:wreath} apply this test also to iterated wreath products.

@@ -1,0 +1,50 @@
+\section{Traversals of a cycle}\label{sec:walk}
+
+Write $Z_t$ for the cursor after $t$ steps. For a fixed $k=k_i$, put $\tau_0=0$ and define
+\[
+        \tau_{l+1}=\min\{t>\tau_l:|Z_t-Z_{\tau_l}|=4k\},
+           \qquad N_k(t)=\max\{l:\tau_l\le t\}.
+\]
+These times break the path into pieces. Each complete piece contains visits to each point of the $2k$-cycle and its opposite at interior times. Even the last unfinished piece stays in an interval too short for a pair of opposite switches on any larger cycle.
+
+\begin{lemma}\label{lem:short}
+For every trajectory and every $i$,
+\begin{equation}\label{eq:word}
+ M_t\le C\left(k_i(1+N_{k_i}(t))+\sum_{s\le i}L_s\right).
+\end{equation}
+If the cursor on $[0,t]$ visits $R<k_{i+1}$ distinct integers, the term $k_i(1+N_{k_i}(t))$ may be replaced by $R$.
+\end{lemma}
+\begin{proof}
+Consider any prefix. Within a piece all switches occur in an interval of length at most $8k_i$. For each integer in the interval keep the ordered product of its switches. The products and the initial and final cursor positions determine the changes on every larger cycle and on the line. Indeed different integers have disjoint sets of affected lamps on those cycles. A traversal of the interval and a return to the prescribed final position therefore suffice to implement the changes in at most $C k_i$ steps. Cut between the arrival and departure switches when pieces meet.
+
+After this replacement the difference between the requested and achieved group elements has trivial line lamps, zero cursor and trivial larger cycles, also after translation by the final cursor position. Lemma~\ref{lem:write} bounds the cost of correcting it. This proves \eqref{eq:word}. When $R<k_{i+1}$ one can use the whole visited interval as a single piece.
+\end{proof}
+
+\begin{lemma}\label{lem:mix}
+Conditional on the cursor path of length $t$, any specified configuration on cycle $i$ has probability at most
+\begin{equation}\label{eq:mix}
+        \left(|\Gamma_{m_i}|^{-1}+\theta^{N_{k_i}(t)}\right)^{2k_i},
+\end{equation}
+where $\theta$ is from Lemma~\ref{lem:lamps}. In particular on $N_{k_i}(t)\ge1$ it is at most
+\begin{equation}\label{eq:atom}
+          \exp\big(-c\min\{k_iN_{k_i}(t),L_i\}\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For this single cycle, the switches received by distinct lamps are independent given the cursor path. At a switch the two coordinates of a uniform element of $A\times B$ are independent. Fix a lamp. Each complete piece contains an $A$ and a $B$ switch for it at distinct interior times. Indeed the cursor crosses $4k_i-1$ consecutive interior integers, including representatives of both residues. The string of averaging operators belonging to the piece therefore contains adjacent distinct projections $P_A$ and $P_B$ after repetitions have been deleted. On mean-zero functions its norm is at most $\theta$. Multiplying the contractions and testing against point masses gives the single-lamp bound in \eqref{eq:mix}.
+
+For large $N=N_{k_i}(t)$ and $|\Gamma_{m_i}|$ the sum in \eqref{eq:mix} is bounded by $\exp(-c\min\{N,\log|\Gamma_{m_i}|\})$ by reducing $c$. For the bounded range of the minimum use the fact that after one switch a single atom has mass at most $\frac{1}{2}$, and further averaging preserves this bound. This proves \eqref{eq:atom}.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+For the unconditioned cursor and $t\ge1$,
+\begin{align}
+ \PP_o(N_k(t)<c t/k^2)&\le C e^{-c t/k^2},\label{eq:little}\\
+ \PP_o(N_k(t)>C t/k^2+s)&\le C e^{-c(t/k^2+s)}
+                                     \qquad(s\ge0).\label{eq:many}
+\end{align}
+In particular $\EE_o N_k(t)\lesssim 1+\frac{t}{k^2}$.
+\end{lemma}
+\begin{proof}
+The times between successive stops are independent copies of the exit time $T$ from $(-4k,4k)$ starting at zero. Its mean from $x$ is $16k^2-x^2$, as follows from the difference equation with zero boundary values. The exit time is integrable since a fixed string of $8k$ positive steps exits from anywhere. Markov's inequality at intervals of $32k^2$ gives $\PP_o(T>32lk^2)\le2^{-l}$. Thus $\EE_o e^{\frac{c_1 T}{k^2}}\le C_1$ for an absolute $c_1>0$. Also $\PP_o(T\le k^2)\le\frac{1}{16}$ by the maximal inequality for the nonnegative submartingale $Z_t^2$, so $\EE_o e^{-\frac{T}{k^2}}\le q<1$. Apply the two exponential estimates to the sum of $l$ exit times. The probabilities of $\tau_l>t$ and $\tau_l\le t$ are bounded respectively by $C_1^l e^{-\frac{c_1t}{k^2}}$ and $q^l e^{\frac{t}{k^2}}$. Take $l=\lceil \frac{c t}{k^2}\rceil$ for the first bound and $l=\lfloor \frac{C t}{k^2}+s\rfloor+1$ for the second.
+\end{proof}

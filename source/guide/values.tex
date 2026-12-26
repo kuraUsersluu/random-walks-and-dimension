@@ -1,0 +1,62 @@
+\section{Three walks of spectral dimension five halves}\label{sec:values}
+
+Start a discrete-time walk at $o$. The probability $p_n$ of being back at time $n$ and the probability $q$ of ever coming back refer to different events. Write
+\[
+       p_n=\PP_o(X_n=o),\qquad T=\inf\{n\ge1:X_n=o\},
+       \qquad q=\PP_o(T<\infty).
+\]
+A first step that stays at $o$ counts. The spectral dimension at $o$ is the limit
+\begin{equation}\label{eq:ds}
+       d_s=\lim_{n\to\infty}\frac{-2\log p_{2n}}{\log n}
+\end{equation}
+when it exists. Even times allow for a walk that can return only after an even number of steps.
+
+Here are three walks with $p_{2n}\asymp n^{-\frac{5}{4}}$. We write $a_n\asymp b_n$ when each sequence is bounded above by a fixed positive multiple of the other for all large $n$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Walk & $\sum_{n\ge0} p_n$ & $q$\\
+\midrule
+A symmetric walk on $\Z$ & $\zeta(\frac{5}{4})$ & $1-\frac{1}{\zeta(\frac{5}{4})}$\\
+Simple walk on a cubic graph & $\frac{10}{3}$ & $\frac{7}{10}$\\
+Simple walk on a second cubic graph & $4$ & $\frac{3}{4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the step law permits unbounded jumps. In the other rows the walker takes each of the three incident edges with probability $\frac{1}{3}$. The volume of every ball of radius $r\ge1$ on either graph is comparable to $r^{\frac{5}{2}}$. On $\Z$ the ordinary distance gives linear volume growth.
+
+\subsection{From the sum to the probability}
+
+Suppose the process starts afresh at each return to $o$. More precisely, conditionally on the history up to any successive finite return, the future visits have the same law as the visits from time zero. A time-homogeneous Markov chain has this property. Counting time zero, the probability of at least $j+1$ visits is then $q^j$. Summing first over times or first over visits gives
+\begin{equation}\label{eq:green}
+       G=\sum_{n\ge0}p_n=\sum_{j\ge0}q^j,\qquad
+       q=1-\frac1G,\qquad \frac1\infty=0 .
+\end{equation}
+This one identity gives the last column.
+
+\subsection{A distribution on the integers}
+
+For any real $d\ge2$ let $F$ be the distribution function of a gamma variable with shape $\frac{d}{2}$ and rate one. Define
+\[
+ Q(u)=e^{-F^{-1}(u)}\quad(0<u<1),\qquad
+ \mu(k)=\int_0^1 Q(u)\cos(\pi ku)\dd u\quad(k\in\Z).
+\]
+Extend $Q$ continuously by $Q(0)=1$ and $Q(1)=0$. At $u=F(x)$ its derivative is $-\Gamma(\frac{d}{2})x^{1-\frac{d}{2}}$. The function is therefore decreasing and convex. By \paperref{powers}{lem:circle}, the cosine coefficients are nonnegative and sum to one. The characteristic function is $Q(\frac{|t|}{\pi})$ on $[-\pi,\pi]$. Take independent steps with this distribution. Fourier inversion and substitution give
+\[
+  p_n=\int_0^1 Q(u)^n\dd u
+     =\frac{1}{\Gamma(d/2)}\int_0^\infty x^{d/2-1} e^{-(n+1)x}\dd x
+     =(n+1)^{-d/2}.
+\]
+Thus $d_s=d$ and $G=\zeta(\frac{d}{2})$ for $d>2$. For $d=\frac{5}{2}$ the probability is approximately $0.78238$. For example, the sum of $k^{-\frac{5}{4}}$ over $k>N$ lies between $4(N+1)^{-\frac{1}{4}}$ and $4N^{-\frac{1}{4}}$, which gives these digits at $N=10^4$.
+
+Two changes show the freedom left by the exponent. For $0<r<1$ use $Q(\frac{u}{r})$ on $[0,r]$ and zero elsewhere. The new integral at every positive time is $r p_n$, so $G$ becomes $1+r(G-1)$. Alternatively use $1-r+rQ$, which inserts independent holding. Summing its powers inside the integral gives $\frac{G}{r}$. The new return probability at time $n$ is the average of $p_k$ over a binomial number $k$ of active steps with mean $nr$. The probability of $k<\frac{nr}{2}$ is at most
+$(e^{\frac{rt}{2}}(1-r+re^{-t}))^n$ by Markov's inequality, exponentially small for small fixed $t>0$. Since $p_j$ decreases, the average lies between $p_n$ and $p_{\lfloor \frac{nr}{2}\rfloor}+e^{-c_r n}$ for some $c_r>0$. Thus the same exponent persists. For $d>2$ both changes preserve strict convexity on an initial interval, so the laws still have full support by \paperref{powers}{lem:circle}. This realizes every $q\in(0,1)$ at each such $d$. A second construction in \paperref{powers}{thm:range} works also at $d=2$.
+
+\subsection{Two cubic graphs with the same initial ball}
+
+For the last two rows take the cubic graphs in \paperref{gaussian}{ex:digits}. The construction starts from a tree ball of depth five and distributes current evenly among the $96$ edges leading out of it. The Green function from \paperref{gaussian}{prop:formula} is
+\[
+               G=\frac{63}{32}+\frac{43+h+\sum_{i\ge1}\delta_i2^{-i}}{32}.
+\]
+The integer $h\ge0$ and the bits $\delta_i$ determine extra lengths in the graph. Taking $h=0$ with alternating digits $1,0,1,0,\ldots$ adds $\frac{2}{3}$ to $43$, giving $G=\frac{10}{3}$. Taking $h=22$ with zero digits gives $G=4$. Both graphs have Gaussian transition estimates. Section~\ref{sec:geometry} gives the attainable interval for that class.

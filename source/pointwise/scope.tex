@@ -1,0 +1,40 @@
+\section{Sets of endpoints and the role of transitivity}\label{sec:sets}
+
+Consider a reversible Markov kernel $P$ on a countable state space with positive reversible weights $\pi(x)<\infty$. Use the graph of positive transitions for distance. Work in $\ell^2(\pi)$ with unit vectors $e_x=\frac{\one_{\{x\}}}{\sqrt{\pi(x)}}$. For a set $A$ write $\Pi_A$ for multiplication by $\one_A$. In this section $p_n(x)=P^n(x,x)$.
+
+\begin{proposition}\label{prop:sets}
+Let $n=k+l$ be even with $k,l\ge1$, $p_n(o)>0$ and $d(o,A)\ge r$. Then
+\begin{equation}\label{eq:sets}
+ \PP_o(X_k\in A\mid X_n=o)
+ \le
+ \left(\frac{\|\Pi_A P^n\Pi_A\|}{p_n(o)}\right)^{1/2}
+ h_k(r)^{l/n} h_l(r)^{k/n}.
+\end{equation}
+The norm in the numerator is at most $\sum_{x\in A}p_n(x)$ and at most $\|P\|^n$. For $A=\{x\}$ it equals $p_n(x)$.
+\end{proposition}
+\begin{proof}
+For any unit vector $g$ supported on $A$, the first $r$ matrix elements $\langle e_o,P^i g\rangle$, $0\le i<r$, vanish. Taking the supremum over such $g$ in Theorem~\ref{thm:moment} gives
+\[
+ \|\Pi_A P^j e_o\|
+ \le h_j(r)^{1-j/n}\big(p_n(o)\|\Pi_A P^n\Pi_A\|\big)^{j/(2n)} .
+\]
+By reversibility and the Markov property,
+\[
+ \langle\Pi_A P^k e_o,\Pi_A P^l e_o\rangle
+ =\sum_{x\in A}P^k(o,x)P^l(x,o)
+ =\PP_o(X_k\in A,\ X_n=o).
+\]
+Apply Cauchy--Schwarz and divide by $p_n(o)$. The two norm bounds follow by compression and by the trace bound for the positive compression to finite subsets of $A$, followed by exhaustion.
+\end{proof}
+
+For a reversible transitive walk and finite $A$ this costs at most $\sqrt{|A|}$ times the tail product in \eqref{eq:line}. For the entire complement of a ball it costs at most $\sqrt{\frac{\|P\|^n}{p_n}}$. For example, for $r\ge2$ and $n$ even, the union bound over time yields
+\[
+ \PP_n\left(\max_{0\le j\le n}d(o,X_j)\ge r\right)
+ \le (n-1)\sqrt{\frac{\|P\|^n}{p_n}}\,2^{-r^2/n}.
+\]
+Thus a polynomial lower bound on $\frac{p_n}{\|P\|^n}$ suffices for an upper bound of order $\sqrt{n\log n}$ in probability. On graphs where the normalized return probability is much smaller, many individually unlikely endpoints can together carry most of the mass. For instance, \paperref{height}{thm:power} gives fixed Cayley graphs with typical midpoint distance of order $n^{\frac{D}{D+2}}$ for every integer $D\ge3$. Even comparison of the distance with that of the ordinary walk at a single time can fail by a difference approaching one in a ball probability, as shown in \paperref{distance}{thm:main}.
+
+For reversible chains with identical diagonal return probabilities at the two specified vertices, the exponential rate $\frac{\pi}{2}$ can be attained at the midpoint along sequences with $\frac{r}{\sqrt n}\to\infty$, $\frac{r}{n}\to0$ and $r\equiv \frac{n}{2}\bmod2$. Indeed \paperref{paths}{thm:walk} reduces all times of a fixed parity to one reflection symmetric path and \paperref{paths}{cor:rate} gives the matching order, using the moment estimate \paperref{strip}{cor:stripsharp}. The path need not have the same return probability at its interior vertices. On the line Stirling's formula gives rate two if $\frac{r^2}{n\log n}\to\infty$, $\frac{r}{n}\to0$ and $r$ has the parity of the midpoint time. Thus in this regime the optimal uniform asymptotic coefficient for reversible transitive walks is between $\frac{\pi}{2}$ and two. The lower bound uses only the vanishing positive powers and the common diagonal moment in the proof of Proposition~\ref{prop:strip}. Determining it requires control of the additional restrictions that transitivity places on the spectral measures.
+
+\subsection{The diagonal factor on an inhomogeneous path}
+The moment at the target can be much larger than the moment at the starting point. To see the effect, fix $r\ge2$ and use the path $0,\ldots,r$. At each interior vertex move right with probability $1-\epsilon$ and left with probability $\epsilon$, and at each end move to the only neighbor. This birth and death chain is reversible, as is seen by choosing successive weights with $\frac{\pi(i+1)}{\pi(i)}=\frac{P(i,i+1)}{P(i+1,i)}$. In $2r$ steps the only closed walk from $0$ visiting $r$ goes straight there and back. Its probability is $(1-\epsilon)^{r-1}\epsilon^{r-1}$. Every other closed walk uses $r$ left steps from interior vertices, hence has probability at most $\epsilon^r$. For fixed $r$ the bridge probability of $X_r=r$ tends to one. Allowing $r$ to increase rules out a graph-independent Gaussian bound even for even lengths in this class. The return weights in \eqref{eq:sets} indicate a sufficient replacement for transitivity, namely a uniform comparison of the relevant diagonal entries.

@@ -1,0 +1,94 @@
+\section{The observations in a block}\label{sec:posterior}
+
+Put $Y_i=f(\xi_i)$ and $q(y)=\PP(Y_i=y)$. For $1\le i\le m$ use the conditional distribution
+\[
+            q_{i,m}(y)=\PP(Y_i=y\mid \xi_1,\ldots,\xi_{i-1},X_m).
+\]
+All ratios below are evaluated at the realized observations, so their denominators are positive almost surely. Define
+\[
+          Z_m=\frac1m\sum_{i=1}^m\log\frac{q_{i,m}(Y_i)}{q(Y_i)},
+                \qquad A_m=-\frac1m\log p_m(X_m).
+\]
+Independence shows that, once the past has been removed from the product, $q_{i,m}$ is the posterior for the first observation in a block of length $m-i+1$. Consequently
+\begin{equation}\label{eq:mean}
+     Z_m\le b,\qquad
+     \EE Z_m=\frac1m\sum_{l=1}^m I(Y;X_l)\ge I(Y;X_m).
+\end{equation}
+We use $u_+=\max(u,0)$ for the positive part.
+
+\begin{lemma}\label{lem:ratios}
+Let $Z'_m$ be the statistic computed on the next $m$ increments with their own product. Then
+\[
+         \EE\exp(m(Z_m-A_m))\le1,\qquad
+         \EE\exp(2m Z_{2m}-m Z_m-m Z'_m)\le1.
+\]
+\end{lemma}
+\begin{proof}
+Given $X_m$ and the past increments through $i-1$, write $r_i(s)$ for the conditional probability of $\xi_i=s$. By the chain rule for conditional probabilities,
+\[
+          \prod_{i=1}^m \frac{r_i(\xi_i)}{\mu(\xi_i)}
+                         =\frac1{p_m(X_m)}
+\]
+since the full list of increments determines its product. Thus $\exp(m(Z_m-A_m))$ is the product of the factors
+\[
+                 \frac{q_{i,m}(Y_i)\mu(\xi_i)}
+                      {q(Y_i)r_i(\xi_i)} .
+\]
+Given $X_m$ and the past, the expected value of the $i$th factor is
+\[
+       \sum_{s:r_i(s)>0} \frac{q_{i,m}(f(s))\mu(s)}{q(f(s))}
+                  \le\sum_{y:q(y)>0}q_{i,m}(y)=1 .
+\]
+Iterating from the last factor back to the first proves the first bound.
+
+For the second, observe that the terms from the last $m$ increments in $2m Z_{2m}$ equal $m Z'_m$, since the first block is then known. Hence
+\[
+             \exp(2m Z_{2m}-m Z_m-m Z'_m)
+                       =\prod_{i=1}^m\frac{q_{i,2m}(Y_i)}{q_{i,m}(Y_i)} .
+\]
+Given both $X_m,X_{2m}$ and the past through $i-1$, the conditional law of $Y_i$ is $q_{i,m}$. Indeed $X_m^{-1}X_{2m}$ is independent of the first block. The conditional expectation of each ratio is once again at most one, and we iterate as above.
+\end{proof}
+
+\begin{proposition}\label{prop:variance}
+For every finite observation one has
+\[
+                    \sum_{j\ge0}\Var((Z_{2^j})_+)\le 2b^2+4b,\qquad
+                    \sum_{m\ge1}\frac{\Var((Z_m)_+)}m\lesssim b^2+b .
+\]
+Under the assumptions of Theorem~\ref{thm:information},
+\begin{equation}\label{eq:rare}
+        \sum_{\substack{m=2^j\le N\\ j\ge0}}\PP(A_m\le\delta/4)
+                     \lesssim \frac{(1+b)^2}{\delta^2} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $U_m=\frac{Z_m+Z'_m}{2}$. By Lemma~\ref{lem:ratios}, $\EE(Z_{2m}-U_m)_+\le\frac{1}{2m}$. The function $u\mapsto u_+^2$ is nondecreasing and $2b$-Lipschitz on $(-\infty,b]$. Thus
+\begin{align*}
+       \EE (Z_{2m})_+^2
+        &\le \EE (U_m)_+^2+b/m\\
+        &\le \EE\left(\frac{(Z_m)_+ +(Z'_m)_+}{2}\right)^2+b/m\\
+        &= \EE (Z_m)_+^2-\tfrac12\Var((Z_m)_+)+b/m ,
+\end{align*}
+where the last equality uses independent copies. Summing over powers of two gives the first bound.
+
+For the second, write $s_m=\EE (Z_m)_+^2$. In $(2m+1)Z_{2m+1}$ the first term is at most $b$ and the remaining sum has the law of $2m Z_{2m}$, after removing the known first increment from the endpoint. Thus convexity and monotonicity of $u\mapsto u_+^2$ give
+\[
+       s_{2m+1}\le \frac{2m s_{2m}+b^2}{2m+1}
+                      \le s_{2m}+\frac{b^2}{2m+1}.
+\]
+Consequently
+\[
+       \frac{s_{2m}}{2m}+\frac{s_{2m+1}}{2m+1}
+         \le \frac{s_m}{m}-\frac{\Var((Z_m)_+)}{2m}
+                              +O\left(\frac{b^2+b}{m^2}\right).
+\]
+Summing over $1\le m\le M$ cancels all terms $\frac{s_i}{i}$ with $2\le i\le M$ and leaves nonnegative terms at larger indices on the left. This proves the second bound.
+
+For $m\le N$, monotonicity of $I(Y;X_l)$ and~\eqref{eq:mean} give $\EE(Z_m)_+\ge\EE Z_m\ge\EE Z_N\ge\delta$. The first bound of Lemma~\ref{lem:ratios} then yields
+\begin{align*}
+       \PP(A_m\le\delta/4)
+          &\le\PP((Z_m)_+\le\delta/2)+\PP(Z_m-A_m>\delta/4)\\
+          &\le 4\delta^{-2}\Var((Z_m)_+)+e^{-m\delta/4}.
+\end{align*}
+The last terms sum to $O(\frac{1}{\delta})$ even over all positive integers, proving~\eqref{eq:rare}.
+\end{proof}

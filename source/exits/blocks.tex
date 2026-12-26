@@ -1,0 +1,60 @@
+\section{Two finite graphs}\label{sec:blocks}
+
+A trap of volume comparable to $R^d$, entered with probability at least $\frac{c}{L}$ and retaining the walk for order $LR^d$ steps with positive conditional probability, contributes at least $cL\Phi(\frac{c}{L})$ at scale $R$. We will make $N$ such traps at distinct scales, each reached along its own corridor. Their total conductance out of a common path is at most $\frac{N}{L}$. This explains the ratio
+\[
+    \frac{NL\Phi(c/L)}{N/L}=L^2\Phi(c/L).
+\]
+We must allow $N$ to be arbitrarily large while keeping \eqref{eq:vol} at every center. To achieve this we put the corridors in a single family of graphs. Parts of a graph that are close in the metric may exchange very little current. A connection can consist of many parallel edges or a single long path with finite graphs attached to it. We control the metric and the resistance separately.
+
+
+We use unit conductances on the edges. A flow has energy equal to the sum of its squared values, one orientation per edge. On a finite connected graph the resistance between a point and a wired boundary is the minimum energy of a unit flow between them. The minimizing voltage, with zero boundary values and unit source at $x$, is $g_D(x,\cdot)$ for the walk killed on the boundary, where $D$ is the interior. Indeed the Green equation gives the required divergence, and summation by parts makes its gradient orthogonal to every difference of two such flows. In particular $g_D(x,x)$ is the resistance. On a connected locally finite infinite graph transience is equivalent to the existence of a unit flow to infinity of finite energy. See \cite[Proposition~2.1 and Theorem~2.11]{LP}.
+
+Fix $d>2$ and put $\gamma=d-1$. Unless otherwise stated the comparison constants below depend only on $d$. Put
+\[
+    b_i=2^{\lfloor\gamma i\rfloor-\lfloor\gamma(i-1)\rfloor},\qquad
+    W_l=\prod_{i=1}^l\{0,\ldots,b_i-1\},\qquad
+    M_l=|W_l|=2^{\lfloor\gamma l\rfloor}.
+\]
+Here $W_0$ consists of the empty word. The alphabet sizes are bounded and at least two. We use $M_l\asymp 2^{\gamma l}$, also for any consecutive string of $l$ alphabets.
+
+\subsection{A block with bounded resistance diameter}
+
+The graph $Q_l$ has vertices $(a,u)$, $0\le a<2^l$, $u\in W_l$. Connect $(a,u)$ to $(a+1,u)$ whenever both vertices exist. At each $a>0$, write $a=2^{i-1}(2s+1)$. At this coordinate join any two words differing only in letter $i$. Thus a single letter can be changed there. Call the sets at $a=0$ and $a=2^l-1$ the left and right faces. For $l=0$ we have a single vertex.
+
+\begin{lemma}\label{lem:block}
+    With internal graph distance, $Q_l$ has diameter at most $C2^l$, and for every $z\in Q_l$ and $1\le r\le2^l$,
+    \[
+        |B_{Q_l}(z,r)|\asymp r^d.
+    \]
+    A unit mass at any vertex can be sent by a flow to the uniform probability on either face with energy at most $C$. The two uniform face probabilities can be joined with energy at most $\frac{2^l}{M_l}$.
+\end{lemma}
+
+\begin{proof}
+    Fix the letters above $i$ and restrict $a$ to an aligned interval $[k2^i,(k+1)2^i)$ of integers. This gives a copy of $Q_i$. In a sweep from left to right one may set each of the first $i$ letters to its desired value. Going first to the left, sweeping and then going to the target costs at most $4\cdot2^i$ steps. This proves the diameter bound. For the volume lower bound take the largest such copy through $z$ with $4\cdot2^i<r$, using $z$ alone for bounded $r$. For the upper bound, the accessible $a$'s lie in an interval of length $2r$. If $2r<2^i\le4r$, only one position in the interval can change a letter above $i$, since such positions are multiples of $2^i$. Thus there are at most $C r^\gamma$ accessible words. If $i>l$ the same bound follows from the total word count.
+
+    For the energy estimate start at the specified coordinate and make the letters uniform in increasing order. At step $i$ move all the current to the midpoint of the aligned interval of length $2^i$ containing the original coordinate. Use the $M_{i-1}$ words already in use in parallel. The transport distance at this step is at most $2^i$. Spread each share equally among the choices of letter $i$ at the midpoint. The energy used at this step is at most $\frac{2^i+1}{M_{i-1}}$. By the triangle inequality for the square root of energy, the sum of these flows has bounded energy since
+    \[
+        \sum_{i\ge1}\left(\frac{2^i+1}{M_{i-1}}\right)^{1/2}<\infty .
+    \]
+    Move the resulting mass uniformly to either face at cost at most $\frac{2^l}{M_l}$. The same parallel flow joins the two faces.
+\end{proof}
+
+\subsection{A path carrying volume}
+
+For $L=2^l$ start with the integer path $[0,L]$. At each interior vertex $a$ attach one copy of $Q_j$ by identifying a single vertex with $a$, where $2^j$ is the largest power of two dividing $a$. Denote the resulting graph by $J_L$. In particular $J_1$ is a single edge. Only the endpoints of the path will be attached to the rest of a graph.
+
+\begin{lemma}\label{lem:wire}
+    The graph $J_L$ has diameter at most $CL$ and resistance $L$ between its endpoints. For every $z\in J_L$ and $1\le r\le L$,
+    \[
+        |B_{J_L}(z,r)|\asymp r^d.
+    \]
+    Also $|J_L|\asymp L^d$.
+\end{lemma}
+
+\begin{proof}
+    Pendant graphs do not change resistance between path vertices. The diameter bound follows from Lemma~\ref{lem:block}. Consider first a ball centered on the path. Among the attachments with $2^j\le r$, at most $1+\frac{2r}{2^j}$ of each size can be met. Their total volume is at most
+    \[
+        C\sum_{2^j\le r}(1+2r/2^j)2^{jd}\le C' r^d.
+    \]
+    At most three larger copies are met, and the part of each in the ball has at most $Cr^d$ vertices. For the lower bound, for $r\ge16$ choose $\frac{r}{16}<2^j\le \frac{r}{8}$. An interior odd multiple of $2^j$ is within $2^{j+1}$ of the center. The copy attached there contributes at least $c r^d$ vertices by Lemma~\ref{lem:block}. For a center in an attached block use the block itself up to a fixed multiple of its diameter scale. At larger radii the ball contains the path-centered ball of half the radius about the attachment. For the upper bound add the part in its own block to the path-centered estimate. Counting all attachments gives the asserted total size.
+\end{proof}

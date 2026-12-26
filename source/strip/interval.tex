@@ -1,0 +1,31 @@
+\section{Powers on the unit interval}\label{sec:interval}
+
+We now allow arbitrary positive exponents and use the same convention for multiplicities. The upper edge of the strip can be sent to infinity without changing the constants.
+
+\begin{theorem}\label{thm:interval}
+For $s>0$ and a finite multiset $\Lambda$ of positive numbers,
+\begin{align}
+ &\inf_{P\in\mathcal P_\Lambda}\|x^s-P(x)\|_{L^p((0,1),\,dx/x)}
+ \nonumber\\
+ &\qquad\asymp
+ s^{-1/p}
+ \prod_{\lambda\in\Lambda}\left|\frac{s-\lambda}{s+\lambda}\right|
+ \left(1+\sum_{\lambda\in\Lambda}
+              \frac{s^3\lambda}{(s^2+\lambda^2)^2}\right)^{1/p-1/2}.
+ \label{eq:interval}
+\end{align}
+The constants are absolute for $1\le p\le\infty$. With Lebesgue measure $dx$ and all exponents greater than $-\frac{1}{p}$, replace $s,\lambda$ on the right by $s+\frac{1}{p},\lambda+\frac{1}{p}$.
+\end{theorem}
+\begin{proof}
+For $R$ larger than all exponents consider
+\[
+ \inf_{P\in\mathcal P_\Lambda}
+ \left\|\frac{x^s-P(x)}{1+x^R}\right\|_{L^p((0,\infty),\,dx/x)}
+ =R^{-1/p} E_p(s/R,\Lambda/R)
+\]
+by the substitution $t=x^R$. The factors $R^{-j}$ in the logarithmic terms leave the span unchanged. This infimum is at least half the interval error. Its upper limit as $R\to\infty$ is at most the interval error. Indeed, for fixed $P$ and finite $p$, dominated convergence applies with any sufficiently large initial $R$ on $x\ge1$, and with the unweighted residual on $x<1$. For $p=\infty$ split $x\ge1$ at $1+\epsilon$. On $x\ge1+\epsilon$ the quotient tends uniformly to zero. On $[1,1+\epsilon]$ use continuity at one and then let $\epsilon$ decrease to zero.
+
+In \eqref{eq:estimate}, $R\sin(\frac{\pi s}{R})\to\pi s$. Each absolute sine quotient tends to $\frac{|s-\lambda|}{s+\lambda}$ and each summand in $V$ tends to $\frac{4s^3\lambda}{(s^2+\lambda^2)^2}$. The bounded factors involving $\pi$ and $4$ are absorbed by absolute constants. Finally, passing from $dx$ to $\frac{dx}{x}$ multiplies the functions by $x^{\frac{1}{p}}$, which shifts every exponent by $\frac{1}{p}$.
+\end{proof}
+
+For the supremum norm on $[0,1]$ adjoining the constant function changes the distance in \eqref{eq:interval} by at most a factor of two. The residual without a constant vanishes at zero, so the size of a fitted constant is bounded by the new error.

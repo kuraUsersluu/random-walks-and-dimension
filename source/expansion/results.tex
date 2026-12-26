@@ -1,0 +1,74 @@
+\section{The return probabilities and the two lists}\label{sec:results}
+
+Let $P$ be a symmetric irreducible Markov matrix on a countably infinite set, invariant under a transitive group of permutations. We allow holding and infinite row support. Start the walk at $o$ and write
+\[
+ p_n=\PP_o(X_n=o),\qquad f_n=\PP_o(\inf\{j\ge1:X_j=o\}=n).
+\]
+An admissible length is a positive integer $n$ with $p_n>0$. The bridge law $\PP_n$ is the conditional law given $X_n=o$. Denote its expectation by $\EE_n$ and put $R_n=\#\{X_0,\ldots,X_{n-1}\}$.
+
+Our hypothesis is that for every $M>0$,
+\begin{equation}\label{eq:rapid}
+ b_j=\PP_{4j}(X_{2j}=o)=\frac{p_{2j}^2}{p_{4j}}=O_M(j^{-M})\qquad(j\ge1).
+\end{equation}
+Set $b_0=1$. Write $\rho=\|P\|$ on counting $\ell^2$. Put
+\[
+ u_n=p_n/\rho^n,\qquad v_n=f_n/\rho^n,\qquad
+ a_j=u_{2j},\qquad \ell=\left(\sum_{n\ge0}u_n\right)^{-1}.
+\]
+In particular $u_0=1$ and $v_0=0$. The even moments $a_j$ of $\frac{P}{\rho}$ at $o$ are nonincreasing. Hence $a_j\le \frac{a_j^2}{a_{2j}}=b_j$. Cauchy--Schwarz gives $u_{2j+1}\le a_j$. Thus $u$ and $v$ have all moments finite. Renewal gives $\sum_{i\ge1}v_i=1-\ell$ with $0<\ell<1$.
+
+The leading terms for $\frac{f_n}{p_n}$ and $\EE_n[\frac{R_n}{n}]$ are $\ell^2$ and $\ell$, respectively. They occur in the problems of Tang \cite[Conjecture~1.4]{Tang} and Benjamini, Izkovsky and Kesten \cite[Theorem~3 and Open Problems~1--3]{BIK}. Under the weaker condition $\sum_j b_j<\infty$ these limits follow from \paperref{transitive}{thm:criterion} and \paperref{transitive}{thm:range}. For finite row support the limits hold throughout the transient case by \paperref{harmonic}{thm:main} and the same equivalences. Here we study the corrections to these limits.
+
+For admissible $n$, take differences at step two and normalize by the original term,
+\begin{equation}\label{eq:difference}
+ \Delta u_n=u_n-u_{n+2},\qquad
+ d_{n,k}=\frac{\Delta^k u_n}{u_n}
+     =\frac1{u_n}\sum_{i=0}^k(-1)^i\binom ki u_{n+2i}.
+\end{equation}
+The spectral representation makes the choice of differences useful. For $0<x\le1$ put $z=1-x^2$. A difference multiplies the integrand $x^n$ by $z$, while shortening the walk by $i$ steps multiplies it by $(1-z)^{-\frac{i}{2}}$. Excluding a short first return therefore suggests subtracting these factors with weights $v_i$. This gives the formal series
+\begin{equation}\label{eq:C}
+ C(z)=1-\sum_{i\ge1}v_i(1-z)^{-i/2}.
+\end{equation}
+We use the power series at zero in each summand. The coefficient of $z^k$ in $(1-z)^{-\frac{i}{2}}$ is a polynomial of degree $k$ in $i$, so \eqref{eq:C} is absolutely summable coefficient by coefficient. In particular $C(0)=\ell$.
+
+We also record returns as in \cite[Conjecture~6.11]{Tang}. On a bridge of length $n$, list the positive times through $\lfloor \frac{n}{2}\rfloor$ at which the walk is at $o$. Form a second list in the same manner going backwards from time $n$. A visit exactly at the midpoint occurs in both lists. Write $\nu_n$ for the law of this pair. For any pair $w$ of finite strictly increasing lists of positive integers, let $S(w)$ be the sum of their last times, taking zero for an empty list. Each list starts counting from time zero. Define
+\begin{equation}\label{eq:listlaw}
+ \nu(w)=\ell^2\prod_{i\text{ a gap in } w}v_i ,
+\end{equation}
+where each gap, including the initial one in each list, is taken with its multiplicity. This is the law of two independent lists. At each stage a list stops with probability $\ell$, or appends a gap $i$ with probability $v_i$.
+
+\begin{theorem}\label{thm:expansion}
+Assume \eqref{eq:rapid} and let $n$ tend to infinity through admissible lengths. For every fixed $k\ge0$, $d_{n,k}$ is eventually positive and $d_{n,k+1}=o(d_{n,k})$, with $d_{n,0}=1$. For every integer $K\ge0$,
+\begin{align}
+ \frac{f_n}{p_n}
+   &=\sum_{k=0}^K d_{n,k}[z^k]C(z)^2 + O_K(d_{n,K+1}),\label{eq:first}\\
+ \EE_n\frac{R_n}n
+   &=\sum_{k=0}^K d_{n,k}[z^k]C(z) + O_K(d_{n,K+1}).\label{eq:range}
+\end{align}
+For every fixed $q\ge0$, the joint law satisfies
+\begin{equation}\label{eq:lists}
+ \begin{aligned}
+ &\sum_w (1+S(w))^q\left|
+ \nu_n(w)-\frac{\nu(w)}{\ell^2}\sum_{k=0}^K d_{n,k}
+ [z^k]\big(C(z)^2(1-z)^{-S(w)/2}\big)\right|\\
+ &\hspace{4cm}=O_{K,q}(d_{n,K+1}).
+ \end{aligned}
+\end{equation}
+The left side of \eqref{eq:lists} divided by $d_{n,K+1}$ has a strictly positive finite limit.
+\end{theorem}
+
+\begin{corollary}\label{cor:leading}
+Put $m_1=\sum_{i\ge1} i v_i$. Then
+\begin{align*}
+ \frac{f_n}{p_n}&=\ell^2-\ell m_1 d_{n,1}+o(d_{n,1}),\\
+ \EE_n\frac{R_n}n&=\ell-\tfrac12m_1 d_{n,1}+o(d_{n,1}),\\
+ \|\nu_n-\nu\|_{\mathrm{TV}}
+    &\sim \frac{d_{n,1}}{2}\,\EE_\nu\left|\frac S2-\frac{m_1}{\ell}\right|.
+\end{align*}
+In particular both numerical limits are approached from below.
+\end{corollary}
+\begin{proof}
+Use $C(z)=\ell-\frac{m_1 z}{2}+\cdots$ and take half the sum of absolute differences for total variation. The last constant is positive since $S=0$ has probability $\ell^2$ and $m_1>0$.
+\end{proof}
+
+The proof uses the first and last short return gaps to isolate one long excursion. A Taylor expansion for the ordinary return across the remaining length produces the scales in \eqref{eq:difference}. The main estimate, in Section~\ref{sec:moments}, controls the contributions of large gaps relative to each difference, even when that difference is very small compared with the original term. The joint law gives expansions for the expected numbers of sites visited a prescribed number of times in Section~\ref{sec:range}. The variance estimate of Section~\ref{sec:variance} then yields a first correction to the random range itself under growth assumptions given in Section~\ref{sec:regular}.

@@ -1,0 +1,43 @@
+\section{Failure of the Poincar\'e and Harnack inequalities}\label{sec:failure}
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(v)}]
+Take a finite graph from the construction, either by itself or as an attached graph. Put $z$ at local column $b^m$ with all digits zero and $B=B(z,R)$ for $R=C_0 b^k$, with $C_0$ larger than twice the tile constant. Fix $\lambda\ge2$. Since $m-k\to\infty$, for large graphs the ball $\lambda B$ misses the bridges and both ends of the column interval. On the finite graph set $f=F_1$, extending by zero if needed.
+
+The $k$-tile of $z$ lies in $B$. Use digit $1$ or $3$ at $k$ and the common suffixes below it, this time from the unrestricted alphabets. Their number is at least $c\prod_{i<k} M_i$ by Lemma~\ref{lem:reset}. In particular each value $0,1$ occurs at $\gtrsim R^Q$ vertices in $B$. Only $O_\lambda(1)$ upper prefixes can occur in $\lambda B$, by counting the switch positions above $k$ in its column interval. Only switches at level one can change $f$. Summing over complete $k$-cells meeting this interval gives
+\[
+ E_{p_0,\lambda B}(f)\le C_\lambda R e_k=o(R)
+\]
+by Lemma~\ref{lem:small}. We claim that
+\begin{equation}\label{eq:qenergy}
+ E_{q,\lambda B}(f)=o(R^{1+s-q})\qquad(1\le q\le s).
+\end{equation}
+For all $p_0\le q<\infty$, use $|\Delta f|\le1$ to get $E_{q,\lambda B}(f)=o(R)$. This gives the claim through $q=s$ and rules out the order $Q-1$ for every $q\ge p_0$ by the oscillation on $B$. For $1\le q<p_0$ there are $O_\lambda(R^Q)$ edges in the ball. Thus
+\[
+ E_{q,\lambda B}(f)
+ \le C_\lambda R^{Q(1-q/p_0)} E_{p_0,\lambda B}(f)^{q/p_0}
+ =o(R^{Q-(Q-1)q/p_0}).
+\]
+By \eqref{eq:p0},
+\[
+ Q-1-s< (Q-1)/p_0-1\le q\big((Q-1)/p_0-1\big),
+\]
+which gives \eqref{eq:qenergy}. The two values on sets of size comparable to the volume show that
+\[
+ \sum_{v\in B}|f(v)-f_B|^q\gtrsim R^Q,\qquad
+ R^{Q-1-s+q} E_{q,\lambda B}(f)=o(R^Q).
+\]
+This contradicts \eqref{eq:pi} for any fixed constants. At $p_0=p$ the same argument for $q=p$ uses only $E_{p,\lambda B}(f)=o(R)$.
+
+For $q>1$ we pass to a harmonic function.
+Given any relative radius $\alpha\in(0,1)$ take $\lambda>\frac{2}{\alpha}$. Minimize $E_{q,\lambda B}$ with $f$ prescribed on $\lambda B\setminus B(z,\frac{\lambda R}{2})$, obtaining a minimizer $g$ in $[0,1]$ by truncation and compactness. It is $q$-harmonic on the inner ball since all incident edges lie in $\lambda B$. We have $E_{q,\lambda B}(g-f)=o(R^{1+s-q})$. For each $c=0,1$ take the constant lower strings of value $c$ using allowed digits, with all upper digits zero, at column $b^m$. They lie in $B$, and there are at least $c_0 b^{sk}$ of them. Each can travel horizontally, without changing its label, to the first exit from $B(z,\frac{\lambda R}{2})$ on the right. Even a test involving indices above $m$ passes, since the upper digits are all zero. The paths have length $O_\lambda(R)$ and are disjoint. At exit $g-f$ vanishes. For each of the two families, telescoping and H\"older's inequality therefore give
+\[
+ \frac1{\#\text{family}}\sum_{\text{starting vertices }v}|g(v)-c|^q
+ \lesssim_\lambda R^{q-1-s} E_{q,\lambda B}(g-f)=o(1).
+\]
+Thus $\inf_B g\to0$ and $\sup_B g\to1$. Since $B$ is contained in the subball of relative radius $\alpha$, no uniform elliptic Harnack bound is possible.
+
+For transience, send one unit of current from the all-zero origin of the core to the right, dividing it equally among the $a_i$ allowed digits at the first midpoint of level $i$. Each nonzero choice is reached by one switch there. Each resulting strand carries current $(\prod_{j\le i}a_j)^{-1}$ until the next midpoint. All required tests pass. The sum of squares of the currents is at most
+\[
+ C b+C\sum_{i\ge1} b^{i+1}\left(\prod_{j\le i}a_j\right)^{-1}<\infty
+\]
+since $s>1$. Give all remaining edges current zero. Pair this flow with differences of finitely supported functions equal to one at the source. Conservation and Cauchy--Schwarz give a positive uniform lower bound on their quadratic energies. For the probability of reaching the source before exiting a finite ball, with value one at the source, summation by parts gives energy equal to the source degree times the probability of exiting before a positive return. Exhaustion proves transience.
+\end{proof}

@@ -1,0 +1,61 @@
+\section{Evaluation in fixed matrix size}\label{sec:matrix}
+
+Write $T_o=\inf\{n\ge0:X_n=o\}$ and let
+\[
+ u(v)=\PP^{B^\infty}_v(T_o<\infty),\qquad u_{\min}=\min_{b_v>0}u(v).
+\]
+The leading term has a probabilistic form.
+
+\begin{proposition}\label{prop:asymptotic}
+For either observation, as $L\to\infty$ along the corresponding integers,
+\begin{equation}\label{eq:asymptotic}
+ \mu_L-q_*=\frac{2(a-1)}a\,u_{\min}^2 a^{-L}
+                 +O_{B,D}(a^{-2L}).
+\end{equation}
+The set of minimizing attachments is constant for all sufficiently large $L$.
+\end{proposition}
+
+\begin{proof}
+
+Let $H_{xy}$ be the sum of the weights $a^{-n}$ of walks of length $n$ from $x$ to $y$ inside $B$ with no immediate reversal, summed over $n\ge0$. With $L_B$ the combinatorial Laplacian on the internal edges,
+\[
+ H=\frac{a-1}a\,\mathcal G_{B^\infty}\big|_{B\times B}
+   =\frac{D(a-1)}a
+     \left(L_B+\frac{a-1}a\operatorname{diag}(b_v)\right)^{-1}.
+\]
+The first equality follows by lifting as in \eqref{eq:countformula}, since a walk of this type between points of $B$ cannot enter the attached trees. For the second, a Green column divided by $D$ is the voltage with unit input at its pole. This follows from the Poisson equation on finite wired sets and passage to the limit, or by summing the transition probabilities and reducing the branches. In particular $\frac{H_{ov}}{H_{oo}}=u(v)$ by the Markov property and symmetry.
+
+Set $z=a^{-L}$. Let $E$ record the weights of one maximal external string. Its only nonzero entries for (a) are $E_{vw}=E_{wv}=z$. For (b) or (c) the only nonzero entry is
+\[
+ E_{vv}=2\sum_{j\ge1}a^{-2m-j(L-2m)}
+          =\frac{2z}{1-a^{2m}z},\qquad m=0\ \text{or}\ 1 .
+\]
+The coding in the proof gives for the corresponding model $M$
+\begin{equation}\label{eq:matrix}
+ \frac{a-1}a\,\mathcal G_M(o,o)
+ =H_{oo}+\sum_{j\ge0}\left[HE\big((H-I)E\big)^jH\right]_{oo}.
+\end{equation}
+The factor $H-I$ excludes only the empty internal segment between consecutive strings. On the support of $E$ the row $(HE)_{o,\cdot}$ and the column $H_{\cdot,o}$ are strictly positive. Since \eqref{eq:matrix} is finite and all summands are nonnegative, the powers of the restricted matrix are entrywise summable. Consequently the sum can be computed with an inverse of order at most two.
+
+For (b) and (c) put $w=v$. Uniformly over the list, the correction to $H_{oo}$ in \eqref{eq:matrix} is $2zH_{ov}H_{ow}+O_{B,D}(z^2)$. Taking reciprocals gives
+\[
+ q(M,o)-q_*=\frac{2(a-1)}a u(v)u(w)z+O_{B,D}(z^2).
+\]
+For $L\ge5$ each deficient vertex can be paired with itself. This proves \eqref{eq:asymptotic}. Also each answer is a rational function of $z$ regular at zero. A finite collection of such functions has constant ordering for all sufficiently small positive $z$, with any persistent ties given by identical functions.
+
+\end{proof}
+
+\begin{example}[A change of minimizing location]\label{ex:change}
+For $D=3$ take root $0$, radius two and the graph on $0,\ldots,7$ with edges
+\[
+ 01,\ 02,\ 03,\ 14,\ 15,\ 24,\ 25,\ 36,\ 37,\ 57,\ 67 .
+\]
+Only $4$ and $6$ are deficient, each by one. The grounded system gives $q_*=\frac{974}{1227}$ and $(u(4),u(6))=\frac{(264,242)}{409}$. For the first observation let $q_{vw}$ denote the list value with these attachments and write $t=4^h$. At $h=1$ only $q_{46}$ is available. For $h\ge2$, substituting the entries in \eqref{eq:matrix} gives
+\[
+ \begin{aligned}
+ q_{44}-q_{66}&=\frac{242(23t-68)}{(409t-862)(409t-796)},\\
+ q_{46}-q_{66}&=\frac{1331(2t^2-49t+2)}{(409t-862)(409t^2-48t+2)} .
+ \end{aligned}
+\]
+Thus the optimum uses $4,6$ at $h=2$ and the branch at $6$ alone for all $h\ge3$.
+\end{example}

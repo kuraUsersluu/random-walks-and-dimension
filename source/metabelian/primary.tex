@@ -1,0 +1,36 @@
+\section{Reduction to a single associated prime}\label{sec:primary}
+
+Write $M$ additively and $d\cdot e$ for the action of $d\in D$ on $e\in M$. Fix a word length on $D$. For $E\subset M$ finite let $V_E(m,l)$ denote the number of sums
+\begin{equation}\label{eq:sums}
+        \sum_{e\in E,\,|d|\le m} n_{d,e}\,d\cdot e,\qquad
+               n_{d,e}\in\Z,\qquad \sum_{d,e}|n_{d,e}|\le l .
+\end{equation}
+Here the subscript $E$ distinguishes this count from $V_\mu$, a support size for functions on $G$.
+
+\begin{proposition}\label{prop:count}
+For every nonzero finitely generated $A$-module $M$, finite $E\subset M$ and $m,l\ge2$, the quantity $\log V_E(m,l)$ is at most a constant depending on $M,E$ and the word metric times the maximum over its associated primes of the corresponding expression below.
+\[
+   \begin{cases}
+           m^t &\operatorname{char}K>0,\\
+           m^t \log(m+l) &\operatorname{char}K=0,\ r=t,\\
+           m^t (m+\log l) &\operatorname{char}K=0,\ r>t .
+   \end{cases}
+\]
+In particular $\log V_E(m,l)\lesssim W(m)$ if $l\le m^C$ for fixed $C$.
+\end{proposition}
+
+We give the module reduction in detail to include torsion and repeated factors. The ring $A$ is Noetherian by the Hilbert basis theorem, since it is a quotient of a polynomial ring in finitely many variables over $\Z$. Thus $M$ satisfies the ascending chain condition. A proper submodule is called irreducible if it is not an intersection of two strictly larger submodules. Write zero as an irredundant intersection
+\[
+                      0=\bigcap_{i=1}^b L_i
+\]
+of irreducible submodules. Indeed a maximal counterexample to finite decomposition would be the intersection of two larger submodules, both admitting finite decompositions.
+
+On $M_i=M/L_i$ every element of $A$ acts either injectively or nilpotently. For $a\in A$, take $k$ such that the kernels of multiplication by $a^k$ and $a^{2k}$ agree on $M_i$. Then
+\[
+               \ker(a^k)\cap a^k M_i=0.
+\]
+By irreducibility of zero in $M_i$ one of the submodules is zero. The nilpotently acting elements form an ideal $\mathfrak p_i$ by commutativity. Its complement is closed under multiplication, so the ideal is prime. As it is finitely generated, $\mathfrak p_i^{h_i} M_i=0$ for some $h_i$.
+
+These primes are precisely the associated primes of $M$. Indeed the intersection of the $L_j$ for $j\ne i$ maps injectively into $M_i$ with nonzero image, by irredundancy. Its last nonzero product with a power of $\mathfrak p_i$ contains an element with annihilator exactly $\mathfrak p_i$. Conversely suppose a nonzero element has prime annihilator $\mathfrak q$ in $M$. In every component where its image is nonzero, $\mathfrak q\subseteq\mathfrak p_i$ by injectivity outside $\mathfrak p_i$. The product of $\mathfrak p_i^{h_i}$ over these components annihilates the element, since $M$ embeds in $\bigoplus_i M_i$. Hence some $\mathfrak p_i\subseteq\mathfrak q$ by primality.
+
+It suffices to bound the count separately on each $M_i$, since the counts multiply as upper bounds under this embedding. In Section~\ref{sec:count} we work with one component and write $\mathfrak p,h$ for its prime and exponent.

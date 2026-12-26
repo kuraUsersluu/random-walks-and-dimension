@@ -1,0 +1,28 @@
+\section{Products and simple walk}\label{sec:products}
+
+For any finite list of walks with rational probabilities one can realize the coordinatewise largest exponents by a simple walk. Adding a finite factor takes care of both multiplicity and period.
+
+\begin{lemma}\label{lem:product}
+Suppose each of finitely many symmetric finitely supported generating laws with rational probabilities has exponents $(\alpha_i,\beta_i,\gamma_i)$ in~\eqref{eq:exponents}, with all entries positive. On the product of their groups and a finite cyclic group there is a simple random walk with exponents
+\[
+                   \left(\max_i\alpha_i,\ \max_i\beta_i,\ \max_i\gamma_i\right).
+\]
+The generating graph has no loops and contains a triangle. The return exponent holds at all sufficiently large times. The same degree can be used for any family of such lists with bounded length and a common denominator for all the probabilities.
+\end{lemma}
+\begin{proof}
+First replace each law $\mu$ by $\frac{\delta_e+\mu}{2}$. At time $n$ this gives a walk at an independent binomial time $J$ with parameters $n,\frac{1}{2}$. Outside probability $O(e^{-cn})$, $\frac{n}{4}\le J\le\frac{3n}{4}$. On this interval the mean distances and entropies have the prescribed powers uniformly, by the definition of the exponents. Both are $O(n)$ at all possible times. For entropy, conditioning on $J$ changes the value by at most $\log(n+1)$. For return, the even counts on the interval have probability bounded below. Odd-time return probabilities satisfy $p_{2j+1}\le(p_{2j}p_{2j+2})^{\frac{1}{2}}$ by symmetry. Thus the return exponent is also preserved, including when it equals one.
+
+The independent product of these lazy laws generates the direct product since any one coordinate may step while the others wait. In the sum word metric the expected lengths add. Entropies and negative logarithms of even returns also add. These facts give the stated maxima. Write $G$ for the product group and $\nu$ for this product law.
+
+Choose a common denominator $D$ so that all $D\nu(g)$ are even integers and $D\nu(e)\ge4$. In $G\times\Z/(4D+1)\Z$ take exactly $D\nu(g)$ distinct generators over each $g$ of positive mass. For $g\ne g^{-1}$ choose the residues freely over one of the pair and take their negatives over the other. For $g=g^{-1}$ choose the pairs $\pm j$, $1\le j\le \frac{D\nu(g)}{2}$. This symmetric set omits the identity. It generates the finite factor, contains the triangle with residues $0,1,2$ over $e$, and projects onto a generating set of $G$. Its simple walk projects to $\nu$.
+
+The word length is comparable to the sum length on $G$ plus the length on the finite factor. The extra entropy lies between zero and $\log(4D+1)$. If $\widetilde\nu$ denotes the lifted law, symmetry and Cauchy--Schwarz on each finite fiber give
+\[
+              \frac{\nu^{*2n}(e)}{4D+1}
+                  \le\widetilde\nu^{*2n}(e,0)
+                  \le\nu^{*2n}(e).
+\]
+For odd times use the preceding upper bound by adjacent even returns and the lower bound from concatenating a three-step loop with an even return. Finally $D$ may be chosen uniformly under the given hypotheses, since the number of factors is bounded and the mass at the identity after lazification is bounded below.
+\end{proof}
+
+The finite extension also preserves the two Hilbert compression exponents. Recall that the unrestricted exponent $\alpha_2^*$ is the supremum of $s\in[0,1]$ such that a Lipschitz Hilbert map $F$ satisfies $\|F(x)-F(y)\|\ge c|x^{-1}y|^s$ for distinct $x,y$. The equivariant exponent $\alpha_2^\#$ requires an orbit map of an affine isometric action. In a finite direct product each exponent is the minimum over the infinite factors. Restriction proves one inequality and the Hilbert direct sum of maps for any common smaller exponent proves the other, since the largest coordinate length is comparable to their sum. The regular representation separates points of each finite factor. We write $\chi$ for the common value in the examples where the two exponents agree.

@@ -1,0 +1,27 @@
+\section{The infimum as the index decreases to zero}\label{sec:results}
+
+Let $X_0=0$ and let $X_n$ be a random walk on a countable abelian group with independent increments of the same symmetric law. For $0<\alpha<1$ consider the requirement
+\begin{equation}\label{eq:prescribed}
+               p_n=\PP(X_n=0)=e^{-Cn^\alpha}
+                         \qquad\text{for all integers } n\ge1 .
+\end{equation}
+The constant $C$ is positive. Write $\gamma_{\rm E}=-\Gamma'(1)$ and
+\[
+      C_\alpha^*=\frac1{2\alpha}-\frac12\log\log(1/\alpha)
+                                      +\frac{1-\gamma_{\rm E}}2 .
+\]
+
+\begin{theorem}\label{thm:asymptotic}
+For every $\epsilon>0$ the following hold for all sufficiently small $\alpha>0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item For every $C\ge C_\alpha^*+\epsilon$ there is a symmetric law of full support on $\Z$ satisfying~\eqref{eq:prescribed}.
+ \item If a symmetric walk on any countable torsion-free abelian group satisfies~\eqref{eq:prescribed}, then $C>C_\alpha^*-\epsilon$.
+\end{enumerate}
+In particular the infimum among symmetric laws on $\Z$ is $C_\alpha^*+o(1)$ as $\alpha\downarrow0$, with the same expansion under a full support requirement.
+\end{theorem}
+
+For every fixed $\alpha$ a sufficient bound on the integers is $C\ge\alpha^{\alpha-1}(1-\alpha)^{-\alpha}$ by \paperref{stable}{thm:stable}. The proof there makes the ordered spectral quantile convex. As $\alpha$ decreases to zero that sufficient coefficient is asymptotic to $\frac{1}{\alpha}$. The lower bound from \paperref{stable}{cor:full-exact} holds on every symmetric transitive chain and has leading term $\frac{1}{2\alpha}$.
+
+To prove the first assertion we study the signs of Fourier coefficients directly. The natural frequency scale is the reciprocal of a small spectral mass $u_1$ defined below. Near the transition the multiplier on this scale converges to a Gaussian, whose Fourier transform is positive but decreases rapidly. Frequencies growing relative to this scale require a correction to the Gaussian integral. The first possible sign change determines both the logarithm and the constant in $C_\alpha^*$.
+
+For the second assertion we must also treat multipliers whose spectral values occur in a different order. After reduction to the circle, their highest level sets have sumsets close to the minimum possible measure. An inverse theorem for these sets determines one integer frequency. Keeping its multiples and truncating the large frequencies gives a function whose critical points can only occur near the top and bottom of its range. The resulting approximation by the ordered quantile is accurate enough to transfer a negative coefficient. Sections~\ref{sec:ordered} and~\ref{sec:sign} treat the ordered quantile. Sections~\ref{sec:abelian-sharp} and~\ref{sec:compare} prove the converse.

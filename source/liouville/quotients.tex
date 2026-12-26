@@ -1,0 +1,30 @@
+\section{Successive quotients}\label{sec:quotients}
+
+Whenever every bounded harmonic function is invariant under right multiplication by elements generating a normal subgroup, it descends to a bounded harmonic function for the projected walk on the quotient. We can then use~\eqref{eq:series} on that quotient.
+
+\begin{corollary}\label{cor:iterate}
+Start with a countable virtually nilpotent group, then take finitely many permutational wreath products with countable virtually nilpotent lamps, using the group obtained at each step as the new base. Every symmetric generating law satisfying~\eqref{eq:series} on the resulting group is Liouville.
+\end{corollary}
+\begin{proof}
+First consider the kernel of projection onto $B$ in one such product. Take a finite index normal nilpotent subgroup $D$ of $\Lambda$, by intersecting the finitely many conjugates of a finite index nilpotent subgroup. For $w$ in the center of $D$ its conjugacy class in $\Lambda$ has at most $[\Lambda:D]$ elements. If $w\ne e$, the conjugates of $\delta_x(w)$ are therefore switches with a bounded number of possible values per site. From any finite set of them take one per site. Theorem~\ref{thm:class} applies.
+
+Factoring out the center of $D$ at every site replaces the lamp group by $\Lambda/Z(D)$. Repeat until the lamps are finite. Every nonidentity switch in that quotient again has only finitely many possible values at each site, so all remaining lamps can be removed. This argument includes a single site with trivial base, giving the assertion for the initial virtually nilpotent group. Induct up the finite list of products.
+\end{proof}
+
+For a free group $F$ and a normal subgroup $N$, translations of a finite edge flow play the role of the switches. This is the flow representation used for wreath product embeddings in \cite[Section~6]{FS}. We give the argument because the uniform fraction of independent translates is important here.
+
+\begin{proposition}\label{prop:free}
+Every bounded harmonic function for a symmetric generating law on $F/[N,N]$ satisfying~\eqref{eq:series} descends to $F/N$.
+\end{proposition}
+\begin{proof}
+Consider the graph on $F/N$ with one oriented edge from $y$ to $ys$ for each $y$ and each free generator $s$, keeping distinct labels, loops and parallel edges. Inverse letters traverse the same edges backwards. A word in $N$ gives a loop at the identity. Its signed edge counts identify $N/[N,N]$ with a subgroup of the free abelian group on the oriented edges. Indeed reduced loops identify with $N$ by their labels. For a spanning tree, the loops formed by going out along the tree, using one edge outside the tree and returning by the tree freely generate the loop group. This follows by inserting and cancelling the tree paths between successive edges. The counts on the edges outside the tree give exactly the exponent sums in this basis.
+
+Conjugation translates the counts by the image of the conjugating element in $F/N$, since the path to the translated loop and its reverse cancel in the counts. Fix a nonzero flow with $l$ edges in its support. Each translate overlaps at most $l^2$ distinct translates including itself, since a pair of edges determines at most one translation sending one to the other. Greedy selection gives a fraction at least $\frac{1}{l^2}$ with disjoint supports in every finite set of translates. They commute and are cube independent. Apply Theorem~\ref{thm:class} to each nonidentity element of $N/[N,N]$.
+\end{proof}
+
+\begin{corollary}\label{cor:free}
+Every symmetric generating law satisfying~\eqref{eq:series} on a countable free solvable group is Liouville.
+\end{corollary}
+\begin{proof}
+For a free solvable group $F/F^{(k)}$ with $F^{(0)}=F$ and $F^{(i+1)}=[F^{(i)},F^{(i)}]$, apply Proposition~\ref{prop:free} successively with $N=F^{(i)}$ for $i=k-1,\ldots,0$.
+\end{proof}

@@ -1,0 +1,100 @@
+\section{The scale determined by the energy bounds}\label{sec:scales}
+
+Doubling extends to radii below one by the degree bound. Iteration and inclusion of balls give some $Q>0$ such that
+\begin{equation}\label{eq:center}
+ V_x(R)\le C\left(\frac{R+d(x,y)}r\right)^Q V_y(r)
+             \qquad (R\ge r>0).
+\end{equation}
+Disjoint balls of comparable radii in a fixed multiple of one of them therefore have bounded cardinality as a family. On an infinite graph we also have
+\begin{equation}\label{eq:rev}
+ V_x(R)\ge c(R/r)^\delta V_x(r)
+           \qquad (R\ge r\ge1)
+\end{equation}
+for some $\delta>0$. A shortest ray from $x$ exists by local finiteness, by taking a subsequence of successively longer shortest paths. At distance $\lceil3r\rceil$ along it, a ball of radius $r$ is disjoint from $B(x,r)$ and lies in $B(x,5r)$. Its volume is at least $cV_x(r)$ by \eqref{eq:center}. Iterate this increase.
+
+\begin{proposition}\label{prop:autoscale}
+Assume \eqref{eq:VD}, \eqref{eq:PI} and \eqref{eq:Cap}. For $R\ge r\ge1$ and $10R\le\diam G$,
+\begin{equation}\label{eq:timegrowth}
+ c(R/r)^p\le\frac{\Psi(R)}{\Psi(r)}
+       \le C(R/r)^{p-1}
+           \frac{V_x(R)}{\inf_{y\in B(x,5R)}V_y(r)}
+       \le C'(R/r)^{p-1+Q}.
+\end{equation}
+In particular, for a common volume profile $V_x(r)\asymp V(r)$ the middle upper bound becomes $\frac{C(\frac{R}{r})^{p-1}V(R)}{V(r)}$.
+\end{proposition}
+\begin{proof}
+From every $x$ there is a shortest segment of length $\lceil4R\rceil$, since its maximum distance to another vertex is at least half the diameter. For the upper bound take a cutoff $f$ for $B(x,R)$ as in \eqref{eq:Cap}. Put balls $B_i$ of radius $r$ along the segment from start to finish, with successive spacings $\lfloor r\rfloor$ except possibly a shorter last step. Their $\lambda$-enlargements have bounded overlap. Successive balls meet in a set of volume comparable to both by \eqref{eq:center}, using a ball of radius $\frac{r}{4}$ at a path midpoint for $r\ge4$ and one common vertex otherwise. Comparing means on the intersection and applying \eqref{eq:PI} gives
+\[
+ |f_{B_i}-f_{B_{i+1}}|^p
+ \le\frac{C\Psi(r)}{\inf_{y\in B(x,5R)}V_y(r)}
+    \left(\cE_p(f;\lambda B_i)+\cE_p(f;\lambda B_{i+1})\right).
+\]
+The first and last means are one and zero. Summing differences, applying H\"older's inequality over $O(\frac{R}{r})$ terms and using \eqref{eq:Cap} yields
+\[
+ 1\le C(R/r)^{p-1}
+       \frac{\Psi(r)}{\inf_{y\in B(x,5R)}V_y(r)}
+       \frac{V_x(R)}{\Psi(R)}.
+\]
+The final inequality in \eqref{eq:timegrowth} follows from \eqref{eq:center}.
+
+For the lower bound assume $R\ge64r$, since $\Psi$ is increasing. We approximate $d(x,\cdot)$ by interpolation at scale $r$. Choose a maximal set of centers $x_i$ separated by more than $r$ and cutoffs $\phi_i$ for $B_i=B(x_i,r)$ from \eqref{eq:Cap}. These balls cover, and fixed enlargements have bounded overlap by disjointness at radius $\frac{r}{3}$. Put
+\[
+ \psi_i=\phi_i\Big/\sum_j\phi_j,\qquad
+ h(y)=\sum_i d(x,x_i)\psi_i(y).
+\]
+The denominator lies between one and a fixed constant. Subtracting quotients across an edge with an active $i$ uses only differences of cutoffs centered within $5r$ of $x_i$. There are boundedly many and their ball volumes are comparable. Thus
+$\cE_p(\psi_i)\le \frac{C V_{x_i}(r)}{\Psi(r)}$.
+Since the partition sums to one, we can subtract any one active coefficient from all the coefficients of $h$ on this edge. The remaining active coefficients have absolute value at most $5r$, so
+\[
+ \cE_p(h;\lambda B(x,R))\le
+ \frac{C r^p}{\Psi(r)}
+ \sum_{i:\,d(x,x_i)\le\lambda R+2r}V_{x_i}(r)
+ \le \frac{C' r^p}{\Psi(r)} V_x(R).
+\]
+But $|h(y)-d(x,y)|\le2r$. Two balls of radius $\frac{R}{8}$, centered at $x$ and at distance $\lfloor\frac{3R}{4}\rfloor$ along our segment, lie in $B(x,R)$, have comparable volume to it and give ranges of $h$ separated by $cR$. The left side of \eqref{eq:PI} is at least $cR^pV_x(R)$. The claimed lower bound follows.
+\end{proof}
+
+\subsection{Finite graphs}
+
+The estimates at radii well below the diameter suffice for interior regularity. We record the precise change of scale for use at the outer boundary of a cutoff.
+
+\begin{lemma}\label{lem:finite}
+On a finite graph satisfying the three assumptions, put $M=\diam G$ and $r_0=\max(1,\frac{M}{10})$. Then
+\[
+ F(r)=
+ \begin{cases}
+ \Psi(r),&r\le r_0,\\
+ \Psi(r_0)(r/r_0)^p,&r>r_0
+ \end{cases}
+\]
+satisfies \eqref{eq:powers}, \eqref{eq:PI} and \eqref{eq:Cap} uniformly, with a possible increase of $\lambda$. For fixed $K>2$, if there is a vertex at distance at least $KR$ from $z$, then $F(R)\asymp_K\Psi(R)$.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{prop:autoscale} gives the growth estimates through $r_0$. For $r_0\le r\le M$ we have $F(r)\le10^p\Psi(r)$, so \eqref{eq:Cap} follows, with the constant cutoff for larger radii.
+
+For \eqref{eq:PI} above $r_0$ we claim
+\[
+ \sum_G|f-f_G|^p\le C\Psi(r_0)\cE_p(f).
+\]
+If $r_0<4$ this follows by joining vertices by paths of bounded length and using the degree bound. Otherwise choose a maximal family of centers separated by more than $\frac{r_0}{4}$. Its size is bounded by \eqref{eq:center}. Their $\frac{r_0}{4}$-balls cover, so the centers form a connected graph when pairs at distance at most $\frac{r_0}{2}+1$ are joined. The $r_0$-balls of such a pair have intersection of size comparable to $|G|$. Compare successive means exactly as in the proof of Proposition~\ref{prop:autoscale}. The $p$th power of the difference between any two means is at most $\frac{C\Psi(r_0)\cE_p(f)}{|G|}$. Applying \eqref{eq:PI} within each $r_0$-ball proves the claim first with any one of these means and then with $f_G$ by Jensen's inequality. For $r\ge r_0$ the ball of radius $10r$ covers $G$, so this proves \eqref{eq:PI} for $F$.
+
+Finally assume $R>r_0$ and $d(z,w)\ge KR$. A ball of radius $\min(1,\frac{K-2}{2})R$ about $w$ is disjoint from $B(z,2R)$. Its volume and $V_z(R)$ are both comparable to $|G|$ by \eqref{eq:center}. For any admissible cutoff for $B(z,R)$ the global inequality just proved gives
+\[
+ c_K|G|\le\sum_G|\phi-\phi_G|^p
+                    \le C F(R)\cE_p(\phi).
+\]
+Taking the infimum and using \eqref{eq:Cap} at $\Psi(R)$ gives $\Psi(R)\le C_K F(R)$.
+\end{proof}
+
+We can therefore prove the elliptic estimates assuming \eqref{eq:powers}. On a finite graph where this condition was omitted, use $F$ and, for the cutoff with $K>2$, the last assertion of Lemma~\ref{lem:finite}. If there is no vertex at distance at least $KR$ the constant one suffices.
+
+\subsection{Normalization on infinite graphs}
+
+Under the three assumptions, replace $\Psi(r)$ for $r\ge1$ by
+\[
+ \widetilde\Psi(r)=r^p\max_{1\le u\le r}\frac{\Psi(u)}{u^p}.
+\]
+This continuous, strictly increasing function is comparable to $\Psi$ by \eqref{eq:timegrowth}. Both energy estimates persist and the lower ratio bound becomes $(\frac{R}{r})^p$ with constant one. Comparable scales $F_1,F_2$ with lower growth power greater than one have comparable inverse radii and comparable exponents $\Phi$. Indeed take $A$ large enough that $F_2(As)\ge A F_1(s)$ and test $As$ in the second supremum, obtaining $\Phi_2(d,n)\ge\frac{\Phi_1(d,n)}{A}$. Interchange the scales. In proving the forward heat kernel implication we can thus assume
+\begin{equation}\label{eq:vol}
+ \Psi(R)/\Psi(r)\ge(R/r)^2,\qquad R\ge r\ge1.
+\end{equation}

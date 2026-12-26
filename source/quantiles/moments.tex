@@ -1,0 +1,80 @@
+\section{Moments and upper tails}\label{sec:moments}
+
+This section uses only the Markov property and transitivity unless explicitly stated otherwise. For group walks, related estimates for independent products in a left-invariant metric are given by Khare \cite[Theorems~2.5--2.6, Proposition~3.3 and Propositions~4.3--4.4]{Khare}. In particular Proposition~3.3 bounds a moment of the maximum using the same moment of the largest step and an upper quantile of the maximum. We give direct proofs in the transitive setting.
+
+\begin{lemma}\label{lem:moment}
+For $p\ge1$ and $\EE D_1^p<\infty$,
+\[
+                      \|M_n\|_p\le C_p(\EE M_n+\|J_n\|_p).
+\]
+\end{lemma}
+\begin{proof}
+On $\{J_n\le t\}$ the first crossing above $t$ lands at distance at most $2t$. To exceed $3t$, the walk must subsequently move more than $t$ from the crossing point. Apply the strong Markov property there, dropping the condition on the future steps. This gives
+\[
+                    \PP(M_n>3t)\le\PP(J_n>t)+\PP(M_n>t)^2 .
+\]
+Above $t_0=2\cdot 3^p\EE M_n$, Markov's inequality bounds one factor in the square by $\frac{1}{2\cdot 3^p}$. Multiply by $pt^{p-1}$ and integrate from $t_0$ to infinity. The integral below $t_0$ on the left is at most $t_0^p$. Hence
+\[
+          3^{-p}\EE M_n^p\le t_0^p+\EE J_n^p+\tfrac12\,3^{-p}\EE M_n^p .
+\]
+These moments are finite since $M_n$ is at most the sum of the step lengths.
+\end{proof}
+
+\begin{lemma}\label{lem:factorial}
+Suppose the steps have length at most $b$. For $a>0$ with $\PP(M_n\ge \frac{a}{2})\le\frac{1}{2}$ and every integer $k\ge1$,
+\[
+                \PP(M_n\ge k(a+b))\le\frac{(2\log 2)^k}{k!}.
+\]
+\end{lemma}
+\begin{proof}
+For $1\le s\le n$, consider $\lfloor \frac{n}{s}\rfloor$ successive disjoint blocks of $s$ steps each. Their maxima relative to their respective starting points are independent with the law of $M_s$. If any reaches $a$, then $M_n\ge \frac{a}{2}$ by the triangle inequality. Thus
+\[
+     (1-\PP(M_s\ge a))^{\lfloor n/s\rfloor}\ge\tfrac12,\qquad
+               \PP(M_s\ge a)\le (2\log 2)s/n .
+\]
+Starting from $o$, stop at the first displacement of at least $a$, restart there and repeat. The successive durations have the same law as independent copies of the first duration $T$, allowing infinity. This follows by conditioning on each finite stopping time. Each completed displacement has length at most $a+b$, so the event in the lemma requires at least $k$ completions by time $n$.
+
+For any nonnegative nonincreasing function $h$ supported on $\{1,\ldots,n\}$, the bound on $\PP(T\le s)$ gives
+\[
+               \EE h(T)\le\frac{2\log 2}{n}\sum_{s=1}^n h(s)
+\]
+by writing $h$ as a sum of multiples of initial interval indicators. Apply this inequality in each variable to the indicator that the sum of $k$ positive durations is at most $n$. There are $\binom nk$ such ordered lists, by recording the partial sums. The required probability is at most $(\frac{2\log 2}{n})^k\binom nk$.
+\end{proof}
+
+Taking $a=4\EE M_n$ when the mean is positive gives an absolute constant $K<\infty$ such that
+\[
+                \EE\exp\left(\frac{M_n}{4\EE M_n+b}\right)\le K
+\]
+for $b>0$. This also holds if $\EE M_n=0$.
+
+\begin{proposition}\label{prop:blocks}
+Suppose the steps have length at most $b>0$. Let $0<\alpha<1$ and suppose at some $n\ge1$ that
+\[
+           \EE M_j+b \le A(j/n)^\alpha\,u
+                    \qquad(1\le j\le n)
+\]
+for $A,u>0$. Then for $t>0$,
+\[
+                  \PP(M_n>tu)\le C\exp(-ct^{1/(1-\alpha)}),
+\]
+where $C,c>0$ depend only on $A,\alpha$.
+\end{proposition}
+\begin{proof}
+Divide the $n$ steps into $k\le n$ blocks of lengths at most $\lceil \frac{n}{k}\rceil$. The sum of their independent relative maxima dominates $M_n$. For each block its denominator in the exponential moment bound is at most $8A k^{-\alpha}u$. Exponential Markov therefore gives
+\[
+             \PP(M_n>tu)\le\exp\left(k\log K-\frac{t k^\alpha}{8A}\right).
+\]
+For $t\ge A n^{1-\alpha}$ the probability is zero since $M_n\le nb$ and the assumption at $j=1$ gives $b\le A n^{-\alpha}u$. Otherwise choose $k$ to be the integer part of $(\frac{t}{8A(1+\log K)})^{\frac{1}{1-\alpha}}$ whenever this is at least one. Then $k\le n$ and the exponent is at most $-k$. Bounded $t$ are covered by increasing $C$.
+\end{proof}
+
+\begin{corollary}\label{cor:diffusive}
+Under the assumptions of Theorem~\ref{thm:small} with steps bounded by $b>0$, suppose
+\[
+            \EE D_j+b\le A(j/n)^\alpha(\EE D_n+b)
+                    \qquad(1\le j\le n)
+\]
+for $0<\alpha<1$. Then Proposition~\ref{prop:blocks} gives the stated tail bound with $u=\EE D_n+b$ and constants depending only on $A,\alpha$. In particular $\EE D_n=O(\sqrt n)$ for all $n$ is equivalent to maximal diffusivity.
+\end{corollary}
+\begin{proof}
+Use $p_j(2\EE D_j)\ge\frac{1}{2}$ in Theorem~\ref{thm:small} to get $\EE M_j\le16\EE D_j+4b$. This gives the first conclusion. If $\EE D_j\le C\sqrt j$, apply Proposition~\ref{prop:blocks} directly with $\alpha=\frac{1}{2}$, $u=\sqrt n$ and $A=16C+5b$. Conversely, integrate the subgaussian tail and use $D_n\le M_n$.
+\end{proof}

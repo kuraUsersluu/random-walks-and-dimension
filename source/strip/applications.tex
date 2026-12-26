@@ -1,0 +1,58 @@
+\section{Two consequences on bounded intervals}\label{sec:applications}
+
+\subsection{Approximation by polynomials of lower degree}
+
+Let $S_k$ be the sum of $k$ independent uniform signs. Newman and Rivlin \cite[Theorem~3, p.~454]{NR} bound the uniform error in approximating $x^k$ on $[-1,1]$ by polynomials of degree at most $m<k$ between $\frac{\PP(|S_k|>m)}{4e}$ and $\PP(|S_k|>m)$. The correction factor in Theorem~\ref{thm:interval} gives the following dependence on $p$.
+
+\begin{corollary}\label{cor:degree}
+For integers $0\le m<k$ and $1\le p\le\infty$,
+\[
+ \inf_{\deg P\le m}\|x^k-P(x)\|_{L^p([-1,1],\dd x)}
+ \asymp
+ \left(\frac1k+\frac{m^2}{k^2}\right)^{1/p}\PP(|S_k|>m)
+\]
+with absolute constants.
+\end{corollary}
+
+\begin{proof}
+Replace $P(x)$ by $\frac{P(x)+(-1)^k P(-x)}{2}$. This does not increase the error. On $[0,1]$ the remaining exponents are $j\le m$ of parity $k$, with $j\ge0$. The factor from the second half of the interval is $2^{\frac{1}{p}}$. For $p=\infty$ omitting a constant changes the error by at most a factor two.
+
+Apply Theorem~\ref{thm:interval} at $s=k+\frac{1}{p}$ to the list $j+\frac{1}{p}$. The product for the shifted exponents is within absolute multiples of the product at $p=\infty$. Indeed the numerators are $k-j$ and the total logarithmic change in the denominators is at most $\sum_j \frac{2}{k+j}\le2$. The factor for $j=0$ at $p=\infty$ is taken as one. Each summand in the correction is comparable to $\frac{j+\frac{1}{p}}{k}$, so the base of the power $\frac{1}{p}-\frac{1}{2}$ is comparable to $1+\frac{m^2}{k}$, including empty lists. Dividing the estimates at $p$ and $\infty$ now gives the result by the quoted theorem.
+\end{proof}
+
+The binomial tail also occurs in \paperref{pointwise}{thm:moment}, where the residual has to satisfy an extra inequality outside $[-1,1]$. There the Chebyshev expansion supplies both bounds at once.
+
+\subsection{The distance from one power to all the others}
+
+Let $0<\lambda_1<\lambda_2<\cdots$ and $\sum_j \frac{1}{\lambda_j}<\infty$. On $[0,1]$ with Lebesgue measure write $D_{n,p}$ for the distance of $x^{\lambda_n}$ to the closed span of all the other powers $x^{\lambda_j}$ in $L^p$, using $C[0,1]$ at $p=\infty$. With a positive lower bound on the gaps, Zikkos \cite[Theorem~3.1, (3.4)]{Z} proves $D_{n,p}^{\frac{1}{\lambda_n}}\to1$ for $p<\infty$, as a special case of a result on arbitrary bounded measurable sets of positive measure with positive integrable weights. The following estimate on the unit interval accommodates clusters.
+
+\begin{proposition}\label{prop:clusters}
+Put $s=\lambda_n+\frac{1}{p}$ and $t_j=\lambda_j+\frac{1}{p}$. Then
+\begin{equation}\label{eq:distance}
+ D_{n,p}\asymp
+ s^{-1/p}
+ \prod_{j\ne n}\left|\frac{s-t_j}{s+t_j}\right|
+ \left(1+\sum_{j\ne n}\frac{s^3t_j}{(s^2+t_j^2)^2}\right)^{1/p-1/2}
+\end{equation}
+with absolute constants. As $n\to\infty$, uniformly over $p$,
+\begin{equation}\label{eq:near}
+ -\log D_{n,p}
+ =
+ \sum_{\substack{j\ne n\\\lambda_n/2\le\lambda_j\le2\lambda_n}}
+   \log\frac{\lambda_n+\lambda_j}{|\lambda_n-\lambda_j|}
+ +o(\lambda_n).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Exhaust the other powers by finite sublists in Theorem~\ref{thm:interval}. The product has a positive limit for fixed $n$, since the logarithms at large $\lambda_j$ have absolute value $O_s(\frac{1}{\lambda_j})$. The sum also converges. Each summand divided by $s$ is bounded by $\frac{1}{\lambda_j}$ and tends to zero for fixed $j$ uniformly in $p$. Thus the correction sum is $o(s)$ and the full logarithmic contribution of the factors outside the product is $o(\lambda_n)$.
+
+Removing the shift $\frac{1}{p}$ costs at most $2\sum_j\frac{1}{\lambda_j}$ in the logarithm of the product. For $\lambda_j$ outside $[\frac{\lambda_n}{2},2\lambda_n]$,
+\[
+ \frac1{\lambda_n}\log\frac{\lambda_n+\lambda_j}{|\lambda_n-\lambda_j|}
+       \le C\min\left\{\frac{\lambda_j}{\lambda_n^2},\frac1{\lambda_j}\right\}.
+\]
+Dominated convergence proves \eqref{eq:near}.
+\end{proof}
+
+Thus the root limit equals one exactly when the displayed sum in \eqref{eq:near} is $o(\lambda_n)$. For gaps at least $\delta>0$, write $m$ for the number of terms. Then $m=o(\lambda_n)$ by summability. The distances on either side of $\lambda_n$ are at least $\delta,2\delta,\ldots$ in order. The factorial bound on each side gives an upper bound $m\log(\frac{C\lambda_n}{\delta m})=o(\lambda_n)$ if $m>0$. In contrast, for any $a>0$, take the pairs $10^j,10^j+\exp(-a10^j)$, $j\ge1$. Each power has exactly its partner in the sum and $D_{n,p}^{\frac{1}{\lambda_n}}\to e^{-a}$. The size of an individual distance and the approximation of a series by its own powers are separate issues. The latter is addressed by \paperref{hereditary}{thm:failure}.

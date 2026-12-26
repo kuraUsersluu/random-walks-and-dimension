@@ -1,0 +1,26 @@
+\section{The spectral comparison}\label{sec:spectral}
+
+For group convolution, the two directions in~\eqref{eq:hy} are forms of the Hausdorff--Young inequality and its dual. In the notation of \cite[Section~2, eqs.~(2.4)--(2.6)]{CMMP}, convolution by a function in $\ell^r$, $1\le r\le2$, has noncommutative $L^{r'}$ norm at most the $\ell^r$ norm of the function, using the canonical trace. We give a direct argument for transitive kernels. Only the diagonal values of functions of a single normal operator are needed.
+
+Let $P$ be normal. Its adjoint is the transpose kernel. Normality gives $\langle\delta_o,|P|^{2n}\delta_o\rangle=\sum_x p_n(x)^2\le1$. Thus $\|P\|_{2\to2}\le1$, since any nonzero spectral projection of $|P|$ has constant positive diagonal by transitivity. For integer $n$ write $P^n=U|P|^n$ by spectral calculus, taking $U$ equal to the phase of $P^n$ off its kernel and zero on the kernel. For any $l>0$ use the row of $U|P|^l$ at $o$. We claim for $2\le r\le\infty$ that
+\begin{equation}\label{eq:row}
+                   \|(U|P|^l)(o,\cdot)\|_r\le e^{-b_{lr'}/r'} .
+\end{equation}
+For $0\le\operatorname{Re} z\le1$ consider the row of
+\[
+                         U |P|^{lr'(1-z/2)} .
+\]
+All the operators are bounded uniformly in this strip. On the line $\operatorname{Re} z=0$ each entry has modulus at most $e^{-b_{lr'}}$. Indeed split the absolute power into two halves, use Cauchy--Schwarz, and note that the diagonal of $|P|^{lr'}$ is constant by transitivity. On $\operatorname{Re} z=1$ the squared $\ell^2$ norm of the row equals $e^{-b_{lr'}}$ by normality.
+
+At $z=\frac{2}{r}$ the operator equals $U|P|^l$. For $2<r<\infty$ pair the analytic row with a finitely supported vector whose entries are
+\[
+                   \omega_x |v(x)|^{r'(1-z/2)},\qquad
+                         |\omega_x|=1,\quad\sum_x|v(x)|^{r'}=1,
+\]
+using a bilinear sum. The vector has $\ell^1$ norm one on the first line and $\ell^2$ norm one on the second. The three-lines theorem gives the bound $e^{-b_{lr'}(1-\frac{1}{r})}$ at $\frac{2}{r}$. Taking the supremum over these choices proves~\eqref{eq:row}, including the endpoints by the boundary estimates.
+
+For $q\ge2$ take $r=q$, $l=n$. Since $H_q=-q'\log\|p_n\|_q$, this gives the second part of~\eqref{eq:hy}. For $1<q<2$ take $r=q'$ and $l=n(q'-1)$. The scalar product of this row with $p_n$ is the diagonal of $|P|^{n+l}$, so
+\[
+             e^{-b_{q'n}}\le\|p_n\|_q e^{-b_{q'n}/q}.
+\]
+This proves the other direction. At order two either calculation is an equality.

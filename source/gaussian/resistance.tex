@@ -1,0 +1,87 @@
+\section{The exact contribution of a first switch}\label{sec:resistance}
+
+We allow a finite initial graph for which the unit current from $o$ to the $N$ entrances held at one common voltage enters each of them with current $\frac{1}{N}$. In computing this current include the $N$ incoming edges but none of the edges of the arrays or their degree completions. Write $R_{\rm in}$ for the effective resistance of this finite problem. For the tree construction,
+\begin{equation}\label{eq:tree}
+ R_{\rm in}=\sum_{j=0}^H\frac1{Da^j},\qquad N=Da^H.
+\end{equation}
+The central reason for using a pair of arrays is that the voltages on twins can be kept identical even when the current on a track is zero.
+
+\begin{proposition}\label{prop:formula}
+For unbounded $W$, put $T_0=3+8S$ with $S$ from \eqref{eq:S}. Then
+\begin{equation}\label{eq:master}
+ \frac1{D(1-q(o))}=R_{\rm in}
+     +\frac1N\left(T_0+h+\sum_{i\ge1}\frac{\delta_i}{2^i}\right).
+\end{equation}
+Both sides can be infinite. For bounded $W$ the return probability is one.
+
+More generally let all array edges have resistance $\rho>0$, except that all edges on the four paths of each first switch for bit $i$ have resistance $\rho_i>0$. With the corresponding finite resistance $R_{\rm in}$, the resistance to infinity is
+\begin{equation}\label{eq:weighted}
+ R_{\rm in}+\frac1N
+       \left(\rho T_0+\sum_{i\ge1}\frac{\ell_i\rho_i-2\rho}{2^i}\right)
+\end{equation}
+when the $\rho_i$ are bounded and $W$ is unbounded.
+\end{proposition}
+\begin{proof}
+At column $t$ call a vertex active if every bit with $x_i\ge t$ is zero. There are
+\[
+ A_t=N\,2^{\#\{i:x_i<t\}}
+\]
+active vertices across both arrays. Without bits take $A_t=N$. Prescribe the drop in the active voltage from $t$ to $t+1$ to be
+\[
+ d_t=
+ \begin{cases}
+ \ell_i\rho_i/(2A_t),& t=x_i,\\
+ \rho/A_t,&\text{otherwise}.
+ \end{cases}
+\]
+For an integer $T>0$ put $U_T(t)=\sum_{s=t}^{T-1}d_s$, interpreted as zero when $t\ge T$. Give an active vertex voltage $U_T(t)$. At any inactive vertex take the largest index $i$ with $w_i=1$ and $x_i\ge t$. Give this vertex the voltage $U_T(x_i+1)$ of the \emph{output} column of that first switch. Interpolate linearly on the four paths of a switch and constantly on each completing copy. Extend into the finite initial graph by adding $U_T(0)$ to the voltage for its unit current with grounded entrances. Write $U_T$ also for the function on the resulting graph.
+
+At a first switch whose two outputs are active, one input is active and sends $\frac{1}{2A_t}$ along each outgoing path. The other input already has the output voltage and sends no current. Each output therefore receives $\frac{1}{A_{t+1}}$ since $A_{t+1}=2A_t$. At a repeated switch or an exchange of finite indices the active inputs each send $\frac{1}{2A_t}$ along both paths of length two, and each active output receives $\frac{1}{A_t}$. An ordinary edge carries $\frac{1}{A_t}$ on an active track. If a higher bit has yet to switch, all four endpoints retain its future output voltage, so the entire switch has zero current. These rules give conservation at every positive-voltage vertex except $o$, including the entrances by the hypothesis on the initial graph.
+
+The sets $\Omega_T=\{U_T>0\}$ are finite. Only finitely many bits have a first position before $T$, and a vertex with a higher bit set has zero voltage. The sets increase to the whole graph. Grounding the complement of $\Omega_T$ gives unit current out of $o$ with voltage
+\[
+ U_T(o)=R_{\rm in}+\sum_{t=0}^{T-1}d_t .
+\]
+In particular the wired resistance to infinity, defined by such a finite exhaustion, equals the limit. For the unweighted graph $\frac{U_T}{U_T(o)}$ gives the probability of hitting $o$ before leaving $\Omega_T$, by the finite Dirichlet problem. The net current one at $o$ thus gives
+\[
+ \PP_o(\tau_{\Omega_T}<\inf\{n\ge1:X_n=o\})=\frac1{D U_T(o)}.
+\]
+The walk exits each finite set almost surely. On any finite return path, a sufficiently large $\Omega_T$ contains the entire path. Letting $T$ increase therefore yields $\frac{1}{D(1-q(o))}=\lim_T U_T(o)$.
+
+If all first switches had length two and edge resistance $\rho$, the first $x_1+1=3$ drops would be $\frac{\rho}{N}$. Each of the $x_{i+1}-x_i=8L_i$ drops following $x_i$ would be $\frac{\rho}{N2^i}$. The correction at $x_i$ is
+\[
+ \frac{\ell_i\rho_i-2\rho}{2 A_{x_i}}
+       =\frac{\ell_i\rho_i-2\rho}{N2^i}.
+\]
+This proves \eqref{eq:weighted}. With all resistances one and lengths \eqref{eq:length}, the excess $2h$ at $i=1$ contributes $\frac{h}{N}$, giving \eqref{eq:master}. Without bits the constant drops $\frac{1}{N}$ give divergence.
+\end{proof}
+
+\subsection{A direct prescription for a tree ball}
+
+Assume $I(W)<\infty$ and $\frac{1}{a}<q<1$. By \eqref{eq:tree} and \eqref{eq:master} the required Green function is realized precisely when
+\[
+ T_0+h+\sum_{i\ge1}\frac{\delta_i}{2^i}
+ =T_H,\qquad
+ T_H=a^H\left(\frac1{1-q}-\frac a{a-1}\right)+\frac1{a-1}.
+\]
+Choose the least $H\ge\max(1,r_0)$ with $T_H\ge T_0$. Such an $H$ exists since the coefficient of $a^H$ is positive. Use
+\begin{equation}\label{eq:digits}
+ h=\lfloor T_H-T_0\rfloor,\qquad
+ u=T_H-T_0-h,\qquad
+ \delta_i=\lfloor 2^i u\rfloor-2\lfloor 2^{i-1}u\rfloor.
+\end{equation}
+These are the terminating digits when two expansions exist. A larger $H$ also works. In particular for a compact interval of targets a common $H$ can be used, and $h$ is bounded on the interval.
+
+\begin{example}\label{ex:digits}
+For $W(r)=r^{Q-1}$ with $Q-1=\frac{b}{c}>1$ in lowest terms, $L_i=2^{\lceil \frac{ic}{b}\rceil}$ and $L_{i+b}=2^c L_i$. Thus
+\begin{equation}\label{eq:period}
+ S=\frac{\sum_{i=1}^{b}2^{b-i}L_i}{2^b-2^c}.
+\end{equation}
+For rational $q$, \eqref{eq:digits} now requires only rational arithmetic and the digits are eventually periodic by the division algorithm.
+
+Take $D=3$, $Q=\frac{5}{2}$. The first three terms of $S$ are $1,1,\frac{1}{2}$ and successive triples are obtained by halving. Thus $S=5$ and $T_0=43$. With $H=5$ there are $96$ entrances. For $h=0$ and digits $1,0,1,0,\ldots$,
+\[
+ G(o,o)=\frac{63}{32}+\frac{43+2/3}{32}=\frac{10}{3},\qquad q(o)=\frac7{10}.
+\]
+Using $h=22$ and all digits zero on the same schedule gives $G(o,o)=\frac{63}{32}+\frac{65}{32}=4$ and $q(o)=\frac{3}{4}$. The two cubic graphs differ in the lengths at the first switches.
+\end{example}

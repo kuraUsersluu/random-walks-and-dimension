@@ -1,0 +1,36 @@
+\section{A connected set of small oscillation}\label{sec:bridge}
+
+The assumptions imply that $X$ is proper. Indeed, disjoint balls of radius $\delta$ in a fixed bounded ball have a uniform positive lower bound on their mass by \eqref{eq:vd}. Thus bounded sets are totally bounded, and completeness gives the assertion. Taking a countable union of bounded balls shows that $X$ is separable. For any disjoint compact sets $K_0,K_1$, there exists $\chi\in\F\cap C_c(X)$ with values in $[0,1]$ and equal to $i$ in a neighborhood of $K_i$. To construct it, approximate a continuous compactly supported separator uniformly to within $\frac{1}{4}$ and apply a piecewise linear Lipschitz function with plateaux below $\frac{1}{4}$ and above $\frac{3}{4}$. The same argument supplies a function identically one near a given compact set.
+
+\begin{lemma}\label{lem:osc}
+Fix $A\ge3$ and assume \eqref{eq:local} at $A$ for continuous test functions. Take distinct $x,y\in X$ and $r=d(x,y)$. Write $D=B(x,L_A r)$. For every continuous $f\in\F$ there exists a compact connected set $K\subset\overline D$ meeting both closed balls of radius $\frac{r}{A}$ about $x,y$, with
+\begin{equation}\label{eq:osc}
+ \osc_K f\le 8\left(\frac{\energy f(D)}{c_A H(x,r)}\right)^{1/p}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If each narrow band of values of $f$ can be separated into two pieces, we can assign its contribution to a test function entirely on the side of $x$. Only the slope of the band weights will enter the energy estimate, since the separators themselves vary outside the bands. Take $\delta>0$. For $k\in\mathbb Z$ put
+\[
+ T_k(t)=(1-|t/\delta-k|)_+,\qquad
+ K_k=\{z\in\overline D:|f(z)/\delta-k|\le1\}.
+\]
+Only finitely many $K_k$ are nonempty. Suppose none contains a connected compact set meeting both closed balls. We show that each $K_k$ can be partitioned into two disjoint compact sets, the first containing its intersection with the ball about $x$ and the second containing its intersection with the ball about $y$.
+
+Indeed, if the two intersections could be joined in $K_k$ by chains of mesh tending to zero, a subsequence of the corresponding finite sets would converge in Hausdorff distance to a connected compact set meeting both balls. For completeness, subsequential convergence follows by recording the elements met in finite covers of $K_k$ of mesh $2^{-j}$ and diagonalizing. The resulting sets are Cauchy in Hausdorff distance and converge to the set of their subsequential point limits. A separation of this limit into two nonempty compact pieces would, for all sufficiently large indices, require a jump across a fixed positive distance. Hence there is a mesh $a>0$ for which no chain with steps $<a$ joins the two intersections. The points reachable from the first intersection at that mesh and the remaining points are at distance at least $a$. This gives the partition, including the case of an empty intersection.
+
+Choose $\chi_k\in\F\cap C_c(X)$ equal to one near the first piece and zero near the second, $0\le\chi_k\le1$. Let $\psi\in\F\cap C_c(X)$ equal one near $\overline D$. Define
+\[
+ u=\sum_{k:K_k\ne\varnothing}
+ \min\big\{\chi_k,\ T_k(f)-T_k(0)+T_k(0)\psi\big\}.
+\]
+Every summand belongs to $\F$ by contraction and the identity
+$\min\{a,b\}=\frac{a+b-|a-b|}{2}$. On $D$ the summand agrees locally with either zero or $T_k(f)$. This holds also at the boundary of a band because the separator is constant in a neighborhood of each piece. At each point of $D$ at most three closed bands occur. On a small neighborhood, only those terms can contribute. By locality, the seminorm inequality and Lipschitz contraction,
+\[
+ \energy u(D)\le (3/\delta)^p\energy f(D).
+\]
+Here and below a measure inequality on open neighborhoods gives the inequality on their union by taking a countable subcover and disjointifying. Also, adding a constant locally preserves the energy measure there, by applying the seminorm inequality in both directions.
+
+The hats sum to one on the real line, so $u=1$ on $B(x,\frac{r}{A})$ and $u=0$ on $B(y,\frac{r}{A})$. Condition \eqref{eq:local} now implies $c_A H(x,r)\le(\frac{3}{\delta})^p\energy f(D)$. For positive $\energy f(D)$ take $\delta=4(\frac{\energy f(D)}{(c_AH(x,r))})^{\frac{1}{p}}$ to contradict this bound. One band therefore contains the required connected set and its oscillation is at most $2\delta$. When the energy vanishes take $\delta\downarrow0$ and again pass to a Hausdorff limit in $\overline D$, using continuity of $f$.
+\end{proof}
+

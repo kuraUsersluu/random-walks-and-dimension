@@ -1,0 +1,111 @@
+\section{The variance of the range}\label{sec:variance}
+
+The variance admits a quantitative comparison with spectral moments under a weaker hypothesis than \eqref{eq:rapid}. The proof uses two disjoint intervals of a bridge. We retain the definitions of $u,v,a,b,d$ from Section~\ref{sec:results}.
+
+\begin{theorem}\label{thm:variance}
+Suppose $\sum_{i\ge1}i b_i<\infty$. Then $m_1=\sum_{i\ge1}i v_i$ is finite, and along admissible lengths
+\begin{align}
+ \EE_n\!\left[\left(\frac{R_n}n\right)^2\right]
+    &=\frac{f_n}{p_n}+O(1/n),\label{eq:second}\\
+ \Var_n\!\left(\frac{R_n}n\right)
+    &=\left(\frac{m_1^2}4+o(1)\right)
+                 \big(d_{n,2}-d_{n,1}^2\big)+O(1/n).\label{eq:variance}
+\end{align}
+\end{theorem}
+\begin{proof}
+Since $v_i\le u_i\le a_{\lfloor \frac{i}{2}\rfloor}\le b_{\lfloor \frac{i}{2}\rfloor}$, the first moment is finite. The spectral argument through \eqref{eq:pair} still applies since $a_j\to0$. For every $0\le i\le \frac{n}{2}$, putting $j=\lfloor \frac{n}{2}\rfloor$ and $l=\lfloor \frac{i}{2}\rfloor$ gives
+\begin{equation}\label{eq:visit}
+ \PP_n(X_i=o)=\frac{u_i u_{n-i}}{u_n}
+      \lesssim\frac{a_l a_{j-l}}{a_j}\le b_l.
+\end{equation}
+Here $j\ge 2l$, so the last inequality follows from log-convexity. Write
+\[
+ B(t)=\sum_{i>t} b_{\lfloor i/2\rfloor}\quad(t\ge0).
+\]
+In particular $\sum_{t\ge0} B(t)<\infty$ for integer $t$, and $B(t)=o(\frac{1}{t})$.
+
+\smallskip
+\noindent\emph{Last visits.}
+Take $N=\lfloor \frac{n}{5}\rfloor$. For $0\le s<n$ and $0\le r\le n-1-s$, let $I_s(r)$ indicate that $X_s$ does not recur in the next $r$ steps. Then $R_n=\sum_{s=0}^{n-1} I_s(n-1-s)$. As in \cite[(2.21)--(2.22)]{BIK}, delete the first return loop at $X_s$ to obtain the mean of $I_s(r)$. With $c_i$ from \eqref{eq:cut} the one- and two-interval formulas are
+\begin{align*}
+ \EE_n I_s(r)&=\sum_{i=0}^r c_i\,\frac{u_{n-i}}{u_n},\\
+ \EE_n[I_s(r)I_t(l)]&=\sum_{i=0}^r\sum_{k=0}^l
+                    c_i c_k\,\frac{u_{n-i-k}}{u_n}
+      \quad (s+r\le t,\ t+l<n).
+\end{align*}
+Indeed the probabilities of first returns of lengths $i,k$ in the two intervals factor out as $f_i,f_k$ by transitivity, and the remaining steps have return probability $p_{n-i-k}$. The second sum is also the probability that the bridge avoids $o$ in its first $r$ steps and the reversed bridge avoids $o$ in its first $l$ steps.
+
+We compare the mean range per step with the first formula at $r=N$, and its second moment with the second formula at $r=l=N$. Shortening a window from $N$ to $r<N$ in either formula costs at most $C B(r)$ by \eqref{eq:visit}, using the interpretation at the two ends. To compare an actual last visit at $s$ with the test over $r$ steps, the discrepancy is at most
+\[
+ \sum_{r<i<n-s}\PP_n(X_{s+i}=X_s)
+  =\sum_{r<i<n-s}\frac{u_i u_{n-i}}{u_n}
+  \lesssim B(r)+B(s).
+\]
+The equality follows by deletion of an ordinary return loop. For $i>\frac{n}{2}$ use $n-i>s$ in \eqref{eq:visit}.
+
+For the mean choose $r=\min(N,n-1-s)$. The sum of all errors over $s$ is $O(1)$ since $\sum_s B(s)<\infty$ and $nB(N)=O(1)$. For the second moment take $s<t$ and use
+\[
+ r=\min(N,t-s),\qquad l=\min(N,n-1-t).
+\]
+The error in a product of indicators is bounded by the sum of the two individual errors. Summing $B(s)+B(t)+B(r)+B(l)$ over all pairs gives $O(n)$ by the same summability, and the diagonal contains only $n$ terms. We have proved
+\begin{align}
+ \EE_n\frac{R_n}n&=\sum_{i=0}^N c_i\frac{u_{n-i}}{u_n}+O(1/n),\label{eq:onewindow}\\
+ \EE_n\!\left[\left(\frac{R_n}n\right)^2\right]
+     &=\sum_{i,k=0}^N c_i c_k \frac{u_{n-i-k}}{u_n}+O(1/n).\label{eq:twowindows}
+\end{align}
+By \eqref{eq:cut} with window size $N$ and total length $n$, the double sum differs from $\frac{f_n}{p_n}$ by at most $C B(N)$. This proves \eqref{eq:second}.
+
+\smallskip
+\noindent\emph{Spectral comparison.}
+Let $\sigma_n$ be the probability measure proportional to $|x|^n\dd\mu(x)$ and write $Y=1-x^2$. For $0\le m\le N$ put
+\[
+ A_m(Y)=1-\sum_{i=1}^m v_i(1-Y)^{-i/2}.
+\]
+This is defined $\sigma_n$-almost surely since $\sigma_n\{0\}=0$ in the $x$ coordinate. In period two the nonzero terms in \eqref{eq:onewindow} and \eqref{eq:twowindows} have even spectral exponents. In period one the negative spectrum is separated from $-1$ and all exponents are at least $n-2N$. Thus replacing $x$ by $|x|$ in those moments, including the denominator, incurs exponentially small errors by $u_n^{\frac{1}{n}}\to1$ and $\sum_i |c_i|<\infty$. Consequently
+\begin{align}
+ \Var_n(R_n/n)&=\Var_{\sigma_n} A_N(Y)+O(1/n),\label{eq:spectralvar}\\
+ \Var_{\sigma_n} Y&=d_{n,2}-d_{n,1}^2+O(e^{-c n}).\label{eq:Yvar}
+\end{align}
+
+Take $m=\lfloor\sqrt n\rfloor$. We claim
+\begin{equation}\label{eq:shorter}
+ \|A_N-A_m\|_{L^2(\sigma_n)}\lesssim B(m)=o(n^{-1/2}).
+\end{equation}
+For $m<i,k\le N$, write $l=\lfloor \frac{i}{2}\rfloor$, $r=\lfloor \frac{k}{2}\rfloor$ and $j=\lfloor \frac{n}{2}\rfloor$. Each term after squaring and integrating is at most
+\[
+ v_i v_k\EE_{\sigma_n}|x|^{-i-k}
+  \lesssim\frac{a_l a_r a_{j-l-r}}{a_j}
+  =\frac{a_l a_{j-r-l}}{a_{j-r}}\frac{a_r a_{j-r}}{a_j}
+  \le b_l b_r
+\]
+up to the indicated constant, since $j-r\ge2l$ and $j\ge2r$. Summing gives \eqref{eq:shorter}.
+
+It remains to compare the variance of $A_m$ with that of its argument. Put $j'=\lfloor \frac{j}{2}\rfloor$ and
+\[
+ \lambda=\frac{h(j)-h(j')+4\log n}{2(j-j')}.
+\]
+Then $\lambda\to0$, since $h(j)=o(j)$. On the interval $0\le Y\le1-e^{-2\lambda}$,
+\begin{equation}\label{eq:slope}
+ A_m'(Y)=-\tfrac12\sum_{i=1}^m i v_i(1-Y)^{-i/2-1}
+       =-\tfrac12 m_1+o(1)
+\end{equation}
+uniformly. To see this, let $l=\lfloor \frac{i}{2}\rfloor$ for $i\le m$. By concavity and $2l\le j'$ for large $n$,
+\[
+ i\lambda\le l\,\frac{h(j)-h(j')}{j-j'}+O(1)
+             \le h(2l)-h(l)+O(1),
+\]
+where the logarithmic contribution is $O(\frac{m\log n}{n})$. Thus $v_i e^{i\lambda}\lesssim a_l e^{h(2l)-h(l)}=b_l$. The summability of $i b_{\lfloor \frac{i}{2}\rfloor}$ gives \eqref{eq:slope} by dominated convergence.
+
+For $|x|<e^{-\lambda}$, the bound $\sum_{i=1}^m v_i e^{i\lambda}\lesssim1$ gives $|A_m(Y)|\lesssim(\frac{e^{-\lambda}}{|x|})^m$. Therefore
+\[
+ \int_{|x|<e^{-\lambda}}(1+A_m(Y)^2)\,\dd\sigma_n(x)
+ \lesssim e^{-\lambda(n-2j')}\frac{a_{j'}}{a_j}
+ \le n^{-4}.
+\]
+Here $n-2m\ge 2j'$ for large $n$. Compute each variance as half the mean squared difference of two independent copies. Pairs with at least one coordinate in the excluded region contribute $O(n^{-4})$ since $A_m$ is uniformly bounded elsewhere. On the remaining pairs apply \eqref{eq:slope} and the mean value theorem. This gives
+\[
+ \Var_{\sigma_n} A_m(Y)
+   =\left(\tfrac14 m_1^2+o(1)\right)\Var_{\sigma_n}Y+O(n^{-4}).
+\]
+The two standard deviations for $A_m,A_N$ differ by $o(n^{-\frac{1}{2}})$ by \eqref{eq:shorter}. Squaring changes the last estimate by at most $o(\Var_{\sigma_n}Y+\frac{1}{n})$, using $2ab\le a^2+b^2$. Equations \eqref{eq:spectralvar} and \eqref{eq:Yvar} prove \eqref{eq:variance}.
+\end{proof}

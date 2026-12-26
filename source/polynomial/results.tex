@@ -1,0 +1,61 @@
+\section{The return estimate}\label{sec:results}
+
+Let $P$ be a symmetric irreducible Markov kernel on a countably infinite set, preserved by a transitive group of permutations. Write $p_n=P^n(o,o)$ and $\PP_n$ for the law of the walk from $o$ given a return at time $n$, whenever $p_n>0$.
+
+Retain an invariant symmetric set of off-diagonal transitions, each with probability at least $w>0$. Give these edges length one. Write $V_P(r)$ for the size of the closed ball of radius $r$ about $o$ in the resulting graph. The components of this graph can be proper subsets of the state space. In particular, the unretained steps may go between different components.
+
+\begin{theorem}\label{thm:bridge}
+Suppose $V_P(r)\asymp r^D$ for $r\ge1$ with $D\ge3$. This degree is an integer by the growth dichotomy in \paperref{core}{sec:results}. Put
+\[
+          g=\frac{D-2}{2D-3},\qquad
+          \lambda=\begin{cases}
+             3,&D=3,\\
+             2-\frac1{2D-3},&D\ge4.
+          \end{cases}
+\]
+Then
+\begin{align}
+ \PP_{4n}(X_{2n}=o)=\frac{p_{2n}^2}{p_{4n}}
+      &\lesssim n^{-1-g}\log^\lambda(2+n),\label{eq:bridge}\\
+ \EE_n\#\{i:m\le i\le n-m,\ X_i=o\}
+      &\lesssim m^{-g}\log^\lambda(2+m)\qquad (1\le m\le n/2).\label{eq:visits}
+\end{align}
+If only $\frac{V_P(r)}{r^2}\to\infty$ is assumed, both estimates hold with $g=\frac{1}{3}$ and $\lambda=3$.
+\end{theorem}
+
+Here and throughout, $\lesssim$ denotes an upper bound up to a constant depending on the fixed kernels, $w$ and the volume bounds. Two such bounds are denoted by $\asymp$. For $D=3,4$ the powers $1+g$ are $\frac{4}{3},\frac{7}{5}$. An argument using only one step of the walk gives the powers $\frac{5}{4},\frac{4}{3}$ respectively in \paperref{core}{thm:core}. At $D\ge5$ a different use of capacity gives the stronger estimates of \paperref{sharp}{thm:sharp}.
+
+For the proof let $Q$ be a symmetric positive semidefinite stochastic kernel on counting $\ell^2$, with norm one and a transitive group of symmetries. Retain an invariant symmetric set of its off-diagonal transitions of weight at least $w>0$. Put the unused mass on the diagonal to form a kernel $B$. Use $\dist$ for the distance in the retained graph, infinite between components, and write $V(r)$ for the ball volume. Set
+\[
+       a_i=Q^i(o,o),\qquad d_i=\log(a_i/a_{i+1}),\qquad
+       c_i=a_i e^{i d_i}\qquad(i\ge0).
+\]
+We can restrict $Q$ to the component of $o$ for its positive transitions. All components are isomorphic by transitivity, so the norm remains one and the restriction is transitive. Every nonzero spectral projection of $Q$ has constant positive diagonal. Hence $a_i^{\frac{1}{i}}\to1$. Log-convexity gives $d_i\downarrow0$, and $\log(\frac{c_i}{c_{i+1}})=(i+1)(d_i-d_{i+1})\ge0$.
+
+\begin{theorem}\label{thm:main}
+If $V(r)\asymp r^D$ for $r\ge1$ with $D\ge3$, then
+\begin{equation}\label{eq:main}
+           c_n\lesssim n^{-1-g}\log^\lambda(2+n),\qquad
+           g,\lambda\ \text{as in Theorem~\ref{thm:bridge}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bridge} from Theorem~\ref{thm:main}]
+The retained graph of $P$ has superquadratic growth. The walk is transient by \paperref{core}{thm:main}, which applies to the graph of \emph{all} transitions of weight at least $w$ since it contains the given graph. If $\|P\|<1$, the stronger estimates with $g=\frac{1}{2}$ and no logarithm follow from \paperref{barrier}{thm:main} and \paperref{barrier}{cor:middle}.
+
+For $\|P\|=1$ use $Q=P^2$ and retain exactly the off-diagonal pairs joined by two retained steps of $P$, of weight at least $w^2$. Then $V(r)\le V_P(2r)\le (1+\frac{1}{w})V(r)$ at integer $r$. Indeed an odd path can be shortened by its last edge to reach a neighbor of its endpoint with an even number of steps. We have $a_i=p_{2i}$ and $a_{2n}\ge a_n e^{-n d_n}$, so $\frac{p_{2n}^2}{p_{4n}}\le c_n$. This proves \eqref{eq:bridge} for polynomial growth. The bound \eqref{eq:visits} follows by summing \eqref{eq:bridge} on dyadic intervals in \paperref{transitive}{prop:tail}, adding at most two visits for $m=1$.
+
+Under the last hypothesis of Theorem~\ref{thm:bridge}, the growth of a retained component is either polynomial of integer degree $D\ge3$ or superpolynomial by the volume theorem used in \paperref{core}{sec:results}. In the second case use \paperref{barrier}{thm:main} and \paperref{barrier}{cor:middle} again. The first case gives the assertion since $g\ge\frac{1}{3}$ and $\lambda\le3$.
+\end{proof}
+
+\subsection*{The two lengths in the proof}
+
+Consider an index $n$ at which the proposed upper bound is nearly worst. If for an even $j$ between $\frac{n}{5}$ and $\frac{n}{4}$ the values $Q^j(o,y)$ stay above $\frac{a_j}{2}$ in a ball of radius $R$, the local energy and capacity estimates of \papercite{core} give
+\begin{equation}\label{eq:idea}
+                    c_n R^{D-2}\lesssim (\log n)/n .
+\end{equation}
+We seek such a ball. The radius suggested by \eqref{eq:main} is $n^{\frac{1}{2D-3}}$ up to logarithms.
+
+The squared change of a normalized column between two vertices measures the deficit of $\frac{Q^j(x,y)}{a_j}$ from one. Adding differences along $R$ edges by Cauchy--Schwarz costs a factor $R^2$ in the bound for this deficit. We reduce the factor to $R$ by using a segment of $R^2$ steps of the original walk. A decrease along this segment can be followed by visits to a ball about its endpoint. For a distribution spread over a ball of radius $r$, the Green sum after the first visit is $O(r^{2-D})$ by Section~\ref{sec:green}. Thus the factor $R^2$ from the length of the segment occurs with the factor $r^{2-D}$ in Section~\ref{sec:decrease}. In degree three, taking $r$ a little smaller than $R$ brings $\frac{R^2}{r}$ close to $R$.
+
+Sections~\ref{sec:paths} and~\ref{sec:propagation} pass from the walk back to the retained edges by smoothing the logarithm of the column under a reversible kernel. The distribution on the smaller ball must be supported on vertices at which the column has kept at least half its value at the center. Section~\ref{sec:proof} uses induction on the radius to find enough such vertices. The induction is simultaneous in time, since a segment and its continuation involve different powers of $Q$.

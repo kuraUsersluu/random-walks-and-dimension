@@ -1,0 +1,26 @@
+\section{The algebraic parameters and the return scale}\label{sec:scope}
+
+\subsection{Realization of the orders}
+
+For the ordinary wreath product with base $D=\Z^k$ and a cyclic lamp, the module of lamp configurations is the Laurent ring on $k$ variables over the coefficient group, either $\mathbb F_p$ for a prime order lamp or $\Z$ for an infinite cyclic lamp. It is a domain and the kernel of the map from $\Z[D]$ is its sole associated prime as a module. Thus $t=r=k$ and Theorem~\ref{thm:metabelian} gives
+\[
+ \begin{aligned}
+       C_p\wr\Z^k &: \quad W(m)\asymp m^k, \qquad
+                              R_\mu(n)\asymp n^{k/(k+2)},\\
+       \Z\wr\Z^k &: \quad W(m)\asymp m^k\log m,\qquad
+                           R_\mu(n)\asymp n^{k/(k+2)}(\log n)^{2/(k+2)} .
+ \end{aligned}
+\]
+Here $k\ge1$ and $C_p$ denotes the cyclic group of order $p$. Together with an infinite cyclic group these examples realize all the listed orders. For related estimates via lamp profiles and volumes of balls in the action see \cite[Corollary~3.8 and Proposition~3.10]{SCZ}.
+
+The extra power in characteristic zero is already visible in the additive group of $\Z[x^{\pm1},y^{\pm1},(1+x)^{-1}]$ acted on by the three shifts $x,y,1+x$. Take the semidirect product by $\Z^3$. The transcendence degree is two, and orders at the distinct irreducibles $x,y,1+x$ show that the multiplicative rank is three. Theorem~\ref{thm:metabelian} gives $W(m)\asymp m^3$ and $R_\mu(n)\asymp n^{\frac{3}{5}}$. With just the shifts $x,y$ and coefficient ring $\Z[x^{\pm1},y^{\pm1}]$, the same transcendence degree instead gives $W(m)\asymp m^2\log m$. In the former case the third shift allows exponentially large coefficients at a cost linear in the radius. The spaced polynomial property proves that the extra possibilities suffice for the larger order.
+
+\subsection{The cubic threshold}
+
+By Theorem~\ref{thm:metabelian}, $\log\operatorname{Fol}_G(m)\gtrsim m^3$ holds exactly when some associated prime satisfies
+\[
+       t\ge3\qquad\text{or}\qquad
+       (\operatorname{char}K=0,\ t=2,\ r>2).
+\] In the absence of such a prime one has $R_\mu(n)\lesssim\sqrt{n\log n}$ for every symmetric generating law of finite second moment. In particular all these walks are Liouville by \paperref{linear}{thm:linear}, since a non-Liouville walk on a metabelian group would require a cubic lower bound.
+
+The proof of the upper estimate uses polynomially many corrections for a section over the abelian quotient. It also uses commutation in the kernel to treat their independent integer coefficients simultaneously. With a nilpotent kernel, moving one correction past the others produces additional commutators. Applying the count separately on the abelian layers still gives lower bounds from each layer. An upper bound from just those counts would need control of the terms created by collecting the corrections.

@@ -1,0 +1,155 @@
+\section{Intermediate orders and a condition on exit times}\label{sec:scope}
+
+\subsection{All intermediate orders on one tree}
+
+For a cost comparable to $v L(v)$ the volume $\frac{n}{L(n)}$ corresponds to a mean time of order $n$. The next statement uses this volume in the integral approximation. This choice separates the error due to large individual returns from the deterministic change of scale in Theorem~\ref{thm:sum}.
+
+\begin{corollary}\label{cor:intermediate}
+On the tree of Theorem~\ref{thm:tree}, every positive sequence $q(n)$ satisfying
+\[
+ \frac{q(n+1)}{q(n)}\longrightarrow1,\qquad
+ \frac{L(n)^2\log\log n}{n M(n)}=o(q(n)),\qquad
+ q(n)=o\left(\frac{L(n)\log\log n}{n}\right)
+\]
+has a subsequence along which $\frac{h(n)}{q(n)}\to1$. Also, the subsequential limits of
+\begin{equation}\label{eq:error}
+ \frac{1}{L(n)\log\log n}
+ \left(2\int_0^{n/L(n)}T(y)\frac{\dd y}{y^2}-S_n\right)
+\end{equation}
+form a nondegenerate interval $[0,c_*]$ with $c_*<\infty$.
+\end{corollary}
+\begin{proof}
+The ratio $\frac{h(n)}{q(n)}$ takes values arbitrarily close to zero and arbitrarily large values. At each upward crossing of one, $h(n-1)<q(n-1)$ and $q(n)\le h(n)\le h(n-1)$. The first assertion follows.
+
+For the second assertion put $v=\frac{n}{L(n)}$. The numerator in \eqref{eq:error} equals $U(v)-S_n+O(L(n))$ by \eqref{eq:U}. It is $O(L(n)\log\log n)$ by the proof of Theorem~\ref{thm:sum}. Moreover, by \eqref{eq:finite},
+\[
+ \frac n3 h(n)-2 L(n)\le U(v)-S_n
+ \le\sqrt{h(n)U(v)T(v)}.
+\]
+Along the large-return sequence the left side has order $L(n)\log\log n$. Along the small-return sequence the right side is $O(L(n)\sqrt{\log\log n})$. Thus the lower limit in \eqref{eq:error} is zero and the upper limit is finite and positive. Consecutive terms differ by $o(1)$. Indeed, the two integration limits at $n$ and $n+1$ have ratio tending to one, and the change of the integral is $O(L(n))$. The increment $p_n$ of $S_n$ is at most $h(\lfloor \frac{n}{2}\rfloor)$ by Cauchy--Schwarz, and the normalizing factors have ratio tending to one. Successive crossings now give every intermediate limit.
+\end{proof}
+
+\subsection{The mean exit time from the occupied set}
+
+An additional estimate on the same family of stopping problems removes both losses. Keep the assumption $T(v)\asymp vL(v)$.
+
+\begin{proposition}\label{prop:exit}
+Suppose the mean exit times from the sets $D_v=\{u_v>0\}$ satisfy
+\begin{equation}\label{eq:uniform}
+ \sup_{x\in D_v}\EE_x\tau_{D_v^c}\lesssim T(v)
+\end{equation}
+for all large $v$, where $\tau_{D_v^c}$ is the first exit time. Then
+\[
+ \|u_v\|_2^2\lesssim T(v)^2/v.
+\]
+This last estimate by itself implies $h(n)\asymp \frac{L(n)}{n}$ and
+\[
+ S_n=U(n/L(n))+O(L(n)).
+\]
+\end{proposition}
+\begin{proof}
+On $D_v$ the difference $u_v-u_{\frac{v}{2}}$ has image under $I-P_{D_v}$ at most $\frac{\one_{D_v}}{v}$, by \eqref{eq:obstacle}. Both densities vanish off $D_v$. Thus
+\[
+ 0\le u_v-u_{v/2}\le G_{D_v}\one_{D_v}/v\lesssim L(v),
+ \qquad \|u_v-u_{v/2}\|_2\lesssim \sqrt v\,L(v)
+\]
+by \eqref{eq:uniform} and $m(D_v)\le v$. Sum the norm bound over $v,\frac{v}{2},\ldots$ down to a fixed scale. The ratio $\frac{L(\frac{v}{2^i})}{L(v)}$ is bounded by $(1+i)^{|\delta|}$ while $\frac{v}{2^i}\ge1$, and the last bounded range of volumes contributes $O(1)$ by monotonicity.
+
+Now assume only the squared norm bound. In \eqref{eq:finite} one can keep the smaller error $\sqrt{h(n)}\,\|u_v\|_2$. Take $v=\frac{n}{L(n)}$ and use this error at time $n$ and the upper estimate at time $2n$. Then
+\[
+ n h(n)\lesssim L(n)+\sqrt{n h(n)L(n)} ,
+\]
+giving the desired upper bound and the assertion for $S_n$. For the lower bound, take $v=\frac{A n}{L(n)}$ with $T(v)\ge4n$. The same comparison at volumes $v$ and $\frac{v}{2}$ as in \eqref{eq:direct} gives
+\[
+ T(v)/(2v)\le\sqrt{h(n)}\,\|u_v\|_2\lesssim\sqrt{h(n)/v}\,T(v).
+\]
+This gives $h(n)\gtrsim\frac{1}{v}$.
+\end{proof}
+
+For a bound uniform over all starting points, \paperref{dimensions}{thm:scale} proves a general equivalence between stopping and return estimates at doubling scales. Proposition~\ref{prop:exit} uses only domains selected by the optimal stops from $o$. The distinction between their average and maximal exit times accounts for the lower endpoint of \eqref{eq:sharp}. In \eqref{eq:exit} the first moment of the inverse eigenvalues is controlled from below, while the largest such value may be as large as $v M(v)$. In the small-return construction, a leaf of parameter $V$ first has positive departure density at a volume comparable to $V$, and takes mean time $V M_N$ to leave. Thus the ratio of the maximal exit time to the stopping cost can reach order $F_N$. In the large-return construction, the different entrance probabilities into many leaves of the same holding time give comparable contributions to the squared norm at a common time. The integral in \eqref{eq:sum} averages over this variation. The squared norm in Proposition~\ref{prop:exit} measures the concentration of occupation that the total stopping cost alone leaves undetermined.
+
+\subsection{A test using the position at a fixed time}
+
+The squared norm in Proposition~\ref{prop:exit} counts the whole occupation density, including points which the walk rarely visits at time $n$. The following condition measures just the part seen at that time.
+
+\begin{proposition}\label{prop:position}
+Suppose $T(v)\asymp v L(v)$ and set $v=\frac{n}{L(n)}$. The following two estimates are equivalent.
+\[
+ S_n=U(v)+O(L(n)),\qquad \EE_o u_v(X_n)\lesssim L(n).
+\]
+Either estimate implies $h(n)\asymp \frac{L(n)}{n}$.
+\end{proposition}
+\begin{proof}
+The identity in the proof of Proposition~\ref{prop:finite} gives
+\[
+ 0\le S_n-U(v)+\EE_o u_v(X_n)
+       =\sum_{j<n}\ip{P^jf}{\eta_v}\le n/v=L(n).
+\]
+For the last assertion, $U(2v)-U(v)\asymp L(v)$ by~\eqref{eq:U}. Hence for each fixed integer $k\ge2$ and all sufficiently large $n$,
+\[
+    c(k-1)L(n)-C L(n)
+       \le S_{2^k n}-S_n
+       \le C(k+1)L(n)
+\]
+with $c,C$ independent of $k$. Indeed the ratio of the two volume arguments tends to $2^k$ and $\frac{L(2^i v)}{L(n)}\to1$ for each fixed $i$. Fix $k$ large enough for the lower bound to be positive. The difference dominates $\frac{nh(n)}{3}$ and is at most $2^k n h(\lfloor \frac{n}{2}\rfloor)$ by monotonicity at even times and Cauchy--Schwarz at odd times. The first comparison bounds $h(n)$ from above. For the lower bound apply the second comparison with $2n$ in place of $n$.
+\end{proof}
+
+\subsection{Large occupation norms with regular returns}
+
+\begin{proposition}\label{prop:sparse}
+For each $\delta\in\R$ there is a tree of maximum degree three, with holding probabilities at least $\frac{1}{2}$, on which
+\[
+  T(v)\asymp vL(v),\qquad h(n)\asymp L(n)/n,\qquad
+  S_n=U(n/L(n))+O(L(n)).
+\]
+Yet along one sequence of volumes,
+\[
+   \|u_v\|_2^2\asymp v L(v)M(v),\qquad
+   \sup_{x\in D_v}\EE_x\tau_{D_v^c}\asymp v M(v).
+\]
+\end{proposition}
+\begin{proof}
+Keep all main labels in Section~\ref{sec:tree} and retain the second ray when $\delta<-1$. At each of the separated scales $N$ use only the single leaf of~\eqref{eq:dip} with $V=2^N$, at the first attachment site specified there. The upper estimates for $T$ in Section~\ref{sec:tree} still apply. For the lower estimates the bounds on terminal masses give~\eqref{eq:current} as before, and every main label is now available. Thus $T(v)\asymp vL(v)$.
+
+At $v=B2^N$ for a sufficiently large fixed $B$, the estimate at the parent in Section~\ref{sec:tree} and~\eqref{eq:leaf} give departure density at least $c M_N$ on this leaf. It contributes at least $\frac{c^2 2^N M_N^2}{F_N}$ to $\|u_v\|_2^2$. Starting there takes mean time $2^N M_N$ just to leave the leaf. These give the two claimed lower bounds. The corresponding upper bounds follow from $\|u_v\|_2^2\le U(v)T(v)$ and~\eqref{eq:exit}.
+
+We estimate $S_n$ first. Take
+\[
+         v=n/L(n),\qquad l=\lfloor\log_2 v\rfloor,\qquad
+         H=\lceil 2^{l/4}\rceil .
+\]
+Then $r_l\asymp L(n)$ and $2^l r_l\asymp n$. Kill at the main label $l$ and, if present, at distance $H$ on the second ray. As in Section~\ref{sec:returns}, let $G$ be the Green density before this killing. With $R=\sum_{i<l}r_i$, we have $G(o,o)=R$ on a single ray and $G(o,o)=\frac{RH}{R+H}$ in the two-ray case. In the latter case $R$ is bounded, so in either case
+\[
+                    G(o,o)\ge R-O(r_l).
+\]
+
+Additionally kill on entering any leaf of scale $N\ge \frac{l}{2}$. Write $Q$ for the resulting transition matrix and $G_Q$ for its Green density. The probability of first being killed at a given such leaf is at most the expected number of crossings into it under the original killing rule, namely $\frac{G(o,y)r_N}{M_N^2}$, where $y$ is its parent inside the original domain. From the leaf the remaining Green density at $o$ equals $G(y,o)=G(o,y)\le M_l$. The strong Markov property gives
+\[
+        0\le G(o,o)-G_Q(o,o)
+         \le M_l^2\sum_{N\ge l/2}\frac{r_N}{M_N^2}
+         \lesssim r_l .
+\]
+Indeed the sum is over the separated scales. Its summand has order $N^{-2-\delta}$ for $\delta>-1$, $\frac{1}{N\log^2 N}$ for $\delta=-1$ and $N^\delta$ for $\delta<-1$. In each case the sum is bounded by a constant times $\frac{r_l}{M_l^2}$ by geometric summation.
+
+For the remaining finite chain, reversibility gives
+\[
+   \sum_{j\ge0}(j+1)\frac{Q^j(o,o)}{m(o)}
+       =\sum_x m(x)G_Q(o,x)^2\lesssim 2^l r_l^2 .
+\]
+The equality follows by expanding both Green factors. For the bound, on the main ray use
+\[
+  \sum_{i<l} D2^i\left(\sum_{k=i}^{l-1} r_k\right)^2
+     \lesssim 2^l r_l^2
+\]
+since $\frac{r_k}{r_l}\le(1+l-i)^{|\delta|}$ for $i\le k\le l$. The remaining leaves have total mass $O(2^{\frac{l}{2}})$ and the second ray contributes mass $O(H)$. Their densities are all at most $M_l$, and $\frac{M_l}{r_l}$ grows at most polynomially in $l$.
+
+Consequently the Green sum of $Q$ from time $n$ onwards is $O(\frac{2^l r_l^2}{n})=O(r_l)$. Using $U(v)\le R+r_l$ from~\eqref{eq:mainupper}, we obtain
+\[
+   S_n\ge G_Q(o,o)-O(r_l)\ge U(v)-O(L(n)).
+\]
+The reverse estimate follows from~\eqref{eq:finite}.
+
+Proposition~\ref{prop:position} now gives $h(n)\asymp \frac{L(n)}{n}$ and $\EE_o u_v(X_n)\lesssim L(n)$ at $v=\frac{n}{L(n)}$.
+\end{proof}
+
+A single leaf at a scale can therefore give the largest possible order of the occupation norm. Its effect on the Green density at the root is bounded by the conductance of its edge times the square of the voltage at its parent. In this example the sum of those effects over the large scales stays within the error $O(L(n))$.

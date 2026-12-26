@@ -1,0 +1,44 @@
+\section{A single aperture and a logarithmic modulus of continuity}\label{sec:continuity}
+
+The exponent in \eqref{eq:core} controls only the final differences. The following variants change the choice of aperture for those differences.
+
+\begin{corollary}\label{cor:fixed}
+Suppose that in \eqref{eq:core} one exponent $h>0$ works for the entire dense class on every compact set. Under the other assumptions of Theorem~\ref{thm:main}, it suffices to have \eqref{eq:local} for continuous functions at a single $A\ge16$ with $q_A<\frac{1}{2}$ and $2(\frac{2}{A})^h<1$.
+\end{corollary}
+\begin{proof}
+Use $A'=A$ in the proof of Proposition~\ref{prop:pair}.
+\end{proof}
+
+\begin{theorem}\label{thm:log}
+Assume \eqref{eq:vd}, $\alpha-\beta<1$ and \eqref{eq:local} for continuous test functions with
+\[
+ L_A\le C A^\ell,\qquad c_A\ge c A^{-u}
+ \qquad(A\ge 16)
+\]
+for some $u,\ell\ge0$. Choose $\varepsilon,\theta$ as in Section~\ref{sec:pairs} and $\lambda>1$ satisfying
+\[
+ \ell(\lambda-1)<1,\qquad
+ (u+\ell\max\{\theta,0\})(\lambda-1)<\varepsilon.
+\]
+Suppose that a dense class in $\F$ has on each compact subset a modulus of continuity $O((\log(\frac{1}{t}))^{-\tau})$ as $t\downarrow0$, with $\lambda^\tau>2$. The constants and $\tau$ may depend on the function and on the compact set. Then \eqref{eq:pi} holds with the same dependence of constants as in Theorem~\ref{thm:main}.
+\end{theorem}
+
+\begin{proof}
+Use the first $n$ generations of Proposition~\ref{prop:pair} with its fixed aperture $A$. For any remaining pair of distance $s$ with endpoint bound $M$, take successive apertures
+\[
+ A_j=2\exp\big(K(\lambda-1)\lambda^j\big),\qquad j\ge0,
+\]
+where $K$ is large enough that $A_0\ge16$. Just before step $j$, the distances are bounded by
+\[
+ s_j=s\prod_{i<j}(2/A_i)=s\exp\big(-K(\lambda^j-1)\big).
+\]
+Thus $L_{A_j}s_j\le C' s$ uniformly in $j$ by the first restriction on $\lambda$. Since $s\le(\frac{2}{A})^n r$, all steps obey $L_{A_j}s_j\le \frac{S}{4}$ once $n$ is large.
+
+At step $j$ there are at most $2^j$ pairs with endpoint bounds $C_0^j M$. By \eqref{eq:bridge} the sum of all oscillation terms from these steps, divided by $s^{\frac{\varepsilon}{p}} M^{\frac{1}{p}}$ when $M>0$, is bounded by
+\[
+ C'\sum_{j\ge0}(2 C_0^{1/p})^j
+ \exp\left(-\frac Kp
+  \big(\varepsilon-(u+\ell\max\{\theta,0\})(\lambda-1)\big)\lambda^j\right)<\infty .
+\]
+For $M=0$ these terms vanish. The $2^j$ remaining differences have sum $O(2^j(\log(\frac{1}{s_j}))^{-\tau})$, tending to zero since $2<\lambda^\tau$. Hence the difference across the starting pair is at most $C''s^{\frac{\varepsilon}{p}}M^{\frac{1}{p}}$, with $C''$ independent of $n$ and the pair. Summing over generation $n$ bounds the remainder in \eqref{eq:sum} by $C''q_A^n r^{\frac{\varepsilon}{p}}M_0^{\frac{1}{p}}$. This proves \eqref{eq:point} and the integration argument gives \eqref{eq:pi}.
+\end{proof}

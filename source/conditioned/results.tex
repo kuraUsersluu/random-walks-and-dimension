@@ -1,0 +1,82 @@
+\section{Three ranges of the number of excursions}\label{sec:results}
+
+Let $w_i\ge0$ for $i\ge1$. Fix a positive integer $d$. Given integers $n,k\ge1$, give a list $(j_1,\ldots,j_k)$ of positive integers weight
+\[
+            \prod_{i=1}^k w_{j_i}
+           \quad\text{if }\ j_1+\cdots+j_k\in\{n,\ldots,n+d-1\},
+\]
+and zero weight otherwise. The normalizing constant is
+\begin{equation}\label{eq:mass}
+                Z_{n,k}=\sum_{r=0}^{d-1}w^{*k}_{n+r},
+\end{equation}
+where $w^{*k}$ is the $k$-fold convolution. Denote the random list by $(J_1,\ldots,J_k)$. If $w_i$ is a first-return probability, this is the list of excursion lengths given a return at the chosen length and exactly $k$ excursions. Before conditioning one chooses among the $d$ lengths with equal probabilities. For $d=1$ the length is fixed. The choice $d=2$ includes walks of period two without changing the state space.
+
+Assume that $\varphi$ is positive, measurable and slowly varying at infinity, and
+\begin{equation}\label{eq:pair}
+       \sum_{r=0}^{d-1}w_{i+r}\sim\frac{d\varphi(i)}i .
+\end{equation}
+For real $x\ge1$ put
+\[
+              W_x=\sum_{i\le x}w_i,\qquad a(x)=\frac{W_x}{\varphi(x)} .
+\]
+Both are slowly varying, $a(x)\to\infty$, and $W_\infty$ may be finite or infinite. We send $n\to\infty$ with $k=k(n)$.
+
+\begin{theorem}\label{thm:small}
+If $\frac{k}{a(n)}\to0$, then
+\begin{equation}\label{eq:small}
+            Z_{n,k}\sim\frac{d k\varphi(n)}n W_n^{k-1}.
+\end{equation}
+With probability tending to one there is a unique largest entry and its ratio to $n$ tends to one in probability. Delete the first occurrence of the largest entry. The remaining ordered list is at total variation distance $o(1)$ from $k-1$ independent draws with probabilities $\frac{w_i}{W_n}$ for $1\le i\le n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:critical}
+If $\frac{k}{a(n)}\to\alpha\in(0,\infty)$, then
+\begin{equation}\label{eq:density}
+             Z_{n,k}\sim \frac{d W_n^k}n
+                              \frac{e^{-\gamma\alpha}}{\Gamma(\alpha)},
+\end{equation}
+where $\gamma$ is Euler's constant. Arrange the entries in decreasing order and divide by their sum. The resulting sequence, extended by zeros, converges in distribution in $\ell^1$ to the Poisson--Dirichlet law $\operatorname{PD}(0,\alpha)$.
+\end{theorem}
+
+We use the following description of this law. Choose independent $V_1,V_2,\ldots$ with common density $\alpha(1-v)^{\alpha-1}$ for $0<v<1$. Rank in decreasing order the sequence
+\[
+              V_1,\quad (1-V_1)V_2,\quad
+             (1-V_1)(1-V_2)V_3,\quad\ldots .
+\]
+Its sum is one almost surely, since the expected remainder after $l$ terms is $(\frac{\alpha}{1+\alpha})^l$.
+
+\subsection{Exponential tilting above the transition}
+
+Suppose $\frac{k}{a(n)}\to\infty$ and $k=o(n)$. For large $n$ choose $h>0$ so that the distribution
+\begin{equation}\label{eq:tilt}
+       p_h(i)=\frac{w_i e^{-i/h}}{B_h},\qquad
+          B_h=\sum_{j\ge1} w_j e^{-j/h},
+        \qquad \sum_{i\ge1}i p_h(i)=n/k
+\end{equation}
+has the indicated mean. Write $\sigma_h^2$ for its variance. Section~\ref{sec:tilt} proves existence and uniqueness, and shows that $h\to\infty$ and
+\[
+                 s=\frac{k}{a(h)}\sim\frac n h\longrightarrow\infty.
+\]
+The centering of the largest entries depends on the change of $\varphi$ between $h$ and $h\log s$. Set
+\begin{equation}\label{eq:center}
+             b=\log s-\log\log s+\log\frac{\varphi(h\log s)}{\varphi(h)}.
+\end{equation}
+
+\begin{theorem}\label{thm:tilted}
+If $\frac{k}{a(n)}\to\infty$ and $k=o(n)$, then
+\begin{equation}\label{eq:saddle}
+           Z_{n,k}\sim\frac{d e^{n/h} B_h^k}
+                                   {\sqrt{2\pi k}\,\sigma_h}.
+\end{equation}
+The point process $\sum_{i=1}^k\delta_{\frac{J_i}{h}-b}$ converges to a Poisson process on $\R$ with intensity $e^{-x}\dd x$, including joint convergence of the counts in disjoint intervals bounded below. In particular
+\begin{equation}\label{eq:gumbel}
+     \PP\left(\frac{\max_i J_i}h-b\le x\right)
+                         \longrightarrow \exp(-e^{-x}).
+\end{equation}
+\end{theorem}
+
+In the proofs $\asymp$ denotes bounds above and below by fixed positive multiples.
+
+\subsection{Relation to renewal and bridge laws}
+
+Alexander and Berger \cite[Theorem~1.1]{AB} prove the single-length asymptotic in \eqref{eq:small} for recurrent renewal laws with regularly varying weights. Bosio, Kuba and Stufler \cite[Theorems~1.1--1.2]{BKS} give a local limit for the number of components of a Gibbs partition and a total variation description after deletion of its largest component. Their Theorem~2.3 treats a prescribed count in the range $k\varphi(n)\to0$ for summable weights and a single length. We include nonsummable weights and a fixed window of lengths, and determine the conditional laws at and above the transition. The density at one of the Dickman subordinator in \cite[Theorem~1.1]{CSZ} appears in \eqref{eq:density}. Local estimates for sums of truncated increments and their weighted renewal sums are given in \paperref{dickman}{thm:main} and \paperref{dickman}{cor:average}. For a reversible walk, \paperref{correction}{thm:relative} derives the transition in the visit probabilities from the ordinary return series. Section~\ref{sec:walk} identifies the corresponding excursion laws, including the planar simple walk.

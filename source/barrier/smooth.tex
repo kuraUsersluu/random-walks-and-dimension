@@ -1,0 +1,118 @@
+\section{Averages of powers on the interval}\label{sec:smooth}
+
+\begin{proof}[Proof of Proposition~\ref{prop:smooth}]
+In this proof $\epsilon$ is the energy on the retained edges, or one when the row sum exceeds one. The estimates \eqref{eq:fundamental} and \eqref{eq:near} require only the hypothesis on $j$ in the proposition. We shall verify the assumptions of Proposition~\ref{prop:sum} with
+\begin{equation}\label{eq:aim}
+ T\asymp n/\log(2/\epsilon),\qquad
+       \Gamma\ge c\epsilon,\qquad
+       \sigma^2\le C\Gamma\,\log^2(2/\epsilon).
+\end{equation}
+
+\subsection*{Averages centered at the chosen time}
+Fix a sufficiently large constant $A_0$ and put
+\[
+       l=\log(A_0/\epsilon),\quad
+       m=\lfloor n/40\rfloor,\quad
+       T=\left\lfloor\frac{n}{10^5 l}\right\rfloor,\quad
+       \kappa=\frac1{16T}.
+\]
+We may assume $n\ge2\cdot10^5l$, since otherwise \eqref{eq:smooth} follows from $c_n\le1$ and the fact that the minimum there is at least $(\log 2)^2$. In particular $m\ge4T$ and $\kappa m\ge60l$.
+
+For integers $|u|\le m+4T+1$ use the vectors
+\[
+           f_u=\frac{\exp(u d_j)}{\sqrt{a_j}}
+                            Q^{j/2+u}\one_{\{o\}} .
+\]
+Thus $f_0=f$ and $Df_u=f_{u+1}$ whenever both indices are in range. In this range $\frac{j}{2}\le j+2u\le n$. The inequalities $d_{\frac{j}{2}}\ge d_i\ge d_n$ for $\frac{j}{2}\le i\le n$ and $d_{\frac{j}{2}}-d_n\le \frac{C_0}{n}$ give
+\[
+            \|f_u\|_2^2=\frac{a_{j+2u}}{a_j}\exp(2u d_j)\le C,
+               \qquad \langle f,f_u\rangle\ge1 .
+\]
+Set
+\[
+       J=\frac1T\sum_{|u|\le m}\exp(-\kappa|u|) f_u,\qquad
+       F=\frac1T\sum_{|u|\le m+2T}\exp(-\kappa|u|) f_u .
+\]
+Both sums of coefficients are bounded above and below by positive constants. This gives $\|F\|_2\ge c$, $\max_{i\le T}\|D^i F\|_2\le C$ and $J_i=D^iJ\le\exp(2\kappa T)F\le2F$ for $0\le i\le2T$. Consecutive translates of $J$ differ in norm by at most $\frac{C}{T}$, by summing absolute differences of the coefficients of this unimodal sequence. Thus \eqref{eq:J} holds with $G=2F$.
+
+Multiplication by $D$ shifts the interval of indices one place to the right. Each coefficient in the overlap increases by at most a factor $\exp(\kappa)$. Only the rightmost term can contribute to the positive part in \eqref{eq:F}. It gives $\omega\le C\exp(-60l)$. For the lower bound on $J_i$, all terms with $|u|\le m-2T$ occur with at least $\exp(-2\kappa T)$ times their coefficient in $F$. At a point that is not good, $F$ is therefore at most three times the sum of its terms with $|u|>m-2T$. In particular
+\[
+       F\one_{\{\mathrm{not\ good}\}}\le
+           U:=\frac{3\exp(-50l)}T\sum_{|u|\le m+2T} f_u .
+\]
+The norm of this last vector is at most $C l\exp(-50l)$. In $DU-U$ the interior terms cancel, giving $T\|DU-U\|_2\le C\exp(-50l)$. This proves the smallness needed in \eqref{eq:bad} once we have the lower bound for $\Gamma$ in \eqref{eq:aim}.
+
+\subsection*{Energy of the average}
+When $Q$ is stochastic we have
+\begin{equation}\label{eq:energyF}
+                           \cE_B(F)\ge c\epsilon .
+\end{equation}
+Indeed let $E$ be the spectral resolution of $Q$, and define a positive measure by
+\[
+ \mu(S)=\tfrac12\sum_y B(o,y)
+                   \|E(S)(\one_{\{o\}}-\one_{\{y\}})\|_2^2 .
+\]
+For every real polynomial $v$, expansion followed by the diagonal identity in the proof of Lemma~\ref{lem:energy} gives
+\[
+  \int v(t)^2\dd\mu(t)
+   =\big((I-B)v(Q)^2\big)(o,o)
+   =\cE_B\big(v(Q)\one_{\{o\}}\big).
+\]
+The polynomial defining $\sqrt{a_j}F$ has value at $t>0$ equal to
+\[
+    \frac{t^{j/2}}T\sum_{|u|\le m+2T}
+               \exp(-\kappa|u|)(t\exp(d_j))^u .
+\]
+Pair $u$ with $-u$ and use $x^u+x^{-u}\ge2$ for $x>0$. This lower bounds the displayed polynomial by $c t^{\frac{j}{2}}$, including at zero by continuity. Integrating the square and dividing by $a_j$ proves \eqref{eq:energyF}.
+
+\subsection*{Size of the downward steps}
+Take $A$ to consist of all ordered pairs of good vertices $x,y$ with $F(y)<F(x)$, and put
+\[
+                    h(x,y)=\tfrac12(1-F(y)/F(x))
+                             \qquad((x,y)\in A).
+\]
+This satisfies \eqref{eq:good}. To get a lower bound on $\Gamma$, we use the edges of $B$ in the stochastic case. In the other case choose $w>0$ so that the sum of the weights of $Q$ at least $w$ is at least $1+\gamma$ in every row, for some $\gamma>0$. Call these the retained transitions in that case.
+
+Write $R=(DF-\exp(\kappa)F)_+$. For a retained transition $x,y$ we have
+\[
+                     wF(x)\le DF(y)\le \exp(\kappa)F(y)+R(y).
+\]
+The number of retained neighbors is bounded. Hence the sum of $F(x)^2$ over ordered retained transitions with either endpoint bad, or with $R(y)>\frac{wF(x)}{2}$, is at most
+\begin{equation}\label{eq:discard}
+  C_w\big(\|\one_{\{\mathrm{not\ good}\}}F\|_2^2+\|R\|_2^2\big)
+                            \le C_w\exp(-80l).
+\end{equation}
+On all remaining pairs $F(y)\ge \frac{wF(x)}{4}$.
+
+If $Q$ is stochastic, orient the edges of $B$ in the direction of decreasing $F$, omitting ties. By \eqref{eq:energyF} and \eqref{eq:discard}, at least $c\epsilon$ of the energy remains. On those pairs
+\[
+ D(x,y) F(x)F(y) h(x,y)^2
+        \ge \frac w{16} B(x,y)(F(x)-F(y))^2 .
+\]
+Thus $\Gamma\ge c\epsilon$. If the row sum exceeds one, we can assume $n$ sufficiently large since $\epsilon=1$ is fixed. Discard starting points with $R(x)>\frac{\gamma F(x)}{4}$, losing squared mass at most $\frac{16\|R\|_2^2}{\gamma^2}$. Since $\exp(\kappa)\le1+\frac{\gamma}{4}$ eventually, each remaining $x$ with $F(x)>0$ has some retained neighbor with
+\[
+                     F(y)/F(x)\le(1+\gamma/2)/(1+\gamma).
+\]
+By \eqref{eq:discard}, a set of such starting points of squared mass at least $c>0$ has a neighbor as above with $F(y)\ge \frac{w F(x)}{4}$ and both endpoints good. On these steps $h$ is bounded below, so again $\Gamma\ge c\epsilon$.
+
+\subsection*{The logarithmic increment}
+To estimate \eqref{eq:inc}, recall $G=2F$ and orient every pair with unequal positive values toward the smaller one. Write $v=\log(\frac{F(x)}{F(y)})>0$. For $v>10l$ use $v^2 F(x)F(y)=v^2\exp(-v)F(x)^2\le C\exp(-5l)F(x)^2$. The total contribution of these pairs is at most $C\exp(-5l)$ by the bounded row sums. For $v\le10l$ the pairs with a bad endpoint contribute at most
+\[
+                    C l^2\langle F\one_{\{\mathrm{not\ good}\}}, DF\rangle
+                           \le C l^2\|U\|_2 .
+\]
+All remaining pairs belong to $A$ and satisfy $v\le C l(1-\exp(-v))=2Clh(x,y)$. Thus $\sigma^2\le C l^2\Gamma$, proving \eqref{eq:aim}. All constants in the lower bounds for $\Gamma$ are independent of $A_0$ once it is sufficiently large. Choose $A_0$ to ensure \eqref{eq:bad}.
+
+\subsection*{Conclusion}
+By \eqref{eq:crude} and monotonicity,
+\[
+    c_n\le b_T\le\frac2T S(\lceil T/2\rceil,T)
+                \le C T^{-3/2}l\epsilon^{-1/2} S(0,T).
+\]
+Since $b_i\le c_i$ for $i\le T$, the second estimate of \eqref{eq:crude} gives
+\[
+                S(0,T)\le\min\left\{\sum_{i=0}^n c_i,\
+                                   C l^2\epsilon^{-1}\right\}.
+\]
+Now use $T\asymp \frac{n}{l}$ and $l\asymp\log(\frac{2}{\epsilon})$ to obtain \eqref{eq:smooth}.
+\end{proof}

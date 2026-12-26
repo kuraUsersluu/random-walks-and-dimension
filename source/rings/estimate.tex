@@ -1,0 +1,69 @@
+\section{Optimal relative error from finitely many moments}\label{sec:estimate}
+
+Suppose the annuli are connected and a common bound $0<\rho<1$ on their angle cosines in \eqref{eq:angle} is known. For a finite chain use the compression of $C$ in Theorem~\ref{thm:series}, and set
+\[
+    m_j=\ip{z}{C^j z}\qquad(j\ge0).
+\]
+In particular $m_0=\sum_{j=1}^{N-1}d_j$. The block structure in \eqref{eq:C} allows one to compute $m_j$ by summing contributions from at most $j+1$ consecutive interfaces at a time. We determine the smallest uniform relative error for estimating $D_N$ from the first $m$ moments. By \eqref{eq:dual} and Proposition~\ref{prop:tail},
+\begin{equation}\label{eq:moments}
+    D_N=\ip{z}{(I-C)^{-1}z}
+       =\int_{-\rho}^{\rho}\frac{d\mu(x)}{1-x},
+    \qquad m_j=\int_{-\rho}^{\rho}x^j\,d\mu(x),
+\end{equation}
+where $\mu$ is the spectral measure of $C$ at $z$.
+
+Let $T_m$ be the polynomial determined by $T_m(\cos t)=\cos(mt)$. Fix $m\ge1$ and put
+\[
+  P_{m-1}(x)=\frac{1-T_m(x/\rho)/T_m(1/\rho)}{1-x},
+  \qquad
+  \varepsilon_m=\frac1{T_m(1/\rho)}.
+\]
+The numerator vanishes at one, so $P_{m-1}$ has degree at most $m-1$.
+
+\begin{theorem}\label{thm:moments}
+    The estimate $\widehat D=\ip{z}{P_{m-1}(C)z}$ uses only $m_0,\ldots,m_{m-1}$ and satisfies
+    \[
+        |\widehat D-D_N|\le \varepsilon_m D_N,\qquad
+        \varepsilon_m=\frac{2b^m}{1+b^{2m}},\qquad
+        b=\frac{\rho}{1+\sqrt{1-\rho^2}} .
+    \]
+    No function of these $m$ numbers has a smaller uniform relative error. This optimality holds even for finite simple graphs with unit conductances.
+\end{theorem}
+
+For $m=1$ the estimate is $m_0$ and the error is $\rho$, giving \eqref{eq:comparison}. For larger $m$, the error decreases geometrically at the rate $b$ in the theorem.
+
+\begin{proof}
+    Since $|T_m(\frac{x}{\rho})|\le1$ on $[-\rho,\rho]$, the estimate follows from \eqref{eq:moments}. The polynomial recurrence $T_{m+1}=2xT_m-T_{m-1}$ gives $T_m(\frac{b+b^{-1}}{2})=\frac{b^m+b^{-m}}{2}$ and $\frac{b+b^{-1}}{2}=\frac{1}{\rho}$.
+
+    We first show that every finite positive measure on finitely many points of $(-\rho,\rho)$ is realized in \eqref{eq:moments}. It suffices to realize one atom. Indeed we can concatenate chains with singleton terminals, identifying the last terminal of each chain with the first of the next. The interface space at each join is zero, so the matrices form a direct sum and the measures add.
+
+    Fix an atom at $x\ne0$. In Figure~\ref{fig:three} take a middle angle cosine $\alpha$ with $|x|<\alpha\le\rho$, in place of $\rho$, and take $s=\operatorname{sgn}(x)$. Identify a two-point charge $(u,-u)$ with $u$ when computing the rows in \eqref{eq:system}. This scales both rows and their right sides by the same factor relative to orthonormal coordinates, which cancels in $Q_j$ and $z_j$. The middle charge space has energy matrix
+    \[
+        K\begin{pmatrix}1&\alpha\\\alpha&1\end{pmatrix},
+        \qquad K=\frac{2\alpha}{1-\alpha^2},
+    \]
+    and the outer spaces each have scalar energy matrix $\frac{1}{\epsilon p_+p_-}$. Each row adds one outer coordinate to the adjacent middle coordinate. Using the inverse energy matrices to compute $B_iB_j^*$ gives
+    \[
+        (B_iB_j^*)_{i,j=1}^2
+        =\begin{pmatrix}
+          c+\epsilon p_+p_- & -c\alpha\\
+          -c\alpha & c+\epsilon p_+p_-
+        \end{pmatrix},
+        \qquad c=\frac{1}{K(1-\alpha^2)}.
+    \]
+    The two mismatches are $t$ and $st$ in the notation of Section~\ref{sec:proof}. Thus $z$ is proportional to $(1,s)$ and $C$ has off-diagonal entry $\frac{c\alpha}{c+\epsilon p_+p_-}$. Choosing $\epsilon$ so that this entry equals $|x|$ makes $Cz=xz$. For $x=0$ use the two stars with different splits from the same proof. Multiplying every conductance in a chain by the same positive number divides all energies of prescribed charges, and hence $\norm{z}^2$, by that number. It leaves $C$ unchanged. This realizes every desired mass.
+
+    Now choose $0<r<\rho$ and the distinct points
+    \[
+        x_i=r\cos(i\pi/m),\qquad
+        w_i=\prod_{\substack{0\le j\le m\\j\ne i}}(x_i-x_j)^{-1},
+        \qquad 0\le i\le m .
+    \]
+    By the coefficient of degree $m$ in the Lagrange interpolation formula, $\sum_i w_i x_i^j=0$ for $0\le j<m$. The sign of $w_i$ is $(-1)^i$. Put mass $|w_i|$ at the even indices for one measure and at the odd indices for the other. They have the same first $m$ moments. Write $D_+$ and $D_-$ for their losses in \eqref{eq:moments}. Integrating the polynomial $P_{m-1}$ formed with $r$ in place of $\rho$ gives the same answer for both measures. Since $T_m(\frac{x_i}{r})=(-1)^i$, this says
+    \[
+       (1-e)D_+=(1+e)D_-,\qquad e=1/T_m(1/r).
+    \]
+    Any common estimate has relative error at least $\frac{D_+-D_-}{D_++D_-}=e$ on one of the two chains. Let $r\uparrow\rho$.
+
+    To restrict to unit conductances, first approximate the nodes $x_i$ by distinct rational nodes in the same order, still in $(-\rho,\rho)$. Recompute $w_i$ by the product formula. The moments still agree exactly, and the lower bound given by the relative difference of the two losses converges to $e$. Rational nodes and masses admit rational conductances in the construction above. Indeed choose $t$ and $\alpha$ rational, solve for $\gamma$ and $\epsilon$, and use $\norm{z}^2=d_1+d_2$ for the rescaling. The two stars can also have rational splits and conductances. Multiply both networks by a common denominator. The common moment data scale by the same factor and the relative difference is unchanged. Finally replace each edge of integer conductance $k$ by $2k$ paths of length two with disjoint new interiors. Eliminating these interior vertices restores the same quadratic form on the old vertices, hence the same boundary energies, optimal splits, angle cosines and moments. The resulting networks are simple and unweighted.
+\end{proof}

@@ -1,0 +1,12 @@
+\section{The role of the spectral radius}
+
+For walks of finite range the estimate $\frac{p_{2n}^2}{p_{4n}}\lesssim n^{-\frac{3}{2}}$ of \paperref{barrier}{thm:main} gives another proof of \eqref{eq:middle}, with a rate. The argument used here separates three estimates that remain valid when the transition matrix is normalized by a spectral radius less than one.
+
+Theorem~\ref{thm:tilt} compares a weighted sum with the ordinary Green function. In the superpolynomial case the choice of $j$ controls the spectral error $\sigma$ even if the successive ratios of the returns vary irregularly. The change of weights in Lemma~\ref{lem:weights} allows the mass of $F^2$ to be small. Its size cancels from the final comparison. In particular no regularity of $-\log p_{2n}$ beyond the moment inequalities is needed.
+
+For a walk with $\rho<1$ the analogous comparison uses $Q=\frac{P^2}{\rho^2}$, of norm one and row sum $\rho^{-2}$. The selection of $j$, the estimates for the norms of the columns and the change of weights still hold when $\sum_i a_i<\infty$. The edge calculation is different. For instance, the positive semidefinite kernel $H$ in Lemma~\ref{lem:near} satisfies
+\[
+ \sum_yQ(z,y)\|h_z-h_y\|_2^2
+ =2((I-Q)H)(z,z)+2(\rho^{-2}-1)H(o,o).
+\]
+The second term stays bounded away from zero if a positive diagonal excess persists. Thus the argument that the excess varies by $o(\sqrt\epsilon)$ across a fixed edge uses the equality of the spectral radius and the row sum. At smaller spectral radius the normalized kernel admits nonconstant positive harmonic functions. The proof of \paperref{harmonic}{thm:tilt} studies the limiting excess through such functions, using Lemmas~\ref{lem:selection}, \ref{lem:columns} and~\ref{lem:weights} without the finite row support assumption.

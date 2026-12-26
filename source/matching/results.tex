@@ -1,0 +1,95 @@
+\section{Volume and mean exit time at a fixed vertex}
+
+Let $G$ be an infinite connected simple graph of bounded degree with a fixed vertex $o$. Write $r(x)$ for the graph distance from $o$ to $x$. We give each edge $\{x,y\}$ a positive conductance $c(x,y) = c(y,x)$. Set
+\[
+    m(x) = \sum_{y \sim x} c(x,y), \qquad P(x,y) = \frac{c(x,y)}{m(x)} \quad (y \sim x).
+\]
+The other entries of $P$ are zero. Let $(X_t)_{t \geq 0}$ be the discrete time walk with transition matrix $P$. Simple random walk corresponds to $c(x,y) = 1$ on every edge. For integers $R \geq 1$ define
+\[
+    S_n = \{x : r(x) = n\}, \quad B_R = \{x : r(x) < R\}, \quad \tau_R = \inf\{t \geq 0 : X_t \in S_R\},
+\]
+\[
+    V(R) = \sum_{x \in B_R} m(x), \qquad T(R) = \EE_o \tau_R.
+\]
+We set $T(0) = 0$. A walk is recurrent if it returns to $o$ at some positive time with probability one. All estimates below refer to the single center $o$ unless another center is specified.
+
+The relation with on-diagonal transition probabilities can be seen from the estimate
+\begin{equation}\label{eq:heat}
+    P^{2n}(o,o) \asymp \frac{1}{V(T^{-1}(n))}, \qquad T^{-1}(t) = \min\{R \geq 1 : T(R) \geq t\}.
+\end{equation}
+Under \eqref{eq:heat}, the bounds $V(R) \asymp R^d$ and $T(R) \asymp R^w$ give $P^{2n}(o,o) \asymp n^{-\frac{d}{w}}$. By reversibility,
+\[
+    P^{2n+1}(o,o) \leq \sqrt{P^{2n}(o,o)P^{2n+2}(o,o)}.
+\]
+Indeed, apply Cauchy--Schwarz to $P^n\one_{\{o\}}$ and $P^{n+1}\one_{\{o\}}$ in $\ell^2(m)$. Since the expected number of visits to $o$ is infinite exactly in the recurrent case, \eqref{eq:heat} gives recurrence exactly when $d \leq w$. The distinction between recurrence and transience changes if only the two power bounds are retained.
+
+Barlow \cite[Theorems 1 and 2]{Barlow} determined the possible volume and mean exit time exponents under estimates uniform over all centers. He also constructed examples satisfying the elliptic Harnack inequality. Murugan \cite[Theorem 5.9(a)]{Murugan} constructs graphs with prescribed volume and time scales with full sub-Gaussian heat kernel bounds when the two scales $V,\Psi$ are doubling homeomorphisms of $[1,\infty)$ satisfying $(\frac{R}{r})^2\lesssim\frac{\Psi(R)}{\Psi(r)}\lesssim \frac{RV(R)}{rV(r)}$ for $1<r\le R$. Here the estimates on $V$ and $T$ concern one center only. We obtain the same range of exponents and determine which pairs allow both types of walk.
+
+We write $A \lesssim B$ if $A \leq C B$ for a constant independent of the radius, layer and vertex under consideration. We write $A \asymp B$ if both inequalities hold. The constants in the constructions can depend on $d,w$. A graph is one-ended if deleting any finite set of vertices leaves exactly one infinite component.
+
+\begin{theorem}\label{thm:classification}
+    For simple random walk on $G$, suppose
+    \[
+        V(R) \asymp R^d, \qquad T(R) \asymp R^w.
+    \]
+    The possible pairs of real exponents are exactly
+    \begin{equation}\label{eq:range}
+        d \geq 1, \qquad 2 \leq w \leq d + 1.
+    \end{equation}
+    Every pair in \eqref{eq:range} is realized by a recurrent walk. If $d \leq 2$ or $w > d$, every such walk is recurrent. If $d > 2$ and $2 \leq w \leq d$, there are a recurrent example and a transient example for which, for every integer $n \geq 0$,
+    \[
+        |S_n^{(1)}| = |S_n^{(2)}| \asymp (n + 1)^{d-1},
+        \qquad
+        \sum_{x \in S_n^{(1)}} \deg(x) = \sum_{x \in S_n^{(2)}} \deg(x).
+    \]
+    All examples can be chosen planar and one-ended.
+\end{theorem}
+
+The lower edge of the region in Figure~\ref{fig:classification} gives the familiar threshold for quadratic mean exit time. Above this edge, the diagonal $w=d$ for $d>2$ already admits both types of walk.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[x=2.28cm,y=1.12cm,font=\small]
+        \fill[lake!14] (1,2) -- (5,6) -- (5,5) -- (2,2) -- cycle;
+        \fill[navy!13] (2,2) -- (5,5) -- (5,2) -- cycle;
+        \foreach \x in {1,2,3,4,5} {
+            \draw[gray!35] (\x,2) -- (\x,\x+1);
+            \draw (\x,1.82) -- (\x,1.92) node[below=3pt] {$\x$};
+        }
+        \foreach \y in {2,3,4,5,6} {
+            \draw[gray!30] (\y-1,\y) -- (5,\y);
+            \draw (0.84,\y) -- (0.89,\y) node[left=2pt] {$\y$};
+        }
+        \draw[->] (0.87,1.86) -- (5.34,1.86) node[right] {$d$};
+        \draw[->] (0.87,1.86) -- (0.87,6.32) node[above] {$w$};
+        \draw[lake,thick] (1,2) -- (5,6) node[above left=1pt] {$w=d+1$};
+        \draw[lake,thick] (1,2) -- (2,2);
+        \draw[navy,thick] (5,2) -- (2,2) -- (5,5);
+        \fill[lake] (2,2) circle (2.6pt);
+        \node[lake,rotate=26,font=\small\bfseries] at (3.2,3.72) {Recurrence forced};
+        \node[navy,font=\small\bfseries] at (4.0,2.68) {Both possible};
+        \node[navy,rotate=26] at (4.46,4.12) {$w=d$};
+    \end{tikzpicture}
+    \caption{The possible pairs in Theorem~\ref{thm:classification}, shown up to $d=5$. The point $(2,2)$ belongs to the recurrent region. The diagonal to its right belongs to the region allowing both types.}
+    \label{fig:classification}
+\end{figure}
+
+The two mean exit time functions in Theorem~\ref{thm:classification} have the same order. Next we allow the conductances to vary, with $m(x) = 1$ for every vertex. Thus $P$ is symmetric, $V(R) = |B_R|$ and there is no holding at any vertex. The positive entries of $P$ need not have a common positive lower bound.
+
+\begin{theorem}\label{thm:exact}
+Let $d>2$ and $2\le w\le d$. There exists a one-ended planar graph of bounded degree carrying two symmetric transition matrices, positive on every edge and zero elsewhere, one recurrent and one transient, with
+\[
+ V(R)\asymp R^d,\qquad \EE_o^{(1)}\tau_R=\EE_o^{(2)}\tau_R\asymp R^w
+ \qquad (R\ge1).
+\]
+If $w<d$, we may take maximum degree five and require
+\[
+ \EE_x^{(1)}\tau_R=\EE_x^{(2)}\tau_R=R^w-r(x)^w
+ \qquad (x\in B_R)
+\]
+at every radius.
+\end{theorem}
+
+For $w<d$ this last equality fixes the mean time from every point in every root ball. Section~\ref{sec:scope} treats the effect of the starting point on the diagonal and compares the common exit means with optimal times to spread the terminal law.
+
+We prove the restrictions on the exponents first. For simple walks we then construct graphs with quadratic mean exit time and add finite trees to adjust the time exponent. In the symmetric case we use the current produced by a unit source at every vertex. Sections~\ref{sec:strict} and~\ref{sec:critical} treat the two ranges of Theorem~\ref{thm:exact} separately.

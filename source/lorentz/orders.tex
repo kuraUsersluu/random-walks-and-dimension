@@ -1,0 +1,36 @@
+\section{The correction in the endpoint entropies}\label{sec:orders}
+
+For $r>0$, $r\ne1$, write $H_r(p)=(1-r)^{-1}\log\sum_xp(x)^r$ for a discrete law. Write $h_r$ for the corresponding differential entropy obtained by integrating the $r$th power of a density. We use $H_1=H$ and $h_1=h$. For $q>1$ put $q'=\frac{q}{q-1}$.
+
+\begin{corollary}\label{cor:orders}
+For $1<q<\infty$, $q\ne2$, and $s=q'n$,
+\begin{equation}\label{eq:orders}
+  \frac{q-1}{q-2}\big(H_q(p_n)-b_s\big)
+          \ge h_{q-1}(L_s)-\frac{q\log(q-1)}{q-2} .
+\end{equation}
+This bounds $H_q$ from above when $q<2$ and from below when $q>2$.
+\end{corollary}
+\begin{proof}
+The density of $L_s$ gives
+\begin{equation}\label{eq:transform}
+ \int_0^1 u^{q-2}\lambda(u)^{nq}\dd u
+               =e^{-(q-1)b_s-(q-2)h_{q-1}(L_s)} .
+\end{equation}
+Insert this into~\eqref{eq:weighted}, take logarithms and use $H_q(p_n)=-q'\log\|p_n\|_q$.
+\end{proof}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{thm:mid}]
+Take logarithms after raising the upper estimate in~\eqref{eq:weighted} to the $q$th power. The two sides agree at two. Differentiate from the right at two, multiply by two and add $b_{2n}$. This gives
+\[
+   \sum_x\pi_n(x)\log\pi_n(x)
+       \le 4+\int_0^1D_{2n}(u)\log\big(u^2D_{2n}(u)\big)\dd u .
+\]
+The derivatives pass under the sum and integral since $p_n^2|\log p_n|$ is bounded by a constant times $p_n$, $\lambda^{2n}|\log\lambda|$ is bounded, and $|\log u|$ is integrable. The convention at zero is by continuity. Equations~\eqref{eq:entropy} and~\eqref{eq:mean} give~\eqref{eq:mid}.
+\end{proof}
+
+The limit of~\eqref{eq:orders} explains this differentiation. The derivative of $\log\sum_x p_n(x)^q$ at two is $\sum_x\pi_n(x)\log p_n(x)$, so
+\[
+        H'_2(p_n)=\frac{H(\pi_n)-b_{2n}}2,\qquad
+        \left.\frac{\dd}{\dd q}b_{q'n}\right|_{q=2}=-nb'_{2n}.
+\]
+Thus the limit on the left of~\eqref{eq:orders} is half the excess of the bridge entropy over the uncorrected bound. The derivative of the limit of $\frac{H_q(p_n)}{n}$ for symmetric group walks is treated in \paperref{renyirate}{thm:derivative}. There the logarithmic correction disappears after division by time.

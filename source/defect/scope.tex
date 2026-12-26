@@ -1,0 +1,46 @@
+\section{Further observations and their effect on the minimum}\label{sec:scope}
+
+\subsection{Finite horizons beyond an arbitrary ball}
+
+Before the length comparisons in Theorem~\ref{thm:first}, each graph was covered by a completion with just one identification or one extra edge. Keeping all these possibilities gives a finite calculation even when the minimizing graph depends on the horizon.
+
+\begin{proposition}\label{prop:horizon}
+Fix $B$ and a feasible observation in Theorem~\ref{thm:first}. Write $p$ for the number of vertices with $b_v>0$. There is a list of at most
+\[
+ 2\left(\binom p2+p(L+1)\right)
+\]
+graphs which contains a minimizer of $\PP_o(T\le n)$ for each $n$. For all sufficiently large $n$ a minimizer can be chosen among the graphs attaining $\mu_L$ on the shorter list in Theorem~\ref{thm:first}.
+\end{proposition}
+
+\begin{proof}
+Retain the covering graphs just described. For each of the two lengths $L'\in\{L-1,L\}$ a connection between distinct attachment vertices is specified by the unordered pair of vertices. For a common attachment it is specified by the vertex and the length $m$ of the stem in \eqref{eq:stem}, with $0\le m\le L$ and cycle length $L'-2m\ge3$. Keep only feasible choices. The other branches are independent regular trees, so these data determine the graph up to isomorphism fixing $B$. This gives the stated bound. Every return in the covering graph projects to a return at the same time. Hence the minimum over this finite list is the minimum over all realizations, and the ball of radius $n$ in each candidate suffices to compute it.
+
+Each candidate with eventual probability strictly above $\mu_L$ has return probability by time $n$ greater than $\mu_L$ for all large $n$. There are only finitely many candidates, and all with eventual probability $\mu_L$ belong to the shorter list by Theorem~\ref{thm:first}. This proves the second assertion.
+\end{proof}
+
+\subsection{A prescribed ball can preclude a common minimizer}
+
+For a fixed starting ball $B$ the list in Theorem~\ref{thm:first} also suffices to minimize $F_G(z)$ at any single discount $0<z\le1$. For $z<1$ the lifted identity reads
+\[
+ \frac1{1-F_G(z)}=\frac1{1-zu(z)}
+       \sum_{n\ge0} b_n u(z)^n ,
+\]
+where $b_n$ counts the nonbacktracking closed walks of Section~\ref{sec:counts}. Coverings give the same comparison as before, and lengthening any of the external strings decreases its weight since $0<u(z)<1$. Thus all the reductions to the list remain valid. At $z=1$ this is Theorem~\ref{thm:first}.
+
+The minimizing entry can depend on $z$. Take $B$ in Example~\ref{ex:change} with $h=2$, so the external length is five. Write $G_{vw}$ for the model with attachments $v,w$. At $z=1$ the unique minimum occurs at $G_{46}$. There are two shortest paths of length two from $o$ to $4$ and only one to $6$. A shortest nonbacktracking closed walk that uses the added connection has length nine and avoids the root at intermediate times. It uses a shortest path to one attachment, a single external string of length five, and a shortest path back. The number of such walks is four for $G_{46}$ and two for $G_{66}$. In the latter graph the two choices are the directions around the cycle.
+
+To see the coefficient comparison directly, all lifted nonbacktracking counts below length nine agree between these graphs. At length nine the difference is two. Since $u(z)=\frac{z}{D}+O(z^2)$ and both Green series have constant coefficient one, the displayed identity yields
+\[
+ F_{G_{46}}(z)-F_{G_{66}}(z)=2(z/D)^9+O(z^{10}).
+\]
+Thus the eventual minimizer already loses at horizon nine. No graph can minimize all finite horizons for these data, since it would have to minimize the limit as well. The matrix formula still gives a finite calculation at each discount. Replace $a^{-1}$ in the walk weights by $u(z)$, and the Green normalization $\frac{a-1}{a}$ by $1-zu(z)$. Inside $B$, summing walks without immediate reversals requires only the previous oriented edge in addition to the current vertex. The geometric series of the resulting finite transition matrix, with weight $u(z)$ per step and no reversal, gives the internal weights. It converges since each oriented edge has at most $a$ successors and $a u(z)<1$ for $z<1$.
+
+\subsection{An upper bound on volume yields a strict gap}
+
+For either type of observation the list minimum $\mu_L$ strictly decreases on increasing $L$ by two, once the list is nonempty. Retain a minimizing entry at $L$ and lengthen its path or cycle by two. It is admissible at $L+2$ and all its positive external strings become longer. This also proves the optimal lower bound if only an upper bound on the first observed radius is given.
+
+Suppose, for example, that $|B_G(o,r)|\le C V(r)$ for all $r\ge1$ and $V$ grows subexponentially. Choose $k$ with $s a^{k-1}>C V(r_0+k)$. Some loss of sphere size must occur by layer $k$, so
+\[
+ q(G,o)\ge\mu_{2k}>q_* .
+\]
+The bound uses only a deadline for the first loss. Equality for this weaker observation requires a minimizing entry of the list, whose subsequent growth is exponential. Retaining the subexponential bound at later radii forces further losses. For any fixed number of additional layers one can include their counts by enumerating the compatible finite balls of the enlarged radius and taking the least of the return probabilities of their independent tree completions. The covering comparison proves optimality for that finite collection of observations.

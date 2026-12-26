@@ -1,0 +1,66 @@
+\section{Interpolation and coefficient bounds}\label{sec:height}
+
+Let $p\mid u(x^N)$ with $u\ne0$. Write
+\[
+                   u(W,Z)=\sum_{j=0}^J U_j(W) Z^{K-j},
+              \qquad U_0\ne0.
+\]
+For $W=e^{i\theta}$ the polynomial $F(t)=\sum_{j=0}^J U_j(W)t^j$ vanishes at the $L$ points $t_a(\theta)$, because
+\[
+             F(t_a)=t_a^K u\big(w_a(\theta)^N,z(w_a(\theta))^N\big)=0 .
+\]
+The small size of these points gives a coefficient bound through the following identity, which uses no inverse differences of the $t_a$.
+
+\begin{lemma}\label{lem:interp}
+If $\sum_{j=0}^J c_j t^j$ vanishes at distinct nonzero points $t_1,\ldots,t_L$, then
+\[
+          c_0=(-1)^L\sum_{j=L}^J c_j
+          \sum_{\substack{n_1+\cdots+n_L=j\\ n_a\ge1}}
+                         t_1^{n_1}\cdots t_L^{n_L}.
+\]
+\end{lemma}
+\begin{proof}
+Factor the polynomial as $\prod_a(1-\frac{t}{t_a})Q(t)$, so $Q(0)=c_0$. At infinity the reciprocal of the product expands as
+\[
+                (-1)^L\prod_{a=1}^L\sum_{n\ge1}(t_a/t)^n .
+\]
+Multiply by the original polynomial and take the constant term.
+\end{proof}
+
+We apply this identity to $F$ on the dense open set of distinct roots. Both sides extend continuously to the whole angular box, so
+\begin{equation}\label{eq:identity}
+ U_0(e^{i\theta})=(-1)^L\sum_{j=L}^J U_j(e^{i\theta})
+       \sum_{\substack{\sum_a n_a=j\\ n_a\ge1}}
+                    \prod_a t_a(\theta)^{n_a}.
+\end{equation}
+We estimate one Fourier coefficient of this identity. Choose a fixed smooth function $\chi$ compactly supported in $(-2\pi,2\pi)^{s-1}$ whose translates by $2\pi\Z^{s-1}$ sum to one. For instance normalize a nonnegative bump positive on $[-\pi,\pi]^{s-1}$ by the sum of its translates. In dimension zero set $\chi=1$.
+
+For any one tuple in~\eqref{eq:identity} put
+\[
+               b(\theta)=\chi(\theta)\prod_a t_a(\theta)^{n_a},
+     \qquad
+     \widehat b(h)=\int_{\R^{s-1}} b(\theta)e^{-i h\cdot\theta}
+                              \frac{\dd\theta}{(2\pi)^{s-1}} .
+\]
+We claim, uniformly in the tuple and the spacing, that
+\begin{equation}\label{eq:fourier}
+          \sum_{h\in\Z^{s-1}}|\widehat b(h)|
+                    \le C(1+j)^{s+1}(1+\epsilon)^{-Nj}.
+\end{equation}
+Indeed, on the small patch choose a smooth logarithm of $z(w)$. The exponent of the product is
+\[
+                  -N\sum_a n_a\log z(w_a(\theta)).
+\]
+Its real part is at most $-Nj\log(1+\epsilon)$. Its derivatives of each order $l$, $1\le l\le s+1$, are bounded by $C_l j N^{1-l}$ by the angular parametrization. Thus the derivatives of $b$ through order $s+1$ are bounded by the right side of~\eqref{eq:fourier} up to a constant. Integration by parts $s+1$ times in a coordinate of largest frequency gains a summable factor $O((1+|h|)^{-s-1})$, proving the claim.
+
+Multiply~\eqref{eq:identity} by $\chi(\theta)e^{-i h\cdot\theta}$ and integrate with the normalization above. On the left we obtain the coefficient of $W^h$ in $U_0$. For each tuple on the right, expanding $U_j$ gives the bound
+\[
+    \left|\sum_{a\in\Z^{s-1}}(U_j)_a\widehat b(h-a)\right|
+               \le H(u)\sum_{a\in\Z^{s-1}}|\widehat b(a)|.
+\]
+The number of tuples is $\binom{j-1}{L-1}\le2^j$. Taking a nonzero coefficient of $U_0$ therefore gives
+\[
+  1\le C H(u)\sum_{j\ge L}2^j(1+j)^{s+1}(1+\epsilon)^{-Nj}
+       \le H(u)\exp(-cNL)
+\]
+for some $c>0$ and all large $N$. Since $L\asymp N^{s-1}$, this completes the proof of Theorem~\ref{thm:height}.

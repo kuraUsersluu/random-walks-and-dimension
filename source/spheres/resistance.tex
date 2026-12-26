@@ -1,0 +1,42 @@
+\section{The resistance as a sum over scales}\label{sec:res}
+
+Keep resistance one on $F$ and assign the same resistance $r\ge1$ to every other edge of $G_\epsilon$, including the additional edges between leaves. Denote the effective resistance from $o$ to infinity by $\mathcal R_\epsilon(r)$. Define
+\[
+                   T_\epsilon=\sum_{j\ge0}
+                         \frac{E_j\rho_j}{V(L^j)}.
+\]
+\begin{proposition}\label{prop:resbounds}
+There are positive $c,C$ independent of the signs, $h,N,r$ such that
+\begin{equation}\label{eq:resest}
+ \frac{cr}{N}T_\epsilon
+       \ \le\ \mathcal R_\epsilon(r)
+       \ \le\ R_*+\frac{Cr}{N}T_\epsilon .
+\end{equation}
+The constants may depend on $D,B$ and on the fixed scale and network parameters.
+\end{proposition}
+\begin{proof}
+For the lower bound use functions with disjoint sets of edges carrying nonzero differences. In $H_j$ the first $H_{j-1}$ and the remaining network are in series, meeting only at $y_{j-1}$. Give the first part value one and interpolate harmonically from $y_{j-1}$ to $y_j$ with values one and zero in the remainder. Use zero outside $H_j$. This has energy $\frac{1}{\rho_j-\rho_{j-1}}$ in $H$.
+
+Copy this function onto the $P_j$ labels with digits above $j$ zero. Set it to zero on all other labels and to one on the prefix. On each horizontal edge graph assign the value at its lower end to all interior vertices in that label. Where digit $i\le j$ changes, the corresponding copies have identical values. Where $i>j$ changes, the lower height is at least $L^j$, where all values vanish. Hence only the edges attaching to the upper endpoints can have a nonzero difference. The resulting finitely supported function has energy
+\[
+              \frac{P_j}{r(\rho_j-\rho_{j-1})}
+\]
+with conductances reciprocal to the resistances. Its nonzero differences occur over heights in $[L^{j-1},L^j)$. Add a zeroth test equal to the indicator of the prefix, with energy $\frac{N}{r}$ on the first entry edges above height zero. The sets of edges used are pairwise disjoint.
+
+For any unit flow from $o$, summation by parts against each test gives one. Cauchy--Schwarz therefore forces flow energy at least the reciprocal of the displayed energy on each corresponding set of edges. Summing and using $\rho_j-\rho_{j-1}\ge\frac{\rho_j}{2}$ and \eqref{eq:prod} proves the lower bound, including when the sum diverges.
+
+For the upper bound suppose $T_\epsilon<\infty$. First work in $Z$ with one fixed first digit and start at $u$ with all other digits zero. Send a unit flow within this label through $H_1$ to $y_1$. For $j\ge2$ split the current at $y_{j-1}$ uniformly among the choices of digit $j$, allowed since $L^{j-1}\in S_j$. In each active label use the two-terminal minimizing current in the part of $H_j$ after its first block, scaled to the current of this label. The energy of this stage in horizontal edges is
+\[
+                 \frac{\rho_j-\rho_{j-1}}{P_j/N}.
+\]
+The splitting uses edges from digit zero to the other digits and costs at most $\frac{1}{\frac{P_{j-1}}{N}}$ after summation over incoming labels. These costs are summable geometrically. Including the first stage, the total is at most $C T_\epsilon$. The use of minimizing flows within a stage needs conservation at the two ends and at its interior vertices, without any assumption of monotonicity of their heights along flow paths.
+
+In $G_\epsilon$ realize all horizontal steps by the four-edge routes described above. For each digit change $i\ge2$ use a bounded path through a chosen upward edge graph at that point. The group sizes for these changes, the lengths and the numbers of paths sharing any such edge are bounded independently of $N$. At places where the first digit can change, the flow simply uses the disjoint four-edge routes. Cauchy--Schwarz on the paths gives a cost at most $Cr T_\epsilon$ for a fixed first digit. Flows with different first digits have disjoint edge sets throughout this construction.
+
+Use the minimizing unit flow of the tree completion on the prefix. If the currents in the $s$ missing slots of $B$ are $i_1,\ldots,i_s$, then the $a^h$ leaves from slot $b$ each receive $i_b a^{-h}$. The sum of squared leaf currents is
+\[
+                         a^{-h}\sum_{b=1}^s i_b^2
+                     =\frac{s}{N}\sum_{b=1}^s i_b^2 .
+\]
+Continue each using the corresponding fixed-first-digit flow, scaled by that current. No current is needed on the extra edges at height zero. The prefix costs at most $R_*$. The remaining energy is bounded by the second term in \eqref{eq:resest}. The constant $C$ is independent of $N$ because the flows never use a switch of the first digit. This permits us to choose the depth $h$ after obtaining the resistance bounds.
+\end{proof}

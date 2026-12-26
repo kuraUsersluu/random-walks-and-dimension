@@ -1,0 +1,63 @@
+\section{A walk on the affine group}\label{sec:fields}
+
+We now prove Theorem~\ref{thm:sharp}. We use the affine construction of \papercite{fields}, with a choice of multipliers that makes the logarithm of the number of possible multipliers negligible on the relevant confinement event. For the entropy lower bound we will use a varying threshold for the ranks.
+
+Fix $0<c<1$ and $0\le\gamma\le\frac{1}{2}$. Put
+\[
+                D_j=2^j,\qquad K_j=\mathbb F_{2^{D_j}},
+                \qquad K_\infty=\bigcup_{j\ge0} K_j ,
+\]
+using the nested finite fields inside an algebraic closure. On the group of maps $x\mapsto ax+b$ over $K_\infty$, write $(b,a)$ for such a map, with $a\ne0$. Thus
+\[
+                     (b,a)(b',a')=(b+ab',aa').
+\]
+This countable group is locally finite since every finite set of maps is defined over one $K_j$. It is metabelian since the translations and the quotient by the translations are abelian.
+
+Choose a sufficiently large power of two $j_0$. The steps use independent levels $L$ with
+\begin{equation}\label{eq:tail}
+  s_j=\PP(L>j)=
+   \frac{c(\log j)^{2\gamma}}{D_j}
+       \left(1+\frac{20\log\log j}{\log j}\right)\quad (j\ge j_0),
+                       \qquad s_{j_0-1}=1 .
+\end{equation}
+For large $j_0$ these tails are decreasing and $\frac{s_{j-1}}{s_j}\le4$ for $j>j_0$. At level $j_0$ choose a uniform affine map over $K_{j_0}$. At a higher level $j$ choose a uniform affine map over $K_j$ with probability $2^{-D_j}$. Otherwise use multiplication by a uniform entry from a fixed list of $j^4$ nonzero elements of $K_j$, replacing the entry by its inverse with probability one half. The lists will be fixed in Section~\ref{sec:rank}.
+
+Precede and follow the chosen affine map by independent translations by fair bits in $\mathbb F_2$. The step law is symmetric because the middle law is symmetric and the two translations are identically distributed involutions. It has full support because every affine map occurs in the uniform choice at some level. It also satisfies $\EE B^2<\infty$ for the information $B$ in Theorem~\ref{thm:rate}. Indeed $B$ is at most the negative logarithm of the probability of all the choices specifying the realized step. The choice of level costs $O(j)$ at level $j>j_0$ by~\eqref{eq:tail}. The remaining cost is $O(\log j)$ for a list choice and $O(D_j)$ for a uniform affine choice. Their second moments are summable with the corresponding probabilities.
+
+\subsection*{The largest atom}
+
+For $j\to\infty$ set
+\[
+                           n_j=\frac{D_j\log 2}{s_j}.
+\]
+For $\frac{n_j}{5}\le n\le 5n_j$ we claim
+\begin{equation}\label{eq:cost}
+             a_n\le (1+o(1))\big(D_j\log2+n s_j\big)
+\end{equation}
+uniformly in that interval. Require that no level above $j$ occur and that every step above $k=\lfloor \frac{j}{2}\rfloor$ use a list. The one-step probability discarded is between $s_j$ and $s_j+2^{-D_k}$, giving probability $\exp(-(1+o(1))n s_j)$ for the event.
+
+On the event, the translation coordinate has at most $2^{D_j}$ choices. The multiplier is the product of an element of $K_k^\times$ and powers of list entries from levels $k+1,\ldots,j$. Since they commute, the number of products has logarithm at most
+\[
+               D_k\log 2+\sum_{l=k+1}^j l^4\log(2n+1)
+                                  =o(D_j).
+\]
+At least one atom has mass at least the probability of the event divided by this total number of endpoints. This proves~\eqref{eq:cost}.
+
+We have $\frac{n_{j+1}}{n_j}\to4$ and $\log\log n_j\sim\log j$. For $\frac{n}{n_j}=t\in[1,2]$,~\eqref{eq:cost} gives
+\[
+        \frac{a_n}{\sqrt n(\log\log n)^\gamma}
+                      \le (1+o(1))\sqrt{c\log2}\,\frac{1+t}{\sqrt t}.
+\]
+Thus for any $K'>2\sqrt{c\log2}$ the inequality in~\eqref{eq:many} holds throughout $[n_j,(1+\epsilon)n_j]$ for some fixed $\epsilon>0$ and all large $j$. There are at least $c'\log N$ disjoint such intervals in $[N^{\frac{3}{4}},N^{\frac{7}{8}}]$. This proves~\eqref{eq:many} and by Theorem~\ref{thm:rate} gives the upper bound in~\eqref{eq:exact}.
+
+\subsection*{The independent translations}
+
+Write $(b_i,u_i)$ for the affine map before the two additional translations at time $i$, and set $z_0=1$, $z_i=u_1\cdots u_i$. Given all these maps, the final translation coordinate is
+\[
+                \sum_{i=1}^n z_{i-1} b_i+\sum_{i=0}^n z_i\epsilon_i ,
+\]
+where the $\epsilon_i$ are independent fair bits. At an interior time the bit is the sum of two adjacent bits taken from disjoint pairs. The second sum is uniform on the binary span of $z_0,\ldots,z_n$ because a linear map has fibers of constant size on its image. Therefore
+\begin{equation}\label{eq:rank}
+              H(X_n)\ge (\log2)\,\EE\dim_{\mathbb F_2}
+                               \operatorname{span}\{z_0,\ldots,z_n\}.
+\end{equation}

@@ -1,0 +1,119 @@
+\section{Realization with unit vertex masses}\label{sec:realization}
+
+Fix a group at level $i$, suppress the group index, and take
+$K_{i-1},K_i$ in $\{\frac{1}{2},\frac{3}{2},\frac{5}{2},\ldots\}$. Thus
+$(2i+1)K_i-(2i-1)K_{i-1}$ is an integer. As above put
+$A=K_{i-1}+K_i$, $h=\frac{K_{i-1}}{K_i}$.
+
+\begin{proposition}\label{prop:block}
+Suppose $K_i=K_{i-1}$ or
+\begin{equation}\label{eq:jump}
+ K_i\ge2 K_{i-1},\qquad K_i\ge 10^{11} i .
+\end{equation}
+There is a real symmetric positive definite $T$ with eigenvalues at most two, nonpositive off-diagonal entries and positive row sums such that $\one^TT\one=A$ and \eqref{eq:transform} equals \eqref{eq:need}.
+\end{proposition}
+
+If $K_i=K_{i-1}$, take $T=I$ on $2K_i$ vertices. For the rest of the proof assume \eqref{eq:jump}. We first express the required transform as a mixture of exponential transforms. We then change coordinates so that each squared coordinate of the mass vector is a positive integer. A final isometry replaces each such integer by unit vertex masses.
+
+\subsection{Poles of the required transform}
+
+Write $x=1+s$ and $\mathcal T_j(\cos\theta)=\cos(j\theta)$ for the Chebyshev polynomial. The recurrence in \eqref{eq:target} gives $f_{i-1}=\frac{\mathcal T_{i-1}(x)}{\mathcal T_i(x)}$. Therefore
+\begin{equation}\label{eq:cheb}
+ g(s)=\frac{(1+h)\mathcal T_i(x)}{\mathcal T_{i+1}(x)+h \mathcal T_{i-1}(x)}
+       =\sum_{j=1}^{i+1}\frac{b_j}{s+\lambda_j}.
+\end{equation}
+There is one pole $s=-\lambda_j$ with $\lambda_j=1-\cos\theta_j$ in each successive angular interval of $(0,\pi)$ cut out by the $i$ zeros of $\cos(i\theta)$. Indeed, after dividing the denominator by $\mathcal T_i$, its zeros satisfy
+\begin{equation}\label{eq:tan}
+ \tan(i\theta)=\frac{1+h}{1-h}\cot\theta .
+\end{equation}
+The two sides are strictly increasing and strictly decreasing respectively between consecutive poles, and their difference changes sign also on each end interval. Consequently $0<\lambda_1<\cdots<\lambda_{i+1}<2$. Differentiating the denominator $2x-(1-h)(\cos\theta+\sin\theta\tan(i\theta))$ with respect to $x$ gives
+\begin{equation}\label{eq:b}
+ b_j=\frac{1+h}{1+h+(1-h)\bigl(\cot\theta_j\tan(i\theta_j)+i\sec^2(i\theta_j)\bigr)}>0 .
+\end{equation}
+There is no polynomial part, by the degrees in \eqref{eq:cheb}.
+
+Define
+\begin{equation}\label{eq:m}
+ m_j=\frac{A b_j}{\lambda_j^2},\qquad
+ \sum_j m_j=A(-g'(0))\in\N,\qquad
+ \sum_j m_j\lambda_j=A g(0)=A.
+\end{equation}
+With a free choice of vertex masses we could use one point of mass $m_j$ with exit rate $\lambda_j$ for each $j$. The following estimates allow us to realize the same law with unit masses. Since $h\le\frac{1}{2}$, the denominator of \eqref{eq:b} is at most $\frac{15 i}{\sin^2\theta_j}$ by \eqref{eq:tan}. Hence
+\begin{equation}\label{eq:mlo}
+ m_j\ge\frac{K_i}{15 i}\frac{2-\lambda_j}{\lambda_j}
+ \ge \frac{K_i}{45 i}\qquad(\lambda_j\le3/2).
+\end{equation}
+Two more bounds will be useful. The first angle is at least $\frac{\pi}{2(i+1)}$, by comparing \eqref{eq:tan} with $h=0$. Thus
+\begin{equation}\label{eq:ratios}
+ \lambda_1\ge\frac1{2(i+1)^2},\qquad
+ \lambda_{j+1}\le36\lambda_j .
+\end{equation}
+For the second bound, $\frac{\theta_2}{\theta_1}\le\frac{3(i+1)}{i}\le6$, and for $j\ge2$ the interval endpoints give $\frac{\theta_{j+1}}{\theta_j}\le5$. Use $\lambda=2\sin^2(\frac{\theta}{2})$ and concavity of sine.
+
+\subsection{Changing the masses by rotations}
+
+For the moment write $T$ for the matrix on the $i+1$ coordinates of the mixture.
+
+Start with $T=\diag(\lambda_1,\ldots,\lambda_{i+1})$, $z=(\sqrt{m_j})_j$ and $v=Tz$. We rotate $T,z,v$ simultaneously, replacing them by $UTU^T,Uz,Uv$ for successive orthogonal matrices $U$. This preserves all scalar resolvent expressions in these variables. We want every $z_j^2$ to be a positive integer, with $z,v$ positive and $T$ having nonpositive off-diagonal entries. The only entry at risk in each step is the entry of $v$ at the coordinate that gives up mass. We first bound its decrease. Then we locate a coordinate that can supply the rounding errors for the rest of the spectrum.
+
+At each step combine a current coordinate with a fresh coordinate of larger index. Write their present $z$ entries as $a,b>0$, and the corresponding $v$ entries as $qa,\lambda b$, where $\lambda$ is the fresh eigenvalue. Rotate by
+\[
+ \begin{pmatrix}\cos t&-\sin t\\ \sin t&\cos t\end{pmatrix},
+ \qquad 0\le t<\arctan(a/b).
+\]
+Any transfer of squared mass $\Delta\in[0,a^2)$ from the first coordinate to the second is possible. Write $c=\sqrt{a^2-\Delta}$ and $d=\sqrt{b^2+\Delta}$. Then
+\begin{align}
+ c&=a\cos t-b\sin t,\qquad d=a\sin t+b\cos t,\nonumber\\
+ v_{\rm first}^{\rm new}&=qc-(\lambda-q)b\sin t,\qquad
+ v_{\rm second}^{\rm new}=qa\sin t+\lambda b\cos t .\label{eq:v}\\
+ b\sin t&\le a-c=\frac{\Delta}{a+c} .\label{eq:loss}
+\end{align}
+As long as the first new entry of $v$ stays positive, the new ratios $\frac{v_j}{z_j}$ are at most $2$. The second is a convex combination of $q$ and $\lambda$. Here $q\le\lambda$ holds inductively because the fresh eigenvalues increase. The new off-diagonal entry of $T$ for this pair is $(T_{\rm first,first}-\lambda)\sin t\cos t\le0$, as the first diagonal entry is a convex combination of earlier eigenvalues. All previous off-diagonal entries incident to the first coordinate are multiplied by $\cos t$ or copied with factor $\sin t$. This proves preservation of the signs.
+
+\subsubsection*{Rounding the upper part of the spectrum}
+Suppose the current coordinate has squared mass $a^2$ and ratio $q$ with $qa^2>8i$. In turn, raise the squared mass of each remaining fresh coordinate to the next integer, keeping the current coordinate as donor. Each transfer is at most one. The donor's squared mass remains at least $a^2-i>\frac{a^2}{2}$ since $q\le2$. By \eqref{eq:v} and \eqref{eq:loss} its ratio decreases by at most $\frac{2\Delta}{c^2}$ per step. The total decrease is at most $\frac{4i}{a^2}<\frac{q}{2}$, so all entries stay positive. At the end the donor has integer squared mass by \eqref{eq:m}. If $i<100$ we may start with coordinate one as donor, since \eqref{eq:mlo}, \eqref{eq:ratios} and \eqref{eq:jump} give $\lambda_1 m_1>8i$.
+
+\subsubsection*{Gathering enough mass when $i\ge100$}
+Let $\alpha,\ldots,\beta$ be the consecutive indices with $1\le\lambda_j\le\frac{5}{4}$. Their angular interval has length $\arcsin(\frac{1}{4})>\frac{1}{4}$. Each full interval between poles of $\tan(i\theta)$ has length $\frac{\pi}{i}$ and contains a solution, so there are at least $\frac{i}{4\pi}-2\ge \frac{i}{20}$ such indices.
+
+For $j=1,\ldots,\alpha-1$ use the current index $j$ and the fresh index $j+1$, leaving behind $\lfloor a^2\rfloor$ at $j$. The incoming ratio satisfies $q\ge0.9\lambda_j$ by induction. Indeed $a,b>1000$ by \eqref{eq:mlo} and the earlier transfers into the current coordinate. Since $\Delta<1$, $d^2=b^2+\Delta$ and $b\sin t\le \frac{1}{a}$, we have
+\[
+ v_{\rm first}^{\rm new}\ge \lambda_j(0.9c-36/a)>0,\qquad
+ \frac{v_{\rm second}^{\rm new}}d\ge
+ \lambda_{j+1}\frac{b\cos t}{\sqrt{b^2+1}}\ge0.9\lambda_{j+1}.
+\]
+This establishes both positivity and the induction.
+
+For $j=\alpha,\ldots,\beta-1$ again rotate $j$ into $j+1$, now leaving $c^2=\lfloor \frac{m_j}{2}\rfloor$ at $j$, with $m_j$ denoting the original mass. In this interval $m_{j+1}\le m_j$. To see this, write the denominator in \eqref{eq:b} as
+\[
+ 1+h+(1-h)i+
+ \left(1+h+\frac{i(1+h)^2}{1-h}\right)\cot^2\theta .
+\]
+It increases on the angular interval in question, while $\lambda_j$ also increases, as claimed. Throughout this part the current ratio is at least $0.9$, since each new ratio at the receiving coordinate is a convex combination of the old one and $\lambda_{j+1}\ge1$. Thus
+\[
+ v_{\rm first}^{\rm new}\ge0.9c-0.35 b
+ \ge (0.9\cdot0.7-0.35)\sqrt{m_j}>0 .
+\]
+At index $\beta$ the resulting squared mass is at least
+\[
+ \frac12\sum_{j=\alpha}^{\beta}m_j
+ \ge \frac{i}{40}\frac{K_i}{45i}
+ =\frac{K_i}{1800}.
+\]
+With ratio at least $0.9$ this suffices to round the rest of the spectrum as above.
+
+\subsection{Splitting into unit masses}
+
+Write $n_j=z_j^2$ for the resulting integers, and define an isometry $J$ into $\R^{\sum_j n_j}$ by copying the $j$th coordinate $n_j$ times with factor $\frac{1}{\sqrt{n_j}}$. Thus $Jz=\one$. Set
+\[
+ \widehat T=JTJ^T+2(I-JJ^T).
+\]
+Within a group of copies the off-diagonal entries are $\frac{T_{jj}-2}{n_j}\le0$. Between groups they are $\frac{T_{jk}}{\sqrt{n_j n_k}}\le0$. Also $\widehat T\one=Jv>0$ and $\one^T\widehat T\one=z^TTz=A$. By isometry and invariance under the rotations,
+\[
+ \frac1A (\widehat T\one)^T(sI+\widehat T)^{-1}(\widehat T\one)
+ =\frac1A v^T(sI+T)^{-1}v
+ =\frac1A\sum_j\frac{m_j\lambda_j^2}{s+\lambda_j}
+ =g(s).
+\]
+Using $2$ on the orthogonal complement gives eigenvalues in $(0,2]$. Taking $\widehat T$ as the block in \eqref{eq:transform} proves Proposition~\ref{prop:block}.
+

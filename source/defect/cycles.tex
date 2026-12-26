@@ -1,0 +1,43 @@
+\section{The first cycle and the first loss of vertices}\label{sec:cycles}
+
+Let $G$ be an infinite connected simple $D$-regular graph, $D\ge3$, and put $a=D-1$. For simple random walk with transition matrix $P$ started at $o$, write
+\[
+ q(G,o)=\PP_o(X_n=o\text{ for some }n\ge1),\qquad
+ \mathcal G_G(x,y)=\sum_{n\ge0}P^n(x,y).
+\]
+By the strong Markov property $\mathcal G_G(o,o)=\frac{1}{(1-q(G,o))}$, including infinity. Distances count edges and balls are closed and induced. The $D$-regular tree has return probability $\frac{1}{a}$. Its sphere at distance $k\ge1$ contains $Da^{k-1}$ vertices.
+
+A same-level edge in a ball of radius $h$ can create a cycle while leaving the sphere at $h$ full. A common child at distance $h$ already reduces that sphere. These two ways of detecting a departure from the tree give different sharp bounds.
+
+\begin{theorem}\label{thm:firstcycle}
+If $h\ge1$ is the smallest radius for which the closed ball contains a cycle, then
+\begin{equation}\label{eq:odd}
+ q(G,o)\ \ge\ \frac1a+\frac{2(a-1)}{a(a^{2h+1}+1)} .
+\end{equation}
+If $k$ is instead the smallest radius for which the sphere has fewer than $Da^{k-1}$ vertices, then $k\ge2$ and
+\begin{equation}\label{eq:even}
+ q(G,o)\ \ge\ \frac1a+\frac{2(a-1)}{a(a^{2k}+1)} .
+\end{equation}
+For each observation the unique extremizer up to rooted isomorphism is a cycle through $o$ of length $2h+1$ or $2k$, respectively, with $D-2$ independent regular branches at each cycle vertex. All values strictly between the indicated bound and one occur in every transient quasi-isometry class.
+\end{theorem}
+
+The two excesses above $\frac{1}{a}$ differ by a factor tending to $a$ at equal radii. For instance, when $D=3$ a first cycle in the radius-one ball forces return probability at least $\frac{11}{18}$, while a first shortage at radius two forces only $\frac{19}{34}$.
+
+Theorem~\ref{thm:time} below shows that the same graph minimizes the probability of returning by time $n$ for every $n$. We first establish the eventual minimum, including the case of an arbitrary fixed initial ball. This gives the reduction to a single cycle needed to compare finite horizons.
+
+\subsection{Counting lifted walks}\label{sec:counts}
+
+Project the $D$-regular tree onto $G$ by matching its incident edges locally and mapping the initial vertex to $o$. Every lifted step projects to the prescribed walk, and from any specified lift each step has a unique lift in the other direction. If $b_n$ counts closed walks of length $n$ at the root with no consecutive mutual reversals, with $b_0=1$, lifting gives
+\begin{equation}\label{eq:countformula}
+ \frac1{1-q(G,o)}
+ =\frac{a}{a-1}\sum_{n\ge0}b_n a^{-n}.
+\end{equation}
+Indeed geodesics from the tree root to the fiber correspond exactly to these walks. A lift may have its first and last projected edges opposite. On the regular tree the probability of hitting a prescribed vertex at distance $n$ equals $a^{-n}$, since the probability of hitting distance zero before reaching distance $M>n$ from the prescribed vertex is $\frac{a^{-n}-a^{-M}}{1-a^{-M}}$. This follows from the recursion $D h(j)=h(j-1)+a h(j+1)$ with $h(0)=1,h(M)=0$. Multiplying by the tree Green value proves the formula, also in the divergent case. See \cite[Corollary~2.6]{Bar} for the related generating functions. For the covering argument compare \cite[Definition~9 and the proof of Corollary~20]{AGV}.
+
+For \eqref{eq:odd}, consider the first ball containing a cycle. Two geodesics witnessing the first cycle give a common stem of length $m$ from $o$ and a simple cycle of length $l$ at its tip, with $2m+l\le2h+1$. Indeed the geodesics either meet the same vertex at level $h$ via different parents or end at opposite ends of a same-level edge there. Traversing the stem, going around the cycle $j\ge1$ times in either direction, and returning along the stem gives two walks counted in \eqref{eq:countformula}. Their length is $2m+jl\le j(2h+1)$. Thus
+\[
+ \mathcal G_G(o,o)\ \ge\ \frac a{a-1}
+ \left(1+2\sum_{j\ge1}a^{-j(2h+1)}\right)
+ =\frac a{a-1}\frac{a^{2h+1}+1}{a^{2h+1}-1}.
+\]
+Equality of lengths for $j=1,2$ forces $m=0$ and $l=2h+1$. The remaining claims, including rigidity, follow from the general argument below.

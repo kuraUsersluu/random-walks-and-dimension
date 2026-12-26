@@ -1,0 +1,57 @@
+\section{The action and positive speed}\label{sec:action}
+
+Write $B=C_2\wr\Z$ for the lamplighter group, where $C_2=\mathbb F_2$ under addition. A base element is a pair $(f,z)$ with $f$ a finitely supported binary function on $\Z$ and $z\in\Z$. Its product with $(f',z')$ is $(f+f'(\,\cdot-z),z+z')$. Put
+\[
+        S=\Z\times\mathbb F_2^{(E)},\qquad o=(0,0),\qquad
+        \xi(x,f)=(f(x-l))_{l\in E}.
+\]
+The second coordinate of $S$ consists of strings with finite support. The elementary identity for translating $f'$ gives the left action
+\[
+           (f,z)(u,\eta)=(u+z,\eta+\xi(u+z,f)).
+\]
+It is transitive since any finitely supported string at $x$ can be set using the distinct positions $x-l$. On
+\[
+                         G_E=C_2^{(S)}\rtimes B
+\]
+write a group element as $(\lambda,y)$, $y=(f,z)$. The lamp field in the product with $(\lambda',y')$ is $\lambda+\lambda'(y^{-1}\,\cdot\,)$.
+
+The four generators are the two shifts on the line, the change of $f(0)$ and the switch at $o$ in the outer lamp group. When applied on the right, the third generator toggles $f(z)$ and the fourth toggles $\lambda(z,\xi(z,f))$. They generate $G_E$ by transitivity. The group has derived length at most three since the base is metabelian and the kernel is abelian. It has exponential growth by the quotient onto $B$.
+
+\subsection{Transient action}
+
+Suppose that $\sum_{r\ge1}\frac{1}{M(r)}<\infty$. Each symmetric finitely supported generating law on $B$ gives a transient chain on $S$ by left multiplication on points. For the two shifts and the base toggle, the graph consists of lines with a connection at each $l\in E$ which changes bit $l$. Send unit mass from $o$ along the positive half of the line, splitting the mass of each branch in half at each such connection, one half crossing the connection. Between $r$ and $r+1$ there are $M(r)$ branches carrying equal masses. Hence the sum of squared flows on the horizontal edges is $\sum_{r\ge0}\frac{1}{M(r)}$. The splitting edges have finite total squared flow by geometric summation.
+
+For completeness, for the transition operator $P$ induced by the given law and any finitely supported $v$, this gives
+\[
+                           |v(o)|^2\le C\langle v,(I-P)v\rangle.
+\]
+Indeed telescope against the flow, use Cauchy--Schwarz and write each of the three basic moves as a fixed word in the support. Summing squares of the word differences uses that each move is a permutation. By density the inequality applies to $v=(I-qP)^{-1}\one_{\{o\}}$ for $\frac{1}{2}<q<1$. As $I-qP\ge q(I-P)$ we obtain $v(o)\le \frac{C}{q}$. Monotone convergence gives $\sum_{j\ge0}P^j(o,o)<\infty$.
+
+\subsection{Entropy and a harmonic function}
+
+Let $Y_i$ be the projection to $B$ of the walk on $G_E$. The orbit points used by right switches are images under the successive products $Y_i$. If $F$ is the union of the supports of the outer lamps of the possible steps, a bit at $x$ can change only when $Y_i^{-1}x\in F$. These inverse images form the chain just considered, by symmetry. Thus each lamp stabilizes almost surely. For some $x$ the chance of ever hitting $F$ from $x$ is less than $\frac{1}{4}$, since the average of this chance under $P^t(o,\cdot)$ tends to zero by transience. The probability that the final bit at $x$ equals one is harmonic as a function of the starting group element. Its values starting at $e$ and at the single outer switch at $x$ differ by at least $\frac{1}{2}$.
+
+Here is a direct entropy estimate. Replace $\mu$ by its half-lazy version $\nu$. Since waiting is allowed, there is a fixed $b$ such that $\nu^{*b}$ has a positive mixture weight $p$ on the uniform choice between $e$ and the outer switch at $o$. Run $N$ blocks of this law and reveal which are these choices, and the whole step in every other block. This fixes every base position. Write $N_x$ for the number of unrevealed switches at $x$, including those whose coin will choose the identity. The projected law of the blocks is still symmetric and generating. With $P_b$ its action on $S$, independence and reversal of the order of the increments in any one interval give
+\[
+  \EE\sum_xN_x=pN,\qquad
+  \EE\sum_xN_x^2\le 2N\sum_{j\ge0}P_b^j(o,o)\lesssim N .
+\]
+Indeed two block positions coincide at $o$ under the action precisely when the intervening product fixes $o$. We have dropped the restrictions on the two switches in bounding the second moment. Cauchy--Schwarz gives at least $c N$ distinct switched lamps in expectation. Their bits are conditionally independent and fair. Hence the entropy at lazy time $bN$ is at least $c'N$.
+
+Writing the lazy endpoint as a walk at an independent binomial time shows that its entropy is at most $H(bN)+\log(bN+1)$ since convolution cannot decrease entropy. By monotonicity $H(n)\gtrsim n$ for the original law. The comparison with a probability proportional to $\exp(-C|g|)$ gives $H(n)\lesssim 1+\EE|X_n|$. This proves positive speed.
+
+\subsection{Positive speed implies a nonconstant bounded harmonic function}
+
+We give the short finite-support argument to complete the reverse implication needed here. First, if the maximum step length is $L$, then
+\[
+                   (\EE|X_n|)^2\le 2nL^2(H(n)+\log2).
+\]
+Indeed the cosine polynomial identity $t^n=\EE T_{|Z_n|}(t)$ for simple walk $Z_n$ on $\Z$ and $T_j(\cos s)=\cos(js)$ applies to the self-adjoint transition operator. These polynomials have operator norm at most one and cannot reach $g$ at degree below $\frac{|g|}{L}$. Thus the transition probability at $g$ is bounded by $\PP(|Z_n|\ge \frac{|g|}{L})\le2\exp(-\frac{|g|^2}{2nL^2})$. Average its negative logarithm.
+
+Positive speed implies positive speed for the lazy walk by conditioning on its step count. Hence $H(\nu^{*n})\gtrsim n$. Along a sequence of times its one-step entropy increment is bounded below by a positive constant. With $p_s=\delta_s*\nu^{*n}$ and $p=\nu^{*(n+1)}$, the increment is
+\[
+              \sum_s\nu(s)\sum_g p_s(g)\log\frac{p_s(g)}{p(g)}.
+\]
+Since $\frac{p_s}{p}\le\frac{1}{\nu(s)}$ wherever $p>0$, each inner sum is bounded above by $C_s\|p_s-p\|_1$ by using only positive summands and $\log t\le t-1$. Some fixed $s$ therefore has $\|p_s-p\|_1$ bounded away from zero on a subsequence. Also $\|\nu^{*(n+1)}-\nu^{*n}\|_1=O(n^{-\frac{1}{2}})$, by comparing the binomial mixing weights at the two times using their unimodality.
+
+Choose functions $v_n$ bounded by one in absolute value which distinguish $\delta_s*\nu^{*n}$ from $\nu^{*n}$ by a fixed positive amount on this subsequence. The functions $g\mapsto\sum_y\nu^{*n}(y)v_n(gy)$ have a pointwise convergent subsequence by countability. The last norm estimate makes the limit $\nu$-harmonic, hence $\mu$-harmonic, and its values at $s$ and $e$ differ.

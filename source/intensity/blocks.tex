@@ -1,0 +1,70 @@
+\section{Prescribed spectral contributions along subsequences}\label{sec:blocks}
+
+Fix $(q,a)$ and $J$ from Lemma~\ref{lem:adjust}. We specify all later $s_j$ using this $q$ for the integer phase. The lemma ensures that the first two values can then be chosen to recover exactly the same $q$ and $a$.
+
+\begin{proposition}\label{prop:universal}
+There is one tail satisfying \eqref{eq:floor} with the following property. Given any $\theta\in(0,\infty)$, any $h\in[0,\infty]$ and any probability on $[0,h]$, there are integers $n,r$ along a sequence with
+\[
+      n\to\infty,\quad r/\log n\to1/\lambda,\quad
+                     \theta_n\to\theta,\quad h_n\to h
+\]
+such that $Y_n$ under $\widetilde\nu_n$ converges in law to the given probability. At $h=\infty$ the interval includes its endpoint $\infty$.
+\end{proposition}
+\begin{proof}
+List all triples consisting of two positive rationals $\theta',h'$ and a finitely supported probability with rational weights on rational points strictly between zero and $h'$. Repeat each triple infinitely often. In step $b$ of this list write the points and weights of its probability as
+\[
+               h'>y_1>\cdots>y_m>0,\qquad
+               w_i>0,\qquad \sum_{i=1}^m w_i=1.
+\]
+We give the $m$ points consecutive intervals of indices $j$. Inside an interval all $s_j$ are equal. The first index determines the mass available from the geometric weights $2^{-j-1}$.
+
+\subsection*{Choice of the length and of the spectral values}
+
+Choose a large integer $r$ and let $n$ be a nearest integer to $\frac{\theta' q^{1-r}}{\ell}$. As $r$ grows, $\theta_n\to\theta'$ and $\frac{r}{\log n}\to\frac{1}{\lambda}$. For this step put
+\begin{equation}\label{eq:design}
+ \begin{aligned}
+   L&=\log n,\qquad C_b=h'n/L,\\
+   J_i&=\left\lceil\frac{(h'-y_i)n}{L\log 2}\right\rceil,\qquad
+   s^{(i)}=\frac{C_b-J_i\log 2-\log w_i}{n}\qquad(1\le i\le m).
+ \end{aligned}
+\end{equation}
+For fixed data in this step, $s^{(i)}L\to y_i$ as $r\to\infty$. All gaps $J_{i+1}-J_i$ tend to infinity, and $J_i s^{(i)}\to\infty$ since $0<y_i<h'$. In particular the values $s^{(i)}$ are positive and strictly decreasing for sufficiently large $r$.
+
+Start with $s_j=\log(\frac{4}{3})$ from index $J$ until the first prescribed interval begins. At each step use the last value from the preceding step up to $J_1-1$, and assign $s_j=s^{(i)}$ from $J_i$ up to the next starting index minus one. The last interval ends just before $J_1$ of the next step. The following conditions make the construction precise. Denote the preceding last value by $s_*$, taking $\log(\frac{4}{3})$ in the first step. Increase $r$ until all the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The length $n$ exceeds the preceding length, and both $|\theta_n-\theta'|$ and $|\frac{r}{\log n}-\frac{1}{\lambda}|$ are below $\frac{1}{b}$.
+\item $J_1>J$. Each new index exceeds its predecessor, also across steps, by at least $b$. If $b>1$ require $J_1\log 2\ge C_{b-1}+b$.
+\item $s_* >s^{(1)}>\cdots>s^{(m)}>0$,
+$s^{(1)}\le\frac{1}{b}$, $s^{(i)}\ge\frac{1}{J_i+1}$ and $|s^{(i)}L-y_i|\le\frac{1}{b}$ for every $i$.
+\item $n s_*\ge C_b+b$.
+\end{enumerate}
+All requirements hold eventually, since $s_*$ is fixed from earlier choices and $\frac{C_b}{n}=\frac{h'}{L}\to0$. The resulting full sequence decreases to zero and satisfies \eqref{eq:floor} on every interval, including intervals that extend to the following step.
+
+\subsection*{Weights at the chosen length}
+
+Write $J_{m+1}$ for the first index of the following step. By \eqref{eq:design} the contribution of interval $i$ to the second factor of \eqref{eq:p} is exactly
+\begin{align*}
+ \sum_{j=J_i}^{J_{i+1}-1} 2^{-j-1}e^{-n s_j}
+    &=2^{-J_i}\big(1-2^{-(J_{i+1}-J_i)}\big)e^{-n s^{(i)}}\\
+    &=e^{-C_b}w_i\big(1-2^{-(J_{i+1}-J_i)}\big).
+\end{align*}
+The total for earlier indices is at most $e^{-n s_*}\le e^{-C_b-b}$. This includes the first two values after adjustment. The later indices contribute at most $2^{-J_{m+1}}\le e^{-C_b-b}$ by the next step. Thus
+\[
+    p_n=k_n e^{-C_b}\big(1+O(2^{-b}+e^{-b})\big),\qquad
+             h_n=h'+o(1)
+\]
+as $b\to\infty$, since $-\log k_n=O(\log n)$. The probabilities of the intervals in \eqref{eq:spectral}, with an extra category for all other indices, differ in total variation from $(w_1,\ldots,w_m,0)$ by $O(2^{-b}+e^{-b})$. Each assigned value $s^{(i)}\log n$ is within $\frac{1}{b}$ of $y_i$. The lattice term in \eqref{eq:spectral} tends to zero in probability. Consequently whenever the listed probabilities converge weakly along steps, the spectral laws along their chosen lengths have the same limit.
+
+To conclude, approximate $\theta$ and $h$ by positive rationals, with $h'$ approaching a finite $h$ from above or diverging for $h=\infty$. Finite probabilities of the stated kind approximate any given law on $[0,h]$. For example, partition the compact interval in the coordinate $\frac{y}{1+y}$ into arbitrarily short intervals, approximate their masses by rational probabilities and place each at a nearby rational point in $(0,h')$. This also treats mass at zero or infinity. Repetition of the triples lets us use strictly increasing steps in these approximations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+For $0<\theta<\infty$ take any law of $I$ in the first row of the table. The law of $a^{-1}\log(\frac{I}{\theta})$ is supported on $[0,h]$, using infinity at $I=\infty$. Apply Proposition~\ref{prop:universal}, then Proposition~\ref{prop:phase}.
+
+For $\theta=0$ and $h=\infty$, let $I$ have any law on $[0,\infty]$. At each integer $k\ge2$ take
+\[
+  I_k=\min\{k,\max\{1/k,I\}\},\qquad
+  \theta^{(k)}=1/k,\qquad h^{(k)}=k+2(\log k)/a .
+\]
+The preceding case gives a sequence realizing these parameters and the law of $I_k$. Choose one length from each sequence, larger than all previous choices, with the phase, cost and ratio $\frac{r}{\log n}$ within $\frac{1}{k}$ of their specified limits. Require also that the intensity law be within $\frac{1}{k}$ of the law of $I_k$ in a metric for weak convergence on $[0,\infty]$. This gives the desired sequence since $I_k\to I$. For $\theta=0$ and finite $h$ use the same choice with $h^{(k)}=h$ and $I_k=\frac{1}{k}$. For $\theta=\infty$ use phase $k$, $I_k=k$ and $h^{(k)}=\min\{k,h\}$. In all cases the intensity limit gives the asserted limits of the counts and the maximum by Section~\ref{sec:spectrum}. The necessary restrictions were proved there as well.
+\end{proof}

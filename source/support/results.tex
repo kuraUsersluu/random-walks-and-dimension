@@ -1,0 +1,48 @@
+\section{Entropy at even times}\label{sec:results}
+
+Let $P$ be a symmetric probability measure of finite support generating a group $G$. Write $P^n$ for the law of the product of $n$ independent increments of law $P$, starting at the identity $e$. For $0\le p<1$ use natural logarithms and put
+\[
+ Z_p(\nu)=\sum_{x\in\supp\nu}\nu(x)^p,\qquad
+ H_p(\nu)=\frac{\log Z_p(\nu)}{1-p}.
+\]
+In particular $H_0(\nu)=\log|\supp\nu|$. Write $S=\supp P\setminus\{e\}$ and let $B_n$ be the closed ball of radius $n$ about $e$ for this generating set. If $P(e)>0$, then $\supp P^n=B_n$ since any shorter word can be padded by identity steps.
+
+Gournay \cite[Remark~5.3, p.~18, and Question~6.9, p.~22]{G} considers the concavity of $n\mapsto H_0(P^{2n})=\log |B_{2n}|$ for groups of exponential growth. On the same page he also raises the issue of concavity of $n\mapsto H_p(P^n)$ for $0<p<1$. We give negative answers to both, including for the lazy simple walk with mass $\frac{1}{2}$ at $e$ and the other half uniform on $S$.
+
+Write $C_m$ for the cyclic group of order $m$. In $C_2*C_5$ take the generator of $C_2$ and the two steps $\pm1$ in $C_5$. Put
+\[
+ b_n=|B_n|,\qquad s_n=|\{x:d(e,x)=n\}|.
+\]
+Already the three ball sizes
+\[
+ \begin{array}{c|rrr}
+ n&54&56&58\\ \hline
+ b_n&101556959663442&317913442899282&995194790303058
+ \end{array}
+\]
+give $b_{54}b_{58}-b_{56}^2=244242867290112>0$. For spheres we have $s_2=6$, $s_4=18$, $s_6=56$ and $6\cdot56>18^2$.
+
+\begin{theorem}\label{thm:growth}
+Let $u_n=b_n$ or $s_n$ for the generating set above. Let $\lambda$ be the positive root of $x^3-2x-2$. For every integer $h\ge1$ the ratio $\frac{u_{n+h}}{u_n}$ converges to $\lambda^h$. On every arithmetic progression $n=r+kj$, with integers $r\ge0$, $k\ge1$, each of the two differences
+\[
+ u_{n-h}u_{n+h}-u_n^2,\qquad
+ \frac{u_{n+h}}{u_n}-\lambda^h
+\]
+is positive on a set of indices $j$ of natural density $\frac{1}{2}$ and negative on a set of the same density. We omit the indices with $n<h$.
+\end{theorem}
+
+Taking $k=h$ rules out eventual log-concavity along every arithmetic progression. For spheres this answers the questions in \cite{ARG} about log-concavity at even radii and along multiples of a fixed step. It also disproves the proposed bound $\inf_j \frac{s_{2j+2}}{s_{2j}}\ge\lambda^2$. The ratios in this example converge. The source of the changes of sign is a pair of poles strictly outside the circle of convergence.
+
+\begin{theorem}\label{thm:entropy}
+Fix any finitely generated group $\Gamma$ and $0\le p_0<1$. There are a finite group $F$ and a finite symmetric generating set of $\Gamma\times F$ for which both the simple walk and its lazy version satisfy
+\begin{equation}\label{eq:three}
+ H_p(P^2)+H_p(P^6)>2H_p(P^4)\qquad(0\le p\le p_0).
+\end{equation}
+More generally, fix any finite collection of pairs of integers $n>h\ge1$ for which $s_{n-h}s_{n+h}\ne s_n^2$. The group $F$ and the generating set can be chosen so that
+\[
+ H_p(P^{n-h})+H_p(P^{n+h})-2H_p(P^n)
+\]
+has the sign of $s_{n-h}s_{n+h}-s_n^2$ for every such pair, both walks and every $0\le p\le p_0$.
+\end{theorem}
+
+The product has exponential growth whenever $\Gamma$ does. The trivial group gives finite examples. Section~\ref{sec:scope} also realizes every such finite collection on a fixed infinite group by varying the generating set. The link between the two theorems is that $s_n$ also counts the self-avoiding walks of length $n$ from the identity of $C_2*C_3$. With many possible lamp values, these walks make the leading contribution to $Z_p$ at each fixed time.

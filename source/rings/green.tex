@@ -1,0 +1,65 @@
+\section{The increase of the Green function at the root}\label{sec:green}
+
+The preceding expansion separates the effects of the different interfaces. A second formula keeps all earlier annuli together and measures their effect by a first exit distribution.
+
+Let $\Omega_k$ be increasing finite sets containing $o$ and exhausting an infinite connected locally finite network. Write $S_k$ for the exterior vertex boundary of $\Omega_k$, and assume $S_k \subset \Omega_{k + 1}$. Let $\mathcal G_k$ be the inverse of the conductance Laplacian on $\Omega_k$ with zero exterior values, extended by zero. Put
+\[
+    g_k = \mathcal G_k \delta_o, \quad
+    R_k = g_k(o) = \Reff(o,\Omega_k^c), \quad
+    \mu_k(y) = \PP_o(X_{\tau_{\Omega_k^c}} = y).
+\]
+Here $\delta_o$ is a unit charge, and $\tau_A$ is the first visit to $A$. In this section put $r_k = \Reff(S_k,\Omega_{k + 1}^c)$. Write $\nu_k$ for the distribution of the unit current leaving the wired set $S_k$ for $\Omega_{k + 1}^c$.
+
+\begin{proposition}\label{prop:green}
+    With these conventions,
+    \begin{equation}\label{eq:green}
+        R_{k + 1} - R_k
+        = r_k + (\mu_k - \nu_k)^{\mathsf T}\mathcal G_{k + 1}(\mu_k - \nu_k).
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Write $m(x) = \sum_y c(x,y)$. The expected number of visits to $x$ before exiting $\Omega_k$ is $m(x) g_k(x)$, by the killed transition matrix formula $L_{\Omega_k} = \operatorname{diag}(m)(I - P_{\Omega_k})$. For $y \in S_k$ we obtain
+    \[
+        \mu_k(y) = \sum_{x \in \Omega_k} m(x)g_k(x)\frac{c(x,y)}{m(x)}
+        = - Lg_k(y).
+    \]
+    Thus $Lg_k = \delta_o - \mu_k$ on the full graph. It follows that $h_k = g_{k + 1} - g_k = \mathcal G_{k + 1} \mu_k$. Since $h_k$ is harmonic on $\Omega_k$, it is orthogonal to $g_k$ in the Dirichlet inner product. Hence
+    \[
+        R_{k + 1} - R_k = h_k^{\mathsf T}Lh_k = \mu_k^{\mathsf T} \mathcal G_{k + 1} \mu_k.
+    \]
+    The potential $\mathcal G_{k + 1}\nu_k$ equals $r_k$ on $S_k$. Both measures have mass one, so expanding about $\nu_k$ gives \eqref{eq:green}.
+\end{proof}
+
+The correction in \eqref{eq:green} allows current to go back through $\Omega_k$. It can depend on the whole interior. It also gives a direct criterion involving just one sequence of harmonic functions.
+
+\begin{corollary}\label{cor:root}
+    Suppose that for some $c > 0$ and all $k \geq 1$,
+    \[
+        \inf_{S_{k - 1}} h_k \geq c h_k(o), \qquad h_k = g_{k + 1} - g_k.
+    \]
+    Then
+    \[
+        c(R_{k + 1} - R_k) \leq \Reff(S_{k - 1},\Omega_{k + 1}^c)
+        \leq R_{k + 1} - R_{k - 1}.
+    \]
+    In particular the walk is recurrent if and only if $\sum_{k \geq 1} \Reff(S_{k - 1},\Omega_{k + 1}^c) = \infty$.
+\end{corollary}
+
+\begin{proof}
+    Take the unit equilibrium charge $\nu$ on $S_{k - 1}$ relative to $\Omega_{k + 1}^c$. Its potential is bounded above by its value on $S_{k - 1}$. Consequently,
+    \[
+        c h_k(o) \leq \nu^{\mathsf T} h_k
+        = \mu_k^{\mathsf T} \mathcal G_{k + 1}\nu
+        \leq \Reff(S_{k - 1},\Omega_{k + 1}^c).
+    \]
+    Shorting $S_{k - 1}$ in the network from $o$ to $\Omega_{k + 1}^c$ gives the upper bound by the series law. Summation gives the assertion.
+\end{proof}
+
+For comparison, \cite[Proposition~4.4, (4.8)--(4.9)]{GT} treats balls $B_j = B(x,M^j r)$ with a fixed sufficiently large $M$. Under their hypotheses $(p_0)$ and $(HG)$, the Green density $g_{B_n}$ satisfies
+\[
+    \sup_{y \notin B_m} g_{B_n}(x,y)
+    \asymp \sum_{j = m}^{n - 1}\Reff(B_j,B_{j + 1}^c)
+    \asymp \inf_{y \in B_m} g_{B_n}(x,y).
+\]
+Here $(p_0)$ is a uniform positive lower bound for transition probabilities along edges. Condition $(HG)$ compares the supremum of the Green density outside a ball with the infimum inside it for every center and every finite domain containing the ball enlarged by $M$. Corollary~\ref{cor:root} tests only the displayed differences $h_k$ at one root. The angle test in Proposition~\ref{prop:hit} instead uses a walk confined to each annulus.

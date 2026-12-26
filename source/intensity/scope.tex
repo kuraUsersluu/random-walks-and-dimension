@@ -1,0 +1,46 @@
+\section{Information retained by the maximum}\label{sec:scope}
+
+The number of thick points determines its mixing law. Indeed for $0<s<1$ the probability generating function of the mixed Poisson law, with $s^\infty=0$, is $\EE\exp(-(1-s)I)$. Its values determine the Laplace transform on the entire positive axis by analyticity in the open right half-plane. The transform determines the finite part of the law, since its integer values give the positive moments of $e^{-I}$ and the total mass of the law on $[0,\infty]$ is one. Polynomial approximation on $[0,1]$ gives uniqueness.
+
+The maximum gives the values of this transform only at $q^d$, $d\in\Z$. With finite limiting cost and positive finite phase, the possible intensities lie in a bounded interval by Theorem~\ref{thm:universal}. Their transforms are entire, and the sample points accumulate at zero. Thus in this case convergence of the law of $M_n-r$ already implies convergence of the law of $H_r$. Indeed any two subsequential limits of $H_r$ give the same samples by \eqref{eq:max}, hence the same mixing law. Compactness gives the conclusion. The same reasoning works if all candidate mixing laws have a finite positive exponential moment, since their transforms are analytic in a neighborhood of zero.
+
+\begin{proposition}\label{prop:distinct}
+For the walk of Theorem~\ref{thm:universal} and each $0<\theta<\infty$ there is a sequence with $\theta_n\to\theta$ and $h_n\to\infty$ on which $M_n-r$ converges in law on $\Z$ and $H_r$ has at least two distinct subsequential limits on the nonnegative integers. The two limiting laws can be chosen to have finite and equal moments of every order.
+\end{proposition}
+\begin{proof}
+We construct a nonzero real integrable signed density on $[0,\infty)$ whose Laplace transform vanishes at every $q^d$ and at zero. Put $\omega=\frac{\pi}{\log q}$, write $\mathrm i^2=-1$, and let
+\[
+    g(x)=x^{-\mathrm i\omega}\quad(x>0),\qquad
+    C=\int_0^\infty e^{-x}g(x)\dd x .
+\]
+By the substitution $u=tx$, the Laplace transform of $g$ is $C t^{-1+\mathrm i\omega}$ for $t>0$. Here $C\ne0$. Otherwise the finite complex measure $e^{-x}g(x)\dd x$ would have zero integrals against every polynomial in $e^{-x}$, which contradicts polynomial approximation after mapping to $[0,1]$.
+
+To preserve all moments, convolve $g$ with the signed measure on $(0,\infty)$ given by
+\[
+ \dd\kappa(x)=\exp\big(-(\log x)^2/2\big)\sin(2\pi\log x)\frac{\dd x}{x}.
+\]
+It has finite absolute moments of every order. For integers $j\ge0$, substituting $u=\log x-j$ gives
+\[
+ \int x^j\dd\kappa(x)
+ =e^{j^2/2}\int_{\R}e^{-u^2/2}\sin(2\pi u)\dd u=0.
+\]
+Its Laplace transform $K(t)$ is nonzero somewhere by uniqueness. By Taylor's formula and these cancellations,
+\[
+ |K(t)|\le\frac{t^m}{m!}\int x^m\dd|\kappa|(x)
+ \qquad(t>0,\ m=1,2,\ldots).
+\]
+
+The function $v(x)=\int_{(0,x)}g(x-y)\dd\kappa(y)$ is bounded by the total variation of $\kappa$. For each $m\ge1$ it is $O_{\omega,m}(x^{-m})$ at infinity. Indeed, subtract the Taylor polynomial of $g(x-y)$ in $y$ at zero through degree $m-1$, integrated over the entire positive half-line. Its integral vanishes. For $y\le \frac{x}{2}$ the remainder is bounded by $C_{\omega,m}(\frac{y}{x})^m$ since $|g^{(m)}(s)|\le C_{\omega,m}s^{-m}$. For $y>\frac{x}{2}$ both the polynomial and $\one_{\{y<x\}}g(x-y)$, extended by zero for $y\ge x$, are bounded in absolute value by $C'_{\omega,m}(\frac{y}{x})^m$. Integration proves the bound.
+
+For $t>0$ Fubini's theorem with the exponential weight gives the transform of the imaginary part of $\frac{v}{C}$ as
+\[
+                         t^{-1}\sin(\omega\log t)K(t).
+\]
+It vanishes at each $q^d$ and is nonzero somewhere since $K$ is continuous and the sine has isolated zeros on $(0,\infty)$. It vanishes to every order at zero. Indeed the bound on $K$ makes the transform $O_m(t^{m-1})$ for every $m$, and all right derivatives at zero exist by the absolute moment bounds on $v$. Thus the signed density has every moment zero.
+
+Its positive and negative parts have the same finite positive mass. Normalize each to a probability and translate both by $\theta$. Their transforms are still equal at every $q^d$, and their moments agree in every order, while the two probabilities are distinct. Both are supported on $[\theta,\infty)$ and give no mass to infinity.
+
+Theorem~\ref{thm:universal} realizes both probabilities as intensity laws with the prescribed phase and infinite limiting cost. Alternate increasing lengths from the two sequences. The limiting maximum laws agree by \eqref{eq:max} and have neither end mass. The count laws are distinct by uniqueness of the mixing distribution. Their factorial moments equal the ordinary moments of the mixing laws, by conditioning on the intensity. Hence the count laws also have equal moments of every order.
+\end{proof}
+
+The fixed phase in this example rules out an explanation by integer rounding. The loss of information comes from observing the zero probabilities at the successive integer levels. For the full count, its generating function supplies a continuum of transform values even at a single level.

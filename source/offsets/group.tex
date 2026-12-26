@@ -1,0 +1,57 @@
+\section{The group and the field sizes}\label{sec:group}
+
+We work throughout with $u(n)\ge\sqrt n$. The integer $j$ will refer to distance $2^j$ on the line. For a dyadic $n$ with $t_n\ge1$ take $j_n=\lfloor\log_4 t_n\rfloor$, so that $2^{j_n}$ is comparable to $\sqrt{\frac{n}{u(n)}}$. Set
+\begin{equation}\label{eq:q}
+       q_j=\min\left\{\log(e+j),\
+          \inf_{\substack{n\ {\rm dyadic}\\t_n\ge1}} b_n 2^{|j-j_n|}\right\}
+                    \quad(j\ge0),
+\end{equation}
+using $+\infty$ for an empty infimum. Here $e$ in the logarithm is the base of natural logarithms. Then $q_j\ge1$, $q_{j_n}\le b_n$ and $\frac{1}{2}\le \frac{q_{j+1}}{q_j}\le2$.
+Choose the field sizes by
+\begin{equation}\label{eq:d}
+   D_j=2^{\lceil\log_2(2^j q_j)\rceil},\qquad
+   K_j=\mathbb F_{2^{D_j}},\qquad K=\bigcup_{j\ge0}K_j .
+\end{equation}
+These are nested fields inside an algebraic closure of $\mathbb F_2$ since each $D_j$ divides $D_{j+1}$. An element of $K_j$ can be specified by $D_j$ bits. Correspondingly the cost of specifying one field element at each site of an interval of radius $2^j$ is of order $4^j q_j$.
+
+\subsection{The action}
+
+Write $B=\Z\wr\Z$. An element $(f,z)$ consists of a finitely supported integer-valued function on $\Z$ and an integer cursor. Multiplication is
+\[
+        (f,z)(g,w)=(f+g(\cdot-z),z+w).
+\]
+Fix $j_0$ sufficiently large that $j^4<\frac{2^j}{16}$ for $j\ge j_0$. At each such level choose nonzero elements $a_{j,v}\in K_j$, $0\le v<j^4$. Define
+\begin{equation}\label{eq:coeff}
+    c_x(f)=\prod_{j\ge j_0}\prod_{0\le v<j^4}
+                            a_{j,v}^{\,f(x+2^j+v)}
+                  \qquad(x\in\Z).
+\end{equation}
+For each $x$ the product has only finitely many nontrivial factors. The group $B$ acts by additive automorphisms on $K^{(\Z)}$, the finitely supported functions with values in $K$, by
+\[
+            ((f,z)\lambda)(x)=c_x(f)\lambda(x-z).
+\]
+Indeed $c_x(f+g(\cdot-z))=c_x(f)c_{x-z}(g)$. Use the semidirect product
+\[
+                          G=K^{(\Z)}\rtimes B.
+\]
+We write its elements as $(\lambda,(f,z))$. The product with $(\lambda',(g,w))$ has first coordinate $\lambda+(f,z)\lambda'$.
+
+The five generators are the shifts $\pm1$, the two unit changes of $f(0)$ and the addition of $1$ to $\lambda(0)$, each with its other coordinates trivial. Applied on the right, a unit change acts at $z$, and the last generator adds $c_z(f)$ to $\lambda(z)$. We require
+\begin{equation}\label{eq:degree}
+         \mathbb F_2\left(\prod_{j_0\le i\le j}
+                       \prod_{0\le v<i^4}a_{i,v}\right)=K_j
+                               \qquad(j\ge j_0).
+\end{equation}
+Section~\ref{sec:rank} chooses the coefficients with this property. To see generation, fix a site $x$. One can set $f$ equal to any common integer on the indicated offsets from $x$, apply an addition at $x$ and undo all base changes. The first $D_j$ nonnegative powers of the product in~\eqref{eq:degree} form a basis of $K_j$ over $\mathbb F_2$. This gives every value at $x$. The quotient $B$ has exponential growth by prescribing zeros and ones during a sweep of an interval. It is metabelian and the kernel is abelian, so $G$ has the asserted growth and derived length.
+
+\subsection{Writing a whole interval at once}
+
+\begin{lemma}\label{lem:write}
+Let $r=2^j$, $j\ge j_0$. If $|z|\le r$ and both $f$ and $\lambda$ are supported on $[-r,r]$ with $\lambda$ taking values in $K_j$, then
+\begin{equation}\label{eq:write}
+              |(\lambda,(f,z))|\lesssim rD_j+\sum_x |f(x)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition $[-r,r]$ into a bounded number of intervals of length at most $\frac{r}{4}$. Fix one such interval $[l,h]$. For every $x$ in it, the offsets from $x$ in $[l,h+r+j^4]$ include all positions in~\eqref{eq:coeff} through level $j$ and none from the next level. Starting with zero integer field, increase its value by one throughout $[l,h+r+j^4]$ in each of $D_j-1$ successive sweeps. Between sweeps use a separate pass over $[l,h]$ to make any desired additions, beginning also with a pass at field value zero. On pass $i$, numbered from zero, an addition uses the $i$th power of the same product in~\eqref{eq:degree} at every $x$. The basis property allows independent choices of the bits of $\lambda(x)$ at all these sites. Undo the base operations. The cost for the interval is $O(rD_j)$. Once the whole additive field is written, one final sweep supplies $(f,z)$ at cost $O(r+\sum_x |f(x)|)$.
+\end{proof}

@@ -1,0 +1,37 @@
+\section{Bridge probabilities}\label{sec:statement}
+
+Let $X$ be simple random walk from $o$ on a connected, locally finite, vertex-transitive simple graph of degree $D\ge2$. Write $P$ for its transition matrix, $p_n=P^n(o,o)$ and $\PP_n$ for its law conditioned on $X_n=o$ when $p_n>0$. Given a vertex $x$ and a time $0<k<n$, write
+\[
+ r=d(o,x),\qquad l=n-k.
+\]
+The paragraph on the Varopoulos--Carne bound following Open Problem~4 of Benjamini, Izkovsky and Kesten \cite[p.~8]{BIK} proposes a bound $\exp(-\frac{r^2}{2n})$ or an estimate of similar form. The probability to be estimated is
+\begin{equation}\label{eq:conditional}
+ \PP_n(X_k=x)=\frac{P^k(o,x)P^l(x,o)}{p_n}.
+\end{equation}
+An estimate on the two factors must account for the size of the return probability.
+
+\begin{theorem}\label{thm:gaussian}
+For every even $n$,
+\begin{equation}\label{eq:gaussian}
+ \PP_n(X_k=x)
+ \le 2^{-\frac{r^2}{2n}\left(\frac{l}{k}+\frac{k}{l}\right)}
+ \le 2^{-r^2/n}.
+\end{equation}
+For $r>0$, equality with the last expression holds precisely when the graph is a four-cycle, $x$ is opposite $o$ and $k=l=2$. On every fixed nonbipartite graph as above, \eqref{eq:gaussian} holds also for all sufficiently large odd $n$, uniformly over $x$ and $k$.
+\end{theorem}
+
+Theorem~\ref{thm:three} below improves $2^{-\frac{r^2}{n}}$ to $3^{-\frac{r^2}{n}}$ on every infinite graph in this class and identifies the two exceptional finite graphs. A walk on the integers with two copies of each site realizes the new constant. For long bridges, the complex-analytic estimate in Proposition~\ref{prop:strip} improves the exponent still further.
+
+The distinction between even and odd lengths is necessary. On the Cartesian product of an odd cycle of length $n$ with the line, every closed walk of length $n$ goes around that cycle. At time $\frac{n-1}{2}$ the bridge assigns mass $\frac{1}{2}$ to each of two points at distance $\frac{n-1}{2}$. Thus no positive Gaussian exponent with an absolute prefactor works for all odd lengths.
+
+The argument begins with a walk $S$ on $\Z$ taking independent steps $\pm1$ with equal probability, from zero. Set
+\[
+ h_j(r)=\PP(|S_j|\ge r).
+\]
+For even $n$ we shall prove the more detailed estimate
+\begin{equation}\label{eq:line}
+ \PP_n(X_k=x)\le h_k(r)^{l/n} h_l(r)^{k/n}.
+\end{equation}
+The bound retains binomial tails even when $k$ and $l$ differ substantially. At distance one and odd $k,l$ the tails equal one, and we use the degree instead.
+
+The method of Carne expresses the $j$th power of a self-adjoint contraction as an average of Chebyshev polynomials of degrees $|S_j|$ \cite[Section~4]{DS}, \cite[Lemma~13.5, (13.15)]{LP}. Degrees below $r$ have zero $(o,x)$ entry. The usual choice of scale keeps the entire spectrum inside $[-1,1]$. For a bridge we allow part of the spectrum outside this interval and pay for its contribution using an $n$th moment. The two moments in the resulting estimates for $P^k$ and $P^l$ then cancel $p_n$ exactly.

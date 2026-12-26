@@ -1,0 +1,85 @@
+\section{Simultaneous changes measured in Hilbert space}\label{sec:energy}
+
+We turn to the upper bound. At each scale we use a large finite product of subgroups supported at single lamps. In a Hilbert action, the expected squared displacement of certain simultaneous changes will be $O(k^2)$, even when using order $k^d$ lamps. We first specify how to measure the energy of the action.
+
+\subsection{Even words and random walks}
+
+In every group let $\nu$ be the law on $E$ that holds with probability $\frac{1}{2}$ and otherwise chooses uniformly from the formal words of length at most ten with even counts of all four letters. These words generate $E$. Indeed choose representatives $t_x$ of the parity vectors $x\in\mathbb F_2^4$ of length at most four, taking $t_0=e$. Write $\bar g$ for the parities of $g$. Following the successive parities of any even word expresses it as a product of $t_x s' t_{x+\overline{s'}}^{-1}$ with $s'$ a letter. These factors have length at most nine.
+
+For a Hilbert cocycle $B$ on $E$ put
+\[
+                         \cE(B)=\EE_{u\sim\nu}\|B(u)\|^2 .
+\]
+There is a cocycle $\widetilde B$ on the whole group such that
+\[
+              \|B(u)\|\le\|\widetilde B(u)\|\quad(u\in E),
+       \qquad \max_i\|\widetilde B(g_i)\|^2\le C\cE(B).
+\]
+To see this, take one copy of the Hilbert space for each parity $x$. In component $x$ apply the original affine action of $t_x g t_{x+\bar g}^{-1}$ to the input from component $x+\bar g$. This is an affine action by cancellation of the intermediate representatives. Its cocycle at the origin has the desired properties by the component at $0$ and the bounded list defining $\nu$.
+
+In a group with a cursor let $X_n$ denote the walk with a uniform switch in $\langle b,p\rangle$ before and after each independent choice between $r$ and $s$. All switches and choices are independent and uniform. In the notation of \paperref{recursive}{eq:walk}, one step is uniform on a symmetric set of $32$ elements. For this walk,
+\begin{equation}\label{eq:markov}
+                       \EE\|\widetilde B(X_n)\|^2\lesssim n\cE(B).
+\end{equation}
+Indeed let $P$ be the average of the linear parts of a step and $u=\EE\widetilde B(X_1)$. In the cocycle sum for the walk the expected inner product of terms at gap $j\ge1$ is $-\langle u,P^{j-1}u\rangle$, by independence and $\pi(g)^{-1}\widetilde B(g)=-\widetilde B(g^{-1})$ for the linear part $\pi$. The operator $P$ is a self-adjoint contraction. The sum $\sum_{j=1}^{n-1}(n-j)P^{j-1}$ is nonnegative, by pairing consecutive powers on $[-1,0]$ and using positivity on $[0,1]$. Thus the expected square is at most $n$ times the one-step value.
+
+\subsection{A product of lamp subgroups}
+
+At scale $k$ let $Y_k$ consist of all the even integers $0\le x<\frac{k}{16}$. Write
+\[
+                X=Y_k\times\mathbb F_2^{q_k},
+                  \qquad |X|\asymp k^d .
+\]
+The product of the copies of $E(H_k)$ on $X$ lies in $E$ by Lemma~\ref{lem:sparse}. Indeed a pure change has zero cursor and zero binary fields. We will use the following fact about the walk at a specified source.
+
+By \paperref{recursive}{lem:hit}, from a starting position $z_0$ with the binary fields zero, for any $z$ at distance between $\frac{k}{4}$ and $k$ from $z_0$ on the lifted line, and any prescribed $\eta$, with probability at least $c>0$ the walk has a switch opportunity at $z$ with $\xi_k(z,f)=\eta$ in $O(k^2)$ steps while confined within $\frac{3k}{2}$ of $z_0$. We use the version with a fixed number of steps and confinement throughout. This event depends only on the cursor and the $b$ bits, independently of all the $p$ bits. The estimate applies on the finite cycles too, since the confinement interval is shorter than $128k$.
+
+\begin{lemma}\label{lem:parallel}
+There is a random subset $U\subseteq X$, each site belonging to $U$ with probability at least $c'>0$, with the following property. Given $U$ take independent changes with law $\nu$ in the lamp groups on $U$, with all other coordinates fixed. For the resulting pure element $W$ and every Hilbert cocycle $B$ on $E$,
+\begin{equation}\label{eq:parallel}
+                         \EE\|B(W)\|^2\lesssim k^2\cE(B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use four independent paths, one for each letter $g_j$ of the child. Begin the $j$th path by moving deterministically to $z_0=-c_j k-\frac{k}{2}$, using only $r,s$. Then run the walk for the fixed number of steps in the visit estimate. The sources of interest are $x-c_j k$ for $x\in Y_k$, at distances between $\frac{k}{2}$ and $\frac{9k}{16}$ from $z_0$. For each $(x,\eta)\in X$ mark a switch opportunity of that type when the required hit and confinement occur, using the first such opportunity. Take $U$ to be the sites marked on all four paths. The lower bound on its inclusion probabilities follows from independence.
+
+For one path, change the pulse bit at the marked opportunities for any selected subset of $U$, and multiply the modified endpoint by the inverse of the original endpoint. The selected subset may depend on all the cursor and $b$ trajectories and on auxiliary randomness independent of the pulse bits. The modified path has the same marginal law as the original since these bits are independent and fair. Consequently the difference element has expected squared displacement under $\widetilde B$ bounded by $C k^2\cE(B)$, by \eqref{eq:markov}, the deterministic initial length $O(k)$ and the triangle inequality.
+
+The difference element has trivial cursor and binary fields except possibly for its marker field. To compute its lamps, the common base $(f,z)$ cancels, giving the modified lamp configuration times the inverse original configuration. When any pulse is changed, every random pulse position on this path lies in an interval of length $3k$. At scale $k$ and all larger scales each individual lamp thus sees at most one generator throughout the path. The difference at those scales is precisely the product of the indicated pulse changes. At scale $k$ the pulses for distinct targets of $X$ have disjoint supports across their four sources. Indeed the horizontal coordinates lie in intervals of width $\frac{k}{16}$ at the ordered differences of the $c_j k$, and equal horizontal positions with different labels refer to distinct lamps.
+
+We must also control the smaller scales, where the unmodified path may have used many generators at a lamp. Write $D_j$ for the difference element, put $\ell_j=\frac{jk}{2}$, and replace $D_j$ by
+\[
+                      D_j a_{\ell_j}D_j^{-1}a_{\ell_j}^{-1}.
+\]
+Here $a_{\ell_j}$ is the pure cursor translation. The new element has the same upper estimate on expected squared displacement since $|a_{\ell_j}|\lesssim k$. On every smaller scale the two copies cancel exactly, including all effects of conjugation. Indeed $\ell_j$ is divisible by $128h$ at each such scale $h$, so this even translation acts trivially there. At scale $k$ the translated copy is supported at horizontal coordinates congruent to $x+\ell_j\bmod 4k$ with $x\in Y_k$. These four translated strips are disjoint from one another and from the original strip since the four $\ell_j$ are distinct and nonzero modulo $4k$.
+
+Now sample for each site of $U$ an independent formal word from the definition of $\nu$. For each of at most ten letter positions and each $j$, use the displayed element selecting the sites requesting $g_j$ there. Reuse the same paths and the same marked opportunities for each letter position, so each repeated pulse reads exactly the same field at every scale. The displacement estimate holds separately for every use. At a requested site of $X$ the product applies the chosen word. At all other sites of scale $k$, the original and translated auxiliary changes occur in even counts of a single letter per site. Indeed each original auxiliary position belongs to just one source among the four at that target, and the translated strips are separated by letter. On larger scales all modified pulses and their translates occur in one interval of length at most $40k$, too short to affect any lamp by two generators. Each marked opportunity is reused an even number of times, so these changes cancel as well, as do the marker changes. The resulting element is exactly $W$. The triangle inequality for the bounded number of factors gives \eqref{eq:parallel}, by restriction from $\widetilde B$.
+\end{proof}
+
+\subsection{Energy on the separate factors}
+
+Write $\pi$ for the representation of $B$ and restrict the action to the finite subgroup $E(H_k)^X$. There is a vector $v$ with $B(g)=\pi(g)v-v$ on this product, by taking the negative of the average of the orbit of zero. For $x\in X$ let $Q_x$ average $\pi$ over $\nu$ in factor $x$. These are commuting self-adjoint positive contractions, by the holding probability. They have a simultaneous spectral decomposition since they belong to the algebra of a finite group.
+
+\begin{lemma}\label{lem:low}
+There exists $v_0$ such that
+\begin{equation}\label{eq:low}
+   \|v-v_0\|^2+
+         \sum_{x\in X}\langle v_0,(I-Q_x)v_0\rangle\lesssim k^2\cE(B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:parallel},
+\[
+           2\left\langle v,\left(I-\EE\prod_{x\in U}Q_x\right)v\right\rangle
+                    \lesssim k^2\cE(B).
+\]
+On a joint spectral space let $u_x\in[0,1]$ be the eigenvalues. In any fixed order on $X$,
+\[
+  \EE\left(1-\prod_{x\in U}u_x\right)
+     \ge\sum_{x\in X}\PP(x\in U)(1-u_x)\prod_{y<x}u_y
+     \gtrsim\min\left(1,\sum_{x\in X}(1-u_x)\right).
+\]
+The first inequality follows by telescoping over the included sites, and the last from $1-\prod_x u_x\ge1-\exp(-\sum_x(1-u_x))$. Take $v_0$ to be the projection of $v$ onto the spaces with $\sum_x(1-u_x)\le1$. This proves the estimate.
+\end{proof}

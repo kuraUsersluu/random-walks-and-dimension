@@ -1,0 +1,75 @@
+\section{The law of the number of frequently visited sites}\label{sec:results}
+
+Let $P$ be an irreducible symmetric Markov kernel on a countably infinite set, invariant under a transitive group of permutations. Start the walk at $o$. Let $\PP_n$ be its conditional law given $X_n=o$ and $\EE_n$ the corresponding expectation. Throughout, $n$ runs through the lengths at which this conditioning is possible. Count visits before the terminal time and put
+\[
+ L_x=\#\{0\le i<n:X_i=x\},\qquad
+ H_r=\#\{x:L_x\ge r\},\qquad M_n=\max_x L_x .
+\]
+Thus $\{M_n<r\}=\{H_r=0\}$.
+
+Write $\rho=\|P\|_{2\to2}$ on counting measure, $A=\frac{P}{\rho}$, and
+\[
+ u_i=\rho^{-i}P^i(o,o),\qquad
+ v_i=\rho^{-i}\PP_o(T_o=i),\qquad T_o=\inf\{j\ge1:X_j=o\}.
+\]
+We make one quantitative assumption. For some $0<\gamma<1$,
+\begin{equation}\label{eq:mid}
+        \PP_{4i}(X_{2i}=o)=\frac{u_{2i}^2}{u_{4i}}
+                     \lesssim (1+i)^{-1-\gamma}.
+\end{equation}
+This holds for every transient walk with finite row support and for every walk with $\rho<1$ by \paperref{barrier}{thm:main}. It also holds if the transitions above a fixed positive threshold give a component of superquadratic growth, by \paperref{polynomial}{thm:bridge}. The hypothesis implies $\sum_{i\ge0}u_i<\infty$ since $u_{4i}\le u_{2i}$ and $u_{2i+1}\le u_{2i}$. By renewal,
+\[
+         q=\sum_{i\ge1}v_i\in(0,1),\qquad
+         \ell=1-q=\frac1{\sum_{i\ge0}u_i},\qquad \lambda=-\log q .
+\]
+
+For integer $r\asymp\log n$, a natural estimate for $H_r$ is $n\ell q^{r-1}$. The factor $\ell$ is the limiting range per step and each further visit contributes the factor $q$. A return loop of length $i$ also shortens the remaining bridge by $i$ steps. In the spectral representation
+\[
+                       u_n=\int_{[-1,1]} x^n\dd\sigma(x)
+\]
+at $o$ for $A$, removing that loop multiplies the integrand by $x^{-i}$. At $r$ of order $\log n$ these factors can accumulate. Our estimates keep the same spectral point for all the loops.
+
+\subsection{The mixing measure and the intensity}
+
+Choose a fixed $A_0>0$ with $A_0\gamma>5$, and set
+\begin{align}
+ S&=\lceil(\log n)^{A_0}\rceil,\qquad
+ d_j=\tfrac12\log(u_{2j}/u_{2j+2}),\qquad
+ b_n=d_{\lfloor n/8\rfloor}+(\log n)^{-A_0-3} .\label{eq:cut}
+\end{align}
+Let $\nu_n$ be the law of $z=-\log|x|$ for the probability proportional to
+$|x|^n\one_{\{|x|\ge\exp(-b_n)\}}\dd\sigma(x)$.
+The omitted probability is exponentially small in $\frac{n}{(\log n)^{A_0+3}}$, as shown in Section~\ref{sec:spectrum}. On $[0,b_n]$ define
+\begin{equation}\label{eq:intensity}
+          q_n(z)=\sum_{i=1}^{S} v_i e^{iz},\qquad
+          \mu_n(z)=n\ell q_n(z)^{r-1}.
+\end{equation}
+All exponents $iz$ here are real, with $i$ the length of a loop. For a function $f$ write $\nu_n(f)=\int f(z)\dd\nu_n(z)$.
+
+\begin{theorem}\label{thm:main}
+Suppose \eqref{eq:mid} and $r\asymp\log n$. Then
+\begin{align}
+       \EE_n H_r&\sim\nu_n(\mu_n),\label{eq:mean}\\
+       -\log\PP_n(M_n<r)&\sim-\log\nu_n(e^{-\mu_n}).\label{eq:tails}
+\end{align}
+Along any subsequence, $H_r$ converges in distribution on $\{0,1,\ldots,\infty\}$ if and only if $\mu_n(z)$ under $\nu_n$ converges in distribution on $[0,\infty]$. If the latter limit has law $\Lambda$, then the former assigns mass
+\begin{equation}\label{eq:mixed}
+      \int_{[0,\infty)}e^{-t}\frac{t^k}{k!}\dd\Lambda(t)
+                 \qquad(k=0,1,\ldots)
+\end{equation}
+to $k$, and mass $\Lambda(\{\infty\})$ to $\infty$. Both spaces have the topology of the one-point compactification.
+\end{theorem}
+
+For example if $\sup_z\mu_n(z)\to0$, \eqref{eq:tails} gives $\PP_n(M_n\ge r)\sim\nu_n(\mu_n)$. At the other extreme, a small amount of mass where the intensity is low can determine the entire probability in \eqref{eq:tails}. The theorem applies even when this probability tends to zero and \eqref{eq:mixed} alone would give only a zero limit.
+
+When the intensities are tight on the finite half-line, Theorem~\ref{thm:records} gives a total variation approximation to the complete lists of visit times at all these sites. It also recovers the mixing variable in the joint limit from the observed frequency of two-step returns on a single path. When the intensity vanishes uniformly, Corollary~\ref{cor:one} describes the visits conditional on the rare event that any site reaches the threshold.
+
+Section~\ref{sec:center} gives the precise criterion for replacing $q_n(z)$ by $q$. For rapidly decreasing $u_i$ the criterion is $-\log u_n=o(\frac{n}{\log n})$. For polynomial bounds on the ordinary returns, Theorem~\ref{thm:threshold} gives a sharp rate condition involving their exponent and the one in \eqref{eq:mid}. At the scale $\frac{n}{\log n}$, a single fixed walk can have many different mixed Poisson limits, as shown by \paperref{intensity}{thm:universal}.
+
+\subsection{Related estimates and plan of proof}
+
+For simple random walk on $\Z^d$ with $d\ge3$, Li and Zheng \cite[Theorems~1.1--1.2]{LZ} and \cite[Theorem~1.1]{LZ2} give the precise upper and lower tails of the unconditioned maximum. For continuous-time simple random walk on $\Z^d$ stopped on leaving a box, Jego \cite[Theorems~1.2.2--1.2.3, p.~5]{Jego} obtains a mixed Poisson limit at the critical level and a randomly shifted Gumbel law for the largest local time. His mixing variable is a multiple of a Brownian exit time. In \eqref{eq:mixed} the length is fixed and the mixing law comes from the return spectrum.
+
+The corresponding unconditioned transitive results and a direct proof for bridges with additional return estimates are in \paperref{occupation}{thm:poisson} and \paperref{occupation}{thm:downward}. We use the two-site estimate and a loop deletion inequality from that paper.
+
+We count visits in short time intervals. Disjoint intervals lead to a polynomial in $A$. To preserve the spectral parameter when comparing this count with $H_r$, we also count returns after two steps at regularly spaced times. At a fixed spectral point these counts have binomial weights. A decreasing function of the count favors the smaller values of $z$. It is important that a specified set of visits can split the path into several loops. Section~\ref{sec:loops} bounds the resulting product of binomial mixtures by an integral with a single parameter. This permits both the distributional comparison and the lower estimate for rare events.

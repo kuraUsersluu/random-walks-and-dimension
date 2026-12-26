@@ -1,0 +1,53 @@
+\section{Classification for every bridge length}\label{sec:late}
+
+We first record the comparison used at odd times in the second half. If $k\ge l\ge1$ are odd and $n=k+l$, then
+\begin{equation}\label{eq:late}
+ \PP_n(X_k\sim o)\ge
+ \frac{p_{k+1}}{p_n}\,\PP_o(X_k\sim o)
+ \ge \PP_o(X_k\sim o).
+\end{equation}
+Indeed \paperref{late}{lem:neighbor} compares the expected probability of returning in one additional step under the two laws. This probability at $X_k$ is $\frac{\one_{\{X_k\sim o\}}}{D}$ for simple random walk on a regular graph of degree $D$. Also $p_{k+1}\ge p_n$ by monotonicity of even returns.
+
+On a bipartite graph the origin is inaccessible at odd times. In general its probability under the bridge can be smaller by $p_k(1-\frac{p_l}{p_n})$. The estimate for the full unit ball in \paperref{late}{thm:main} includes this term and proves \eqref{eq:order} at $r=1$ for odd $k\ge l$ on every connected locally finite vertex-transitive simple graph.
+
+\newpage
+\begin{theorem}\label{thm:late}
+Fix $k,l\ge1$ with $n=k+l$ even and an integer radius $r\ge0$. If $r\ge\min(k,l)$, then \eqref{eq:order} always holds. For $r<\min(k,l)$ the table lists exactly the radii at which \eqref{eq:order} holds on every graph of the indicated class.
+\[
+\begin{array}{lcc}
+\toprule
+ &\text{Vertex-transitive}&\text{Bipartite vertex-transitive}\\
+\midrule
+ k\text{ even}                 &0&0,1\\
+ k=1                            &0&0\\
+ 3\le k<l,\ k\text{ odd}       &\varnothing&0\\
+ k\ge l,\ k\ge3,\ k\text{ odd} &1&0,1,2\\
+\bottomrule
+\end{array}
+\]
+In each row retain only radii strictly below $\min(k,l)$. The table is unchanged on restricting either class to infinite graphs, or to infinite Cayley graphs in that class. At any failing radius $r\ge2$ in the full class the unconditioned probability can exceed $1-\epsilon$ while the bridge probability is below $\epsilon$, for any $\epsilon>0$. On bipartite graphs this last assertion holds when the greatest integer at most $r$ of the parity of $k$ is at least two and the comparison fails.
+\end{theorem}
+
+\begin{proof}
+The position of a bridge is within distance both $k$ and $l$ of $o$ at time $k$. Suppose $r<\min(k,l)$. On the full class, the claims for $r=0,1$ follow from Proposition~\ref{prop:small} and the unit-ball comparison just stated. If $r\ge2$, then $r<k$ and $n>k+r$, so Theorem~\ref{thm:main} gives the claimed separation.
+
+In the bipartite case every possible distance has the parity of $k$. At odd times radius zero always gives equality. For any other radius of parity opposite to $k$, reduce the radius by one. At the resulting radius zero use Proposition~\ref{prop:small}\textup{(i)}. At radius one use \eqref{eq:late} when $k\ge l$ and the bipartite examples in Proposition~\ref{prop:small}\textup{(ii)} for $3\le k<l$. At all larger radii Theorem~\ref{thm:main} applies with matching parity, so its graphs can be bipartite. In either class all failures have witnesses on infinite Cayley graphs.
+\end{proof}
+
+\begin{theorem}\label{thm:oddlength}
+Let $n=k+l$ be odd, $k,l\ge1$. On the class of graphs admitting a bridge of length $n$, \eqref{eq:order} holds universally exactly when $r\ge\min(k,l)$ or $r=0$ and $k$ is odd, for integer $r\ge0$. The classification remains valid on infinite Cayley graphs.
+\end{theorem}
+\begin{proof}
+Again it suffices to treat $r<\min(k,l)$. For odd $k$ we have even $l$, so $p_n\le p_l$ by integrating $\lambda^n\le\lambda^l$ against the spectral probability at $o$. Thus $\PP_n(X_k=o)=\frac{p_k p_l}{p_n}\ge p_k$.
+
+For every remaining case take the Cartesian product of the $n$-cycle, the complete bipartite graph $K_{M,M}$ and the line. Here $n\ge3$, and the product is an infinite Cayley graph since $K_{M,M}$ has generators $(u,1)$ for $u\in\Z/M\Z$ on $\Z/M\Z\times\Z/2\Z$. Every closed walk of length $n$ uses an odd number of cycle steps, since the other two factors are bipartite. Its signed displacement on the cycle must be an odd multiple of $n$, forcing all $n$ steps to run around the cycle in one direction. Hence the bridge has distance $\min(k,l)$ at time $k$.
+
+For even $k$ the ordinary walk can return by backtracking. For odd $k$ the remaining radii are at least one and the walk can be at a neighbor. In both cases this gives a strict reversal. In fact with probability $(\frac{M}{M+4})^k$ all the first $k$ steps use the complete bipartite factor. Thus when $r\ge2$, or when $r=1$ and $k$ is odd, the ordinary probability tends to one as $M\to\infty$.
+\end{proof}
+
+\begin{corollary}\label{cor:allradii}
+Let $n=k+l$, $k,l\ge1$. The stochastic comparison at time $k$ holds at every radius on every graph admitting a bridge of length $n$ exactly when $k=1$. On the bipartite subclass, where $n$ is even, the criterion is $k\le2$ or $l\le3$.
+\end{corollary}
+\begin{proof}
+At $k=1$ both distances equal one. For even $n$, even $k$ fails at radius one and odd $k\ge3$ fails at radius zero on the full class. For odd $n$, even $k$ fails at radius zero and odd $k\ge3$ fails at radius one. On bipartite graphs the table covers all radii for $k\le2$ or $l\le3$. Otherwise, for even $k$ take radius two. For odd $k$ take radius one if $k<l$, and radius three if $k\ge l$.
+\end{proof}

@@ -1,0 +1,107 @@
+\section{Positive entropy from the lamps}\label{sec:gap}
+
+\subsection{Near invariance under many multipliers}
+
+Fix $o\in S$. The following estimate compares a product of dependent changes with just one change. For every unit vector $v$ in $\ell^2(G)$,
+\begin{equation}\label{eq:product}
+       \EE\|T_{\delta_o(W_k)}v-v\|_2^2
+             \le k\EE\|T_{\delta_o(W_1)}v-v\|_2^2 .
+\end{equation}
+On functions from $S_+$ to $\ell^2(G)$ with the squared norm integrated against $\pi$, define
+\[
+       (K h)(u)=\sum_{v'\in S_+,\,w\ne e}
+                        K_w(u,v')T_{\delta_o(w)}h(v').
+\]
+Reversibility with inversion of $w$ makes $K$ self-adjoint. It is a contraction by Jensen's inequality and stationarity. Extend $U$ to this Hilbert space by acting on the state only. It is a positive self-adjoint contraction by Section~\ref{sec:events}. Put $M=U^{\frac{1}{2}} K U^{\frac{1}{2}}$, a self-adjoint contraction. For the constant function $\bar v(u)=v$ one has $U^{\frac{1}{2}}\bar v=\bar v$, so
+\begin{align*}
+ \langle\bar v,M^k\bar v\rangle
+    &=\langle\bar v,K(UK)^{k-1}\bar v\rangle\\
+    &=\EE\langle v,T_{\delta_o(W_k)}v\rangle .
+\end{align*}
+Apply $1-t^k\le k(1-t)$ for $-1\le t\le1$ to the spectrum of $M$ to obtain~\eqref{eq:product}.
+
+For $r\ge1$ let $S_r$ consist of all images of $o$ by base words of length at most $r$ for a fixed finite symmetric generating set of $B$. Put
+\[
+     \psi(r)=\EE\min\{|W_1|_\Lambda^2,r^2\}.
+\]
+Assume $\cE(v)\le\frac{\epsilon}{r^2}$ with $0<\epsilon\le1$. The fixed word bound on the finitely many lamp generators at $o$ gives
+\[
+            \|T_{\delta_o(w)}v-v\|_2
+                 \le \min\{2,C|w|_\Lambda\sqrt{\cE(v)}\}.
+\]
+Thus the right hand side of~\eqref{eq:product} is at most $\frac{C' k\psi(r)}{r^2}$. For $x\in S_r$ conjugate the switch at $o$ by a pure base element sending $o$ to $x$. Its translation moves $v$ by at most $Cr\sqrt{\cE(v)}$. By the triangle inequality,
+\begin{equation}\label{eq:many}
+         \EE\|T_{\delta_x(W_k)}v-v\|_2^2
+              \lesssim \epsilon+\frac{k\psi(r)}{r^2}
+                    \qquad (x\in S_r).
+\end{equation}
+
+\subsection{Entropy in one coordinate}
+
+Suppose $h(\mu)>h(\mu_B)$. Proposition~\ref{prop:entropy} supplies $c>0$ with $H(W_k)\ge ck$ for every $k$. Let $v$ be finitely supported with norm one, and take $Z$ with law $\nu=|v|^2$ independently of $W_k$. Write $Z_x$ for its lamp at $x$ and $Z_{\ne x}$ for its base and all other lamps. For
+\[
+                         Z'=\delta_x(W_k)Z
+\]
+we have $Z'_{\ne x}=Z_{\ne x}$, while $W_k$ is determined by $Z',Z_x$. In particular
+\begin{equation}\label{eq:conditional}
+                   H(Z_x\mid Z_{\ne x})\ge H(W_k\mid Z').
+\end{equation}
+
+Fix $\epsilon>0$ small and $r$ large, and take
+\[
+        \cE(v)\le\epsilon/r^2,\qquad
+        k=\left\lfloor\frac{\epsilon r^2}{\psi(r)}\right\rfloor.
+\]
+For fixed $\epsilon$, $k\to\infty$ since $\psi(r)\le r\EE |W_1|_\Lambda$. Couple $Z'$ with another variable $\widetilde Z$ of law $\nu$ independent of $W_k$. Conditional on each value of $W_k$ use the common part of the two probabilities to maximize agreement. For $x\in S_r$, by~\eqref{eq:TV} and~\eqref{eq:many},
+\[
+     \rho=\PP(Z'\ne\widetilde Z)
+        =\EE\|\delta_x(W_k)\nu-\nu\|_{\rm TV}\lesssim\sqrt\epsilon.
+\]
+Denote the disagreement event by $E$. The entropy chain rule gives
+\begin{align*}
+  H(W_k)&=H(W_k\mid\widetilde Z)\\
+        &\le\log2+(1-\rho)H(W_k\mid Z',E^c)+\rho H(W_k\mid E)\\
+        &\le\log2+H(W_k\mid Z')+\rho H(W_k\mid E).
+\end{align*}
+The conditional entropies with an event denote entropies under the corresponding conditional law. A term with zero weight is omitted. For the individual multipliers $w_1,\ldots,w_k$ with product $W_k$, use the product of their marginal laws as a reference probability on the event $E$. As in Section~\ref{sec:entropy}, put $b(w)=-\log\PP(W_1=w)$ on the support of $W_1$. For any $L>0$,
+\begin{align*}
+      \rho H(W_k\mid E)
+        &\le \rho H(w_1,\ldots,w_k\mid E)
+               \le \sum_{i=1}^k \EE[b(w_i)\one_E]\\
+        &\le k\big(L\rho+\EE[b(W_1)\one_{\{b(W_1)>L\}}]\big).
+\end{align*}
+Choose $L$ large using $H(W_1)<\infty$, then $\epsilon$ small, then $r$ large. Equation~\eqref{eq:conditional} and the preceding bounds give $H(Z_x\mid Z_{\ne x})\ge \frac{ck}{2}$ throughout $S_r$.
+
+\subsection{The return bound}
+
+The graph of the finite generating set on $S$ is connected and infinite, so $|S_r|\ge\lfloor r\rfloor+1$. Hence every finitely supported unit vector of energy at most $\frac{\epsilon}{r^2}$ satisfies
+\[
+         \log|\supp v|\ge H(Z)
+              \ge\sum_{x\in S_r} H(Z_x\mid Z_{\ne x})
+              \gtrsim rk\gtrsim \frac{r^3}{\psi(r)}
+\]
+for all sufficiently large $r$. Choose a fixed $a>0$ small enough that the vector of Lemma~\ref{lem:test} has energy at most $\frac{\epsilon}{r^2}$ for
+\[
+                       r=a\sqrt{\frac n{1+R(n)}} .
+\]
+Whenever this $r$ is sufficiently large, the support bounds give
+\begin{equation}\label{eq:truncated}
+       1+R(n)\gtrsim\frac{r^3}{\psi(r)},\qquad
+       \frac{n^{(p+1)/2}}{(1+R(n))^{(p+3)/2}}
+         =\frac{(r/a)^{p+1}}{1+R(n)}
+         \lesssim r^{p-2}\psi(r).
+\end{equation}
+For $p=2$ the right hand side is bounded. Bounded $r$ gives $1+R(n)\gtrsim n$, so~\eqref{eq:lamppower} follows in both cases.
+
+Take $1\le p<2$ and $n=2^j$. Group the indices by $2^\ell\le r<2^{\ell+1}$ for large integers $\ell$. Within each group the summand of~\eqref{eq:lampseries} is
+\[
+             (r/a)^{p+3}\,2^{-j}\asymp 2^{(p+3)\ell-j}.
+\]
+The whole group is therefore bounded by a constant times its first term, even if the indices are not consecutive. By~\eqref{eq:truncated} and $\psi(2t)\le4\psi(t)$, this is at most $C2^{(p-2)\ell}\psi(2^\ell)$. The remaining indices with bounded $r$ contribute $O(2^{-j})$ each. For $s\ge1$, splitting the sum at $2^\ell=s$ gives
+\[
+         \sum_{\ell\ge0}2^{(p-2)\ell}\min\{s^2,2^{2\ell}\}
+              \lesssim_p s^p .
+\]
+Take $s=|W_1|_\Lambda$ and average using~\eqref{eq:markmoment} to prove~\eqref{eq:lampseries}.
+
+Every moment in~\eqref{eq:lampmoment} includes the case $p=1$. In that case~\eqref{eq:lampseries} is precisely convergence of the series in~\eqref{eq:series}. Under divergence the action is recurrent by the first part of Theorem~\ref{thm:wreath}, so a positive entropy gap is impossible. The reverse inequality $h(\mu)\ge h(\mu_B)$ follows by projection.

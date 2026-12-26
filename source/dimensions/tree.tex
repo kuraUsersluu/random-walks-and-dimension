@@ -1,0 +1,119 @@
+\section{Rare visits to slowly moving states}\label{sec:tree}
+
+We now realize every pair in Theorem~\ref{thm:range} for $0\le\gamma<1$. The walk will enter an attachment near level $j$ with probability comparable to $q_j$ and wait there for a mean time comparable to $L_j$. The product $q_jL_j$ controls its contribution to the stopping time. Varying $L_j$ with the product fixed changes its contribution to the return probability. This allows two different time scales in alternating ranges of $j$.
+
+On a weighted graph we use symmetric conductances $c(x,y)>0$ on the edges. Given $m(x)\ge\sum_{y\ne x} c(x,y)$ we take $P(x,y)=\frac{c(x,y)}{m(x)}$ at distinct neighbors, with the remainder assigned to holding. Then $\cE(g)=\sum_{\{x,y\}}c(x,y)(g(x)-g(y))^2$ counts each edge once.
+
+\subsection{The underlying ray}
+
+Start with the ray $0,1,\ldots$, rooted at $o=0$. Give the edge from $j$ to $j+1$ conductance $c_j=\exp(\sqrt j)$. Put
+\[
+ \kappa_0=c_0,\qquad \kappa_j=c_{j-1}+c_j\quad(j\ge1),\qquad
+ R_j=\sum_{i\ge j}c_i^{-1}\asymp (1+\sqrt j)e^{-\sqrt j}.
+\]
+The estimate follows by comparison with the integral of $e^{-\sqrt x}$. Let $Y$ be the walk on this ray with probabilities proportional to conductance and without holding. For $k\ge j$, the probability from $k$ of ever hitting $j$ is $\frac{R_k}{R_j}$. Indeed on $[j,M]$ the probability of hitting $j$ before $M$ is $\frac{R_k-R_M}{R_j-R_M}$ by the first step equations. Let $M$ increase to infinity. On leaving $j$, the probability of never returning is
+\[
+ \frac{c_j}{\kappa_j}\left(1-\frac{R_{j+1}}{R_j}\right)
+ =\frac1{\kappa_jR_j}.
+\]
+Every level is reached almost surely from $0$ since the segment preceding it is finite. Thus the expected number of visits to $j$ from $0$ is
+\[
+ N_j=\kappa_jR_j\asymp 1+\sqrt j .
+\]
+From any starting point it is at most $N_j$. If $\sigma_M$ denotes first hitting $M$ by $Y$, then uniformly from $k<M$,
+\begin{equation}\label{eq:ray}
+ \EE_k\sigma_M\le M^2,\qquad
+ \PP_k(\sigma_M>t)\le 2\exp(-c t/M^2).
+\end{equation}
+Indeed the drift of the squared level is at least one. Sum until $\sigma_M\wedge n$ and take limits. Applying Markov's inequality in blocks of $2M^2$ steps gives the second estimate.
+
+\subsection{The attachments}
+
+For the rest of the tree construction put
+\[
+ v_j=2^j,\qquad
+ A_j=\begin{cases}
+      v_j^\gamma,&0<\gamma<1,\\
+      j^3,&\gamma=0 .
+     \end{cases}
+\]
+The partial sum of the $A_j$ with $v_j<v$ has order $v^\gamma$ in the first case and $(\log v)^4$ in the second. Choose $J_0$ so large that for all $j\ge J_0$ we have $R_j\le1$ and the interval
+\begin{equation}\label{eq:wait}
+ j^5 A_j\le L_j\le v_j R_j
+\end{equation}
+is nonempty, and $\sum_{j\ge J_0}j^{-5}<\frac{1}{4}$. Choose any $L_j$ in this interval. Define
+\[
+ q_j=\frac{A_j}{L_j},\qquad
+ b_j=\frac{q_j}{R_j},\qquad d_j=\frac{q_jv_j}{L_j}.
+\]
+In particular $\frac{A_j}{v_j}\le q_j\le j^{-5}$ and $b_j\le d_j$. At $j$ attach a vertex $z_j$ by an edge of conductance $b_j$. From $z_j$ draw one edge of conductance $d_j$ to the top vertex of a new infinite binary tree. Give each edge inside this tree conductance $\max(1,d_j)$. Each $j$ has its own tree.
+
+For distinct neighbors let $P(x,y)=\frac{c(x,y)}{m(x)}$ with the conductances just specified. At each $z_j$ take $m(z_j)=4q_jv_j$. Everywhere else take $m(x)$ equal to twice the sum of incident conductances. The remaining probability is assigned to holding. These rules give $m\ge1$ and $P(x,x)\ge\frac{1}{2}$ since
+\[
+ \frac{b_j+d_j}{m(z_j)}=\frac14\left(\frac{1}{v_jR_j}+\frac1{L_j}\right)
+ \in \left[\frac1{4L_j},\frac1{2L_j}\right].
+\]
+All vertices have at most three distinct neighbors.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.97,every node/.style={font=\small}]
+\draw[navy,thick] (-4.3,0)--(4.3,0);
+\foreach \x/\y in {-3.2/{j-1},0/{j},3.2/{j+1}}{
+ \fill[navy] (\x,0) circle (2pt) node[below=4pt] {$\y$};
+ \draw[lake,thick] (\x,0)--(\x,2.05);
+ \fill[ember] (\x,.95) circle (2.5pt);
+ \fill[lake] (\x,2.05) circle (2pt);
+ \foreach \s in {-1,1}{
+ \draw[lake,thick] (\x,2.05)--++(.62*\s,.5)--++(-.28,.38);
+ \draw[lake,thick] (\x+.62*\s,2.55)--++(.28,.38);
+ }
+}
+\node[right=4pt,ember] at (0,.95) {$z_j$};
+\node[left=3pt] at (0,.44) {$b_j$};
+\node[left=3pt] at (0,1.52) {$d_j$};
+\node[below] at (-1.6,0) {$c_{j-1}$};
+\node[below] at (1.6,0) {$c_j$};
+\end{tikzpicture}
+\caption{Three consecutive attachments. The vertex $z_j$ has a mean holding time comparable to $L_j$. An excursion into the tree above it can escape forever.}
+\end{figure}
+
+\subsection{The first attachment entered}
+
+At a visit to $j$ on the ray, ignore holding and consider the first move to a distinct neighbor. The probability of going to $z_j$ is
+\[
+ \alpha_j=\frac{b_j}{\kappa_j+b_j}=\frac{q_j}{N_j+q_j}.
+\]
+For $j<J_0$ take $\alpha_j=0$. Conditional on moving along the ray, the probabilities are those of $Y$. After a move to $z_j$ the walk either returns to $j$ or never moves along the ray again. We may therefore generate a full trajectory of $Y$ in advance. Before each ray step make successive independent trials for entering an attachment, returning to the trials whenever an excursion comes back. Stop using this trajectory if an excursion fails to return.
+
+The total expected number of moves from $j$ to $z_j$ is at most
+\begin{equation}\label{eq:entries}
+ N_j\frac{\alpha_j}{1-\alpha_j}=q_j .
+\end{equation}
+Also the probability from $j$ of ever reaching $0$ is at most $\frac{R_j}{R_0}$, and the expected total number of visits to $0$ from $j$, including holding, is at most $\frac{2N_0R_j}{R_0}$. Indeed the root has no attachment and contributes a mean of two steps for each visit of the embedded walk.
+
+To bound the probability that $z_j$ is the first attachment entered, mark each visit of $Y$ to $i$ independently with probability $\alpha_i$. The chance of any mark is at most $\sum_i N_i\alpha_i\le\frac{1}{4}$. Count visits to $j$ up to and including the first marked visit to any level. The expected number lost after that mark is at most $\frac{N_j}{4}$ by the Markov property. Multiplying the expected retained number by $\alpha_j$ gives a lower bound $\frac{3N_j\alpha_j}{4}$ for the desired probability, since inclusion of the current visit only requires that earlier visits were unmarked.
+
+For the stopping estimate we need a time limit on first entry. Count only visits before $\sigma_{2j}$, still stopping the count at the first mark. The additional expected loss is at most $\frac{N_jR_{2j}}{R_j}=o(N_j)$. Before a first mark the only delays are geometric holding times on the ray. The walk $Y$ with these delays has mean time to $2j$ at most $8j^2$ uniformly below $2j$. Its tail at $j^5$ is at most $2e^{-c j^3}$ by the block argument in \eqref{eq:ray}. Since $q_j\ge \frac{A_j}{v_j}\ge2^{-j}$, for all large $j$ we have
+\begin{equation}\label{eq:first}
+ \PP_o(\text{first attachment entered is }z_j\text{ by time }j^5\text{ and before level }2j)\gtrsim q_j .
+\end{equation}
+Here the marked move to $z_j$ replaces the corresponding delayed ray step.
+
+\subsection{The time taken by a returning excursion}
+
+Consider the law $H_j$ of the first return time to $z_j$ from the top vertex of its binary tree, omitting the mass at infinity. At distance $r\ge1$ from $z_j$ in this tree, the function $\phi(r)=2^{-\frac{r}{2}}$ satisfies $P\phi\le\rho\phi$, with $\rho=\frac{1}{2}+\frac{\sqrt2}{3}<1$. This follows because the probability of moving inward conditional on moving is at most $\frac{1}{3}$. Stopping the nonnegative supermartingale $\rho^{-t}\phi(r_t)$ at return or time $n$ and taking limits gives
+\begin{equation}\label{eq:tree}
+ \sum_{t\ge1}\rho^{-t}H_j(t)\le 2^{-1/2}.
+\end{equation}
+Let $F_j(t)$ be the probability, starting at $z_j$, of first reaching $j$ at time $t$. We claim
+\begin{equation}\label{eq:exc}
+ F_j(t)\le C\frac{b_j}{d_jL_j}\exp(-c t/L_j).
+\end{equation}
+Write $W_j$ for the geometric law on $\{1,2,\ldots\}$ of the first move out of $z_j$, with parameter in $[\frac{1}{4L_j},\frac{1}{2L_j}]$. At each such move the chance of choosing $j$ is $\eta_j=\frac{b_j}{b_j+d_j}$. Consequently
+\[
+ F_j=\eta_j\sum_{k\ge0}(1-\eta_j)^k
+       W_j^{*(k+1)}*H_j^{*k},
+\]
+where the zeroth convolution power is the point mass at zero. Multiply each law at time $t$ by $e^{\frac{ct}{L_j}}$. This operation preserves convolution. For $c>0$ sufficiently small the weighted $W_j$ has total mass at most $\frac{11}{10}$ and supremum at most $\frac{C}{L_j}$. Indeed with parameter $p$ its weighted sum is $\frac{p}{p-(1-e^{-\frac{c}{L_j}})}\le\frac{1}{1-4c}$. Take $c\le-\log\rho$ so the weighted $H_j$ has mass at most $2^{-\frac{1}{2}}$. Bound one factor $W_j$ by its supremum and the others by their sums. Summing the geometric series proves \eqref{eq:exc}.
+

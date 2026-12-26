@@ -1,0 +1,48 @@
+\section{A linear lower bound on the rank}\label{sec:rank}
+
+Index the steps by all integers, with step $i$ crossing from time $i-1$ to $i$. Draw the levels $L_i$ independently, as in Section~\ref{sec:law}. Lists will be fixed once for the entire walk. We first analyze one level with all earlier lists fixed.
+
+\subsection{Intervals and their subspaces}
+
+Cut the time axis at all edges with $L_i>j$. The remaining intervals of integers are finite almost surely since each edge is cut with probability $s_j>0$. At level $-1$ take every interval to be a singleton. A level $j$ interval $I$ splits into level $j-1$ intervals $I_1,\ldots,I_q$ in chronological order, separated by the steps of level exactly $j$.
+
+For an interval $I=[l,r]\cap\Z$ form the subspace
+\[
+         U(I)=\operatorname{span}\{1,a_{l+1},a_{l+1}a_{l+2},
+                               \ldots,a_{l+1}\cdots a_r\},
+\]
+using just $1$ for a singleton. The $a_i$ are the multipliers of the middle transformations. If $I$ is a level $j$ interval then $U(I)\subseteq K_j$. For the intervals inside $I$, put $c_1=1$ and let $c_i$ be the product of multipliers from the left endpoint of $I$ up to the left endpoint of $I_i$, excluding the step into $I$ itself. Thus
+\[
+                          U(I)=\sum_{i=1}^q c_i U(I_i).
+\]
+Call $I$ bad if this sum is not direct. Good intervals retain the full sum of the ranks of their parts.
+
+\begin{lemma}\label{lem:loss}
+For each $j\ge0$, after fixing the lists at lower levels, one can choose the list at level $j$ to satisfy~\eqref{eq:characters} and
+\begin{equation}\label{eq:loss}
+ \PP(\text{the level }j\text{ interval containing }0\text{ is bad})
+    \lesssim M_j^{-1}+e^{-D_j s_j/8}+2^{-D_j/2}
+\end{equation}
+with an absolute comparison constant.
+\end{lemma}
+\begin{proof}
+Write $I$ for this interval. If $|I|>\frac{D_j}{2}$, on one side of zero at least $\lfloor \frac{D_j}{4}\rfloor$ consecutive edges are uncut. Thus for $D\ge8$ the probability of this event is at most $2e^{-\frac{D_j s_j}{8}}$.
+
+The number of edges of level $j$ in $I$ has bounded second moment, uniformly in $j$. On each side of zero, inspect just the edges with level at least $j$ in order of increasing distance. At each such edge the conditional chance of level greater than $j$ is $\frac{s_j}{s_{j-1}}\ge\frac{1}{4}$. The number of failures before the first success has a geometric tail. This also accounts for the fact that the interval is sampled at a fixed time.
+
+Sample the new list independently and uniformly in $B_j$. On the level $j$ edges in $I$ that use the list, the chance of repeating an index is $O(\frac{1}{M_j})$ by the second moment bound and a union bound over pairs. Condition on the levels, the lower level transformations, the choices between a full affine step and a list entry, and the selected indices and signs. If there is no repeated index, the multipliers at the separating steps, averaged over the new list and the uniform affine choices, are independent uniform elements of $B_j$. Inversion preserves uniformity. Every $U(I_i)$ is fixed by the conditioning. So are the products of multipliers internal to each $I_i$. Consequently $c_2,\ldots,c_q$ are also independent uniform elements of $B_j$. Indeed each new $c_i$ is the preceding one times a fixed factor and a fresh uniform multiplier.
+
+When $|I|\le \frac{D_j}{2}$ we have $\sum_i\dim U(I_i)\le |I|$. Lemma~\ref{lem:sum} now bounds the conditional probability of a bad interval by $2^{1-\frac{D_j}{2}}$. Including both exceptional events gives~\eqref{eq:loss} on average over the list. Some list satisfies the same bound with twice the constant and also~\eqref{eq:characters}, by Markov's inequality and the failure probability less than $\frac{1}{4}$ for the latter condition. No higher list is involved.
+\end{proof}
+
+\subsection{Simultaneous control of all finite paths}
+
+Since $D_j=D2^j$ and $M_j\ge C D_j$, the bounds on the right of~\eqref{eq:loss}, including the comparison constant, sum to less than $\frac{1}{2}$ for sufficiently large $D$. Indeed for $D\ge8c$ the middle terms are dominated by the last summable sequence in~\eqref{eq:tails} and tend individually to zero as $D\to\infty$. Fix such a $D$ and choose all lists in order by Lemma~\ref{lem:loss}.
+
+For the walk from time $0$ through time $n$, intersect each interval with $[0,n]$. If a full interval has a direct sum, the corresponding sum after restriction is still direct. In fact the partial products on each retained piece span a subspace of the original summand when all products are taken relative to the same starting point. Changing that starting point multiplies the full family by one nonzero scalar.
+
+At level $-1$ the sum of the ranks on the restricted intervals is $n+1$. At each subsequent level its decrease is at most the number of times $0\le i\le n$ belonging to a bad full interval at that level. Eventually $[0,n]$ lies in a single interval, whose restricted rank is the rank in~\eqref{eq:rank}. Taking expectations and using translation invariance of the two-sided sequence of steps gives
+\[
+      \EE\dim\operatorname{span}\{z_0,\ldots,z_n\}\ge (n+1)/2 .
+\]
+This summation uses only the probability of a bad interval at one time. The same list may be used in many different intervals. Equation~\eqref{eq:rank} gives $h(\mu)\ge\frac{\log2}{2}$.

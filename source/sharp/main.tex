@@ -1,0 +1,27 @@
+\input{../common.tex}
+\title[Return estimates at polynomial growth]{Weighted return estimates from a subgraph of polynomial growth}
+\subjclass[2020]{Primary 60J10. Secondary 60G50, 60J45, 31C15}
+\keywords{Random walk, transitive kernel, bridge, return probability, capacity}
+\newcommand{\ball}{\mathcal B}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+Let $a_n$ be the return probability of a positive semidefinite symmetric transitive Markov kernel of norm one. Suppose a fixed invariant symmetric collection of its larger transitions forms a graph with ball volume comparable to $r^D$. Write $d_n=\log(\frac{a_n}{a_{n+1}})$. For $D\ge7$ we prove
+\[
+ a_n e^{nd_n}\le C n^{-3/2}(d_n+1/n)^{(D-3)/2}.
+\]
+The power of $d_n+\frac{1}{n}$ is sharp on the lattice. We give related estimates in degrees five and six. No moment condition is imposed on the remaining transitions. The proof uses capacity to select a distribution of endpoints for a weighted path. Averaging translated columns on the scale of this distribution controls the Green sum after a visit to its support.
+\end{abstract}
+\maketitle
+\input{results.tex}
+\input{columns.tex}
+\input{green.tex}
+\input{capacity.tex}
+\input{paths.tex}
+\input{comparison.tex}
+\input{proof.tex}
+\input{scope.tex}
+\begin{thebibliography}{99}
+\companionrefs
+\end{thebibliography}
+\end{document}

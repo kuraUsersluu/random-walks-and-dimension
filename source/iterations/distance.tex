@@ -1,0 +1,60 @@
+\section{Distance and entropy with increasing depth}\label{sec:distance}
+
+The height of a chain is unbounded in the outer scale. We control all the cursor ranges that occur in a word on one event. The products of the numbers of lamps will then cancel against the reductions in the lengths of the lists of switches.
+
+\subsection{Writing a word}
+
+Suppose a word in a parent has its lifted cursor in $[-R,R]$, $R\ge1$, and write $L_k$ for the maximum word length of a lamp value in $S_k$. In $G$ the endpoint $g$ satisfies
+\begin{equation}\label{eq:outerword}
+      |g|\le C^{1+i} \left(R^d+\sum_{k\le C_d R} k^d L_k\right)
+\end{equation}
+where $i$ is the number of outer scales up to $C_d R$. In a finite group $H_j$ with one scale $K_j$ we have
+\begin{equation}\label{eq:oneword}
+     |g|\le C\left(R^d+
+              \one_{\{K_j\le C_d R\}} K_j^d L_{K_j}\right).
+\end{equation}
+These are the bounds of \paperref{recursive}{lem:box}. We explain why changing the scale list and the child groups preserves the estimates, including the constants in \eqref{eq:oneword}.
+
+First reproduce the marker field and all scales above $C_d R$ by sweeping over the positions with the $O(R^{d-1})$ possible bit labels there. As in the cited lemma, the labels can be prescribed by using fields with coefficients in $\mathbb F_2$ multiplying $\lfloor \frac{z}{2l_i}\rfloor$. The dependence is triangular with diagonal one for the bits at $z\pm l_i$. Split the sweeps by a bounded number of colours at each of the remaining scales so that one lamp receives at most one kind of letter per colour, using the separation of the four sources. This ensures that the preliminary word contributes at most $C^{1+i}$ to each remaining lamp length in the infinite case and $O(1)$ in the case of a single scale. The final field $f$ and cursor are supplied after the lamp corrections.
+
+The residual word has zero markers. The scale-by-scale writing argument of \paperref{recursive}{lem:write} therefore prescribes the residual source parities first and then writes even words at each site. The first part uses at most four letters at each lamp. The second uses the four distinct sources, with all auxiliary changes cancelling in pairs by even parity. These steps require only involutions with the four parity homomorphisms in the child. To leave the smaller scales unchanged, the field on the chosen interval is copied at shifts $3k$ and $3k+\frac{k}{2}$ as in that lemma, using $128k_i\mid \frac{k_{i+1}}{2}$. No such divisibility between different groups is needed in \eqref{eq:oneword}, since it concerns a parent with a single scale. The field construction uses only powers of two $k\ge2^{12}$ within that group.
+
+\subsection{All the lists of switches}
+
+Consider $n$ steps of \eqref{eq:P}. First choose between $r,s$ in each step, leaving a deterministic list of $5n$ letters, each independently used with probability $\frac{1}{2}$. For any such list of length $N\ge1$ in a nonterminal parent, condition on all the moves and $b$ coins. At one lamp the pulse opportunities give a new deterministic list with independent fair coins. Merge successive repetitions of the same letter using their parity. No independence between lists at different sites is required.
+
+We use the following bounds, uniform in the deterministic list. For any fixed $B>0$, outside an event of probability at most $C_B n^{-B}$, the number $R=1+\max|z|$ on the lifted line and the merged length $N'$ at each lamp of a specified scale $K$ satisfy
+\begin{equation}\label{eq:cut}
+          R^2\le C_B N\log(n+2),\qquad
+          N'\le C_B\big(N/K^2+\log(n+2)\big).
+\end{equation}
+Indeed, as in \paperref{recursive}{prop:moment}, the midpoints of successive runs of identical move letters form a simple random walk. The net parity of each run selects between the two next midpoints by an independent fair coin. The lifted cursor stays within one of these midpoints during a run. The first assertion follows by the exponential maximal inequality, and is immediate when there are no move letters. Between successive exits of the midpoint walk to distance $K$ from the preceding stop, a lamp can see at most one letter type by the $4K$ separation. The number of exits has tail at level $l$ bounded by $\exp(\frac{N}{K^2}-cl)$, since the exit time $\rho$ satisfies $\EE\exp(-\frac{\rho}{K^2})\le\frac{1+e^{-\frac{1}{2}}}{2}$ by the maximal inequality for the squared walk. This proves the second assertion for all lamps in that scale.
+
+Start all chains with $k\le C_d(5n+1)$. At each scale of a chain there are at most $C K_j^d$ child lists per parent. Hence there are at most $C^h A^d$ lists in that chain, including the last groups after increasing $C$. Summing over the outer scales gives at most $n^{w+o(1)}$ lists. Each individual conditional list has the required fair coins. This follows down a fixed branch by revealing the moves and $b$ coins of its current list and retaining the unused randomness in its pulses. The union bound uses only these marginal estimates. Thus we can require \eqref{eq:cut} for all nonempty lists at all relevant scales simultaneously, losing probability at most $O(n^{-3})$ by taking $B>w+5$. Empty lists contribute zero length.
+
+\subsection{Accumulation of the distances}
+
+Apply \eqref{eq:outerword} and then \eqref{eq:oneword} along each chain. A term from level $j$ is needed only if the preceding levels all satisfied $K_i\le C_d R_i$, where $R_i$ is the corresponding lifted range bound. For such a level $i$, \eqref{eq:cut} implies
+\[
+        N_{i+1}\le C(\log(n+2))^2 N_i/K_i^2
+\]
+for the length of every merged child list. Along the branch, starting with $N_0=5n$, this gives
+\[
+           N_j\le (C\log^2(n+2))^j \frac{5n}{A_j^2}
+                         \le n^{1+o(1)}/A_j^2 .
+\]
+All $o(1)$ terms here are uniform over the relevant chains since $h=O(\log\log(n+2))$. The factor $C^{1+i}$ of \eqref{eq:outerword} is $n^{o(1)}$ as well, by the outer spacing. Taking successive maxima in \eqref{eq:oneword}, the range term at level $j<h$ therefore contributes at most
+\[
+                n^{o(1)} A_j^d R_j^d
+                    \le n^{\theta+o(1)}
+\]
+by the first inequality of \eqref{eq:cut}. The last group has diameter $O(M)$ by Lemma~\ref{lem:last}, and the list length itself is also an upper bound. This gives at most
+\begin{equation}\label{eq:balance}
+       n^{o(1)} A^d\min(M,n/A^2)
+          \le n^{o(1)}\min\big(k^w,\,n k^{-(2-d)\tau}\big)
+\end{equation}
+for its contribution, by \eqref{eq:prod2} and \eqref{eq:vol}. Uniformity in replacing $A$ here follows by splitting off bounded $k$ and using $k\lesssim n$ on the rest.
+
+The last minimum is at most $n^{\frac{w}{w+(2-d)\tau}}$. This exponent equals $\frac{1}{2}$ if $w\le2$ and $\gamma$ if $w\ge2$. Also $\theta\le\sigma$. The numbers of scales and levels summed are subpolynomial in $n$. The exceptional event costs $O(n^{-2})$ in expectation since the original length is at most $5n$. This proves the upper bound $n^{\sigma+o(1)}$ for the auxiliary walk.
+
+Use the mixture for $P^{2n}$ in Section~\ref{sec:return}. Couple the simple walk at time $n$ to the same walk at time $J$ and allow two extra letters when $J=0$. Since $\EE|J-n|\le\sqrt n$, the distance bound transfers to the simple walk. Comparison with a probability proportional to $\exp(-c|g|)$ for large $c$ gives $H(n)\lesssim 1+L(n)$. Conversely symmetry and Jensen's inequality give $H(n)\ge R(n)$. For $\gamma<\frac{1}{2}$ we also use the field $f$. Given the simple cursor path its bits on the visited interval are independent and uniform. The expected length of this interval is at least a constant times $\sqrt n$, by the second and fourth moments of the simple walk. This proves the two asserted exponents.

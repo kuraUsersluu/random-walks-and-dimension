@@ -1,0 +1,65 @@
+\section{A stationary chain on a finite set}\label{sec:compression}
+
+From now on take $Q$ as in Theorem~\ref{thm:power}. We use finite sets $D$ on which the compression $Q_D$ is irreducible and its top eigenvalue $\lambda$ tends to one. Such sets exist by the variational principle and density of finitely supported vectors, taking a component of largest eigenvalue in each finite compression. We may assume $\lambda\ge\frac{1}{2}$. Choose a strictly positive eigenvector $f$ on $D$ with $\sum_{x\in D}f(x)^2=1$, and extend it by zero off $D$. Then
+\[
+         K(x,y)=\frac{Q_D(x,y)f(y)}{\lambda f(x)}
+               \qquad(x,y\in D)
+\]
+is stochastic and reversible for the probability $f^2$. Let $X$ be the chain with this kernel started in stationarity. For any $i\ge0$ we have
+\begin{equation}\label{eq:similarity}
+              K^i(y,z)=\lambda^{-i}Q_D^i(y,z)\frac{f(z)}{f(y)}
+                  \qquad(y,z\in D).
+\end{equation}
+
+\subsection{Return probabilities in the compression}
+
+For every $i\ge0$ and $y,z\in D$,
+\begin{equation}\label{eq:entry}
+             0\le Q_D^i(y,z)\le Q^i(y,z)\le a_i .
+\end{equation}
+The compression discards paths with nonnegative weight. The last inequality uses positive semidefiniteness of $Q^i$ and its common diagonal. The diagonal loss under the stationary law satisfies
+\begin{equation}\label{eq:loss}
+ \begin{aligned}
+  \EE\big[a_i-Q_D^i(X_1,X_1)\big]
+      &=\sum_{x\in D} f(x)^2\big(a_i-Q_D^i(x,x)\big)\\
+      &\le \langle f,Q^i f\rangle-\langle f,Q_D^i f\rangle
+       \le 1-\lambda^i .
+ \end{aligned}
+\end{equation}
+Indeed every omitted off-diagonal summand in the difference is nonnegative. For fixed $i$ the expected loss therefore tends to zero, including after conditioning on any event of probability bounded below.
+
+\subsection{A downward step and a higher level}
+
+Take $h(x)=\log f(x)$ on $D$. Its one-step difference $\xi_1=h(X_1)-h(X_0)$ has a symmetric distribution by reversibility. Hence
+\[
+ \EE e^{-\xi_1}=\frac1\lambda\sum_{x\in D} f(x)^2\sum_{y\in D}Q(x,y)
+        \le B/\lambda,\qquad
+ \EE \xi_1^2\le2\EE(\cosh\xi_1-1)\le4B .
+\]
+This bound permits arbitrarily small positive entries of $Q$.
+
+Consider the event
+\[
+                 E=\{h(X_1)-h(X_0)\le-2b\}.
+\]
+We claim that $\PP(E)\ge \frac{s^2}{2}$ for all $\lambda$ sufficiently close to one. Since $Qf=\lambda f$ on $D$,
+\[
+ \sum_{x\in D} f(x)^2\sum_{y\notin D}Q(x,y)^2
+   \le \sum_{y\notin D}(Qf)(y)^2\le1-\lambda^2 .
+\]
+Thus the probability that $X_0$ has any transition of weight at least $s$ in $Q$ to a vertex outside $D$ is at most $\frac{1-\lambda^2}{s^2}$. At every other starting point $x$, \eqref{eq:rows} and the eigenvalue equation give at least one $y\in D$ with
+\[
+               Q(x,y)\ge s,\qquad f(y)/f(x)\le\lambda e^{-2b}.
+\]
+The equation at $y$ also gives $\frac{f(y)}{f(x)}\ge \frac{Q(y,x)}{\lambda}$. Consequently $K(x,y)\ge \frac{s^2}{\lambda^2}\ge s^2$, proving the claim.
+
+Starting at time one, measure the time to rise by $b$ from $h(X_1)$,
+\[
+            \tau=\inf\{j\ge0:h(X_{1+j})\ge h(X_1)+b\}.
+\]
+On $E\cap\{\tau>j\}$ every value from time one through time $1+j$ is at most $h(X_0)-b$. Lemma~\ref{lem:maximum} gives the uniform bound
+\begin{equation}\label{eq:survival}
+          \PP(\tau>j\mid E)\le
+          \frac{20\sqrt B}{s^2 b\sqrt{1+j}}\qquad(j\ge0).
+\end{equation}
+At a finite crossing time $1+\tau$ the factor $\frac{f(X_1)}{f(X_{1+\tau})}$ in \eqref{eq:similarity} is at most $e^{-b}$.

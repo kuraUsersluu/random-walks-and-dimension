@@ -1,0 +1,93 @@
+\section{A matrix of averages}
+
+Fix a large positive integer $M$. For $n\ge1$ let
+\[
+ \lambda_n=M\,10^n(n!)^2,\qquad
+ T_n=2^{-n}\lambda_n,\qquad
+ c_n=\exp\Bigl(-\sum_{k=1}^n T_k\Bigr),
+ \qquad c_0=1 .
+\]
+We take $\Lambda=\{\lambda_n:n\ge1\}$. Since $T_{n+1}=5(n+1)^2T_n$,
+\begin{equation}\label{eq:width}
+ T_n\le \log(1/c_n)\le\tfrac54 T_n .
+\end{equation}
+For $j\ge0$ put
+\[
+ t_j=2^{-j},\quad y_j=e^{-t_j},\quad
+ I_j=[y_j e^{-\delta_j},y_j],\qquad
+ \delta_0=M^{-2},\quad \delta_j=2^j c_j\quad (j\ge1).
+\]
+The factor $2^j$ in the lengths will allow a continuous weight vanishing at one. The intervals are disjoint since $\delta_j<t_j$ for $j\ge1$. Their union together with the point one gives the compact set $A$. For $j\ge1$ we have $|I_j|\asymp 2^j c_j$, with absolute constants.
+
+Define
+\[
+ u_n(x)=\frac{1}{c_n}\left(\frac{x}{y_n}\right)^{\lambda_n},
+ \qquad D_{nj}=\frac{c_j}{|I_j|}\int_{I_j}u_n(x)\dd x,
+ \qquad n\ge1,\ j\ge0 .
+\]
+The normalization uses the same scale at both ends of a gap. Indeed $t_{n-1}-t_n=t_n$, and hence
+\[
+ c_{n-1}u_n(y_{n-1})=\frac{c_{n-1}}{c_n}e^{-T_n}=1
+ \qquad\text{and}\qquad c_nu_n(y_n)=1 .
+\]
+
+\begin{lemma}\label{lem:matrix}
+For $H_{nj}=\one_{\{j=n-1\}}+\one_{\{j=n\}}$ we have
+\[
+ \sum_{n\ge1}\sum_{j\ge0}|D_{nj}-H_{nj}|\longrightarrow0
+ \qquad(M\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+When $j=n-1$ or $j=n$, the normalized integrand $c_ju_n$ lies between $e^{-\lambda_n\delta_j}$ and one. Thus the sum of errors at these two entries per row is bounded in total by
+\[
+ \lambda_1 M^{-2}
+ +\sum_{j\ge1}(\lambda_j+\lambda_{j+1})\delta_j=o(1).
+\]
+Here $\lambda_1 M^{-2}=\frac{10}{M}$ and
+$(\lambda_j+\lambda_{j+1})\delta_j\le
+ 4^j(1+10(j+1)^2)T_j e^{-T_j}$, a summable bound uniform for $M\ge1$ since $T_j\ge5^j$.
+
+At all other entries use monotonicity of $u_n$ and
+\begin{equation}\label{eq:entries}
+ D_{nj}\le c_j u_n(y_j)
+ =\frac{c_j}{c_n}\exp\bigl((1-2^{n-j})T_n\bigr).
+\end{equation}
+For $j\le n-2$ even the unscaled value satisfies
+\begin{equation}\label{eq:small}
+ u_n(y_j)\le e^{5T_n/4-3T_n}\le e^{-T_n}
+\end{equation}
+by \eqref{eq:width}. For $j\ge n+1$ the right side of \eqref{eq:entries} is at most $e^{-T_j+T_n}\le e^{-\frac{4T_j}{5}}$. The sum of these remaining entries is bounded by
+$\sum_{n\ge1}n(e^{-T_n}+e^{-\frac{4T_n}{5}})$, which tends to zero.
+\end{proof}
+
+\begin{lemma}\label{lem:cancellation}
+For all sufficiently large $M$ there are real sequences $(b_j)_{j\ge0}$ and $(v_n)_{n\ge1}$ with
+\[
+ b_0=v_1=1,\qquad
+ \tfrac12\le |b_j|,|v_n|\le2,
+\]
+such that
+\begin{align}
+ \sum_{j\ge0}D_{nj}b_j&=0 &&(n\ge1), \label{eq:rows}\\
+ \sum_{n\ge1}D_{nj}v_n&=0 &&(j\ge1), \label{eq:columns}\\
+ \sum_{n\ge1}D_{n0}v_n&>\tfrac12 . \label{eq:first}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose $M$ so that the sum in Lemma~\ref{lem:matrix} is less than $\frac{1}{8}$ and write $E=D-H$. Then $E$ and its transpose each map bounded sequences into $\ell^1$ with norm at most $\frac{1}{8}$.
+
+Given a bounded sequence $b$, solve
+\[
+ \widetilde b_0=1,\qquad
+ \widetilde b_n+\widetilde b_{n-1}=-(Eb)_n\quad(n\ge1).
+\]
+The solution differs from $((-1)^j)_{j\ge0}$ in supremum norm by at most $\|Eb\|_1$, by summing the recursion with alternating signs. Applying the same estimate to differences shows that $b\mapsto\widetilde b$ is a contraction with constant at most $\frac{1}{8}$. Its fixed point satisfies \eqref{eq:rows}, has norm at most $\frac{8}{7}$ and differs from the alternating sequence by at most $\frac{1}{7}$.
+
+For $v$ use the recursion
+\[
+ \widetilde v_1=1,\qquad
+ \widetilde v_{j+1}+\widetilde v_j=-(E^{\mathsf T}v)_j\quad(j\ge1).
+\]
+The same estimate gives a fixed point satisfying \eqref{eq:columns} and within $\frac{1}{7}$ of $((-1)^{n-1})_{n\ge1}$. The left side of \eqref{eq:first} is $1+(E^{\mathsf T}v)_0\ge1-\frac{1}{7}$.
+\end{proof}

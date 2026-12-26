@@ -1,0 +1,26 @@
+\input{../common.tex}
+\title[First returns at logarithmic growth]{Sharp bounds for first returns at logarithmic growth of the renewal function}
+\subjclass[2020]{Primary 60J10. Secondary 60K05, 05C81, 47B36}
+\keywords{First return, renewal function, regular graph, spectral measure, logarithmic growth}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+Let $p_n$ and $f_n$ be the return and first-return probabilities at a state of a reversible chain, and put $G_n=\sum_{k\le n}p_k$. For $c>0$ we prove that $G_n=c\log n+o(\sqrt{\log n})$ implies $G_n^2(f_n+f_{n+1})\sim p_n+p_{n+1}$. At the critical error $\sqrt{\log n}$, if the normalized error has oscillation $L$, the lower limit of the ratio is at least $\exp(-\frac{L^2}{c^2})$. At general diverging error scales with vanishing derivative in logarithmic time, we determine the possible upper limits of the normalized loss and of the logarithmic drop between times $n$ and $2n$. For each pair of upper limits we also determine the region of possible simultaneous limits. Simple one-ended regular graphs of any degree at least three attain these bounds. The upper estimate on the logarithmic loss uses a variable probability of surviving intermediate visits. Two eigenvalues of a family of finite Green matrices control the examples.
+\end{abstract}
+\maketitle
+\input{results}
+\input{interpolation}
+\input{bound}
+\input{layers}
+\input{green}
+\input{terms}
+\input{sharp}
+\input{joint}
+\input{limits}
+\input{dyadic}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{AB} K.~S.~Alexander and Q.~Berger, \emph{Local limit theorems and renewal theory with no moments}, Electron.\ J.\ Probab.\ \textbf{21} (2016). \href{https://arxiv.org/abs/1603.05536v3}{arXiv:1603.05536v3}.
+\companionrefs
+\end{thebibliography}
+\end{document}

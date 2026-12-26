@@ -1,0 +1,93 @@
+\section{A weighted norm estimate}\label{sec:weighted}
+
+We prove the two directions of the estimate for $1<q<\infty$. They apply also to a transitive stochastic kernel normal and bounded on counting $\ell^2$. In that case take the same spectral measure of $|P|=(P^*P)^{\frac{1}{2}}$. The norm is at most one, since
+\[
+             \langle\delta_o,|P|^{2n}\delta_o\rangle=\sum_x p_n(x)^2\le1
+\]
+by normality, and a nonzero spectral projection has constant positive diagonal. For this extension $\pi_n$ denotes the normalized square of the row.
+
+\begin{theorem}\label{thm:weighted}
+For every integer $n\ge1$,
+\begin{equation}\label{eq:weighted}
+ \begin{aligned}
+ \|p_n\|_q&\ge(q-1)
+        \left(\int_0^1 u^{q-2}\lambda(u)^{nq}\dd u\right)^{1/q}
+                                          &&(1<q\le2),\\
+ \|p_n\|_q&\le(q-1)
+        \left(\int_0^1 u^{q-2}\lambda(u)^{nq}\dd u\right)^{1/q}
+                                          &&(2\le q<\infty).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+On the circle the comparison between the norms of the Fourier coefficients and weighted integrals of the decreasing rearrangement is classical. See \cite[\S\S9.43 and 9.5, pp.~208--211]{Zygmund}. For convolution on discrete groups the lower bound with an unspecified positive constant depending on $q$ is the Hardy--Littlewood form of the Paley inequality. In \cite[Theorem~3.1, eq.~(3.2)]{AR} take both exponents equal to $q$ and the weight $\frac{1}{u}$. Its weak $L^1$ norm is one, and the decreasing singular values are $\lambda(u)^n$ on $(0,1)$ and zero beyond that interval. The constant matters at the endpoint. In the normalization of \cite[Theorem~3.1, eq.~(3.2)]{AR2} the displayed constant one for this weight fails at a point mass. The weighted norm is then $(q-1)^{-\frac{1}{q}}>1$ for $1<q<2$. We need an explicit constant whose logarithm vanishes linearly at two.
+
+\subsection{Truncation at a spectral level}
+
+Write $(P^*)^n=U|P|^n$, with $U$ zero on the kernel. For any nonnegative bounded Borel function $G$ vanishing at zero, consider the column
+\[
+              a=U G(|P|)\delta_o,\qquad g(u)=G(\lambda(u)).
+\]
+Suppose for now that $G$ is nondecreasing. The column has squared norm $\int_0^1 g^2$. Each entry has modulus at most $\int_0^1g$, by splitting $G(|P|)$ into square roots, using the constant diagonal and the commutation of $U$ with $|P|$.
+
+For $t\ge0$ put
+\[
+        m(t)=|\{u:g(u)>t\}|,\qquad
+        A(t)=\int_0^1(g(u)-t)_+\dd u=\int_t^\infty m(z)\dd z .
+\]
+Split $G$ as $(G-t)_++\min(G,t)$. The first column has entries of modulus at most $A(t)$. The second has squared norm $\int_0^1\min(g,t)^2$. Thus
+\[
+       \sum_x(|a(x)|-A(t))_+^2\le 2\int_0^t z m(z)\dd z .
+\]
+The function $A$ is continuous and strictly decreasing up to the essential supremum of $g$. At levels $v\ge A(0)$ the sum at threshold $v$ vanishes. We have therefore proved
+\begin{equation}\label{eq:truncate}
+       \sum_x(|a(x)|-v)_+^2
+                   \le 2\int_{\{t:A(t)>v\}}t m(t)\dd t
+                       \qquad(v>0).
+\end{equation}
+
+Let $q>2$. Integrating~\eqref{eq:truncate} against $v^{q-3}\dd v$ and using $A'=-m$ almost everywhere gives
+\begin{align*}
+       \sum_x |a(x)|^q
+        &\le q(q-1)\int_0^\infty t m(t) A(t)^{q-2}\dd t
+         =q\int_0^\infty A(t)^{q-1}\dd t .
+\end{align*}
+Indeed the integral of $(p-v)_+^2$ with this weight is $\frac{2p^q}{q(q-1)(q-2)}$ for $p\ge0$. By H\"older's inequality applied to the middle integral,
+\[
+                 \|A\|_{q-1}\le(q-1)\|t m(t)\|_{q-1}.
+\]
+Since $g$ decreases, integration over $0<u<m(t)$ gives
+\[
+       \int_0^1 u^{q-2}g(u)^q\dd u
+             =\frac q{q-1}\int_0^\infty (t m(t))^{q-1}\dd t .
+\]
+Combining the estimates proves
+\begin{equation}\label{eq:inverse}
+      \|a\|_q\le(q-1)\left(\int_0^1u^{q-2}g(u)^q\dd u\right)^{1/q}.
+\end{equation}
+Use $G(x)=x^n$ for the upper bound in~\eqref{eq:weighted}. Equality at $q=2$ is the squared norm identity.
+
+\subsection{Duality and atoms}
+
+Suppose $1<q<2$ and put $q'=\frac{q}{q-1}$. The required test function in the spectral coordinate is
+\[
+                    w(u)=u^{q-2}\lambda(u)^{n(q-1)} .
+\]
+It may vary along an interval on which $\lambda$ is constant. To account for this, replace $w$ first by $w\wedge j$, then by the conditional mean of that function given $\lambda$. Denote the result by $g_j=G_j\circ\lambda$. It averages on the intervals of constancy of $\lambda$ and agrees with $w\wedge j$ elsewhere, up to null sets. Thus $G_j$ may be chosen nonnegative, nondecreasing, bounded by $j$ and vanishing at zero.
+
+For each $t>0$,
+\[
+             \int_0^1(g_j-t)_+\le\int_0^1((w\wedge j)-t)_+
+\]
+by convexity. The proof of~\eqref{eq:inverse} up to the term $q'\int A^{q'-1}$ therefore bounds the $q'$th power of the norm of the corresponding column $a_j$ by
+\[
+       (q'-1)^{q'}\int_0^1 u^{q'-2}w(u)^{q'}\dd u
+                     =(q'-1)^{q'}\int_0^1 u^{q-2}\lambda(u)^{nq}\dd u .
+\]
+Pairing with the endpoint column gives
+\[
+         \int_0^1\lambda^n(w\wedge j)
+              =\langle a_j,p_n\rangle
+              \le \|a_j\|_{q'}\|p_n\|_q .
+\]
+Let $j$ tend to infinity. The integral tends to $\int_0^1 u^{q-2}\lambda(u)^{nq}\dd u$, a finite positive number. Divide out its $\frac{1}{q'}$ power and use $\frac{1}{q'-1}=q-1$. This proves the other direction of Theorem~\ref{thm:weighted}.

@@ -1,0 +1,61 @@
+\section{Successive changes of one lamp}\label{sec:events}
+
+We now prove the second part of Theorem~\ref{thm:wreath}. Assume the walk on $S$ is recurrent, and impose the other hypotheses of that part. Write
+\[
+          g_i=(f_i,b_i),\qquad X_i=(\eta_i,Y_i).
+\]
+For a fixed $x\in S$, the $i$-th multiplier of the lamp at $x$ is $f_i(u)$ where $u=Y_{i-1}^{-1}x$. At the next time the state is $b_i^{-1}u$. For each $w\in\Lambda$ define
+\[
+    P_w(u,v)=\sum_{\substack{(f,b):\,b^{-1}u=v\\ f(u)=w}}\mu(f,b).
+\]
+Symmetry gives $P_w(u,v)=P_{w^{-1}}(v,u)$ since the inverse increment has lamp value $f(u)^{-1}$ at $v$. Let
+\[
+      Q=P_e,\qquad a(u)=\sum_{w\ne e,v}P_w(u,v),\qquad
+      A=\sum_u a(u)=\EE|\supp f_1|.
+\]
+Thus $Q$ describes steps leaving the tracked lamp unchanged. We have $0<A<\infty$ by generation and~\eqref{eq:lampmoment}. Each fixed lamp changes infinitely often almost surely. Indeed the state returns infinitely often to a site with $a(u)>0$, at each such visit giving a new trial of probability $a(u)$.
+
+\subsection{The state before a change}
+
+Restrict to $S_+=\{u:a(u)>0\}$ with probability $\pi(u)=\frac{a(u)}{A}$. A change from state $u$ has joint law of the multiplier and new state
+\[
+          K_w(u,v)=P_w(u,v)/a(u),\qquad w\ne e.
+\]
+Symmetry puts $v$ in $S_+$ and yields
+\[
+               \pi(u)K_w(u,v)=\pi(v)K_{w^{-1}}(v,u).
+\]
+After the change the chain runs until just before the next change. This intervening part has transition kernel
+\[
+                     U(u,v)=\sum_{l\ge0}Q^l(u,v)a(v)
+                        \qquad (u,v\in S_+).
+\]
+Here powers of $Q$ are taken on the whole of $S$. The rows of $U$ sum to one by recurrence. Both $\sum_{w\ne e}K_w$ and $U$ are reversible for $\pi$.
+
+We also need positivity of $U$ on $\ell^2(\pi)$. Replace $Q^l$ in this formula by $q^l Q^l$ for $0<q<1$. For a finitely supported function $h$ the resulting quadratic form is
+\[
+              A^{-1}\langle ah,(I-qQ)^{-1}ah\rangle_{\ell^2(S)}
+                        \ge0
+\]
+where $ah$ is extended by zero. Indeed $Q$ is a symmetric substochastic contraction. Take $q\uparrow1$ and use density and boundedness of $U$ to obtain the assertion.
+
+Start with law $\pi$, alternate a change by the kernels $K_w$ with a transition by $U$, and let $W_k$ be the ordered product of the first $k$ multipliers. The law of every individual multiplier is that of $W_1$, and
+\begin{equation}\label{eq:markmoment}
+    \EE |W_1|_\Lambda^p=\frac1A\EE\sum_x |f_1(x)|_\Lambda^p<\infty,
+     \qquad \EE |W_k|_\Lambda^p\le k^p\EE |W_1|_\Lambda^p .
+\end{equation}
+
+\subsection{Averaging over all sites}
+
+For a change of the lamp at $x$ at time $i$, let $W_{i,k}(x)$ denote the product of that multiplier and the next $k-1$ multipliers changing that same lamp, continuing the path indefinitely. For every nonnegative function $\psi$ on $\Lambda$,
+\begin{equation}\label{eq:average}
+      \EE\sum_{x:\,\eta_i(x)\ne\eta_{i-1}(x)}\psi(W_{i,k}(x))
+                            = A\EE\psi(W_k).
+\end{equation}
+Indeed, given the path through time $i-1$, summing over $x$ sums once over every state $u=Y_{i-1}^{-1}x$. The probability of a change is $a(u)$, and conditional on it the subsequent changes follow the kernels just computed.
+
+Let $D_n$ be the number of sites that change at least once up to time $n$. Then
+\begin{equation}\label{eq:sites}
+                         \EE D_n=o(n).
+\end{equation}
+For a fixed $u\in S$, the expected size of $\{Y_i u:0\le i<n\}$ is sublinear. The probability that $Y_i u$ is new is the probability of no return to $u$ up to time $i$ for the projected walk. Indeed compare $Y_i u$ to all earlier points, testing the suffixes $b_j\cdots b_i$ in increasing order of their length. These are the successive left products of the reversed independent increments. The probability tends to zero by recurrence, giving the claim by summation. This is the inverted orbit estimate of \cite[Lemma~3.1]{BE}. For changes at states in a fixed finite set use this argument at each state. For all remaining states bound the expected number of changes by $n$ times the sum of $a(u)$ outside the set, which can be made arbitrarily small relative to $n$.

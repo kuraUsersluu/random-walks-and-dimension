@@ -1,0 +1,47 @@
+\section{A uniform estimate for distance}\label{sec:distance}
+
+Use the following symmetric law on each group, including the finite ones. For each involution $u$ write $P_u=\frac{I+T_u}{2}$ for the average of the identity and right translation by $u$. As a convolution operator take
+\begin{equation}\label{eq:mu}
+                   P=P_pP_b\,\frac{P_r+P_s}{2}\,P_bP_p .
+\end{equation}
+It is a positive contraction. Its cursor, except in the terminal group, is a lazy simple random walk, moving to each neighbour with probability $\frac{1}{4}$. We refer to each of the two independent coins for $p$ in a step as a pulse opportunity, whether or not it results in a pulse. Later we pass to the simple walk of~\eqref{eq:walk}.
+
+The estimate below is uniform in the schedule of the coins. A deterministic list of $n$ letters from $r,s,b,p$ is given. Each letter is independently used with probability $\frac{1}{2}$ and otherwise omitted. Denote the resulting element by $Y$.
+
+\begin{proposition}\label{prop:moment}
+For $0<\epsilon<1-\beta$, and every sufficiently large fixed $p_0<\infty$,
+\[
+                     \big(\EE |Y|^{p_0}\big)^{1/p_0}
+                          \le C_{\epsilon,p_0} n^{\beta+\epsilon}
+\]
+in all the finite groups and in $G$, for every list. In particular this holds, with a change of constant, for $n$ steps of~\eqref{eq:mu}.
+\end{proposition}
+
+\begin{proof}
+We first control the cursor for a deterministic list. Delete the other two letters when reading the moves and group consecutive identical move letters into runs. Each run uses a single edge. Its final parity is a fair independent bit. The midpoints of the successive edges form a simple random walk on a translate of the integers, lifted to the line. Indeed the next edge type is the other type, and the two possible endpoints of the present run lead to midpoints one unit to either side. At all intervening times the cursor is on the edge of its current run, with the endpoints used also for any initial or final switches.
+
+Put $R=1+\max|z|$ for the lifted cursor over the list. For a scale $k$, count the successive exits of the midpoint walk to distance $k$ from its preceding stopping position, starting with the first midpoint. Write $N_k$ for the count. Use $R=1$, $N_k=0$ in the absence of moves. For $n\ge1$ we have
+\begin{equation}\label{eq:range}
+  \PP(R\ge u)\le C e^{-c u^2/n},\qquad
+  \|1+N_k\|_v\le C_v(1+n/k^2)\quad(1\le v<\infty).
+\end{equation}
+The first estimate follows from the exponential maximal inequality for simple walk. For the second, its first exit time $\tau$ to distance $k$ satisfies $\PP(\tau\le \frac{k^2}{2})\le\frac{1}{2}$ by the maximal inequality for the squared walk. Thus $\EE e^{-\frac{\tau}{k^2}}\le \frac{1+e^{-\frac{1}{2}}}{2}<1$. Applying this to successive independent exit times bounds $\PP(N_k\ge l)$ by $\exp(\frac{n}{k^2}-cl)$, which gives the moment estimate.
+
+Condition on the moves and on all the $b$ coins. The remaining pulse coins are still independent. At any one lamp the list of possible switches becomes a deterministic list of its four letters with independent fair coins. Consecutive equal letters can be merged since their net parity is fair. Between successive exits in the definition of $N_k$ the cursor spans less than $4k$, so only one type of letter can occur there by Lemma~\ref{lem:sources}. Including a possible last interval, the merged list has length at most $C(1+N_k)$. This reasoning uses no independence between different lamps.
+
+Write $t=\beta+\epsilon$ and choose $p_0$ so that $\frac{d}{p_0}<2\epsilon$. We prove the estimate with constant $B$ by induction on the largest scale. Assume it for every smaller group. Taking the sum of conditional $p_0$-moments over the $O(k^d)$ lamps bounds the moment of the maximum $L_k$. By Cauchy--Schwarz in the conditioning variables and~\eqref{eq:range},
+\begin{align*}
+ \|\one_{\{AR\ge k\}} L_k\|_{p_0}
+ &\le C_{p_0} B k^{d/p_0}(1+n/k^2)^t e^{-c_{p_0}k^2/n},\\
+ k^d\|\one_{\{AR\ge k\}} L_k\|_{p_0}
+ &\le C'_{p_0} B n^t k^{d/p_0-2\epsilon}.
+\end{align*}
+The second line uses $d=2\beta$ and boundedness of $(1+u)^t e^{-c_{p_0}u}$.
+
+In Lemma~\ref{lem:box}, $j=O(\sqrt{\log(n+2)})$, since $R\le n+1$. The first term of~\eqref{eq:short} has $L^{p_0}$ norm at most $C_{\epsilon,p_0}n^{\beta+\epsilon}$ by~\eqref{eq:range}. By the triangle inequality, the contribution from $i>i_0$ is at most
+\[
+                 C'_{p_0} B n^t\sum_{i>i_0}
+                              C^{1+i} k_i^{d/p_0-2\epsilon}.
+\]
+Fix $i_0$ so the coefficient of $Bn^t$ is at most $\frac{1}{2}$. The earlier scales have lamp groups of bounded diameter, independently of the largest scale, and contribute a bounded amount. Taking $B$ sufficiently large closes the induction, including $G_0$. The same estimate at the infinite group now uses the finite-group result. For~\eqref{eq:mu}, first choose $r$ or $s$ independently at each step, then use the proposition on the resulting list of $5n$ letters.
+\end{proof}

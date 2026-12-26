@@ -1,0 +1,84 @@
+\section{The truncated covariance and the midpoint}\label{sec:smoothing}
+
+For $R>0$ let
+\[
+             \Sigma_R=\sum_{|x|\le R}xx^{\mathsf T}Q(x).
+\]
+Since finitely many elements of the support generate $\Z^d$, $\Sigma_R$ is bounded below by a positive multiple of the identity for all sufficiently large $R$. We have $\Sigma_R\le R^2 I$.
+
+\begin{lemma}\label{lem:smoothing}
+Fix $0<\delta<\frac{1}{2}$ and set $R=j^{\frac{1}{2}-\delta}$. For all large $j$ and $x\in\Z^d$,
+\begin{align}
+ 0\le 1-\frac{Q^j(x)}{a_j}&\le \frac Cj x^{\mathsf T}\Sigma_R^{-1}x ,
+                       \label{eq:flat}\\
+ b_j&\le\frac{C}{j^{d/2}\sqrt{\det\Sigma_R}} .\label{eq:mid}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $D(t)=t^{\mathsf T}\Sigma_R t$ on the indicated cube, and abbreviate normalized torus measure to $\dd m(t)$. The key estimate is
+\begin{equation}\label{eq:torus}
+               \int D(t)\phi(t)^j\dd m(t)\lesssim a_j/j .
+\end{equation}
+We separate a fixed fraction of the steps whose lengths are at most $R$. Define a law $A$ by $A(x)=\frac{Q(x)}{2}$ for $0<|x|\le R$, no mass outside this ball, and the remaining mass at zero. With $\alpha=\frac{Q(0)}{2}$ we have
+\[
+       Q=\alpha A+(1-\alpha)B
+\]
+for a symmetric probability law $B$. Put $\psi=\widehat A$. Then $0\le\psi\le1$ by the holding probability. Uniformly for large $R$,
+\begin{equation}\label{eq:local}
+ \begin{aligned}
+ 1-\psi(t)&\gtrsim |t|^2 &&(t\in[-\pi,\pi]^d),\\
+ 1-\psi(t)&\asymp D(t) &&(|t|\le1/R).
+ \end{aligned}
+\end{equation}
+For the first line retain a fixed finite generating set. Its contributions to $1-\psi$ vanish together only at zero and give a positive definite quadratic lower bound near zero. The second follows by comparing $1-\cos(t\cdot x)$ with $(t\cdot x)^2$ when $|x|\le R$.
+
+\smallskip
+\noindent\emph{Integration against even powers of the remaining steps.}
+Let $H=\widehat B^{\,l}$ for an even nonnegative integer $l$. This is a nonnegative function with nonnegative Fourier coefficients. For the ellipsoid
+\[
+                   E=\{t:D(t)\le 1/j\}
+\]
+and every translate in the torus we have
+\begin{equation}\label{eq:ellipsoid}
+                \int_{v+E}H\dd m\le C_d\int_E H\dd m .
+\end{equation}
+Indeed the convolution $\one_{\frac{E}{2}}*\one_{\frac{E}{2}}$ with respect to normalized measure is supported on $E$, bounded by $m(\frac{E}{2})$ and at least $2^{-d}m(\frac{E}{2})$ on $\frac{E}{2}$ because for $t\in \frac{E}{2}$ the intersection of $\frac{E}{2}$ and $t-\frac{E}{2}$ contains $\frac{t}{2}+\frac{E}{4}$. It has nonnegative Fourier coefficients since $\frac{E}{2}$ is symmetric. Thus its convolution with $H$ is largest at zero. This proves \eqref{eq:ellipsoid} first with $v+\frac{E}{2}$ on the left. Cover $E$ by a bounded number of translates of $\frac{E}{2}$, using a linear change of variables. All these ellipsoids about zero are contained in the cube for large $j$.
+
+For $\frac{\alpha j}{4}\le k\le j$ we claim
+\begin{equation}\label{eq:mixed}
+    \int D\psi^k H\dd m\lesssim\frac1j\int \psi^k H\dd m .
+\end{equation}
+On $E$, $|t|\lesssim j^{-\frac{1}{2}}<\frac{1}{R}$ and $\psi^k\gtrsim1$ by \eqref{eq:local}. For $|t|\le\frac{1}{R}$ split the left integral according to $s\le jD(t)<s+1$, $s=0,1,\ldots$. Each set is covered by at most $C_d(1+s)^{\frac{d}{2}}$ translates of $E$ by the same linear change of variables. There $\psi^k\le e^{-cs}$. Thus the contribution is bounded by
+\[
+             \frac Cj\sum_{s\ge0}(1+s)^{1+d/2}e^{-cs}\int_E H\dd m .
+\]
+Outside $|t|\le\frac{1}{R}$ we have $D(t)\le C_d R^2$ and $\psi^k\le e^{-\frac{cj}{R^2}}$. Since $E$ contains a ball of radius $\frac{1}{R\sqrt j}$, \eqref{eq:ellipsoid} gives $\int H\dd m\le C_d(R\sqrt j)^d\int_E H\dd m$. Here $\frac{j}{R^2}=j^{2\delta}$, so the outside contribution is $o(\frac{1}{j})\int_E H\dd m$. This proves \eqref{eq:mixed}.
+
+\smallskip
+\noindent\emph{The binomial sum.}
+Expand $\phi^j=(\alpha\psi+(1-\alpha)\widehat B)^j$. Use $k$ for the exponent of $\psi$. Terms outside
+\[
+                      \alpha j/2\le k\le (1+\alpha)j/2
+\]
+contribute at most $C R^2 e^{-cj}$ in absolute value to \eqref{eq:torus} by the binomial tail estimate. This is $o(\frac{a_j}{j})$ since $a_j^{\frac{1}{j}}\to1$. For a remaining term with $l=j-k$ odd use
+\[
+              \psi^k|\widehat B|^l
+  \le\tfrac12\big(\psi^{k-1}\widehat B^{\,l+1}
+                       +\psi^{k+1}\widehat B^{\,l-1}\big).
+\]
+The two neighboring binomial weights are comparable with the original weight uniformly on this interval. We can therefore apply \eqref{eq:mixed} to the even exponents, including these neighbors. Each unweighted integral $\int \psi^k\widehat B^{\,j-k}\dd m$ is the mass at zero of a convolution of probability laws, hence nonnegative even for odd $j-k$. Their binomial average is $a_j$. This proves \eqref{eq:torus}.
+
+Finally Fourier inversion and Cauchy--Schwarz give
+\[
+ a_j-Q^j(x)
+   =\int (1-\cos(t\cdot x))\phi(t)^j\dd m(t)
+   \le \frac{x^{\mathsf T}\Sigma_R^{-1}x}2\int D\phi^j\dd m .
+\]
+This proves \eqref{eq:flat}. It gives $Q^j(x)\ge \frac{a_j}{2}$ for $x^{\mathsf T}\Sigma_R^{-1}x\le c j$ with $c>0$ small. The ellipsoid contains at least $c' j^{\frac{d}{2}}\sqrt{\det\Sigma_R}$ lattice points. Indeed its shortest semiaxis tends to infinity, so unit cubes centered at those points cover half the ellipsoid in each direction for large $j$. Now sum $Q^j(x)^2$ over the points and use $\sum_x Q^j(x)^2=a_{2j}$.
+\end{proof}
+
+For $d=2$, transience alone forces $\det\Sigma_R\to\infty$. Indeed, if $\operatorname{tr}\Sigma_R$ stayed bounded, then $1-\phi(t)\le C|t|^2$ by the finite second moment of $Q$. Since $\phi\ge0$, monotone convergence would give
+\[
+ \sum_{j\ge0}a_j=\int_{[-\pi,\pi]^2}\frac{1}{1-\phi(t)}\,\frac{\dd t}{(2\pi)^2}=\infty
+\]
+by integration near zero. Thus the larger eigenvalue of $\Sigma_R$ tends to infinity, while the smaller one stays bounded below by a positive constant. It follows from \eqref{eq:mid} that $j b_j\to0$.

@@ -1,0 +1,33 @@
+\subsection{A doubling measure at the infimum of its upper exponents}
+
+The series in Theorem~\ref{thm:series} need not diverge for spaces satisfying \eqref{eq:pi}. This can happen even when the infimum of the admissible volume exponents equals $\beta$. To see this, take $X=[0,1]$, $\beta=p$, and for $\nu>0$ use
+\[
+ w(t)=t^{p-1}(1+\log(1/t))^{-\nu},\qquad \dd\mu=w(t)\dd t .
+\]
+Use the gradient energy and the domain of Proposition~\ref{prop:circle} on the interval with no identification. The completeness and lower semicontinuity arguments apply on interior subintervals. Truncating first, cutting off near zero as before at cost $O((1+\log(\frac{1}{\delta}))^{-\nu})$ for each bounded function, and reflecting at one for mollification give a dense Lipschitz core. Distance cutoffs give \eqref{eq:cut} by the doubling estimate below.
+
+The weight is increasing and $w(2t)\le Cw(t)$ for $t\le\frac{1}{2}$. For $r\le1$ the rightmost quarter of a ball about $x$ has length at least $\frac{r}{4}$ and weight comparable to $w(\min(1,x+r))$. Thus
+\[
+ \mu(B(x,r))\asymp r w(\min(1,x+r)).
+\]
+For $0<r\le R\le1$ this gives
+\[
+ \frac{\mu(B(x,R))}{\mu(B(x,r))}
+ \le C(R/r)^p (1+\log(R/r))^\nu .
+\]
+In particular every exponent above $p$ works, and balls at zero rule out exponent $p$. On each ball with endpoints $a,b$, monotonicity of $w$ and H\"older's inequality give, for $a<t<b$,
+\[
+ |f(t)-f(b)|^p w(t)\le(b-t)^{p-1}\int_t^b |f'|^p w\dd s .
+\]
+The trace at $b>0$ exists by ordinary one-dimensional Sobolev regularity there. Integration and comparison with the average give \eqref{eq:pi} without enlargement.
+
+We claim the optimal $c_A$ has order $(1+\log A)^{1-p-\nu}$. Write the two centers in increasing order as $x,x+r$, using doubling to exchange their roles. When $x\ge r$, the weight is comparable to $w(x)$ between them, so H\"older's inequality gives $\cE(u)\ge c H(x,r)$. When $x<r$, the prescribed values hold by continuity at $x+\frac{r}{A}$ and $x+r-\frac{r}{A}$. As the weight is increasing,
+\[
+ \begin{aligned}
+ \cE(u)^{-1/(p-1)}
+ &\le \int_{x+r/A}^{x+r-r/A}w(t)^{-1/(p-1)}\dd t\\
+ &\le \int_{r/A}^{r}(1+\log(1/t))^{\nu/(p-1)}\frac{\dd t}{t}\\
+ &\le (1+\log A)^{1+\nu/(p-1)}(1+\log(1/r))^{\nu/(p-1)} .
+ \end{aligned}
+\]
+This gives the claim from below since $H(x,r)\asymp (1+\log(\frac{1}{r}))^{-\nu}$. For the upper estimate use the centers zero and one and interpolate between the plateaux on $[\frac{1}{A},1-\frac{1}{A}]$ with derivative proportional to $w^{-\frac{1}{p-1}}$. The integral of this density is comparable to $(1+\log A)^{1+\frac{\nu}{p-1}}$, and its power $1-p$ is the energy after normalization. The terms in \eqref{eq:series} now have order $j^{-1-\frac{\nu}{p-1}}$. The direct interval proof of \eqref{eq:pi} uses the monotonicity of the weight along every segment, information lost in a bound using just $c_A$.

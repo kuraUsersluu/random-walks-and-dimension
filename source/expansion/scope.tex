@@ -1,0 +1,19 @@
+\section{The information in the midpoint and the spectral measure}\label{sec:scope}
+
+The midpoint hypothesis \eqref{eq:rapid} serves two purposes. It bounds the relative contribution of a split into two long pieces through Lemma~\ref{lem:middle}, and it controls every polynomial moment of the short pieces in the Taylor remainder through Lemma~\ref{lem:short}. The corresponding assumption on $u_n$ alone would not give the first of these controls by spectral arguments alone. The reversible chain of \paperref{transitive}{prop:obstruction} has spectral radius one, positive spectrum, $u_n=O_M(n^{-M})$ for all $M$ and $j b_j\to0$. Yet $\liminf \frac{f_n}{p_n}=0$ there. In that construction entire intervals contribute to the probability sums after the exponential weights cancel. The chain lacks transitivity, so the example isolates the limitation of a proof using just the return moments. The proofs of the qualitative limits for walks with finite row support in \paperref{amenable}{thm:amenable} and \paperref{harmonic}{thm:main} use the geometry of translates to control such intervals.
+
+Formula \eqref{eq:profile} concerns the expected number of points of a given local time. The corresponding convergence for random counts under an exponential weight is treated in \paperref{occupation}{cor:profile}.
+
+Even when \eqref{eq:scales} holds, replacing each $d_{n,k}$ by its equivalent need not preserve the stated precision of a truncated sum. Already for $k=1$ the next term in \eqref{eq:first} is on scale $d_{n,2}$. To read its coefficient after replacing $d_{n,1}$ by $\frac{\gamma h(j)}{j}$ would require an error $o(d_{n,2})$ in that replacement, or a separate expansion for the error. Formula \eqref{eq:difference} keeps the individual scales accessible from ordinary return probabilities.
+
+For the random range, \eqref{eq:variance} separates variation of the spectral parameter from errors in treating visits in disjoint time intervals. At even lengths the former can be written using only adjacent ratios,
+\[
+ d_{2j,2}-d_{2j,1}^2
+ =\frac{a_{j+1}}{a_j}
+       \left(\frac{a_{j+2}}{a_{j+1}}-\frac{a_{j+1}}{a_j}\right).
+\]
+The sum over $j$ of this quantity is finite by monotonicity and telescoping. Thus under $\sum_j j b_j<\infty$,
+\[
+ \frac1N\sum_{j=N}^{2N}\Var_{2j}(R_{2j}/(2j))=O(1/N).
+\]
+A pointwise equivalent on scale $\frac{1}{n}$ also involves the close pairs of times in the proof of \eqref{eq:twowindows}. The estimates there bound their total by $O(n)$ before normalization. To obtain a constant at that scale one would need to evaluate their contribution, including loops crossing the boundary between the two intervals. This is precisely the error that becomes negligible in \eqref{eq:L2} when the first correction is larger than $n^{-\frac{1}{2}}$.

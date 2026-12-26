@@ -1,0 +1,21 @@
+\section{Realization of the whole region}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open}]
+Necessity was proved in Section~\ref{sec:results}. For the converse take the two walks in Lemmas~\ref{lem:equal} and~\ref{lem:speed}. Their respective triples are
+\[
+\begin{array}{c|ccc}
+ &\text{speed}&\text{entropy}&\text{return}\\ \hline
+ \text{equal speed and entropy exponents}&\beta&\beta&\gamma\\
+ \text{prescribed speed}&\alpha&b&b/(1+b)
+\end{array}
+\qquad b=\max(1/2,2\alpha-1).
+\]
+The upper speed inequality in~\eqref{eq:region} and $\beta\ge\frac{1}{2}$ give $b\le\beta$. Since $\frac{b}{1+b}\le\frac{\beta}{1+\beta}\le\gamma$ and $\beta\le\alpha$, the three column maxima are precisely $\alpha,\beta,\gamma$. Apply Lemma~\ref{lem:product}. The degrees can be chosen uniformly since the possible denominators in the two lemmas are bounded. The product has exponential growth by either factor.
+\end{proof}
+
+There is also a shorter construction of a nonempty open set, independent of the recursion. It identifies the role of the return exponent in the proof. For $\frac{3}{4}<\alpha<1$ and
+\begin{equation}\label{eq:smaller}
+       2\alpha-1<\beta<\alpha,\qquad
+              \frac{\beta}{1+\beta}<\gamma<\frac{\beta}{2-\beta},
+\end{equation}
+take the integer lamps in \paperref{bubbles}{thm:main} at parameter $2\alpha-1$ and the binary lamps in \paperref{bubbles}{thm:finite} at parameter $\beta$. They supply the speed and entropy at the lower end of the return interval. The walk of \paperref{speeds}{thm:powers} has return exponent $\gamma$ and both other exponents $\frac{2\gamma}{1+\gamma}<\beta$. Its degree is independent of $\gamma$. The product of the three has the desired exponents. The return interval in~\eqref{eq:smaller} has length $\frac{\beta(2\beta-1)}{(2-\beta)(1+\beta)}>0$. Theorem~\ref{thm:open} additionally reaches $\gamma=\beta$, where the upper bound by Shannon entropy is sharp on the exponent scale.

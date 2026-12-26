@@ -1,0 +1,58 @@
+\section{Convergence through all lengths}\label{sec:constant}
+
+The preceding construction uses different subsequences for different laws. The distributional freedom disappears if the spectral law has a finite limit through every length. The next statement uses only the moment representation of $p_n$ by a probability on $[0,1]$ whose support reaches one.
+
+\begin{proposition}\label{prop:rigidity}
+For $c\in[0,\infty)$ the following conditions are equivalent as $n\to\infty$ through all integers.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $h_n\to c$.
+\item Under $\widetilde\nu_n$, $Y_n\to c$ in probability.
+\end{enumerate}
+Every weak limit of $Y_n$ through all integers on $[0,\infty]$ is a point mass.
+\end{proposition}
+\begin{proof}
+Assume $h_n\to c$. Equation~\eqref{eq:cutoff} controls the upper tail at $c+\epsilon$. For $0<\epsilon<c$,
+\[
+ \widetilde\nu_n(Y_n\le c-\epsilon)
+      \le e^{(c-\epsilon)n/\log n}\frac{p_{2n}}{p_n}
+      =\exp\big((-\epsilon+o(1))n/\log n\big).
+\]
+This proves \textup{(ii)}, also when $c=0$.
+
+Conversely, for $m=\lfloor\log n\rfloor$,
+\[
+       \frac{p_{n+m}}{p_n}=
+          \widetilde\nu_n\big(\exp(-mY_n/\log n)\big)
+                        \longrightarrow e^{-c}.
+\]
+The increase of $-\log p_n$ from $n$ to $n+m$ tends to $c$, and that of $\frac{n}{\log n}$ tends to one. Starting at any integer $n_1\ge3$, sum these increments along $n_{i+1}=n_i+\lfloor\log n_i\rfloor$ and divide the sums. This gives $h_{n_i}\to c$. Monotonicity of $-\log p_n$ and the ratio of successive $\frac{n_i}{\log n_i}$ tending to one interpolate between them.
+
+For the last assertion suppose the full sequence has weak limit the law of $Y$, with $\PP(Y<\infty)>0$. The same shift by $m$ gives, for every bounded continuous $g$ on $[0,\infty]$,
+\begin{align*}
+ \lim_{n\to\infty}\widetilde\nu_{n+m}(g(Y_{n+m}))
+   &=\lim_{n\to\infty}
+     \frac{\widetilde\nu_n\big(g(Y_n\log(n+m)/\log n)
+                        \exp(-mY_n/\log n)\big)}
+          {\widetilde\nu_n\big(\exp(-mY_n/\log n)\big)}\\
+   &=\frac{\EE[g(Y)e^{-Y}]}{\EE e^{-Y}} .
+\end{align*}
+The functions in the numerator and denominator converge uniformly in the compactified variable, since the two scale ratios tend to one. The left side must be $\EE g(Y)$. Taking $g(y)=e^{-y}$ gives $\Var(e^{-Y})=0$. This proves the assertion, as the only remaining case is $Y=\infty$ almost surely.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:constant}]
+For the integer $J$ of Lemma~\ref{lem:adjust} prescribe the tail
+\[
+     s_j=\min\left\{\log(4/3),
+               \max\left\{\frac1{j+1},\frac{c}{\log(j+2)}\right\}\right\},
+                           \qquad j\ge J .
+\]
+It satisfies \eqref{eq:floor}. Make the two adjustments for the prescribed $(q,a)$. Monotonicity gives
+\[
+       p_n\le k_n\big(e^{-n s_n}+2^{-n-1}\big).
+\]
+For the reverse estimate take $j=\lfloor \frac{n}{(\log n)^2}\rfloor$ and keep its term
+\[
+                p_n\ge k_n 2^{-j-1}\exp(-n s_j).
+\]
+Both $s_n\log n$ and $s_j\log n$ tend to $c$, while $\frac{(j+1)\log n}{n}\to0$. These estimates give $h_n\to c$, including at zero. Apply Propositions~\ref{prop:rigidity} and~\ref{prop:phase}. The phase assumption implies $\frac{r}{\log n}\to\frac{1}{\lambda}$.
+\end{proof}

@@ -1,0 +1,104 @@
+\section{Variation along retained paths}\label{sec:paths}
+
+For an integer $R\ge1$ consider paths $Y_0,\ldots,Y_R$ of retained edges or holds, equipped with a nonnegative measure $\nu$ satisfying
+\begin{equation}\label{eq:marginal}
+          \nu\{Y_i=x\}\le1\qquad(0\le i\le R,\ \text{every }x).
+\end{equation}
+We allow infinite total mass. Define
+\begin{equation}\label{eq:variation}
+  A_j(R)=\sup_\nu\int
+       \min\left\{\frac{F(Y_0)^2}{4},\
+                  \max_{0\le i\le R}|F(Y_i)-F(Y_0)|^2\right\}\dd\nu .
+\end{equation}
+The subscript indicates which average \eqref{eq:average} defines $F$. This quantity is nondecreasing by padding a path with holds. By \eqref{eq:marginal} it is at most $\frac{\|F\|_2^2}{4}$. For a second elementary bound, sum differences along the path and apply Cauchy--Schwarz. Each position contributes at most $\frac{2\cE_B(F)}{w}$ to the integral of the squared edge difference, so
+\begin{equation}\label{eq:quadratic}
+                         A_j(R)\lesssim R^2\cE_B(F).
+\end{equation}
+
+\begin{lemma}\label{lem:angle}
+For $\dist(x,y)\le R$,
+\begin{equation}\label{eq:angle}
+                   0\le 1-Q^j(x,y)/a_j\le 4 A_j(R).
+\end{equation}
+For $j+1$ in place of $j$ the right hand side can be multiplied by $\frac{a_j}{a_{j+1}}\le\frac{1}{a_1}$.
+\end{lemma}
+\begin{proof}
+Reversing a path preserves \eqref{eq:marginal}. One endpoint value is at least the absolute difference of the two, so
+\begin{equation}\label{eq:both}
+          \int |F(Y_R)-F(Y_0)|^2\dd\nu\le 8A_j(R).
+\end{equation}
+Take the orbit of $(x,y)$ under the transitive group. Use mass one from every starting vertex, divided uniformly over its targets in this orbit. The matrix $N$ of these masses has row sums one and finite retained range. Complete the paths by choosing uniformly among shortest retained paths and padding at the end. At any position the matrix from the starting vertex to that position has finite retained range, is invariant and has row sums one. Its column sums are one as well by the diagonal argument in Lemma~\ref{lem:green}. Thus \eqref{eq:marginal} holds.
+
+The left hand side of \eqref{eq:both} is now
+\begin{align*}
+       2\|F\|_2^2-2(\mathcal A N\mathcal A)(o,o)
+       &=2\|F\|_2^2-2(N\mathcal A^2)(o,o)\\
+       &=\|\mathcal A(e_x-e_y)\|_2^2.
+\end{align*}
+For the second equality use constancy of $\mathcal A^2(v,z)$ on the chosen orbit. In the polynomial for $\mathcal A$, the value at $t>0$ in the spectrum of $Q$ is
+\[
+      \frac{t^{j/2}}{\sqrt{a_j}}\,
+        \frac1Z\sum_{|u|\le M+2T}e^{-\kappa |u|}(t e^{d_j})^u
+                   \ge\frac{t^{j/2}}{\sqrt{a_j}}
+\]
+by pairing $u$ and $-u$. The inequality extends to zero. Applying it to the spectral measure of $e_x-e_y$ yields
+\[
+        \|\mathcal A(e_x-e_y)\|_2^2\ge
+        \frac{\|Q^{j/2}(e_x-e_y)\|_2^2}{a_j}
+                         =2(1-Q^j(x,y)/a_j).
+\]
+For the next exponent use that $Q^{\frac{1}{2}}$ is a contraction.
+\end{proof}
+
+For an integer $r\le n$, let $E_r$ consist of good $y$ with at least $\frac{V(r)}{4}$ good vertices $z$ within distance $r$ satisfying $F(z)\ge \frac{F(y)}{2}$.
+\begin{lemma}\label{lem:witness}
+The mass of the complement satisfies
+\begin{equation}\label{eq:failure}
+              \sum_{y\notin E_r}F(y)^2\lesssim A_j(r)+n^{-300}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use unit mass from each vertex to a uniform point of its $r$-ball, choosing shortest paths as in the preceding proof. For a good starting point outside $E_r$, at least three quarters of the targets have $F(z)<\frac{F(y)}{2}$ or are bad. In the first case $F(y)^2\le4|F(y)-F(z)|^2$. In the second use $F(y)^2\le 2|F(y)-F(z)|^2+2F(z)^2$. Average, apply \eqref{eq:both}, and use \eqref{eq:bad} for the bad targets and bad starting points.
+\end{proof}
+
+\subsection{A reversible kernel for the column}
+
+On the vertices where $F>0$ put
+\[
+ \theta(x)=\min\{1,F(x)/(HF)(x)\},\qquad
+ \widehat H(x,y)=\theta(x)H(x,y)\theta(y).
+\]
+Use $\theta=0$ off this set, and define
+\begin{equation}\label{eq:chain}
+  K(x,y)=\widehat H(x,y)\frac{F(y)}{F(x)}
+          +\one_{\{y=x\}}\left(1-\frac{(\widehat H F)(x)}{F(x)}\right),
+             \qquad \pi(x)=F(x)^2.
+\end{equation}
+Here $HF(x)>0$ on the set since $Q(x,x)>0$. As $\widehat H F\le F$, this is a Markov kernel reversible for the finite measure $\pi$. Conjugating by multiplication by $F$ gives the positive semidefinite matrix $\widehat H$ plus a nonnegative diagonal. Consequently $K$ is a positive semidefinite contraction on $\ell^2(\pi)$. At good retained neighbors,
+\begin{equation}\label{eq:edge}
+                 \pi(x)K(x,y)\ge (w/4) F(x)F(y).
+\end{equation}
+
+For $m\le T$ we will use the mean squared logarithmic change, truncated at one,
+\[
+   \rho_m=\sum_{x,y}\pi(x)K^m(x,y)
+                  \min\{1,|\log F(x)-\log F(y)|^2\}.
+\]
+In Lemma~\ref{lem:decrease} take all decreases with good initial vertex and lower endpoint in $E_r$. Denote the corresponding integral $\Gamma$ by $\Gamma_{m,r}$.
+\begin{lemma}\label{lem:rho}
+For $m\le T$,
+\begin{equation}\label{eq:rho}
+               \rho_m\lesssim\Gamma_{m,r}+A_j(r)+m/T+n^{-300}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Under initial measure $\pi$, the mass of paths using the added holding term in \eqref{eq:chain} at least once is at most $m\langle F,F-\widehat H F\rangle$ by stationarity. Since
+\[
+ \langle F,(H-\widehat H)F\rangle
+       \le2\sum_x(1-\theta(x))F(x)HF(x)
+       =2\langle F,(HF-F)_+\rangle,
+\]
+this mass is $O(\frac{m}{T})$ by \eqref{eq:norm}. On the remaining paths the factors $\frac{F(y)}{F(x)}$ telescope. Their masses are dominated by \eqref{eq:path}.
+
+By reversal it suffices to consider paths oriented toward the smaller value. A bad upper endpoint or a lower endpoint outside $E_r$ costs $O(A_j(r)+n^{-300})$ by stationarity, \eqref{eq:bad} and Lemma~\ref{lem:witness}. For the other paths use $\min(1,4h^2)\lesssim h(1-e^{-h})$ and the domination by $W_m$.
+\end{proof}

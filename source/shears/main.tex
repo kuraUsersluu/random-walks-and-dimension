@@ -1,0 +1,31 @@
+\input{../common.tex}
+\title[Sharp entropy bounds from return probabilities]{Sharp entropy bounds from return probabilities on groups of exponential growth}
+\subjclass[2020]{Primary 60B15. Secondary 20F50, 20F69, 60G50, 94A17}
+\keywords{Entropy, return probability, diagonal product, random walk on a group, finite field}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+For every nondecreasing $u(n)\ge n^{\frac{1}{3}}$ we determine the largest order of entropy of a symmetric finitely supported random walk subject to $\Pr(X_{2n}=e)\ge\exp(-Cu(n))$. One simple walk of degree four attains the upper order simultaneously at all times. Its group has a locally finite normal subgroup with quotient $\Z$. The entropy at time $N$ is comparable to $\frac{N}{k}$, where $k$ is the least positive integer for which the sum of $\exp(-\frac{k u(n)^2}{n})$ over dyadic $n$ with $\frac{n}{u(n)}\le N$ is at most $\frac{1}{2}$. We construct the group by letting the cursor on the line control linear maps over finite fields on a sequence of cycles. Within a short interval the actions on many of the cycles agree. This allows a single walk to meet bounds with arbitrarily long constant intervals.
+\end{abstract}
+\maketitle
+\input{results}
+\input{parameters}
+\input{group}
+\input{return}
+\input{visits}
+\input{choice}
+\input{entropy}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{BZ}
+J.~Brieussel and T.~Zheng,
+\href{https://doi.org/10.4007/annals.2021.193.1.1}{\emph{Speed of random walks, isoperimetry and compression of finitely generated groups}},
+Ann.\ of Math.\ (2) \textbf{193} (2021), 1--105.
+The numbering refers to \href{https://arxiv.org/abs/1510.08040v2}{arXiv:1510.08040v2}.
+\bibitem{PZ}
+Y.~Peres and T.~Zheng,
+\emph{On groups, slow heat kernel decay yields Liouville property and sharp entropy bounds},
+\href{https://arxiv.org/abs/1609.05174v2}{arXiv:1609.05174v2} (2017).
+\companionrefs
+\end{thebibliography}
+\end{document}

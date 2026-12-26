@@ -1,0 +1,96 @@
+\section{Long elements with small mean squared displacement}\label{sec:upper}
+
+We first use a single site in each finite parent. The iteration will give a distribution on long elements that works for every Hilbert cocycle at once.
+
+\begin{lemma}\label{lem:axes}
+For every $\delta>0$ sufficiently small and every positive scale $K$ there is a probability $\omega_K$ on $E(G_K)$ such that
+\[
+        |u|\ge c_\delta K^{1/(1-\beta)-\delta}
+                        \qquad(u\in\supp\omega_K)
+\]
+and for every Hilbert cocycle $B$ on $E(G_K)$,
+\[
+             \EE_{u\sim\omega_K}\|B(u)\|^2
+                           \le C_\delta K^{2+\delta}\cE(B).
+\]
+\end{lemma}
+
+\begin{proof}
+Use $k=K$ in Section~\ref{sec:energy} and write $K'=K(K^\beta)$ for the child parameter. For large $K$ take a uniformly random site in $X$ and there make a pure change sampled from $\omega_{K'}$. In any word for this element, the pulses at the chosen lamp must form a word for the prescribed child element $u'$. Consecutive identical letters can be compressed to their parity. The number of runs before compression is at least $|u'|$, and every change of letter takes at least $4K$ cursor moves. Thus
+\[
+                            |u|\ge4K(|u'|-1).
+\]
+For all large $K$ the child is nontrivial and $u'\ne e$. Since it has even parities, $|u'|\ge2$. As $K'=K^{\beta+o(1)}$,
+\[
+             2K(K')^{1/(1-\beta)-\delta}\ge K^{1/(1-\beta)-\delta}
+\]
+eventually, giving the induction on lengths.
+
+For displacements take $v,v_0$ from Lemma~\ref{lem:low}. On factor $x$ the child cocycle $u'\mapsto\pi_x(u')v_0-v_0$, with $\pi_x$ the restriction of $\pi$, has energy $2\langle v_0,(I-Q_x)v_0\rangle$. Hence the induction hypothesis and \eqref{eq:low} give
+\begin{align*}
+     \EE\|B(u)\|^2
+         &\le 8\|v-v_0\|^2+
+               \frac{4C_\delta(K')^{2+\delta}}{|X|}
+                   \sum_{x\in X}\langle v_0,(I-Q_x)v_0\rangle\\
+         &\le C K^2(1+C_\delta K^{\beta\delta})\cE(B)
+\end{align*}
+since $|X|\asymp K^d$ and $2\beta=d$. For $C_\delta\ge1$ the last bound is at most $C_\delta K^{2+\delta}\cE(B)$ beyond a fixed threshold. Below the two induction thresholds take the point mass at $(rs)^2$, nontrivial by the cursor projection and present in the list for $\nu$. Decreasing $c_\delta$ and increasing $C_\delta$ for these finitely many cases completes the proof.
+\end{proof}
+
+\subsection{A separated set of sites at the root}
+
+Suppose $a>0$. Fix a large scale $k$ in the infinite group, with $K'=K(k^a)$, and put
+\[
+                 T=k^{2a/d},\qquad 1<T\le k .
+\]
+We select a random subset $Z$ of $X$ with a deterministic cardinality $m$ satisfying
+\begin{equation}\label{eq:sample}
+       m\asymp(k/T)^d=k^{d-2a},\qquad
+       \PP(x\in Z)\lesssim k^{-2a}\quad(x\in X).
+\end{equation}
+First take $\max(1,\lfloor \frac{k}{256T}\rfloor)$ consecutive subintervals of equal length partitioning $[0,\frac{k}{16})$. In the first half of each choose a uniformly random even integer. Thus each horizontal position has probability $O(\frac{1}{T})$ of being used, and distinct chosen positions are separated by more than $T$. At each chosen position fix independent uniform bits on the indices with $l_j\le T$ in the list for $k$, and use all assignments of the other bits. There are $\asymp T^{d-1}$ assignments on the fixed indices and $\asymp(\frac{k}{T})^{d-1}$ on the others, by the definition of the list, including the case $d=1$. This proves \eqref{eq:sample}.
+
+A portion of any word of length at most $\lfloor T\rfloor$ can use at most one letter at one lamp of $Z$. Here repeated uses of the same letter at that lamp are allowed. Indeed all chosen horizontal coordinates are even, so their source positions lie in four translates of $[0,\frac{k}{16})$ separated by more than $k$ around the cycle. In a single translate the horizontal separation leaves at most one position. When the source is reached, the read bits with $l_j>T$ cannot have changed between visits in this portion. Updating such a bit requires reaching a position at distance at least $l_j$ from the source modulo $k$, since $l_j\le \frac{k}{8}$. The remaining bits are fixed among the selected lamps at that position. This proves the assertion.
+
+At each site of $Z$ independently do nothing with probability $\frac{1}{2}$, and otherwise choose from $\omega_{K'}$ and invert the chosen element with probability $\frac{1}{2}$. Denote the pure product by $W$. With probability bounded below uniformly in $m$, at least $\frac{m}{4}$ selected lamps have nonidentity values, by the binomial law. Subdivide any word for $W$ into portions of length $\lfloor T\rfloor$ and a possible remainder. Each contributes at most one to the total of the word lengths at the sites of $Z$, since the repeated letter there is an involution. On this event, for all sufficiently large $k$,
+\begin{equation}\label{eq:long}
+   |W|\gtrsim_\delta T m (K')^{1/(1-\beta)-\delta}
+      = k^{d+aq-a\delta+o(1)}.
+\end{equation}
+Indeed $Tm\asymp k^{d-2at}$ and $K'=k^{a+o(1)}$. The number of required portions tends to infinity even when $m$ is bounded.
+
+Now fix any Hilbert cocycle $B$ on $E(G)$ and use Lemma~\ref{lem:low}. For $x\in X$ write $P_x$ for the average of $\pi_x$ under the symmetric lazy law just used at a selected site. These are commuting positive contractions. Conditionally on $Z$,
+\begin{align*}
+   \EE\big[\|\pi(W)v_0-v_0\|^2\mid Z\big]
+      &=2\left\langle v_0,\left(I-\prod_{x\in Z}P_x\right)v_0\right\rangle\\
+      &\le 2\sum_{x\in Z}\langle v_0,(I-P_x)v_0\rangle\\
+      &\le C_\delta (K')^{2+\delta}
+                  \sum_{x\in Z}\langle v_0,(I-Q_x)v_0\rangle .
+\end{align*}
+The last step applies Lemma~\ref{lem:axes} separately to the child cocycles at $v_0$. Inversion preserves their displacement norms. Averaging over $Z$ and adding the contribution of $v-v_0$ once, we obtain
+\begin{equation}\label{eq:short}
+    \EE\|B(W)\|^2\lesssim_\delta
+        k^2\big(1+k^{-2a}(K')^{2+\delta}\big)\cE(B)
+        \lesssim_\delta k^{2+a\delta}\cE(B).
+\end{equation}
+
+\subsection{Arbitrary Hilbert maps}
+
+For clarity we give the passage from maps to cocycles on this group. The sets
+\[
+                     A_R=\bigcup_{i=-R}^R U_R a_i
+\]
+are finite. Indeed $U_R$ is generated by the finitely many conjugates of $b,p$ by the $a_i$ in this interval, by moving each pulse or toggle to its cursor position. The kernel of the cursor map is locally finite by \paperref{recursive}{thm:main}. Each coset has the same size, and multiplication by a generator can leave $A_R$ only from an end coset. Hence $\frac{|A_Rg\triangle A_R|}{|A_R|}\to0$ for each fixed $g$.
+
+Given a Lipschitz map $F$ on $G$, take a subsequence along which the averages over $z\in A_R$ of $\|F(zg)-F(zh)\|^2$ converge for every $g,h$. The limits define a left invariant squared Hilbert distance, since the averaged quantities are bounded for each pair and the sets are asymptotically invariant. More explicitly, subtract $F(z)$ in each coordinate and average inner products by polarization. The resulting limiting Gram matrix is positive semidefinite and gives vectors with the specified squared distances and with the identity at zero. Left multiplication on these vectors extends to an affine isometry of their closed affine span, since after subtracting the image of zero the Gram matrix is unchanged. The isometries form an action by agreement on a spanning set. Its cocycle retains every lower bound $c|g^{-1}h|^u$ of the original map.
+
+For $a>0$ restrict this cocycle to $E(G)$. The event in \eqref{eq:long} has probability bounded below, so \eqref{eq:short} gives
+\[
+                 2u(d+aq-a\delta)\le 2+a\delta .
+\]
+Letting $\delta\downarrow0$ proves $u\le\frac{1}{d+aq}$. When $a=0$ this upper bound is $\frac{1}{d}$. For $u>\frac{1}{2}$ the same computation as \eqref{eq:markov} for the full cocycle and Jensen's inequality give
+\[
+                n\gtrsim\EE|X_n|^{2u}\ge(\EE|X_n|)^{2u}
+                           = n^{2u\beta+o(1)}
+\]
+by \paperref{recursive}{thm:main}. This suffices since $\frac{1}{d}>\frac{1}{2}$. Together with Section~\ref{sec:lower} this proves Theorem~\ref{thm:main}.

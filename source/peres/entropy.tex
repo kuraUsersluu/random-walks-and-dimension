@@ -1,0 +1,61 @@
+\section{Unbounded information in one increment}\label{sec:entropy}
+
+For finite entropy it is useful to work directly with $A_m=-m^{-1}\log p_m(X_m)$, since $\EE A_m=\frac{H(X_m)}{m}$. This gives a rate even when the individual increments have unbounded information. The following variance estimate needs only a first moment of that information.
+
+\begin{lemma}\label{lem:truncate}
+If $H(\mu)<\infty$, then for any $L>0$,
+\[
+                  \sum_{j\ge0}\Var(A_{2^j}\wedge L)+\sum_{m\ge1}\frac{\Var(A_m\wedge L)}m
+                               \lesssim L H(\mu).
+\]
+\end{lemma}
+\begin{proof}
+Let $\phi(x)=x^2$ for $0\le x\le L$ and $\phi(x)=2Lx-L^2$ for $x\ge L$. It is increasing, convex and at most $2Lx$. For $x,y\ge0$,
+\[
+ \tfrac12(\phi(x)+\phi(y))-\phi((x+y)/2)
+              \ge \tfrac14\big((x\wedge L)-(y\wedge L)\big)^2 .
+\]
+Indeed for $x\le y$ the left side is nondecreasing in $y$, so for $x\le L\le y$ reduce to $y=L$. The other cases are immediate.
+
+With $A'_m$ from the next independent block of length $m$ one has $A_{2m}\le\frac{A_m+A'_m}{2}$, since the two block products determine the whole product. Hence
+\[
+         \EE\phi(A_{2m})\le\EE\phi(A_m)-\tfrac12\Var(A_m\wedge L).
+\]
+Summing over powers of two proves the first estimate. For $s_m=\EE\phi(A_m)$, splitting into blocks of lengths $2m$ and $1$ and using convexity gives
+\[
+                s_{2m+1}\le s_{2m}+\frac{2L H(\mu)}{2m+1}.
+\]
+Therefore, as in Proposition~\ref{prop:variance},
+\[
+       \frac{s_{2m}}{2m}+\frac{s_{2m+1}}{2m+1}
+           \le\frac{s_m}{m}-\frac{\Var(A_m\wedge L)}{2m}
+                          +O\left(\frac{L H(\mu)}{m^2}\right).
+\]
+Sum over $1\le m\le M$ and use $s_1\le2L H(\mu)$.
+\end{proof}
+
+\begin{proof}[Proof of the entropy bound in Corollary~\ref{cor:rate}]
+Set $L=1+H(\mu)$ and consider $N^{\frac{3}{8}}\le m\le N$. Write $B_i=-\log\mu(\xi_i)$ and $B=B_1$. Since $A_m\le m^{-1}\sum_{i=1}^m B_i$, splitting the sum at $u=N^{\frac{1}{4}}$ gives
+\[
+  \EE(A_m-L)_+\le \EE[B\one_{\{B>u\}}]+\frac{u\,\EE B}{m}
+               \le \EE[B\one_{\{B>u\}}]+N^{-1/8}\EE B .
+\]
+Indeed the average of $B_i\one_{\{B_i\le u\}}$ has mean at most $L-1$ and variance at most $\frac{u\EE B}{m}$. Its excess above $L$ is bounded by its squared deviation from the mean. The differences $H(X_l)-H(X_{l-1})=I(\xi_1;X_l)$ are nonincreasing. Thus $\frac{H(X_m)}{m}\ge \frac{H(X_N)}{N}$.
+
+Let
+\[
+          \delta=\min\left(1,\frac{H(X_N)}{N}
+                       -\EE[B\one_{\{B>u\}}]-N^{-1/8}\EE B\right).
+\]
+It suffices to treat $\delta>0$, since $N^{-\frac{1}{8}}\lesssim \frac{1}{\log\log N}$. Then $\EE(A_m\wedge L)\ge\delta$ throughout the indicated range. Chebyshev's inequality and Lemma~\ref{lem:truncate} give
+\[
+    \sum_{N^{3/8}\le m=2^j\le N}\PP(A_m\le\delta/4)
+                     \lesssim L^2/\delta^2 .
+\]
+By Lemma~\ref{lem:group} with $T=N^{\frac{3}{4}}$ and $\frac{a_n^2}{n}\le K_N^2$ for $n\le N$,
+\[
+          (\log N)\exp(-256 K_N^2/\delta)
+                      \lesssim\frac1{\delta N^{3/4}}+\frac{L^2}{\delta^2}.
+\]
+Taking logarithms as before gives $\delta\lesssim_L \frac{K_N^2}{\log\log N}$. Since $\frac{H(X_N)}{N}\le H(\mu)$, the same bound with a further factor of $L$ controls the untruncated difference. For the final assertion, bound the weight $(\log\log(e^e+B))^{1-2\gamma}$ from below on $B>N^{\frac{1}{4}}$.
+\end{proof}

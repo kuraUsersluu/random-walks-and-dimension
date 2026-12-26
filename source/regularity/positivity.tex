@@ -1,0 +1,86 @@
+\section{A lower bound from a positive fraction}\label{sec:pos}
+
+\begin{lemma}\label{lem:small}
+There is $\epsilon_0>0$ with the following property. If $u\ge0$ is superharmonic in $B(x,r)$, $r\ge1$, and
+\[
+       |\{u<\ell\}\cap B(x,r)|\le\epsilon_0 |B(x,r)|,\qquad \ell>0,
+\]
+then $u\ge \frac{\ell}{2}$ throughout $B(x,\frac{r}{2})$. In particular, for a subharmonic function $0\le v\le1$ in the ball, if $|\{v>\frac{1}{4}\}\cap B(x,r)|\le\epsilon_0 |B(x,r)|$, then $v\le\frac{5}{8}$ throughout the half ball.
+\end{lemma}
+\begin{proof}
+Write $B_t=B(x,t)$. Set
+\[
+ \ell_j=\frac{\ell}{2}(1+2^{-j}),\quad
+ r_j=\frac r2(1+2^{-j}),\quad
+ Z_j=\frac{|B_{r_j}\cap\{u<\ell_j\}|}{|B_r|},
+ \qquad v_j=(\ell_j-u)_+ .
+\]
+The functions $v_j$ are subharmonic. If $Z_j=0$ we are done. Otherwise, put $s_j=A r Z_j^{\frac{1}{Q}}$ with $A$ a large fixed constant. By \eqref{eq:center} at a radius less than one, $|B_r|\le C r^{Q}$, so $s_j\ge1$ whenever the exceptional set is nonempty, by increasing $A$. Assume for the moment
+\begin{equation}\label{eq:sgap}
+          \lambda s_j\le(r_j-r_{j+1})/4.
+\end{equation}
+Cover $B_{r_{j+1}}$ by radius $s_j$ balls centered there with bounded overlap of their $\lambda$-enlargements, by taking a maximal separated set. Each such ball is in $B_{r_j}$ and, by \eqref{eq:center} and the choice of $A$, has size at least $2Z_j|B_r|$. At least half its points have $v_j=0$. On a ball with this property the sum of $|v_j|^p$ is controlled by a constant times the sum of deviations from its mean to the $p$th power, by estimating the mean on the zero set.
+
+Apply \eqref{eq:PI} and sum. The enlarged balls are in $B_{\frac{r_j+r_{j+1}}{2}}$. Apply Lemma~\ref{lem:cacc} there with outer radius $r_j$. This gives
+\[
+ \begin{aligned}
+ (\ell_j-\ell_{j+1})^p Z_{j+1}|B_r|
+ &\le \sum_{B_{r_{j+1}}} v_j^p\\
+ &\le C\Psi(s_j)\cE_p(v_j;B_{(r_j+r_{j+1})/2})\\
+ &\le C\frac{\Psi(s_j)}{\Psi((r_j-r_{j+1})/2)}
+                         \ell^p Z_j |B_r|.
+ \end{aligned}
+\]
+Since $\ell_j-\ell_{j+1}=\ell\,2^{-j-2}$ and $r_j-r_{j+1}=r\,2^{-j-2}$, \eqref{eq:powers} gives
+\[
+ \frac{\Psi(s_j)}{\Psi((r_j-r_{j+1})/2)}
+ \le C\left(\frac{s_j}{r}\right)^{\beta_-}2^{j\beta_+}
+ =C' Z_j^{\beta_-/Q}2^{j\beta_+}.
+\]
+Consequently
+\begin{equation}\label{eq:Z}
+ Z_{j+1}\le C\,2^{(p+\beta_+)j}Z_j^{1+\beta_-/Q}.
+\end{equation}
+Choose $\gamma>Q$ with $\frac{\gamma\beta_-}{Q}>p+\beta_+$. Then $Z_j\le\epsilon_0 2^{-\gamma j}$ implies \eqref{eq:sgap} for all $j$ if $\epsilon_0$ is small. With a further decrease so $C\epsilon_0^{\frac{\beta_-}{Q}}\le2^{-\gamma}$, \eqref{eq:Z} gives the induction. The intersection with $\{u<\frac{\ell}{2}\}$ in $B_{\frac{r}{2}}$ is empty. The last assertion applies the first to $1-v$ with $\ell=\frac{3}{4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:fraction}
+For each $\eta>0$ there is $c_\eta>0$ and there is a fixed $A\ge4$ such that if $u$ is nonnegative and superharmonic on $B(x,Ar)$, $r\ge1$, and
+\[
+           |\{u\ge \ell\}\cap B(x,r)|\ge\eta |B(x,r)|,\qquad \ell>0,
+\]
+then $u\ge c_\eta \ell$ throughout $B(x,\frac{r}{2})$.
+\end{lemma}
+\begin{proof}
+Take $A=4\lambda+4$. Write $B=B(x,r)$. For $t>0$ the minimum $w=u\wedge t$ is superharmonic. Use a cutoff $\phi$ equal to one on $\lambda B$ from \eqref{eq:Cap}. Comparing $w$ with $\max(w,t\phi)$ in the support of $\phi$ gives
+\begin{equation}\label{eq:trunc}
+              \cE_p(w;\lambda B)\le t^p \cE_p(\phi)
+                        \le C t^p |B|/\Psi(r).
+\end{equation}
+Indeed for $a\le b$ and $c\le d$, convexity gives
+\[
+ |a-c|^p+|b-d|^p\le |a-d|^p+|b-c|^p.
+\]
+Apply this to sort $w,t\phi$ at both ends of each edge. The maximum costs at least the energy of $w$ on the affected edges, so the minimum costs at most that of $t\phi$, and equals $w$ on $\lambda B$. It suffices to carry out the comparison on the edges incident to $2\lambda B$, with the perturbation zero outside, since $w$ is nonnegative on their endpoints.
+
+For adjacent vertices $v,y$ of $\lambda B$ we have $u(y)\le C_1u(v)$. In fact if $u(y)>u(v)$ the corresponding negative term in the superharmonic inequality at $v$ has magnitude at least $c_0(u(y)-u(v))^{p-1}$. The positive terms sum to at most $D C_0 u(v)^{p-1}$. The same bound with endpoints exchanged also holds. In particular an edge with a zero endpoint has two such endpoints.
+
+For $j=0,\ldots,N-1$ set $t_j=2^{-j}\ell$ and
+\[
+                   f_j=\frac2{t_j}\big((u\wedge t_j)-t_j/2\big)_+,
+            \qquad f=\sum_{j=0}^{N-1} f_j .
+\]
+On each edge of $\lambda B$, at most $2+\lceil\log_2 C_1\rceil$ of these functions can have a nonzero difference. This is the bounded number of dyadic bands meeting the interval between the endpoint values. Thus by \eqref{eq:trunc}
+\[
+              \cE_p(f;\lambda B)
+                 \le C\sum_{j<N}\cE_p(f_j;\lambda B)
+                 \le C N |B|/\Psi(r).
+\]
+On the high set $f=N$, and on $\{u\le 2^{-N}\ell\}$ it is zero. By the inequality between pairwise differences and deviations from the mean, followed by \eqref{eq:PI},
+\[
+ \eta N^p |B\cap\{u\le 2^{-N}\ell\}|
+   \le \frac1{|B|}\sum_{v,y\in B}|f(v)-f(y)|^p
+   \le C N |B|.
+\]
+Since $p>1$, choose $N$ making the exceptional fraction at most $\epsilon_0$ in Lemma~\ref{lem:small}. That lemma gives the conclusion with $c_\eta=2^{-N-1}$.
+\end{proof}

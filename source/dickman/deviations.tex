@@ -1,0 +1,90 @@
+\section{Many summands}\label{sec:deviations}
+
+The upper bound \eqref{eq:bound} holds for every exponential rate on the scale $\frac{k}{a_n}$. The rate in \cite[Proposition~1.5]{CSZ} is stronger. In our notation its additional factor, after the replacement of the scale by $a_n$, is of order $\exp(-c s\log s)$ for $s=\frac{k}{a_n}$ large. We first identify the main term of the logarithm by comparing two truncations of the weights.
+
+\begin{theorem}\label{thm:log}
+Let $\frac{k}{a_n}\to\infty$, $k=o(n)$, and choose integers $m$ tending to infinity with $\frac{m}{a_m}\sim \frac{n}{k}$. Then $m=o(n)$ and
+\begin{equation}\label{eq:log}
+      \log\left(\frac{n a_n}{k}Q_{n,k}(n)\right)
+                 \sim -k\log\frac{R_n}{R_m}.
+\end{equation}
+\end{theorem}
+
+The same formula for $N\ge n$ follows on dividing $Q_{N,k}(n)$ by $(\frac{R_n}{R_N})^k$. At $\frac{k}{a_n}$ bounded, the behavior of $Q_{n,k}(n)$ is independent of the shape of $\varphi$ once $a_n$ has been specified. Formula \eqref{eq:log} also uses the cumulative mass at the smaller cutoff $m$.
+
+\begin{lemma}\label{lem:two}
+If $m\to\infty$ and $m=o(n)$, then
+\begin{equation}\label{eq:cost}
+    \frac{\log(R_n/R_m)}{1/a_m+1/a_n}\longrightarrow\infty.
+\end{equation}
+For $Z=\sum_{i\le n}r_i e^{-\frac{i}{m}}$ one has
+\[
+       Z=R_m+O(\varphi(m)),\qquad
+       \log(R_n/Z)\sim\log(R_n/R_m).
+\]
+Also $\log(\frac{R_n}{R_{\lfloor c m\rfloor}})\sim\log(\frac{R_n}{R_m})$ for each fixed $c>0$.
+\end{lemma}
+\begin{proof}
+When $\frac{R_n}{R_m}\le2$ use \eqref{eq:gap} and $\log(\frac{R_n}{R_m})\ge\frac{R_n-R_m}{R_n}$. Otherwise \eqref{eq:cost} follows from $a_m,a_n\to\infty$. The loss below $m$ from inserting the exponential is at most $m^{-1}\sum_{i\le m} i r_i=O(\varphi(m))$. Above $m$ sum over intervals $jm<i\le(j+1)m$, where \eqref{eq:potter} gives a bound $C e^{-j}(j+1)\varphi(m)$ for each interval. Thus the change in the logarithm is $O(\frac{1}{a_m})$, as is the change from replacing $m$ by $\lfloor cm\rfloor$ by \eqref{eq:increment}.
+\end{proof}
+
+We also need a lower bound obtained by retaining one long duration. If $m\le \frac{n}{3}$, $R_m>0$ and $k\EE_m T\le \frac{n}{6}$, then
+\begin{equation}\label{eq:long}
+          Q_{n,k}(n)\ge c\,\frac{k}{n a_n}
+                      \left(\frac{R_m}{R_n}\right)^{k-1}
+\end{equation}
+for all sufficiently large $n$. Indeed, require $k-1$ durations to be at most $m$. Conditionally on this event their sum is at most $\frac{n}{3}$ with probability at least $\frac{1}{2}$. The last duration then fills the gap with probability at least $\frac{c'}{n a_n}$ by \eqref{eq:weights} and uniform slow variation. The $k$ choices of this duration are disjoint.
+
+\begin{proof}[Proof of Theorem~\ref{thm:log}]
+Since $\frac{m}{a_m}\to\infty$ with successive ratios tending to one, taking the first crossing of $\frac{n}{k}$ after a fixed large index gives a suitable $m$. Any such choice satisfies $m=o(n)$, by the Potter bound for $a$ and
+\[
+          s=\frac{k}{a_n}\sim\frac{n}{m}\frac{a_m}{a_n}\to\infty.
+\]
+Moreover $\frac{n}{m}\le C s^2$ by the same bound with exponent $\frac{1}{2}$.
+
+Use Lemma~\ref{lem:tilt} in dimension zero with $p=2$ and $b=\frac{n}{m}$. Here $\frac{R_n}{Z}\le C(\frac{n}{m})^{\frac{1}{2}}$ by Lemma~\ref{lem:two} and the Potter bound for $R$. In particular $v=\frac{s R_n}{Z}\le C s^2$. Taking logarithms gives
+\[
+       \log\left(\frac n s Q_{n,k}(n)\right)
+               \le -k\log(R_n/Z)+n/m+O(\log s).
+\]
+Since $\frac{n}{m}\sim \frac{k}{a_m}$ and $s=\frac{k}{a_n}$, both errors are negligible by \eqref{eq:cost}. For the lower bound take $\lfloor \frac{m}{12}\rfloor$ in \eqref{eq:long}. By \eqref{eq:increment},
+\[
+            k\EE_{\lfloor m/12\rfloor}T\sim k m/(12a_m)\sim n/12.
+\]
+Applying Lemma~\ref{lem:two} to the two logarithms proves \eqref{eq:log}.
+\end{proof}
+
+\subsection{A criterion for the stronger exponential bound}
+
+Write $\log^+s=\max(0,\log s)$.
+
+\begin{theorem}\label{thm:super}
+The following two statements are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There are $C,c>0$ such that for every large $n$ and every $k\ge1$,
+\begin{equation}\label{eq:super}
+        n Q_{n,k}(n)\le C s\exp(-c s\log^+s),
+                           \qquad s=k/a_n .
+\end{equation}
+\item For some $c'>0$, $B>1$ and $m_0$, whenever $m\ge m_0$ and $\frac{n}{m}\ge B$,
+\begin{equation}\label{eq:criterion}
+                a_n\log(R_n/R_m)\ge c'\log(n/m).
+\end{equation}
+\end{enumerate}
+Under these conditions \eqref{eq:super} also holds with $n^{1+\frac{d}{2}}Q_{n,k}(n,z)$ on the left.
+\end{theorem}
+\begin{proof}
+Assume \eqref{eq:criterion}. The bound for bounded $s$ follows from \eqref{eq:bound}, so consider $s\to\infty$ with $k\le n$. Put $m=\lfloor \frac{n}{s}\rfloor$, which tends to infinity because $\frac{n}{s}\ge a_n$. In \eqref{eq:tilt} take $b=\frac{n}{m}\sim s$. Again $v\le C s^2$ and
+\[
+      k\log(R_n/Z)\sim k\log(R_n/R_m)\ge c' s\log(n/m).
+\]
+The exponential $e^b$ and all fixed powers of $s$ cost $e^{o(s\log s)}$, proving \eqref{eq:super} in both versions.
+
+Conversely consider any $m\to\infty$ with $\frac{n}{m}\to\infty$ and take $k=\lfloor \frac{n a_m}{m}\rfloor$. Then $k=o(n)$ and $s\ge c_0(\frac{n}{m})^{\frac{1}{2}}$ by the Potter bound. Combining \eqref{eq:log} with \eqref{eq:super} yields
+\[
+          (1+o(1))a_n\log(R_n/R_m)
+                   \ge c\log s-O(1/s)
+                   \ge (c/2)\log(n/m)-O(1).
+\]
+This proves \eqref{eq:criterion}, since failure with $c'=\frac{c}{4}$ would produce a contradicting sequence by taking $B,m_0\to\infty$.
+\end{proof}

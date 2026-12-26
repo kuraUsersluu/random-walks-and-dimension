@@ -1,0 +1,58 @@
+\section{The distribution of the level}\label{sec:results}
+
+In the direct sum of countably many copies of $\Z/2\Z$, let $V_m$ consist of vectors supported on the first $m$ coordinates, with $V_0=\{0\}$. One step chooses a nonnegative integer $M$ and then a uniform point of $V_M$. Let $Y_n$ be the walk starting from zero. Write $c=\log2$ and
+\[
+           F_m=\PP(M\le m)=e^{-\tau_m},\qquad m\ge0 ,
+\]
+allowing $\tau_m=+\infty$ when $F_m=0$. Conditional on the levels of the first $n$ steps the position is uniform on $V_{M_n}$, where $M_n$ is their maximum. Indeed one can fix all steps except a single step of largest level. Hence
+\[
+        \PP(Y_n=0)=\EE 2^{-M_n}
+                =\sum_{m\ge0}2^{-m-1}F_m^n.
+\]
+These convolution and return formulas are due in this setting to the averaging on nested finite subgroups. See Bendikov, Bobikau and Pittet \cite[pp.~14--16, eq.~(3.3) and Propositions~3.3 and~3.5]{BBP} for positive weights. The maximum argument includes zero weights.
+
+For real $s>0$ define
+\begin{equation}\label{eq:b}
+          b_s=-\log\sum_{m\ge0}2^{-m-1}F_m^s,\qquad
+          w_m(s)=2^{-m-1}F_m^s e^{b_s}.
+\end{equation}
+At integer times $b_n$ is the cost of return. At a time $N$ the probability distribution $w(N)$ has a useful interpretation. Condition the walk to return and add to its maximum level an independent geometric variable with probabilities $2^{-j-1}$ at $j\ge0$. The resulting index has distribution $w(N)$. This is proved in Section~\ref{sec:bridge}.
+
+For any discrete distribution $p$ write
+\[
+        H(p)=-\sum_xp(x)\log p(x),\qquad
+        H_r(p)=\frac1{1-r}\log\sum_x p(x)^r\quad(0<r<\infty,\ r\ne1)
+\]
+and $H_1=H$. We also apply these symbols to a random variable with the indicated distribution. We use natural logarithms.
+
+\begin{theorem}\label{thm:binary}
+For $1<q<\infty$ put $q'=\frac{q}{q-1}$. At all $n\ge1$,
+\begin{equation}\label{eq:orders}
+ H_q(Y_n)= b_{q'n}+
+              \frac{q-2}{q-1}H_{q-1}(w(q'n))+O_q(1) .
+\end{equation}
+At $q=2$ the error is zero. For every $N\ge2$ and $1\le j<N$,
+\begin{equation}\label{eq:bridge}
+ H(Y_j\mid Y_N=0)=b_N-Nb'_N+2H(w(N))
+                          +O\left(\frac{N}{\min(j,N-j)}\right).
+\end{equation}
+The error constants are independent of the step law. In particular the error in~\eqref{eq:bridge} is bounded on each closed subinterval of $0<\frac{j}{N}<1$.
+\end{theorem}
+
+For a symmetric transitive kernel the Hausdorff--Young bounds in \paperref{renyi}{thm:bounds} put $H_q$ on one side of $b_{q'n}$ and the midpoint entropy above $b_N-Nb'_N$, using the absolute spectral moments for $b$. The correction from the ordered spectrum in \paperref{lorentz}{cor:orders} and \paperref{lorentz}{thm:mid} uses the differential entropy of a logarithmic quantile. In the present model this entropy agrees with the corresponding entropy of $w(s)$ up to an explicit constant. Thus Theorem~\ref{thm:binary} gives the converse estimates to within bounded errors. We first identify the two distributions.
+
+\subsection*{Spectral quantiles}
+
+Let $P$ be the transition operator and $A_m$ the averaging projection over cosets of $V_m$. Then $A_m A_l=A_{\max(m,l)}$ and the projections decrease strongly to zero. Indeed on each point mass the squared norm of $A_m$ applied to it is $2^{-m}$, so this holds on a dense subspace and then on $\ell^2$. The orthogonal differences $A_m-A_{m+1}$ have diagonal $2^{-m-1}$. Since $P=\EE A_M$, the corresponding eigenvalues of $P$ are $F_m$. This also follows from the spectral description in \cite[Section~7]{BBP}.
+
+The decreasing spectral quantile $\lambda(u)$ equals $F_m$ on $2^{-m-1}<u<2^{-m}$. Sample $u$ from $(0,1)$ with density $e^{b_s}\lambda(u)^s$ and write $L_s=-\log u$. Thus $L_s$ has the same distribution as
+\[
+                         cW+E,\qquad W\sim w(s),
+\]
+where $E$ is independent and has density $2e^{-x}$ on $(0,c)$. The intervals corresponding to the possible values of $W$ are disjoint. Consequently, for every $r>0$, writing $h_r$ for differential entropy of order $r$, we have
+\[
+                     h_r(L_s)=H_r(w(s))+h_r(E).
+\]
+The identity follows by integrating over the intervals, or directly by the entropy formula at $r=1$.
+
+Our aim is to determine the size of the correction from the available accuracy of a return estimate. We first prove Theorem~\ref{thm:binary} and then give the sharp logarithmic bounds in Section~\ref{sec:precision}.

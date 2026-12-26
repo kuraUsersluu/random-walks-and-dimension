@@ -1,0 +1,66 @@
+\section{A bound on the mean word length}\label{sec:speed}
+
+Use now the original symmetric finitely supported law on $G$. We bound the length of a product of steps by splitting the path into intervals on which it has a short description. For each interval the product of its steps is computed starting at the identity.
+
+\begin{lemma}\label{lem:integer}
+If $f_m$ is the integer field after $m$ steps, then
+\begin{equation}\label{eq:integer}
+                     \EE\|f_m\|_2^2\le m\,\EE\|f_1\|_2^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The group acts by the isometries $v\mapsto f+v(\cdot-z)$ on $\ell^2(\Z)$ via its base quotient. Let $P$ be the mean of the linear parts, a self-adjoint contraction by symmetry, and let $b=\EE f_1$. Then $\EE f_i=\sum_{l=0}^{i-1}P^l b$. In
+\[
+          f_{i+1}= f_i+ f(\xi_{i+1})(\cdot-Z_i)
+\]
+write $f(\xi)$ for the integer field of an increment. The expected cross term is $-2\langle\EE f_i,b\rangle$ since $-f_i(\cdot+Z_i)$ is the field of $X_i^{-1}$, which has the law of $X_i$. This is nonpositive because $\sum_{l=0}^{i-1}z^l\ge0$ on $[-1,1]$. Iteration proves~\eqref{eq:integer}.
+\end{proof}
+
+\begin{proposition}\label{prop:speed}
+For the walks in Theorem~\ref{thm:rates}, $L(N)\lesssim \frac{N}{k(N)}$.
+\end{proposition}
+\begin{proof}
+Put $k=k(N)$. A bounded $k$ causes no difficulty by the linear bound, so take $k$ sufficiently large. By~\eqref{eq:many} there are at least $e^{cT}$ indices $j$ with
+\[
+           T\le k q_j<2T,\qquad 0\le j\le\log_4 N,\qquad T\ge k .
+\]
+We use a smaller list of $\lfloor e^{c_0 T}\rfloor$ of these with
+\begin{equation}\label{eq:gaps}
+            T\le j\le\log_4 N-T,\qquad
+            j'-j\ge T\quad\text{for consecutive selected indices }j<j' .
+\end{equation}
+Indeed trimming the ends loses $O(T)$ indices and spacing the rest loses at most a factor $O(T)$, so any sufficiently small $c_0>0$ works.
+
+For each selected $j$ put $r_j=2^j$ and let $m_j$ be the largest power of two at most $\delta T r_j^2$, for a fixed small $\delta>0$. Partition the positive step indices into successive intervals of length $m_j$. These partitions are nested. Call an interval good if the diameter of its cursor path, including its initial position, is at most $\frac{r_j}{4}$. In a good interval all the chosen step words stay within distance $\frac{r_j}{3}$ of the initial cursor for large $k$, since their individual lengths are bounded. Thus every coefficient used in an addition belongs to $K_j$. By Lemma~\ref{lem:write}, a good interval has product length at most
+\begin{equation}\label{eq:cost}
+      C\left(r_j D_j+\sum_x|f_{m_j}(x)|\right)
+         \lesssim_\delta \frac{m_j}{k}+\sum_x|f_{m_j}(x)| .
+\end{equation}
+Here $r_jD_j\lesssim r_j^2q_j\lesssim \frac{r_j^2T}{k}$. The field at the right refers to this interval alone.
+
+\subsection*{The probability of a good interval}
+
+Fix one step index. In its nested intervals, remove from each the preceding smaller interval, removing nothing at the first scale. The remaining portions, at most two per scale, use disjoint sets of increments. Require the displacement from the start of each portion to stay within $\frac{r_j}{32}$ throughout that portion. These requirements are independent across the scales and at each scale have probability at least
+\[
+                            c_1 e^{-C_1\delta T}.
+\]
+Indeed subdivide each portion into pieces of length at most $\epsilon r_j^2$ with at most $C(1+\frac{\delta T}{\epsilon})$ pieces. On each piece require maximum displacement relative to its start at most $\frac{r_j}{64}$ and terminal displacement directed toward the origin of the portion, with zero allowed. The first event is symmetric and has probability at least $\frac{1}{2}$ by the maximal inequality for small fixed $\epsilon$. The conditional probability of both requirements given the past is at least $\frac{1}{4}$. They keep the successive endpoints within $\frac{r_j}{64}$ of the origin of the portion.
+
+For $j$ after the first scale the omitted interval has diameter greater than $\frac{r_j}{16}$ with probability at most $C\delta T 4^{-T}$ by the same maximal inequality and~\eqref{eq:gaps}. A successful requirement on the remaining portions, with no such exception, gives diameter at most $\frac{r_j}{4}$ for the whole interval. Therefore the probability that none of the intervals containing the given index is good is at most
+\begin{equation}\label{eq:none}
+   (1-c_1 e^{-C_1\delta T})^{\lfloor e^{c_0T}\rfloor}
+           +C e^{c_0T}\delta T4^{-T}\lesssim 1/k,
+\end{equation}
+taking $c_0<\log 4$ and then $C_1\delta<\frac{c_0}{2}$.
+
+\subsection*{Summing the lengths}
+
+Use the maximal good intervals contained in $[1,N]$. They are disjoint. Apart from the last $\max_j m_j\le\delta T4^{-T}N$ indices, every step not covered has the failure in~\eqref{eq:none}. The expected cost of writing uncovered steps separately is $O(\frac{N}{k})$. The first terms of~\eqref{eq:cost} on the selected intervals also sum to $O(\frac{N}{k})$.
+
+For the integer fields we can sum over all complete intervals of the selected sizes, using only their goodness to restrict the spatial support. By Cauchy--Schwarz and~\eqref{eq:integer}, on an interval of length $m_j$ the expectation of $\one_{\{\mathrm{good}\}}\sum_x|f_{m_j}(x)|$ is at most $C\sqrt{r_j m_j}$. The total over all these intervals is at most
+\[
+             C N\sum_j\sqrt{r_j/m_j}
+              \lesssim_\delta N\sum_{j\ge T}2^{-j/2}\lesssim N/k .
+\]
+The estimates are unconditional, so choosing a maximal interval using the whole path does not affect them. This proves the proposition.
+\end{proof}

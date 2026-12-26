@@ -1,0 +1,26 @@
+\section{Comparison of the time scales}\label{sec:scales}
+
+\begin{lemma}\label{lem:stable}
+For $M\ge N\ge1$,
+\[
+                     k(N)\le k(M)\lesssim (M/N)k(N)
+\]
+with an absolute constant. In particular $\frac{N}{k(N)}\lesssim \frac{M}{k(M)}$. Replacing $u$ by a comparable nondecreasing function changes $k$ by at most constant factors.
+\end{lemma}
+\begin{proof}
+The first inequality follows by inclusion. If some $t_n>N$, take the first such dyadic time $n_0$. Since $t_1\le1$ and $t_{2n}\le2t_n$, we have $\frac{N}{2}<t_{\frac{n_0}{2}}\le N$. By~\eqref{eq:k}, for every $n$ with $t_n>N$,
+\begin{equation}\label{eq:cross}
+             u(n)\ge u(n_0/2)=b_{n_0/2}t_{n_0/2}
+                       \ge\frac{N\log2}{2k(N)}.
+\end{equation}
+On the additional times with $N<t_n\le M$ group the terms by
+$2^{-i-1}M<t_n\le 2^{-i}M$, $i\ge0$. There
+\[
+                   b_n=u(n)/t_n\ge \frac{(\log2)2^i N}{2M k(N)} .
+\]
+In each such group, subdivide the $b_n$ into successive intervals with ratio two starting at this lower bound. Each interval contains at most four times since $n=b_n t_n^2$ is dyadic. Thus for $k=\lceil A(\frac{M}{N})k(N)\rceil$ the additional sum is at most $4\sum_{i,j\ge0}\exp(-c A 2^{i+j})$. Take $A\ge2$ large enough to make this at most $\frac{1}{4}$. The old sum is at most $\frac{1}{4}$ by squaring. This proves the upper bound.
+
+If $C^{-1}u\le v\le C u$ with $C\ge1$, the times for $v$ at $N$ are among those for $u$ at $CN$, and the exponents $\frac{v(n)^2}{n}$ are at least $C^{-2}b_n$. Thus $k_v(N)\le\lceil C^2 k_u(CN)\rceil$. Interchanging the two functions gives the claim.
+\end{proof}
+
+When $u(n)\ge\sqrt n$, one can replace $t_n\le N$ by $n\le N^2$ up to constant factors in $k(N)$. Indeed all dyadic times up to $N^2$ are included. At the remaining times in~\eqref{eq:k}, $b_n\ge \frac{n}{N^2}$, so increasing the multiplier by a fixed factor makes the remaining sum arbitrarily small. Squaring as in the proof above controls the original terms.

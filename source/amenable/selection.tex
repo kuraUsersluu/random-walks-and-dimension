@@ -1,0 +1,81 @@
+\section{Choosing the kernel and the test vector}\label{sec:selection}
+
+The estimates in this section and the next two also apply to normalized powers of a walk of spectral radius less than one. We specify their hypotheses here. Let $Q$ be a real symmetric positive semidefinite matrix of norm one on counting $\ell^2$, with nonnegative entries, invariant under a transitive group. Here we allow infinitely many nonzero entries in each row. Stochasticity is not assumed. Powers are taken on counting $\ell^2$. Their matrix products agree with the entrywise sums by Cauchy--Schwarz. Assume
+\[
+ a_i=Q^i(o,o),\qquad U=\sum_{i\ge0}a_i<\infty .
+\]
+As before, $a_i^{\frac{1}{i}}\to1$ and $a_i>0$ for all $i$. Write
+\[
+ \lambda_j=\frac{a_{j+1}}{a_j},\qquad d_j=-\log\lambda_j .
+\]
+The $d_j$ are positive and decrease to zero, since a ratio equal to one would contradict summability. The terms $a_i e^{id_j}$ are nonincreasing through index $j+1$. With this convention the exponent in \eqref{eq:tilt} is $i d_{n-1}$.
+
+\begin{lemma}\label{lem:selection}
+If \eqref{eq:tilt} fails, there are a constant $\gamma>0$ and arbitrarily large integers $n$ with even $j\in[\frac{n}{2},n-1]$ and integers $m\to\infty$, $2m\le j$, having the following properties. Put
+\[
+ \lambda=\lambda_j,\quad \epsilon=1-\lambda,\quad
+ f=\frac{Q^{j/2}\one_{\{o\}}}{\sqrt{a_j}},\quad
+ \sigma=\|Qf-\lambda f\|_2 ,
+ \qquad
+ q=\sum_{i=0}^m\lambda^{-i}Q^i .
+\]
+Then $f\ge0$, $\|f\|_2=1$, $\langle f,Qf\rangle=\lambda$ and
+\begin{align}
+ m\sigma&=O(1),\qquad \sigma=O(n^{-1/2}),\qquad \epsilon\to0, \label{eq:sigma}\\
+ U+\gamma&\le q(o,o)\le (1+1/m)(U+\gamma),\qquad
+ (q^2)(o,o)\le C m . \label{eq:kernel}
+\end{align}
+If $a_i$ decays superpolynomially, then also $\epsilon^{-1}=n^{o(1)}$.
+\end{lemma}
+
+\begin{proof}
+The lower limit in \eqref{eq:tilt} is at least $U$ by taking fixed prefixes. On a sequence of indices tending to infinity the sums thus exceed $U$ by a fixed amount. We may take
+\begin{equation}\label{eq:excess}
+ \sum_{i=0}^n a_i e^{id_n}\ge U+100\gamma
+\end{equation}
+for arbitrarily large $n$ and some $\gamma>0$. Indeed use the index $n+1$ of \eqref{eq:tilt} and discard the last term, at most $\frac{1}{n+2}$ of the sum.
+
+Suppose for a moment that $a_i$ decays superpolynomially. For each $0<\alpha<1$ we then have $d_n>n^{-\alpha}$ for all large $n$ in \eqref{eq:excess}. Otherwise, along a subsequence put $J=\lfloor n^\alpha\rfloor$. The terms through $J$ are bounded by $\exp(1)a_i$ and converge individually to $a_i$. The remaining terms sum to at most $n\exp(1)a_J=o(1)$ by monotonicity. This contradicts \eqref{eq:excess}. Since $d_j\ge d_n$ for $j\le n$, it proves the last assertion of the lemma.
+
+For $d>0$ define $m(d)$ as the index at which the partial sums of $a_i e^{id}$ reach $U+\gamma$, using linear interpolation in the upper index. Such an index exists since $a_i^{\frac{1}{i}}\to1$, and $m(d)\to\infty$ as $d\downarrow0$. Write $m_j=m(d_j)$. For $n$ as in \eqref{eq:excess} and sufficiently large,
+\[
+ m_j\le m_n\le n/8 \qquad (j\le n).
+\]
+Indeed take a fixed prefix whose unweighted sum exceeds $U-\gamma$. From the end of this prefix through $\lfloor \frac{n}{8}\rfloor$ we retain at least a tenth of the remaining terms, which are nonincreasing. If the prefix has yet to reach $U+\gamma$, the remaining sum exceeds $99\gamma$.
+
+The rate at which $m_j$ can increase controls the variation in the ratios $\lambda_j$. For $\frac{n}{2}\le j<n$,
+\begin{equation}\label{eq:cutoff}
+ m_{j+1}-m_j\ge c m_j^2 (d_j-d_{j+1}).
+\end{equation}
+To see this, let $d_{j+1}\le d\le d_j$ and $l<m(d)<l+1$ with $l$ integral. Differentiate
+\[
+ U+\gamma=\sum_{i=0}^l a_i e^{id}
+           +(m(d)-l)a_{l+1}e^{(l+1)d}.
+\]
+The terms are nonincreasing through $l+1\le j+1$ because $d\le d_j$. Thus
+\[
+ -m'(d)\ge
+ \frac{\sum_{i=0}^l i a_i e^{id}}{a_{l+1}e^{(l+1)d}}
+ \ge \frac{l(l+1)}2 .
+\]
+Integrate over the finitely many pieces between integer crossings. Since $m(d)\ge m_j$ and $m_{\lceil \frac{n}{2}\rceil}\to\infty$, this gives \eqref{eq:cutoff}.
+
+Summation of \eqref{eq:cutoff} shows that
+\[
+ \sum_{n/2\le j<n}(m_j^2+n)(d_j-d_{j+1})=O(n).
+\]
+Choose an even $j$ in this interval with the summand bounded, and put $m=\lceil m_j\rceil$. For large $n$ we have $2m\le j$. The normalization and Rayleigh quotient of $f$ follow by symmetry. Moreover
+\[
+ \sigma^2=\frac{a_{j+2}}{a_j}-\lambda_j^2
+ =\lambda_j(\lambda_{j+1}-\lambda_j)
+ \le d_j-d_{j+1} .
+\]
+This proves \eqref{eq:sigma}. Rounding up to $m$ adds at most the last summand $a_m\lambda^{-m}$. This summand is at most $\frac{U+\gamma}{m}$ by comparison with the first $m$ terms. The same monotonicity through $2m$ gives
+\[
+ (q^2)(o,o)\le(m+1)\sum_{i=0}^{2m}a_i\lambda^{-i}
+ \le 2(m+1)q(o,o).
+\]
+This proves \eqref{eq:kernel}.
+\end{proof}
+
+In the rest of the proof we use the sequence given by Lemma~\ref{lem:selection}. All implicit constants are uniform along this sequence.

@@ -1,0 +1,57 @@
+\section{The loss from shorting interfaces}\label{sec:main}
+
+Let $A_0, \ldots, A_{N - 1}$ be finite networks with positive edge conductances and disjoint edge sets. Two consecutive networks $A_{j - 1}$ and $A_j$ meet in the vertex set $S_j$. Nonconsecutive networks have no common vertices. Take $S_0 \subset V(A_0)$ and $S_N \subset V(A_{N - 1})$ so that $S_0, \ldots, S_N$ are nonempty and pairwise disjoint. We call $A_i$ an annulus with boundaries $S_i$ and $S_{i + 1}$. Assume there is a path from $S_0$ to $S_N$. For example, in a locally finite connected graph with root $o$, let $S_0 = \{o\}$ and take $S_j$ to be the spheres of radii $2^j$ for $j \geq 1$. Assign edges within a sphere to the annulus on its outside. We use graph distance and write $B(o,r)$ for the open ball.
+
+Write $R_{k,l}$ for the effective resistance from $S_k$ to $S_l$ in $\bigcup_{k \leq i < l} A_i$, with each of these two sets wired separately. Set
+\[
+    r_i = R_{i,i + 1}, \qquad d_j = R_{j - 1,j + 1} - r_{j - 1} - r_j, \qquad D_N = R_{0,N} - \sum_{i = 0}^{N - 1} r_i.
+\]
+Wiring the intermediate sets shows that $d_j \geq 0$ and $D_N \geq 0$. To see what $d_j$ measures, send a unit current through each of the two annuli meeting at $S_j$. The current reaching a vertex in $S_j$ from the left can differ from the current leaving it on the right. The cost of matching the currents at all vertices of $S_j$ is exactly $d_j$. The total cost $D_N$ also depends on the interaction between corrections made at opposite boundaries of the same annulus.
+
+For a finite connected annulus $A_i$, let $L_i$ be its conductance Laplacian,
+\[
+    L_i u(x) = \sum_{y \sim x} c(x,y) (u(x) - u(y)).
+\]
+Only edges of $A_i$ enter the sum. Let $L_i^\dagger$ be its inverse on the orthogonal complement of the constants, extended by zero on constants. On charges of total mass zero use the inner product
+\[
+    \ip{a}{b}_i = a^{\mathsf T} L_i^\dagger b, \qquad \norm{a}_i^2 = \ip{a}{a}_i.
+\]
+Denote by $U_i$ and $W_i$ the subspaces of such charges supported on $S_i$ and $S_{i + 1}$, respectively. Put
+\begin{equation}\label{eq:angle}
+    \rho_i = \sup_{0 \ne a \in U_i,\ 0 \ne b \in W_i}
+    \frac{\abs{\ip{a}{b}_i}}{\norm{a}_i \norm{b}_i}.
+\end{equation}
+We set $\rho_i = 0$ if either subspace is zero. Since $U_i \cap W_i = \{0\}$ and both spaces are finite dimensional, $\rho_i < 1$.
+
+\begin{theorem}\label{thm:comparison}
+    Suppose that the annuli are connected. If $\rho_i \leq \rho < 1$ for all $i$, then
+    \begin{equation}\label{eq:comparison}
+        \frac{1}{1 + \rho} \sum_{j = 1}^{N - 1} d_j
+        \leq D_N \leq
+        \frac{1}{1 - \rho} \sum_{j = 1}^{N - 1} d_j.
+    \end{equation}
+    Both constants are optimal for every $0 \leq \rho < 1$. The upper bound also holds in the form
+    \begin{equation}\label{eq:local}
+        D_N \leq \sum_{j = 1}^{N - 1} \frac{d_j}{1 - \max\{\rho_{j - 1}, \rho_j\}}.
+    \end{equation}
+\end{theorem}
+
+For an infinite chain we take $S_0 = \{o\}$ and assume that the union is connected and locally finite. Each interface separates the earlier annuli from the later ones. Wiring the complement of $(\bigcup_{i < N} V(A_i)) \setminus S_N$ gives $R_{0,N}$, since every edge beyond this finite set touches the past only through $S_N$. Thus $R_{0,N} \uparrow \Reff(o,\infty)$. We consider the walk which chooses an incident edge with probability proportional to its conductance. By the resistance criterion \cite[Theorems~2.3 and~2.11]{LP}, it is recurrent if and only if $\Reff(o,\infty) = \infty$.
+
+\begin{corollary}\label{cor:criterion}
+    If the annuli are connected and $\sup_i \rho_i < 1$, then the walk is recurrent if and only if
+    \[
+        \sum_{j \geq 1} R_{j - 1,j + 1} = \infty.
+    \]
+\end{corollary}
+
+\begin{proof}
+    In the sum of $R_{j - 1,j + 1} = r_{j - 1} + r_j + d_j$, each $r_i$ occurs once or twice. Apply \eqref{eq:comparison} and let $N \to \infty$.
+\end{proof}
+
+We prove Theorem~\ref{thm:comparison} in Section~\ref{sec:proof}. Sections~\ref{sec:hit} and~\ref{sec:trace} characterize the angle condition by first hits and by a boundary variance inequality. Section~\ref{sec:counter} gives a recurrent graph with resistance as small as the volume bound permits across any prescribed finite number of annuli at each scale. Section~\ref{sec:series} gives an exact expansion for arbitrary annuli, including disconnected ones. Section~\ref{sec:estimate} determines the best estimate from finitely many moments and proves optimality on unweighted networks. Section~\ref{sec:green} gives a second identity using the first exit distribution from the root. In Section~\ref{sec:example} the resistance lost at each interface determines the critical logarithmic correction to the return probability.
+
+\subsection*{Related results}
+Grigor'yan and Telcs \cite[Propositions~4.3--4.4]{GT} compare Green functions with sums of annular resistances under a lower bound on transition probabilities along edges and a Harnack inequality for Green functions. Telcs \cite[Propositions~4.2--4.4]{T} treats dyadic balls under corresponding hypotheses, and \cite[Theorem~4.6]{T} compares the resistance across radii $R,4R$ with that across $2R,4R$ under a transition lower bound and elliptic Harnack inequality. We return to this argument in Section~\ref{sec:green}.
+
+The Nash--Williams lower bound uses disjoint cutsets. Lyons and Peres \cite[Exercises~2.78, 2.83 and 2.84]{LP} discuss extremal length and the failure of a converse on bounded degree trees. Biskup, Ding and Goswami \cite[Propositions~2.1 and 2.3]{BDG} obtain exact finite network formulas by allocating resistances along paths or conductances across overlapping cutsets. Their Lemma~2.4 gives an upper bound when every choice of one path from each prescribed family connects the terminals in the union. Amir, Angel and Vir\'ag \cite[Proposition~3.1 and Remark~3.3]{AAV} give a weighted cutset criterion, including the case of resistance to infinity. Here we keep the interfaces fixed. The admissible currents must agree at each vertex of each interface.

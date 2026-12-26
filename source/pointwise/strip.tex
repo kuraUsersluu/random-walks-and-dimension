@@ -1,0 +1,41 @@
+\section{An estimate using all vanishing moments of the same parity}\label{sec:strip}
+
+We give an independent bound that is particularly effective for large distances. For $j=k,l$ set
+\[
+ A_j=\sum_{\substack{1\le h<r\\h\equiv j\bmod 2}}h .
+\]
+
+\begin{proposition}\label{prop:strip}
+At every length with $p_n>0$,
+\begin{align}
+ \PP_n(X_k=x)
+ &\le \frac{m_n}{p_n}
+ \exp\left[-\frac{\pi}{n}
+  \left(A_k\cot\frac{\pi k}{2n}+A_l\tan\frac{\pi k}{2n}\right)\right]
+ \label{eq:strip}\\
+ &\le \frac{m_n}{p_n}\exp\left(-\frac{2\pi}n\sqrt{A_k A_l}\right).
+ \nonumber
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Assume $r\le\min(k,l)$, since otherwise the probability vanishes. Let $\nu=\langle\delta_o,E(\cdot)\delta_x\rangle$ be the spectral measure between the two unit vectors. Its total variation has mass at most one and absolute $n$th moment at most $m_n$ by the spectral Cauchy--Schwarz estimate in Theorem~\ref{thm:moment}. For each $j=k,l$ use the transform
+\[
+ F_j(z)=m_n^{-z}\int_{t\ne0}(\operatorname{sgn}t)^j|t|^{nz}\dd\nu(t),
+ \qquad 0<\operatorname{Re}z<1.
+\]
+It is analytic and bounded in modulus by one, by domination on compact substrips and H\"older's inequality. At $z=\frac{h}{n}$ for the positive integers $h<r$ of parity $j$, its value is zero since $P^h(o,x)=0$. Mapping the strip to the upper half-plane by $z\mapsto e^{\pi\mathrm i z}$ and applying Schwarz's lemma at these zeros successively gives
+\[
+ \frac{P^j(o,x)}{m_n^{j/n}}\le
+ \prod_{\substack{1\le h<r\\ h\equiv j\bmod2}}
+ \frac{\sin(\pi(j-h)/(2n))}{\sin(\pi(j+h)/(2n))}.
+\]
+Indeed the half-plane map to the disk taking $\exp(\frac{\mathrm i\pi\, h}{n})$ to zero has modulus given by the corresponding sine quotient at $e^{\frac{\pi\mathrm i j}{n}}$. Division by this factor leaves a function bounded by one. The moment estimate \paperref{strip}{thm:strip} also gives a refinement of the product bound.
+
+Put $a=\frac{\pi j}{2n}$ and $b=\frac{\pi h}{2n}$. The interval $[a-b,a+b]$ lies in $(0,\frac{\pi}{2})$. Convexity gives
+\[
+ \log\frac{\sin(a+b)}{\sin(a-b)}
+     =\int_{a-b}^{a+b}\cot t\dd t\ge2b\cot a.
+\]
+Sum over $h$ and multiply the bounds for $j=k,l$, using $\cot(\frac{\pi l}{2n})=\tan(\frac{\pi k}{2n})$. Equation~\eqref{eq:conditional} and the arithmetic-geometric mean inequality prove the result.
+\end{proof}

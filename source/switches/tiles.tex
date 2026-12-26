@@ -1,0 +1,71 @@
+\section{Two tests on upper digits}\label{sec:graph}
+
+Fix large integers $k<m<N$. The graph has columns $0\le x<b^N$. At each column a label consists of the lower $k$ recorded digits just defined and upper digits with $M_i$ choices for $k<i\le N$. A vertex is a column and a label. The upper digits have no effect on any lower record. At each $i$ choose sets $A_i^0,A_i^1$ of raw digits with
+\[
+ |A_i^0|=|A_i^1|=a_i,\qquad
+ |A_i^0\cap A_i^1|=
+ \begin{cases}
+ a_i,&i\le m\text{ or }s=Q-1,\\
+ a_i/2,&i>m\text{ and }s<Q-1.
+ \end{cases}
+\]
+Use the prescribed allowed sets for $i\le k$, and choose the sets $A_i^0$ consistently across the family. Require that $0$ be in every intersection.
+
+Say that a label passes through $H$ if for some $c\in\{0,1\}$ all its raw digits at $1\le i\le H$ belong to $A_i^c$, and if only one such $c$ works then also
+\begin{equation}\label{eq:demand}
+ F_i=c\quad(1\le i\le k).
+\end{equation}
+For $H=0$ this test is empty. In particular it can demand a value only if $H>m$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Between columns $x-1$ and $x$, join identical recorded labels if they pass through the largest $H\ge0$ with $b^H\mid x$.
+\item At $x\in S_i$ allow switches of digit $i$ if the label passes through $i-1$. Both sides have the same raw digits in this test. At $i>k$ any change of digit $i$ is then allowed.
+\end{enumerate}
+
+For $i\le k$, a switch at $x\in S_i$ joins distinct strings that agree outside recorded digit $i$ and satisfy both of the following in addition to the digit test.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At every finer index $d<i$, either both prefixes through $d$ are marked with $i$ and belong to the same marked class, or neither is marked with $i$ and $F_d(w)=F_d(w')$.
+\item If $i>1$, then $F_1(w)=F_1(w')$.
+\end{enumerate}
+We call such an edge a switch at level $i$. Condition (a) allows a temporary gap during the holding steps after a change of angular digit. Condition (b) insists on final equality even if the string ends during such a gap. At level $1$ every change of the last digit is allowed.
+
+All degrees are at most $M_++1$. A tile of level $n$ consists of one cell of level $n$ with the digits above $n$ fixed. The prefix condition holds throughout that cell. We include the case $n=N$, giving the whole graph.
+
+\begin{lemma}\label{lem:tile}
+Every tile of level $n$ has intrinsic diameter at most $C b^n$ with $C$ independent of $k,m,N$.
+\end{lemma}
+\begin{proof}
+First suppose $n\le k$ and consider two vertices at a fixed column $x$ in one tile. We join them inside this tile.
+Use the trivial bound $H_0=0$ when the strings already agree. At level $n\ge1$ first set the digits below $n$ to zero by induction. Move horizontally to the midpoint of the cell of level $n$. Lemma~\ref{lem:cell} keeps the prefix fixed on the cell, and the zero digits pass all the tests there. At this midpoint all siblings formerly available at $x$ are still available. Connect the present digit to its representative, pass between consecutive representatives and then change to the desired digit. Lemma~\ref{lem:read} bounds the number of changes by eleven.
+
+For equal-valued siblings the all-zero suffix makes the change legal. For consecutive representatives use $\mathsf M_{0,e}$ with the common record of the pair at $n-1$ and zeros below. This gives the midpoint at an unselected level. At a selected level, take $q$ just on either side of $\frac{1}{2}$, so $i_1=1$, giving the same midpoint. The later zeros leave that value unchanged, and no finer prefix is marked with $n$. Thus both switch conditions hold. The active midpoint symbol and all zeros are allowed. For $n=1$ no preparation is needed.
+
+Prepare each needed suffix by induction at the midpoint. After the last change set the suffix to zero, return to $x$, and set the desired suffix there. We can therefore take $H_n=2 b^n+11+14H_{n-1}$. Since $b>14$, this gives the required fixed-column estimate.
+
+For $n>k$ clear the lower digits, travel to the midpoint of the cell, change digit $n$ and return, then set the desired lower digits. The zero string passes both tests at every level. Here we can take $H_n=2b^n+1+2H_{n-1}$. To reach another column of the tile, first clear all digits through $n$, move with this suffix and set the desired digits at the new column.
+\end{proof}
+
+This proves connectedness and $\diam G\asymp b^N$. A full tile of level $n$ has $b^n\prod_{i\le n}M_i\asymp b^{Qn}$ vertices. For a lower volume bound use the largest $n\le N$ with $Cb^n<r$, or the centre for bounded $r$. For the upper bound, if $b^n\le r<b^{n+1}$ and $n+1<N$, the horizontal range has length at most $2r$ and contains at most three switch positions above level $n+1$, since these are multiples of $b^{n+1}$. At a fixed column count the strings in decreasing order. At most three digits above $n+1$ vary, and each has at most $M_+$ choices once the higher digits are fixed. Thus
+\[
+ \#B(z,r)\le (2r+1)M_+^3\prod_{i\le n+1}M_i\lesssim r^Q.
+\]
+For $r\ge b^{N-1}$ use the full graph. This proves Theorem~\ref{thm:main}(i) in the finite case.
+
+\subsection*{Choice of scales}
+Use $b$ sufficiently large for the estimates of Proposition~\ref{prop:trade} below. Take an increasing sequence of $k$ with $e_k\le\frac{1}{k}$, possible by summability. Put
+\begin{equation}\label{eq:scales}
+\begin{aligned}
+ L&=
+ \begin{cases}
+ \lfloor\log k/(2\log M_+)\rfloor,&\zeta=1,\\
+ \lfloor(\zeta-1)k/(2\log_b M_+)\rfloor,&\zeta>1,
+ \end{cases}\\
+ N&=k+L,\qquad m=k+\lfloor L/2\rfloor,\qquad
+ d_*=k+\lfloor 3L/4\rfloor,\qquad R_j=b^{d_*}.
+\end{aligned}
+\end{equation}
+Discard finitely many terms as necessary. In particular $L\to\infty$, $L\le k$, and
+\begin{equation}\label{eq:pay}
+ M_+^L e_k\le b^{(\zeta-1)k}.
+\end{equation}
+Take $z_j$ at column zero with the all-zero label.

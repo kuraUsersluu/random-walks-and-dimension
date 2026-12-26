@@ -1,0 +1,11 @@
+\section{The time and the radius}
+
+Theorem~\ref{thm:odd} compares the masses of a single ball. Both its radius and the observation time matter. At an odd midpoint $k\ge3$ the conditional probability of being at the origin alone, divided by the ordinary probability when positive, is $\frac{a}{c}$. This can be arbitrarily small by \paperref{distance}{prop:small}. In that regime the neighbors supply the missing mass in \eqref{eq:comparison}.
+
+For every fixed integer radius $2\le m<k$, the opposite discrepancy can approach one at the same midpoint. Indeed $2k>k+m$, so \paperref{distance}{thm:main} gives Cayley graphs where the ordinary probability of the ball tends to one and the conditional probability tends to zero. At radius one the comparison can also fail at every even midpoint time $k\ge2$, and at any fixed observation time $2\le k<l$ for a bridge of even length $k+l$, by \paperref{distance}{prop:small}. In the latter setting the numerator at a neighbor is $P^k(o,x)P^l(o,x)$. The masses of the two factors may concentrate on different neighbors, so the midpoint argument by Cauchy--Schwarz no longer gives a lower bound on the sum of the products.
+
+For odd $k>l\ge1$, the same product occurs but the comparison holds with the same equality cases by \paperref{late}{thm:main}. The replacement for the midpoint sum of squares starts from
+\[
+ \frac1D\sum_{x\sim o} P^k(o,x)P^l(o,x)\ge p_{k+1}^2
+\]
+by \paperref{late}{lem:neighbor}. This controls the neighbors. The full ball estimate also uses a covariance bound when there are odd cycles.

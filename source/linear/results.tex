@@ -1,0 +1,35 @@
+\section{A cubic lower bound}\label{sec:results}
+
+Let $G$ be a finitely generated group with a fixed finite symmetric generating set $S$ and word length $|\cdot|$. A probability measure is generating if its support generates $G$ as a group. For a symmetric generating measure $\nu$ write
+\[
+            R_\nu(n)=-\log\nu^{*2n}(e).
+\]
+A walk with law $\mu$ is Liouville if every bounded $f$ with $f(g)=\sum_x\mu(x)f(gx)$ is constant. Define the F\o lner function $\operatorname{Fol}_G(r)$ as the minimum cardinality of a finite nonempty set $A\subset G$ such that
+\[
+                   |sA\mathbin{\triangle} A|\le |A|/r
+                         \qquad (s\in S),
+\]
+with value infinity if there is no such set. All logarithms are natural. We use $\lesssim$ for an inequality up to a constant independent of the scale.
+
+\begin{theorem}\label{thm:linear}
+Let $G$ be a finitely generated group satisfying at least one of the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $G$ is linear over a field.
+\item Some finite index subgroup $H$ of $G$ has a nilpotent normal subgroup $N$ with $H/N$ abelian.
+\end{enumerate}
+Suppose that some symmetric generating $\mu$ with $\sum_g|g|^2\mu(g)<\infty$ is non-Liouville. Then, for all sufficiently large $r$,
+\[
+                        \log\operatorname{Fol}_G(r)\gtrsim r^3.
+\]
+For every symmetric generating $\nu$ there is $c_\nu>0$ such that
+\[
+                   R_\nu(n)\ge c_\nu n^{3/5}
+                          \qquad\text{for all large }n .
+\]
+\end{theorem}
+
+Peres and Zheng \cite[Theorem~1.1 and p.~2]{PZ} prove that $R_\mu(n)=o(\sqrt n)$ implies the Liouville property for a symmetric measure of finite entropy and ask about the endpoint $O(\sqrt n)$. Zhao \cite[Corollary~2]{Z} proves the Liouville property even for $\liminf_n \frac{R_\mu(n)}{\sqrt n}<\infty$, without an entropy hypothesis. A refinement using several scales is given in \paperref{peres}{thm:tail}. In the classes of Theorem~\ref{thm:linear}, even $\liminf_n \frac{R_\nu(n)}{n^{\frac{3}{5}}}=0$ for a single symmetric generating law suffices to make every symmetric generating law of finite second moment Liouville.
+
+Erschler and Frisch \cite[Theorems~A and~B]{EF} compare boundaries of group extensions and reduce the problem for upper triangular groups to metabelian blocks. Their cautiousness criterion \cite[Theorem~8.9]{EF} uses the number of sums of conjugates available when a projected trajectory stays in a small ball. We will need a comparison of entropy rates in which only the action on the abelian kernel factors through the group with a confined trajectory. The quotient walk itself may have positive entropy.
+
+The proof has three steps. First we compare the asymptotic entropy with that of a quotient by an abelian subgroup. Next we identify the prime factors of a finitely generated module that can increase the entropy. Finally we transfer the resulting independent products in a quotient of $H$ to a support bound for approximately invariant vectors on $G$. In characteristic zero, the case of two algebraically independent shifts and a third multiplicatively independent shift uses the spaced polynomial property of \paperref{spaced}{cor:spaced}.

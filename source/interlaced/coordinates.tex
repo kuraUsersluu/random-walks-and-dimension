@@ -1,0 +1,55 @@
+\section{Products of fields}\label{sec:coordinates}
+
+Fix the parameters of Proposition~\ref{prop:construction}. All fields lie in one algebraic closure of $\mathbb F_2$. A coordinate of degree $d$ means a copy of $\mathbb F_{2^d}$. We use two inclusions of rings, each preserving the identity. We can copy a coordinate into two by $z\mapsto(z,z)$, or double its degree by the subfield inclusion. At level $j$ let $V_j$ be the product of all the current coordinates and $D_j$ the sum of their degrees.
+
+\subsection{The levels of one stage}
+
+Take a sufficiently large starting stage $r_0$. For $r\ge r_0$ put
+\[
+   M_r=\max(4,\lceil\log\log(r+2)\rceil),\qquad
+   N_{r_0}=1,\qquad N_r=M_{r-1}\quad(r>r_0).
+\]
+Write $M=M_r$ and $N=N_r$ during stage $r$. Its first and last levels are specified by
+\[
+     j_{r_0}=r_0^2 M_{r_0},\qquad
+                         j_{r+1}=j_r+(M-1)N+rM.
+\]
+The last level is the first level of the next stage.
+
+At level $j_{r_0}$ take one field of degree $2^{\frac{r_0(r_0-1)}{2}}$. At level $j_r$ there will be
+\[
+              p=\prod_{l=r_0}^{r-1} M_l\quad\text{coordinates of degree}\quad
+              d=2^{r(r-1)/2}.
+\]
+Call these the original coordinates of this stage. They come in groups of $N$ from the preceding stage, numbered within each group by $b=0,\ldots,N-1$. We introduce $M$ copies of each original coordinate and then increase their degrees. The number $b$ specifies the order in which the original coordinates are copied.
+
+\begin{enumerate}[leftmargin=2em]
+\item Begin with label $1$ on each original coordinate. For $q=1,\ldots,M-1$ perform the following $N$ successive operations, one level step each. For $b=0,\ldots,N-1$, on the original coordinate numbered $b$ in each group, replace label $q$ by $2q,2q+1$ using the copy inclusion. Thus before this operation there are $q+1$ labels on the coordinates numbered below $b$ and $q$ on the others. Whenever there are $n$ labels on one original coordinate they run from $n$ to $2n-1$. At this level $D_j=p(q+\frac{b}{N})d$.
+\item With the labels $M,\ldots,2M-1$ in place, double the degree of each label in increasing order, one label per level step on all original coordinates. Do this for $r$ cycles. Before doubling label $v$ in cycle $l$, numbered from $l=0$, labels below $v$ have degree $2^{l+1}d$ and the rest have degree $2^l d$. Thus $D_j=pv2^l d$.
+\end{enumerate}
+After the last doubling we are at $j_{r+1}$ with $pM$ coordinates of degree $2^r d$. This proves the counts by induction. The $M$ labels above one original coordinate give one group for the next stage, label $v$ receiving number $v-M$.
+
+\subsection{The probabilities of leaving a level}
+
+Set $s_{j_{r_0}-1}=1$ and for $j_r\le j<j_{r+1}$ put
+\begin{equation}\label{eq:tails}
+     c_r=c(1+20/\sqrt{\log r}),\qquad
+     s_j=\frac{c_r(\log j)^{2\gamma}}{D_j},
+             \qquad W_j=\frac{\log j}{s_j}.
+\end{equation}
+A deterministic interval of length $W_j$, rounded to the nearest integer, has probability about $\frac{1}{j}$ of containing no step above level $j$.
+
+We record the growth estimates, uniform in large $r_0$. Within stage $r$,
+\begin{equation}\label{eq:size}
+      j\asymp r^2 M,\qquad \log D_j\asymp r^2,\qquad
+      \log\log D_j\sim\log j .
+\end{equation}
+Indeed either the initial index or the last half of the stages accounts for order $r^2M$ levels. The initial degree in stage $r$ has logarithm of order $r^2$, and the logarithm of the number of copies is $O(r\log M)$. For $j_r\le j<j_{r+1}$, with $\lambda=1+\frac{1}{5M^2}$ and a fixed $\Lambda$,
+\begin{equation}\label{eq:growth}
+   \lambda\le \frac{s_j}{s_{j+1}}\le\Lambda,\qquad
+   \lambda\le\frac{W_{j+1}}{W_j}\le\Lambda,\qquad
+   1+1/M^2\le D_{j+1}/D_j\le1+1/N .
+\end{equation}
+In part~1 the dimension ratio is $1+\frac{1}{qN+b}$, and in part~2 it is $1+\frac{1}{v}$. The factors $c_r$ are nonincreasing and $(\frac{\log(j+1)}{\log j})^{2\gamma}=1+o(\frac{1}{M^2})$. These facts give~\eqref{eq:growth}. In particular the ratios $\frac{D_{j+1}}{D_j}$ tend to one.
+
+The comparison constants in the sequel may depend on $c,\gamma$ but are uniform in large $r_0$. We use a small fraction of the excess of $c_r$ over $c$ to pay for losses at each stage. This is also why $M_r$ increases slowly.

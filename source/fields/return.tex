@@ -1,0 +1,19 @@
+\section{The return estimate}\label{sec:return}
+
+First condition on the absence of levels above $j$ in the first $n$ steps. This has probability $(1-s_j)^n$ and puts the endpoint in $G_j$. Symmetry and Cauchy--Schwarz give
+\[
+      e^{-R(n)}=\sum_g\mu^{*n}(g)^2
+                   \ge |G_j|^{-1}(1-s_j)^{2n}.
+\]
+Thus $R(n)\lesssim 2^j+n s_j$ when $s_j\le\frac{1}{2}$. For the remaining levels the same bound follows from $\mu(e)>0$.
+
+For the opposite inequality, project onto $K^\times$ and let $P$ be the convolution operator of this projected law on counting $\ell^2$. For $j\ge0$ denote by $\Pi_j$ averaging on the cosets of $B_j$. All these operators commute since $K^\times$ is abelian. A step of level $i\ge j$ contracts the norm on the kernel of $\Pi_j$ by a factor at most $\frac{1}{2}$. Indeed a function whose sum on each $B_j$ coset is zero also has zero sum on each $B_i$ coset. On each of the latter cosets the uniform component averages it to zero. The other component acts diagonally on the characters of $B_i$, with eigenvalues bounded in absolute value by~\eqref{eq:characters} away from the constants. The characters form an orthogonal basis by the finite Fourier expansion on a cyclic group.
+
+The total mass of levels at least $j$ is $s_{j-1}$. Thus $P$ has norm at most $1-\frac{s_{j-1}}{2}$ on the kernel of $\Pi_j$. Decomposing the unit point mass at $1$ into its two orthogonal projections gives
+\[
+       e^{-R(n)}\le \|P^n\one_{\{1\}}\|_2^2
+                    \le |B_j|^{-1}+\exp(-n s_{j-1}).
+\]
+The first inequality holds since a return in $G$ requires return in the projection.
+
+Take the smallest $j\ge0$ for which $n s_j\le2^j$. It tends to infinity with $n$ and $n s_{j-1}>2^{j-1}$ for large $n$. Hence $R(n)\gtrsim2^j$, while the infimum in~\eqref{eq:profile} is at most $2^{j+1}$. This proves Theorem~\ref{thm:profile}.

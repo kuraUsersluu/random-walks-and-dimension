@@ -1,0 +1,63 @@
+\section{Deletion of loops and restoration of the duration}\label{sec:deletions}
+
+Work under the assumptions of Proposition~\ref{prop:restore}. Fix a class of original paths satisfying \eqref{eq:typical}. Let $T_n$ be a deterministic upper bound for $H_{r-b}$ on this class with $r^2 S^2 T_n=o(n)$. Choose $C$ in \eqref{eq:site} large enough that $\frac{C^{r-1}}{n}\to\infty$. The last bound in \eqref{eq:typical} forces $K_x<r-1$ at every site. We will impose one more lower bound on $C$ in Section~\ref{sec:completion}.
+
+\subsection{One deletion at each selected site}
+
+As long as some site has at least $r$ visits, take the earliest first visit to such a site $x$ on the current path. Call its time the selected time. Examine the successive first-return loops to $x$ between visits counted in $L_x$. Mark every loop of length at most $S$ among the first $r-1$ loops. If deleting these loops would still leave at least $r$ visits to $x$, continue through the subsequent loops, marking each loop of length at most $S$ until the deletion would leave exactly $r-1$ visits. Delete all the marked loops, identifying the ends of each loop. This completes the operation at $x$.
+
+The number of loops longer than $S$ at $x$ is at most $K_x$, by taking the first visit followed by the successive endpoints of those loops. Since $K_x<r-1$, the rule always stops. Deleting a loop cannot increase visit counts or distances between surviving visits. Thus $L_x$ and $K_x$ are nonincreasing throughout the procedure. The endpoints of the path stay fixed. The selected first visit survives and each subsequent operation starts strictly later. Indeed the site just treated has fewer than $r$ visits, and no earlier site can become eligible. Thus the selected times remain distinct first visits in increasing order on the remaining path.
+
+Suppose an operation examines $r-1+i$ loops and keeps $k$ long ones. The number of loops deleted is
+\begin{equation}\label{eq:deleted}
+                r-1+i-k .
+\end{equation}
+The first $k$ returns from the selected visit after this operation are precisely those retained. When $i>0$, the last loop examined was deleted and $x$ has exactly $r-1$ visits immediately after the operation. These two restrictions will control the extra choices for long lists of loops.
+
+To bound the total time removed at $x$, group its visits by starting a new group at the first visit more than $S$ steps after the start of the preceding group. The group starts show that there are at most $K_x+1$ groups. Within a group the gaps sum to at most $S$, and across each boundary at most $S$ steps are deleted. The operation therefore removes at most $2S(K_x+1)$ steps. Each selected site originally had at least $r$ visits. The remaining path has maximum local time less than $r$ and length $n-h$ with
+\begin{equation}\label{eq:length}
+             0\le h\le h_*:=2SrT_n,\qquad
+                        rS(T_n+h_*)=o(n).
+\end{equation}
+
+\subsection{The weight of paths of a given remaining length}
+
+Let $W_n$ be the total $A$-weight of length $n$ paths with $M_n<r$, from $o$ to $o$ for bridges and from $o$ to arbitrary endpoints for unconditioned walks. For a fixed $h$, let $V_{n-h}$ be the total $A$-weight of the distinct remaining paths of length $n-h$ obtained from our class. Count each remaining path just once.
+
+\begin{lemma}\label{lem:restore}
+There is a deterministic $\tau_n\ge0$ with $\tau_n S\to0$ such that, uniformly over these lengths,
+\[
+                     V_{n-h}\lesssim e^{(z+\tau_n)h}W_n .
+\]
+\end{lemma}
+\begin{proof}
+If $h$ is odd, some deleted loop had odd length, so $h\ge l>0$. First insert one loop of length $l$ in this case. Fill the remaining duration by inserting loops of length two one at a time. Each insertion starts immediately before a step of the current path, at its initial site. Allow only insertions for which every site on the inserted loop has current local time less than $r-b$. Since an insertion adds at most $b$ visits to any site, all paths obtained still have maximum less than $r$.
+
+Suppose the current length is $N$ and the loop length is $d\in\{2,l\}$ with $d>0$. Without the restriction the sum of the weights of all insertion choices is $N u_d$. There are at most $T_n+h_*$ sites with $L_y\ge r-b$, by the original bound and the number of visits added so far. For each such $y$ the weight of choices passing through $y$ is at most
+\[
+       \sum_{j=0}^{d-1}\sum_x L_x A^j(x,y) A^{d-j}(y,x)
+                       \le d r\,u_d .
+\]
+The last bound follows by summing over $x$ and using $L_x<r$. Since $n-h_*\le N\le n$, the allowed weight at each stage is at least
+\[
+          n u_d\big(1-O(r(T_n+h_*)/n)\big)= n u_d\big(1-o(1/S)\big).
+\]
+
+Conversely, at each stage of a reverse history realized by these insertions, we may undo a two-step insertion at any of at most
+\[
+                 n\big(u_2 e^{2z}+o(1/S)\big)+O(h_*)
+\]
+positions. Indeed inserting or deleting $d$ steps in a loop changes $B_2$ by at most $d+4$, since only intervals meeting the changed segment or crossing the splice can contribute to the difference. The deviation from the original count is therefore $O(h_*)$ and \eqref{eq:typical} applies. An odd insertion has at most $n$ possible reverse positions.
+
+Sum the final path weights over the histories, distinguishing choices even when the resulting paths agree. Each insertion multiplies the path weight by the weight of the inserted loop. For two-step insertions the reverse multiplicity divided by the lower bound on the forward weight is at most $e^{2(z+\tau_n)}$ for some $\tau_n\ge0$ with $\tau_n S\to0$, by \eqref{eq:length} and $u_2>0$. The possible odd insertion costs at most a fixed factor since $u_l>0$ when it is used. There are at most $\frac{h}{2}$ two-step insertions. This proves the estimate.
+\end{proof}
+
+Set
+\[
+ Q=q(z+\tau_n)=\sum_{d\le S}v_d e^{(z+\tau_n)d}.
+\]
+By \eqref{eq:tilt} and $\tau_n S\to0$,
+\begin{equation}\label{eq:cost}
+ 0\le Q-q(z)\le 2\tau_n\sum_{d\le S} d v_d e^{zd}=o(1/r),
+ \qquad Q^{r-1}\sim q(z)^{r-1}.
+\end{equation}

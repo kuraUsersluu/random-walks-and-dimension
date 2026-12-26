@@ -1,0 +1,56 @@
+\section{The example on the plane}\label{sec:plane}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+The positive direction follows from Theorem~\ref{thm:main}. Suppose now that the lower limit in \textup{(ii)} is zero. Choose
+\[
+       \theta<\alpha<2,\qquad \beta=2-\alpha,\qquad
+          D\in\N,\quad D>\max(2,2/\beta).
+\]
+We construct a mixture as in Section~\ref{sec:construction}. Most indices will have $\delta_j=N_j^{-\alpha}$ and hence $s_j=N_j^\beta$. At selected transitions the next box will be much larger. We prescribe its size using the small values of $\Psi$.
+
+Start with $N_1$ sufficiently large and $\delta_1=N_1^{-\alpha}$. In each stage $k\ge1$, choose an integer $R$ as large as necessary satisfying
+\begin{equation}\label{eq:smallpsi}
+                 \log\Psi(\sqrt2 R)\le\frac{\log\log R}{10k^3}.
+\end{equation}
+There are arbitrarily large such $R$ by monotonicity of $\Psi$, taking $R=\lfloor \frac{r}{\sqrt2}\rfloor$ along a sequence witnessing failure of \textup{(ii)}. The target box just before the selected transition is
+\[
+                 N_j=\left\lfloor
+                      \left(\frac{\log\log R}{k}\right)^{1/\beta}
+                               \right\rfloor .
+\]
+Connect the current size to this target by one or more ordinary transitions, each of the form
+\begin{equation}\label{eq:ordinary}
+       N_l^D\le N_{l+1}\le N_l^{D^2},\qquad
+       \delta_{l+1}=N_{l+1}^{-\alpha}.
+\end{equation}
+Indeed require the target to exceed the $D$th power of the current size. Take successive $D$th powers until the target lies between the $D$th and $D^2$th powers of the last size, then choose the target itself. This gives an index $j=j_k$ with $s_j=N_j^\beta$. At the selected transition put
+\begin{equation}\label{eq:selected}
+         N_{j+1}=R,\qquad \delta_{j+1}=\exp(-s_j/k^2).
+\end{equation}
+Continue the construction from this size.
+
+For fixed $k$ and sufficiently large $R$ we have
+\[
+   \frac{\log\log R}{2k}\le s_j\le \frac{\log\log R}k,\qquad
+   N_{j+1}\ge N_j^D,\qquad
+   N_{j+1}^{-\alpha}\le\delta_{j+1}\le\delta_j/2.
+\]
+The last inequalities follow since $\alpha\log N_j+\log 2\le \frac{s_j}{k^2}\le\alpha\log R$. Require also $s_j\ge k^4$. At every index $l$ we then have $\delta_l\ge N_l^{-\alpha}$ and $s_{l+1}\ge N_l^{D\beta}\ge2N_l^2\ge2s_l$. At ordinary transitions the ratio of the probabilities is at most $N_l^{-\alpha(D-1)}$. This verifies \eqref{eq:levels} on taking $N_1$ large.
+
+For the moment condition, the law $q_{N_l}$ is supported on $|x|\le\sqrt2 N_l$. At ordinary choices of the mass, $\delta_l\Psi(\sqrt2 N_l)\lesssim N_l^{\theta-\alpha}$, summable by the growth of $N_l$. At a selected transition \eqref{eq:smallpsi} gives
+\[
+       \delta_{j+1}\Psi(\sqrt2 N_{j+1})
+        \le \exp\big(-s_j/k^2+(\log\log R)/(10k^3)\big)
+        \le \exp(-s_j/(2k^2)).
+\]
+These terms are summable by $s_j\ge k^4$. To check transience by \eqref{eq:transplane}, an ordinary transition contributes at most $\frac{C(\log N_l)}{N_l^\beta}$, and a selected transition contributes $\frac{1}{k^2}$.
+
+At each selected index take $n=\lfloor\exp(\frac{k s_j}{2})\rfloor$. Then $\delta_j=s_j^{-\frac{\alpha}{\beta}}$, so $\frac{n\delta_j}{\log(n s_j)}\to\infty$ as $k\to\infty$. Also $n\le\sqrt{\log R}$ by the choice of $s_j$. Hence
+\[
+ \log\frac{n s_j}{N_{j+1}^2\lambda_j^n}
+       \le \log(n s_j)-2\log R+4n\delta_{j+1}\longrightarrow-\infty .
+\]
+This proves \eqref{eq:errors}. Since $\frac{\log n}{s_j}\sim \frac{k}{2}$, \eqref{eq:split} gives the claimed lower limit zero.
+
+The planar consequence of Lemma~\ref{lem:smoothing} gives $n b_n\to0$ by transience. This proves \eqref{eq:badplane}.
+\end{proof}

@@ -1,0 +1,134 @@
+\section{A summability criterion at return exponent one half}\label{sec:critical}
+
+Peres and Zheng \cite[p.~2]{PZ} ask whether $R(n)=O(\sqrt n)$ implies that all bounded harmonic functions are constant. A walk with this property is called Liouville. Zhao \cite[Corollary~2]{Z} proves the implication even for $\liminf_n \frac{R(n)}{\sqrt n}<\infty$. We give a family at return exponent $\frac{1}{2}$ in which convergence of a single series determines both the Liouville property and positivity of the speed.
+
+\begin{theorem}\label{thm:critical}
+Let $A:[1,\infty)\to[1,\infty)$ be nondecreasing with $A(2t)\lesssim A(t)$. Put
+\[
+         k_n=\lfloor\log_2 n\rfloor,\qquad
+         J(k)=\sum_{j=1}^k\frac1{A(j)}.
+\]
+There is a finitely generated group of derived length at most three and Hilbert compression exponent $\frac{1}{2}$ on which all symmetric, finitely supported generating walks satisfy
+\begin{align}
+     R(n)&\asymp\sqrt{n A(k_n)}, \label{eq:criticalreturn}\\
+     H(n)&\asymp \frac{n}{J(k_n)} .\label{eq:criticalentropy}
+\end{align}
+With $\ell_n=\lceil 2\log_2(2+J(k_n))\rceil$ one also has
+\begin{equation}\label{eq:criticalspeed}
+      \frac{n}{J(k_n)}\lesssim L(n)\lesssim
+                    \frac{n J(\ell_n)}{J(k_n)} .
+\end{equation}
+The following three conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.5em]
+\item $\sum_{j\ge1}\frac{1}{A(j)}<\infty$.
+\item $\lim_n \frac{L(n)}{n}>0$.
+\item The walk admits a nonconstant bounded harmonic function.
+\end{enumerate}
+For every such $A$ one has $L(n)=n^{1+o(1)}$.
+\end{theorem}
+
+\begin{proof}
+We give the construction first. Choose $e_j\in\{0,1\}$ with
+\[
+                 2^{e_1+\cdots+e_j}\asymp A(j).
+\]
+Indeed interpolate $\log_2 A$ linearly between successive powers of two in its argument. The error is bounded and the slopes eventually lie in $[0,1]$. Take differences of the integer parts from that point onwards and set the finitely many earlier terms to zero.
+
+Replace the base by $(C_2\times C_2)\wr\Z$. Take $l_j=2^j$ and put $1+e_j$ bits at index $j$ in $S$. In~\eqref{eq:action} the first component of $f(u+z-l_j)$ changes the first bit, the second component changes the extra bit when present. The generating set of the base has one shift and its inverse and two separate toggles at zero. Use binary lamps on $S$.
+
+As before let $k$ be the first index with $2^k>2m$. We have
+\[
+         |D_m|\asymp m^2 A(k).
+\]
+The covering word of Lemma~\ref{lem:cover} has length $O(|D_m|)$ here too. Use the triangular construction separately in each component, including only the indices with $e_j=1$ in the second component. Sweep once for each pair of coefficient lists. The number of pairs is $2^{k+2+\sum_{j\le k}e_j}$, and both base functions can be set in $O(m)$ steps.
+
+All estimates in Section~\ref{sec:return} for binary lamps apply with $W(m)=m^2 A(k)$. The test uses both toggles, and every lamp site in $D_m$ is still accessible in $O(m)$ steps. Doubling implies $A(k)\lesssim k^C$. Thus for $m$ of order $(\frac{n}{A(k_n)})^{\frac{1}{4}}$, $k\asymp k_n$ and $A(k)\asymp A(k_n)$. This proves~\eqref{eq:criticalreturn}.
+
+\subsection*{The Green function}
+For each fixed $x\in S$ and each projected walk $P$ as in Lemma~\ref{lem:green} we claim
+\begin{equation}\label{eq:criticalgreen}
+        \sum_{i=0}^n P^i(x,x)\asymp J(k_n).
+\end{equation}
+For the upper bound split successively on all available bits at $2^j$. Between $2^j$ and $2^{j+1}$ the flow has order $2^j A(j)$ equal branches. Hence the energy up to level $k$ is $O(J(k))$, including the bit edges. Using $m=\lceil\sqrt n\rceil$ in the proof of Lemma~\ref{lem:green}, the term from the terminal distribution is $O(\frac{n}{m^2 A(k)})=O(1)$ in the resolvent bound. One can first send the unit mass along a fixed path from $x$ to $o$, increasing this bound by at most a constant factor.
+
+For the reverse bound define
+\[
+ \rho(u,\xi)=\max\big(\{1,|u|\}\cup\{2^j:\xi_j\ne0\}\big)
+\]
+where $\xi_j$ is now the entire block at $j$. Toggles preserve $\rho$. Use a function of $\rho$ equal to one up to $2$, decreasing linearly on each $[2^j,2^{j+1}]$, $1\le j\le h$, by the amount $\frac{1}{J(h)A(j)}$, and zero beyond $2^{h+1}$. Write $w$ for this function on $S$. For $2^j\le r<2^{j+1}$ at most $C2^j A(j)$ horizontal edges cross from $\rho=r$ to $\rho=r+1$. Hence
+\[
+    \langle w,(I-P)w\rangle
+       \lesssim\sum_{j=1}^h 2^{2j}A(j)
+            \left(\frac{2^{-j}}{J(h)A(j)}\right)^2
+       =\frac1{J(h)}.
+\]
+Here each projected step is a bounded word in the shift and toggles. If $J$ diverges take $h=\lfloor \frac{k_n}{4}\rfloor$, so $J(h)\asymp J(k_n)$ by monotonicity of $\frac{1}{A}$. For fixed $x$, $w(x)\to1$ and $\frac{\|w\|_2^2}{n}\lesssim \frac{2^{2h}A(h)}{n}=o(\frac{1}{J(h)})$. With $q=1-\frac{1}{n}$ the resolvent at $x$ is at least
+\[
+ \frac{w(x)^2}{\langle w,(I-qP)w\rangle}\gtrsim J(k_n).
+\]
+It is at most a constant times the sum in~\eqref{eq:criticalgreen}. Indeed $P^{2i}(x,x)$ decreases in $i$ and $P^{2i+1}(x,x)\le P^{2i}(x,x)$, so the tail after $n$ is at most $n P^{2\lfloor \frac{n}{2}\rfloor}(x,x)$. For bounded $J$ the time-zero term suffices.
+
+\subsection*{The two entropy estimates}
+For the lower bound use the selected binary switches of Section~\ref{sec:speed}. By~\eqref{eq:criticalgreen}, $\EE\sum_x M_x^2\lesssim N J(k_N)$. Since $\EE\sum_x M_x=pN$, Cauchy--Schwarz gives an expected number of occupied sites at least $\frac{cN}{J(k_N)}$. Each contributes a uniform bit. The transfer from lazy time costs $O(\sqrt n)$ as before.
+
+\subsection*{Forgetting the first bit blocks}
+For the upper bounds on entropy and distance put $J=J(k_n)$, $\ell=\ell_n$, and
+\[
+                   r=2^\ell\asymp(2+J)^2 .
+\]
+We may assume $J\to\infty$, since otherwise the linear upper bounds suffice. Forget the first $\ell$ bit blocks in $S$, leaving the cursor unchanged. This defines an equivariant map because each bit is updated independently of the other bits in~\eqref{eq:action}. Every fiber has size
+\[
+                 F=2^{\ell+\sum_{j\le\ell}e_j}\asymp r A(\ell).
+\]
+
+Write $\bar x$ for the image of $x$ and $\bar P$ for the projected walk after this further projection. For each fixed $x$,
+\begin{equation}\label{eq:fibergreen}
+               \sum_{i=0}^{\lfloor\sqrt n\rfloor}
+                       \bar P^i(\bar x,\bar x)\gtrsim F J .
+\end{equation}
+Indeed use the same radial test with only the retained bits in $\rho$. Take $h=\lfloor \frac{k_n}{8}\rfloor$ and start decreasing at $2^{\ell+1}$. Use the drops $\frac{1}{A(j)(J(h)-J(\ell))}$ for $\ell<j\le h$. Their common denominator factor $J(h)-J(\ell)$ is comparable to $J$, since $J(\ell)\le\ell=O(\log(2+J))$ and $J(h)\gtrsim J$. At every contributing radius the number of horizontal edges is divided by $F$, so the energy is $O(\frac{1}{F J})$. The test is one at $\bar x$ for large $n$. Its squared norm is $O(\frac{2^{2h}A(h)}{F})$, which after division by $\lfloor\sqrt n\rfloor$ is $o(\frac{1}{F J})$. The same resolvent argument gives~\eqref{eq:fibergreen}.
+
+The probability that $Y_i\bar x$ is new among $Y_j\bar x$, $0\le j\le i$, equals the probability $q_i$ of no return to $\bar x$ through time $i$ for $\bar P$. Indeed read the increments backwards to test all suffixes ending at time $i$. Decomposition at the last visit gives
+\[
+       1=\sum_{t=0}^i\bar P^t(\bar x,\bar x)q_{i-t}
+                  \ge q_i\sum_{t=0}^i\bar P^t(\bar x,\bar x).
+\]
+Use~\eqref{eq:fibergreen} for $i\ge\sqrt n$ and the trivial bound for smaller $i$. The expected number of distinct images through time $n$ is $O(\frac{n}{F J})$, since $F J$ grows at most as a power of $\log n$. Each increment changes lamps in a fixed finite set translated by the current base element. Hence the number $s$ of fibers meeting $\supp\lambda_n$ satisfies
+\begin{equation}\label{eq:fibers}
+                        \EE s\lesssim n/(F J).
+\end{equation}
+
+\subsection*{Encoding the lamps}
+Divide the walk into blocks of length $r$, allowing a shorter last block. Record the base product of each block. Each product has entropy $O(\sqrt r)$, by recording its cursor range, final cursor and two base bit strings on that range. The range has mean $O(\sqrt r)$ by the maximal inequality, and its endpoints require only $O(\log(r+1))$ bits. Thus the total entropy of these records is $O(\frac{n}{J})$. They determine the base element at each block start.
+
+The possible lamp sites in each block lie in its image of $D_{Cr}$, so the number of possible fibers is at most $D=\lceil C'n(r+1)^{C'}\rceil$. Given the records and $s$, we can specify the occupied fibers in at most $\binom{D}{s}$ ways. We then use $F$ bits in each, including all its unoccupied sites. The size $s$ costs $O(\log n)$ bits. By concavity of $s\log(\frac{eD}{s})$ and~\eqref{eq:fibers}, the total additional entropy is at most
+\[
+                 O\left(\log n+\frac{n}{F J}\log(2+J)
+                                     +\frac{n}{J}\right)=O(n/J).
+\]
+This proves~\eqref{eq:criticalentropy}.
+
+\subsection*{Writing the lamps by a word}
+Each recorded base product can be written with expected length $O(\sqrt r)$ by a sweep of the cursor range. At the start of each block insert loops to write the fibers assigned to that block, assigning each occupied fiber to any one block in which a lamp in it was changed. We show that one such loop has length $O(F J(\ell))$.
+
+From the block start reach a site of the assigned fiber using a base word of length $O(r)$, by following the block to the indicated lamp change. At that cursor, moving left by $2^j$, toggling the appropriate base bit and moving back changes precisely the desired bit at index $j$ in the image of $o$. For $j\le\ell$ this keeps the image in the same fiber. List the bits in increasing order of $j$, and visit all their possible patterns by a binary reflected Gray code with the first bit changing most often. Concretely, visit the patterns on all but the last bit, change the last bit, and traverse the first list backwards. Inductively bit number $i$ changes at most $\frac{F}{2^i}$ times. For either bit at index $j$ one has $2^i\asymp 2^j A(j)$. Thus the total length of the changes is at most
+\[
+                 C F\sum_{j\le\ell}\frac{2^j}{2^j A(j)}
+                             =C F J(\ell).
+\]
+Write the required binary lamps on these visits and undo the base word, including the approach to the fiber. The $O(F+r)$ extra letters are absorbed in the same bound. By~\eqref{eq:fibers} these insertions and the recorded base products cost $O(\frac{n J(\ell)}{J})$ in expectation. Together with $H(n)\lesssim1+L(n)$ this proves~\eqref{eq:criticalspeed}.
+
+\subsection*{Harmonic functions and compression}
+If $J(k_n)$ stays bounded, $H(n)\lesssim 1+L(n)$ gives positive speed. The speed exists by subadditivity. If $J(k_n)\to\infty$, then $J(\ell_n)\le\ell_n=o(J(k_n))$ gives zero speed.
+
+For sublinear entropy, the difference $H(n+1)-H(n)$ tends to zero along a subsequence. It equals
+\[
+    \sum_s\mu(s)\sum_g p_s(g)\log\frac{p_s(g)}{p(g)},\qquad
+     p_s=\delta_s*\mu^{*n},\quad p=\mu^{*(n+1)}.
+\]
+Each inner sum dominates $\sum_g(\sqrt{p_s(g)}-\sqrt{p(g)})^2$ by $\log u\le u-1$. Thus $\|p_s-p\|_1\to0$ on the subsequence for every generator in the support. Averaging a bounded harmonic function against the left translates by $y$ of these two probabilities shows that its values at $ys$ and $y$ coincide.
+
+For bounded $J$, the projected walk is transient by~\eqref{eq:criticalgreen}. Let $E$ be the union of the lamp supports of the finitely many increments. A bit at a fixed $x$ can change only when $Y_i^{-1}x\in E$. This process is an ordinary projected walk from $x$, by symmetry. Its visits to $E$ are almost surely finite. There exists $x$ for which the probability of ever hitting $E$ is less than $\frac{1}{4}$. Indeed the average of this probability under $P^t(o,\cdot)$ tends to zero as $t\to\infty$ by transience. The probability that the limiting bit at this $x$ is one is a bounded harmonic function of the starting group element. Its values from the identity and from the single switch at $x$ differ by at least $\frac{1}{2}$.
+
+Finally $J(k_n)=O(\log n)$ gives $\frac{n}{\log n}\lesssim L(n)\lesssim n$, hence the compression upper bound $\frac{1}{2}$ by Section~\ref{sec:compression}. The same coset cocycle gives the lower bound because the covering word and every element allowed in the overlap have length $O(m^2 A(k))=m^{2+o(1)}$.
+\end{proof}

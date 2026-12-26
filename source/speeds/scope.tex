@@ -1,0 +1,29 @@
+\section{The dependence on time and on the choice of cycles}\label{sec:scope}
+
+\subsection{Restrictions on a bound at every length}
+
+For any fixed transitive graph put $h(t)=-\log(\frac{p_{2t}}{\rho^{2t}})$ for integers $t\ge0$. Then $h$ is concave, nondecreasing and $\frac{h(t)}{t}\to0$. Thus
+\[
+     -\log\PP_{4t}(X_{2t}=o)=2h(t)-h(2t),\qquad
+     \sum_{j=0}^\infty
+        \frac{-\log\PP_{4\cdot 2^j}(X_{2\cdot 2^j}=o)}{2^j}=2h(1).
+\]
+The sum telescopes. The logarithmic cost in \eqref{eq:nearsparse} can therefore exceed $\frac{n}{\log n}$ along a subsequence, but no positive multiple of $\frac{n}{\log n}$ is a lower bound for that cost at every sufficiently large length. At radius one the midpoint probability may only increase. The same restriction applies to balls of any positive radius.
+
+For displacement, \eqref{eq:universal} bounds the square of the scale in terms of $n\log(\frac{\rho^n}{p_n})$ and an additional $n\log n$ term from summing over observation times. Our upper bounds for the examples are smaller. They use the metric estimate \eqref{eq:word} on paths with few traversals and the cost of cancelling many switches in \eqref{eq:manyreturn}. The two estimates use the same cycle. For \eqref{eq:central} we need to choose $L_i$ above a sufficiently large multiple of $F(n)$ while keeping the sum of the smaller $L_s$ of order $F(n)$. The two-sided condition \eqref{eq:growth} guarantees this choice. In \eqref{eq:gap} there can be arbitrarily large gaps between successive $L_i$. The line lamps then give a substitute at the selected lengths.
+
+The condition $a>1$ in the simultaneous estimate near the ends is used to make the probabilities in \eqref{eq:fast} summable over the observation times. For $W(x)=x$ the quantity $\frac{v(t)^2}{t}$ stays equal to one. The cursor itself has fluctuations of order $\sqrt t$ on the line. In fact any fixed initial portion of our walk is asymptotically unaffected by conditioning at even lengths, by \eqref{eq:return} and \paperref{distance}{prop:prefix}. A bound of the form
+\[
+ \lim_{h\to\infty}\liminf_{n\to\infty,\ n\ {\rm even}}
+       \PP_n\big(d(o,X_h)\le C\sqrt h\big)=1
+\]
+for a fixed $C$ would contradict the central limit theorem for the unconditioned cursor, since $d(o,X_h)\ge|Z_h|$. Thus even an exceptional probability tending to zero for that upper bound would be too strong at the endpoint.
+
+\subsection{Unconditioned speed and return cost}
+
+In \cite[Remark~3.5]{BZfinite} the cycles are taken sufficiently large compared to the separation of the two switches to recover the orders of the corresponding quantities on the line. The opposite points used here give a different relation. For $\frac{1}{2}<\beta<1$, Theorem~\ref{thm:powers} gives the speed and entropy exponent $\beta$ with return cost exponent $\frac{\beta}{2-\beta}$. In \cite[Theorem~1.1]{BZ} the choice $x^{2\beta-1}$ for the input function gives the same two exponents $\beta$ with return cost exponent $\frac{1}{5-4\beta}$. The difference is
+\[
+       \frac{\beta}{2-\beta}-\frac1{5-4\beta}
+        =\frac{2(1-\beta)(2\beta-1)}{(2-\beta)(5-4\beta)}>0 .
+\]
+The separation allows the three exponents to be varied independently in an open set by taking products. The construction and its implications for \cite[Problem~9.3]{BZ} appear in \paperref{triples}{thm:open}.

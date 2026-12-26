@@ -1,0 +1,55 @@
+\section{The affine increments}\label{sec:law}
+
+Assume~\eqref{eq:tails}. Fix a large power of two $D$ and for $j\ge0$ put
+\[
+           D_j=D2^j,\qquad K_j=\mathbb F_{2^{D_j}},\qquad B_j=K_j^\times .
+\]
+The choice of $D$ only omits finitely many fields from the beginning of the union defining $K$. Write $(b,a)$ for $x\mapsto ax+b$, so
+\[
+                  (b,a)(b',a')=(b+ab',aa').
+\]
+Denote the finite group of these maps over $K_j$ by $G_j$.
+
+Choose a list of $M_j=\lceil C D_j\rceil$ elements of $B_j$, where $C$ is an absolute constant fixed below. Repetitions are allowed. We will select the lists successively. Use the following distribution for the middle transformation of a step.
+\begin{enumerate}[leftmargin=2em]
+\item Choose an integer level $L\ge0$ with $\PP(L=j)=s_{j-1}-s_j$.
+\item At level $j$, with probability $2^{-D_j}$ choose a uniform element of $G_j$. Otherwise choose a uniform index in the list at $j$ and take multiplication by its entry or the inverse with equal probabilities.
+\end{enumerate}
+Independently before and after this middle transformation, translate by an independent fair bit in $\mathbb F_2$. Let $\mu$ be the resulting step law. It is symmetric since the middle transformation has symmetric law and the two translations have the same law and are involutions. There are arbitrarily large levels of positive probability, and the uniform choice in $G_j$ gives full support on $G$.
+
+This law has finite entropy. Indeed $\EE L=\sum_{j\ge0}s_j<\infty$, which also gives $H(L)<\infty$ by comparison with the probability $2^{-j-1}$ on the levels. The remaining conditional entropy at level $j$ is at most
+\[
+        3\log2+\log(2M_j)+2^{-D_j}\log|G_j|\lesssim_D 1+j
+\]
+since $|G_j|=2^{D_j}(2^{D_j}-1)$.
+
+\subsection{The information in the translations}
+
+Write $(b_i,a_i)$ for the middle transformation at step $i$ and let $z_0=1$, $z_i=a_1\cdots a_i$. For $n\ge1$, conditional on all middle transformations through time $n$, the translation coordinate of $X_n$ equals
+\[
+       \sum_{i=1}^n z_{i-1} b_i
+                      +\sum_{i=0}^n z_i \epsilon_i ,
+\]
+where the $\epsilon_i$ are independent fair bits. At an interior time the bit is the sum of the final translation of one step and the initial translation of the next. The bit pairs used at distinct times are disjoint. The random sum is uniform on the $\mathbb F_2$-span of the $z_i$ since the fibers of the linear map from bit strings all have equal size. In particular,
+\begin{equation}\label{eq:rank}
+             H(X_n)\ge(\log2)\,\EE\dim_{\mathbb F_2}
+                                \operatorname{span}\{z_0,\ldots,z_n\}.
+\end{equation}
+
+\subsection{Two requirements on a list}
+
+The first requirement will make the subspaces on successive intervals independent in the linear algebra sense. All dimensions and spans below are over $\mathbb F_2$.
+
+\begin{lemma}\label{lem:sum}
+Let $U_1,\ldots,U_q$ be subspaces of a field with $2^d$ elements. Put $a_1=1$ and let $a_2,\ldots,a_q$ be independent uniform nonzero elements of the field. If $\sum_i\dim U_i\le \frac{d}{2}$, the probability that the sum of the $a_i U_i$ is not direct is at most $2^{1-\frac{d}{2}}$.
+\end{lemma}
+\begin{proof}
+For any tuple $u_i\in U_i$, not all zero, with $u_i\ne0$ for some $i\ge2$, condition on the other multipliers. The equation $\sum_i a_i u_i=0$ determines $a_i$, so has probability at most $(2^d-1)^{-1}$. A tuple nonzero only in the first coordinate gives no relation. There are at most $2^{\frac{d}{2}}$ tuples in all.
+\end{proof}
+
+The second requirement concerns mixing on the multiplicative group. For a list $a(1),\ldots,a(M_j)$ at level $j$ require
+\begin{equation}\label{eq:characters}
+       \left|\frac1{M_j}\sum_{i=1}^{M_j}\Re\chi(a(i))\right|\le\frac12
+       \qquad(\chi\text{ a nontrivial character of }B_j).
+\end{equation}
+Here a character is a homomorphism into the complex numbers of modulus one. For a list sampled independently and uniformly in $B_j$ the probability of failure is at most $2|B_j|e^{-\frac{M_j}{8}}$. In fact the real part of a nontrivial character has mean zero by translation invariance, is bounded by one in absolute value and hence has exponential moment at parameter $t$ at most $\cosh t\le e^{\frac{t^2}{2}}$ by convexity. Apply the exponential bound at $t=\pm\frac{1}{2}$ and sum over the characters. We fix $C$ large enough that this failure probability is less than $\frac{1}{4}$ for every $j$.

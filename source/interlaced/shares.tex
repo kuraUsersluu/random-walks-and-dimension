@@ -1,0 +1,50 @@
+\section{Dimension shares at different levels}\label{sec:shares}
+
+Give each coordinate $u$ at level $l$ the mass
+\[
+                         \nu_l(u)=d_l(u)/D_l,
+\]
+where $d_l(u)$ is its degree. This is a probability measure. For $k\ge l$, write $\nu_k(u)$ for the mass of the descendants of $u$ at level $k$. A projection of spatial coordinates to their predecessors thus corresponds to adding their masses. For a set $S$ of level $l$ coordinates, $\nu_k(S)$ denotes the sum of $\nu_k(u)$ over $u\in S$.
+
+\begin{lemma}\label{lem:shares}
+For any level $l$ coordinate $u$ and $k\ge l$,
+\begin{equation}\label{eq:shares}
+                        \nu_l(u)/3\le\nu_k(u)\le2\nu_l(u).
+\end{equation}
+If $l$ and $k$ are both in the doubling part of one stage, the lower bound can be replaced by $\frac{\nu_l(u)}{2}$. At $l=j_r$, $\nu_k$ projects to the uniform measure on the $p$ original coordinates whenever $k$ is in the doubling part of stage $r$ or $k\ge j_{r+1}$.
+\end{lemma}
+
+\begin{proof}
+At a level of part~2 before doubling $v$, the mass of final label $w$ on any one original coordinate is
+\begin{equation}\label{eq:cycle}
+                     \frac{1+\one_{\{w<v\}}}{pv}.
+\end{equation}
+For a fixed $w$, the minimum and maximum over $v$ differ by a factor at most two. Indeed the mass decreases up to $v=w$, then doubles apart from the denominator change and decreases again up to the end of the cycle. The initial uniform distribution is obtained at $v=M$.
+
+Every later measure projected back to the final labels is a convex combination of the distributions~\eqref{eq:cycle}. During copying in the next stage, with $q$ copies completed and $b$ of the $M$ positions already copied once more, the mass is
+\[
+                   \frac{q+\one_{\{w<M+b\}}}{p(qM+b)} .
+\]
+This combines the uniform distribution and~\eqref{eq:cycle} with $v=M+b$. During doubling in that stage the projection is uniform. It stays uniform at all subsequent stages since each group in a copying operation has the same total dimension as every other group. These observations prove the last assertion and the bounds when $l$ is in part~2.
+
+It remains to work from part~1. Consider one original coordinate, numbered $b_0$, and put $s=\frac{b_0}{N}$. A level in part~1 has parameter $t=q+\frac{b}{N}$ and mass $\frac{1}{pt}$ per label. On our original coordinate there are $n=\lceil t-s\rceil$ labels. We can also represent~\eqref{eq:cycle} by continuing the copying process formally to $t=v$, where the labels below $v$ have split into pairs. Thus it suffices by convexity to compare two copying parameters $t\le t'$ up to $2M-1$.
+
+Fix a current label $u$, so $n\le u<2n$ and $t\le u+s$. The ratio of its later mass to its current mass is the number of descendants times $\frac{t}{t'}$. It decreases between splits of its descendants. Write $h=2^a$, $a\ge0$. The $h$ descendants in generation $a$ have labels $hu,\ldots,h(u+1)-1$. Just after the $z$th of these has split, $1\le z\le h$, the number of descendants is $h+z$, and $t'\ge hu+z-1+s$. Hence the upper bound follows from
+\[
+                    (h+z)(u+s)\le 2(hu+z-1+s).
+\]
+Both sides are affine in $z$. At $z=1$ the difference of right and left is $(h-1)(u-s)$ and at $z=h$ it is $2(h-1)(1-s)$.
+
+For the lower bound let $n'=\lceil t'-s\rceil$. The number of descendants is at least $\frac{n'}{u}$. Indeed it is one for $n'\le u$, and when $hu\le n'<2hu$ for a power of two $h$, it is
+\[
+                  h+\min(h,n'-hu)\ge n'/u .
+\]
+Since the number is at least one, it is also at least $\frac{n'+s}{u+s}\ge \frac{t'}{u+s}$. Finally $u+s\le3t$. For $n=q$ use $u<2q$, and for $n=q+1$ use $u\le2q+1$ and $s<\frac{b}{N}$. Thus the mass ratio is at least $\frac{t}{u+s}\ge\frac{1}{3}$.
+\end{proof}
+
+The upper bound of two controls the use of one time interval to pay for constraints at earlier levels. In Section~\ref{sec:local} we also need to distribute a given measure over later levels. Fix $k\le J$. Give each coordinate at level $k$ its mass under $\nu_k$, then divide this mass among its descendants at level $J$ proportionally to their degrees. If $l\ge k$ and $u$ is a level $l$ coordinate with level $k$ ancestor $w$, the mass assigned to $u$ is, for $l\le J$,
+\begin{equation}\label{eq:forward}
+         \frac{\nu_k(w)\nu_J(u)}{\nu_J(w)}
+                   \le \min\left(6\nu_l(u),\,d_l(u)/D_k\right).
+\end{equation}
+For the first bound apply~\eqref{eq:shares} to $w$ and to $u$. For the second, the mass is at most $\nu_k(w)$ and degrees never decrease along a line of descent.

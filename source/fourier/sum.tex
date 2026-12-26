@@ -1,0 +1,47 @@
+\section{Summation and the constant term}\label{sec:sum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+On $|y-y_*|\le w$ the positive frequencies in~\eqref{eq:coeff} satisfy
+\[
+        e^{(q-1)B}p_n(j)^q
+                =\frac1j f_s(y)^{q-1}\big(A(v(y))^q+O(1/B)\big),
+                       \qquad y=\log j.
+\]
+Sums on this interval with weight $\frac{1}{j}$ may be replaced by integrals in $y$ with an error smaller than every inverse power of $B$. Indeed the mesh is $\log(1+\frac{1}{j})=\frac{1}{j}+O(\frac{1}{j^2})$, and $j\ge e^{y_*-w}$. All smooth factors used here, including powers of $f_s$ of fixed positive exponent, $\ell$, $A(v)$, their first derivatives and the factor $y-y_*$, have at most polynomial growth in $B$ there by~\eqref{eq:derivatives}. Apply the estimate to the displayed main term and bound the error by the corresponding positive sum. By~\eqref{eq:freqtail}, symmetry and $v\to a$ uniformly on the interval, we obtain
+\[
+        e^{(q-1)B}\sum_{j\in\Z}p_n(j)^q
+                    \sim 2 A(a)^q\int_0^\infty f_s^{q-1}.
+\]
+Using~\eqref{eq:normal} in the logarithm gives~\eqref{eq:orders}.
+
+Now take $q=2$, so $s=2n$ and $v=\frac{1+\ell'}{2}$. The probabilities in the last sum are precisely $\pi_n(j)$. At $j>0$ in the same interval, write $m_j=\pi_n(j)+\pi_n(-j)$. Taylor expansion of $2A(v)^2$ yields
+\begin{equation}\label{eq:shift}
+ m_j=\frac{f_s(y)}j
+         \left(1+\frac{A'(1/2)}{A(1/2)}\ell'(y)
+                           +O\left(\frac{(\log B)^2}{B}\right)\right).
+\end{equation}
+The error is $o(1)$ after multiplication by $w$. The tail mass, its first moment in $y_j$ and its entropy are all $O(B^{-M})$ for every $M>0$. For the first two this is~\eqref{eq:freqtail}. For the entropy of a tail of mass $\eta$, normalize its probabilities and compare with the probability on $\Z$ proportional to $(1+|j|)^{-2}$. Nonnegativity of relative entropy gives an upper bound of $\eta\log(\frac{1}{\eta})+O(\eta)$ plus twice the tail sum of $\pi_n(j)\log(1+|j|)$.
+
+To evaluate the first moment subtract $y_*$ before using~\eqref{eq:shift}. The correction now involves
+\[
+       \int_{y_*-w}^{y_*+w}(y-y_*)f_s(y)\ell'(y)\dd y
+            =\left[(y-y_*)f_s(y)\right]_{y_*-w}^{y_*+w}
+                                 -\int_{y_*-w}^{y_*+w} f_s(y)\dd y
+            =-1+o(1)
+\]
+by~\eqref{eq:derivatives}. The sum-to-integral estimate and the tail bounds give
+\[
+          \sum_{j\in\Z}\pi_n(j)y_j=\EE L_s-\frac{A'(1/2)}{A(1/2)}+o(1).
+\]
+On the central interval $-\log(\frac{m_j}{2})=y-\ell(y)+\log2+o(1)$ uniformly. The mean of $-\ell(y)$ there with weights $m_j$ is $h(L_s)+o(1)$ by~\eqref{eq:shift}, since $|\ell|=O((\log B)^2)$ and $|\ell'|=O(\frac{\log B}{\sqrt B})$. It follows that
+\[
+ H(\pi_n)=\EE L_s+h(L_s)+\log2-\frac{A'(1/2)}{A(1/2)}+o(1).
+\]
+Finally
+\[
+       \frac{A'(1/2)}{A(1/2)}
+              =\log\pi-\frac{\Gamma'(1/2)}{\Gamma(1/2)}+\pi/2
+              =\log\pi+\gamma+2\log2+\pi/2
+\]
+by the gamma duplication formula. Use~\eqref{eq:normal} at one and $\EE L_s=b_s-sb'_s+h(L_s)$ to obtain~\eqref{eq:sharp}.
+\end{proof}

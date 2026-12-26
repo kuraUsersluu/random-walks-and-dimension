@@ -1,0 +1,137 @@
+\section{Cost of the last digit}\label{sec:cost}
+
+We require a bound on the total change caused by switches of digit one. It suffices to estimate the difference between this last value and its parent, summed over all prefixes and columns.
+
+\begin{lemma}\label{lem:small}
+The parameters can be chosen independently of $k$ so that for a fixed nonnegative summable sequence $(e_k)$ and every full cell $I$ of level $k$,
+\begin{equation}\label{eq:last}
+ \sum_{x\in I}\sum_w |F_1(w,x)-F_2(w,x)|^{p_0}\le b^k e_k .
+\end{equation}
+The inner sum uses all strings, with unrestricted digits.
+\end{lemma}
+
+\begin{proof}
+For $0\le n<k$ put $m=k-n$. Let $W_m(x)$ contain all prefixes through level $m$ at column $x$ and let $\mathcal P_m(x)$ be their pending pairs.
+
+We charge a primary increment to its own level. We also charge a secondary difference or a pending gap at that level, since a block starting below it may use the difference later. For a prefix through $m$ marked with $j$ put $e_m(w,x)=\one_{E_{m,j}}(x)$, and set $e_m(w,x)=0$ on unmarked prefixes. Use the same notation $e_m(\pi,x)$ on a pending pair $\pi$, whose two members have the same mark. Define
+\begin{equation}\label{eq:account}
+\begin{aligned}
+ A_n(x)={}&\sum_{w\in W_m(x)}
+  \left(|F_m-F_{m+1}|^{p_0}+e_m(w,x)|F_m-G_m|^{p_0}\right)\\
+ &+\sum_{\pi=\{w,w'\}\in\mathcal P_m(x)}
+           e_m(\pi,x)|F_m(w)-F_m(w')|^{p_0},\qquad
+ u_n=\frac1{b^k}\sum_{x\in I} A_n(x).
+\end{aligned}
+\end{equation}
+Set $A_{-1}(x)=u_{-1}=1$ for the virtual difference $|F_{k+1}-G_{k+1}|^{p_0}$. All costs outside $[-1,k-1]$ vanish. The physical initialization has $u_0=1$. The primary increments in \eqref{eq:account} are counted in full. For the other terms we count only those columns where a pair can start or a secondary value can be read. This restriction will make the cost of holding an angular digit summable.
+
+\subsection{Short steps and the cost of pairs}
+
+The unchanged value $F_{m+1}$ is one of the distinct values $v_1<\cdots<v_d$ in every sibling family. Hence
+\[
+ \sum_{e=1}^{d-1}(v_{e+1}-v_e)^{p_0}
+ \le \sum_{w_m}|F_m-F_{m+1}|^{p_0} .
+\]
+Indeed, charge each gap to its endpoint farther from $F_{m+1}$, with distinct endpoints for different gaps. Summing over the families and adding the pending pairs allowed by the column test gives
+\begin{equation}\label{eq:gaps}
+ \sum_{\text{siblings and permitted pending pairs at }m}|v-v'|^{p_0}\le A_n(x).
+\end{equation}
+At an unselected $m$ each sibling pair contributes two prefixes with the new midpoint. Their combined contribution is $2^{1-p_0}|v-v'|^{p_0}$. There is no new mark for a short step. Thus short starts at $m=k-n$ contribute at most $c_0 u_n$ at depth $n+1$ after averaging, where $c_0=2^{1-p_0}<1$.
+
+\subsection{The cost of a held angular digit}
+
+Take a selected $m=k-n$ and a permitted pair with starting gap $\delta=|v-v'|$. For a block of type $D$ and $1\le t\le T_D$, subtract the two successive interpolation formulae. The angular change occurs only at $t=h_t$, and the increment of $\lambda_t$ is zero through $B_D$. Thus the primary change is at most
+\begin{equation}\label{eq:step}
+ C\one_{\{t=h_t\}}\frac{\delta}{L_t}
+ +\frac2{T_D}\one_{\{t>B_D\}}\big(|F_m(w)-Y_a(w)|+\delta\big).
+\end{equation}
+This follows from \eqref{eq:diff} and $|P(u)-F_m(w)|\le\delta$. A central block has only the target term without $\delta$. The second term of \eqref{eq:step} is estimated in the next subsection.
+
+For fixed $t$, the number of different recorded prefixes through step $t$ of a given interpolation at one column, over all choices of $D$ and $a$, is at most $C L_t t^{\frac{1}{u}}$. Indeed types with $B_D>t$ share the same initial code. There are at most $t^{\frac{1}{u}}$ types with $B_D\le t$, and Lemma~\ref{lem:sweep} applies separately to each. A rejected flag has zero primary change and creates no mark. At $t=h_t$ the first term in \eqref{eq:step} therefore contributes at most
+\[
+ C t^{1/u} L_t^{1-p_0}\delta^{p_0}.
+\]
+
+For $t>h_t$, both the secondary difference and all pending gaps in the new class are at most $\frac{3\delta}{L_t}$ by Lemma~\ref{lem:read}. Each prefix has at most two pending partners. Crucially, the cost in \eqref{eq:account} for these differences at level $i=m-t$ is counted only on $E_{i,j}$, where $j=m-h_t$. We consider only $i\ge1$. The pair at the starting level $m$ and its permission to start are constant on each cell of level $m$ by Lemma~\ref{lem:cell} and Section~\ref{sec:rules}. The fraction of that cell in $E_{i,j}$ is at most $C b^{h_t-t}$ by \eqref{eq:fraction}. This estimate uses the whole cell of the starting pair even if only some of its columns admit a later flag.
+
+Sum over the starting pairs by \eqref{eq:gaps} and average over $I$, which consists of full cells of level $m$. The total cost at depth $n+t$ due to the first term of \eqref{eq:step} and the last two types of differences in \eqref{eq:account} from these starts is at most
+\begin{equation}\label{eq:kernel}
+ K_t u_n,\qquad K_t=C t^{1/u} L_t^{1-p_0} b^{h_t-t}\quad(t\ge1).
+\end{equation}
+The constant absorbs the power inequality for the two terms in \eqref{eq:step}. The kernel is summable. Indeed $L_t\asymp t^\alpha$ and $\frac{1}{u}-\alpha(p_0-1)<0$, so
+\[
+ \sum_{t\ge1}K_t
+ \le C\sum_{h\in\mathcal D} h^{1/u-\alpha(p_0-1)}
+               \sum_{t\ge h} b^{h-t}<\infty.
+\]
+Without the column restriction, the inner sum up to the next change of resolution could grow proportionally to $h$.
+
+\subsection{Cost of the targets}
+
+At a given column suppress $x$ in $W_m(x)$, and write $W_m'$ for the prefixes there incident to at least one pair. For each $D$ and $a$, let $W_{m,a,D}$ consist of the prefixes in $W_m$ for which the column test on the flag in Section~\ref{sec:rules}(iii) allows the target. This set is all of $W_m$ for $a=0$. For $a=1$ with $m+D\le k$ and a nonzero difference $F_{m+D}-G_{m+D}$ it requires $e_{m+D}(w,x)=1$, with the prefix truncated at $m+D$.
+
+For a fixed $D$ the second term of \eqref{eq:step}, together with the central changes, has cost at step $t$ bounded by
+\begin{align}
+ \frac{C}{T_D^{p_0}}\Bigg(&L_t A_n(x)+
+ \sum_{a=0}^1\bigg[
+   \sum_{w\in W_{m,a,D}}|F_m(w)-Y_a(w)|^{p_0} \notag\\
+ &\hspace{22mm} +L_t\sum_{w\in W'_m\cap W_{m,a,D}}|F_m(w)-Y_a(w)|^{p_0}
+ \bigg]\Bigg).\label{eq:twocosts}
+\end{align}
+The first term charges $\delta^{p_0}$ by \eqref{eq:gaps}. The unmultiplied sum covers the central blocks. There are at most four pairs at any starting prefix and $O(L_t)$ prefixes per interpolation by Lemma~\ref{lem:sweep}. The second term of \eqref{eq:step} only occurs after a flag has been accepted, so the restrictions on the sums are legitimate.
+
+Write $M=b^{Q-1}$ and take $1<\eta<M$. Weighted H\"older applied to the $D$ consecutive primary increments and the possible terminal difference $|F_{m+D}-G_{m+D}|$ gives
+\[
+ |F_m-Y_a|^{p_0}\le C_{\eta,p_0}
+ \left(\sum_{d=0}^{D-1}\eta^{D-d}|F_{m+d}-F_{m+d+1}|^{p_0}
+             +\one_{\{a=1\}}|F_{m+D}-G_{m+D}|^{p_0}\right).
+\]
+The inverse weights to the power $\frac{1}{p_0-1}$ have bounded sum independently of $D$. Every prefix through $m+d$ has at most $C M^d$ continuations through $m$ by \eqref{eq:products}. The possible secondary term in the display is already charged in $A_{n-D}(x)$ by the flag test. For $m+D=k+1$ this uses the additional unit at depth $-1$. Values at levels above $k+1$ vanish. Consequently
+\begin{equation}\label{eq:centralcost}
+ \sum_{w\in W_{m,a,D}}|F_m(w)-Y_a(w)|^{p_0}
+ \le C\sum_{d=0}^D \eta^{D-d} M^d A_{n-d}(x).
+\end{equation}
+For the second sum use unweighted H\"older and Lemma~\ref{lem:thin} instead. It gives
+\begin{equation}\label{eq:angularcost}
+ \sum_{w\in W'_m\cap W_{m,a,D}}|F_m(w)-Y_a(w)|^{p_0}
+ \le C(D+1)^{p_0-1}\sum_{d=0}^D\Theta^d A_{n-d}(x).
+\end{equation}
+Here $d=0$ uses just one continuation. Both estimates hold at each column with constants independent of $k$ and $J$.
+
+\subsection{Summing over all starts}
+
+Use convolution on $\Z_{\ge0}$ with $\delta_j$ the unit mass at $j$ and $K_0=0$. Put
+\begin{equation}\label{eq:drift}
+ B=C\sum_{D\ge1}\frac1{T_D^{p_0}}
+ \sum_{t=1}^{T_D}\sum_{d=0}^D
+ \Big(\eta^{D-d}M^d+t^\alpha(D+1)^{p_0-1}\Theta^d\Big)\delta_{t+d}.
+\end{equation}
+Since $\eta<M$ and $\Theta>1$, summing the geometric series in $d$ yields
+\begin{equation}\label{eq:driftmass}
+ \|B\|_1\le C'\sum_{D\ge1}\left(
+       M^D T_D^{1-p_0}+(D+1)^{p_0-1}\Theta^D T_D^{1+\alpha-p_0}\right).
+\end{equation}
+Use the shifted sequence $v_{n+1}=u_n$ for $n\ge-1$. Let $v^{\rm sel}$ retain only entries at physical selected levels, that is, indices $n+1$ with $0\le n<k$ and $J\mid(k-n)$. Every nonzero contribution after initialization comes from a short step or a valid step of a long block. Averaging \eqref{eq:twocosts} and using $L_t\lesssim t^\alpha$ gives
+\begin{equation}\label{eq:rec}
+ v\le\delta_0+\delta_1+(c_0\delta_1+B)*v+K*v^{\rm sel}.
+\end{equation}
+The index $t+d$ in \eqref{eq:drift} records the distance from the earlier cost at depth $n-d$ to the current depth $n+t$. A block interrupted before step $t$ incurs no continuation cost for that step.
+
+We choose $H,b$ sufficiently large, in that order, so that
+\begin{equation}\label{eq:choice}
+ \Theta=122M_+^{2/H}<M^{(p_0-1-\alpha)/(p_0-1)} .
+\end{equation}
+This is possible since $\alpha<p_0-1$ and $M_+\le2M$. For now $\|B\|_1$ can be made arbitrarily small by increasing the $T_D$ using \eqref{eq:driftmass}. The choice subject to the prescribed modulus bound is given in Section~\ref{sec:profile}.
+Put $R_0=\sum_{j\ge0}c_0^j\delta_j$. Choose $J$ so large that the part of $R_0*K$ at indices $\ge J$ has $\ell^1$ norm below $\frac{1}{4}$. Next choose the $T_D$ so that $c_0+\|B\|_1<1$ and the convolution series
+\[
+ R=\sum_{j\ge0}(c_0\delta_1+B)^{*j}
+\]
+satisfies $\|R-R_0\|_1\|K\|_1<\frac{1}{4}$. This is possible by \eqref{eq:driftmass}, since $R\ge R_0$ and $\|R\|_1=(1-c_0-\|B\|_1)^{-1}$. The part $U$ of $R*K$ at indices $\ge J$ now has norm below $\frac{1}{2}$.
+
+Write $D_0=R*(\delta_0+\delta_1)$. Iteration of \eqref{eq:rec} gives $v\le D_0+R*K*v^{\rm sel}$. At a selected depth a contribution from another selected depth has lag at least $J$, and $R*K$ has zero constant term. Hence
+\[
+ v^{\rm sel}\le D_0+U*v^{\rm sel},\qquad
+ v\le D_0+R*K*\left(\sum_{j\ge0} U^{*j}\right)*D_0 .
+\]
+The right hand side is a summable sequence independent of $k$. Its $k$th entry bounds $u_{k-1}$ and can be taken for $e_k$.
+\end{proof}

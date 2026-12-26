@@ -1,0 +1,85 @@
+\section{An action of the lamplighter group}\label{sec:action}
+
+Write $(f,z)\in B$ for a finitely supported function $f:\Z\to C_2$ and a cursor $z\in\Z$. The product is
+\[
+    (f,z)(g,w)=(f+g(\,\cdot-z),z+w).
+\]
+We generate $B$ by $a=(0,1)$, $a^{-1}$ and $b=(\one_{\{0\}},0)$. Fix $1<d<2$ and set
+\[
+    l_j=2^{\lfloor j/(d-1)\rfloor}\quad(j\ge1),\qquad
+    S=\Z\times C_2^{(\{1,2,\ldots\})},\qquad o=(0,0).
+\]
+On $S$ define a left action by
+\begin{equation}\label{eq:action}
+   (f,z)(u,\xi)
+      =\big(u+z,\,\xi+(f(u+z-l_j))_{j\ge1}\big).
+\end{equation}
+The product rule gives this identity for a composition of two actions. In particular $a$ moves one step along the line, and $b$ changes bit $j$ at $u=l_j$ and acts trivially away from these positions. Any target $(u,\xi)$ can be reached from $o$ by choosing $z=u$ and $f(u-l_j)=\xi_j$.
+
+For $g=(\lambda,y)$ and $g'=(\lambda',y')$ in $G_d(\Lambda)$, the lamp function of $gg'$ is
+\[
+                  x\longmapsto\lambda(x)\lambda'(y^{-1}x)
+\]
+and the base component is $yy'$. Use the generators of $B$ and a fixed symmetric generating set of $\Lambda$ acting at $o$. A switch on the right changes the lamp at $yo$. Consequently a word in the base with prefixes $y_i=s_1\cdots s_i$ gives access to all points $y_i o$. This is the inverted orbit in the left action convention. The usual walk on the Schreier graph, built by successively acting on a point, has positions $s_i\cdots s_1 o$.
+
+\subsection{A word visiting a whole box}
+
+For an integer $m\ge1$ let $k$ be the first index with $l_k>2m$ and put
+\[
+  D_m=\{(u,\xi): |u|\le m,\ \xi_j=0\text{ for }j>k\}.
+\]
+The ratios $\frac{l_{j+1}}{l_j}$ lie between $2$ and a constant depending only on $d$. Hence
+\[
+      l_k\asymp m,\qquad 2^k\asymp m^{d-1},\qquad
+      |D_m|=(2m+1)2^k\asymp m^d.
+\]
+For every word started at the identity whose base cursor stays in $[-m,m]$, the function $f$ at each prefix is supported there. Formula~\eqref{eq:action} puts every accessible lamp in $D_m$. In the Schreier graph the ball of radius $m$ at $o$ is contained in $D_m$. Conversely, one can choose $f$ supported in $[-m-l_k,m]$ to send $o$ to any given point of $D_m$, using a word of length $O(m)$.
+
+\begin{lemma}\label{lem:cover}
+A word of length $O(m^d)$ in the base generators represents the identity and has inverted orbit containing $D_m$. Consequently, if $\supp \lambda\subseteq D_m$, $|z|\le m$ and $\supp f\subseteq[-m,m]$, then
+\begin{equation}\label{eq:length}
+    |(\lambda,(f,z))|\le C m^d+\sum_{x\in D_m}|\lambda(x)|_\Lambda .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $(c_0,\ldots,c_k)\in C_2^{k+1}$ write the following function on $[-m-l_k,m]$, and assign zero elsewhere. Its values on the interval are
+\[
+                f_c(v)=c_0+\sum_{i=1}^k c_i\lfloor v/l_i\rfloor\pmod 2 .
+\]
+With this function fixed, move the cursor through every $u\in[-m,m]$, then undo the whole word. This takes $O(m)$ letters per choice of $c$. For each fixed $u$, the first $k$ bits seen at $(f_c,u)o$ are $f_c(u-l_j)$. All later bits vanish since $l_{k+1}-l_k>2m$. Moreover
+\[
+  f_c(u-l_j)+f_c(u)=c_j+
+       \sum_{i>j}c_i\big(\lfloor(u-l_j)/l_i\rfloor-\lfloor u/l_i\rfloor\big)
+                 \pmod 2 .
+\]
+Indeed $\frac{l_j}{l_i}$ is even for $i<j$. Thus one may prescribe $f_c(u)$ and the $k$ bits at $u$ arbitrarily, first solving for $c_k,\ldots,c_1$ and then for $c_0$. The concatenated word covers $D_m$ and has length $O(m2^k)$. Insert a shortest word for each lamp on its first visit and append a base word of length $O(m)$ giving $(f,z)$.
+\end{proof}
+
+\subsection{Returns to the distinguished point}
+
+Let $P$ be the transition operator on $S$ induced by any symmetric finitely supported generating law on $B$, using left multiplication on points. The following bound uses only the positive half of the line.
+
+\begin{lemma}\label{lem:green}
+For $n\ge2$,
+\[
+                    \sum_{i=0}^n P^i(o,o)\lesssim n^{1-d/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Send one unit of mass from $o$ along the positive axis. At $l_j$ split the mass reaching each vertex equally between the unchanged bit and the flipped bit. Continue until the $k$th split, then distribute each of the $2^k$ equal portions uniformly on the next $m$ consecutive vertices of its line. Denote the final uniform probability on $m2^k$ vertices by $\nu$.
+
+Count an edge only once. The sum of squared flows on horizontal edges up to the $k$th split is at most $\sum_{j=1}^k l_j2^{1-j}$. The bit changes contribute at most $\sum_{j=1}^k2^{j-1}2^{-2j}$ and the last $m$ steps at most $m2^{-k}$. Since $\frac{1}{d-1}>1$, the total is $O(m^{2-d})$. For any real finitely supported $h$, summing its differences against this flow gives $h(o)-\nu(h)$. Cauchy--Schwarz yields
+\[
+    h(o)^2\lesssim m^{2-d}\langle h,(I-P)h\rangle
+                     +m^{-d}\|h\|_2^2 .
+\]
+Here the norm is for counting measure. The unweighted sum of squared differences on edges is controlled by the displayed energy because $a,b$ are fixed words in the support of the law. Telescope along each word, square and sum over starting vertices, using that each prefix acts by a permutation.
+
+Take $m=\lceil\sqrt n\rceil$, $q=1-\frac{1}{n}$. The right side is at most $C n^{1-\frac{d}{2}}\langle h,(I-qP)h\rangle$. The inequality extends by density to $h=(I-qP)^{-1}\one_{\{o\}}$, for which the last inner product equals $h(o)$. Thus
+\[
+     \sum_{i=0}^nP^i(o,o)\le q^{-n}\sum_{i\ge0}q^iP^i(o,o)
+                  =q^{-n}h(o)\lesssim n^{1-d/2}.
+\]
+\end{proof}

@@ -1,0 +1,46 @@
+\section{A recurrent graph with a finite quadratic sum}\label{sec:converse}
+
+Use only one edge from $o$, to row $0_{m_0}$. In each slab make the longitudinal connections along row zero full. Join successive such rows by the single edge $J_1$. Make all other connections long. Lemma~\ref{lem:regular} is unchanged since one initial edge suffices. 
+
+Between slabs $m$ and $m+1$ there is one direct edge, together with long path connections of total conductance bounded in \eqref{eq:weak}. For a unit flow to infinity the net current across this interface must be one. By Cauchy--Schwarz the energy on these connections alone is at least $(1+C2^{-\epsilon m})^{-1}$. Indeed the current is constant along each path since the attached graphs are finite. These edge sets are disjoint for different $m$, so the graph is recurrent.
+
+Let $D=B(o,2^k)$ and $k$ be large. By sending current along row zero and using the direct edges between slabs, we obtain
+\begin{equation}\label{eq:recG}
+    g_D(o,x)\le g_D(o,o)\le C k .
+\end{equation}
+For this bound we can stop in slab $k+2$, whose block vertices are outside $D$. The resistance across each row, between the two specified vertices, is bounded by Lemma~\ref{lem:resistance}. The first inequality follows by reversibility and the first visit to $o$.
+
+For a visit before exit call the following vertices type A.
+\begin{enumerate}[label=\textup{(\alph*)}]
+    \item The root, every block vertex of row zero and all paths incident to row zero, including their pendant graphs.
+    \item All vertices of slabs with $m\le\lfloor \frac{k}{2}\rfloor$, including outgoing connections.
+\end{enumerate}
+All remaining vertices are type B. Let $Y$ and $Z$ count the visits of types A and B respectively, so $\tau_{2^k}=Y+Z$. Only slabs of index at most $k+1$ can contribute. In a slab, row zero and its incident paths have at most $C K_m L_m^d$ vertices. Consequently, for some $\epsilon_1>0$,
+\begin{align*}
+    \EE_o Y
+    &\le C k\left(2^{d k/2}+\sum_{m=m_0}^{k+1}K_m L_m^d\right)
+     \le C' k\, 2^{(d-\epsilon_1)k},\\
+    \EE_o Z&\le C k\,2^{dk}.
+\end{align*}
+
+Before a type B vertex can be reached, a long connection in or leaving a slab with $m\ge\lfloor \frac{k}{2}\rfloor-1$ must be crossed. To see this, first consider reaching a block outside row zero in a slab above the threshold. The last connection into that block is long. To be on a type B path also requires reaching such a block first. For a given long connection, the expected number of successful crossings started before exit is at most $\frac{2Ck}{L_m}$ by \eqref{eq:recG} and gambler's ruin, counting attempts at either endpoint. Using \eqref{eq:weak} gives
+\[
+    \PP_o(Z>0)\le C k\, 2^{-\epsilon k/2}.
+\]
+In particular, for an independent copy $Z'$,
+\[
+    \EE_o[Z\wedge Z']\le\EE_o Z\,\PP_o(Z>0).
+\]
+The inequality $\PP_o(Y+Z>n)\le\PP_o(Y>\frac{n}{2})+\PP_o(Z>\frac{n}{2})$ gives, on squaring and summing,
+\[
+    2^{-kd}\EE_o[\tau_{2^k}\wedge\tau'_{2^k}]
+    \le C\big(k\, 2^{-\epsilon_1 k}+k^2 2^{-\epsilon k/2}\big).
+\]
+The right hand side is summable. For any fixed $y$, follow a fixed path from $o$ to $y$ with probability $p>0$. For all sufficiently large $k$ this gives $p\PP_y(\tau_{B(y,2^k)}>n)\le\PP_o(\tau_{2^{k+1}}>n)$. Hence finiteness transfers to every starting vertex. 
+
+\smallskip
+    The same recurrent graph has $\cS_{s\mapsto s^q}(o)<\infty$ for every $q>1$. For the $Y$ term use $\PP_o(Y>n)^q\le\PP_o(Y>n)$, and for $Z$ use
+    \[
+        \sum_{n\ge0}\PP_o(Z>n)^q\le\PP_o(Z>0)^{q-1}\EE_o Z .
+    \]
+This finishes the proof of Theorem~\ref{thm:balls}.

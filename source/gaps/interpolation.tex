@@ -1,0 +1,75 @@
+\section{Survival at intermediate returns}\label{sec:interpolation}
+
+We prove the bounds of Theorem~\ref{thm:rate}. Write $x=\log n$, $r=E(x)$ and $L=\ell_+-\ell_-$. For $0\le q\le1$ assign a factor $q$ to every intermediate visit to $o$ on a path ending at $o$. Its total weight at time $j\ge1$ is
+\[
+          B_j(q)=\sum_{k=1}^j q^{k-1}(f^{*k})_j .
+\]
+Here $f^{*k}$ is the $k$-fold convolution of the first-return probabilities. Thus $B_j(0)=f_j$, $B_j(1)=p_j$ and differentiation marks one intermediate visit,
+\begin{equation}\label{eq:derivative}
+       \partial_q B_j(q)=\sum_{i=1}^{j-1} B_i(q)B_{j-i}(q).
+\end{equation}
+We use the partial sum and the two-time sum
+\[
+           C_j(q)=\sum_{i=1}^j B_i(q),\qquad U_j(q)=B_j(q)+B_{j+1}(q).
+\]
+Whenever $U_n(0)>0$, the comparison we need becomes
+\[
+     \log\frac1{R_n}=\int_0^1\partial_q\log U_n(q)\dd q-2\log G_n.
+\]
+The two ends of the convolution in \eqref{eq:derivative} will contribute approximately $2C_n(q)$ to the integrand. We first estimate $C_n(q)$ to recover the term $2\log G_n$ upon integration. The argument $q$ will be suppressed inside estimates uniform on $[0,1]$.
+
+Let $P$ be the transition operator in the Hilbert space of a reversible measure, $v$ the unit vector at $o$ and $D_q$ multiplication by $\sqrt q$ at $o$ and by one elsewhere. Every interior vertex carries two factors from $D_q$. Thus for $j\ge2$,
+\[
+             B_j=\langle D_qPv,(D_qPD_q)^{j-2}D_qPv\rangle .
+\]
+Since $D_qPD_q$ is a self-adjoint contraction, the even $B_j$ are decreasing and log-convex. The same holds for the even $U_j$ by inserting the factor $1+t$ in the spectral integral on $[-1,1]$. For even $j\ge2$,
+\begin{equation}\label{eq:moment}
+ B_j\le U_j\le2 B_j,\qquad
+             U_j-U_{j+1}=B_j-B_{j+2}.
+\end{equation}
+For the upper bound use Cauchy--Schwarz between the adjacent even indices. These assertions include $q=0$.
+
+\subsection{Partial sums at all survival probabilities}
+
+We will use a uniform estimate for $C_n(q)$. Put
+\[
+         A=1+(1-q)c x,\qquad B(q,z)=\sum_{j\ge1} B_j(q)z^j .
+\]
+Since $B(q,z)=\frac{B(1,z)}{(1+(1-q)B(1,z))}$, formal differentiation in $z$ gives
+\[
+          \partial_z B(1,z)
+             =\big(1+(1-q)B(1,z)\big)^2\partial_z B(q,z) .
+\]
+Multiply by $z$ and compare the coefficients of degrees $n$ and $n+1$, added together. Retain indices $i,j\le \frac{n}{4}$ in the first two factors. By \eqref{eq:moment} at $k=n-i-j$ we have $U_k\ge \frac{U_n}{2}$. Indeed $U_k$ contains an even moment at an index at most $2\lfloor \frac{n}{2}\rfloor$ unless $k=n$, in which case equality suffices. Hence
+\[
+  (n+1)(p_n+p_{n+1})
+       \ge \tfrac n4\big(1+(1-q)(G_{\lfloor n/4\rfloor}-1)\big)^2U_n .
+\]
+At $q=1$ the even moments in $[\frac{n}{2},n]$ and $G_n-G_{\lfloor \frac{n}{2}\rfloor}=O(r)$ give $p_n+p_{n+1}\le \frac{C r}{n}$. Consequently, uniformly in $q$,
+\begin{equation}\label{eq:local}
+          U_n\le \frac{C r}{n A^2},\qquad
+                \sum_{i\le n}iB_i\le \frac{C n r}{A^2}.
+\end{equation}
+For the sum, the indices $i<\sqrt n$ cost at most $\sqrt n G_n$. For $\sqrt n\le i\le n$, apply the first estimate at $i$, using $E(\log i)\le r+\log(\frac{n}{i})$ for large $n$ by \eqref{eq:scale}. The denominator there is comparable to $A^2$.
+
+Summing the identity $B(1,z)=B(q,z)+(1-q)B(q,z)B(1,z)$ through degree $n$ gives
+\[
+      \big(1+(1-q)(G_n-1)\big) C_n=G_n-1+
+         (1-q)\!\!\sum_{\substack{1\le i,j\le n\\ i+j>n}} B_i p_j .
+\]
+When $j>\frac{n}{2}$ use $p_j\le \frac{C r}{n}$ and at most $i$ choices for $j$. For $i>\frac{n}{2}$ use $B_i\le \frac{C r}{nA^2}$ and at most $j$ choices for $i$. The sum is $O(\frac{r^2}{A^2})$ by \eqref{eq:local} at $q$ and at one. Since $\frac{1-q}{A}\le\frac{1}{cx}$, we obtain
+\begin{equation}\label{eq:partial}
+        C_n(q)=\frac{G_n-1}{1+(1-q)(G_n-1)}
+                  +O\left(\frac{r^2}{xA^2}\right).
+\end{equation}
+
+For integers $i<j$ with $|\log i-x|+|\log j-x|=O(r)$, \eqref{eq:scale} gives $E(\log i),E(\log j)\sim r$ uniformly. Subtracting \eqref{eq:partial} at the two times gives
+\begin{equation}\label{eq:difference}
+         A^2(C_j-C_i)=G_j-G_i+o(r).
+\end{equation}
+Indeed the two denominators in the difference of the main terms are both $(1+o(1))A$, while $G_j-G_i=O(r)$. In particular
+\begin{align}
+ A^2(C_j-C_i)&\le c\log(j/i)+(L+o(1))r,\label{eq:diffupper}\\
+ A^2(C_j-C_i)&\ge c\log(j/i)-(L+o(1))r.\label{eq:difflower}
+\end{align}
+We will use the first estimate for a short interval on the logarithmic scale and the second for a longer one. Both hold uniformly in $q$.

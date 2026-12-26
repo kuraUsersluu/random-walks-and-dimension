@@ -1,0 +1,121 @@
+\section{One graph for all even lengths}\label{sec:uniform}
+
+On the line the two probabilities $p,q$ used in Section~\ref{sec:abelian} approach each other as $n$ grows, by the binomial formula. We replace the line by a tree of large degree. The first $k$ letters now have a high probability of using distinct generators, while even a long bridge has a probability bounded below of cancelling its first two letters. To keep the graph fixed we must also account for the extra generators throughout the bridge. We shall restrict only the first $k$ steps, and estimate the rest by ratios of return probabilities.
+
+\subsection{An operator estimate at the observation time}
+
+Let $K$ be the free group with $\frac{D}{2}$ generators, $D\ge4k$ even. Let $S$ consist of the generators and their inverses, and let $\pi$ be abelianization in this basis. Use $Q$ for the transition matrix on this $D$-regular tree, $|x|$ for tree distance from the identity, and put
+\[
+ w(x)=(D-1)^{-|x|/2},\qquad \rho=\frac{2\sqrt{D-1}}D.
+\]
+Then $Qw\le\rho w$, with equality off the root. Recall that for a symmetric nonnegative kernel $M$ with $Mw\le c w$ and $w>0$, one has $\|M\|_{2\to2}\le c$. This follows by summing
+$2|f(x)f(y)|\le \frac{|f(x)|^2w(y)}{w(x)}+\frac{|f(y)|^2w(x)}{w(y)}$
+against $M(x,y)$. The norm of $Q$ equals $\rho$. In fact, truncating $w$ at radius $R$ gives squared norm of order $R$ and a bounded total error in the quadratic form, from the root and the last level alone.
+
+We record also
+\begin{equation}\label{eq:tree}
+ \frac{p^K_{2t+2}}{p^K_{2t}}\ \uparrow\ \rho^2 .
+\end{equation}
+For any symmetric transitive walk the even returns are log-convex by Cauchy--Schwarz on $Q^t\delta_e$ and $Q^{t+2}\delta_e$. The limiting ratio is the right endpoint of the support of the spectral measure of $Q^2$ at $\delta_e$, by taking $t$th roots of its moments. This endpoint is $\|Q\|^2$, since any spectral projection annihilating $\delta_e$ annihilates every translate.
+
+Let $H$ denote the event $\|\pi(x)\|_1=k$ for a one-coordinate endpoint $x$ after $k$ steps. Write $Q_H$ and $Q_{\le r}$ for $Q^k$ restricted to displacements with abelianized norm $k$ and at most $r$, respectively. Thus $Q_H(x,y)=Q^k(x,y)\one_{\{\|\pi(x^{-1}y)\|_1=k\}}$.
+
+\begin{lemma}\label{lem:restricted}
+We have
+\[
+ \|Q_H\|\le\tfrac34\rho^k,\qquad
+ \|Q_{\le r}\|\le(1-4^{-k})\rho^k.
+\]
+\end{lemma}
+\begin{proof}
+The first two letters of a word giving $H$ cannot be inverses. The kernel $Q^2-\frac{I}{D}$ is entrywise nonnegative. Hence
+\[
+ Q_H w\le (Q^2-I/D)Q^{k-2}w
+ \le \rho^{k-2}(\rho^2-1/D)w
+ \le\tfrac34\rho^k w .
+\]
+For the second estimate exclude all words using $k$ distinct generators up to sign. At least $(D-2k)^k$ words are excluded. Each ends at a vertex of weight at least $(D-1)^{-\frac{k}{2}}$ times the initial weight. Their contribution divided by $\rho^k w$ is at least
+\[
+ \left(\frac{D-2k}{2(D-1)}\right)^k\ge 4^{-k}.
+\]
+Apply the positive weight bound to both kernels.
+\end{proof}
+
+Choose $A$ in Section~\ref{sec:construction} to consist of all possible endpoints satisfying $H$ in every coordinate. For the resulting walk let
+\[
+ T(x,y)=P^k(x,y)\one_{\{d(x,y)\le r\}} .
+\]
+On paths with only ordinary steps, Lemma~\ref{lem:metric} bounds this kernel by the sum of the $h$-fold products of $Q_H$ and $Q_{\le r}$, each multiplied by $\lambda^k$, with independent integer motion and the last coordinate fixed. These kernels act on the ambient direct product and their restrictions to the subgroup have no larger norm. The remaining paths give a symmetric kernel with row sums at most $1-\lambda^k$. Entrywise domination of nonnegative kernels implies domination of their norms, by testing on absolute values. Thus
+\begin{equation}\label{eq:T}
+ \|T\|\le\lambda^k\rho^{kh}\big[(3/4)^h+(1-4^{-k})^h\big]+1-\lambda^k .
+\end{equation}
+
+\subsection{Controlling the rest of the bridge}
+
+For even $n\ge2k$, put $a_n=\lfloor\frac{n-k}{2}\rfloor$ and $b_n=\lceil\frac{n-k}{2}\rceil$. For any positive sequence of even returns $v$ write
+\[
+ R_n(v)=\frac{\sqrt{v_{2a_n}v_{2b_n}}}{v_n}.
+\]
+If the even returns are log-convex, $R_n(v)$ decreases along even $n$, since
+\[
+ \frac{R_{n+2}(v)}{R_n(v)}
+ =\left(\frac{v_{2a_n+2}}{v_{2a_n}}
+         \frac{v_{2b_n+2}}{v_{2b_n}}\right)^{1/2}\frac{v_n}{v_{n+2}}\le1 .
+\]
+
+\begin{lemma}\label{lem:ratio}
+For even $n\ge N\ge 2k$ with $N$ even,
+\[
+ \PP_n(d(o,X_k)\le r)\le\|T\|R_N(p(m)).
+\]
+For each fixed even $N\ge2k$,
+\[
+ \limsup_{m\to\infty} R_N(p(m))\le k\,R_N(p^K)^h,\qquad
+ \lim_{\substack{N\to\infty\\N\ {\rm even}}} R_N(p^K)=\rho^{-k}.
+\]
+\end{lemma}
+\begin{proof}
+For two finitely supported convolution kernels the diagonal entry of their product at the identity is unchanged on interchanging the factors. Indeed the sum pairs the coefficient at $g$ with the other coefficient at $g^{-1}$. Therefore
+\[
+ \begin{aligned}
+ p_n(m)\PP_n(d(o,X_k)\le r)
+ &= (TP^{n-k})(o,o)\\
+ &=\langle P^{a_n}\delta_o,T P^{b_n}\delta_o\rangle\\
+ &\le \|T\|\sqrt{p_{2a_n}(m)p_{2b_n}(m)} .
+ \end{aligned}
+\]
+Monotonicity gives the first assertion. For fixed $N$, apply \eqref{eq:fixed} at the three positive even indices. Since $\lambda\to1$, the factor from the ordinary step probabilities tends to one. For the integer coordinate, log-convexity and \eqref{eq:noise} give
+\[
+ R_N(u(m))\le R_{2k}(u(m))
+ \le\frac{2km^2+1}{2m^2+1}\le k .
+\]
+This proves the second bound. Equation~\eqref{eq:tree} gives the limit, since $(N-2a_N)+(N-2b_N)=2k$.
+\end{proof}
+
+\subsection{Choice of the parameters}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)}]
+For a bridge on the tree of any even length $n\ge2k$, the conditional probability of $H$ lies in $[8^{-k},\frac{3}{4}]$. Indeed the first two letters cancel with probability $\frac{p^K_{n-2}}{D p^K_n}\ge\frac{1}{D\rho^2}\ge\frac{1}{4}$. For the other bound take $k$ different generators up to sign, retrace these steps, then return in the time left. By \eqref{eq:tree} this gives probability at least
+\[
+ \frac{(D-2k)^k}{D^{2k}}\frac{p^K_{n-2k}}{p^K_n}
+ \ge\left(\frac{D-2k}{4(D-1)}\right)^k\ge 8^{-k}.
+\]
+When $k+r<n<2k$, no coordinate of a tree bridge can satisfy $H$. By reversal, its abelianized norm at time $k$ equals $n-k$ with probability at least $8^{-(n-k)}\ge8^{-k}$ by the same retracing argument with $n-k$ in place of $k$. This excludes $L$ since $n-k>r$.
+
+Independence in the ordinary bridge and Lemmas~\ref{lem:metric} and~\ref{lem:conditioning} now give, for every fixed even $n>k+r$,
+\begin{equation}\label{eq:smalln}
+ \limsup_{m\to\infty}\PP_n(d(o,X_k)\le r)
+ \le (3/4)^h+(1-8^{-k})^h.
+\end{equation}
+The first term bounds the event $A$. The second bounds $L$ by the probability of avoiding the single-coordinate extremes just estimated.
+
+Choose $h$ so large that $2k[(\frac{3}{4})^h+(1-8^{-k})^h]<\frac{\epsilon}{2}$. For the unconditioned walk the chance that some two of the first $k$ letters use the same generator up to sign in some coordinate is at most $\frac{hk(k-1)}{D}$ conditional on ordinary steps. Choose $D$ large enough to make this below $\frac{\epsilon}{2}$. Outside this event $Y_k\in A$.
+
+Next choose an even $N\ge2k$ with $R_N(p^K)^h\le 2\rho^{-kh}$. By Lemma~\ref{lem:ratio} and \eqref{eq:T},
+\[
+ \limsup_{m\to\infty}\ \sup_{\substack{n\ge N\\n\ {\rm even}}}
+ \PP_n(d(o,X_k)\le r)
+ \le 2k\big[(3/4)^h+(1-4^{-k})^h\big].
+\]
+There are only finitely many even lengths strictly between $k+r$ and $N$, so \eqref{eq:smalln} suffices for the rest. Finally choose $m$ large enough for both bridge estimates and the unconditioned bound. This proves the simultaneous separation.
+\end{proof}

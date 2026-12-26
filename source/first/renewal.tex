@@ -1,0 +1,138 @@
+\section{First returns and the mean number of visits}\label{sec:renewal}
+
+Throughout this section $b$ is fixed. We use the renewal identities
+\begin{equation}\label{eq:generating}
+ U(z)=\sum_{n\ge0}p_n z^n=\frac1{1-F(z)},\qquad
+ F(z)=\sum_{n\ge1} f_n z^n,\qquad
+ \sum_{j=0}^n p_j s_{n-j}=1.
+\end{equation}
+The series identity follows by summing over the number of gaps and the last identity by splitting at the final renewal through time $n$. Thus $G_\infty=\frac{1}{1-q}$, allowing infinity. For any fixed integer $r$ we have $G_{n+r}\sim G_n$, since $p_j\le1$ and either $G_n$ diverges or it has a positive finite limit.
+
+\subsection{Slow variation forced by either limit}
+
+First suppose that $G_n\to\infty$. Group times in blocks of size $b$, starting at $bj$. With $G_{-1}=0$, for $m\to\infty$ we have
+\begin{equation}\label{eq:telescope}
+ \sum_{j\ge m}\frac{u_{bj}}{G_{bj}^2}
+ \sim \sum_{j\ge m}\frac{G_{bj+b-1}-G_{bj-1}}{G_{bj-1}G_{bj+b-1}}
+ =\frac1{G_{bm-1}}.
+\end{equation}
+A finite limit $R_n\to h$ gives $G_ns_n\to h$, since $\sum_{j\ge m}v_{bj}=s_{bm-1}$ and monotonicity fills the gaps between block endpoints. An infinite limit is excluded by $s_nG_n\le1$.
+
+When $h=1$, let $l=\lfloor \frac{n}{2}\rfloor$. By the last identity in \eqref{eq:generating},
+\[
+ 1\ge G_l s_n+(G_n-G_l)s_l
+  \ge (1-o(1))\left(\frac{G_l}{G_n}+\frac{G_n}{G_l}-1\right).
+\]
+This forces $\frac{G_l}{G_n}\to1$. Iterating and using monotonicity gives slow variation.
+
+Next suppose $D_n\sim2G_n u_n$. Put $M=bm+b-1$. Then
+\[
+ \sum_{i+j\le M}p_i p_j=\sum_{j=0}^m D_{bj}
+    \sim\sum_{j=0}^m2G_{bj}(G_{bj+b-1}-G_{bj-1})
+    \sim G_M^2 ,
+\]
+where the last comparison replaces $2G_{bj}$ by $G_{bj-1}+G_{bj+b-1}$. In the square $0\le i,j\le M$ the omitted corner has mass at least $(G_M-G_{\lfloor \frac{M}{2}\rfloor})^2$. Thus $G_{\lfloor \frac{M}{2}\rfloor}\sim G_M$, which again gives slow variation. If $G_\infty<\infty$ this conclusion holds automatically in both arguments.
+
+\subsection{From a single gap to the mean}
+
+Suppose $R_n\to1$. Differentiate \eqref{eq:generating} as a formal series to get
+\begin{equation}\label{eq:three}
+                   n p_n=\sum_{i+j+k=n} p_i p_j\, k f_k.
+\end{equation}
+Write
+\[
+ d=\lfloor(n+b-1)/2\rfloor,\qquad L_n=\sum_{i\le d}p_i u_{n-i}.
+\]
+Every pair of indices counted by $D_n$ has at least one index at most $d$. Conversely, the two possibilities for an index at most $\frac{n}{3}$ are disjoint. Consequently
+\begin{equation}\label{eq:ends}
+         2\sum_{i\le n/3}p_i u_{n-i}\le D_n\le2L_n .
+\end{equation}
+The left side is at least $(2-o(1))G_n u_n$ by \eqref{eq:shape} and slow variation.
+
+Fix $0<\epsilon<\frac{1}{4}$, set $m=\lfloor\epsilon n\rfloor$ and sum \eqref{eq:three} over the $b$ lengths. Keep $i\le d$ and $j\le m$. For $k=n-i-j$,
+\[
+ v_k=(1+o(1))u_k/G_k^2\ge (1-o(1))u_{n-i}/G_n^2
+\]
+uniformly on this rectangle. For $i\le m$ the weight on the gap is at least $(1-2\epsilon)n$, and elsewhere it is at least $(\frac{1}{2}-\epsilon)n-O(b)$. Thus with $L_n^{(m)}=\sum_{i\le m}p_i u_{n-i}$,
+\[
+ (1+o(1))u_n\ge\frac{G_m}{G_n^2}
+ \left((1-2\epsilon)L_n^{(m)}
+       +(1/2-\epsilon)(L_n-L_n^{(m)})\right).
+\]
+Since $L_n^{(m)}\ge(1-o(1))G_m u_n$ and $G_m\sim G_n$,
+\[
+       \limsup_n\frac{L_n}{G_nu_n}\le1+\frac{2\epsilon}{1/2-\epsilon}.
+\]
+Let $\epsilon\downarrow0$ in \eqref{eq:ends} to get $D_n\sim2G_nu_n$.
+
+\subsection{A short interval containing most of the renewal mass}
+
+\begin{lemma}\label{lem:window}
+If $D_n\sim2G_nu_n$ and $u$ satisfies \eqref{eq:shape} with eventual positivity, there are integers $a=a(n)\to\infty$ such that
+\[
+ a=o(n),\qquad G_a\sim G_n,\qquad
+ \sup_{|j|\le 8a+b}\left|\frac{u_{n+j}}{u_n}-1\right|\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $0<\xi<1$. When $G$ diverges, let $a$ be the first index with $G_a\ge(1-\xi)G_n$. Then $a=o(n)$ by slow variation, and $G_{8a+b}\sim(1-\xi)G_n$ since the increment at $a$ is at most one. When $G$ is bounded, choose a fixed $a\ge\frac{1}{\xi}$ so large that $G_a\ge(1-\xi)G_\infty$. Eventual positivity gives $G_{8a+b}<G_\infty$. In either case, for $l=8a+b$,
+\[
+       \liminf_n\frac{G_{\lfloor n/4\rfloor}-G_l}{G_n}>0.
+\]
+
+At length $n$ use both ends with $i\le \frac{n}{4}$ in the first inequality of \eqref{eq:ends}. For $i<l$ we can bound $u_{n-i}$ below by $(1-o(1))u_n$, and for $i\ge l$ by $(1-o(1))u_{n-l}$. Thus
+\[
+ (1+o(1))G_n u_n
+ \ge G_{l-1} u_n+(G_{\lfloor n/4\rfloor}-G_{l-1})u_{n-l}.
+\]
+The positive mass fraction just proved forces $u_{n-l}\sim u_n$ by \eqref{eq:shape}. At length $n+l$ the identical split at $l$ gives
+\[
+ (1+o(1))G_n u_{n+l}
+ \ge G_{l-1} u_{n+l}+(G_{\lfloor n/4\rfloor}-G_{l-1})u_n,
+\]
+hence $u_{n+l}\sim u_n$. Condition \eqref{eq:shape} now controls every intermediate index. Let $\xi$ tend to zero sufficiently slowly, keeping the conclusions for each fixed $\xi$ within an error tending to zero.
+\end{proof}
+
+\subsection{From the mean to a single gap}
+
+Suppose $D_n\sim2G_n u_n$. Slow variation gives $G_n=o(n)$, for instance by iterating $\frac{G_{2n}}{G_n}\to1$. Thus we can now use \eqref{eq:shape} for $v$.
+
+A bridge with two renewal times at distances $i,j\le \frac{n}{4}$ from its respective ends can have a single gap between them in at most one such way. The gap would have to contain the midpoint strictly. Summing the weights of these bridges gives
+\begin{equation}\label{eq:upper}
+  u_n\ge \sum_{i,j\le n/4}p_i p_j v_{n-i-j}
+      \ge (1-o(1))G_{\lfloor n/4\rfloor}^2 v_n .
+\end{equation}
+In particular $\limsup R_n\le1$. This bound needs only slow variation and \eqref{eq:shape} for $v$.
+
+To get the reverse inequality, take $a$ from Lemma~\ref{lem:window} and put $m=n+4a+b-1$. Give each bridge its original probability and sum over the $b$ lengths starting at $m$, so the total mass is $u_m$. Visits within distance $a$ of either endpoint contribute
+\[
+        2\sum_{i\le a} p_i u_{m-i}\sim2G_m u_m
+\]
+to $D_m$. All remaining visits therefore contribute $o(G_m u_m)$.
+
+In fact bridges with \emph{any} renewal in $[2a+1,m-2a-1]$ have mass $o(u_m)$. Let $\sigma$ be the first renewal strictly after $2a$. For $i$ in that interval the event $\{\sigma=i\}$ has bridge mass $\PP(\sigma=i)u_{m-i}$. Its contribution to the visits from $i$ through $i+a$ equals
+\[
+ \PP(\sigma=i)\sum_{j=0}^{a}p_j u_{m-i-j}
+ \ge(1-o(1))\PP(\sigma=i)u_{m-i}G_a .
+\]
+All these visits lie outside the two end segments. Summing over the disjoint events and using $G_a\sim G_m$ proves the assertion.
+
+Each remaining bridge has one gap with left endpoint at distance at most $2a$ from the start and right endpoint at distance at most $2a+b-1$ from the finish. Since $m-i-j\ge n$ throughout this range,
+\[
+ (1-o(1))u_m
+ \le \sum_{i\le 2a,\ j\le 2a+b-1}p_i p_j v_{m-i-j}
+ \le (1+o(1))G_{2a}G_{2a+b-1} v_n .
+\]
+Lemma~\ref{lem:window} gives $u_m\sim u_n$ and the two partial sums are asymptotic to $G_n$. This proves (i) from (ii) in Theorem~\ref{thm:criterion}.
+
+\begin{corollary}\label{cor:window}
+Assume only eventual positivity and \eqref{eq:shape} for $u$. Then $R_n\to1$ if and only if $D_n\sim2G_n u_n$ and, for some $a$ as in Lemma~\ref{lem:window}, uniformly over $0\le j\le4a+b$,
+\[
+       v_{n-j}\ge (1-o(1))v_n,\qquad
+       v_{n+j}\le (1+o(1))v_n .
+\]
+\end{corollary}
+\begin{proof}
+Necessity follows from the implication already proved without a shape assumption on $v$. Indeed $v_k\sim \frac{u_k}{G_k^2}$ and Lemma~\ref{lem:window} give ratios tending to one uniformly over the indicated shifts. For sufficiency restrict both indices in \eqref{eq:upper} to $a$ instead of $\frac{n}{4}$. In the reverse estimate $n\le m-i-j\le n+4a+b-1$. These are the only comparisons with $v_n$ in the proof.
+\end{proof}

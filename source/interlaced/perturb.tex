@@ -1,0 +1,82 @@
+\subsection{A perturbation at zero asymptotic entropy}
+
+Below $\gamma=\frac{1}{2}$ the leading term of the entropy can decrease per step. Changing the level probabilities by a factor tending to one can then change the exponent at the deterministic threshold.
+
+\begin{proposition}\label{prop:perturb}
+For $0\le\gamma<\frac{1}{2}$ and every $h>0$, there is a symmetric law of full support on a locally finite metabelian group with $\EE B^2<\infty$ satisfying~\eqref{eq:extremal} and~\eqref{eq:tail}, for which
+\[
+       \lim_n\frac{-\log\PP(B_n\le hn(\log\log n)^{2\gamma-1})}
+                         {\log\log n}=0.
+\]
+\end{proposition}
+\begin{proof}
+First take $h=c\log2$ with $0<c<1$. Put $w_r=\frac{1}{\log\log r}$. In the construction replace~\eqref{eq:tails} and~\eqref{eq:target} by the same formulas with $c$ replaced in stage $r$ by $c(1-w_r)$. We verify the effect on the preceding estimates.
+
+The factor $1-w_r$ increases by $O(\frac{1}{r\log r(\log\log r)^2})$ from one stage to the next. This preserves~\eqref{eq:growth}. In~\eqref{eq:localx} and all estimates for one stage use $\min(c_r,c_{r+1})$ in place of $c_{r+1}$. Both values still satisfy the required inequalities since the increase is $o(\rho)$ and the factor $1-w_r$ occurs also in $x_r$. The decrease of $(\log j_r)^{2\gamma-1}$ from stage $r$ to stage $r+1$, relative to its initial value, is of order $\frac{1}{r\log r}$ since $\gamma<\frac{1}{2}$ and $\frac{j_{r+1}}{j_r}-1\asymp\frac{1}{r}$. Hence~\eqref{eq:decrease} still holds and so does Lemma~\ref{lem:initial}.
+
+For~\eqref{eq:localrank} with fixed $0<\theta<1$, use an intermediate value $\theta<\beta<1$. In the finite window proof take $\sigma=\frac{1}{\beta}$ and multiply the corresponding $y$ by $1-2w_r$. All stages involved have index between $r-1$ and $r+1$ for large $m$, by~\eqref{eq:band}. The initial target and~\eqref{eq:margin} therefore suffice, since $1-2w_r<1-w_{r-1}$. The final rank bound is at least $(\beta-o(1))cm(\log\log m)^{2\gamma-1}$ with exception probability at most $(\log m)^{-\frac{1}{\beta}+o(1)}$. Let $\beta$ decrease to $\theta$. The confinement proof of the reverse estimate for~\eqref{eq:cheap} only uses $c_r\to c$. Thus~\eqref{eq:cheap} holds for all fixed $0<\theta<1$. Proposition~\ref{prop:blocks} with any $t=\theta h$ gives the lower bound for $a_n$ with coefficient $2\sqrt h$. The upper bound in Section~\ref{sec:walk} still applies. As in the proof of Proposition~\ref{prop:construction} this gives~\eqref{eq:extremal} and~\eqref{eq:tail}.
+
+We need a quantitative upper estimate on entropy. Write
+\[
+                  R=\log\log N,\qquad w=1/\log R,\qquad
+                  d=hR^{2\gamma-1}.
+\]
+Uniformly for $N^{\frac{1}{2}}\le n\le N^{\frac{3}{4}}$, the confinement estimate gives
+\begin{equation}\label{eq:drift}
+               \frac{a_n^2}{4n}\le d R(1-w+O(w^2)).
+\end{equation}
+Indeed take $D_j$ immediately below $\sqrt{\frac{nc(1-w)}{\log2}}\,R^\gamma$. Here $\log r=\frac{R}{2}+O(1)$, $w_r=w+O(w^2)$ and $\log j=R+O(\log M_r+1)$, so
+\[
+                  s_jD_j=cR^{2\gamma}(1-w+O(w^2)).
+\]
+The dimension ratio between this level and the target is $1+O(w)$ since $\frac{1}{M_{r-1}}=O(w)$. Its effect on the sum of the two costs is of order $w^2$ since $z+\frac{1}{z}=2+\frac{(z-1)^2}{z}$. The errors in~\eqref{eq:support} are $o(w^2)$ in relative size by the displayed multiplier count there and the bound on the discarded mass. This proves~\eqref{eq:drift}.
+
+We show that
+\begin{equation}\label{eq:entdrift}
+                      H(X_N)/N\le d(1-w/2)
+\end{equation}
+for large $N$. Put $\lambda=d(1-\frac{3w}{4})$ and $\epsilon=\frac{w}{1000}$. By \paperref{constants}{lem:local}, for each $n$ in the range of~\eqref{eq:drift}, at least $\frac{\epsilon U}{2}$ integers $m$ in $[\epsilon U,3U]$, with $U=\frac{a_n+\sqrt{\lambda n}}{\lambda}$, satisfy
+\[
+   \PP(B_m\le\lambda m)\ge
+         \exp\left(-(\tfrac14+8\epsilon)\frac{a_n^2}{n\lambda}
+                          -8\epsilon\right)\ge \exp(-(1-w/8)R).
+\]
+Indeed $U\sim 2\sqrt{\frac{nR}{d}}$ uniformly, so $\epsilon^{-10}\le U\le\epsilon^{10}n$ as required. The last inequality follows from~\eqref{eq:drift}. Choosing successive $n$ with ratios about $(\frac{10}{\epsilon})^2$ gives at least a constant times $\frac{\log N}{\log(\frac{1}{w})}$ disjoint such intervals of lengths $m$, all contained in $[1,N]$. Thus
+\begin{equation}\label{eq:manylosses}
+                \sum_{m\le N}\frac{\PP(B_m\le\lambda m)}m
+                         \gtrsim\frac{w\exp(wR/8)}{\log(1/w)} .
+\end{equation}
+
+For $A_m=\frac{B_m}{m}$ we have $\sum_{m\ge1}\frac{\Var(A_m)}{m}<\infty$. Indeed with $z_m=\EE A_m^2$ the bound $A_{2m}\le\frac{A_m+A'_m}{2}$ for independent consecutive blocks gives $z_{2m}\le z_m-\frac{\Var(A_m)}{2}$, and adding one increment gives $z_{2m+1}\le z_{2m}+\frac{\EE B^2}{2m+1}$ by convexity. Hence
+\[
+         \frac{z_{2m}}{2m}+\frac{z_{2m+1}}{2m+1}
+          \le \frac{z_m}m-\frac{\Var(A_m)}{2m}+O(m^{-2}).
+\]
+Sum over $m$ to obtain the claim. If~\eqref{eq:entdrift} fails, $\EE A_m\ge \frac{H(X_N)}{N}>\lambda+\frac{dw}{4}$ for $m\le N$ by the decreasing entropy increments. Chebyshev then bounds the left side of~\eqref{eq:manylosses} by $O((dw)^{-2})$, a contradiction since the right side grows faster than any power of $R$.
+
+Finally Markov's inequality and~\eqref{eq:entdrift} give $\PP(B_N\le dN)\ge \frac{w}{2}$, proving the result. Convolution powers give arbitrary $h>0$ as in Section~\ref{sec:results}. The relative change $O(\frac{1}{\log N})$ in the threshold is $o(w)$ and the same Markov argument applies.
+\end{proof}
+
+\begin{proposition}\label{prop:oscillation}
+For every $0\le\gamma<\frac{1}{2}$ and $h>0$ there is also a symmetric law of full support on a locally finite metabelian group, with $\EE B^2<\infty$ and satisfying~\eqref{eq:extremal} and~\eqref{eq:tail}, for which the exponent at the deterministic threshold has lower limit zero and upper limit one.
+\end{proposition}
+\begin{proof}
+Use instead
+\[
+                 w_r=\frac{1+\sin(\log\log r)}{2\log\log r}.
+\]
+Its successive differences are $O(\frac{1}{r\log r\log\log r})$, still of smaller order than the relative decrease of $(\log j_r)^{2\gamma-1}$. Thus the proof of~\eqref{eq:decrease} for the perturbation applies. For the estimate at any fixed fraction $\theta<1$ use the common factor $1-\frac{2}{\log\log r}$ in $y$ for the three stages of the finite window. This gives~\eqref{eq:extremal} and~\eqref{eq:tail} as before.
+
+First choose $r$ nearest to $\exp(\exp(\frac{\pi}{2}+2\pi l))$ for positive integers $l$, and $N$ nearest to $W_{j_r}$. With $R=\log\log N$ we have $R=2\log r+O(1)$. Every stage $r'$ used for confinement in~\eqref{eq:drift} satisfies $\log r'=\frac{R}{2}+O(1)=\log r+O(1)$. Hence $w_{r'}=w+O(w^2)$ uniformly with $w=\frac{1}{\log R}$. This was the only estimate on the perturbation used in~\eqref{eq:drift}. The proof of~\eqref{eq:entdrift} therefore gives exponent tending to zero along these $N$.
+
+Next choose $r$ nearest to $\exp(\exp(\frac{3\pi}{2}+2\pi l))$ and again $N$ nearest to $W_{j_r}$. Take the largest $m\in\mathcal M$ at most $N$. Since $\frac{m}{N}=1+O(\frac{1}{\log N})$ and successive $W_j$ grow by at least a factor $1+\frac{1}{5M_r^2}$ near $j_r$, the level $L$ in~\eqref{eq:window} satisfies $L=j_r+O(1)$. By~\eqref{eq:band}, all stages used between the initial and last levels of the window have indices $r'=r+O(1)$. On them,
+\[
+          w_{r'}=O\left(\frac1{r^2(\log r)^2\log\log r}\right)
+                          =o(1/\log L).
+\]
+Use $\theta=1$ in the proof of Proposition~\ref{prop:window}, multiplying $y$ there by $1-\frac{1}{\log L}$. The initial target still exceeds $y$ and~\eqref{eq:margin} holds. In the last step the factor
+\[
+                  (1-1/\log L)^2(1+(\log L)^{-3/4})
+\]
+still absorbs both the target increase by $1+\frac{1}{\log L}$ and the error in replacing $\log L$ by $\log\log m$. This proves the upper probability estimate in~\eqref{eq:cheap} along the second sequence. Together with Proposition~\ref{prop:critical} it gives exponent tending to one. Fixed convolution powers allow any $h>0$ by taking the nearest multiple of the power in each sequence. The relative change of the deterministic threshold is again $O(\frac{1}{\log N})$.
+\end{proof}

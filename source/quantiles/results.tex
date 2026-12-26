@@ -1,0 +1,43 @@
+\section{The rate of escape}\label{sec:results}
+
+Let $X_0=o$ and measure the distance of a random walk from $o$ by
+\[
+    D_n=d(o,X_n),\qquad M_n=\max_{0\le j\le n}D_j,\qquad
+    J_n=\max_{1\le j\le n}d(X_{j-1},X_j).
+\]
+Write $p_n(r)=\PP(D_n\le r)$. The rate of escape is often measured by $\EE D_n$. Hutchcroft \cite[p.~4, Rates of escape]{Hutchcroft} records the problem of comparing the mean, median and $L^2$ norm of $D_n$. Even if the walk has large mean displacement, it might still spend much of its probability mass near $o$. We control this mass in terms of the expected maximum along the whole path.
+
+\begin{theorem}\label{thm:small}
+Let $X_n$ be a random walk on a countable group with independent identically distributed symmetric increments, multiplied on the right, and let $d$ be a left-invariant metric. If $\EE D_1<\infty$, then for every $n\ge1$ and $r\ge0$,
+\[
+                p_n(r)\,\EE M_n \le 4r+2\EE J_n.
+\]
+The same bound holds on a countable metric space for any symmetric Markov kernel invariant under a transitive unimodular action by isometries.
+\end{theorem}
+
+We use unimodularity in the form of the mass transport identity. For every nonnegative function $f$ of two points invariant under the simultaneous action,
+\[
+                      \sum_x f(o,x)=\sum_x f(x,o).
+\]
+For left translations on a group this follows from $f(x,o)=f(o,x^{-1})$ with $o$ the identity. Symmetry of the Markov kernel means $P(x,y)=P(y,x)$. Transitivity makes the law of the displacements from a starting point independent of the choice of that point.
+
+For steps bounded by $b$ the bound is $4r+2b$. In particular if $p_n(r)\ge\delta>0$, then $\EE M_n\le\frac{4r+2b}{\delta}$. The dependence on $\delta$ is optimal in order, as simple walk on $\Z$ shows. We prove the bound by first comparing $p_n(r)$ with the probability of a short displacement over each shorter even time interval. When the walk first reaches a level $s$, a short final displacement puts the endpoint in an annulus about $o$ with radius close to $s$. Integrating in $s$ gives the estimate.
+
+\begin{theorem}\label{thm:graph}
+Let $X_n$ be an irreducible symmetric Markov chain on an infinite connected locally finite graph. Suppose that a transitive group of graph automorphisms preserves its kernel. Use graph distance and assume $\EE D_1^2<\infty$. For any $0<\delta<1$ and $0<p\le2$,
+\[
+       \inf\{r\ge0:p_n(r)\ge\delta\}
+        \asymp \EE D_n \asymp \|D_n\|_p
+        \asymp \|M_n\|_p \gtrsim \sqrt n .
+\]
+These comparisons hold as $n\to\infty$, with constants allowed to depend on the chain, graph, $p$ and $\delta$. If $p>2$ and $\EE D_1^p<\infty$, the same conclusion holds. In particular every fixed $p>0$ is allowed for bounded steps.
+\end{theorem}
+
+Here $\|Y\|_p=(\EE|Y|^p)^{\frac{1}{p}}$, and $\asymp$ denotes two inequalities up to positive constant factors at the same time. The quantile conclusion includes any median, by taking two fixed levels on opposite sides of $\frac{1}{2}$. The quantiles of $M_n$ satisfy the same estimates by $D_n\le M_n$ and Markov's inequality. Theorem~\ref{thm:graph} allows nonunimodular actions. For these actions the walk has positive linear speed in the sense $\EE D_n\asymp n$. Section~\ref{sec:scope} gives a family of simple walks showing why the uniform bound in Theorem~\ref{thm:small} requires a restriction on the action.
+
+For bounded steps we also give an upper tail estimate. In particular, the bound $\EE D_n=O(\sqrt n)$ implies
+\[
+               \PP(M_n>t\sqrt n)\le C\exp(-ct^2)
+                     \qquad(n\ge1,\ t>0).
+\]
+This is maximal diffusivity in the sense of Brieussel, Tessera and Zheng \cite[Definition~1.4, p.~6]{BTZ}. The proof uses a division into blocks and works with a general upper bound for the growth of the mean at shorter times.

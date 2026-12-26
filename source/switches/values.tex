@@ -1,0 +1,179 @@
+\section{Values on the lower digits}\label{sec:control}
+The lower digits have two roles. Their last value $F_1$ will have large oscillation but small total energy. At a switch of a higher digit we must keep $F_1$ unchanged, even when the value just after the switch would ordinarily differ. We arrange a gradual interpolation using the digits below the switch. The secondary values $G_i$ will allow the two sides to agree on the target of that interpolation.
+
+Fix an auxiliary exponent $1<p_0\le p$. For Theorem~\ref{thm:main} choose
+\begin{equation}\label{eq:p0}
+   1<p_0<\min\{p,(Q-1)/(Q-s)\}.
+\end{equation}
+This is possible because $s>1$. For the prescribed profile in Theorem~\ref{thm:critical} we use $p_0=p$ and assert the failures of the inequalities only at $q=p$. Sections~\ref{sec:control}--\ref{sec:cost} apply to either choice.
+
+\subsection{Columns, scales and alphabets}
+Take a sufficiently large even integer $b\ge1000$ and an integer $H\ge2$. The alphabet size $M_i$ and the number $a_i$ of allowed digits at level $i\ge1$ are even integers chosen so that for all $h\ge0$ and $n\ge1$
+\begin{equation}\label{eq:products}
+ \prod_{i=h+1}^{h+n}M_i\asymp b^{(Q-1)n},
+ \qquad
+ \prod_{i=h+1}^{h+n}a_i\asymp b^{sn}.
+\end{equation}
+For example, if $u<v$ are the adjacent even integers below and above $b^s$, solve $u^{1-\alpha}v^\alpha=b^s$ and use $v$ at the jumps of $\lfloor i\alpha\rfloor$. Use the constant sequence when possible. Apply the same rule to $M_i$ with $Q-1$ in place of $s$. If $s=Q-1$ take $a_i=M_i$. Otherwise take $b$ large enough that $M_i\ge \frac{3a_i}{2}$. Write $M_-=\min_i M_i$, $M_+=\max_i M_i$, and $a_-=\min_i a_i$. The constants in \eqref{eq:products} can be taken independent of $b$ for sufficiently large $b$.
+
+At each column $x\in\Z_{\ge0}$ we use $k$ raw digits $w_i\in\{0,\ldots,M_i-1\}$ for $1\le i\le k$. Read the digits in decreasing order, writing $w_{\ge i}$ for a prefix through $i$. Each prefix will have two values $F_i,G_i\in[0,1]$. Usually they agree. The secondary value $G_i$ is used at certain steps of the interpolation.
+The raw digits specify a string with some additional records on its digits. A fixed prefix at a fixed column has exactly $M_i$ possible next digits at index $i$. Equality of strings will always include the records. We use cells
+\[
+ I_i(t)=[tb^i,(t+1)b^i)\cap\Z,\qquad t\in\Z_{\ge0},\ i\ge1.
+\]
+Write $I_i[x]$ for the cell of level $i$ containing $x$. The switch positions at level $j$ are the integer midpoints
+\[
+ S_j=\{ tb^j+b^j/2:t\in\Z_{\ge0}\}.
+\]
+These sets are disjoint since $b$ is even. For $1\le i<j$ define
+\[
+ E_{i,j}=\bigcup\{ I_i(t):\dist(I_i(t),S_j)\le 2b^i\}.
+\]
+In particular every column within distance $b^i$ of $S_j$ belongs to $E_{i,j}$. On any cell $I$ of level at least $j$ one has
+\begin{equation}\label{eq:fraction}
+ \#(I\cap E_{i,j})\le C b^{i-j}\#I .
+\end{equation}
+Indeed the positions have spacing $b^j$, and the union near each such position has size at most $7b^i$. The two ends of the cell can add only a constant number of positions.
+
+\subsection{Raw symbols}
+
+Reserve the following distinct symbols in every alphabet, all different from $0,1,2,3$.
+\[
+ \mathsf C_{a,e},\quad \mathsf M_{a,e}
+ \quad(a=0,1,\ e=0,\ldots,5),\qquad
+ \mathsf E,\ \mathsf R_0,\ \mathsf R_1,\ \mathsf R_2,\ \mathsf H .
+\]
+Also reserve a flagged copy of each of these symbols, distinct from them and from $0,1,2,3$. Call the resulting $58$ symbols active. The flag records one integer parameter as specified below. Only $\mathsf C,\mathsf M$ may start a block, and only the remaining active symbols may continue one. An invalid start or continuation leaves the primary value unchanged and terminates the previous block. The digits $0$ and $1$ always leave that value unchanged and interrupt any block. Designate $a_i$ digits as allowed, including all active symbols and $0,1,2,3$. The values and records are computed also for strings containing other digits.
+
+Use virtual digit $2$ at $k+1$ and zeros above it. Virtual levels have no pairs, marks or starts. Set
+\begin{equation}\label{eq:virtual}
+ F_{k+1}=0,\qquad G_{k+1}=1,\qquad F_i=G_i=0\quad(i>k+1).
+\end{equation}
+Initialize $F_k=1$ when $w_k=3$ and $F_k=0$ otherwise, with $G_k=F_k$. At every lower level a digit outside the active symbols just copies the preceding primary value and interrupts a block. The virtual digits and values remain fixed when later adding actual digits above $k$ to the graph labels.
+
+Fix an integer $v_*\ge1$ such that $\alpha=\frac{1}{v_*}<p_0-1$. Fix an integer $u\ge2$ with $\frac{1}{u}<\alpha(p_0-1)$. Let $J$ be a positive integer to be chosen in Section~\ref{sec:cost}. A level $m$ is selected if $J\mid m$. At every selected $m$, a long block can start immediately after the prefix through $m$. For $D\ge1$ set
+\begin{equation}\label{eq:schedule}
+ B_D=H(D+1)^u,\qquad T_D\ge2B_D ,
+\end{equation}
+where the lengths $T_D$ are integers to be chosen later. The block of type $D$ uses $T_D$ digits at $m-1,\ldots,m-T_D$. It will move the current value to the target
+\begin{equation}\label{eq:targetvalue}
+ Y_a(w)=
+ \begin{cases}
+ F_{m+D}(w)&a=0,\\
+ G_{m+D}(w)&a=1 .
+ \end{cases}
+\end{equation}
+The larger the distance $D$ back to the target, the longer we delay its influence. This will let a single reset digit protect a whole suffix except when a long run of active digits follows it (Section~\ref{sec:suffix}). The first $B_D$ steps make no use of the target. At exactly step $B_D$ use the flagged copy of the prescribed symbol. All other digits of this block are unflagged. This determines $D$ once the flag has appeared. Until then the rule agrees for all types whose flag is still to come. If the string ends early, only the available steps are used. The flag occurs only on continuation symbols, never on starts or short steps.
+
+\subsection{Two types of pairs}
+
+At each column separately, given all prefixes at level $m$ and their values, make a list of ordered pairs of prefixes for use at the next step. In each pair the two prefixes differ at exactly one digit. An index $e\in\{1,\ldots,5\}$ distinguishes the pairs incident to each prefix.
+
+\smallskip\noindent
+\emph{Sibling pairs.}
+Fix the digits above $m$, and call the possible prefixes through $m$ siblings. List their distinct primary values in increasing order $v_1<\cdots<v_d$. For each value designate the sibling with smallest last raw digit as its representative. Pair consecutive representatives in this order, assigning index $1$ or $2$ according to the parity of the lower rank. At most two sibling pairs are incident to a prefix.
+
+\smallskip\noindent
+\emph{Pairs from an unfinished block.}
+These arise only during a long interpolation at a fixed angular resolution. The precise rule in Section~\ref{sec:pending} will partition some of the prefixes through $m$ into classes of size at most three. In each class pair any two prefixes having distinct primary values, in increasing order of their angular indices. Number the positions in that order $1,2,3$ as needed. Assign indices $3,4,5$ respectively to the pairs of positions $(1,2),(1,3),(2,3)$. We call these pending pairs. Each prefix belongs to at most one such class and thus has at most two pending partners. The rule for forming the classes uses only previously started interpolations. There is no dependence on future digits.
+
+At an unselected $m$, the only valid new starts are short midpoint steps for sibling pairs. A digit $\mathsf M_{0,e}$ at $m-1$ immediately after either member of that pair gives the average of its two primary values. This short step has no continuations. Other starts are invalid at this level. Already active long blocks can continue at unselected levels.
+
+\subsection{Localization and records}\label{sec:rules}
+
+Apply the following rules when reading a raw digit. The precise interpolations, the flags and the marks used in the rules are specified below. Each rule for a new digit uses only higher digits and the current column. A record keeps the information needed to recover the value from a string as it travels horizontally. Restricting the columns for some records will reduce the sum of the energies in Section~\ref{sec:cost}.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A start at level $m$ for a pending pair with mark $j>m$ is permitted only in $E_{m,j}$. There is no such restriction for sibling pairs.
+\item To every valid start for a pair, including a short midpoint step, attach as a record the ordered pair $(v_0,v_1)$ of the primary values of its two members. The record is the same for the two members, and their values are distinct. An invalid or disallowed pair start carries the null record instead and interrupts the previous block without changing the primary value. A central start $\mathsf C_{a,0}$ needs no record.
+\item A flag identifying type $D$ after a start at $m$ with $a=1$ uses the target level $d=m+D$. If the prefix through $d$ is marked with $j>d$, permit that flag only in $E_{d,j}$. A flag forbidden by this rule carries a rejection record, interrupts the block and leaves the primary value unchanged. This test applies only to an otherwise valid flag. All other flags are read as written. In particular the target with $a=0$ is unrestricted.
+\end{enumerate}
+These rules assign exactly one recorded digit to every choice of the raw digit. Being active or special in a counting argument always refers to the raw digit, even in case of rejection. When a pair start is followed by an interpolation, the ordered starting values are given by its record. The current primary value identifies the chosen member. Consequently the interpretation of a recorded digit requires no further consultation of the column.
+
+\subsection{Long blocks and the angular coordinate}\label{sec:angular}
+
+Suppose $m$ is selected, fix any $D\ge1$ and put $T=T_D$. The symbols below are given before adding the flag prescribed by \eqref{eq:schedule}. At step $t=1,\ldots,T$ let
+\begin{equation}\label{eq:weights}
+\begin{aligned}
+ &\lambda_t=\frac{(t-B_D)_+}{T-B_D},\qquad h_1=1,\qquad L_1=2,\\
+ &h_t=2\cdot 2^{v_* \ell_t},\quad L_t=4\cdot 2^{\ell_t}
+ \qquad\left(t\ge2,\ \ell_t=\left\lfloor\frac{\log_2(t/2)}{v_*}\right\rfloor\right).
+\end{aligned}
+\end{equation}
+Thus $L_t\asymp t^\alpha$. The resolution doubles at the steps in
+\[
+ \mathcal D=\{1\}\cup\{2\cdot 2^{v_* d}:d\ge0\}.
+\]
+Here $h_t$ is the first step with the current resolution $L_t$, and $h_t\ge2$ whenever $t>h_t$. Put $\lambda_0=0$.
+
+From every prefix $w_{\ge m}$ and for either choice of $a$, a central block begins with $\mathsf C_{a,0}$ and continues with $\mathsf E$ at steps of $\mathcal D$ after the first and $\mathsf H$ otherwise. Its primary value after $t$ steps is
+\begin{equation}\label{eq:central}
+ (1-\lambda_t)F_m(w)+\lambda_t Y_a(w).
+\end{equation}
+
+For a permitted pair of index $e$ with ordered starting values $v,v'$, define a family of blocks from its two members. The ordering here is that of the pair and need not be the numerical order of the values. Fix an irrational $\phi\in(\frac{1}{3},\frac{2}{3})$. At parameter $q\in[0,1]$ choose the first member when $q<\frac{1}{2}$ and the second otherwise. Denote this chosen prefix by $w_{\ge m}$. Set
+\begin{equation}\label{eq:round}
+ u_0=\one_{\{q\ge1/2\}},\qquad
+ i_t=\lfloor L_t q+\phi\rfloor,\qquad u_t=i_t/L_t.
+\end{equation}
+At step $t$ append the digit
+\[
+ \begin{cases}
+ \mathsf C_{a,e}& t=1,\ i_1=0\text{ or }2,\\
+ \mathsf M_{a,e}& t=1,\ i_1=1,\\
+ \mathsf E& t=h_t\ge2,\ i_t=0\text{ or }L_t,\\
+ \mathsf R_{i_t\bmod 3}& t=h_t\ge2,\ 0<i_t<L_t,\\
+ \mathsf H& t>h_t .
+ \end{cases}
+\]
+Write $P(u)=(1-u)v+uv'$. For this family the primary value is
+\begin{equation}\label{eq:interpolation}
+ F_{m-t}=(1-\lambda_t)P(u_t)+\lambda_tY_a(w).
+\end{equation}
+Thus at $q=0,1$ we get the central values from the two members, with the first symbol $\mathsf C_{a,e}$ in place of $\mathsf C_{a,0}$. We define the family even if the two targets differ. We shall sweep from one starting prefix to the other only when the targets agree.
+
+Subject to Section~\ref{sec:rules}, a block prefix is valid if it is an initial part of a central block or an interpolation with the specified starting prefix. A new start interrupts the old block. The latest start symbol is the only possible beginning of a current block. Invalid extensions, inactive digits and the end of a block all stop its continuation. All formulae for an interpolation use the data at its original starting level, even when passing another selected level.
+\subsection{Pending pairs and the secondary value}\label{sec:pending}
+
+Changing the digit at a new angular resolution can separate the primary values through all subsequent holding steps at that resolution. To retain a common target during these steps, we read the angular coordinate at the preceding resolution.
+
+Consider an interpolation of positive pair index $e$ at step $t>h_t$, and set $i=m-t$, $j=m-h_t$. These are respectively the current level and the level where the most recent angular digit was read. We mark the prefix through $i$ with the index $j$. Its secondary value is
+\begin{equation}\label{eq:shadow}
+ G_i=(1-\lambda_t)P(u_{h_t-1})+\lambda_tY_a(w).
+\end{equation}
+In every other case the prefix is unmarked and $G_i=F_i$. Since $t>h_t$ implies $h_t\ge2$, the block start is strictly above $j$. Marked prefixes through $i$ belong to the same class if they have the same mark $j$, agree outside digit $j$, and have the same flag status at digit $j$. This is the class used in forming the pending pairs at level $i$. It includes the last step of an interpolation when the rule applies. The mark does not continue into a later block.
+
+\begin{lemma}\label{lem:read}
+The code determines the values and marks uniquely. Each marked class has at most three members. Their secondary values are equal. If the underlying pair has initial gap $\delta=|v-v'|$, the primary values in a marked class differ by at most $\frac{3\delta}{L_t}$, and
+\[
+ |F_i-G_i|\le 3\delta/L_t.
+\]
+Every sibling family has at most ten distinct primary values.
+\end{lemma}
+
+\begin{proof}
+At each column the index specifies at most one incident pair. Its recorded values suffice for decoding at any column at which the same recorded prefix occurs. At the first step, an endpoint code identifies the endpoint from the chosen side of $\frac{1}{2}$. At a doubling step $h\ge2$, the floor formula implies
+\[
+ i_h-2i_{h-1}\in\{-1,0,1\}.
+\]
+The residue modulo three therefore determines an interior value uniquely. For an endpoint digit $\mathsf E$ the endpoint is again determined by the side of $\frac{1}{2}$. Between doubling steps the angular integer does not change. These facts give unique decoding of every valid prefix and
+\begin{equation}\label{eq:diff}
+ |u_{h_t}-u_{h_t-1}|\le 3/L_t .
+\end{equation}
+For a marked class the entire prefix before the doubling step is fixed, and only that one step and the subsequent holding digits are involved. Flags agree throughout the class, so $\lambda_t$ is also fixed. At most three angular integers are possible. They give distinct output digits, and their order is therefore unambiguous. Formulae \eqref{eq:interpolation} and \eqref{eq:shadow} now prove the value bounds. In particular every class is determined before computing the next step.
+
+To bound the number of sibling values, consider the choices after any one prefix. There is an unchanged value, and initialization can add one. New central starts give the unchanged value since $\lambda_1=0$. New midpoint starts contribute at most one value per incident pair, hence at most four, independently of the choice of $a$. A continuation is in at most one existing block and gives at most three values. If a flag may be set at this digit it has no effect yet, since $\lambda_{B_D}=0$. Thus nine values suffice. All arguments apply inductively from the virtual data.
+\end{proof}
+
+\begin{lemma}\label{lem:cell}
+All the lists through level $i$, including recorded prefixes, their values and their pairs, are constant as the column varies over a cell of level $i$. If a recorded prefix occurs in two different columns, its values and marks coincide there.
+\end{lemma}
+\begin{proof}
+Begin with the data in \eqref{eq:virtual}. The last assertion follows from the decoding just proved. For the first, use downward induction. At the new index $i$ the pending start test, when needed, concerns $E_{i+1,j}$. The flag test concerns $E_{d,j}$ with $d>i$. Both are unions of whole cells of level $i$. The higher lists are unchanged on such a cell, so the new recorded digits, then the new lists, are unchanged. The lists are periodic with period $b^k$, since all column tests use cells of level at most $k$ and the distance to $S_j$ with $j\le k$. Near column zero the nearest midpoint may always be taken nonnegative.
+\end{proof}
+
+\begin{lemma}\label{lem:sweep}
+For a fixed pair, $D$ and $a$, before the column tests there are at most $2+2L_t$ different prefixes through step $t$ of the interpolation, including the starting prefix. In a sweep of $q$ from $0$ to $1$, exactly one digit changes at a time.
+\end{lemma}
+\begin{proof}
+There is one change of starting prefix at $\frac{1}{2}$. The remaining breakpoints are $\frac{k-\phi}{L_h}$, $1\le k\le L_h$, with $h$ a member of $\mathcal D$ at most $t$. Irrationality makes these disjoint both across resolutions and from $\frac{1}{2}$. Only the first digit at a new resolution records the angular integer. Subsequent holding digits do not change. The number of breakpoints is at most $1+\sum_{h\in\mathcal D,\ h\le t}L_h\le1+2L_t$.
+\end{proof}

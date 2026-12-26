@@ -1,0 +1,28 @@
+\input{../common.tex}
+\title[Exact stretched exponential returns]{Exact stretched exponential returns on the integers and a heat kernel bound from the spectrum}
+\subjclass[2020]{Primary 60G50. Secondary 42A16, 60E07, 60J10}
+\keywords{Random walk, return probability, positive stable law, spectral embedding, transitive Markov chain}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+For every $0<\alpha<1$ we construct symmetric walks on the integers with return probability exactly $\exp(-Cn^\alpha)$ at all positive integer times. It suffices that $C\ge\alpha^{\alpha-1}(1-\alpha)^{-\alpha}$. Among symmetric transitive chains the least possible scale of $C$ has order $\frac{1}{\alpha(1-\alpha)}$. For the lower bound at small $\alpha$ we show that every symmetric transitive kernel with spectrum $[0,1]$ satisfies $p_n\le\frac{128p_1}{\sqrt n}$, where $p_n$ is the diagonal probability at time $n$. The proof controls the growth of balls in a spectral embedding even when the graph at a given distance threshold has many finite components.
+\end{abstract}
+\maketitle
+\input{results}
+\input{convex}
+\input{transitive}
+\input{necessary}
+\input{scope}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{LyonsOveisEmbedding}
+R.~Lyons and S.~Oveis Gharan, \href{https://arxiv.org/abs/1211.0589v3}{\emph{Sharp bounds on random walk eigenvalues via spectral embedding}}. arXiv:1211.0589v3 (2017).
+\bibitem{SCZ}
+L.~Saloff-Coste and T.~Zheng, \href{https://arxiv.org/abs/1507.03551v1}{\emph{Random walks under slowly varying moment conditions on groups of polynomial volume growth}}. arXiv:1507.03551v1 (2015).
+\bibitem{Simon}
+T.~Simon, \href{https://arxiv.org/abs/1002.3813v3}{\emph{On the unimodality of power transformations of positive stable densities}}. arXiv:1002.3813v3 (2013).
+\bibitem{Zhou}
+M.~Zhou, \href{https://arxiv.org/abs/1512.04142v1}{\emph{Return probabilities of random walks}}. arXiv:1512.04142v1 (2015).
+\companionrefs
+\end{thebibliography}
+\end{document}

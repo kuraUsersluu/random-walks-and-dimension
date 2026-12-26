@@ -1,0 +1,22 @@
+\section{Regular degree and the prescribed ball}\label{sec:regular}
+
+Take the prefix of the tree completion through $h+1$ extra levels beyond $B$, with $h\ge1$. Its edge set is denoted by $F$. Choose
+\[
+                       N=s a^h\ge D .
+\]
+It is even. If $a$ is odd then $D$ is even and $s=D|B|-2|E(B)|$ is even. Use this $N$ in the first digit of $Z$. We will choose $h$ sufficiently large in Section~\ref{sec:prescribe}. We give the complete rules for the graph $G_\epsilon$ preceding the final resistance adjustments.
+
+Identify the $N$ leaves of the prefix with the points over $u$ whose digits after the first are zero, one for each first digit. Add a simple $(D-2)$-regular graph on this group. At every other group over $u$ with fixed digits after the first, add a connected simple $(D-1)$-regular graph instead. For degree $b$ use the cyclic group of order $N$, joining by differences $\pm1,\ldots,\pm\lfloor \frac{b}{2}\rfloor$ and also the antipodal difference when $b$ is odd. This need not be connected when $b=1$, which occurs only in the group already connected by the prefix. Every vertex at height zero has one upward edge slot remaining.
+
+For every edge of $H$ from height $t$ to $t+1$ use the following graph over that edge.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each label take $K_{D+1}$ with one edge $pq$ deleted. Join $p$ to the lower and $q$ to the upper old endpoint at that label using single edges.
+\item If $t\in S_i$, choose two more vertices $c,d$ distinct from $p,q$ and each other, and remove $cd$ in every copy. In each group with all digits except the $i$th fixed, insert $c_jd_{j+1}$ for $j\in\Z/m_i\Z$, where the subscripts are values of this digit.
+\end{enumerate}
+Use only these rules and the prefix. In particular the original edges of $Z$ are no longer included. The connections in (ii) are distinct even for $m_i=2$. Deleting the two edges leaves a connected graph, a four-cycle when $D=3$. Thus the graph is simple and every degree is $D$. Each horizontal step in a fixed label has a four-edge realization through $p,c,q$, and these routes have disjoint interiors across labels.
+
+Map the vertices $(v,\lambda)$ of $Z$ to the corresponding vertices of $G_\epsilon$. This map is a quasi-isometry with constants uniform over all signs for fixed $N$. In detail, an edge changing a digit can be realized at its lower vertex by going into an upward edge graph and returning. All relevant group sizes are bounded. Changes at height zero use the connected group graph or the prefix. Conversely the old vertices joined through one group in an edge graph have distance at most three in $Z$ (go down, change the digit, and go up if necessary), and the prefix joins members of a single group at height zero. The old vertices are uniformly dense. These comparisons prove the claim.
+
+In particular $G_\epsilon$ has one end and volume comparable to $V$ at every center. For the ends assertion one can enlarge the finite box used in Section~\ref{sec:geom} to include all projections of the bounded pieces meeting a prescribed finite deletion. Paths outside the box can then be realized without touching the deletion. All remaining points are within a bounded distance of old vertices, and only finitely many pieces meet the enlarged box. The volume comparison follows by inclusion of balls at comparable radii under the maps, with bounded fibers in both directions.
+
+By Lemma~\ref{lem:labels}, all ball counts at corresponding vertices are identical across signs. All distances from the prefix are individually fixed. We will ultimately apply the same lemma with the additional uniform replacements of Section~\ref{sec:prescribe}. It is useful here that the rule in (ii) depends only on the height of the \emph{lower} endpoint. Each interior vertex is indexed by a base edge position and its own label and index. The edges inside the group are also identified by the base edge position and the internal rule. In particular a change of the right endpoint of a matched edge does not change the index of its interior vertices.

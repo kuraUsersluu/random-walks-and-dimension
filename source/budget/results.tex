@@ -1,0 +1,47 @@
+\section{A finite-time entropy bound}\label{sec:results}
+
+On a countable group let $X_0=e$ and $X_n=\xi_1\cdots\xi_n$, with independent increments of law $\mu$. Put
+\[
+  p_n=\mu^{*n},\qquad
+  a_n=-\log\|p_n\|_\infty,\qquad
+  H(n)=\EE[-\log p_n(X_n)] .
+\]
+All logarithms are natural. The sequence $a_n$ is nondecreasing by convolution. When $\mu$ is symmetric, $a_{2n}=-\log p_{2n}(e)$ by Cauchy--Schwarz. In particular an upper bound for the negative logarithm of the even-time return probability also bounds $a_n$.
+
+Fix a nondecreasing $u:\N_{\ge1}\to[1,\infty)$. For each dyadic time $n=2^\ell$, $\ell\ge0$, write
+\begin{equation}\label{eq:time}
+                    t_n=\frac n{u(n)},\qquad b_n=\frac{u(n)^2}n .
+\end{equation}
+We use
+\begin{equation}\label{eq:k}
+  k(N)=\min\left\{k\in\N_{\ge1}:
+          \sum_{\substack{n=2^\ell,\ \ell\ge0\\ t_n\le N}}
+                   e^{-k b_n}\le\tfrac12\right\}\qquad(N\ge1).
+\end{equation}
+This is finite even if the sum has infinitely many terms, since $b_n=\frac{n}{t_n^2}\ge \frac{n}{N^2}$ on the range of summation. We write $\lesssim$ for comparison up to a positive constant independent of time, and $\asymp$ for comparison in both directions.
+
+\begin{theorem}\label{thm:entropy}
+Suppose $a_n\lesssim u(n)$ for dyadic $n$. If $\mu$ has finite support, then
+\begin{equation}\label{eq:main}
+                            H(N)\lesssim N/k(N)
+                           \qquad(N\in\N_{\ge1}).
+\end{equation}
+The same conclusion holds if for some $p>1$,
+\begin{equation}\label{eq:moment}
+      \EE[(-\log\mu(\xi_1))^p]<\infty,\qquad
+      u(n)\gtrsim n^{1/(p+1)}
+                         \quad(n\text{ dyadic}).
+\end{equation}
+Finally, for arbitrary $\mu$ the conclusion holds whenever for some $0<\beta<\frac{1}{2}$,
+\begin{equation}\label{eq:growth}
+      u(l)\lesssim (l/n)^\beta u(n)
+            \qquad(l\ge n,\ l,n\text{ dyadic}).
+\end{equation}
+The implicit constant may depend on the law, $u$ and the parameters in the hypotheses.
+\end{theorem}
+
+For example, $u(n)=n^\gamma$ with $0<\gamma<\frac{1}{2}$ gives $H(N)\lesssim N^{\frac{\gamma}{1-\gamma}}$. Peres and Zheng \cite[Theorem~1.4]{PZ} prove this power bound for symmetric laws assuming just finite entropy. Under~\eqref{eq:growth} the large atoms alone imply finite entropy even for nonsymmetric walks. In fact Theorem~\ref{thm:arbitrary} below gives optimal bounds on every positive moment of $-\log p_N(X_N)$ for arbitrary step laws and arbitrary $u$.
+
+Under the support or moment hypothesis, Theorem~\ref{thm:entropy} also uses the number of scales at which the return estimates are small. At $u(n)=\sqrt n$ this gives $H(N)\lesssim \frac{N}{\log\log N}$ for large $N$.
+
+The information estimate of \paperref{peres}{thm:information} uses a sum of exponentials of the same form. Here the threshold $t_n\le N$ permits times $n$ much larger than $N$. We also keep the right hand side of the sum fixed as the entropy rate decreases. For this we first show that $-\log p_m(X_m)$ has a controlled moment on the scale $u(n)$ when $m$ has order $t_n$. The argument uses the contraction of convolution in $\ell^2$ on a short interval of times and the martingale obtained by revealing the steps on this interval.

@@ -1,0 +1,50 @@
+\section{Retaining independent translations}\label{sec:entropy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+It remains to give the lower bound on entropy. Use the fixed parameters from Lemma~\ref{lem:choice}. We prove it first at time $N=4^s$ on the cycle ending at a selected $s$, with the additional holding probability as in Section~\ref{sec:visits}. Use independent steps on the whole time axis, including the given $N$ steps.
+
+\subsection*{Reduction to visits on the line}
+
+The cursor $Z_t$ starts at zero, with step variance $\frac{1}{4}$. Fix $b=1000$ and put $N'=\lfloor\frac{4^s}{b}\rfloor$. The maximal inequality gives
+\[
+               \PP\left(\max_{0\le t\le N'}|Z_t|\ge r_s/2\right)
+                       \le N'/r_s^2\le 1/b .
+\]
+When the maximum is smaller than $\frac{r_s}{2}$, the visits to each position $x$ all lie in one level $s$ interval. Distinct visited positions have distinct images on $C_s$. All the offsets affecting $x$ are the indicated positive integer offsets on the line, since they are less than $2r_s$ and the period is $32r_s$. We work at time $N'$ and use monotonicity of entropy at the end.
+
+\subsection*{The levels at which to test linear independence}
+
+Let $B$ be a large constant and $i_1=\lceil\log_2(B k_s)\rceil$. We take $B\ge2^{i_0+1}$. For every specified visit use tests at the levels
+\[
+                              i_1\le i\le s .
+\]
+This list may be empty. At the remaining lower levels we use a single interval of level $\min(i_1-1,s)$ containing the specified visit. We will retain at most one visit in each such interval.
+
+By~\eqref{eq:tails}, $D_i^{(s)}\gtrsim B2^{i-i_1}$ at every tested level. Thus we can choose $B$ so that the dimensions there are at least two and
+\[
+          \sum_{i=i_1}^s\left(\epsilon_i+2^{1-D_i^{(s)}/2}\right)
+                              <1/32
+\]
+uniformly in $s$. Fix a dyadic stride $m$ with $A k_s\le m<2A k_s$, where $A$ is sufficiently large compared with $B$. At a specified visit require
+\begin{align}
+        |I_{\min(i_1-1,s)}|&\le m,\label{eq:leaf}\\
+        |I_i|&\le m D_i^{(s)}/2\qquad (i_1\le i\le s).
+                              \label{eq:sparse}
+\end{align}
+Since $r_{\min(i_1-1,s)}\le B k_s$, the failure probability in~\eqref{eq:leaf} is at most $C e^{-\frac{c A}{B}}$ by~\eqref{eq:length}. The sum of the failure probabilities in~\eqref{eq:sparse} tends to zero as $A$ increases, uniformly in $s$, by~\eqref{eq:length} and~\eqref{eq:tails}. Take their combined probability below $\frac{1}{32}$.
+
+\subsection*{The endpoint entropy}
+
+For each $0\le t<N'$ discard the visit if any of its tests fails, either length requirement fails, or the range event fails. A translation mark has probability $\frac{1}{4}$, so the expected number of undiscarded translation marks is at least $\frac{N'}{8}$, by subtraction. All these choices are independent of the unexposed coins at translation marks. At each position $x$ retain a residue class of visit indices modulo $m$ containing a largest number of undiscarded translation marks. In total this keeps at least $\frac{1}{m}$ of them.
+
+There is at most one retained mark per interval in~\eqref{eq:leaf}. Its vector is nonzero. At each subsequent level $i$, consider any interval containing a retained mark. Use that mark as the specified visit. The progression through it contains at most $\frac{D_i^{(s)}}{2}$ visits in the interval by~\eqref{eq:sparse}. Thus the spans from the different parts are in direct sum. This conclusion applies even when some parts have been shortened by restriction to $[0,N')$. A change of initial matrix on the retained interval multiplies all the contributions by a common invertible map. Induction now gives linear independence of the retained vectors at each site through the top level $s$.
+
+Conditional on the cursor path, the marks and the linear coins, the endpoint translation array on the single cycle $C_s$ is a linear image of independent fair bits. Its conditional entropy at the given data is the sum over $x\in C_s$ of the binary ranks times $\log 2$, since the different sites on this cycle use disjoint bits. This array is a projection of the endpoint in $G$. Hence the entropy of the lazy walk on $G$ at time $N'$ is at least $\frac{(\log2)N'}{8m}\gtrsim E_s$ for large $s$. It is at most $H(N')+\log(N'+1)$ by conditioning on the binomial number of original steps and using monotonicity under convolution. Since $E_s\gtrsim r_s$, we conclude that $H(4^s)\gtrsim E_s$.
+
+For arbitrary large $N$ take $4^i\le N<4^{i+1}$ and let $s$ be the last selected index with $s\le i$. Then
+\[
+     H(N)\ge H(4^s)\gtrsim E_s\ge E_i/2
+                        \ge \frac{N}{8k(N)}
+\]
+by~\eqref{eq:last} and monotonicity of $k$. For bounded positive times one can decrease the constant since the initial step has positive entropy. This proves~\eqref{eq:main}.
+\end{proof}

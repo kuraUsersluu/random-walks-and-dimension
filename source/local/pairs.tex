@@ -1,0 +1,137 @@
+\section{Selection of endpoints and summation of oscillations}\label{sec:pairs}
+
+Fix
+\[
+ 0<\varepsilon<\beta,\qquad \theta=\alpha-\beta+\varepsilon<1,
+ \qquad W(z,t)=t^{\varepsilon-\beta}\mu(B(z,t)).
+\]
+Such a choice depends only on $\alpha,\beta$. In particular
+\begin{equation}\label{eq:growth}
+ W(z,t)\le C_V(t/s)^\theta W(z,s)\qquad(0<s\le t).
+\end{equation}
+The exponent $\theta$ may be negative. Throughout this section, constants independent of the aperture $A$ depend at most on $\alpha,\beta,\varepsilon,p,C_V$ unless otherwise specified.
+
+For a finite Borel measure $\nu$ and a radius $S>0$, write
+\[
+ P(z)=\sup_{0<t\le S}\frac{\nu(B(z,t))}{W(z,t)}.
+\]
+We use this notation for fixed $S,\nu$. The supremum is Borel, since one may take rational radii below $S$ by continuity from below.
+
+\begin{lemma}\label{lem:select}
+Let $a>0$, $3a\le S$, and suppose $\nu(X\setminus B(x,S))=0$. If a connected compact set $K$ contains points at distances at most $a$ and at least $2a$ from $x$, some $z\in K$ satisfies
+\[
+ a\le d(x,z)\le 2a,\qquad P(z)\le C_0 P(x),
+\]
+where $C_0\ge1$ is independent of $a,S,\nu$.
+\end{lemma}
+
+\begin{proof}
+We may assume $0<P(x)<\infty$, as $P(x)=0$ implies $\nu=0$. For each $z$ in the stated annulus and $a\le t\le S$, put $s=\min(3t,S)$. Then
+\[
+ \nu(B(z,t))\le\nu(B(x,s))\le P(x) W(x,s)
+ \le C_V5^\alpha P(x)W(z,t).
+\]
+The first inequality uses the support assumption when $3t>S$, and the last uses $B(x,s)\subset B(z,5t)$ and $\varepsilon<\beta$.
+
+For $0<t<a$ and $d(x,z)\le 2a$, inclusion $B(x,3a)\subset B(z,5a)$ and \eqref{eq:vd} give
+\[
+ W(z,t)\ge c(t/a)^\theta W(x,3a)
+          \ge c(t/a)W(x,3a).
+\]
+If every $z$ of $K$ in the closed annulus violated the desired bound at some such radius $t_z$, choose a finite subcover by these balls. Select a disjoint subfamily $B(z_i,t_i)$ by successively taking a largest remaining ball and discarding intersecting balls. The threefold dilates cover $K$ in the annulus. Under $z\mapsto d(x,z)$ they cover $[a,2a]$, hence $6\sum_i t_i\ge a$. All selected balls lie in $B(x,3a)$. Consequently
+\[
+ P(x)W(x,3a)\ge \sum_i\nu(B(z_i,t_i))
+ > c C_0 P(x)W(x,3a)\sum_i t_i/a .
+\]
+Choosing $C_0$ sufficiently large gives a contradiction.
+\end{proof}
+
+The linear lower bound in this lemma follows also at $\theta=1$. The strict inequality $\alpha-\beta<1$ leaves room for the positive power $\varepsilon$ needed in the iteration.
+
+\begin{proposition}\label{prop:pair}
+Assume \eqref{eq:local} for continuous test functions. There exist $T\ge 8$ and $C$ depending only on the data of Theorem~\ref{thm:main} such that the following holds. For $B=B(o,R)$ set
+\[
+ S=TR,\qquad \nu=\energy f\big|_{B(o,S/2)} .
+\]
+If $f\in\F$ is H\"older continuous on compact subsets, then for all distinct $x,y\in B$,
+\begin{equation}\label{eq:point}
+ |f(x)-f(y)|\le C d(x,y)^{\varepsilon/p}
+                  \max\{P(x),P(y)\}^{1/p}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first describe a step for a pair $u,v$ of distance $s>0$ with $u,v\in B(o,2R)$. Choose $A\ge16$ and require $L_A s\le \frac{S}{4}$. Since $T\ge8$, the ball $B(u,L_A s)$ lies in $B(o,\frac{S}{2})$. Lemma~\ref{lem:osc} supplies a connected compact set $K$ meeting the two closed balls of radius $a=\frac{s}{A}$. With $M=\max\{P(u),P(v)\}$, \eqref{eq:growth} gives
+\begin{equation}\label{eq:bridge}
+ \osc_K f\le C_A s^{\varepsilon/p} M^{1/p},\qquad
+ C_A=8(C_V L_A^\theta/c_A)^{1/p}.
+\end{equation}
+The set $K$ meets each closed $a$-ball and therefore has points at distance at least $s-a$ from each center. Applying Lemma~\ref{lem:select} at both centers gives $u',v'\in K$ with
+\begin{equation}\label{eq:transfer}
+ \max\{d(u,u'),d(v,v')\}\le 2s/A,\qquad
+ \max\{P(u'),P(v')\}\le C_0 M .
+\end{equation}
+In particular
+\[
+ |f(u)-f(v)|
+ \le C_A s^{\varepsilon/p} M^{1/p}
+       + |f(u)-f(u')|+|f(v')-f(v)|.
+\]
+The constant $C_0$ is independent of $A$, so it can be used to choose the first aperture.
+
+Fix $A\ge16$ using only the structural data so that
+\[
+ q_A=2C_0^{1/p}(2/A)^{\varepsilon/p}<1/2,
+ \qquad T=8L_A .
+\]
+Starting with $x,y\in B$, $r=d(x,y)>0$, put $M_0=\max\{P(x),P(y)\}$ and assume it is finite. Apply the step to both remaining pairs at every generation. Each pair at generation $n$ has distance at most $(\frac{2}{A})^n r$ and endpoint values of $P$ at most $C_0^n M_0$. All endpoints stay in $B(o,2R)$, since even if any apertures $\ge16$ are used, the accumulated displacement along a branch is at most
+$r\sum_{j\ge1}8^{-j}=\frac{r}{7}$. The scale condition $L_A s\le \frac{S}{4}$ follows from $r\le 2R$. The sum of the first terms in \eqref{eq:bridge} through generations $0,\ldots,n-1$ is bounded by
+\begin{equation}\label{eq:sum}
+ C_A r^{\varepsilon/p}M_0^{1/p}\sum_{j=0}^{n-1}q_A^j .
+\end{equation}
+
+We must still control the $2^n$ remaining differences. Let $h>0$ be a H\"older exponent of $f$ on the compact ball $\overline{B(o,2R)}$, with seminorm $D_f$. Choose a second aperture $A'\ge16$ so large that
+\[
+ q_{A'}<1/2,\qquad 2(2/A')^h<1 .
+\]
+For all sufficiently large $n$, we have $L_{A'}(\frac{2}{A})^n r\le \frac{S}{4}$. Thus at each pair of generation $n$ we can use aperture $A'$ for every subsequent step, keeping \emph{the same} measure $\nu$ and radius $S$. For a pair at generation $n$ of distance $s$ and endpoint bound $M$, the total remaining difference after $m$ further steps is bounded by
+\[
+ 2^m D_f ((2/A')^m s)^h\longrightarrow0.
+\]
+Summing the corresponding geometric series gives an upper bound $2C_{A'}s^{\frac{\varepsilon}{p}}M^{\frac{1}{p}}$ for the difference across that pair. Summing over all pairs at generation $n$ now gives at most
+\[
+ 2C_{A'} q_A^n r^{\varepsilon/p}M_0^{1/p}.
+\]
+This tends to zero for each fixed $f$ and $B$. Letting $n\to\infty$ in \eqref{eq:sum} proves \eqref{eq:point} with $C=2C_A$, independent of $h,D_f,A'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $f$ be in the dense class in \eqref{eq:core}. Use the radius and measure of Proposition~\ref{prop:pair}. Put $t_j=2^{-j}S$. By \eqref{eq:vd} and $\varepsilon<\beta$,
+\[
+ P(x)\le C\sum_{j\ge0}t_j^{\beta-\varepsilon}
+           \frac{\nu(B(x,t_j))}{\mu(B(x,t_j))}.
+\]
+Tonelli's theorem gives, for every $t>0$,
+\[
+ \int_B\frac{\nu(B(x,t))}{\mu(B(x,t))}\,d\mu(x)
+ =\int_X\int_{B\cap B(z,t)}
+       \frac{d\mu(x)}{\mu(B(x,t))}\,d\nu(z)
+ \le C_V2^\alpha\nu(X).
+\]
+Indeed, $B(z,t)\subset B(x,2t)$ in the inner integral. Thus $\int_B P\,d\mu\le C S^{\beta-\varepsilon}\nu(X)$. Jensen's inequality and \eqref{eq:point} yield
+\[
+ \begin{aligned}
+ \int_B |f-f_B|^p\,d\mu
+ &\le \frac1{\mu(B)}\int_B\!\int_B |f(x)-f(y)|^p\,d\mu(y)d\mu(x)\\
+ &\le C R^\varepsilon\int_B P\,d\mu
+ \le C R^\beta\energy f(B(o,S/2)).
+ \end{aligned}
+\]
+For $f_j\to f$ in $\F$, the left side converges by $L^p$ convergence, while for every Borel $U$,
+\[
+ \big|\energy{f_j}(U)^{1/p}-\energy f(U)^{1/p}\big|
+ \le \cE(f_j-f)^{1/p}\to0.
+\]
+This proves \eqref{eq:pi}. For the reverse implication let $u$ satisfy the two prescribed values in \eqref{eq:local}. Both small balls are in $B(x,2r)$ and each has mass at least $c(A)\mu(B(x,r))$ by \eqref{eq:vd}. On one of them $|u-u_{B(x,2r)}|\ge\frac{1}{2}$ almost everywhere. Apply \eqref{eq:pi} on $B(x,2r)$ to obtain \eqref{eq:local} with $L_A=2\Lambda$.
+\end{proof}
+

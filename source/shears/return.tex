@@ -1,0 +1,41 @@
+\section{Counting endpoints under confinement}\label{sec:return}
+
+\begin{lemma}\label{lem:box}
+For $h\ge i_0$ the number of group elements representable by a word whose cursor stays in $[-\frac{r_h}{4},\frac{r_h}{4}]$ is at most $\exp(Cr_h d_h)$. The bound is independent of the length of the word.
+\end{lemma}
+\begin{proof}
+First specify the final cursor. On the cycles with $s<h$ we can afford to specify every affine map separately. A map in dimension two over $F_d$ is determined by six entries, each requiring $d$ bits. By~\eqref{eq:volume}, \eqref{eq:sum} and~\eqref{eq:d}, the number of bits used is at most
+\[
+            C\sum_{s<h\ \mathrm{selected}} r_s D_s^{(s)}
+                  \lesssim E_h\lesssim r_h d_h.
+\]
+
+Now take $s\ge h$. A translation or an update at level $i\le h$ can act only in the integer interval
+\[
+                     [-3r_h/2,r_h/4]
+\]
+viewed inside $C_s$. For a fixed value $D_h^{(s)}=d$ every cycle in this class has exactly the same maps there by~\eqref{eq:prefix}, since we use the same parameters for every pair $(i,D_i^{(s)})$. There is no reduction identifying different sites of the interval. The maps there are defined over $F_d$. Summing the cost over possible values of $d$ gives at most
+\[
+                 C r_h\sum_{\substack{d\le d_h\\d\text{ a power of two}}}d
+                           \le 2 C r_h d_h .
+\]
+
+For $h<i\le s$ the sites affected at level $i$ belong to
+\[
+             [-r_i-i^4-r_h/4,-r_i+r_h/4].
+\]
+These intervals are disjoint from one another and from the preceding interval, including after reduction modulo $32r_s$. At each of their sites only shears of one direction act. All the maps there, throughout the infinitely many cycles, are therefore determined by just the parity of the number of linear switches made at each possible cursor position. This costs $O(r_h)$ bits. Combining the counts proves the lemma.
+\end{proof}
+
+In particular the kernel of the cursor homomorphism $G\to\Z$ is locally finite. Words representing a finite set of elements in the kernel and their inverses are confined to a common finite interval. Since each returns the cursor to zero, all their products are confined to the same interval. Lemma~\ref{lem:box} makes the generated subgroup finite.
+
+\begin{proposition}\label{prop:return}
+For simple random walk on $G$, $R(n)\lesssim u(n)$.
+\end{proposition}
+\begin{proof}
+The cursor is a half-lazy simple walk on the line. It stays in $[-\frac{r_h}{4},\frac{r_h}{4}]$ through time $n$ with probability at least $\exp(-\frac{Cn}{4^h})$. Indeed, for $m=\frac{r_h}{4}$ the function $\cos(\frac{\pi x}{2m+2})$ on $[-m,m]$ is positive, at most one and equal to one at zero. It is an eigenfunction for the killed walk with eigenvalue $\frac{1+\cos(\frac{\pi}{2m+2})}{2}$. By symmetry the probability of return at $2n$ is the sum of the squares of the masses at time $n$. Cauchy--Schwarz on the confined endpoints gives
+\begin{equation}\label{eq:box}
+                     R(n)\lesssim r_h d_h+n/4^h .
+\end{equation}
+For dyadic $n$ with $t_n\ge4^{i_0}$ take $h=j_n$ and apply~\eqref{eq:d}. If $t_n<4^{i_0}$ use $R(n)\lesssim n$ by following one prescribed return. For the intermediate times use monotonicity and $R(2n)\le2R(n)$.
+\end{proof}

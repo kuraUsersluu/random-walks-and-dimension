@@ -1,0 +1,45 @@
+\section{Recurrence at and away from dimension two}\label{sec:tests}
+
+The role of dimension two comes from summability. This requires only the restart property used in~\eqref{eq:green}.
+
+\begin{proposition}\label{prop:criterion}
+If $p_{2n}>0$ eventually and $d_s$ exists, then $d_s<2$ implies $q=1$ and $d_s>2$ implies $0<q<1$. If $d_s=2$, put $L(n)=n p_{2n}$. Then
+\[
+               q=1\quad\Longleftrightarrow\quad
+                    \sum_{n\ge1}\frac{L(n)}{n}=\infty .
+\]
+For reversible Markov chains the last test is equivalent to
+$\sum_{j\ge0}L(2^j)=\infty$.
+\end{proposition}
+\begin{proof}
+A visit at time $i$ followed by another $k$ steps later has probability $p_i p_k$. Thus $p_{i+k}\ge p_i p_k$. If some odd $k$ has $p_k>0$, summability of the even terms implies summability of the odd ones by summing $p_i\le \frac{p_{i+k}}{p_k}$ over odd $i$. Otherwise all odd terms vanish.
+
+For $d_s<2$, choose $a$ strictly between $\frac{d_s}{2}$ and one. Eventually $p_{2n}\ge n^{-a}$, giving divergence. For $d_s>2$, choose $1<a<\frac{d_s}{2}$ and use $p_{2n}\le n^{-a}$ for large $n$. Equation~\eqref{eq:green} gives the results, including the test at equality. For a chain reversible with respect to $m$ with $0<m(o)<\infty$, we have
+\[
+               p_{2n}=\frac{\|P^n\one_{\{o\}}\|_{\ell^2(m)}^2}{m(o)} .
+\]
+The operator is a contraction by Jensen's inequality and invariance of $m$. Hence $p_{2n}$ decreases, and comparison on each interval $2^j\le n<2^{j+1}$ proves the last assertion.
+\end{proof}
+
+\subsection{A condition that includes equality}
+
+If $p_{2n}\asymp n^{-\frac{d}{2}}$ for some real $d$, the comparison with the sum of $n^{-\frac{d}{2}}$ gives precisely
+\[
+                         q=1\quad\Longleftrightarrow\quad d\le2 .
+\]
+One can weaken this estimate away from two by Proposition~\ref{prop:criterion}. At two,~\eqref{eq:ds} only gives $\log L(n)=o(\log n)$.
+
+For example, for every $a>0$ a symmetric walk of full support on $\Z$ realizes
+\begin{equation}\label{eq:log}
+           p_n=\frac1{(1+n)(1+\log(1+n))^a}
+\end{equation}
+by \paperref{powers}{prop:critical}. The integral test gives $q=1$ exactly for $a\le1$. To obtain this extra factor, draw a gamma variable $A$ of shape $a$ and rate one, then draw a gamma variable of shape $A$ and rate one conditionally on $A$. The exponential of its negative has $n$th moment $\EE(1+n)^{-A}=(1+\log(1+n))^{-a}$. The moment construction in \paperref{powers}{thm:moments} divides this moment by $1+n$ and produces a fixed step distribution. The auxiliary variables specify that distribution once. The steps remain independent. The two changes in Section~\ref{sec:values} applied to~\eqref{eq:log} with $a>1$ now give every transient $q$ in $(0,1)$ also at $d_s=2$.
+
+\subsection{The lattice case}
+
+For simple nearest-neighbour walk on $\Z^k$ the multiplier is $\phi(t)=k^{-1}\sum_{j=1}^k\cos t_j$ on the torus $[-\pi,\pi]^k$. It has $|\phi|=1$ precisely at zero and the point with all coordinates $\pi$, modulo $2\pi$. Near either point $1-|\phi|$ is comparable to the squared distance to that point, by Taylor's formula. Away from both it has a positive minimum. Thus
+\[
+         p_{2n}=(2\pi)^{-k}\int_{[-\pi,\pi]^k}\phi(t)^{2n}\dd t
+                    \asymp n^{-k/2}.
+\]
+For the upper bound integrate $e^{-cn|t|^2}$ in local coordinates at each point. For the lower bound restrict to $|t|\le \frac{c}{\sqrt n}$ about zero, where the integrand is bounded below by a positive constant. This gives the classical lattice threshold. Here the number of coordinates equals the spectral dimension. Changing the allowed steps on $\Z$ already separates the two quantities.

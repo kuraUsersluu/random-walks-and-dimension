@@ -1,0 +1,101 @@
+\section{From a measure to one half-line}\label{sec:rays}
+
+The next construction is at $\rho=1$. We will change the spectral radius after constructing the chain. On a half-line label the vertices $1,2,\ldots$ in order of increasing distance from the root $0$. The transition at the root will be chosen separately for the two half-lines.
+
+Use either $J=[-1,1]$ or $J=[0,1]$, and write
+\[
+            J=[m-2b,m+2b],\qquad m+2b=1 .
+\]
+Let $\omega_J$ be the probability measure obtained by mapping uniform measure on $[0,2\pi]$ by $\theta\mapsto m+2b\cos\theta$.
+
+\begin{lemma}\label{lem:ray}
+Suppose $\nu$ is a finite positive measure on $J$ with positive density $w$ relative to $\omega_J$, and
+\begin{equation}\label{eq:rayass}
+           \int_J|\log w|\dd\omega_J<\infty,\qquad
+           \int_J\frac{\dd\nu(t)}{1-t}<\infty .
+\end{equation}
+For $J=[-1,1]$ assume symmetry about zero. Given $e\ge0$ put
+\[
+                  W=\int_J\frac{\dd\nu(t)}{1-t}+e .
+\]
+If $W\le1$, assign probability $W$ to the step from the root to vertex one. There are nearest-neighbor transitions with holding on this half-line, reversible with root mass one, such that the contribution to $f_n$ of paths starting with that step equals
+\begin{equation}\label{eq:ray}
+                       \int_J t^{n-2}\dd\nu(t)\qquad(n\ge2).
+\end{equation}
+The probability of starting with this step and never returning is $e$. Both adjacent transition probabilities are bounded below by a positive constant, and
+\begin{equation}\label{eq:raylimit}
+       \sum_{i\ge1}\big((P(i,i-1)-b)^2+(P(i,i)-m)^2
+                              +(P(i,i+1)-b)^2\big)<\infty .
+\end{equation}
+For $J=[-1,1]$ all the holding probabilities on the half-line vanish.
+\end{lemma}
+
+\begin{proof}
+\emph{The killed matrix.}
+Normalize $\nu$ to a probability $\mu=\frac{\nu}{\nu(J)}$. Orthonormalize $1,t,t^2,\ldots$ in $L^2(\mu)$, calling the resulting polynomials $q_1=1,q_2,\ldots$ with positive leading coefficients. They form an orthonormal basis by polynomial approximation. Multiplication by $t$ in this basis has a symmetric tridiagonal matrix $K$, since $tq_i$ has degree $i$. Its adjacent entries are positive by comparing leading coefficients. Its diagonal entries are nonnegative for $J=[0,1]$, and zero for $J=[-1,1]$ by symmetry and the parity of each $q_i$. Thus $K$ is entrywise nonnegative.
+
+For $i\ge1$ set
+\[
+                  v_i=\int_J\frac{q_i(t)}{1-t}\dd\mu(t)
+                            +\frac{e}{\nu(J)}q_i(1).
+\]
+The first term is strictly positive. Indeed replace $t$ in the denominator by $rt$, $0<r<1$, to obtain $\sum_{k\ge0}r^k K^k(i,1)$. At least one term is positive. For the limit $r\uparrow1$, dominated convergence applies by \eqref{eq:rayass} and boundedness of $q_i$ on $J$. Also $q_i(1)>0$. For $i>1$, the three-term recurrence gives
+\[
+       q_i(1)=\frac{\det(I-K_{[1,i-1]})}
+                          {\prod_{j=1}^{i-1}K(j,j+1)} .
+\]
+Here the leading compression has all eigenvalues strictly below one, since $\int(1-t)|q(t)|^2\dd\mu(t)>0$ for every nonzero polynomial $q$. By the same recurrence and orthogonality to $q_1$,
+\[
+                     (I-K)v=\one_{\{1\}},\qquad
+                     v_1=W/\nu(J).
+\]
+The equation is pointwise and uses only finitely many terms in each row.
+
+Set $P(i,j)=\frac{K(i,j)v_j}{v_i}$ for $i,j\ge1$ and $P(1,0)=\frac{1}{v_1}$. The preceding equation gives row sum one at every $i\ge1$. Assign mass $\frac{Wv_i^2}{v_1}$ to vertex $i$. On the half-line detailed balance follows from the symmetry of $K$. At vertex one the mass is $Wv_1$, so the flux to the root equals $W$, as required. The contribution to $f_n$ is
+\[
+           \frac W{v_1}K^{n-2}(1,1)
+                   =\nu(J)\int_J t^{n-2}\dd\mu(t).
+\]
+This proves \eqref{eq:ray}. Summing with a factor $r^{n-2}$ and letting $r\uparrow1$ gives total return mass $\int (1-t)^{-1}\dd\nu(t)$ on this branch. Hence the specified escape probability is $e$.
+
+\smallskip\noindent\emph{Bounds on the recurrence coefficients.}
+Let $H_n$ be the smallest $L^2(\mu)$ norm of a monic polynomial of degree $n$. It equals the reciprocal of the leading coefficient of $q_{n+1}$. We first show that
+\begin{equation}\label{eq:monic}
+                         c b^n\le H_n\le 2b^n .
+\end{equation}
+For $n\ge1$, the monic polynomial with value $2 b^n\cos(n\theta)$ at $m+2b\cos\theta$ gives the upper bound by the cosine recurrence. For any monic polynomial $q$ of degree $n$, the polynomial
+\[
+             b^{-n}z^n q\big(m+b(z+z^{-1})\big)
+\]
+has constant term one. The mean of its log absolute value on the unit circle is nonnegative. Indeed factor it into terms $1-a z$. For $|a|<1$ the circle mean of $\log|1-a z|$ is zero by the power series. For $|a|>1$ factoring out $-az$ gives mean $\log|a|$. At $|a|=1$ take radial limits by dominated convergence, using $|1-ra z|^2=(1-r)^2+r|1-az|^2$ for $|z|=1$ and integrability of the logarithm at a simple zero. Hence $\int_J \log |q|\dd\omega_J\ge n\log b$. Apply the concavity of the logarithm to $\frac{|q|^2 w}{\nu(J)}$ under $\omega_J$. Condition \eqref{eq:rayass} gives the lower bound in \eqref{eq:monic}.
+
+Put $D=\frac{K-mI}{b}$, with $D(i,i+1)=\alpha_i$ and $D(i,i)=\beta_i$. Its spectrum lies in $[-2,2]$. From $K(i,i+1)=\frac{H_i}{H_{i-1}}$ and \eqref{eq:monic} we have
+\[
+                     \sum_{i=1}^{N-1}\log\alpha_i\ge-C .
+\]
+Test $2I-D$ on the indicator $u$ of $[1,N]$ and $2I+D$ on the alternating vector $\widetilde u_i=(-1)^iu_i$. The two nonnegative forms add to
+\[
+          4N-4\sum_{i=1}^{N-1}\alpha_i .
+\]
+Therefore $\sum_{i<N}\alpha_i\le N$, while $\log x\le x-1$ gives $\sum_{i<N}\alpha_i\ge N-1-C$. Both forms are bounded uniformly in $N$, and
+\[
+         \sum_{i<N}(\alpha_i-1-\log\alpha_i)\le 1+C.
+\]
+As $0<\alpha_i\le2$, this proves $\sum_i(\alpha_i-1)^2<\infty$. Also
+\[
+     \sum_{i=2}^{N-1}(2-\alpha_{i-1}-\alpha_i-\beta_i)^2
+         \le\|(2I-D)u\|_2^2
+         \le4\langle u,(2I-D)u\rangle\le C'.
+\]
+Thus $\sum_i\beta_i^2<\infty$.
+
+\smallskip\noindent\emph{Transition probabilities.}
+The product $P(i,i+1)P(i+1,i)$ is $K(i,i+1)^2$. It is uniformly positive since $\alpha_i>0$ and $\alpha_i\to1$. Each of the two factors is therefore bounded below, and the two directions of the root edge are positive as well. By the row sums,
+\begin{align*}
+ &\sum_{i=1}^{N-1}
+    \big(\sqrt{P(i,i+1)}-\sqrt{P(i+1,i)}\big)^2\\
+ &\qquad=\langle u,(I-K)u\rangle-P(1,0)-P(N,N+1)
+       \le b\langle u,(2I-D)u\rangle .
+\end{align*}
+This is bounded independently of $N$. Thus the differences of the two probabilities are square summable. Their geometric mean $b\alpha_i$ lies between them and differs from $b$ by a square summable sequence. Since $P(i,i)=m+b\beta_i$, this proves \eqref{eq:raylimit}.
+\end{proof}

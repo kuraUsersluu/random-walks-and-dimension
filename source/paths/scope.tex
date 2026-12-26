@@ -1,0 +1,21 @@
+\section{The length of the bridge and the symmetry of the graph}\label{sec:scope}
+
+\subsection{The extremal path depends on the length}
+Theorem~\ref{thm:walk} fixes the bridge length before choosing the path. Even at distance three the path maximizing the opposite-end probability changes with the length.
+
+Up to multiplication by a positive scalar, every reflection symmetric tridiagonal matrix of Theorem~\ref{thm:path} at $r=3$ has adjacent entries $1,a,1$ with $a>0$. At time three its first row has nonzero entries $1+a^2$ and $a$ in columns one and three. Thus for a six-step bridge the probability of the opposite end at time three equals
+\[
+ \frac{a^2}{(1+a^2)^2+a^2}=\frac1{1+(a+a^{-1})^2}\le\frac15,
+\]
+with equality precisely at $a=1$. For length eight, put $u=a^2$. The two nonzero entries at time four are $1+u$ and $a(2+u)$, so at time three the bridge probability becomes
+\[
+ \frac{u(2+u)}{(1+u)^2+u(2+u)^2}.
+\]
+Its derivative at $u=1$ is $-\frac{5}{169}$. Hence no single reflection symmetric path realizes the two separate maxima.
+
+\subsection{The diagonal information}
+The path has equal diagonal moments at its two ends. A reversible transitive walk has them equal at every vertex. This additional restriction already matters in the preceding example. For simple random walk on vertex-transitive simple graphs of degree at least two, the largest probability at $r=k=l=3$ is $\frac{12}{61}$, attained on the cube, by \paperref{pointwise}{thm:three}. The other graphs give at most $3^{-\frac{3}{2}}<\frac{12}{61}$, and the four-cycle has diameter two. On the optimizing path with entries $1,1,1$ the second moment at either interior vertex is twice that at an endpoint. Passing to the reversible Markov kernel divides these moments by the same factor, so the discrepancy persists.
+
+For $k=l$, $\frac{r}{\sqrt k}\to\infty$ and $\frac{r}{k}\to0$, Corollary~\ref{cor:rate} gives the optimal exponential coefficient $\frac{\pi}{2}$ in units of $\frac{r^2}{n}$ for reversible chains with equal diagonal returns at the designated pair. An improvement for reversible transitive walks must therefore exploit additional restrictions. Ordinary positivity of the transition probabilities on the edges and equality of all the diagonal moments at that pair are already available on the extremal paths.
+
+The factor in \eqref{eq:walk} is relevant when the two endpoints have different return probabilities. For $r\ge2$ on $0,\ldots,r$ let the interior probability of moving right be $1-\epsilon$ and let the endpoints move inward. The bridge of length $2r$ from zero is at $r$ at time $r$ with probability tending to one as $\epsilon\downarrow0$ for fixed $r$. Its straight out-and-back path has probability $(1-\epsilon)^{r-1}\epsilon^{r-1}$, whereas every other closed path of that length uses $r$ left steps from the interior. For $r=3$ the optimal reflection symmetric path gives just $\frac{1}{5}$. This proves the need for the diagonal factor.

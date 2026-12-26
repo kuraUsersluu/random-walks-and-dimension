@@ -1,0 +1,67 @@
+\section{Two nearby successful times}\label{sec:pairs}
+
+To control overlaps, one needs a strict cost for repeated visits to two distinct sites. Let
+\[
+         G(x,y)=\sum_{j\ge0}A^j(x,y),\qquad g=G(x,x)=1/\ell .
+\]
+These entries are finite. For example, Cauchy--Schwarz between the two halves of a path bounds the entry at time $j$ by the geometric mean of $u_{2\lfloor \frac{j}{2}\rfloor}$ and $u_{2\lceil \frac{j}{2}\rceil}$. The weights in this section apply to both choices of $A$.
+
+\begin{lemma}\label{lem:two}
+For $x\ne y$, let $Q$ be the two by two matrix of total weights for the first positive visit to $\{x,y\}$, starting at either of these sites. Then
+\[
+             Q=\begin{pmatrix}a&b\\ b&a\end{pmatrix},
+      \qquad a+b\le\theta<\sqrt q
+\]
+with $\theta$ independent of the pair.
+\end{lemma}
+\begin{proof}
+With $h=\frac{G(x,y)}{g}$, renewal on the two sites gives
+\[
+      (I-Q)g\begin{pmatrix}1&h\\h&1\end{pmatrix}=I .
+\]
+The inverse has positive diagonal since $Q(x,x)\le q<1$. Thus $0\le h<1$, and
+\[
+         a=1-\frac{\ell}{1-h^2},\qquad a+b=1-\frac{\ell}{1+h}.
+\]
+At each site there are at least two distinct neighbors other than the site itself, by irreducibility, transitivity and infinitude. Choose two such neighbors at $o$ and transport them to $x$. At least one, say $z$, differs from $y$, so $a\ge A(x,z)^2\ge c>0$ uniformly. Hence $h$ is bounded strictly below $\sqrt q$. The formula for $a+b$ gives the claim since $1-\frac{\ell}{1+\sqrt q}=\sqrt q$.
+\end{proof}
+
+For an interval of $B$ steps containing a path event, its restricted matrix has entry $(x,y)$ equal to the total $A$-weight of the paths from $x$ to $y$ satisfying that event. Inequalities between such matrices below are entrywise. This order is preserved when multiplying on either side by a nonnegative matrix.
+
+\begin{lemma}\label{lem:near}
+Take $j<k\le j+2S$ and an interval of $B$ steps containing both windows. The matrix restricted to $D_j\cap D_k$ is bounded above by
+\begin{equation}\label{eq:near}
+           \sum_{0\le i\le\min(3S,B)} c_i A^{B-i},
+ \qquad c_i\ge0,\qquad \sum_i c_i\le C(1+S+r)^C\theta^{2r}.
+\end{equation}
+Here we may increase $\theta$ in Lemma~\ref{lem:two} to ensure $q\le\theta<\sqrt q$. In period two the shifts $i$ may all be taken even.
+\end{lemma}
+\begin{proof}
+Both events require $r$ visits to their respective sites in $[j-S,k]$, an interval of at most $3S$ steps. If the sites agree, the required visits are disjoint by the absence of returns just after $j$. In all cases the interval therefore contains either $2r$ visits to one site, or $2r$ successive visits to a pair of distinct sites with both sites occurring. For the latter alternative take the first $2r$ visits to the pair in the interval. If these are all at the same site, use the former alternative.
+
+Sum over the first and last times of the selected $2r$ visits, at a cost of at most $(3S+1)^2$ choices. Write $l$ for their time difference. In the single-site case the weight between those times is at most $q^{2r-1}I$ by successive first returns to that site. Deleting these $l$ steps gives the desired term.
+
+In the two-site case denote the first site by $x$ and the other by $y$. Among the $d=2r-1$ transitions between successive visits, suppose $c\ge1$ change sites. There are $\binom d c$ patterns. A transition to the same site has weight at most $a$ summed over all durations, and one changing sites has weight at most $b$, with $a,b$ as in Lemma~\ref{lem:two}. We keep one or two changes of site separate to sum over the unknown $y$.
+
+If $c$ is odd the last site is $y$. Keep the first change and bound it by the unrestricted transition of its duration. The weight from $x$ to $y$ in $l$ steps for this pattern is at most
+\[
+  \left(\sup_{a+b\le\theta,\ a,b\ge0}a^{d-c}b^{c-1}\right)
+                       \sum_{s=1}^l A^s(x,y).
+\]
+This is a matrix bound for all endpoints. Inserting it between the unrestricted outer segments gives terms $A^{B-l+s}$. In period two a positive contribution requires $l-s$ even, since the other changes of site occur in pairs and every return to the same site takes an even number of steps.
+
+If $c$ is even the last site is $x$. Keep the first two changes, one in each direction. The same estimate has scalar factor $\sup a^{d-c}b^{c-2}$ over the same triangle, and the remaining sum over the second site is bounded by
+\[
+   \sum_y\sum_{s,t=1}^l A^s(x,y)A^t(y,x)
+        =\sum_{s,t=1}^l u_{s+t}\le l^2 .
+\]
+We have bounded a diagonal matrix by a scalar multiple of $I$ and can delete all $l$ steps. The duration $l$ is even in period two.
+
+Finally for $e=1$ or $2$ kept changes, $e\le c$, we have
+\[
+       \binom d c a^{d-c} b^{c-e}
+             \le d^e\binom{d-e}{c-e}a^{d-c} b^{c-e}
+             \le d^e\theta^{d-e}.
+\]
+This bound holds before taking the supremum, so summing over $c$ and the possible times proves \eqref{eq:near}.
+\end{proof}

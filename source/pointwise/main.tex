@@ -1,0 +1,34 @@
+\input{../common.tex}
+\title[Gaussian bounds for a random walk bridge]{A sharp Gaussian bound for the point probabilities of a random walk bridge}
+\subjclass[2020]{Primary 60J10. Secondary 05C81, 47B15}
+\keywords{Random walk bridge, Carne--Varopoulos bound, Chebyshev polynomials, spectral measures}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+For simple random walk on a vertex-transitive graph of degree at least two, conditioned to return to its starting point after an even number $n$ of steps, the probability of occupying any specified vertex at distance $r$ at an intermediate time is at most $2^{-\frac{r^2}{n}}$. The exponent is optimal, with equality at positive distance precisely for the opposite vertex of the four-cycle at the midpoint of a four-step bridge. On infinite graphs the optimal bound improves to $3^{-\frac{r^2}{n}}$. Its only finite exceptions are the four-cycle and the cube. On every fixed graph it holds at all sufficiently large admissible lengths. We prove a more precise bound in terms of the two time intervals and the tail probabilities of a walk on the line. The proof rescales the Chebyshev expansion at a quantile of a spectral measure. It also gives estimates on sets for reversible chains.
+\end{abstract}
+\maketitle
+\input{statement}
+\input{moments}
+\input{tails}
+\input{proof}
+\input{strip}
+\input{three}
+\input{odd}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{BIK}
+I.~Benjamini, R.~Izkovsky and H.~Kesten,
+\href{https://doi.org/10.1214/EJP.v12-408}{\emph{On the range of the simple random walk bridge on groups}},
+Electron.\ J.\ Probab.\ \textbf{12} (2007), 591--612.
+Open Problem~4, p.~8 of \href{https://arxiv.org/abs/math/0605050v1}{arXiv:math/0605050v1}.
+\bibitem{DS}
+P.~Diaconis and L.~Saloff-Coste,
+\emph{Convolution powers of complex functions on $\Z$},
+\href{https://arxiv.org/abs/1205.6490v1}{arXiv:1205.6490v1} (2012), Section~4.
+\bibitem{LP}
+R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks},
+\href{https://rdlyons.pages.iu.edu/prbtree/book.pdf}{corrected edition of 19 August 2026}, pp.~432--434.
+\companionrefs
+\end{thebibliography}
+\end{document}

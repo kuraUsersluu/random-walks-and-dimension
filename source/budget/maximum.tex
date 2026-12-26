@@ -1,0 +1,70 @@
+\section{A maximal estimate from a single atom}\label{sec:maximum}
+
+Use left translations $T_x v(g)=v(x^{-1}g)$ on counting $\ell^2$ and put $P=\sum_s\mu(s)T_s$. We have $p_j=P^j\one_{\{e\}}$.
+
+\begin{lemma}\label{lem:moment}
+Under the assumptions of Theorem~\ref{thm:entropy} take any fixed $p>1$ for finite support, the indicated $p$ under~\eqref{eq:moment}, or $1<p<\frac{1}{\beta}-1$ under~\eqref{eq:growth}. There is a constant $c_0\in(0,1)$ such that for each dyadic $n$ there is a dyadic integer $m$ with
+\[
+  c_0\max(1,t_n)\le m\le\max(1,t_n),\qquad
+  \EE\big[(-\log p_m(X_m))^p\big]\lesssim u(n)^p .
+\]
+\end{lemma}
+\begin{proof}
+Under~\eqref{eq:growth} this follows by rounding $\max(1,t_n)$ down to a power of two in Corollary~\ref{cor:growth}. We now treat the other two hypotheses.
+
+Write $u=u(n)$ during this proof and take $A\ge1$ with $a_n\le A u$. If $t_n$ is bounded by a fixed constant depending only on $A$, we can use $m=1$ and decrease $c_0$ accordingly. Otherwise take $m$ the largest dyadic integer at most $\frac{c n}{u}$ for a sufficiently small fixed $c>0$ depending on $A$.
+
+\subsection*{An interval of small loss}
+Since $\|p_n\|_2^2\ge e^{-2Au}$ and the squared norms decrease, there is an integer $l$ with $0\le l\le n-m$ such that
+\[
+          \|p_{l+m}\|_2^2\ge(1-\epsilon)\|p_l\|_2^2,
+                          \qquad \epsilon=1/256 .
+\]
+Indeed the sum of the logarithmic losses over $\lfloor \frac{n}{m}\rfloor$ disjoint intervals of length $m$ is at most $2Au$, so the least loss is at most $4Ac$.
+
+Put $v_i=\frac{p_{l+i}}{\|p_l\|_2}$ for $0\le i\le m$. Then $Pv_i=v_{i+1}$, $\|v_i\|_2^2\in[1-\epsilon,1]$ and $\|v_i\|_1\le e^{Au}$. Along a fresh walk the vectors
+\[
+                        T_{X_i}v_{m-i},\qquad 0\le i\le m,
+\]
+form a martingale starting at $v_m$. The expected squared norm of its displacement at time $m$ is $1-\|v_m\|_2^2\le\epsilon$. The probability that the norm of the displacement ever exceeds $\frac{1}{2}$ is at most $4\epsilon$ by stopping the squared displacement submartingale at the first crossing.
+
+Define finite sets
+\[
+      F_i=\{g:\langle T_g v_{m-i},v_m\rangle\ge1/4\}.
+\]
+Their sizes are at most $4e^{2Au}$ since the nonnegative inner products sum over $g$ to $\|v_{m-i}\|_1\|v_m\|_1$. A displacement at most $\frac{1}{2}$ puts $X_i$ in $F_i$, by expanding the squared distance. Thus with probability at least $1-4\epsilon$ we have $X_i\in F_i$ simultaneously through time $m$.
+
+\subsection*{Encoding the exit times}
+Unless the endpoint support has uniformly bounded size, we first check that $\log(m+1)\lesssim u$. Under~\eqref{eq:moment} this follows from the power bound. For finite support $S$, write $S^h$ for all products of exactly $h$ letters. If their cardinalities are bounded, the lemma follows directly for every $m$ since
+\[
+     \PP(-\log p_m(X_m)>v)\le |S^m|e^{-v}.
+\]
+Otherwise $|S^h|\ge h+1$ for every $h$. In fact the sizes are nondecreasing, and equality at two successive times would give $S^{h+1}=S^h s$ for any fixed $s\in S$, hence $S^{h+j}=S^h s^j$ for all $j\ge1$ by left multiplication.
+
+For a word of length $d$ we will use
+\[
+     \sum_{i<m}\sum_{s\in S}\mu(s)\|T_s v_i-v_{i+1}\|_2^2
+              =\|v_0\|_2^2-\|v_m\|_2^2\le\epsilon .
+\]
+Take $d=\lfloor c'\sqrt m\rfloor$ with $c'>0$ small depending on $\min_{s\in S}\mu(s)$, treating bounded $m$ separately. Some interval $i=r,\ldots,r+d-1$ has sum at most $\frac{2d\epsilon}{m}$. Applying the successive translations from a word, starting with its last letter, and using Cauchy--Schwarz gives
+\[
+       \max_{g\in S^d}\|T_g v_r-v_{r+d}\|_2^2
+                \le\frac{2d^2\epsilon}{m\min_{s\in S}\mu(s)}\le1/4 .
+\]
+The same inner product bound as for $F_i$ gives $d+1\le4e^{2Au}$, proving the logarithmic bound.
+
+\subsection*{Restarting after each exit}
+Follow the walk for $m$ steps. End a segment at the first time its product, taken from its own starting point, lies outside $F_i$ at elapsed time $i$. Start a new segment then, until time $m$, keeping the final segment even if there is no exit. By independence after each restart, the probability of reaching segment $q$ is at most $(4\epsilon)^{q-1}$.
+
+In each reached segment record its length, whether it exits, the product just before the exit or at the end if it does not exit, and the exit increment in case of exit. These data determine $X_m$. As reference probabilities for the records take the uniform choice of length in $\{1,\ldots,m\}$ and of the exit flag, the uniform choice in the corresponding $F_i$, and $\mu$ for an exit increment. Here $i$ is the length minus one on exit and the length otherwise. Stop the record when its lengths reach $m$, discarding invalid records. This gives total reference mass at most one. Let $J$ be the negative logarithm of the reference mass of the actual record. Each reached segment contributes at most
+\[
+                   C u+\max_{1\le i\le m}(-\log\mu(\xi'_i)),
+\]
+where the $\xi'_i$ are the fresh increments after the start of that segment, continuing beyond the prescribed time if necessary. Conditionally on reaching the segment this bound has $L^p$ norm $O(u)$. For finite support the maximum is bounded. Under~\eqref{eq:moment} its $p$-th moment is at most $m\EE[(-\log\mu(\xi_1))^p]\lesssim u^p$, since $m\le \frac{n}{u}$ and $n\lesssim u^{p+1}$. Consequently
+\[
+                  \|J\|_{L^p}\lesssim u\sum_{q\ge1}(4\epsilon)^{(q-1)/p}
+                           \lesssim u .
+\]
+
+Finally $\PP(-\log p_m(X_m)>J+v)\le e^{-v}$ for $v\ge0$. For each record in this event its true probability is at most the probability of the endpoint it specifies, hence at most $e^{-v}$ times its reference mass. Summing proves the tail bound and gives the asserted moment.
+\end{proof}

@@ -1,0 +1,88 @@
+\section{The return interval}\label{sec:results}
+
+Transience is invariant under quasi-isometries of graphs of bounded degree. Within a transient class the probability of ever returning to the root can take a whole interval of values. We determine the interval after prescribing the degree and an induced ball at the root, and then realize compact subintervals with exact agreement of the sizes of all balls.
+
+We use connected, simple graphs with the shortest path metric and unit edge lengths. The ambient graphs are infinite and have bounded degree. A ball is closed, and its size is its number of vertices. Write
+\[
+ q(G,o)=\PP_o\{X_n=o\text{ for some }n\ge1\}
+\]
+for simple random walk on $G$. Fix an integer $D\ge3$ and put $a=D-1$. The prescribed ball $B$ is a finite connected simple rooted graph with root $o$, all vertices within distance $r_0$ of $o$, degree at most $D$, and degree exactly $D$ at distances $<r_0$. We assume that
+\[
+ b_v=D-\deg_B v,\qquad s=\sum_{v\in B}b_v>0 .
+\]
+These are exactly the compatibility conditions for an induced closed ball of integer radius $r_0\ge0$ in an infinite $D$-regular graph.
+
+Attach $b_v$ edges at $v$, each leading to its own infinite rooted $a$-ary tree. Denote the result by $B^\infty$ and put $q_*=q(B^\infty,o)$. This quantity can be computed in the finite graph $B$. Join each $v$ to a common ground by an extra conductance $\frac{b_v(a-1)}{a}$, omitting zero entries. If $R_*$ is the resistance from $o$ to ground, then
+\begin{equation}\label{eq:qm}
+ q_*=1-\frac1{D R_*}.
+\end{equation}
+Indeed, each branch, including its first edge, has resistance
+$t_*=\sum_{j\ge0}a^{-j}=\frac{a}{a-1}$ by equal splitting. Section~\ref{sec:flows} gives the resistance identity at infinity.
+
+A map $F$ between graphs is a quasi-isometry with constants $L,C$ if
+\[
+ L^{-1}d(x,y)-C\le d(Fx,Fy)\le Ld(x,y)+C
+\]
+and every target vertex is within $C$ of the image. For rooted graphs require also that the root image be within $C$ of the target root. A quasi-isometry class is called transient or recurrent according to simple random walk on one representative. Section~\ref{sec:flows} recalls a direct proof of invariance.
+
+\begin{theorem}\label{thm:classification}
+Let $(X,x_0)$ be a rooted graph as above. Among $D$-regular graphs quasi-isometric to $X$ whose induced root ball of radius $r_0$ is $B$, the exact set of values of $q(G,o)$ is
+\[
+ \begin{cases}
+ \{1\},&X\text{ recurrent},\\
+ [q_*,1),& X\text{ quasi-isometric to }B^\infty,\\
+ (q_*,1),& X\text{ transient and not quasi-isometric to }B^\infty .
+ \end{cases}
+\]
+Equality at $q_*$ forces a rooted isomorphism to $B^\infty$ respecting $B$. For the ball consisting only of the root the lower endpoint is $\frac{1}{D-1}$.
+\end{theorem}
+
+\begin{example}\label{ex:triangle}
+Take $D=3$. Prescribe the radius-one ball in which the three neighbors of the root have just one edge among them. The two endpoints of that edge have equal potential in the minimizing completion, and each has one external branch of resistance two. The third neighbor has two such branches in parallel. Thus
+\[
+ R_*=\left(\frac23+\frac12\right)^{-1}=\frac67,\qquad
+ q_*=1-\frac{7}{18}=\frac{11}{18}.
+\]
+This is $\frac{1}{9}$ above the value $\frac{1}{2}$ for the tree. Thus even in a fixed transient class one can realize $[\frac{7}{10},\frac{3}{4}]$ with this triangle.
+\end{example}
+
+\begin{theorem}\label{thm:same}
+For any transient $X$ and any compact interval $J\subset(q_*,1)$ the realizations can be chosen with a common countable vertex set $V$, a common root $o$ and a subset $V_0\supset B$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $V_0$ is uniformly dense in every realization, in the sense that every vertex is at distance at most $C_J$ from it.
+\item For every $x\in V_0$ and every $y\in V$ the distance $d(x,y)$ is independent of the return probability in $J$. In particular all balls about $x$ are identical as vertex sets, at every radius.
+\item For \emph{every} $y\in V$ and every $r\ge0$, the cardinality $|B_G(y,r)|$ is independent of the return probability. More precisely, given two metrics $d,d'$ in the family, for each source $y$ there is a bijection $\tau_y:V\to V$ of the targets such that
+\[
+ d'(y,\tau_y z)=d(y,z),\qquad d'(x,\tau_y z)=d(x,z)
+       \quad(z\in V,\ x\in V_0).
+\]
+\item The identity maps are uniformly bi-Lipschitz between the realizations, and the rooted quasi-isometries to $(X,x_0)$ can be chosen with common constants.
+\end{enumerate}
+One can prescribe any fixed additional number of tree levels beyond $B$. For any given $M<\infty$, one can also require that the \emph{induced} balls of radius $M$ about all $x\in V_0$ be identical as labeled graphs. At every vertex of $V$ the rooted induced balls of radius $M$ can be required to be isomorphic across the family. Every simple cycle of length at most $2M+1$ can be confined to $B$. The uniform bounds may depend on $X,D,B,J,M$ and on the number of additional levels.
+\end{theorem}
+
+\begin{theorem}\label{thm:uniform}
+In the transient case a set of admissible targets can be realized with common rooted quasi-isometry constants to $(X,x_0)$ if and only if its closure in $\R$ lies in the admissible set of Theorem~\ref{thm:classification}.
+
+If in addition all root sphere sizes must be the same, the exact condition for a nonempty admissible set $E$ is $\overline E\subset(q_*,1)$ or $E=\{q_*\}$. Both alternatives allow all the conclusions of Theorem~\ref{thm:same}, taking $V_0=V$ in the singleton case.
+\end{theorem}
+
+In particular, the degree fixes the reversible mass of each ball once its size is known. For $B=\{o\}$ every radius-$M$ neighborhood can be a regular tree ball throughout a nontrivial interval of return probabilities.
+
+\subsection{Integer changes of resistance}
+
+In a $D$-regular graph the resistance $R$ from $o$ to infinity satisfies $D R=\frac{1}{(1-q(G,o))}$. We can increase $R$ by a prescribed amount with a bounded number of identical operations on each edge.
+
+\begin{theorem}\label{thm:up}
+Let $(G,o)$ itself be transient and $D$-regular, and let $F$ be any finite set of protected edges. For $q(G,o)\le q\le q_1<1$, the value $q$ can be attained by replacing only edges outside $F$ by finite two-terminal networks. Each replacement uses at most $C(D,q_1)(1+|F|)$ new vertices. The resulting graph is simple, unweighted, $D$-regular and quasi-isometric to $G$.
+\end{theorem}
+
+Proposition~\ref{prop:tuning} gives the underlying statement for arbitrary bounded edge resistances, with a sharp bound for integer steps. We first use it to prove Theorem~\ref{thm:up}. A covering argument gives the minimum $q_*$, and a construction with many parallel copies of a graph in the desired class brings the initial resistance close to the minimum. This proves Theorem~\ref{thm:classification} in Section~\ref{sec:prefix}.
+
+For Theorem~\ref{thm:same} we need choices that have different resistances but the same terminal distances. Section~\ref{sec:ports} constructs a pair by changing a matching. The construction keeps track of all possible sequences of distances to one terminal along a walk. This extra information allows the same argument to work after further edge replacements. Section~\ref{sec:grids} produces equally spaced resistances and Section~\ref{sec:common} interpolates between the two extreme settings. The last sections determine the uniformity at the endpoints and the effect of prescribing further metric data.
+
+\subsection{Related results}
+
+The sphere sizes at a vertex are also called its coordination sequence. Goodman-Strauss and Sloane \cite[Theorem~4]{GS} show that the $3.4.6.4$ tiling and the square grid have the same sequence at every vertex. Both graphs are recurrent, as is seen by summing the reciprocals of the sizes of successive edge cuts. In the setting of compact metric graphs with normalized length measure, M\'emoli and Needham \cite[Example~4.3]{MN} give nonisomorphic trees with pointwise matching local distance distributions. Our ball counts use counting measure on vertices. Our realizations keep these counts at every center while changing the probability of return to a prescribed root.
+
+We use the electrical interpretation of random walk as in \cite[Chapter~2]{LP}. Rossignol \cite[Lemmas~2.3--2.4]{Ross} gives the single-edge resistance derivative for the wired two-point problem and estimates the change of currents, including simultaneous changes on several edges in Lemma~2.4(ii). We use two-sided bounds for finite changes of the resistance to infinity, with the same comparison applying to an entire set of edges. This will be important when the current splits among many branches next to the protected edges.

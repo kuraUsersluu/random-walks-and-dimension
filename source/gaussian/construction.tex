@@ -1,0 +1,66 @@
+\section{A regular graph on two copies of the tracks}\label{sec:construction}
+
+Make two copies of the tracks defining $Y$. We now put each switch across a step from $t$ to $t+1$. For each pair replace their two ordinary horizontal edges at that step by four paths, one from each input to each output, each with private interior vertices. There are no edges within a column. Keep the ordinary horizontal edge on each unpaired track. The paths in a repeated switch or an exchange of finite indices have length two. At the first switch for bit $i$ the four paths have the same length
+\begin{equation}\label{eq:length}
+ \ell_i=2+\delta_i+2h\one_{\{i=1\}},
+ \qquad h\in\Z_{\ge0},\quad\delta_i\in\{0,1\}.
+\end{equation}
+In Section~\ref{sec:effective} we also allow $\delta_i=2$.
+
+The $N$ vertices in column zero with zero bit label, across the two copies, will be attached to a finite graph by one incoming edge each. We call them the entrances. For a tree ball take $H\ge1$ and $N=Da^H$. A rooted tree of depth $H+1$ with $D$ children at the root and $a$ children at the other nonterminal vertices has $N$ leaves. Identify the leaves bijectively with the entrances. Later we replace the tree by a finite graph containing $B_0$.
+
+For each vertex $v$ in either array, including path interiors, write $v'$ for its twin in the other array. They have the same degree $d\le3$ after the entrances have been attached, since the first two steps are ordinary and switches occupy nonconsecutive columns. For each pair add $D-d$ disjoint copies of $K_{D+1}$ with an edge $pq$ deleted, attaching $p$ to $v$ and $q$ to $v'$ by new edges. These copies complete all degrees and admit constant voltage when the twins have equal voltage.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[x=1cm,y=1cm]
+\coordinate (a) at (0,1.65);
+\coordinate (b) at (0,0);
+\coordinate (c) at (3,1.65);
+\coordinate (d) at (3,0);
+\draw[navy] (-.8,1.65)--(a) (-.8,0)--(b) (c)--(3.8,1.65) (d)--(3.8,0);
+\draw[lake,very thick] (a)--(c) (a)--(d);
+\draw[gray,thick,dashed] (b)--(d) (b)--(c);
+\foreach \p in {a,b,c,d} \fill[navy] (\p) circle (2.3pt);
+\foreach \p/\q in {a/c,a/d,b/c,b/d}
+ \foreach \f in {.333,.667} \fill[navy] ($(\p)!\f!(\q)$) circle (1.45pt);
+\node[above=4pt] at (a) {$0$};
+\node[below=4pt] at (b) {$1$};
+\node[above=4pt] at (c) {$0$};
+\node[below=4pt] at (d) {$1$};
+\node[above=4pt,lake] at (1.5,1.65) {$\frac{I}{2}$};
+\node[lake] at (2.35,.75) {$\frac{I}{2}$};
+\node[navy] at (1.5,-.78) {First switch, $\ell_i=3$};
+\end{scope}
+\begin{scope}[shift={(6.7,0)}]
+\coordinate (u) at (0,.8);
+\coordinate (v) at (4.4,.8);
+\coordinate (p) at (1.15,.8);
+\coordinate (q) at (3.25,.8);
+\coordinate (r) at (2.2,1.7);
+\coordinate (s) at (2.2,-.1);
+\draw[navy,thick] (u)--(p)--(r)--(q)--(s)--(p) (r)--(s) (q)--(v);
+\foreach \pt in {p,q,r,s}\fill[navy] (\pt) circle (2.3pt);
+\foreach \pt in {u,v}\fill[ember] (\pt) circle (2.8pt);
+\node[above=4pt] at (u) {$v$};
+\node[above=4pt] at (v) {$v'$};
+\node[navy] at (2.2,-.78) {Degree completion, $D=3$};
+\end{scope}
+\end{tikzpicture}
+\caption{The upper input divides current $I$ equally. The lower input has the output voltage, so the dashed paths carry no current. Only dots mark vertices. The graph at right joins twins at equal voltage.}
+\label{fig:switch}
+\end{figure}
+
+\begin{lemma}\label{lem:geometry}
+If the finite initial graph is connected and all its degrees are completed to $D$ at attachment, the resulting graph is simple, one-ended and $D$-regular, and has \eqref{eq:v}, \eqref{eq:p}, the mean exit time estimate and \eqref{eq:gauss}. The constants are uniform for bounded $D,N,h$ and initial graph size with fixed profile data. The Poincar\'e estimate of Lemma~\ref{lem:Y} also holds at every $1<p<\infty$.
+\end{lemma}
+\begin{proof}
+If there is an added copy between twins, they are at distance at most four. Otherwise $d=D=3$ and the vertex is a switch endpoint adjacent to a path interior where a copy was added. Thus the twin distance is at most six. Every vertex is also within bounded distance of a triangle in an added copy. The bound for the initial graph can depend on its size.
+
+As in Lemma~\ref{lem:Y}, beyond any column one can change each bit and finite index. The two copies communicate there through degree completions. Each component to the left of that column is finite, since only finitely many bits can change and the initial graph attaches at finitely many entrances. This proves connectivity and one-endedness.
+
+Project both arrays to $Y$ by forgetting the copy. Send each path interior to its input and each completing copy to the common image of its twins. Project the rest of the finite graph to a fixed entrance image. These projections of neighboring vertices are at bounded distance, since a switch crossing projects to a path of length at most two and the entrance images have bounded mutual distances by the exchanges of finite indices. As a section take vertices in the first copy. A horizontal edge lifts to a path of length at most $4+2h$, and an edge within a column lifts by crossing and returning to the other input. These lengths are bounded even in the case without bits. Both compositions move vertices by bounded distances by the twin estimate and the bounded size of the initial graph.
+
+Thus the graph is quasi-isometric to $Y$. The volume conclusion follows from bounded fibers and doubling. The distance cutoff of Section~\ref{sec:necessary} has $p$-energy at most $\frac{C|B|}{r^p}$. Now \paperref{regularity}{cor:transfer} transfers the Poincar\'e estimate of Lemma~\ref{lem:Y} at scale $r^p$ with dilation two. The nearby triangles give the odd walks needed in Section~\ref{sec:necessary}.
+\end{proof}

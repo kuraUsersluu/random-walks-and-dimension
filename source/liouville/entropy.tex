@@ -1,0 +1,52 @@
+\section{Entropy at the times of change}\label{sec:entropy}
+
+\begin{proposition}\label{prop:entropy}
+Under the hypotheses of Section~\ref{sec:events}, for every $k\ge1$,
+\[
+                   h(\mu)\le h(\mu_B)+\frac A k H(W_k).
+\]
+\end{proposition}
+
+\begin{proof}
+We bound the entropy of $X_n$ by records that determine it. We repeatedly use the inequality
+$H(Z)\le \EE[-\log q(Z)]$ for any reference probability $q$ on possible records. This follows from $\log t\le t-1$ and applies equally to conditional laws. The integer $k$ stays fixed while $n$ tends to infinity.
+
+\subsection*{Locations and counts}
+First fix a time interval length $r$. Divide the increments into intervals of length $r$ and one possibly shorter interval. Record the product of the base increments in each interval. These records determine each initial base position and $Y_n$, at entropy cost
+\[
+                  \lfloor n/r\rfloor H(Y_r)+O_r(1).
+\]
+For each full interval also record all its increments if its word is outside a fixed finite list, and one common symbol otherwise. This extra record has entropy at most $\epsilon r$ per interval for a sufficiently large finite list because the word has finite entropy. Record the short interval in full. The use of a coarse trajectory and exceptional words is related to \cite[Section~3]{FS}.
+
+Given these data, there is a known finite set of possible changed locations. For intervals from the finite list use the union of sites over all listed words, translated by the initial base position. For exceptional intervals use the exact changed sites. The size $M_n$ of the resulting union has expectation $O_{r,\epsilon}(n)$, since the expected total number $T_n$ of individual changes, counting all sites at each time, is $nA$.
+
+Record $D_n,T_n$, the $D_n$ changed sites among this union, and the number of changes at each. The entropies of the two integers are $O(\log(n+1))$ by comparison with geometric laws of the same means. The remaining number of choices is at most
+\[
+                 \binom{M_n}{D_n}\binom{T_n}{D_n}.
+\]
+The empty record has one choice. By concavity, for $M=M_n$ or $T_n$,
+\[
+    \EE\log\binom M{D_n}\le
+       \EE\!\left[D_n\log(eM/D_n)\right]
+     \le (\EE D_n)\log\!\left(\frac{e\EE M}{\EE D_n}\right)=o(n)
+\]
+by~\eqref{eq:sites}, interpreting zero terms by continuity.
+
+\subsection*{Products of the multipliers}
+At each changed site list its multipliers in chronological order. Choose an offset uniformly in $\{0,\ldots,k-1\}$ independently of the walk, using the same offset at all sites, and record it. In each list leave this many initial multipliers ungrouped, or the whole list if shorter. Group subsequent multipliers into consecutive blocks of $k$ and leave the final remainder ungrouped. Record the products of the complete blocks and the individual ungrouped multipliers. The preceding records specify the list lengths and hence all block boundaries. The records now determine the final configuration.
+
+Use as reference probabilities the law of $W_k$ for each complete product and the law of $W_1$ for each ungrouped multiplier. Use their product given the preceding records. At any specified change the chance over the offset of starting a complete block is at most $\frac{1}{k}$. By~\eqref{eq:average} with $\psi(w)=-\log\PP(W_k=w)$, the expected sum of the negative logarithms for the complete blocks is at most
+\[
+                   \frac1k\sum_{i=1}^n A H(W_k)=\frac{nA}kH(W_k).
+\]
+Using a continuation past time $n$ in~\eqref{eq:average} only adds nonnegative terms.
+
+There are at most $2k D_n$ ungrouped multipliers. Set $b(w)=-\log\PP(W_1=w)$ on the support of $W_1$. Their total expected cost for a cutoff $C$ is bounded by
+\[
+              2k C\,\EE D_n+nA\,\EE[b(W_1)\one_{\{b(W_1)>C\}}],
+\]
+again by~\eqref{eq:average}. Since $H(W_1)<\infty$ by~\eqref{eq:markmoment}, first taking $n\to\infty$ and then $C\to\infty$ shows that this cost is $o(n)$.
+
+After division by $n$ and passage to the limit we have
+$h(\mu)\le \frac{H(Y_r)}{r}+\epsilon+\frac{AH(W_k)}{k}$. Take $\epsilon\downarrow0$ and then $r\to\infty$.
+\end{proof}

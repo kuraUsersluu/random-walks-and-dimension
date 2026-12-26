@@ -1,0 +1,33 @@
+\section{Rotations of the polynomial}\label{sec:rotation}
+
+A unimodular change of exponents preserves height and commutes with the substitution $x\mapsto x^N$. Multiplication of $p$ by a unit does not affect divisibility. The integral points in the real span of the exponent differences of $p$ form a primitive sublattice of rank $s$ in $\Z^d$. Extend a basis of this sublattice to a basis of $\Z^d$ and shift one exponent to zero. We may now take $p$ in the first $s$ variables. In the expansion of $u$ in the remaining variables, each nonzero coefficient separately satisfies the divisibility condition in the first $s$ variables, by comparison of Laurent coefficients. Conversely a multiple in $s$ variables suffices for the upper bound.
+
+Thus assume $d=s$. We may shift all coordinates so $p$ is an ordinary polynomial not divisible by any variable. In particular $p$ is primitive over the integers and irreducible over $\mathbb Q$. For a tuple $\zeta$ of roots of unity write $\zeta x=(\zeta_1x_1,\ldots,\zeta_s x_s)$.
+
+\begin{lemma}\label{lem:rotation}
+There is a finite set $E$ of tuples of roots of unity, depending only on $p$, with the following property. If $p(x)$ and $p(\zeta x)$ have a common nonconstant factor over a cyclotomic field containing all the $\zeta_i$, then $\zeta\in E$.
+\end{lemma}
+
+\begin{proof}
+Factor $p$ over the union of all cyclotomic fields. All coefficients of these finitely many factors lie in one cyclotomic field. The normalized irreducible factors, with leading coefficient one for a fixed monomial order, form one Galois orbit and have multiplicity one. Indeed the product over any orbit is rational, so this follows from rational irreducibility. In particular the factors have the same support. Its differences must span $\R^s$, since the support of a product is contained in the sum of the supports.
+
+A common nonconstant factor requires rotation by $\zeta$ to send one of these fixed factors to a scalar multiple of another. For each such pair there are only finitely many rotations. Indeed the quotient of two of them is trivial on all differences of exponents in the support. These differences generate a subgroup of finite index in $\Z^s$, so the quotient belongs to a finite group of characters.
+\end{proof}
+
+Let $\mathcal U_N$ denote the group of $N$-th roots of unity and set
+\[
+        P_N(x)=\prod_{\zeta\in\mathcal U_N^s} p(\zeta x).
+\]
+Its coefficients are algebraic integers fixed by the Galois group, hence integers. Invariance under all these rotations gives $P_N(x)=u(x^N)$, and
+\[
+             H(u)\le\Big(\sum_a |p_a|\Big)^{N^s}.
+\]
+This proves the upper bound. Also $P_N$ is primitive. For any rational prime, reduce in the ring of cyclotomic integers modulo a maximal ideal above that prime. Each factor is nonzero after reduction by primitivity of $p$, and the residue field is a domain.
+
+Suppose now that $p\mid u(x^N)$. Every rotated factor divides $u(x^N)$ over the cyclotomic field. By Lemma~\ref{lem:rotation}, any one irreducible factor of $P_N$ occurs in at most $|E|$ rotations, since the quotient of any two of their rotating tuples belongs to $E$. Hence
+\[
+                     P_N\mid u(x^N)^{|E|}
+\]
+over this field, and then over the integers by Galois invariance of the quotient and primitivity.
+
+If a vertex of the Newton polytope of $p$ has coefficient $b$ with $|b|\ge2$, choose a real linear functional exposing it and taking distinct values on the support of $u$. The leading coefficient of $P_N$ in this order has absolute value $|b|^{N^s}$. Leading coefficients multiply, so $H(u)^{|E|}\ge |b|^{N^s}$, as desired.

@@ -1,0 +1,80 @@
+\section{Spectral measures and limits at a fixed phase}\label{sec:spectrum}
+
+Let $\sigma$ be the spectral measure of $P$ at $o$, so that
+\[
+                     p_n=\int_{[0,1]}x^n\dd\sigma(x).
+\]
+It is a probability with support reaching one. Indeed a nonzero spectral projection has a nonzero diagonal entry, and all its diagonal entries are equal by transitivity. In particular $p_n>0$ and $p_n^{\frac{1}{n}}\to1$. Let $\widetilde\nu_n$ be the law of $z=-\log x$ under $\frac{x^n\dd\sigma(x)}{p_n}$ for $n\ge2$. The point $x=0$ has zero weight. Write
+\[
+                               Y_n=z\log n .
+\]
+A finite upper bound on the return cost already restricts the possible spectral parameters. For $b>0$,
+\begin{equation}\label{eq:cutoff}
+       \widetilde\nu_n(Y_n\ge b)
+          \le\frac{\exp(-bn/\log n)}{p_n}
+          =\exp\left((h_n-b)\frac n{\log n}\right).
+\end{equation}
+Thus if $h_n\to h<\infty$ along a sequence, any weak limit of $Y_n$ is supported on $[0,h]$.
+
+\subsection{The intensity}
+
+In this subsection assume \eqref{eq:mid} and $p_i=o(i^{-m})$ for every $m>0$. We spell out the relevant form of \paperref{mixture}{thm:main}. Its hypotheses hold with spectral radius one, $u_i=p_i$, $v_i=f_i$, and any $0<\gamma<1$ with $1+\gamma\le \frac{D}{2}$. Fix $A_0$ with $A_0\gamma>5$ and put
+\[
+ S=\lceil(\log n)^{A_0}\rceil,\qquad
+ d_j=\tfrac12\log(p_{2j}/p_{2j+2}),\qquad
+ b_n=d_{\lfloor n/8\rfloor}+(\log n)^{-A_0-3}.
+\]
+Use $\nu_n=\widetilde\nu_n(\,\cdot\mid z\le b_n)$ and, for $0\le z\le b_n$,
+\[
+         q_n(z)=\sum_{i=1}^S f_i\exp(i z),\qquad
+         \mu_n(z)=n\ell q_n(z)^{r-1}.
+\]
+Here $i$ denotes the integer index. By the cited theorem, for $r\asymp\log n$ the law of $H_r$ converges on the compactified integers exactly when the law of $\mu_n(z)$ under $\nu_n$ converges on $[0,\infty]$. The limit of $H_r$ is then mixed Poisson with this limiting intensity law.
+
+The truncation has vanishing cost in total variation. Indeed for $j=\lfloor \frac{n}{8}\rfloor$ log-convexity of the full sequence gives $p_n\ge p_{2j}\exp(-(n-2j)d_j)$. Thus
+\[
+       \widetilde\nu_n(z>b_n)
+          \le \frac{p_{2j}}{p_n}\exp(-(n-2j)b_n)
+          \le \exp\big(-(n-2j)(\log n)^{-A_0-3}\big).
+\]
+
+We use two consequences of the intensity formula. Uniformly for $0\le z\le b_n$,
+\begin{equation}\label{eq:uniform}
+                               q_n(z)=q+o(1).
+\end{equation}
+Also, for each fixed $B<\infty$, uniformly on this interval with $z\log n\le B$,
+\begin{equation}\label{eq:linear}
+    q_n(z)=q+z\sum_{i\ge1}i f_i+o(1/\log n).
+\end{equation}
+To verify the first assertion, note that for $1\le i\le S$ and large $n$,
+\[
+        p_i\exp(i z)\le 2 p_i\exp(i d_j)
+                      \le 2 p_i^2/p_{2i}.
+\]
+Indeed $S(\log n)^{-A_0-3}=o(1)$, and every logarithmic decrease from $i$ to $2i$ is at least $d_j$ by log-convexity. The upper bound is summable by \eqref{eq:mid} on even indices. On odd indices use $p_i\le p_{i-1}$ and $p_{2i}\ge p_{2i-2}p_2$. Since $b_n\to0$ and $f_i\le p_i$, this proves \eqref{eq:uniform}.
+
+For \eqref{eq:linear} put $m=\lfloor\log n\rfloor$. The terms through $m$ have Taylor error bounded in sum by $C_B z^2\sum i^2 f_i$. For $m<i\le S$,
+\[
+      p_i\exp(i z)\le 2p_m\exp(m z)\le 2e^B p_m
+\]
+by the same comparison of decreases. The sum over these indices is $o(\frac{1}{\log n})$ by the decay of $p_m$, as are the omitted tails of the two Taylor coefficients. This proves \eqref{eq:linear}.
+
+\begin{proposition}\label{prop:phase}
+Suppose $\frac{r}{\log n}\to\frac{1}{\lambda}$ and $\theta_n\to\theta\in(0,\infty)$. The laws of $Y_n$ under $\widetilde\nu_n$ converge on $[0,\infty]$ if and only if the bridge laws of $H_r$ converge on the compactified nonnegative integers. If $Y$ has the limiting spectral law, the limiting intensity is
+\begin{equation}\label{eq:I}
+                              I=\theta\exp(aY).
+\end{equation}
+For arbitrary phases, convergence of the intensity to $I$ implies \eqref{eq:max}.
+\end{proposition}
+\begin{proof}
+For bounded $Y_n$, uniformly on $0\le z\le b_n$, \eqref{eq:linear} gives
+\[
+      \log\frac{\mu_n(z)}{\theta_n}
+          =(r-1)\log\frac{q_n(z)}q=aY_n+o(1).
+\]
+For limits supported on $[0,\infty)$, the mixed Poisson conclusion is also \paperref{mixture}{cor:rapid}. If $Y_n\ge B$ occurs in the truncated interval, monotonicity gives the lower bound $\mu_n(z)\ge\theta_n\exp(aB+o(1))$. Thus in the compact metric obtained by mapping $t$ to $\frac{t}{1+t}$, the distance between $\mu_n(z)$ and $\theta\exp(aY_n)$ tends to zero uniformly. First keep $B$ fixed, then take it arbitrarily large. The map $y\mapsto\theta\exp(ay)$ is a homeomorphism from $[0,\infty]$ onto $[\theta,\infty]$. The total variation estimate and the cited theorem prove the equivalence.
+
+For fixed integer $d$, raising the threshold to $r+d$ multiplies the intensity by $q_n(z)^d$, uniformly convergent to $q^d$ by \eqref{eq:uniform}. The event $M_n-r<d$ is $H_{r+d}=0$. Its probability therefore tends to $\EE\exp(-q^d I)$. Letting $d$ tend to $-\infty$ and $+\infty$ gives the two end masses in Theorem~\ref{thm:universal}.
+\end{proof}
+
+These arguments give all the necessary restrictions in the table. For a positive finite phase use \eqref{eq:cutoff} and \eqref{eq:I}. When $\theta_n\to0$ and $h_n$ stays bounded, \eqref{eq:cutoff} gives tightness on $[0,\infty)$ and the bounded-$Y_n$ estimate makes $\mu_n$ tend to zero in probability. If $\theta_n\to\infty$, monotonicity and \eqref{eq:linear} at zero give $\mu_n(z)\ge\theta_n(1+o(1))\to\infty$.

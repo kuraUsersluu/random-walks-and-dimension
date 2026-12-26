@@ -1,0 +1,40 @@
+\section{Exact ball counts from two electrical choices}\label{sec:common}
+
+Lengths in \eqref{eq:length} can alter the number of vertices. To keep the counts fixed, start with every switch path of length two and use two networks with the same distance data. Each first switch will carry one bit even though its input and output vertices retain the same distance.
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Necessity follows from Section~\ref{sec:necessary}. Enclose $E$ in $[q_0,q_1]\subset(q_*,1)$ and put $R(q)=\frac{1}{D(1-q)}$. We use the following finite networks from \paperref{tuning}{lem:grid}. Given a required resistance difference and an integer $g\ge3$, there are two simple networks on the same finite vertex set with two terminals. Each terminal uses one edge, and each interior vertex has degree $D$. The resistances $\rho$ and $\rho+\Delta$ satisfy $1\le\rho\le M_D$ and $\Delta$ exceeds the prescribed difference. Here $M_D$ depends only on $D$. One takes the two extreme settings in the cited lemma. The terminal distances and the girth exceed $g$, each network contains an odd cycle, and changes occur at distance greater than $g$ from both terminals. For each vertex the two distances to the terminals are unchanged. From any one chosen source, a permutation of the targets matches all distances from the source and preserves both terminal distances of each target.
+
+Take the initial graph of Lemma~\ref{lem:equal}. Choose $H>2M+2$ so large that, for every $1\le\rho\le M_D$,
+\[
+ R_{\rm in}+\rho T_0/N<R(q_0).
+\]
+This is possible before choosing either network by \eqref{eq:prefix}. Fix $g>2M+2$ and choose the two networks with $2\Delta>N R(q_1)$. Here the bits $\delta_i$ select resistances in place of the length rule \eqref{eq:length}. Keep the edges of $B_0$ and the first $H$ tree levels. On every other edge insert a copy of the lower resistance network, except for the following choices. At the first switch for bit $i$, on \emph{every} edge of each of the four paths and for all pairs in both arrays use the higher resistance network if $\delta_i=1$. Use the lower one if $\delta_i=0$.
+
+Replacing a network by its resistance preserves the voltage and net current at the terminals. To see this first for the finite voltage calculation of Proposition~\ref{prop:formula}, interpolate harmonically in each copy between its prescribed terminal voltages. The positive sets are still finite and exhaust the graph, since the network sizes are bounded and constant boundary values extend constantly. Thus \eqref{eq:weighted} applies with $\ell_i=2$ and $\rho_i=\rho+\Delta\delta_i$. The exact resistance is
+\begin{equation}\label{eq:common}
+ R_{\rm in}+\frac{\rho T_0}{N}
+       +\frac{2\Delta}{N}\sum_{i\ge1}\frac{\delta_i}{2^i}.
+\end{equation}
+In particular the digits to use are the binary digits of
+\[
+ u=\frac{N(R(q)-R_{\rm in})-\rho T_0}{2\Delta}\in(0,1).
+\]
+There is no approximation of an infinite current in this choice. For rational $Q>2$ and rational $q$, \eqref{eq:period} gives rational $T_0$. Both network resistances and $R_{\rm in}$ are rational by finite linear algebra. Thus $u$ is rational and the choices are eventually periodic.
+
+The old vertices form a common set $V_0$ at bounded distance from every vertex. On $V_0$ the distance is computed on the original graph using the common terminal lengths on replaced edges. For an interior vertex $y$ of a copy with terminals $v,w$ and $x\in V_0$, the last entry into the copy gives
+\[
+ d(x,y)=\min_{z\in\{v,w\}}
+                   \big(d(x,z)+d_{\rm in}(z,y)\big),
+\]
+where $d_{\rm in}$ is distance in that copy. All these distances are fixed. For a source inside a copy, distances to targets outside the copy are fixed by the analogous first exit formula. For a target inside the same copy, the full distance from the source $x$ is the minimum of $d_{\rm in}(x,y)$ and the four quantities
+\[
+ d_{\rm in}(x,z)+d(z,z')+d_{\rm in}(z',y)
+                \qquad (z,z'\in\{v,w\}).
+\]
+Use the first exit and last entry for a shortest path meeting the exterior. Each displayed sum also gives a walk. The source-dependent target permutation in this one copy matches that minimum while preserving the distances to $V_0$. Extended by the identity elsewhere it proves (i) and (ii).
+
+The changed edges are farther than $M$ from $V_0$, giving identical labeled induced balls there. Each cycle meeting the interior of a replacement is either internal to it or crosses the full terminal distance. Thus all cycles of length at most $2M+1$ are in $B_0$. A center farther than $M$ from $B_0$ sees a regular tree ball of radius $M$, since an extra edge in a breadth-first tree would produce a cycle of length at most $2\lfloor M\rfloor+1$. Every other center and its ball lie within the fixed tree extension of $B_0$. This proves (iii).
+
+All replacements have bounded size. The inclusion of the old graph is a quasi-isometry with constants common to the family by the bounded terminal lengths and density of $V_0$. One-endedness persists, since for any finite deletion one can remove the finitely many affected endpoint pairs in the old graph and lift the unique remaining infinite component. Outside that lift only finitely many old vertices or incident pieces can remain, by bounded degree. By Lemma~\ref{lem:geometry} and \paperref{regularity}{cor:transfer}, the volume and Poincar\'e estimates are uniform with dilation two. Each copy has an odd cycle, and the finite unreplaced region has bounded diameter. Section~\ref{sec:necessary} now gives the uniform exit and single-time heat kernel estimates.
+\end{proof}

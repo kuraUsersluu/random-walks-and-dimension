@@ -1,0 +1,98 @@
+\section{A Hilbert cocycle for the lower bound}\label{sec:lower}
+
+A cocycle $B$ for an orthogonal representation $\pi$ satisfies
+\[
+                     B(gh)=B(g)+\pi(g)B(h).
+\]
+It gives an affine isometric action with orbit map $B$. We construct cocycles on all the finite groups, with a uniform Lipschitz bound, and then use them at the infinite root. The first part measures the interval needed by the cursor. The second measures the sizes of the individual lamps.
+
+\subsection{The interval of the cursor}
+
+For $R$ a power of two, let $U_R$ be the subgroup represented by loops of the cursor at zero confined to $[-R,R]$. In a finite parent use only $R\le K$ and lift these loops to the line. Concatenation and reversal preserve the confinement. For each integer $i$ let $a_i$ be the pure cursor element at $i$. The right cosets $U_R a_i$ for $|i|\le R$ are distinct. In the representation $T_g h(U_Ry)=h(U_Ryg)$ on $\ell^2(U_R\backslash G)$, use the unit vector $\psi_R$ proportional to
+\[
+                 \sum_{|i|\le R}(1-|i|/R)\one_{\{U_R a_i\}}.
+\]
+The notation for the parent group here includes any $G_K$ with $K>0$. Right multiplication by $b$ or $p$ fixes the displayed cosets since the conjugates by $a_i$ are confined loops. The two moves transport the weights by at most one site. Hence $\|T_g\psi_R-\psi_R\|\lesssim R^{-1}$ on the four generators.
+
+Fix $0<\epsilon<\frac{1}{4}$. Take the orthogonal sum of the cocycles
+\[
+                      R^{1-\epsilon}(T_g\psi_R-\psi_R)
+\]
+and scale it by a fixed positive factor depending only on $\epsilon$ to make it $\frac{1}{2}$-Lipschitz. This is possible since $\sum_R R^{-2\epsilon}<\infty$. Call the result $V$. As for the coset construction of \paperref{bubbles}{sec:compression}, an overlap of the supports of $T_g\psi_R$ and $\psi_R$ implies $g=a_i^{-1}u a_j$ for $u\in U_R$ and $|i|,|j|\le R$. Such a word has a cursor confined to $[-2R,2R]$. For the infinite group there is an overlap for all large $R$ since every word uses a bounded interval.
+
+Choose the first scale of overlap, using $R=K$ if none occurs in a finite group. The preceding scale had disjoint supports if $R>1$, so
+\begin{equation}\label{eq:extent}
+      1+\|V(g)\|\gtrsim_\epsilon R^{1-\epsilon}.
+\end{equation}
+With a fixed increase in $A$, the bound \eqref{eq:cost} holds for this $R$. In the finite case use the unrestricted estimate there if $2R\ge K$.
+
+\subsection{Compensation at the four sources}
+
+Suppose the child at scale $k$ has a $1$-Lipschitz cocycle $B_k$ with representation $\pi_k$. The terminal group may use the zero cocycle. On the direct sum of the child Hilbert spaces over $v\in S_k$ the parent acts by
+\[
+             (T_g h)(v)=\pi_k(\lambda_k(v))\,h(y^{-1}v)
+\]
+where $y=(f,z)$ is the base component of $g$. The group law gives a cocycle with coordinates $B_k(\lambda_k(v))$ for this representation. We add a coboundary before giving the cocycle its weight.
+
+For $v=(x,\eta)$ put
+\[
+    h(v)=\frac12\sum_{i=1}^4 B_k(g_i)
+                \left(1-\frac{\dist(x,\{c_i k,-c_i k\})}{k}\right)_+ ,
+\]
+using cycle distance. The four supports in the sum are disjoint. Set
+\[
+                 B'_k(g)(v)=B_k(\lambda_k(v))+(T_g h-h)(v).
+\]
+For the generator $p$ each affected coordinate has $h(v)=\frac{B_k(g_i)}{2}$. This vector is fixed under the affine action of $g_i$, since $g_i^2=e$ gives $\pi_k(g_i)B_k(g_i)=-B_k(g_i)$. Thus $B'_k(p)=0$. It also vanishes on $b$ since $h$ ignores the bit vector. The two moves act on positions by $x\mapsto 1-x$ and $x\mapsto-1-x$. The symmetry of each tent under $x\mapsto-x$ gives a change of at most $\frac{C}{k}$ at every coordinate. Consequently
+\[
+             \|B'_k(r)\|+\|B'_k(s)\|\lesssim k^{d/2-1}.
+\]
+Use the parent cocycle
+\begin{equation}\label{eq:cocycle}
+              B=V\oplus c_\epsilon\bigoplus_k k^{1-\beta-\epsilon}B'_k .
+\end{equation}
+Since $d=2\beta$, a single $c_\epsilon>0$ makes this $1$-Lipschitz in every finite group and at the root. This defines the cocycles recursively. Infinite direct sums converge on generators and then on all words by the cocycle identity.
+
+Write $M=1+\|B(g)\|$. For $k\le AR$ with $R$ chosen in \eqref{eq:extent},
+\begin{align}
+   \left(\sum_{v\in S_k}(1+\|B_k(\lambda_k(v))\|)^2\right)^{1/2}
+       &\lesssim_\epsilon k^\beta+k^{\beta-1+\epsilon}M\notag\\
+       &\lesssim_\epsilon k^{\beta-1+\epsilon}M .\label{eq:children}
+\end{align}
+Indeed the norm of the coboundary is at most $2\|h\|\lesssim k^\beta$, and $M\gtrsim_\epsilon k^{1-\epsilon}$.
+
+\subsection{Iteration of the distance estimate}
+
+For any small $\delta>0$ we choose $\epsilon>0$ sufficiently small in terms of $\delta,\beta$. We claim that in all finite groups
+\begin{equation}\label{eq:finite}
+               |g|\le C_\delta \max(1,K)^{q+\delta} M^{2t}.
+\end{equation}
+We use induction with the same constant $C_\delta$ at each step. The terminal group is covered by increasing this constant. Suppose \eqref{eq:finite} holds in the child groups. Among $j$ sites realizing the largest $j$ lamp lengths at scale $k$, one has
+\[
+           1+\|B_k(\lambda_k(v))\|\lesssim_\epsilon
+                              j^{-1/2} k^{\beta-1+\epsilon}M
+\]
+by \eqref{eq:children}. In a finite parent the child parameter is at most $k^\beta$. Thus
+\[
+        j^t\lambda_k^*(j)
+          \lesssim_\epsilon C_\delta
+              k^{\beta(q+\delta)+2t(\beta-1+\epsilon)}M^{2t}.
+\]
+This estimate includes $t=0$. Inserting it into \eqref{eq:cost} with error exponent $\epsilon$ gives
+\[
+    |g|\lesssim_\epsilon R^{d+\epsilon}
+            +C_\delta M^{2t}\sum_{k\le K}
+                         k^{q+\beta\delta+(1+2t)\epsilon},
+\]
+because $1+\beta q+2t(\beta-1)=q$. Here $R\le K$, and $q\ge d$ since $d+2t\le2d\le \frac{2}{2-d}=\frac{1}{1-\beta}$. Take $(1+2t)\epsilon<\frac{(1-\beta)\delta}{2}$. The scales are separated geometrically, so for all sufficiently large $K$ the coefficient of $C_\delta M^{2t}$ is at most $\frac{K^{q+\delta}}{2}$. The first term is also absorbed. The remaining bounded range of $K$ is handled by increasing $C_\delta$ using the finite diameters. This proves \eqref{eq:finite}.
+
+At the root use $k^a$ in place of $k^\beta$ for the child parameter only. We obtain
+\[
+     |g|\lesssim_{\epsilon,\delta} R^{d+\epsilon}
+       + M^{2t} R^{1+a(q+\delta)+2t(\beta-1)+(1+2t)\epsilon}.
+\]
+The power of $R$ in the second term is positive. Since $R^{1-\epsilon}\lesssim_\epsilon M$ and $1+2t\beta=d$, this gives
+\[
+                       |g|\lesssim_{\epsilon,\delta} M^{d+aq+O(\delta)}
+\]
+as $\delta\downarrow0$. Adjoining the bounded cocycle of the regular representation $g\mapsto T_g\one_{\{e\}}-\one_{\{e\}}$ separates all distinct elements. The equivariant compression is therefore at least $\frac{1}{d+aq}$.

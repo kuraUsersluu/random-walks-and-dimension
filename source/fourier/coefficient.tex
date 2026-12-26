@@ -1,0 +1,62 @@
+\section{Fourier coefficients at the relevant frequencies}\label{sec:coeff}
+
+Fix $1<q<\infty$, put $a=1-\frac{1}{q}$, $s=\frac{n}{a}$ and use $B,y_*,\sigma,w,\ell$ at this $s$. The function
+\[
+                V(y)=Q(e^{-y})^n=\exp\big(a(y-B+\ell(y))\big)
+\]
+has logarithmic derivative
+\[
+                      v(y)=a(1+\ell'(y)).
+\]
+In the interval of~\eqref{eq:derivatives}, $v$ is within $O(\frac{\log B}{\sqrt B})$ of $a$ and its derivative is $O(\frac{1}{B})$. We first integrate locally as if this logarithmic derivative were constant.
+
+\begin{lemma}\label{lem:coefficient}
+Uniformly for positive integers $j$ with $y=\log j$ satisfying $|y-y_*|\le w$,
+\begin{equation}\label{eq:coeff}
+       p_n(j)=\frac{V(y)}j\left(A(v(y))+O(1/B)\right).
+\end{equation}
+For any fixed $k,M>0$, with $y_j=\log\max(1,|j|)$,
+\begin{equation}\label{eq:freqtail}
+       \sum_{|y_j-y_*|>w}(1+y_j)^k e^{(q-1)B}p_n(j)^q
+                      =O(B^{-M}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Change variables to $t=ju$ in the cosine integral at $j>0$. The normalized integrand, apart from $\cos(\pi t)$, is
+\[
+                       R(t)=V(y-\log t)/V(y),\qquad 0<t<j .
+\]
+For $0<t\le1$ we have $R(t)\le t^{-a} e^{-a\ell(y)}$ since $f_s\le1$. Here $-\ell(y)\le C(\log B)^2$. Choose a fixed $D$ so large that the integral on $0<t<e^{-D(\log B)^2}$ is $O(B^{-2})$. For $t>e^{D(\log B)^2}$ use monotonicity of $R$ to bound its cosine integral by a constant times its initial value. This is $O(B^{-2})$ by integration of $v\ge \frac{a}{2}$ up to that cutoff. The tails of $t^{-v(y)}$ obey the same bounds since $v(y)$ stays in a fixed compact subinterval of $(0,1)$.
+
+On the remaining interval Taylor's theorem yields
+\[
+              R(t)=t^{-v(y)}e^{E(t)},\qquad
+              |E(t)|\lesssim(\log t)^2/B,\qquad
+              |E'(t)|\lesssim|\log t|/(Bt).
+\]
+Indeed all logarithmic arguments are within $2w$ of $y_*$. The remainder $E$ is uniformly $o(1)$. Below one the difference from $t^{-v(y)}$ has integral $O(\frac{1}{B})$ by absolute values. Above one integrate by parts once against the cosine. The derivative of the difference is bounded by
+\[
+                   \frac{C}{B}t^{-v(y)-1}\big(\log t+(\log t)^2\big),
+\]
+which is integrable with the same uniform order, and the endpoint errors satisfy that bound in order as well. Finally
+\[
+             \int_0^\infty t^{-v}\cos(\pi t)\dd t
+                  =\pi^{v-1}\Gamma(1-v)\sin(\pi v/2)
+\]
+for $0<v<1$, by inserting $e^{-\eta t}$, taking the real part of $\Gamma(1-v)(\eta-i\pi)^{v-1}$ and letting $\eta\downarrow0$. The damped tails are uniformly bounded by a constant times the first value of the amplitude. This proves~\eqref{eq:coeff}.
+
+For the tails we use the classical estimate for cosine coefficients of a decreasing function, as in \cite[\S9.51, pp.~214--215]{Zygmund}. In our normalization,
+\[
+             p_n(j)\le\int_0^{1/j}Q(u)^n\dd u\qquad(j\ge1).
+\]
+Indeed for $Q^n$ replaced by the indicator of $[0,v]$, the absolute coefficient is $\frac{|\sin(\pi jv)|}{\pi j}\le\min(v,\frac{1}{j})$. Integrate over the level sets of $Q^n$. The bound also applies to $p_n(0)$ with $j=1$. Substitution of $u=e^{-y_j-t}$ and Jensen's inequality with exponential weight give
+\begin{align}
+     e^{(q-1)B}p_n(j)^q
+       &\lesssim_q e^{-y_j}
+          \left(\int_0^\infty e^{-t/q}f_s(y_j+t)^a\dd t\right)^q\notag\\
+       &\lesssim_q e^{-y_j}
+                 \int_0^\infty e^{-t/q} f_s(y_j+t)^{q-1}\dd t .
+                                      \label{eq:tailj}
+\end{align}
+For $y_j\le x$ the sum of $e^{-y_j} e^{-\frac{x-y_j}{q}}$ is bounded uniformly in $x$, by grouping $y_j$ in intervals of length one. If we sum only over $|y_j-y_*|>w$ and $|x-y_*|\le \frac{w}{2}$, this same sum is $O_q(e^{-\frac{w}{4q}})$ by keeping half the exponential weight. Integrate~\eqref{eq:tailj} with $x=y_j+t$ and $1+y_j\le1+x$. Lemma~\ref{lem:normal} bounds the part outside the central interval by~\eqref{eq:outside}, while the central part costs only polynomial factors in addition to the exponential. This proves~\eqref{eq:freqtail}.
+\end{proof}

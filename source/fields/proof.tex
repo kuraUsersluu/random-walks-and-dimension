@@ -1,0 +1,21 @@
+\section{A nonconstant bounded harmonic function}\label{sec:proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:criterion}]
+Under~\eqref{eq:series} we have obtained the law in \textup{(iii)} with all the required estimates. We include the implication from positive entropy rate to a nonconstant bounded harmonic function for this countably supported law.
+
+Write $p_n=\mu^{*n}$ and $p_{s,n}=\delta_s*p_n$. Conditioning on the first step gives
+\[
+  H(X_{n+1})-H(X_n)
+     =\sum_s\mu(s)\sum_g p_{s,n}(g)
+                     \log\frac{p_{s,n}(g)}{p_{n+1}(g)} .
+\]
+The inner sum is a relative entropy between zero and $-\log\mu(s)$, since $p_{n+1}\ge\mu(s)p_{s,n}$. It is also at most $\mu(s)^{-1}\|p_{s,n}-p_{n+1}\|_1$ by keeping just the positive terms and using $\log t\le t-1$. If these distances tended to zero for every $s$, dominated convergence using the finite entropy of $\mu$ would imply $h(\mu)=0$. Hence some fixed $s$ has the distance bounded below along a subsequence.
+
+Also $\|p_{n+1}-p_n\|_1\to0$. Indeed $0<\mu(e)<1$ and $p_n$ is a mixture of powers of the law conditioned off $e$, with binomial weights of parameters $n$ and $1-\mu(e)$. The $\ell^1$ difference of the weights at successive times is at most twice the largest weight at time $n$ by unimodality. This tends to zero by Stirling's formula.
+
+Thus along a subsequence we can take $|w_n|\le1$ with $\sum_g w_n(g)(p_{s,n}(g)-p_n(g))\ge c>0$. Pass to a further subsequence for which
+\[
+                  f_n(g)=\sum_y p_n(y)w_n(gy)
+\]
+converges at every $g$, by countability. Since $|f_n(g)-\sum_x\mu(x) f_n(gx)|\le\|p_n-p_{n+1}\|_1$, the limit is harmonic by dominated convergence. Its values at $s$ and $e$ differ by at least $c$.
+\end{proof}

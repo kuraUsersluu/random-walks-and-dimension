@@ -1,0 +1,67 @@
+\section{The return estimate for arbitrary offsets}\label{sec:return}
+
+For an integer $r\ge1$ use the box
+\[
+                 D_r=\{(x,\eta):|x|\le r,\ \eta_l=0
+                                      \text{ for all }l>r\}.
+\]
+It has $(2r+1)M(r)$ points. All of them can be reached individually from $o$ by words of length at most $Cr$ in the base. Visit the interval $[-2r,r]$, set the required bits at the positions $x-l$ and finish at $x$. Conversely, if a word has cursor confined to $[-m,m]$, then the base field is supported there and every available outer switch lies in $D_{2m}$.
+
+\subsection{A lower bound on return probability}
+
+We give the estimates in the finite-lamp argument of \paperref{bubbles}{sec:return} with the radii kept explicit. The ratio $\frac{M(2r)}{M(r)}$ may be large. Let $P$ denote right convolution by $\mu$ on the group. For $m=\lfloor \frac{r}{2}\rfloor$ put
+\[
+  v(\lambda,(f,z))=(1-|z|/m)_+\,
+                  \one_{\{\supp f\subseteq[-m,m],\ \supp\lambda\subseteq D_{2m}\}} .
+\]
+For large $r$ the logarithm of its support size is at most $CrM(r)$. Both toggles preserve $v$ by the box inclusion, and each shift has squared difference at most $C m^{-2}\|v\|_2^2$ in $\ell^2$. Telescoping along fixed words gives $\langle v,(I-P)v\rangle\lesssim m^{-2}\|v\|_2^2$. Convexity of $t^{2n}$ in the spectral representation gives
+\[
+ (1-C/m^2)^{2n}\|v\|_2^2\le\|P^nv\|_2^2
+             \le e^{-R(n)}\|v\|_1^2
+             \le e^{-R(n)}|\supp v|\,\|v\|_2^2 .
+\]
+The middle estimate follows by expanding $v$ in point masses, which all have the same norm after applying $P^n$. We conclude that $R(n)\lesssim rM(r)+\frac{n}{r^2}$. The finitely many small radii are covered by $R(n)\lesssim n$, by retracing one fixed step repeatedly.
+
+\subsection{An upper bound on return probability}
+
+For some $c>0$, whenever $A$ is finite, nonempty and $\log|A|\le crM(r)$, one has
+\begin{equation}\label{eq:boundary}
+                   \sum_s\mu(s)|As\triangle A|\gtrsim |A|/r .
+\end{equation}
+To see this work with left translates and then invert $A$. A change of a single lamp at any one site of $D_r$ costs $O(r)$ letters, by the preceding construction and conjugation. If the average boundary were at most $\frac{\epsilon |A|}{r}$, the uniform law on $A$ would remain in $A$ with probability at least $1-C\epsilon$ under each such change, by telescoping. Conditional on the base and all other lamps, a binary lamp under this law is either fixed or uniform. The latter case occurs with probability at least $1-C\epsilon$ since exactly in that case the change stays in $A$. Hence the entropy chain rule gives
+\[
+                       \log|A|\ge |D_r|(1-C\epsilon)\log 2 .
+\]
+Choosing $\epsilon$ and then $c$ sufficiently small proves~\eqref{eq:boundary}.
+
+The same estimate holds for $\mu^{*2}$ on the subgroup spanned by even words, with adjusted constants. Indeed if the subgroup is the whole group, apply the proof to the new law. Otherwise it has index two. For fixed $s_0\in\supp\mu$ enlarge a set $A$ of even words to $A\cup As_0$ and apply~\eqref{eq:boundary}. The two differences under a step $s$, after identifying the second coset with the first, are the differences of $A$ under $ss_0^{-1}$ and $s_0s$. Both steps have positive $\mu^{*2}$ probability.
+
+Let $Q=P^2$. Integrating this boundary bound on the level sets of $v^2$ and using Cauchy--Schwarz gives
+\[
+           \langle v,(I-Q)v\rangle\gtrsim r^{-2}\|v\|_2^2
+\]
+for nonnegative $v$ supported on at most $\exp(crM(r))$ even words. Indeed the integrated boundary is at most $2\|v\|_2(2\langle v,(I-Q)v\rangle)^{\frac{1}{2}}$. With $\delta=\exp(-crM(r))$, set $u_j=Q^j\one_{\{e\}}$ and $v=(u_j-\delta)_+$. Then $|\supp v|\le\frac{1}{\delta}$ and $\|u_j-v\|_2^2\le\delta$ since $\|u_j\|_1=1$. While $\|u_j\|_2^2\ge4\delta$, positivity of $Q$ as an operator and contraction of differences give
+\[
+ \|u_j\|_2^2-\|u_{j+1}\|_2^2
+   \ge\langle u_j,(I-Q)u_j\rangle
+   \ge\langle v,(I-Q)v\rangle\gtrsim r^{-2}\|u_j\|_2^2.
+\]
+Thus $\|u_j\|_2^2\le4\delta+\exp(-\frac{c'j}{r^2})$. Use $j=\lfloor \frac{n}{2}\rfloor$ and monotonicity at even times to obtain
+\[
+                    R(n)\gtrsim \min\{rM(r),n/r^2\}-O(1).
+\]
+
+\subsection{Passing from radius to time}
+
+Put $n_r=r^3M(r)$. For $n_r\le n<n_{r+1}$, we have $n\asymp n_r$ since $M(r+1)\le 2M(r)$. The bounds at radius $r$ give $R(n)\asymp r M(r)$ for large $r$. Together with the upper bound at all radii this proves~\eqref{eq:profile}. Consequently
+\[
+          \sum_{n\ge n_1}\frac1{(1+R(n))^2}
+              \asymp\sum_{r\ge1}
+                  \frac{(r+1)^3 M(r+1)-r^3M(r)}{r^2 M(r)^2}.
+\]
+The terms on the right are comparable to
+\[
+                   \frac1{M(r)}
+                      +r\left(\frac1{M(r)}-\frac1{M(r+1)}\right).
+\]
+The sum of the second terms up to any $r$ is bounded by the sum of the first, by telescoping. This proves the equivalence of the two summability conditions. Since $G_E$ is in the class of Theorem~\ref{thm:criterion}, the necessity already proved there implies that a nonconstant bounded harmonic function forces convergence. With Section~\ref{sec:action} this proves all the equivalences in Theorem~\ref{thm:example}.

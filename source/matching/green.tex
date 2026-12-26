@@ -1,0 +1,65 @@
+\section{Bounds from the Green function}\label{sec:green}
+
+Let $\sigma_o = \inf\{t \geq 0 : X_t = o\}$. For $x \in B_R \cup S_R$, set
+\[
+    g_R(x) = \frac{1}{m(x)} \EE_o \sum_{t < \tau_R} \one_{\{X_t = x\}}.
+\]
+The stopping time $\tau_R$ has finite mean, since from every point in the finite ball there is a path to the boundary. Set $g_R = 0$ off $B_R$. The first visit decomposition and reversibility give
+\begin{equation}\label{eq:green}
+    g_R(x) = g_R(o) \PP_x(\sigma_o < \tau_R), \qquad
+    T(R) = \sum_{x \in B_R} m(x) g_R(x).
+\end{equation}
+In fact, reversing the paths in the sum for $g_R(x)$ gives the expected number of visits to $o$ from $x$, divided by $m(o)$. By counting the last step into $x$ we also have
+\begin{equation}\label{eq:potential}
+    \sum_{y \sim x} c(x,y)(g_R(x) - g_R(y)) = \one_{\{x = o\}}, \qquad x \in B_R.
+\end{equation}
+The boundary values and \eqref{eq:potential} determine $g_R$ by the maximum principle.
+
+For clarity we record the network facts we use. See Lyons and Peres \cite[Proposition 2.1 and Theorem 2.11]{LP}. With each edge counted once, put
+\[
+    \cE(f) = \sum_{\{x,y\}} c(x,y)(f(x) - f(y))^2.
+\]
+Multiplying \eqref{eq:potential} by a function $f$ supported in $B_R$ and summing gives $\cE(f,g_R) = f(o)$ for the corresponding bilinear form. In particular, $\cE(g_R) = g_R(o)$. By Cauchy--Schwarz, with equality for $f = \frac{g_R}{g_R(o)}$,
+\begin{equation}\label{eq:dirichlet}
+    \frac{1}{g_R(o)} = \inf\{\cE(f) : f(o) = 1,\ f = 0 \text{ off } B_R\}.
+\end{equation}
+Thus $g_R(o)$ is the resistance from $o$ to the wired boundary $S_R$. Recurrence is equivalent to $g_R(o) \to \infty$, by counting successive visits to $o$. Formula~\eqref{eq:dirichlet} shows that adding edges, increasing conductances or identifying vertices can only decrease the resistance between fixed terminal sets. Identifying vertices imposes equality of their function values. Throughout, wiring a set means identifying all its vertices.
+
+A unit flow from $o$ to $S_R$ assigns antisymmetric values $i(x,y)$ to oriented edges, with net outflow $\one_{\{x=o\}}$ on $B_R$. For such a flow,
+\[
+    g_R(o) = \sum_{\{x,y\}} i(x,y)(g_R(x) - g_R(y))
+    \leq \left(\sum_{\{x,y\}} \frac{i(x,y)^2}{c(x,y)}\right)^{1/2} g_R(o)^{1/2}.
+\]
+Here we orient each edge once. Equality holds for the current $i(x,y) = c(x,y)(g_R(x)-g_R(y))$. Hence $g_R(o)$ is also the minimum flow energy. This proves the series rule at a wired separating layer, since a unit flow must carry one unit across each of the two parts and their energies add.
+
+\subsection{Necessary conditions in Theorem~\ref{thm:classification}}
+
+Give each edge conductance one. Every sphere is nonempty, so $d \geq 1$. Sending one unit along a shortest path to $S_R$ gives $g_R(o) \leq R$. By \eqref{eq:green},
+\begin{equation}\label{eq:time}
+    T(R) \leq V(R) g_R(o) \leq R V(R).
+\end{equation}
+Thus $w \leq d + 1$. If $w > d$, the first inequality implies $g_R(o) \to \infty$.
+
+Let $e_n$ be the number of edges between $S_n$ and $S_{n+1}$. Each unit flow to $S_{2R}$ has net flux one across each layer up to $S_{2R}$. Its energy between $S_R$ and $S_{2R}$ is at least
+\[
+    \sum_{n = R}^{2R - 1} \frac{1}{e_n}
+    \geq \frac{R^2}{\sum_{n = R}^{2R - 1} e_n}
+    \geq \frac{R^2}{V(2R)}.
+\]
+This is the cutset argument of Nash-Williams, see \cite[(2.14)]{LP}. For $d \leq 2$, applying the bound on disjoint dyadic annuli gives recurrence.
+
+To prove $w \geq 2$, we use the Varopoulos--Carne bound \cite[Theorem 13.4]{LP}. We give the finite matrix argument. Restrict $P$ to $B_{R+1}$, killing the walk upon leaving this ball, and write $Q$ for the resulting matrix. It is a self-adjoint contraction on $\ell^2(m)$. For the polynomial $H_j$ defined by $H_j(\cos u) = \cos(ju)$, we have $\|H_j(Q)\| \leq 1$. Let $Z_t$ be the sum of $t$ independent uniform signs. Then $\EE \cos(Z_t u) = (\cos u)^t$, so
+\[
+    Q^t = \EE H_{|Z_t|}(Q).
+\]
+For $x \in S_R$, the $(o,x)$ entry of $H_j(Q)$ is zero for $j < R$, since $H_j$ has degree $j$. Its absolute value is at most $\sqrt{\frac{m(x)}{m(o)}}$ by the operator norm bound. Hence
+\[
+    Q^t(o,x) \leq \sqrt{\frac{m(x)}{m(o)}} \PP(|Z_t| \geq R)
+    \leq 2 \sqrt{\frac{m(x)}{m(o)}} \exp\left(-\frac{R^2}{2t}\right),
+\]
+where the last inequality follows from $\EE \exp(u Z_t) = (\cosh u)^t \leq \exp(\frac{tu^2}{2})$. At the first visit to $S_R$ the walk is still in $B_{R+1}$. For $0 < \epsilon < 1$ and $s = \lfloor R^{2-\epsilon}\rfloor$ we get
+\[
+    \PP_o(\tau_R \leq s) \leq \sum_{t = 1}^s \sum_{x \in S_R} Q^t(o,x)
+    \leq 2s V(R+1) \exp\left(-\frac{R^2}{2s}\right) = o(1).
+\]
+It follows that $T(R) \geq s(1-o(1))$. Letting $\epsilon$ decrease to zero proves $w \geq 2$.

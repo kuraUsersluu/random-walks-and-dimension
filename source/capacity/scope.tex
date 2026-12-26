@@ -1,0 +1,75 @@
+\section{Dependence on the starting point and on the capacity test}\label{sec:scope}
+
+\subsection{A lower bound at moving vertices}
+
+Even though the exponent in \eqref{eq:heat} is the same at every fixed vertex, the return probability at time $2T$ can be much larger at a vertex chosen as a function of $T$. The reason is that certain choices of the high-level colors leave a relatively small set of positive terminal labels almost isolated for a time of order the squared width of the column.
+
+\begin{proposition}\label{prop:moving}
+Suppose $\eta>2$. For every
+\[
+ 0<\delta<\frac{\eta-2}{Q-1},\qquad
+ \gamma=\delta(Q-1-\log_b C_*),
+\]
+one has $\gamma>0$ and
+\[
+ \sup_{v\in V} S^{2T}(v,v)\ge c_\delta T^{-(Q-\gamma)/2}
+ \qquad(T\ge1).
+\]
+For any $Q>3$ and $\epsilon>0$ the parameters can be chosen so that $Q-\gamma<3+\epsilon$.
+\end{proposition}
+\begin{proof}
+Let $N=b^m$ and $d=\lfloor\delta m\rfloor$. Fix the upper colors at levels above $m$ to give $s_m=-d$ by using $d$ steps of increment $-1$ from zero. Write $A_m$ for all labels with these upper data and $s_0>0$. By Lemma~\ref{lem:input} and a direct construction, for large $m$,
+\[
+ \tfrac13 P_{m-d}\le |A_m|\le 2C_*^d P_{m-d}.
+\]
+For the lower bound use $d$ increments $+1$ back to zero, then reflection and Lemma~\ref{lem:counts} for the remaining $m-d$ steps.
+
+Consider $U=\{0,\ldots,N-1\}\times A_m$ and $f(t,w)=(1-\frac{t}{N})\one_U(t,w)$. No switch above level $m$ is available before column $N$. Thus the horizontal edges cost $\frac{|A_m|}{N}$ in energy, and switches can contribute only across the change of sign. The count in \eqref{eq:sign} applies to this fixed negative starting height too, since Lemma~\ref{lem:counts} is uniform in the initial height. Consequently
+\[
+ \frac{\cE_2(f)}{\|f\|_{2,\nu}^2}
+ \le C\left(N^{-2}+\frac{P_m b^{-\eta m}}{|A_m|}\right)
+ \le C'\left(N^{-2}+b^{-\eta m+(Q-1)d}\right)
+ \le C''N^{-2}.
+\]
+The largest eigenvalue of the walk killed on leaving $U$ is therefore at least $1-C''N^{-2}$ by the Rayleigh quotient in $\ell^2(U,\nu)$. Every eigenvalue contributes nonnegatively to the trace at time $2N^2$, so for large $N$,
+\[
+ \sum_{v\in U}S^{2N^2}(v,v)
+ \ge (1-C''N^{-2})^{2N^2}\ge c.
+\]
+By \eqref{eq:product}, $|U|\le C N^{Q-\gamma}$. Take $m$ with $b^{m-1}<\sqrt T\le b^m$ and use the decrease of even return probabilities to obtain the claim. Bounded times are absorbed in the constant. Condition \eqref{eq:param} implies $\log_b C_*<Q-1$ since $M_-\ge64(K+1)$. Finally, as $K$ and then $b$ are chosen large, $\eta$ can approach $Q-1$ and $\log_b C_*$ can approach zero. Choosing $\delta$ close to its upper limit proves the last assertion.
+\end{proof}
+
+This completes Theorem~\ref{thm:walk}. The failure of a uniform upper bound concerns the individual diagonal terms. Uniform volume growth, uniform mean exit times and a common spectral dimension all persist. If the graph also satisfied $\PI_2(2)$, its volume growth and distance cutoffs would give doubling and the annular capacity bound at scale $r^2$. Then \paperref{regularity}{thm:kernel} would bound $S^{2T}(v,v)+S^{2T+1}(v,v)$ by $C T^{-\frac{Q}{2}}$ uniformly in $v$. The open ball convention is harmless here since one may apply the open ball estimate at a slightly larger radius and use doubling to pass to a closed ball.
+
+\subsection{Ball modulus and the dependence on the relative radius}
+
+Theorem~\ref{thm:main} allows the comparison constant in \eqref{eq:bcl} to depend on $\kappa$. In Lemma~\ref{lem:corridor} this dependence enters through the number of levels needed to bring the intermediate heights to a common value. Preserving the fine colors then gives many paths but no uniform constant as the terminal balls shrink. The distinction is substantive. For $\zeta=Q-p>1$, \paperref{modulus}{thm:main} forces $\PI_p(p)$ under a quantitative lower bound of order
+\[
+ A^{-Q-p^2/(\zeta-1)} r^\zeta
+\]
+on edge modulus between balls of radius $\frac{r}{A}$ at center distance $r$, for all $A\ge3$ on sufficiently large scales with paths confined to a fixed enlargement. Indeed the series in that theorem then diverges. The required annular capacity upper bound follows from volume and a linear distance cutoff. On disjoint balls, vertex and edge modulus are comparable on graphs of bounded degree. Assign to each edge the sum of its endpoint weights, or to each vertex the sum of its incident edge weights, and bound the two costs by the degree bound.
+
+At $\zeta=1$ the choice $\eta>\sigma\ge p$ in the present sign argument would require $\eta>Q-1$, impossible by \eqref{eq:eta}. For $p>1$ the constructions of \paperref{switches}{thm:main} cover the critical regime, and for $p=1$ the positive endpoint result is \paperref{modulus}{thm:endpoint}. A distinct source of positive results is the geometry of generalized Sierpi\'nski carpets, used in the Poincar\'e estimates of Murugan \cite[Theorem~1.2]{GSC}.
+
+Proposition~\ref{prop:cap} supplies local lower bounds on the cable with a constant for every relative radius. For $Q>p+1$ we can take $\sigma\ge p$. This gives failure of the implication in \cite[Question~1.5]{EB} with constants allowed to tend to zero. A fixed compactly supported cutoff tested against a point tending to infinity precludes a positive lower bound uniform in $A$, because $r^{Q-p}$ diverges. The multiplier $C_A>1$ in the formula printed there implies just such a uniform lower bound. Under that stronger bound, regularity, doubling and the cutoff upper estimate give the Poincar\'e inequality by \paperref{local}{thm:uniform}.
+
+\subsection{Reflected conductances and local regularity}
+Take $p=2$ and $Q>3$ with $\sigma\ge2$. Proposition~\ref{prop:cap} compares all the reflected conductances of the dumbbells in a single ball to $\frac{\mu(D)}{R^2}$. This is the condition on pp.~817--818 of \cite{BM}. The cable also satisfies metric doubling. The original graph has controlled weights in \cite[Definition~6.1]{BM}, since $\frac{1}{\deg(v)}$ is bounded below. The graph version with closed balls, terminal radii $\frac{R}{10}$ and $R\ge10$ in \cite[p.~8 of the author version]{Bar} follows from the same paths with the smaller terminal radius. The change in double counting of edges only changes a constant. The earlier example credited to Kozma in \cite[p.~818]{BM} fails metric doubling.
+
+There is a normalization issue in stating a conclusion about \cite[Problem~7.7]{BM}. Their Definition 7.4 calls for (B1)--(B4). Conditions (B1)--(B3) hold here by their Lemmas 6.6(b) and 6.7, including the local Harnack and Green kernel assumptions. Their Lemma 7.5(b) lists cable systems of controlled-weight graphs as examples of local regularity. The elementary local cutoff on such a system satisfies
+\begin{equation}\label{eq:b4}
+ \int_{B(x,r)}d\Gamma(\phi,\phi)\le C r^{-2}\mu(B(x,r))
+\end{equation}
+for a cutoff from $B(x,\frac{r}{2})$ to $B(x,r)$, by a piecewise linear function of the distance that is constant near both boundaries. Thus for the class of cables specified by Lemma 7.5(b), or with (B4) read as \eqref{eq:b4}, the requested implication fails.
+
+As printed on p.~815, (B4) has right side $C\mu(B(x,r))$. On an interior interval this has order $r$, whereas any such cutoff costs at least a constant times $\frac{1}{r}$. There is a direct incompatibility with the other axioms. Indeed by (B4) at radius $4s$, the definition of cutoff and the small-scale doubling in (B1),
+\[
+ \Cap_{B(x,8s)}(B(x,s))\le C\mu(B(x,4s))\le C'\mu(B(x,s)).
+\]
+But Assumption~2.5(ii), equation (2.8) of \cite[p.~786]{BM}, gives, for a fixed small $r$ and $0<s<r$,
+\[
+ \frac{\mu(B(x,s))}{\Cap_{B(x,8s)}(B(x,s))}
+ \le C(s/r)^{\gamma_2}
+ \frac{\mu(B(x,r))}{\Cap_{B(x,8r)}(B(x,r))},\qquad \gamma_2>0 .
+\]
+Assumption~2.3 gives a positive Dirichlet spectral bottom on small proper balls. Thus the last ratio is finite and the left side tends to zero, contradicting the printed bound. Our counterexample uses \eqref{eq:b4}.

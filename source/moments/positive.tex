@@ -1,0 +1,52 @@
+\section{The logarithmic moment in the plane}\label{sec:positive}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $d\ge3$, \eqref{eq:mid} gives $b_j\lesssim j^{-\frac{d}{2}}$, so the summability criterion in Section~\ref{sec:results} applies.
+
+Assume $d=2$, transience and \eqref{eq:log}. Put $\eta=\frac{p}{1+p}$. By Markov's inequality, the probability for a $Q$-step to have length greater than $\exp(j^{1-\eta})$ is $O(j^{-\eta})$. With probability at least $\exp(-C j^{1-\eta})$ all $j$ steps lie within this bound. The resulting displacement lies in a ball containing at most $\exp(C' j^{1-\eta})$ sites. By Cauchy--Schwarz applied to $a_{2j}=\sum_x Q^j(x)^2$,
+\begin{equation}\label{eq:logbound}
+              h(j)\le C j^{1-\eta},\qquad
+              h(j)-h(j-1)\le h(j)/j=O(j^{-\eta}).
+\end{equation}
+
+The remaining argument needs more than $j b_j\to0$. The extra logarithm in the estimate below lets us sum over the whole interval from $n^\eta$ to $n$. We claim that
+\begin{equation}\label{eq:little}
+                         b_j=o(1/(j\log j)).
+\end{equation}
+Take $R=j^{\frac{1}{2}-\frac{\eta}{16}}$ in Lemma~\ref{lem:smoothing}. We treat separately the cases of small and large mass beyond $R$.
+
+If $\sum_{|x|>R}Q(x)\le j^{-\frac{\eta}{2}}$, then
+\[
+             1-\phi(t)\le \tfrac12 t^{\mathsf T}\Sigma_R t+2j^{-\eta/2}.
+\]
+For $1\le l\le j^{\frac{\eta}{4}}$ this gives $\phi(t)^l\ge c$ on $t^{\mathsf T}\Sigma_R t\le \frac{c'}{l}$, with $c'>0$ sufficiently small and $j$ sufficiently large. Indeed on the ellipsoid $1-\phi\le \frac{1}{2l}$, and it lies inside the cube by the uniform lower bound on $\Sigma_R$. Integrating and using $\phi\ge0$ yields
+\[
+                 a_l\ge\frac{c}{l\sqrt{\det\Sigma_R}} .
+\]
+Since $\sum_l a_l<\infty$, summing over $j^{\frac{\eta}{8}}\le l\le j^{\frac{\eta}{4}}$ gives $\frac{\log j}{\sqrt{\det\Sigma_R}}\to0$ along such $j$. Estimate \eqref{eq:mid} proves \eqref{eq:little} in this case.
+
+If $\sum_{|x|>R}Q(x)>j^{-\frac{\eta}{2}}$, use \eqref{eq:logbound} in
+\[
+       \sum_y Q(y)\left(1-\frac{Q^j(y)}{a_j}\right)
+              =1-\frac{a_{j+1}}{a_j}\le Cj^{-\eta}.
+\]
+Every summand is nonnegative. Hence some $|y|>R$ satisfies $1-\frac{Q^j(y)}{a_j}\le Cj^{-\frac{\eta}{2}}$. The function
+\[
+          x\longmapsto \left(2-2Q^j(x)/a_j\right)^{1/2}
+\]
+is subadditive. It is the $L^2$ norm of $1-e^{\mathrm i t\cdot x}$ under the probability measure with density $\frac{\phi^j}{a_j}$ on the torus. By \eqref{eq:flat} it is at most $\frac{1}{2}$ throughout $|x|\le c\sqrt j$ for small $c>0$. Its value at $ky$ is $o(1)$ uniformly for $0\le k\le j^{\frac{\eta}{8}}$. Thus
+\[
+      Q^j(x+ky)\ge a_j/2
+       \quad(|x|\le c\sqrt j,\quad 0\le k\le j^{\eta/8}).
+\]
+These translates contain at least $c' j^{1+\frac{\eta}{16}}$ distinct sites. Indeed keeping every $(1+\lfloor \frac{2c\sqrt j}{|y|}\rfloor)$th translate gives disjoint balls and the spacing in $k$ is at most $Cj^{\frac{\eta}{16}}$. Summing squares gives $b_j\lesssim j^{-1-\frac{\eta}{16}}$. This proves \eqref{eq:little} also in the second case.
+
+It remains to sum the tilted terms of \eqref{eq:tilt}. Write $d_n=h(n)-h(n-1)$. For $i\le n^\eta$, \eqref{eq:logbound} gives $a_i e^{i d_n}\le C a_i$. These terms converge in sum to $\sum_i a_i$ by dominated convergence. For $n^\eta<i\le \frac{n}{2}$ concavity gives
+\[
+           a_i e^{i d_n}\le a_i\frac{a_{n-i}}{a_n}
+                     \le \frac{a_i^2}{a_{2i}}=b_i.
+\]
+Indeed $i d_n\le h(n)-h(n-i)\le h(2i)-h(i)$. By \eqref{eq:little} the sum in this interval tends to zero, since $\sum_{n^\eta<i\le n}\frac{1}{i\log i}$ stays bounded. The terms $a_i e^{i d_n}$ are nonincreasing for $i\le n$, so the remaining sum is at most three times the sum over $\lfloor \frac{n}{4}\rfloor\le i\le\lfloor \frac{n}{2}\rfloor$. This proves \eqref{eq:tilt} and \eqref{eq:ratio}.
+\end{proof}
+
+In particular condition \textup{(ii)} of Theorem~\ref{thm:plane} implies \textup{(i)}, since it gives $\Psi(r)\ge(\log r)^p$ for some $p>0$ and all sufficiently large $r$.

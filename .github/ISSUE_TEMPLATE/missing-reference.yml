@@ -1,0 +1,22 @@
+name: Missing reference or attribution
+description: Point to an earlier source for a result, idea, method or proof.
+body:
+  - type: textarea
+    id: here
+    attributes:
+      label: Passage in this collection
+      description: Give the article title and a theorem, page, passage or link.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Earlier source
+      description: Give the authors, title and the most precise location you have, such as a theorem, page, DOI or URL.
+    validations:
+      required: true
+  - type: textarea
+    id: connection
+    attributes:
+      label: Connection between the two passages
+      description: Identify the shared statement, argument or construction. Differences in the hypotheses are helpful.

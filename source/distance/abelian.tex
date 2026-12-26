@@ -1,0 +1,27 @@
+\section{A fixed bridge length on the integers}\label{sec:abelian}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(i)}]
+Use $K=\Z$, $S=\{-1,1\}$ and $\pi$ the identity. Denote the transition matrix on the line by $Q$. In a single coordinate the probability of reaching absolute value $k$ in $k$ steps is $p=2^{1-k}$. Under a bridge of length $n$ this probability is
+\[
+ q=p\,\frac{Q^{n-k}(k,0)}{p_n^K},\qquad 0\le q<p,
+\]
+where the numerator here refers to the line walk started at $k$. Indeed $p_n^K$ is the average of $Q^{n-k}(x,0)$ against the time-$k$ law. If $n-k\ge k$, the binomial coefficients are strictly larger at every interior point of this law than at the two extremes. If $n-k<k$, the two extremes cannot return in the remaining time and $q=0$.
+
+Take as $A$ those possible $k$-step endpoints for which the fraction of coordinates of absolute value $k$ is at least $\frac{p+q}{2}$. This set is symmetric and disjoint from $L$ since $k>r$. The weak law of large numbers gives
+\[
+ \PP(Y_k\in A)\longrightarrow1,\qquad
+ \PP(Y_k\in A\mid Y_n=e)\longrightarrow0\quad(h\to\infty).
+\]
+Under this conditioning the probability of $L$ tends to zero as well. Indeed the absolute value in a single coordinate equals $\min(k,n-k)>r$ with strictly positive probability by taking steps in one direction for the shorter part of the bridge and closing the path in the longer part. Use reversal if the shorter part comes last. The coordinates are independent. Choose $h$ sufficiently large and then $m$ sufficiently large. Lemmas~\ref{lem:metric} and~\ref{lem:conditioning} give \eqref{eq:separation} on the resulting subgroup of a free abelian group.
+
+\smallskip
+\noindent\emph{Reduction to one coordinate.}
+Only relations of length at most $n$ enter either probability. Indeed, a path of length $k$ ends within distance $r$ precisely when it can be completed to a closed path by at most $r$ more steps, and $k+r\le n$. Work in integer coordinates on the ambient group. First replace the first coordinate by its sum with all the coordinates in $E$, leaving the other coordinates unchanged. This is an invertible integer change of coordinates. Take an even $B$ larger than twice $n$ times the maximum absolute coordinate of any transformed generator. Map each vector $(v_1,\ldots,v_\ell)$ in these coordinates to
+\[
+ v_1+Bv_2+\cdots+B^{\ell-1}v_\ell .
+\] A sum of at most $n$ generators maps to zero only if its first coordinate is zero, by reduction modulo $B$. Dividing by $B$ and repeating gives the same conclusion in every coordinate. Thus the generating set retains its cardinality and symmetry, has no zero, and gives exactly the same two probabilities. Two ordinary generators that differ only in the sign of the first coordinate map to odd integers differing by two. They generate $\Z$. When $k\equiv r\bmod 2$, all images are odd by the parity computation in Section~\ref{sec:construction}. Reduction modulo a sufficiently large even integer preserves these relations as well, giving the finite cyclic case.
+
+\smallskip
+\noindent\emph{Higher rank.}
+Use this generating set on the first axis of $\Z^s$ and add the $2(s-1)$ signed coordinate vectors on the remaining axes. Deleting all the added steps from a path ending on the first axis preserves its endpoint and can only decrease the length. The distance to the origin along that axis is unchanged. The probability of any added step in $n$ trials is $O(m^{-2})$ for fixed $s$. A return involving added steps requires at least two of them, hence has probability $O(m^{-4})$. The probability of a return with none is bounded below by a positive constant times $m^{-2}$ by \eqref{eq:fixed} and \eqref{eq:noise}. Thus the change in both laws tends to zero, and $m$ may be chosen large enough at the outset. The sum of the coordinates modulo two gives the asserted bipartition.
+\end{proof}

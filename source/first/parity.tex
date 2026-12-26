@@ -1,0 +1,44 @@
+\section{Individual times and the endpoint at minus one}\label{sec:parity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+Assume $R_n\to1$ and $c>0$. Let $n$ be even. Take $m=a(n)$ from Lemma~\ref{lem:window}. Theorem~\ref{thm:classification} gives
+\[
+ s_m\sim1/G_n,\qquad
+ A_m:=\sum_{i=1}^m i f_i=\sum_{i=0}^{m-1}s_i-ms_m=o(ms_m).
+\]
+For the last step, a positive slowly varying nonincreasing sequence has Ces\`aro mean asymptotic to its last term. Indeed for $1\le i\le m$, iteration of $\frac{s_{\lfloor \frac{k}{2}\rfloor}}{s_k}\to1$ gives $\frac{s_i}{s_m}\le C (\frac{m}{i})^{\frac{1}{2}}$, and on $[\epsilon m,m]$ the ratios converge uniformly to one. The same iteration with any positive exponent shows $G_m^2=o(m)$.
+
+For $k=n,n+1$, denote by $B_k$ the probability of a return at $k$ with no visits at times $1,\ldots,m$ and $k-m,\ldots,k-1$. Inclusion and exclusion of the first and last short excursions gives
+\begin{equation}\label{eq:bridgepoly}
+\begin{aligned}
+ B_k&=p_k-2\sum_{i\le m}f_i p_{k-i}+\sum_{i,j\le m}f_i f_j p_{k-i-j}\\
+    &=\int t^{k-2m} H_m(t)^2\dd\mu(t),
+ & H_m(t)&=t^m-\sum_{i=1}^m f_i t^{m-i}.
+\end{aligned}
+\end{equation}
+Write $p_k^\pm=\int_{\{\pm t>0\}}|t|^k\,d\mu(t)$ and
+$c_m=1-\sum_{i\le m}(-1)^i f_i$. For $x\in[0,1]$,
+\[
+ |H_m(x)-s_m x^m|\le A_m(1-x),\qquad
+ |(-1)^m H_m(-x)-c_m x^m|\le A_m(1-x).
+\]
+Both follow by bounding $x^{m-i}-x^m$ by $i(1-x)$. Taking norms with weights $|t|^{k-2m}d\mu(t)$ on the corresponding half-axes, the errors are at most
+\[
+ C\frac{A_m}{m}\sqrt{p_{n-4m}}
+             =o(s_m\sqrt{u_n}).
+\]
+Here $\sup_{0\le x\le1}x^{2m}(1-x)^2\le \frac{C}{m^2}$, and Lemma~\ref{lem:window} bounds $p_{n-4m}$ by $C u_n$. We also have
+\begin{equation}\label{eq:twomoments}
+ 0\le p_n^\pm-p_{n+1}^\pm\le C u_n/m=o(s_m^2u_n)
+\end{equation}
+by the same estimate with a single power of $1-x$.
+
+The positive half of \eqref{eq:bridgepoly} contributes $s_m^2p_k^++o(s_m^2u_n)$. At $k=n+1$ the other half enters with a minus sign. Since $B_{n+1}\ge0$, its absolute contribution is $O(s_m^2u_n)$. The norm bound and $c_m\to c>0$ now give $p_{n+1}^-=O(s_m^2u_n)$, and \eqref{eq:twomoments} gives the same for $p_n^-$. Squaring on both halves therefore yields
+\[
+ B_k=s_m^2 p_k^++(-1)^k c^2 p_k^-+o(s_m^2u_n),\qquad k=n,n+1.
+\]
+The sum $B_n+B_{n+1}$ is asymptotic to $\frac{u_n}{G_n^2}$ by \eqref{eq:twomoments}. The sum $f_n+f_{n+1}$ has the same asymptotic by hypothesis. As $B_k\ge f_k$, each difference is $o(\frac{u_n}{G_n^2})$. Subtracting the two formulas and using \eqref{eq:twomoments} proves \eqref{eq:signed}.
+
+If there is an odd return, there is an odd $b$ with $f_b>0$. For large even $n$ we have $p_{n+1}\ge f_b p_{n+1-b}\ge f_b p_n$. Also $c>1-q=\lim \frac{1}{G_n}$. Subtract $G_n^{-2}(p_n-p_{n+1})$ in \eqref{eq:signed} and use the paired sum. The two individual equivalents hold precisely when
+$(c^2-G_n^{-2})(p_n-p_{n+1})=o(\frac{u_n}{G_n^2})$, giving \eqref{eq:point}. If $P\ge(-1+\delta)I$, the negative moments decay exponentially, while \eqref{eq:rootradius} holds. Then \eqref{eq:twomoments} gives the condition. If odd returns are impossible, the paired conclusion is already the desired formula.
+\end{proof}

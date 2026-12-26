@@ -1,0 +1,54 @@
+\section{Sharpness, time scales and the role of the assumptions}\label{sec:scope}
+
+\subsection{Sharp powers and exact probabilities}
+On $\Z^3$ with simple random walk, volume growth of degree three gives $a_n\asymp n^{-\frac{3}{2}}$ by \paperref{amenable}{lem:growth}. On a regular tree of degree $d+1\ge3$ the number of first returns of length $2n$ is
+\[
+             (d+1)d^{n-1}\frac1n\binom{2n-2}{n-1}.
+\]
+Indeed the successive distances form a positive excursion, with $d+1$ choices for the first step away from the root and $d$ for each subsequent step away. Dividing by $(d+1)^{2n}$ gives a lower bound of order $n^{-\frac{3}{2}}(\frac{2\sqrt d}{d+1})^{2n}$. The upper bound on the norm follows by applying $P$ to $d^{-\frac{\dist(o,\cdot)}{2}}$ and using the Schur test. Thus $\rho=\frac{2\sqrt d}{d+1}<1$. In both examples all three quantities bounded above in \eqref{eq:main} are of order $n^{-\frac{3}{2}}$. Summing the interior return probabilities on $\Z^3$ over even times $2m\le i\le4m$ on an even bridge of length at least $8m$ gives a lower bound of order $m^{-\frac{1}{2}}$ in \eqref{eq:middle}.
+
+More generally, if $a_n\sim n^{-\gamma}L(n)$ with $L$ slowly varying and $\gamma>0$, the midpoint probability is asymptotic to $2^\gamma a_n$ and $c_n\sim \exp(\gamma)a_n$. The first assertion follows by taking the quotient. For the second, bound $d_n$ between the two slopes of $-\log a_i$ on the intervals with endpoints $\lfloor(1-t)n\rfloor,n,\lceil(1+t)n\rceil$. After multiplication by $n$, the limiting bounds are $\frac{\log(1+t)\gamma}{t}$ and $-\frac{\log(1-t)\gamma}{t}$. Let $t\downarrow0$. This gives the precise difference between the last two estimates when the decay is regular.
+
+\subsection{The upper end of the spectrum}
+For a fixed walk with $\rho<1$, a bound on the diagonal at parameter $\frac{1}{\rho}$ by itself gives no comparison between $a_n$ and $a_{2n}$. In the proof, $D$ shifts the spectral parameter by a further factor $\exp(d_j)$. The power $D^i$ enters only up to a prescribed time, and only along intervals for which \eqref{eq:flat} controls its effect on a chosen vector. This is also where the common diagonal is used. A loop at the vertex reached after the initial drop has the same weight as a loop at the original vertex, so \eqref{eq:visitidentity} holds without any comparison constant. Replacing that identity by an inequality with a fixed large factor would overwhelm the saving $\frac{\Gamma}{2}$ in \eqref{eq:discount} when all available drops are small. The finite-state argument for the unconditioned probabilities in \paperref{power}{thm:quasi} can instead use several consecutive drops to compensate for a fixed factor.
+
+\subsection{Long jumps at spectral radius one}
+On $\Z$ the distribution with mass $\frac{1}{2}$ at $0$ and remaining masses proportional to $|j|^{-1-\alpha}$, $\frac{2}{3}<\alpha<1$, gives $a_n\asymp n^{-\frac{1}{\alpha}}$ by Fourier inversion, as in \paperref{power}{sec:scope}. It is transient but its midpoint probability is of larger order than $n^{-\frac{3}{2}}$. The graph of any fixed set of large steps has at most linear growth. Formula \eqref{eq:improved} requires growth of a component at a fixed threshold. For a planar obstruction even to the ratio limit, see \paperref{moments}{thm:plane}.
+
+
+\subsection{The volume exponent}
+
+For \eqref{eq:volume}, the exponent $\delta$ can be arbitrarily close to one. The constants in the proof depend on its distance from one. At the record indices the entropy bound leaves a power $V_n^{-\frac{g}{2}}$ after multiplication by $V_n^\delta$. This controls the size of the radius at which we must begin. A second use of $g>0$ is the estimate at short times, where the number of available vertices is reduced in two stages. Merely sending $\delta$ to one in this argument gives no uniform estimate.
+
+If $W(CR)\ge W(R)^p$ eventually for some fixed $C,p>1$, then \eqref{eq:volume} holds for \emph{every} positive exponent after a reduction of the radius constant. Indeed apply it first with $\delta=\frac{1}{2}$, iterate the volume inequality $k$ times and use exponent $\frac{p^k}{2}$ with radius constant $\frac{\xi}{C^k}$. This applies in particular if $\log W(R)\asymp R^\gamma$ for some $\gamma>0$.
+
+The weighted volume can substantially exceed the volume at every fixed threshold. Here is a comparison of the volume functions. Let $G$ be any finitely generated group of superpolynomial subexponential growth, with ball sizes $V_G$ for a finite symmetric generating set. On the direct product of $G$ with the restricted direct sum of the finite groups
+\[
+           (\Z/2\Z)^{m_j}\rtimes(\Z/m_j\Z),\qquad j\ge1,
+\]
+use the cyclic shift action in each semidirect product. Put mass $\frac{1}{2}$ at the identity, spread $\frac{1}{4}$ uniformly over the chosen generators of $G$ and split mass $2^{-j-2}$ equally among the toggle at zero, the shift and its inverse in factor $j$. Take $m_j\ge3$. The kernel is symmetric and positive semidefinite by laziness. Its norm is one. Indeed use normalized indicators of a ball in $G$ times the first $k$ finite factors, with all other coordinates trivial. Along radii with $\frac{V_G(R+1)}{V_G(R)}\to1$ the loss in the quadratic form from $G$ tends to zero by the boundary size bound. Such radii exist by subexponential growth. The other loss is at most the tail $\sum_{j>k}2^{-j-2}$.
+
+For a fixed threshold $w>0$ only finitely many additional factors are available, so $V(R)\le C_w V_G(R)$. On the other hand, all configurations in factor $j$ with cursor back at zero are reachable in at most $2m_j$ steps. Thus
+\[
+          W(R_j)\ge2^{m_j},\qquad
+                R_j=2m_j\sqrt{3\cdot2^{j+2}}.
+\]
+By subexponential growth choose $m_j\ge j+3$ so large that $j\log V_G(jR_j)\le \frac{m_j}{2}$. Then $\frac{W(R_j)}{V(CR_j)^p}\to\infty$ for any fixed $C,p,w>0$. This comparison concerns the volume functions in the upper bounds. It makes no assumption of a matching lower estimate for $c_n$.
+
+\subsection{A polynomial lower bound of high degree}
+
+\begin{corollary}\label{cor:high}
+For a given $0<\delta<1$, the conclusion \eqref{eq:volume} of Theorem~\ref{thm:kernel}\textup{(ii)} holds if its superpolynomial growth hypothesis is replaced by
+\[
+             V(R)\ge c R^D\quad(R\ge1),\qquad D\ge 10^{18}/(1-\delta).
+\]
+\end{corollary}
+\begin{proof}
+Write $g=1-\delta$ as before. We check the uses of superpolynomial growth in Sections~\ref{sec:extended}--\ref{sec:packing}. The entropy estimate gives $V_n\lesssim n^{\frac{3}{g}}$ as before. Therefore $r_n^*\lesssim n^{\frac{3}{Dg}}$ and $\epsilon^{-1}\lesssim(r_n^*)^2$. In particular $(r_n^*)^3=o(\sqrt n)$ and $n\epsilon\to\infty$, so the slope estimates and \eqref{eq:startphi} hold unchanged.
+
+At the initial scale $H_0\lesssim n^{\frac{3}{10^9}}$ and $r_0\lesssim H_0^{\frac{1}{Da}}\le H_0^{10^{-9}}$. Thus $w_n^{-1}\le H^{10^{-8}}$ eventually. If any later scale is used, the stopping volume is attained by radius $C n^{\frac{4+\frac{3}{g}}{D}}$, so $H\lesssim n^{7\cdot10^{-12}}$ even at the last scale. This proves \eqref{eq:sizes}. The volume at every later radius $\frac{r}{2}$ is at least a multiple of $H^{\frac{D}{10^6}}$, which gives \eqref{eq:room}. The first scale still has volume at least $V_n$ at radius $\frac{r_0}{2}$.
+
+Finally $R=\lceil H^{1000}\rceil$ dominates $(r_n^*)^3$ and $\epsilon^{-1}\log V_n$, by $r_n^*\lesssim H^{10^{-9}}$ and $\log V_n\le a^{-1}\log H$. Thus \eqref{eq:longrel} and both estimates at short times in \eqref{eq:remaining} still apply. No other change is needed.
+\end{proof}
+
+This sufficient degree keeps all numerical choices in the proof fixed. At smaller degrees the number of vertices available in \eqref{eq:room} can be smaller than the number required by \eqref{eq:remaining}. When $V(R)\asymp R^D$ with $D\ge5$, \paperref{sharp}{thm:sharp} uses the Green energy of a probability on the possible endpoints. For example, for $D\ge7$ it gives $n^{\frac{3}{2}}c_n\lesssim(d_n+\frac{1}{n})^{\frac{D-3}{2}}$. For all superquadratic growth, the capacity of a ball gives a summable estimate in \paperref{core}{thm:core}.

@@ -1,0 +1,159 @@
+\section{Occupation times in the current stage}\label{sec:time}
+
+We now apply the moment estimate to the chambers in groups up to $j$ of stage $s$, with budget as in \eqref{eq:budget}. When a chamber is large relative to the budget, the probability of reaching it is as important as its mean occupation. We retain both estimates in summing over the different sizes.
+
+\subsection{Two geometric progressions}
+
+The following estimate allows simultaneous use of all the chamber sizes at one stage. Retain $a_k,\gamma_k,\rho,M_i$ from \eqref{eq:coeff}, \eqref{eq:parameters} and \eqref{eq:sizes}.
+
+\begin{lemma}\label{lem:combine}
+Let $\mathcal A$ be any subset of the retained pairs $(i,k)$ at one stage. Suppose that for every integer $p\ge1$ the nonnegative integer-valued random variables $Y_{i,k}$ satisfy
+\[
+ \EE Y_{i,k}^p\le p!\,(C_1\rho M_i a_k^2/\gamma_k)^p\,\gamma_k/a_k,\qquad
+ \PP(Y_{i,k}>0)\le C_1\gamma_k/a_k.
+\]
+Then, with a constant depending only on $C_1,\ell,\delta$ and $q$,
+\[
+ \cT\left(\sum_{(i,k)\in\mathcal A}Y_{i,k}\right)
+ \le C\rho\sum_{(i,k)\in\mathcal A}M_i .
+\]
+\end{lemma}
+\begin{proof}
+For $u=(i,k)$ put
+\[
+ p_k=\frac{\gamma_k}{a_k},\qquad
+ t_u=\frac{\rho M_i a_k^2}{\gamma_k},\qquad
+ f_u(t)=p_k\min(1,t_u/t),\qquad t>0.
+\]
+Then $\EE Y_u^p\le p!(C_1 t_u)^p p_k$ for all integers $p\ge1$. The first moment and the exponential series give
+\[
+ \EE Y_u\le C_1p_k t_u,\qquad
+ \EE \exp(Y_u/(2C_1t_u))\le 2.
+\]
+Truncate at $a_k^{q+2}t_u$, putting $Z_u=\min(Y_u,a_k^{q+2}t_u)$. For $x\ge0$ we have
+\[
+ \PP(Y_u-Z_u>x)\le2\exp\big(-(a_k^{q+2}+x/t_u)/(2C_1)\big).
+\]
+Integration gives $\|Y_u-Z_u\|_p\le C p t_u\exp(-\frac{c a_k^{q+2}}{p})$. For $p<2a_k^q$ the exponential is at most $e^{-\frac{c a_k^2}{2}}\le C'a_k^{-3}$. For $p\ge2a_k^q$, the index $n_k\in\mathcal G$ contributes $a_k^3$ to $Q(p)$. Consequently
+\[
+ \|Y_u-Z_u\|_*\le C t_u a_k^{-3}\le C\rho M_i,
+\]
+using $\gamma_k^{-1}\le a_k$. The triangle inequality and \eqref{eq:tools} control the sum of the excesses, so it remains to treat the $Z_u$.
+
+At time $t>0$ retain the set $\mathcal A(t)$ of pairs with $a_k^{q+4}t_u\ge t$. For fixed $k$ the numbers $t_u$ increase geometrically by a factor of two in $i$. Hence the discarded variables satisfy the deterministic bound
+\[
+ \sum_{u\notin\mathcal A(t)} Z_u
+ \le \sum_{k=1}^L \sum_{i:\,a_k^{q+4} t_{(i,k)}<t} a_k^{q+2} t_{(i,k)}
+ \le \sum_{k=1}^L 2t/a_k^2\le t/2.
+\]
+In these sums only pairs in $\mathcal A$ are considered. Consequently
+\[
+ \PP\left(\sum_{u\in\mathcal A} Z_u>t\right)
+ \le\sum_{u\in\mathcal A(t)}\EE\min(1,2Y_u/t)
+ \le 2 C_1\sum_{u\in\mathcal A(t)}f_u(t).
+\]
+The first inequality uses subadditivity of $\min(1,\cdot)$. If $u\in\mathcal A(t)$, then $f_u(t)\ge \frac{p_k}{a_k^{q+4}}\ge a_k^{-q-6}\ge a_k^{-2q}$. Thus we use $\ell$ only at controlled arguments.
+
+Take $C_1\ge1$ and put $w=\min(1,2 C_1\sum_{u\in\mathcal A(t)}f_u(t))$. If both $u=(i,k)$ and $v=(i',l)$ belong to $\mathcal A(t)$ with $k\le l$, then $w\ge f_v(t)$ and $\ell(\frac{1}{w})\le \ell(a_l^{2q})\le\frac{1}{\gamma_l}$ by \eqref{eq:pay}. Expanding the square in $\Phi(w)$, using symmetry and extending each pair integral to all times, we obtain
+\[
+ \cT\left(\sum_{u\in\mathcal A} Z_u\right)
+ \le 8 C_1^2\sum_{\substack{u,v\in\mathcal A\\ k\le l}}
+ \frac{1}{\gamma_l}\int_0^\infty f_u(t)f_v(t)\,dt .
+\]
+For $T,U>0$,
+\[
+ \int_0^\infty\min(1,T/t)\min(1,U/t)\,dt
+ \le T^{3/4}\int_0^\infty t^{-3/4}\min(1,U/t)\,dt
+ \le C T^{3/4}U^{1/4}.
+\]
+Consequently the integral for $u,v$ is bounded by
+\begin{align*}
+ C\frac{p_kp_l}{\gamma_l}t_u^{3/4} t_v^{1/4}
+ &= C\rho M_i^{3/4}M_{i'}^{1/4}
+       \left(\frac{a_k}{a_l}\right)^{1/2}
+       \left(\frac{\gamma_k}{\gamma_l}\right)^{1/4}\\
+ &\le C\rho(M_i+M_{i'})\,2^{-(|i-i'|+|k-l|)/4}.
+\end{align*}
+For the last step use $\frac{M_i}{M_{i'}}=2^{i-i'}$, $\frac{a_l}{a_k}=4^{l-k}$ and
+$\frac{\gamma_k}{\gamma_l}\le 2^{\frac{l-k}{4}}$. Summing both geometric factors proves the lemma.
+\end{proof}
+
+\subsection{Application to a volume budget}
+
+Fix $A,v$ as in \eqref{eq:budget}. Let $Y_{i,k}$ be the number of visits to the $k$th chamber of group $i$ in stage $s$ before $\tau_A$. For $i\le j$ these chambers are kept in full in the comparison domain $D$. The estimate \eqref{eq:chmean} gives
+\begin{equation}\label{eq:time}
+ \EE_o Y_{i,k}\le C M_i U(x_{i,k}).
+\end{equation}
+To bound the probability of entry, ground the whole chamber in $D$ and leave the rest unchanged. The current reaching the newly grounded chamber equals its hitting probability before exit from $D$, by counting transitions into it. The starting voltage on each lead can only decrease. It follows that
+\begin{equation}\label{eq:hit}
+ \PP_o(Y_{i,k}>0)\le W U(x_{i,k})/d_k
+ \le\frac{\gamma_k}{\rho a_k^2}U(x_{i,k}).
+\end{equation}
+
+\subsection{Testing the energy on a chamber}
+
+Fix one such chamber $E$ in group $i\le j$ of type $k$, and write $h=j-i$. The comparison domain $D$ contains $E$. We verify \eqref{eq:test} for $E$ with
+\begin{equation}\label{eq:chT}
+ T=C\rho M_i
+ \begin{cases}
+  a_k^2/\gamma_k+hS,& j\le N-b,\\
+  a_L^3+hS,&j>N-b .
+ \end{cases}
+\end{equation}
+Take $f=0$ outside $D$. By \eqref{eq:gap} it suffices to bound the squared mean of $f$ on $E$ by $\frac{C T\cE(f)}{M_i}$, since $m\le3$ and $T\ge1$ by $M_i\ge W$. We give each bound for a squared difference of means as a multiple of $\cE(f)$.
+
+First move from the chamber mean to the mean over its $W$ lead endpoints. By \eqref{eq:gap} this costs at most $\frac{C_*}{W}$. Moving along the leads to the mean at $x_{i,k}$ costs at most $\frac{d_k}{W}\le\frac{2\rho a_k^2}{\gamma_k}$ by Cauchy--Schwarz on the $W$ paths.
+
+Suppose $j\le N-b$. Use the later chamber of the same type $k$ in group $j+\frac{a_k}{S}\le N$. Its attachment is at $B+\frac{k-1}{L}$ with $B=jS$, exactly $a_k+hS$ beyond $x_{i,k}$. Moving along the $W$ parallel paths between these sections costs $\rho(a_k+hS)$. At least half the vertices of the later chamber are grounded. Moving down its leads and bounding the squared mean at their ends costs at most
+\[
+ 2(d_k+2C_*)/W\le C\rho a_k^2/\gamma_k ,
+\]
+using \eqref{eq:gap} on a function vanishing on at least half the chamber. Cauchy--Schwarz for this fixed number of comparisons gives the first bound in \eqref{eq:chT}.
+
+For $j>N-b$ move instead to the final section of the stage, at cost at most $\rho(2a_L+hS)$. Pass to the first section of the next stage at cost $\frac{C}{W}$ by \eqref{eq:join}. In the next stage, denoted by primes, move down the paths and leads to the first chamber of type 1. It too has at least half its vertices grounded. The cost is bounded by
+\[
+ C\rho'\big(a'_{L'}+S'+(a'_1)^2/\gamma'_1\big)
+ \le C(L')^{12}4^{-17L'}\le C\rho,
+\]
+as in \eqref{eq:start}--\eqref{eq:start2}. Since $\frac{a_k^2}{\gamma_k}\le a_L^3$, this completes \eqref{eq:chT}.
+
+The proof of \eqref{eq:chmean} also gives
+\[
+ \left(\sum_{x\in E}m(x)u(x)^2\right)^{1/2}
+ \le C\big(\sqrt{M_i}+W/d_k\big)U(x_{i,k})
+ \le C\sqrt{M_i}\,U(x_{i,k}),
+\]
+where $d_k\ge4C_*\sqrt W$. Thus Lemma~\ref{lem:moments} yields
+\begin{equation}\label{eq:moment}
+ \EE_o Y_{i,k}^p\le C p!\,T^{p-1} M_i U(x_{i,k}).
+\end{equation}
+
+\subsection{Summing over chambers}
+
+Let $Y$ be the time before $\tau_A$ spent in ordinary chambers of stage $s$ for which $A$ contains more than half the vertices. Each such chamber has $i\le j$ and the sum of their full sizes, counting every chamber, is at most $2v$.
+
+For $j\le N-b$, consider first the pairs with $hS\le a_k$. Lemma~\ref{lem:atten} gives $U(x_{i,k})\le3\rho a_k$. Thus \eqref{eq:hit} and \eqref{eq:moment} give the two hypotheses of Lemma~\ref{lem:combine}, since
+\[
+ T\le C\rho M_i a_k^2/\gamma_k,
+ \qquad M_i U(x_{i,k})\le3(\rho M_i a_k^2/\gamma_k)(\gamma_k/a_k).
+\]
+The contribution of these pairs to $\cT$ is at most $C\rho v$.
+
+For $hS>a_k$ we have $h>S^3 4^k$. Now $T\le C\rho M_i(hS)^3$ and $M_i U(x_{i,k})\le C\rho M_i hS$. By \eqref{eq:moment} and $p!\le p^p$,
+\[
+ \sum_{\substack{i,k\\hS>a_k}}\|Y_{i,k}\|_*
+ \le C\rho M_j\sum_{k\ge1}\sum_{h>S^3 4^k} 2^{-h}(hS)^3
+ \le C'\rho M_j .
+\]
+Indeed $S\le h$ on this range and there are at most $h$ choices of $k$ for each $h$. As $M_j\le2v$, the triangle inequality and \eqref{eq:tools} prove
+\begin{equation}\label{eq:bulk}
+ \cT(Y)\le C\rho v \qquad (j\le N-b).
+\end{equation}
+
+For $j>N-b$, use the second bounds in Lemma~\ref{lem:atten} and \eqref{eq:chT} for every chamber. From \eqref{eq:moment} the same argument gives
+\begin{equation}\label{eq:end}
+ \cT(Y)\le C\sum_{i,k}\|Y_{i,k}\|_*
+ \le C\rho L M_j\sum_{h\ge0}2^{-h}(a_L^3+hS)
+ \le C'\rho L M_j a_L^3 .
+\end{equation}
+Here we use $M_j$ itself, since the budget may extend far past the last chamber size of this stage.

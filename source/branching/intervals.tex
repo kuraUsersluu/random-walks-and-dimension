@@ -1,0 +1,74 @@
+\section{Crossing an interval}\label{sec:intervals}
+
+For $1\le k\le l$ take the paths of length $l$ from 0 to $k$ that stay in $[0,k]$. Denote by $\nu^+_{l,k}$ the distribution of the lamps on these paths, with their original probabilities. This is a subprobability of total mass equal to the probability of the restriction on the cursor. Use $\nu^-_{l,k}$ for paths from 0 to $-k$ staying in $[-k,0]$. Ignore empty families. For $0\le t\le1$ put
+\begin{equation}\label{eq:directions}
+           \Lambda_\pm(t)=\sup_{l,k}
+              \frac1l\log\sum_x \nu^\pm_{l,k}(x)^{1-t}.
+\end{equation}
+Each function is convex and Lipschitz, since every nonzero atom is at least the $l$th power of the least positive step probability. In one direction any two such path families concatenate with their lamps on disjoint edge sets. Consequently the configuration after concatenation determines both configurations and the restricted masses multiply. Repeating a family on successive intervals gives
+\[
+                         \Lambda(t)\ge\max\{\Lambda_+(t),\Lambda_-(t)\}.
+\]
+Indeed for lengths divisible by $l$ the unrestricted sum dominates the corresponding product, and the unrestricted limit exists.
+
+\begin{lemma}\label{lem:split}
+Separate paths according to the order of the first visits to the two extreme cursor positions. Write $p_n^+$ for the endpoint subprobability when the minimum comes first, $p_n^-$ when the maximum comes first. Then for $n\ge1$ and $0\le t\le1$,
+\[
+      \sum_x p_n^\pm(x)^{1-t}
+          \le (2n+1)^5 \exp\big(n\max\{\Lambda_\pm(t),t\log M\}\big).
+\]
+In particular $\Lambda(t)=\max\{\Lambda_+(t),\Lambda_-(t)\}$ if this maximum is at least $t\log M$.
+\end{lemma}
+\begin{proof}
+Specify the extreme positions, the times of their first visits and the final position. There are at most $(2n+1)^5$ choices. The path between these two visits crosses the interval between the extremes. Write $k$ for its width and $l$ for the duration of this crossing. Relax the first-visit restrictions on the middle part, keeping the two endpoints and the requirement to stay in the interval. After translation its measure on the lamps is $\nu^\pm_{l,k}$. The other two parts, of lengths $r$ and $s$ with $r+s=n-l$, are constrained only by the specified endpoints and the range and by their own first-visit conditions. Their joint mass is at most one.
+
+The middle part makes all first lamps independent uniforms, independent of the second lamps, since every edge is crossed. Thus the two other parts may change only the distribution of the second lamps. The initial part ends at one extreme and the final part starts at the other. They touch at most the $r$ edges nearest the first extreme and the $s$ edges nearest the second. Their combined additions have a subprobability law supported on at most $M^{r+s}$ configurations. Its sum of powers $1-t$ is at most $M^{t(r+s)}$ by concavity. This support bound holds for all these paths together because the extreme positions were fixed.
+
+For two finite subprobabilities the sum of powers $1-t$ of their convolution is at most the product of the corresponding sums, by subadditivity of $x^{1-t}$ on the positive half-line. At $t=1$ use the support sizes. Thus the contribution of these specified data is at most
+\[
+                   \exp\big(l\Lambda_\pm(t)+(n-l)t\log M\big).
+\]
+Sum over the choices using the same subadditivity. Combining the two directions proves the last assertion.
+\end{proof}
+
+\subsection{Two nearly affine functions}
+
+For each of the two directions write $\theta$ for the probability of a step in that direction and $K$ for the number of equally likely choices of lamps on a single such step. Thus
+\[
+                   (\theta_+,K_+)=(p,mM),\qquad
+                   (\theta_-,K_-)=(1-p,m).
+\]
+Write
+\[
+   A_\pm(t)=\theta_\pm^{1-t}K_\pm^t,\qquad
+   z_\pm=\log(K_\pm/m)-\log\theta_\pm .
+\]
+In particular $\log A_\pm(t)=t\log m+\log\theta_\pm+t z_\pm$.
+
+\begin{lemma}\label{lem:lines}
+For every $0\le t\le1$,
+\begin{align*}
+ \log A_+(t)&\le\Lambda_+(t)\le\log\big(A_+(t)+(1-p)^{1-t}\big),\\
+ \log A_-(t)&\le\Lambda_-(t)\le\log\big(A_-(t)+p^{1-t}M^t\big).
+\end{align*}
+For fixed $M$ and $p$ in a compact subinterval of $(0,1)$ the errors $\Lambda_\pm(t)-\log A_\pm(t)$ tend uniformly to zero on every $[\delta,1]$, $\delta>0$, as $m\to\infty$.
+\end{lemma}
+\begin{proof}
+The straight paths give the lower bounds. For any sequence with $u$ right steps and $d$ left steps the mass is $p^u(1-p)^d$. On a positive crossing the first lamps occupy at most $u$ edges, on a negative crossing at most $d$. In both cases the second lamps occupy at most $u$ edges. Conditional on this sequence all touched lamps are uniform and independent. Its contribution to the power sum is at most $A_+(t)^u(1-p)^{(1-t)d}$ in the first case, at most $A_-(t)^d(p^{1-t}M^t)^u$ in the second. Sum over the sequences using subadditivity, then the binomial theorem.
+\end{proof}
+
+At $t$ close to zero we shall also need a strict improvement over a straight path. The following estimate holds for any fixed $C>0$.
+\begin{lemma}\label{lem:small}
+Fix $M$ and a compact interval of choices of $p$ in $(0,1)$. There exists $\epsilon>0$ such that for all sufficiently large $m$ and $0\le t\le \frac{C}{\log m}$,
+\[
+                          \Lambda_\pm(t)\ge \log A_\pm(t)+\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Use a crossing of length $l$ and width $l-2$ with one step against the direction. The contrary step can be in any position from 2 to $l-1$. These paths have total mass $(l-2)\theta^{l-1}(1-\theta)$. In the positive direction all lamps are uniform. In the negative direction retain only the first lamps, since projection can only decrease the power sum. The resulting lower bound for the difference in the lemma is
+\[
+    \frac1l\left((1-t)\log\left((l-2)\frac{1-\theta}{\theta}\right)
+                         -2t\log K\right).
+\]
+On the stated range, $t\log K\le C+o(1)$. Choose $l$ large and fixed, and then take $m$ sufficiently large.
+\end{proof}

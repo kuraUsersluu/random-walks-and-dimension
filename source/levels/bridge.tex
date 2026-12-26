@@ -1,0 +1,35 @@
+\section{The interior of the bridge}\label{sec:bridge}
+
+Split the $N$ steps at time $j$. The two independent pieces have maximum levels distributed as $M_j$ and $M_{N-j}$. Given levels $i,l$, their endpoints agree with probability $2^{-\max(i,l)}$. Agreement is exactly the event of return since every element is its own inverse. Under this conditioning the common value is uniform on $V_{\min(i,l)}$.
+
+We can sample the conditioned levels as follows. Draw $W$ with law $w(N)$ and, given $W$, draw $I,J$ independently with the laws of $M_j,M_{N-j}$ each conditioned to be at most $W$. Indeed for $m\ge\max(i,l)$ the joint probability at $(W,I,J)=(m,i,l)$ is
+\[
+              e^{b_N}2^{-m-1}\PP(M_j=i)\PP(M_{N-j}=l).
+\]
+Summing over $m$ gives the required tilt by $2^{-\max(i,l)}$. It also proves the geometric description of $W$ after~\eqref{eq:b}.
+
+For each integer $r\ge0$, H\"older's inequality yields
+\begin{align*}
+        \PP(W-I\ge r)
+             &=e^{b_N}\sum_{m\ge r}2^{-m-1}F_m^{N-j}F_{m-r}^j\\
+             &\le e^{b_N}(e^{-b_N})^{1-j/N}
+                         (2^{-r}e^{-b_N})^{j/N}
+               =2^{-rj/N}.
+\end{align*}
+The corresponding bound for $W-J$ is $2^{-\frac{r(N-j)}{N}}$. With $K=\min(I,J)$ we obtain
+\[
+             \EE(W-K)\lesssim\frac{N}{\min(j,N-j)},\qquad
+             |H(W)-H(K)|\le H(W-K)\le c(1+\EE(W-K)).
+\]
+The last bound compares the probabilities of $W-K$ with $2^{-r-1}$, using nonnegativity of relative entropy. All entropies here are finite because $w_m(N)\le e^{b_N}2^{-m-1}$.
+
+Let $X$ be the position at time $j$ on the bridge, and $D$ its last nonzero coordinate, again using zero for the origin. Given $K$, $X$ is uniform on $V_K$, so $\PP(K-D\ge r)\le2^{-r}$. Consequently $H(K\mid X)\le H(K-D)=O(1)$ and
+\begin{align*}
+          H(X)&=c\EE K+H(K)-H(K\mid X)\\
+              &=c\EE W+H(w(N))+O\left(\frac{N}{\min(j,N-j)}\right).
+\end{align*}
+Differentiating~\eqref{eq:b} gives $b'_N=\sum_m w_m(N)\tau_m$, omitting zero weights. This is justified by the uniform bound on $x e^{-sx}$ for $x\ge0$ and $s$ bounded away from zero. Expanding $-\log w_m(N)$ therefore gives
+\[
+                   c\EE W=H(w(N))+b_N-Nb'_N-c.
+\]
+Substitution proves~\eqref{eq:bridge} and completes the proof of Theorem~\ref{thm:binary}.

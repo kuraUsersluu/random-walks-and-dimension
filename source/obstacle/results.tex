@@ -1,0 +1,49 @@
+\section{Sharp bounds at the critical growth exponent}\label{sec:results}
+
+Let $P$ be an irreducible transition matrix on a countably infinite state space, reversible with respect to a measure $m$ with $1\le m(x)<\infty$. Start the chain at $o$. For $v>0$ put
+\[
+ T(v)=\inf\{\EE_o\tau:\ \PP_o(X_\tau=x)\le m(x)/v\ \text{for every }x\}.
+\]
+The infimum is over almost surely finite stopping times, with independent randomization allowed. We include time zero. Write
+\[
+ p_j=\frac{P^j(o,o)}{m(o)},\qquad h(n)=p_{2n},\qquad S_n=\sum_{0\le j<n}p_j .
+\]
+The even times cover periodic chains. Throughout, $\lesssim$ and $\asymp$ allow constants depending on the fixed chain and the parameters in the hypotheses, independent of the time and volume variables.
+
+The identity $2\int_0^\infty \frac{T(v)\dd v}{v^2}=\sum_{j\ge0}p_j$ of \paperref{stopping}{thm:green} determines recurrence from the whole curve. The logarithmic growth rate of $T$ gives information about individual return probabilities. In particular, $T(v)=v^{1+o(1)}$ implies $h(n)=n^{-1+o(1)}$ by \paperref{dimensions}{prop:critical}. We examine the factors hidden in this last estimate.
+
+Fix $\delta\in\R$. For $v\ge1$ use the functions
+\begin{equation}\label{eq:LM}
+ L(v)=(1+\log v)^\delta,\qquad M(v)=1+\int_1^v L(y)\frac{\dd y}{y}.
+\end{equation}
+Thus $M(v)$ has order $(\log v)^{1+\delta}$ for $\delta>-1$, $\log\log v$ for $\delta=-1$, and one for $\delta<-1$. The ratio $\frac{M(v)}{L(v)}$ tends to infinity in all three cases. Its logarithm is comparable to $\log\log v$.
+
+\begin{theorem}\label{thm:critical}
+If $T(v)\asymp v L(v)$ for large $v$, then for large $n$
+\begin{equation}\label{eq:sharp}
+ \frac{L(n)^2\log\log n}{n M(n)}
+ \ \lesssim\ h(n)\ \lesssim\
+ \frac{L(n)\log\log n}{n}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:tree}
+For each $\delta\in\R$ there is a reversible walk on a weighted tree of maximum degree three with holding probabilities at least $\frac{1}{2}$, for which $T(v)\asymp v L(v)$ and each side of \eqref{eq:sharp} is attained up to a constant on an infinite sequence of times.
+\end{theorem}
+
+For example, when $T(v)\asymp v$, the two extreme orders differ by a factor $\log n$. When $T(v)\asymp \frac{v}{\log v}$, the lower order is $\frac{1}{n(\log n)^2}$ and the upper order is $\frac{\log\log n}{n\log n}$. Both examples are recurrent.
+
+\begin{theorem}\label{thm:sum}
+Under the hypothesis of Theorem~\ref{thm:critical},
+\begin{equation}\label{eq:sum}
+ S_n=2\int_0^n T(v)\frac{\dd v}{v^2}+O(L(n)\log\log n).
+\end{equation}
+The order of the error is best possible. If $T(v)\sim c v L(v)$ with $c>0$, then
+\begin{align*}
+ S_n &\sim \frac{2c}{1+\delta}(\log n)^{1+\delta} &&(\delta>-1),\\
+ S_n &\sim 2c\log\log n &&(\delta=-1),\\
+ \sum_{j\ge n}p_j &\sim \frac{2c}{|1+\delta|}(\log n)^{1+\delta} &&(\delta<-1).
+\end{align*}
+\end{theorem}
+
+The proof starts with the occupation density before an optimal stop. Telescoping the equation for this density compares $S_n$ with its value at the root. To bound $h(n)$ from below, we kill the walk on leaving the set where the density is positive. Comparing two terminal bounds gives a finite sum of survival probabilities in this set. Their log-convexity at even times bounds the sum in terms of its last term. Section~\ref{sec:range} gives a second use of this comparison, a proof of the necessary spectral dimension bounds of \paperref{dimensions}{thm:range}. Sections~\ref{sec:tree} and~\ref{sec:returns} construct the examples.

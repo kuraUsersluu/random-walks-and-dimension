@@ -1,0 +1,104 @@
+\section{Local energy of a normalized column}\label{sec:energy}
+
+Our input is the estimate of \paperref{barrier}{prop:smooth}. Let $Q$ be as in Theorem~\ref{thm:core}. For even $j$ with $\frac{n}{5}\le j\le \frac{n}{2}$ assume
+\begin{equation}\label{eq:slope}
+                         d_{j/2}-d_n\le C_0/n .
+\end{equation}
+Retain an invariant symmetric set of off-diagonal entries of $Q$ of mass at least $w$ each, with the other mass placed on the diagonal as in $B$. Put
+\begin{equation}\label{eq:e}
+              \epsilon=\cE_B\left(Q^{j/2}\one_{\{o\}}/\sqrt{a_j}\right).
+\end{equation}
+For $\epsilon>0$ the estimate is
+\begin{equation}\label{eq:barrier}
+            c_n\lesssim n^{-3/2}\epsilon^{-1/2}
+                   (\log(2/\epsilon))^{5/2}\sum_{i=0}^n c_i.
+\end{equation}
+The constant can depend on $w$ and $C_0$. This estimate is most useful when the column varies substantially across some of the retained edges. In the opposite case the column of $Q^j$ stays large in a ball. To bound its size we show that very little energy is available in this ball.
+
+For the remainder of the section suppose $V(R)\asymp R^D$, $\frac{n}{5}\le j\le \frac{n}{4}$, and \eqref{eq:slope} holds. We need columns at twice the exponent in \eqref{eq:e}. Set
+\[
+                 u_x(z)=Q^j(x,z)/\sqrt{a_{2j}} .
+\]
+These are nonnegative unit vectors. Let $\theta(t)$ be zero for $0\le t\le1$, linear from zero to $\frac{\pi}{2}$ on $[1,2]$, and $\frac{\pi}{2}$ thereafter, including at infinity. Use
+\[
+  \chi_x(z)=\cos\theta\big(\dist(x,z)/n^2\big),\qquad
+  \xi_x(z)=\sin\theta\big(\dist(x,z)/n^2\big).
+\]
+
+\begin{proposition}\label{prop:energy}
+Under the preceding assumptions,
+\begin{equation}\label{eq:local}
+                      \cE_B(\chi_o u_o)\lesssim\frac{\log n}{n}
+\end{equation}
+for all sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+Let $\nu$ be any probability supported on a finite set of $M$ vertices. Average the squares of the columns and take the square root,
+\[
+                  F(z)=\left(\sum_x\nu(x)u_x(z)^2\right)^{1/2}.
+\]
+Then $\|F\|_2=1$. For every $z,y$, the triangle inequality gives
+\begin{equation}\label{eq:contract}
+             (F(z)-F(y))^2
+                  \le\sum_x\nu(x)(u_x(z)-u_x(y))^2 .
+\end{equation}
+Each $u_x$ has the same energy for $B$ by transitivity, and likewise for $Q$. Since $B$ uses a subset of the off-diagonal entries of $Q$, summation of the nonnegative differences in \eqref{eq:contract} gives
+\begin{equation}\label{eq:loss}
+             \cE_B(u_o)-\cE_B(F)\le\cE_Q(u_o)-\cE_Q(F).
+\end{equation}
+
+To control this loss use the pointwise inequality $F\le\sum_x\sqrt{\nu(x)}u_x$ and nonnegativity of $Q^{2j}$. Cauchy--Schwarz for the positive semidefinite operator $Q^{2j}$ gives
+\[
+             \langle u_x,Q^{2j}u_y\rangle
+                        \le a_{4j}/a_{2j}
+                        \le \exp(-2j d_n),
+\]
+where $4j\le n$. By Jensen's inequality for the spectral measure of $F$,
+\[
+          \langle F,QF\rangle^{2j}\le\langle F,Q^{2j}F\rangle
+                        \le M\exp(-2j d_n).
+\]
+Since $\langle u_o,Qu_o\rangle=\exp(-d_{2j})$ and $d_{2j}-d_n\le \frac{C_0}{n}$, the right side of \eqref{eq:loss} is $O(\frac{1+\log M}{n})$ whenever $M$ is bounded by a fixed power of $n$.
+
+Choose now $\nu$ with
+\[
+ \sqrt{\nu(x)}=
+ \frac{(1-\dist(o,x)/n^5)_+}
+      {\|(1-\dist(o,\cdot)/n^5)_+\|_2}.
+\]
+The denominator is comparable to $\sqrt{V(n^5)}$ by the lower bound on the ball of radius $\frac{n^5}{2}$. Thus $M\le V(n^5)$ is polynomial in $n$. Define
+\[
+ F_1(z)=\left(\sum_x\nu(x)\chi_x(z)^2 u_x(z)^2\right)^{1/2},
+ \qquad F_2(z)=\left(\sum_x\nu(x)\xi_x(z)^2 u_x(z)^2\right)^{1/2}.
+\]
+Since $F^2=F_1^2+F_2^2$, the same triangle inequality and transitivity give
+\begin{equation}\label{eq:split}
+              \cE_B(F)\le\cE_B(F_1)+\cE_B(F_2)
+                      \le\cE_B(F_1)+\cE_B(\xi_o u_o).
+\end{equation}
+
+We estimate $F_1$ using only values of $\nu$ at distance at most $2n^2$ from its argument. The sum $s=\sum_x\chi_x(z)^2u_x(z)^2$ is independent of $z$ by transitivity, and $s\le1$ by symmetry and normalization. Applying the triangle inequality to the square root of the sum gives
+\[
+ \begin{aligned}
+ |F_1(z)-\sqrt{s\nu(z)}|
+ &\le\left(\sum_x\chi_x(z)^2u_x(z)^2
+            \big(\sqrt{\nu(x)}-\sqrt{\nu(z)}\big)^2\right)^{1/2}\\
+ &\lesssim n^{-3} V(n^5)^{-1/2}.
+ \end{aligned}
+\]
+Both functions vanish outside the ball of radius $n^5+2n^2$ about $o$, whose size is $O(V(n^5))$. The difference has $\ell^2$ norm $O(n^{-3})$. Also $\cE_B(\sqrt\nu)=O(n^{-10})$ by the same Lipschitz estimate across a single edge. Since $\cE_B(v)\le2\|v\|_2^2$, we obtain $\cE_B(F_1)=O(n^{-6})$.
+
+Finally $\chi_o^2+\xi_o^2=1$, and across a $B$-edge each cutoff changes by $O(n^{-2})$. Expanding the squares gives
+\begin{align*}
+ &\cE_B(\chi_o u_o)+\cE_B(\xi_o u_o)-\cE_B(u_o)\\
+ &=\frac12\sum_{z,y}B(z,y)u_o(z)u_o(y)
+          \big((\chi_o(z)-\chi_o(y))^2+(\xi_o(z)-\xi_o(y))^2\big)
+   \lesssim n^{-4}.
+\end{align*}
+Together with \eqref{eq:split} this gives
+\[
+          \cE_B(\chi_o u_o)
+               \le\cE_B(u_o)-\cE_B(F)+O(n^{-4}).
+\]
+The bound for \eqref{eq:loss} proves \eqref{eq:local}.
+\end{proof}

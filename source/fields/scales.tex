@@ -1,0 +1,39 @@
+\section{Choice of the scales}\label{sec:scales}
+
+We record how to keep neighboring parameters comparable when the radii prescribed by the bound $u$ may occur out of order.
+
+\begin{lemma}\label{lem:scales}
+Let $j_\ell$ be any nonnegative integers and $b_\ell>0$ with $\sum_{\ell\ge0}e^{-c b_\ell}<\infty$ for some $c>0$. For $j\ge0$ put
+\[
+        T_j=\min\left\{2^{j/2},\ \inf_{\ell\ge0}b_\ell 2^{|j-j_\ell|}\right\}.
+\]
+Then $T_{j_\ell}\le b_\ell$, $\frac{1}{2}\le \frac{T_{j+1}}{T_j}\le2$ and $\sum_{j\ge0}e^{-c T_j}<\infty$.
+\end{lemma}
+\begin{proof}
+The ratios follow from the same bounds for each term inside the infimum. Since $b_\ell\to\infty$, these parameters are bounded away from zero. For $b\ge\inf_\ell b_\ell$,
+\[
+        \sum_{k\ge0}e^{-c b\,2^k}
+                  \le\sum_{k\ge0}e^{-c b(1+k)}\lesssim e^{-c b}.
+\]
+Thus $\sum_j e^{-c T_j}$ is bounded by $\sum_j e^{-c 2^{\frac{j}{2}}}+C\sum_\ell e^{-c b_\ell}$.
+\end{proof}
+
+Assume~\eqref{eq:series}. Set
+\[
+    u_\ell=\min\{u(2^\ell),2^{2\ell/3}\},\qquad
+    j_\ell=\lfloor\log_2 u_\ell\rfloor,\qquad
+    b_\ell=A u_\ell^2/2^\ell .
+\]
+Truncation preserves convergence since $\sum_\ell\exp(-c\,2^{\frac{\ell}{3}})<\infty$. Thus we may fix $A\ge1$ large enough that $b_\ell\ge1$ for every $\ell$. In Lemma~\ref{lem:scales} take these parameters and put
+\[
+                   s_j=2^{-j-1}T_j\qquad(j\ge0).
+\]
+Then $T_0=1$, $s_0=\frac{1}{2}$ and the ratios are as in~\eqref{eq:tails}. Also $s_j\le2^{-1-\frac{j}{2}}$ and $2^j s_j=\frac{T_j}{2}$, giving both summability conditions.
+
+If $2^\ell\le n<2^{\ell+1}$, we have
+\[
+      2^{j_\ell}+n s_{j_\ell}
+       \le u_\ell+2^{\ell-j_\ell} b_\ell
+       \le (1+2A)u_\ell\le(1+2A)u(n).
+\]
+Thus Theorem~\ref{thm:profile} will give the required upper bound for large $n$. Full support allows a constant adjustment at the remaining times.

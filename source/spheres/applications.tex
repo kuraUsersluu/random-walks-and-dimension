@@ -1,0 +1,68 @@
+\section{Critical growth and the range of scales}\label{sec:consequences}
+
+\subsection{Logarithmic changes with fixed ball counts}
+
+Fix $Q>2$ and $2<\alpha<Q<\beta<\alpha+1$. Use $W(r)=r^\alpha$, $\delta=\beta-\alpha$ and $C_0=1$. For any $\gamma\in\R$ choose $A_\gamma\ge1$ with
+$\frac{|\gamma|}{A_\gamma}\le\min(Q-\alpha,\beta-Q)$. Then
+\[
+       V(r)=r^Q,\qquad
+       \Psi_\gamma(r)=\frac{r^Q}{(1+A_\gamma^{-1}\log r)^\gamma}
+\]
+belong to one and the same class with $C_0=1$. All possible $\gamma$ can be included in the same family of ball counts. For each of the resulting walks,
+\begin{equation}\label{eq:logs}
+ P^n(x,x)\asymp\frac{1}{n(\log n)^\gamma}
+ \qquad(n\ \text{sufficiently large}).
+\end{equation}
+The expected total number of visits to $x$ starting at $x$ diverges precisely for $\gamma\le1$. For $\gamma>1$ any $q\in[q_0,1)$ is possible. The logarithmic limits
+\[
+ \lim_{r\to\infty}\frac{\log |B(x,r)|}{\log r},\qquad
+ \lim_{r\to\infty}\frac{\log\EE_x\tau_{B(x,r)}}{\log r},\qquad
+ -2\lim_{n\to\infty}\frac{\log P^{2n}(x,x)}{\log n}
+\]
+are respectively $Q,Q,2$ for every one of these graphs. The return test at spectral dimension two retains the slowly varying factor in \eqref{eq:logs}. Even the power of the logarithm can agree on graphs of opposite recurrence type. To see this, take
+\[
+ t=1+A^{-1}\log r,\qquad
+ \Psi(r)=\frac{r^Q}{t(1+\log t)^\nu}\quad(\nu=1,2).
+\]
+Choose $\frac{3}{A}\le Q-\alpha$. The logarithmic slope of $\Psi$ is $Q-\frac{1+\frac{\nu}{1+\log t}}{At}$, so both scales belong to the same class as before. Their return probabilities at large times have orders
+\[
+ \frac1{n(\log n)(\log\log n)^\nu}.
+\]
+Indeed $r=\Psi^{-1}(n)$ gives $\log r\asymp\log n$ and $V(r)=nt(1+\log t)^\nu$. In \eqref{eq:integral} the substitution $u=1+\log t$ gives $A\int_1^\infty u^{-\nu}\dd u$, which diverges at $\nu=1$ and converges at $\nu=2$.
+
+For $1<\gamma\le2$ take one common $A_\gamma=A$ large enough for this range. Then
+\[
+ \int_1^\infty\frac{\Psi_\gamma(r)}{rV(r)}\dd r
+ =\int_0^\infty\frac{\dd t}{(1+t/A)^\gamma}
+ =\frac A{\gamma-1}.
+\]
+By Theorem~\ref{thm:uniform}, as $\gamma\downarrow1$ uniform estimates at the prescribed scales are possible exactly when $1-q\asymp\gamma-1$, subject to $q\ge q_0$. For a fixed $\gamma>1$, that theorem precludes common constants over $q\uparrow1$. The identity between the Green sum and $\frac{1}{1-q}$ is the obstruction in both cases.
+
+\subsection{Different spectral dimensions under the same ball counts}
+
+Keeping the same $V$, set $\Psi(r)=r^\sigma$ for any $\alpha\le\sigma\le\beta$. Then the return probability at time $2n$ is comparable to $n^{-\frac{Q}{\sigma}}$. Thus all spectral dimensions in the interval $[\frac{2Q}{\beta},\frac{2Q}{\alpha}]$ occur with the very same counts. The numerical probability of ever returning to the root can be kept fixed at any $q\in[q_0,1)$ throughout the portion $\sigma<Q$. It equals one throughout $\sigma\ge Q$.
+
+\subsection{Oscillating growth}
+
+Take $2<u<v<\infty$. Let $\log W(e^t)$ be zero at $t=0$ and piecewise linear with slopes alternating between $u$ and $v$ on consecutive intervals of lengths $2^{2^j}$, $j\ge1$. Then \eqref{eq:reference} holds with $2+\eta=u$, $\beta=v$ and $C_0=1$. At the end of each interval the last length dominates the sum of all preceding lengths. Thus
+\[
+ \liminf_{r\to\infty}\frac{\log W(r)}{\log r}=u,\qquad
+ \limsup_{r\to\infty}\frac{\log W(r)}{\log r}=v .
+\]
+Choose $0<\delta<1$ and take $V(r)=r^\delta W(r)$ and $\Psi_\gamma(r)=\frac{V(r)}{(1+A^{-1}\log r)^\gamma}$ for $\gamma=1,2$, where $\frac{2}{A}\le\delta$. The logarithmic slope of $\frac{\Psi_\gamma}{W}$ lies in $[0,\delta]$ wherever defined, giving \eqref{eq:window}. The common ball counts have lower and upper volume exponents $u+\delta$ and $v+\delta$, and both walks have these same lower and upper exit time exponents. Yet the walk for $\gamma=1$ is recurrent and that for $\gamma=2$ can have any prescribed $q\in[q_0,1)$. Both have spectral dimension two, since for $r=\Psi_\gamma^{-1}(n)$ we have $\log r\asymp\log n$ and $V(r)=n(1+A^{-1}\log r)^\gamma$. There is no bound on $v-u$ in this example.
+
+\subsection{Geometric constraints on the construction}
+
+There is a simple obstruction at the lower edge of the range $Q>2$. Suppose only $|B(o,r)|\le C r^2$ on a bounded degree graph. For each layer let $m_j$ count edges crossing from distance $j$ to $j+1$. A unit flow costs at least $\frac{1}{m_j}$ there. On $2^k\le j<2^{k+1}$ Cauchy--Schwarz gives
+\[
+ \sum_{j=2^k}^{2^{k+1}-1}\frac1{m_j}
+ \ge \frac{2^{2k}}{\sum_{j=2^k}^{2^{k+1}-1}m_j}
+ \ge c>0 .
+\]
+All these edge sets are disjoint, so the graph is recurrent. Theorem~\ref{thm:main} shows that for every larger power one can have both outcomes even with the exact counts about all vertices fixed.
+
+A different restriction occurs in Lemma~\ref{lem:choice}. If a pair of blocks has terminal distance $L$, terminal degree one and the same number of edges in each block, each terminal resistance is between one and $L$. The upper bound follows by sending the current along a single geodesic and the lower bound from the first edge. Thus the ratio between the two available time multipliers is at most $L$. A range including both $W$ and $r^\delta W$ requires a factor $L^\delta$ at each stage. The strict margins in \eqref{eq:gap} require $\delta<1$. More generally, with fixed $L$, distinct terminals at distance at least two and degree one, the first and last edges already give a resistance of at least two. Even without the margins, repeated use of such blocks loses a factor at least two at each level compared with the width $L$. Enlarging the family of matchings inside these same blocks leaves this restriction intact.
+
+There is also a restriction at the diffusive scale. In each layered block the height voltage fails to be harmonic at the first branching, giving $(\frac{E_j}{E_{j-1}})r_{j,-}>L^2$. Since there are only finitely many pairs, the strict factor accumulates exponentially in the number of levels. To reach the diffusive scale with the same procedure one would need to avoid that accumulated loss. The construction of \paperref{gaussian}{thm:uniform} changes coordinates along a line and reaches the exact scale $r^2$ with common counts on transient compact intervals.
+
+On a common vertex set, preserving distances from a common $C$-net forces bi-Lipschitz equivalence. For adjacent $x,y$, choose a net point $z$ within $C$ of $x$. In every other graph the distance between $x,y$ is at most $d(z,x)+d(z,y)\le2C+1$. Such graphs have the same recurrence type by the flow comparison in \paperref{tuning}{sec:flows}. The fixed distances in Theorem~\ref{thm:profiles} start in a finite prefix. The source-dependent permutations beyond it permit the change of recurrence type.

@@ -1,0 +1,30 @@
+\input{../common.tex}
+\title[Entropy and speed at the Liouville threshold]{Sharp entropy bounds and examples with comparable speed at the Liouville threshold}
+\subjclass[2020]{Primary 60B15. Secondary 20F16, 60J45, 94A17, 46B85}
+\keywords{Random walk on a group, entropy, Liouville property, speed, return probability, finite fields, Hilbert compression}
+\input{companions.tex}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For each nondecreasing $u(n)\ge\sqrt n$ we construct a finitely generated solvable group on which every symmetric finitely supported generating walk has return probability at time $2n$ at least $\exp(-Cu(n))$. Its entropy attains, up to constants, the largest possible order under this bound. Its mean word length has the same order. In particular a non-Liouville walk is possible exactly when $\sum_j\exp(-\frac{c u(2^j)^2}{2^j})$ converges for some $c>0$. At return cost $\sqrt n$ the entropy and mean word length have order $\frac{n}{\log\log n}$. The group has derived length at most three and Hilbert compression exponent $\frac{1}{2}$. The construction uses a walk on the line. Excursions reaching specified distances multiply the possible contributions to a lamp by elements of successively larger finite fields.
+\end{abstract}
+\maketitle
+\input{results}
+\input{group}
+\input{return}
+\input{visits}
+\input{rank}
+\input{entropy}
+\input{speed}
+\input{compression}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{PZ}
+Y.~Peres and T.~Zheng,
+\emph{On groups, slow heat kernel decay yields Liouville property and sharp entropy bounds},
+\href{https://arxiv.org/abs/1609.05174v2}{arXiv:1609.05174v2} (2017).
+\bibitem{Z}
+G.~Zhao, \href{https://doi.org/10.5281/zenodo.25166324}{\emph{The critical return probability criterion for the Liouville property}}. Zenodo, version~1, 13 December 2026.
+\companionrefs
+\end{thebibliography}
+\end{document}

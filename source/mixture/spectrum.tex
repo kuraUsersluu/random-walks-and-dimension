@@ -1,0 +1,64 @@
+\section{The part of the spectrum used in the proof}\label{sec:spectrum}
+
+We collect bounds uniform in $r$ between any two fixed positive multiples of $\log n$. Constants implicit in $\lesssim$ may depend on these multiples, on the walk and on $A_0,\gamma$. Write
+\[
+                    a=(\log n)^{-A_0-3}.
+\]
+We use $a$ only to quantify the separation of a spectral cutoff from the slope $d_{\lfloor \frac{n}{8}\rfloor}$.
+
+\begin{lemma}\label{lem:bulk}
+The following bounds hold for all sufficiently large $n$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $d_j\downarrow0$, and if $u_h>0$ and $0\le i\le \frac{h}{2}$,
+\begin{equation}\label{eq:middle}
+        u_i\le C(1+i)^{-1-\gamma},\qquad
+        \frac{u_i u_{h-i}}{u_h}\le C(1+i)^{-1-\gamma}.
+\end{equation}
+\item For $0\le m\le \frac{na}{10}$,
+\begin{equation}\label{eq:far}
+     \int_{|x|<e^{-b_n}} |x|^{n-m}\dd\sigma(x)
+                    \le u_n e^{-cna}.
+\end{equation}
+On the complementary set in the spectral support $x^n=|x|^n$, and $x^i=|x|^i$ whenever $u_i>0$. In particular
+$\int_{|x|\ge e^{-b_n}} |x|^n\dd\sigma(x)=(1+O(e^{-cna}))u_n$.
+\item For $i\le 10S\log^2 n$,
+\begin{equation}\label{eq:tilted}
+             e^{b_n i}\sup_{x,y} A^i(x,y)
+                            \lesssim (1+i)^{-1-\gamma}.
+\end{equation}
+Consequently $q_n(z)\to q$ uniformly on $[0,b_n]$. For some $\epsilon>0$ sufficiently small,
+\begin{equation}\label{eq:scale}
+ n^{-C}\le\mu_n(0)\le\mu_n(b_n)\le n^{1-10\epsilon},\qquad
+             \mu_n(b_n)/\mu_n(0)=n^{o(1)} .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The spectral measure reaches modulus one by transitivity and the norm assumption. Its even moments are decreasing and log-convex, giving the assertion about $d_j$. In period one there is a spectral gap above $-1$ for $A$, and $\frac{u_{2i+1}}{u_{2i}}\to1$, by \paperref{transitive}{sec:criterion}. In period two all positive returns have even length. For $i=2j$, $h=2k$ and $k\ge2j$,
+\[
+           u_{2j} u_{2k-2j}/u_{2k}\le u_{2j}^2/u_{4j}.
+\]
+Odd numerators are at most the preceding even moments. In period one an admissible odd denominator is comparable to the preceding even term. Applying the even bound with the rounded indices, changing an index by at most one additional even step if needed, proves \eqref{eq:middle} by \eqref{eq:mid}. Ratios at one even step are bounded by $\frac{1}{u_2}$.
+
+Let $k=2\lfloor \frac{n}{4}\rfloor$. The preceding comparison and monotonicity give
+$\frac{u_k}{u_n}\lesssim\exp((n-k)d_{\lfloor \frac{n}{8}\rfloor})$.
+Thus the left side of \eqref{eq:far} divided by $u_n$ is at most
+\[
+            C\exp\big(-(n-k)a+m b_n\big)\le e^{-cna}.
+\]
+Since $b_n\to0$, the sign assertions follow from period two or the gap in period one.
+
+For $i=2j\le 10S\log^2 n+2$ we have
+\[
+   u_{2j}\exp(2j d_{\lfloor n/8\rfloor})
+               \le u_{2j}^2/u_{4j}\lesssim(1+j)^{-1-\gamma}.
+\]
+Multiplication by $e^{2ja}$ costs a bounded factor. Split a transition into two parts as equal as possible and apply Cauchy--Schwarz to obtain \eqref{eq:tilted} for all entries. Summable domination now gives uniform convergence of $q_n$. The estimates in \eqref{eq:scale} follow from $0<q<1$ and $r\asymp\log n$.
+\end{proof}
+
+We fix $\epsilon$ in \eqref{eq:scale}, decreasing it when necessary to have $\epsilon<\frac{1}{20}$. In estimates with a function of $z$ we often suppress the subscript in $\mu=\mu_n$ and $b=b_n$. We use the uniform bound
+\begin{equation}\label{eq:lip}
+                 0\le (\log\mu)'(z)\le (r-1)S .
+\end{equation}
+It follows by taking the weighted mean of the indices in \eqref{eq:intensity}.

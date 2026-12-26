@@ -1,0 +1,44 @@
+\section{Suffixes preserving a value}\label{sec:suffix}
+Call the $58$ active symbols and $0,2,3$ special. All other digits, including $1$, will be called reset digits. A reset digit interrupts any block, cannot be a representative because digit $0$ gives the same value, and belongs to no pending pair.
+
+\begin{lemma}\label{lem:freeze}
+Suppose digit $j$ is a reset digit and $m<j$. Assume there is no selected $h$ and integer $D\ge1$ satisfying
+\begin{equation}\label{eq:longrun}
+ m<h\le j,\qquad h+D>j,\qquad h-B_D>m ,
+\end{equation}
+for which the digits at $h-1,\ldots,h-B_D$ are all active. Then the primary and secondary values remain equal to $F_j$ down to level $m$, even allowing arbitrary choice of the last digit at level $m$. The prefix through $m$ has no incident pair.
+\end{lemma}
+\begin{proof}
+Fix the prefix through $j$ and the pattern of which positions strictly between $j$ and $m$ are active. For $j>i\ge m$, consider all extensions through $i$ obeying this pattern strictly above $i$, with arbitrary digit at $i$. We prove $F_i=G_i=F_j$ for all of them. At $j-1$ there is no previous block to continue and no available pair start, and a central start does not change the value. All these levels are strictly below the initialization.
+
+For the induction, every sibling value needed at a block start is covered by the preceding claim. A pending partner can only change an active digit to another active digit strictly below $j$, so its values are covered as well. If a target above $j$ were used at step $i$, the preceding $B_D$ digits after its start would already be active, because $\lambda_t=0$ up to time $B_D$. This would give \eqref{eq:longrun}. Every target that is used thus has both values equal to $F_j$ by the induction and by $G_j=F_j$. Both midpoint and interpolation steps preserve this constant, as does \eqref{eq:shadow}. This proves the induction. The entire sibling family at $m$ and all possible pending partners have this same value. Pairs require a nonzero gap, proving the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:reset}
+For $2\le l\le k$ there are at least
+\begin{equation}\label{eq:allowed}
+  c\prod_{i<l} a_i
+\end{equation}
+recorded suffixes at indices $l-1,\ldots,1$ with all digits allowed, available independently of the column and of the prefix through $l$, which give $F_i=F_l$ for all $i<l$. With unrestricted alphabets the same assertion holds with $M_i$ in place of $a_i$.
+\end{lemma}
+\begin{proof}
+Use digit $1$ at $j=l-1$. For each selected $h\le j$ exclude runs of $B_D$ active digits starting at $h-1$ when $D>j-h$. Include runs ending exactly at index $1$ in this exclusion. It is enough to exclude the shortest such run. With independent uniform allowed digits at the remaining positions the excluded fraction is at most
+\[
+ \sum_{d\ge0}(58/a_-)^{B_{d+1}}<1/2 ,
+\]
+where $d=j-h$. Apply Lemma~\ref{lem:freeze} with $m=1$ when $j>1$. If $j=1$ the reset digit alone suffices.
+
+In particular no new pair can start anywhere in this suffix below the reset. Indeed the proof of Lemma~\ref{lem:freeze} applies at each intermediate level. Thus pair start symbols all carry the null record, and there are no new interpolation marks. A valid flag with a marked target strictly above $j$ would require one of the excluded runs. Levels at or below $j$ are unmarked. No flag is rejected by the column test, proving independence of all records. The argument also applies to unrestricted choices.
+\end{proof}
+
+For each $c=0,1$ take digit $1$ or $3$, respectively, at $k$, and such a suffix below it. We get at least $c_0 b^{sk}$ column-independent allowed strings with $F_i=c$ at every physical level. Call the string with subsequent digits all $1$ the standard string of value $c$.
+
+\begin{lemma}\label{lem:thin}
+At any fixed column, fix any prefix through level $m+d$ with $d\ge1$ and $m+d\le k+1$. The number of continuations through $m$ incident to a pair is at most
+\[
+ M_+ \Theta^d,\qquad \Theta=122\,M_+^{2/H}.
+\]
+\end{lemma}
+\begin{proof}
+If a continuation is incident to a pair, every reset digit $j$ strictly between levels $m+d$ and $m$ must have a witness \eqref{eq:longrun}, by Lemma~\ref{lem:freeze}. Its $B_D$ active digits lie in a maximal consecutive run of special digits in that interval. Let $v$ be the highest index of this run and $a$ its length. Since $j$ is a reset digit, $v<j$. We have $h\le v+1$, $a\ge B_D\ge HD$ and $j\le h+D\le v+1+\frac{a}{H}$. At most $\frac{2a}{H}$ reset positions can therefore use this run, as $a\ge H$ whenever it is used. Summing over the disjoint runs, at most $\frac{2d}{H}$ of the intervening digits are reset digits. Choose their positions in at most $2^d$ ways, their values in at most $M_+^{\frac{2d}{H}}$ ways and the other intervening digits in at most $61^d$ ways. Digit $m$ has at most $M_+$ choices.
+\end{proof}

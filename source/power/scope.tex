@@ -1,0 +1,55 @@
+\section{Sharpness and the assumptions on the walk}\label{sec:scope}
+
+\subsection{Regular trees}
+
+On the tree of degree $d+1$, $d\ge2$, put $v(x)=d^{-\frac{\dist(o,x)}{2}}$. Then $Pv\le r v$ with $r=\frac{2\sqrt d}{d+1}$, by counting one step toward $o$ and $d$ steps away at every nonroot vertex. Thus $\rho\le r$ by the Schur bound. For the reverse inequality count walks returning for the first time after $2n$ steps. Their distance sequences are the nonnegative excursions with steps $\pm1$, strictly positive at the interior times. Removing the first and last steps and using the reflection principle gives $\frac{\binom{2n-2}{n-1}}{n}$ choices. There are $d+1$ choices for the first outward step, $d$ for each subsequent outward step and one for each inward step. Hence
+\[
+       p_{2n}\ge
+       \frac{(d+1)d^{n-1}}{(d+1)^{2n}}
+             \frac1n\binom{2n-2}{n-1}
+             \asymp_d r^{2n} n^{-3/2}.
+\]
+This gives $\rho=r$ and shows sharpness of both estimates in \eqref{eq:power} for $Q=\frac{P^2}{\rho^2}$.
+
+\subsection{Infinite support at spectral radius one}
+
+At $\rho=1$ transience alone permits slower decay for walks of infinite support. On $\Z$ take the symmetric step law
+\[
+      \nu(0)=1/2,\qquad \nu(j)=c|j|^{-1-\alpha}\quad(j\ne0),
+          \qquad 2/3<\alpha<1,
+\]
+where $c$ normalizes the total mass. Its Fourier transform on $[-\pi,\pi]$ is nonnegative and equals one only at zero. Near zero
+\[
+  1-\widehat\nu(t)=2c\sum_{j\ge1}\frac{1-\cos(jt)}{j^{1+\alpha}}
+                    \asymp |t|^\alpha .
+\]
+For the upper bound split at $\frac{1}{|t|}$ and use $1-\cos u\le\min(\frac{u^2}{2},2)$. For the lower bound retain $1\le j|t|\le2$. By Fourier inversion
+\[
+              p_n=\frac1{2\pi}\int_{-\pi}^{\pi}\widehat\nu(t)^n\dd t
+                      \asymp n^{-1/\alpha},
+\]
+using an upper bound $e^{-c_1 n|t|^\alpha}$ and integrating over $|t|\le c_2 n^{-\frac{1}{\alpha}}$ for the lower bound. Thus $\rho=1$ and $1<\frac{1}{\alpha}<\frac{3}{2}$. The lower row bound in \eqref{eq:rows} fails. At spectral radius one the two estimates in \paperref{amenable}{lem:growth} have different requirements. The upper estimate needs a uniform positive lower bound on transition weights along the paths defining the balls. For the upper estimate one can therefore measure volume using only transitions above a fixed positive threshold, as in \paperref{barrier}{sec:reduction}. The reverse estimate for volume growth of degree at most two forces recurrence and hence excludes these degrees for transient walks. It uses a cutoff $w(x)=(1-\frac{\dist(o,x)}{R})_+$ with energy at most $C R^{-2}\|w\|_2^2$. For the present law, balls in the graph of positive transitions are infinite at radius one. Even using the ordinary distance on $\Z$, pairs with $|x|\le \frac{R}{2}$ and $|y-x|\ge2R$ alone give
+\[
+          \frac{\langle w,(I-P)w\rangle}{\|w\|_2^2}
+                 \gtrsim \sum_{|j|\ge2R}\nu(j)\asymp R^{-\alpha}.
+\]
+Thus the cutoff no longer yields the diffusive lower bound.
+
+\subsection{Reversibility with unbounded weights}
+
+For the nearest-neighbor walk on $\Z$ with probability $p\ne\frac{1}{2}$ of moving right, $0<p<1$, the reversible weights are $(\frac{p}{1-p})^x$. The matrix $S$ in Section~\ref{sec:quasi} has adjacent entries $\sqrt{p(1-p)}$ and zero diagonal. Thus $\rho=\eta=2\sqrt{p(1-p)}<1$, while
+\[
+        P^{2n}(0,0)=\binom{2n}n\big(p(1-p)\big)^n
+                     \asymp \rho^{2n}n^{-1/2}.
+\]
+Here the walk is transient but the series at the spectral radius in Theorem~\ref{thm:quasi} diverges. The normalization by $\rho$ removes the bias from the symmetric matrix exactly. In particular a bound for symmetric walks with $\rho<1$ extends to this reversible setting only with further assumptions.
+
+\subsection{Dependence on the vertex}
+
+Even among symmetric finite-range walks, a change at finitely many vertices can destroy the conclusion. Start with the tree walk above. Multiply the transition probabilities on each edge incident to $o$ in both directions by a fixed $\epsilon\in(0,1-r)$ and add the removed probabilities to the diagonal of each affected row. Denote the resulting symmetric kernel by $P'$. Its norm $\rho'$ is at least $P'(o,o)=1-\epsilon>r$.
+
+There is a strictly positive $\ell^2$ eigenfunction at $\rho'$. Indeed the absolute value of any real quadratic form for $P'$ is bounded by the form on the pointwise absolute value of the vector. Choose nonnegative unit vectors $u_j$ with $\langle u_j,P'u_j\rangle\to\rho'$. Then $\|P'u_j-\rho'u_j\|_2\to0$. Pass to a weakly convergent subsequence. Its limit is nonzero, since $P'-P$ has finite rank and $\langle u_j,Pu_j\rangle\le r$. The limit is therefore a nonnegative eigenfunction, positive by connectedness. Also $\rho'<1$, since an eigenfunction at one would be constant by the sum of squared differences over the edges. For a positive unit eigenfunction $u$ we obtain
+\[
+                    (P')^{2n}(o,o)\ge u(o)^2(\rho')^{2n}.
+\]
+The diagonal values at a vertex farther than $2n+1$ from $o$ still equal those of the original tree at this time. Thus even uniform comparability of the diagonal entries used in Section~\ref{sec:quasi} is lost. The average over the stationary law in \eqref{eq:loss} can no longer be used to estimate all the diagonal entries by a common sequence.

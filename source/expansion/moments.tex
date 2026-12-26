@@ -1,0 +1,87 @@
+\section{Estimates relative to the differences}\label{sec:moments}
+
+Let $\mu$ be the spectral measure of $\frac{P}{\rho}$ at $\one_{\{o\}}$. Then
+\begin{equation}\label{eq:spectral}
+ \Delta^k u_n=\int_{-1}^1 x^n(1-x^2)^k\,\dd\mu(x).
+\end{equation}
+The support reaches an endpoint of $[-1,1]$. Indeed every nonzero spectral projection is nonzero on some coordinate vector and hence, by transitivity, on every coordinate vector. Neither endpoint is an atom since $a_j\to0$. Consequently for each fixed $k$, $\Delta^k u_{2j}$ is positive, log-convex in $j$, and has $j$th root tending to one. In particular its consecutive ratios increase to one, giving
+\[
+ \frac{d_{2j,k+1}}{d_{2j,k}}
+ =1-\frac{\Delta^k u_{2j+2}}{\Delta^k u_{2j}}\longrightarrow0 .
+\]
+
+If an odd return is possible, take $l$ odd with $p_l>0$. By transitivity $P^l-p_l I$ is entrywise nonnegative. Taking absolute values of test functions in its quadratic form shows that its norm equals the top of its spectrum, $\rho^l-p_l$. Hence $\inf\operatorname{spec}P^l\ge 2p_l-\rho^l$ and $\inf\operatorname{spec}(\frac{P}{\rho})>-1$. The negative part of the integral in \eqref{eq:spectral} is then exponentially small in absolute value. The integral over $[0,1]$ at an odd time lies between the corresponding adjacent even integrals. This proves, in either period, that
+\begin{equation}\label{eq:pair}
+ \Delta^k u_n\sim\Delta^k u_{2\lfloor n/2\rfloor}
+ \quad\text{at admissible lengths}.
+\end{equation}
+It proves the scale assertions in Theorem~\ref{thm:expansion}. In upper bounds for absolute values, $|\Delta^k u_n|\le \Delta^k u_{2\lfloor \frac{n}{2}\rfloor}$ always holds. Fixed shifts of the even index have bounded effect on these estimates.
+
+Put $h(j)=-\log a_j$. This function is nondecreasing and concave with $h(0)=0$. Our assumptions give
+\[
+ h(j)/\log j\longrightarrow\infty,\qquad h(j)/j\longrightarrow0.
+\]
+Constants below may depend on the walk and on fixed parameters in the statements. We use $\lesssim$ for an inequality up to such a factor.
+
+\begin{lemma}\label{lem:size}
+For fixed $k\ge0$,
+\begin{equation}\label{eq:size}
+ -\log d_{2j,k}=o(h(j)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $\epsilon>0$ and take $N=\lceil\exp(\epsilon h(j))\rceil$. Then $N>j$ and $h(N)\ge 2h(j)$ for all large $j$. By concavity,
+\[
+ h(j+1)-h(j)\ge\frac{h(N)-h(j)}{N-j}\ge\frac{h(j)}{N}.
+\]
+The left side tends to zero. Thus $d_{2j,1}=1-\frac{a_{j+1}}{a_j}\gtrsim \frac{h(j)}{N}$. For $k\ge1$ Jensen's inequality under $\frac{x^{2j}\dd\mu(x)}{a_j}$ gives $1\ge d_{2j,k}\ge d_{2j,1}^k$. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+We next need a bound on the effect of shortening the length in a difference. For $k=0$ log-convexity gives $\frac{a_i a_{j-i}}{a_j}\le b_i$ for $j\ge2i$. For higher differences, comparison at $2i$ will be used only when the slope there is large enough.
+
+\begin{lemma}\label{lem:short}
+For each $k\ge0$ and $M>0$,
+\begin{equation}\label{eq:short}
+ \frac{a_i\,\Delta^k u_{2(j-i)}}{\Delta^k u_{2j}}
+       \lesssim (1+i)^{-M}\qquad (j\ge3i\ge0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The ratio is nonincreasing in $j$ by log-convexity of the even differences. We may take $i$ large. If $h(3i)-h(2i)\ge \frac{h(i)}{2}$, then
+\[
+ h(2i+1)-h(2i)\ge\frac{h(i)}{2i},\qquad
+ d_{4i,k}\ge d_{4i,1}^k\gtrsim i^{-k}.
+\]
+Compare at $j=2i$. The left side of \eqref{eq:short} is at most
+\[
+ \frac{a_i^2}{a_{2i} d_{4i,k}} \lesssim i^k b_i ,
+\]
+which suffices by \eqref{eq:rapid}. If $h(3i)-h(2i)< \frac{h(i)}{2}$, compare at $j=3i$. The bound becomes
+\[
+ \frac{a_i a_{2i}}{a_{3i}d_{6i,k}}
+ \le \frac{\exp(-h(i)/2)}{d_{6i,k}} .
+\]
+This tends to zero faster than every power of $\frac{1}{i}$ by Lemma~\ref{lem:size} and $h(3i)\le3h(i)$.
+\end{proof}
+
+\begin{lemma}\label{lem:middle}
+For every fixed $0<\eta<\frac{1}{2}$, $k\ge0$ and $M>0$, as $n$ tends to infinity through admissible lengths,
+\begin{align}
+ \max_{\eta n\le s\le(1-\eta)n}
+    a_{\lfloor s/2\rfloor}a_{\lfloor(n-s)/2\rfloor}
+       &\lesssim n^{-M}\Delta^k u_n ,\label{eq:middle}\\
+ \sum_{s\ge\eta n}(1+s)^M a_{\lfloor s/2\rfloor}
+       &\lesssim n^{-M}d_{n,k} .\label{eq:outside}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $j=\lfloor \frac{n}{2}\rfloor$, $i=\lfloor\frac{\eta j}{2}\rfloor$. Up to a bounded factor the product in \eqref{eq:middle} is at most $a_i a_{j-i}$ by log-convexity, since both indices are at least $i$ and their sum is $j$ or $j-1$. To put a difference on $a_{j-i}$, split its spectral integral at $x^2=\exp(-\frac{h(i)}{2i})$. Below this value, $1-x^2\gtrsim \frac{1}{i}$. Above it, $(x^2)^{-i}\le\exp(\frac{h(i)}{2})$. Therefore
+\[
+ \frac{a_i a_{j-i}}{\Delta^k u_{2j}}
+ \lesssim i^k\frac{a_i\Delta^k u_{2(j-i)}}{\Delta^k u_{2j}}
+          +\frac{\exp(-h(i)/2)}{d_{2j,k}} .
+\]
+Use Lemma~\ref{lem:short} with a larger exponent for the first term. In the second, $h(j)\le (\frac{j}{i})h(i)$ and $\frac{j}{i}$ stays bounded. Lemma~\ref{lem:size} and \eqref{eq:pair} prove \eqref{eq:middle}.
+
+For \eqref{eq:outside} extract the bound $\exp(-\frac{h(i)}{2})$ for one square root of $a_{\lfloor \frac{s}{2}\rfloor}$. The other square root is summable against every polynomial. The same comparison with $d_{2j,k}$ gives \eqref{eq:outside}.
+\end{proof}

@@ -1,0 +1,89 @@
+\section{Distributions at a possible endpoint}\label{sec:capacity}
+
+We assume \eqref{eq:overlap} throughout this section. Let $\mathcal G$ be an invariantly specified set of vertices with $F>0$, called good vertices. The set can depend on the column root $o$, and we will use its translates when varying that root. The precise choice is made in Section~\ref{sec:paths}.
+
+Put $M=\lceil V(r)R^{-\theta}\rceil$. Say that a good point $u$ witnesses $y$ if
+\[
+                \dist(u,y)\le3r,\qquad F(u)\ge F(y)/t_0^2 .
+\]
+Among good vertices with at least $M$ witnesses, we seek endpoints $y$ admitting a probability $\lambda$ with
+\begin{align}
+ &\supp\lambda\subset\{v\in\mathcal G\cap\ball(y,6r):F(v)\ge F(y)\},
+                                                      \label{eq:support}\\
+ &(K\lambda)(y)\ge1/t_1,\qquad
+   \langle\lambda,G\lambda\rangle+\xi\|\lambda\|_2^2
+                      \le R^\delta t_1^4 r^{2-D},
+ \qquad \xi=r^2 R^{-20},\quad \delta=100\theta .       \label{eq:eligible}
+\end{align}
+Call such an endpoint eligible. The first term in the form controls the remaining sum in Proposition~\ref{prop:green}. The second allows removal of atoms too large for that proposition. We next bound the set of vertices where no such choice is possible.
+
+\begin{lemma}\label{lem:exception}
+There exist nonnegative functions $H_1,H_2$, defined invariantly from the rooted column, satisfying
+\begin{align}
+ \|H_1\|_2^2+r^2\cE_B(H_1)&\lesssim R^{2\theta-\delta},
+       &\|H_2\|_2^2&\lesssim R^{2\theta-\delta-20}.    \label{eq:H}
+\end{align}
+At every ineligible good $y$ with at least $M$ witnesses,
+\begin{equation}\label{eq:major}
+                  H_1(y)+H_2(y)\ge F(y)/t_0^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $u$ let $Z_u$ consist of the vertices in \eqref{eq:major} witnessed by $u$. For nonempty $Z_u$ let $C_u$ be the reciprocal of the minimum of $\langle\mu,G\mu\rangle+\xi\|\mu\|_2^2$ over probabilities on $Z_u$. Let $C_u=0$ for the empty set. This is a capacity for the kernel $G+\xi I$. We claim
+\begin{equation}\label{eq:cap}
+                     C_u\le R^{-\delta} r^{D-2}.
+\end{equation}
+
+Suppose the bound fails. Write $\mu$ for the minimizing probability, unique by strict convexity on this finite set. Order the vertices by nonincreasing $F$. At any $y$ whose initial segment, including $y$, has $\mu$-mass $m_y\ge t_1^{-2}$, normalize the restriction to that segment by dividing by $m_y$. Its support satisfies \eqref{eq:support}, since $Z_u$ has diameter at most $6r$. Its form is at most $\frac{m_y^{-2}}{C_u}$ by nonnegativity of the entries. Since $\frac{m_y^{-2}}{C_u}\le R^\delta t_1^4 r^{2-D}$, ineligibility of $y$ forces
+\[
+ \sum_{v\text{ up to }y} K(y,v)\mu(v)<m_y/t_1 .
+\] The points with $m_y<t_1^{-2}$ have total mass at most $t_1^{-2}$. Summing over the triangular half of the matrix and using symmetry gives
+\[
+              \langle\mu,K\mu\rangle\le2(t_1^{-1}+t_1^{-2}),
+\]
+contrary to Lemma~\ref{lem:average}. This proves \eqref{eq:cap}.
+
+Write $\mu_u$ for the minimizer on a nonempty $Z_u$. Taking the directional derivative toward each point mass on $Z_u$ gives
+\[
+                       C_u(G\mu_u+\xi\mu_u)\ge1\quad\text{on }Z_u .
+\]
+Multiply $C_uG\mu_u$ by a cutoff equal to one on $\ball(u,3r)$, zero off $\ball(u,6r)$ and linear in distance in between. Denote the result by $g_{1,u}$ and put $g_{2,u}=C_u\xi\mu_u$. Take both functions zero if $Z_u$ is empty. Equations \eqref{eq:greenform} and \eqref{eq:ball} give
+\[
+ \cE_B(g_{1,u})\lesssim C_u,\qquad
+ \|g_{1,u}\|_2^2\lesssim r^2 C_u,\qquad
+ \|g_{2,u}\|_2^2\le\xi C_u .
+\]
+Indeed $\cE_B(G\mu_u)\le\frac{2}{C_u}$, and the cutoff adds at most a constant times $r^{-2}$ times the squared norm on $\ball(u,7r)$. The last estimate uses $\xi\|\mu_u\|_2^2\le\frac{1}{C_u}$.
+
+Now put
+\[
+                    H_i(y)=M^{-1}\sum_u F(u) g_{i,u}(y)\qquad(i=1,2).
+\]
+The $M$ witnesses give \eqref{eq:major}. At any vertex or retained edge at most $V(7r)$ summands contribute to a value or difference. Cauchy--Schwarz and \eqref{eq:cap} give
+\[
+ \|H_1\|_2^2+r^2\cE_B(H_1)
+       \lesssim\frac{V(7r)}{M^2}\sum_u F(u)^2 r^2 C_u
+       \lesssim R^{2\theta-\delta}.
+\]
+The calculation for $H_2$ replaces $r^2$ on the right by $\xi$. Uniqueness of the minimizer ensures invariance.
+\end{proof}
+
+\begin{lemma}\label{lem:continue}
+At an eligible $y$ there is a probability $\lambda_y$ satisfying \eqref{eq:support}, with $(K\lambda_y)(y)\ge\frac{1}{2t_1}$, such that at every $v\in\supp\lambda_y$,
+\begin{equation}\label{eq:remaining}
+           \sum_{i=0}^T(L^i\lambda_y)(v)
+        \lesssim R^\delta t_1^6 r^{2-D}
+                     +\frac{n^{3/2}c_n}{r R^{20}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with a probability $\lambda$ in \eqref{eq:support}--\eqref{eq:eligible}. Remove atoms larger than $R^{24}r^{-D}$. Their total mass is at most
+\[
+        R^{-24}r^D\|\lambda\|_2^2\le R^{-4+\delta}t_1^4 .
+\]
+Renormalize to obtain $\lambda'$ with density at most $2R^{24}r^{-D}$ and Green form at most $2R^\delta t_1^4 r^{2-D}$. By Proposition~\ref{prop:green} remove points $v$ where
+\[
+                  \sum_{i=0}^U(L^i\lambda')(v)>R^\delta t_1^6 r^{2-D}.
+\]
+Their $\lambda'$-mass is $O(t_1^{-2})$. Renormalizing again gives $\lambda_y$. Since the entries of $K$ are at most one, the two removals together lose less than $\frac{1}{2t_1}$ from $(K\lambda)(y)$. The remaining sum through $U$ at any retained point costs at most twice the last threshold. If $U<T$, sum \eqref{eq:tail} over $i>U\ge r^2 R^{40}$ through $T$, using $L^i(v,z)\le b_i$. This proves \eqref{eq:remaining}.
+\end{proof}

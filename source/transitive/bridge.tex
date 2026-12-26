@@ -1,0 +1,90 @@
+\section{The range of a bridge}\label{sec:bridge}
+
+Benjamini, Izkovsky and Kesten \cite[(1.7), (1.12), Open Problems~1--3]{BIK} consider
+\[
+ R_n=\#\{X_0,\ldots,X_{n-1}\}
+\]
+conditional on $X_n=o$. Write $\PP_n,\EE_n$ for probability and expectation under this conditioning at an admissible $n$. For convenience put
+\[
+ \ell=U(1/\rho)^{-1}=1-\sum_{j\ge1}\widehat f_j,
+\]
+with $\frac{1}{\infty}=0$. We keep the symmetric transitive hypotheses of Section~\ref{sec:results}.
+
+For a bridge of length $n$, record all positive times at which it visits $o$ up to and including $\lfloor \frac{n}{2}\rfloor$. Do the same reading the bridge backwards. Pad each of the two lists with zeros. Call the resulting pair $V_n$, as in \cite[Conjecture~6.11, p.~23]{Tang}. For a transient walk let $V$ consist of two independent lists with the following law. From time zero, stop with probability $\ell$. Otherwise add a positive gap $j$ with conditional probability $\frac{\widehat f_j}{1-\ell}$, record the new time and repeat independently. Pad the final list with zeros. Thus the number of gaps has law $\ell(1-\ell)^a$, $a=0,1,\ldots$, and the recorded times are their partial sums.
+
+\begin{theorem}\label{thm:range}
+For every $\epsilon>0$,
+\begin{equation}\label{eq:upperrange}
+ \PP_n(R_n/n>\ell+\epsilon)\longrightarrow0 .
+\end{equation}
+If the walk is transient, then $\ell>0$ and along every sequence of admissible lengths tending to infinity the following statements are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\frac{R_n}{n}$ converges in bridge probability to $\ell$.
+\item $\EE_n[\frac{R_n}{n}]\to\ell$.
+\item $\frac{f_n}{p_n}\to\ell^2$.
+\item The bridge law of $V_n$ converges in total variation to the law of $V$.
+\end{enumerate}
+Condition \textup{(iv)} is equivalent also to weak convergence in the product of the discrete coordinate spaces. There is always a sequence of lengths on which all four statements hold.
+\end{theorem}
+
+\begin{proof}
+First use a window of $m$ steps to approximate the last-visit indicator. For $0\le i\le n-m$, let $I_i$ be the indicator that $X_{i+j}\ne X_i$ for $1\le j\le m$. Every actual last visit through time $n-1$ is counted, apart from at most $m$ times at the end. By transitivity and the Markov property,
+\[
+ R_n\le m+\sum_{i=0}^{n-m}I_i,\qquad
+ \EE_n I_i=1-\sum_{j=1}^m f_j\,\frac{p_{n-j}}{p_n}.
+\]
+Indeed the first return to $X_i$ after $j$ steps has probability $f_j$ from that vertex. Summing the probabilities of the two remaining path segments gives $p_{n-j}$. For $i+m\le k\le n-m$, removing two such loops gives
+\[
+ \EE_n[(1-I_i)(1-I_k)]
+     =\sum_{j,l=1}^m f_j f_l\,\frac{p_{n-j-l}}{p_n}.
+\]
+For each fixed $m$ the single mean tends to $1-\sum_{j\le m}\widehat f_j$ and the covariance of any such disjoint pair tends uniformly to zero by the fixed-shift ratios in Section~\ref{sec:criterion}. Terms with zero first-return mass are omitted. At most $2mn$ other pairs contribute to the variance of the sum, up to the diagonal. Dividing by $n^2$ gives convergence to zero. Thus the average converges in probability to this same mean in the limit, proving \eqref{eq:upperrange} by letting $m$ increase.
+
+For the exact mean, use the full remaining time instead of the fixed window. This is the last-visit computation of \cite[(2.21)--(2.22)]{BIK} with no terminal segment discarded. A first return after $j$ steps disqualifies a visit at time $i$ precisely when $i+j\le n-1$. There are $n-j$ possible starting positions. The renewal identity gives
+\begin{equation}\label{eq:meanrange}
+ \EE_n\frac{R_n}{n}
+    =1-\sum_{j=1}^{n-1}\left(1-\frac jn\right)
+                        \frac{f_j p_{n-j}}{p_n}
+    =\sum_{j=1}^{n}\frac jn\frac{f_j p_{n-j}}{p_n}.
+\end{equation}
+In particular the upper limit is at most $\ell$, by keeping the first $m$ terms of the subtracted sum. Since $0\le \frac{R_n}{n}\le1$, \eqref{eq:upperrange} makes \textup{(i)} and \textup{(ii)} equivalent. More explicitly, the expected positive part above $\ell$ tends to zero by \eqref{eq:upperrange}. Under \textup{(ii)} the expected negative deviation then tends to zero as well.
+
+Suppose \textup{(iii)} holds along the chosen sequence. Keep $j=n-i$ for $0\le i\le m$ in the last sum of \eqref{eq:meanrange}. For fixed $i$ with $p_i>0$, the ratio $\frac{\widehat f_{n-i}}{\widehat f_n}$ tends to one by the killed moment argument in Section~\ref{sec:criterion}, using only even shifts in the bipartite case. Thus
+\[
+ \liminf \EE_n\frac{R_n}{n}\ge \ell^2\sum_{i=0}^m\widehat p_i .
+\]
+Letting $m$ increase proves \textup{(ii)} since $\ell>0$.
+
+Conversely assume \textup{(ii)} along the sequence. After the terms $j\le m$ in the subtracted sum of \eqref{eq:meanrange}, the factor $1-\frac{j}{n}$ is at least $\frac{1}{2}$ up to the midpoint. Hence
+\[
+ \limsup\PP_n(m<T\le n/2)
+       \le 2\left(1-\ell-\sum_{j=1}^m\widehat f_j\right).
+\]
+The same bound holds for the first return on reading the bridge backwards, by symmetry. For fixed $m$ and $n>2m$, the probability of no return in either of the two windows of length $m$ adjacent to the endpoints, excluding the endpoints, is
+\[
+ 1-2\sum_{j=1}^m f_j\frac{p_{n-j}}{p_n}
+   +\sum_{j,l=1}^m f_j f_l\frac{p_{n-j-l}}{p_n}
+ \ \longrightarrow\ \left(1-\sum_{j=1}^m\widehat f_j\right)^2.
+\]
+A bridge in this event with an additional visit has its first return in $(m,\frac{n}{2}]$ in at least one direction. The probability of avoiding both windows therefore exceeds $\frac{f_n}{p_n}$ by at most $2\PP_n(m<T\le \frac{n}{2})$. The upper limit of this difference tends to zero as $m\to\infty$, while the limit of the two-window probability tends to $\ell^2$. This proves \textup{(iii)}.
+
+To prove \textup{(iv)} suppose \textup{(iii)} holds, as in the argument of \cite[Section~6.4, pp.~23--24]{Tang} for the full limit in period one. Fix two complete lists with successive positive gaps $i_1,\ldots,i_a$ and $j_1,\ldots,j_b$, and put $s=\sum_{u=1}^a i_u+\sum_{v=1}^b j_v$. Once $n>2s$, the lists specify a single first-return excursion between their final times, of length $n-s$. By path reversal and renewal the probability of this pair is exactly
+\[
+  \left(\prod_{u=1}^a\widehat f_{i_u}\right)
+  \left(\prod_{v=1}^b\widehat f_{j_v}\right)
+                   \frac{\widehat f_{n-s}}{\widehat p_n}.
+\]
+When both products are positive, $s$ preserves the period. By \eqref{eq:evenodd} and \eqref{eq:odd} as appropriate, the last factor tends to $\ell^2$. Thus the limiting masses are precisely those of $V$. Their sum equals $\ell^2(\sum_{a\ge0}(1-\ell)^a)^2=1$. On the countable set of pairs of finite padded lists, pointwise convergence to a probability law gives convergence in total variation, by first retaining any finite set of limiting mass near one.
+
+Conversely, even weak convergence of these padded lists gives \textup{(iii)}. Both first coordinates being zero is a closed and open cylinder event. It has bridge probability $\frac{f_n}{p_n}$, since the two windows together cover all intermediate times. Its probability under the limiting law is $\ell^2$. The existence of a sequence follows from the upper endpoint in Theorem~\ref{thm:criterion}.
+\end{proof}
+
+\begin{corollary}\label{cor:bik}
+In the symmetric setting of \cite[(1.5)--(1.6)]{BIK}, and for simple random walk on a vertex-transitive graph, the only possible constant limit in probability of $\frac{R_n}{n}$ is $U(\frac{1}{\rho})^{-1}$. This limit is positive in the transient case and at most $U(1)^{-1}$ in all cases. Convergence in probability to the unconditioned range constant $U(1)^{-1}$ holds exactly for recurrent walks and for transient walks satisfying both $\rho=1$ and \eqref{eq:tilt}.
+\end{corollary}
+
+\begin{proof}
+In the recurrent case $\ell=0$ by divergence of $U(1)$, so \eqref{eq:upperrange} suffices. In the transient case the subsequence in Theorem~\ref{thm:range} forces the asserted value for any limit. It equals $U(1)^{-1}$ exactly when $\rho=1$, since $U$ increases strictly on the positive real axis through its convergence parameter. Now apply Theorems~\ref{thm:range} and~\ref{thm:criterion}.
+\end{proof}
+
+Under the symmetry assumptions of \cite[pp.~7--8]{BIK}, the corollary gives a negative answer to Open Problem~2 and an affirmative answer to Open Problem~3. For Open Problem~1 it gives the necessity of $\rho=1$. Sufficiency for their finitely supported walks follows from \paperref{amenable}{thm:amenable}, so the group condition is exactly amenability. In the transient case the full limit, including the constant when $\rho<1$, is given in \paperref{harmonic}{thm:main}.

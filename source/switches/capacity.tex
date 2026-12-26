@@ -1,0 +1,23 @@
+\section{Cutoffs without a continuity constraint}\label{sec:energy}
+
+Fix $z$ at column $x_z$ and take $R\ge b$. Set $n=\min(N,\lfloor\log_b R\rfloor)$. For $c=0,1$ define $\pi_c(x,w)$ as follows. If all digits through the first $n$ indices, namely $1,\ldots,n$, belong to the corresponding $A_i^c$, put $\pi_c=x$. Otherwise let $i\le n$ be the largest failing index and put $\pi_c$ equal to the midpoint of the $i$-cell containing $x$. Then $|\pi_c-x|\le b^n\le R$.
+
+Take $f$ on the real line equal to one for $|x-x_z|\le 2R$, zero for $|x-x_z|\ge3R$, and linear in between. In the connected component of $z$ in the subgraph $|x-x_z|\le 5R+1$, put
+\begin{equation}\label{eq:project}
+ u=(1-F_1)f(\pi_0)+F_1 f(\pi_1).
+\end{equation}
+Put $u=0$ off this component. Any edge leaving it has zero values at both ends. The component contains $B(z,R)$, on which $u=1$. For $n<N$ the column window meets $O_b(1)$ cells of level $n$ and $O_b(1)$ switch positions above $n$. Counting only the digits at those positions shows that the component meets $O_b(1)$ tiles of level $n$. For $n=N$ there is only one tile. Their union is connected by the edges of the component. By Lemma~\ref{lem:tile} the component is contained in $B(z,C_1R)$ for a uniform constant $C_1>1$.
+
+For a horizontal edge consider any colour $c$ with nonzero weight in \eqref{eq:project}. All digits inspected on that edge pass test $c$, by \eqref{eq:demand}. A failing index for $\pi_c$ therefore has a cell containing both endpoints. Consequently $\pi_c$ only moves when every digit at $1,\ldots,n$ passes $c$, and then it moves by one. At each column there are at most $C\prod_{i\le n}a_i$ such labels in the component, summing over the bounded number of upper prefixes and both colours. The total horizontal energy is
+\begin{equation}\label{eq:horizontal}
+ O\left(R^{1-p}\prod_{i\le n}a_i\right)=O(R^\zeta).
+\end{equation}
+
+A switch at $i>1$ keeps both weights fixed. For each colour with positive weight the digits below $i$ pass that test. If $i\le n$ and a failure at $i$ is introduced or removed, the switch column is exactly the midpoint of its $i$-cell. Thus the projection is unchanged, also when a higher failure is present. At $i=1$ the two projections separately remain fixed, but $F_1$ can change. For $n\le m$ the projections are identical and no cost arises.
+
+When $n>m$, extend the column window to complete $k$-cells, using $O(R)$ columns in total. There are at most $M_+^L$ upper strings. The sum over pairs of last digits in each sibling family is at most $2^{p-1}M_+$ times the sum of the $p$th powers of their differences from $F_2$. Lemma~\ref{lem:small} and \eqref{eq:pay} bound the switch energy by
+\begin{equation}\label{eq:switch}
+ CR M_+^L e_k\le CR b^{(\zeta-1)k}\le C R^\zeta .
+\end{equation}
+
+For $R<b$ an indicator cutoff costs a bounded amount. We have proved the capacity upper bound for $K=C_1$. To obtain any $K>1$, put $\epsilon=\min(\frac{1}{2},\frac{K-1}{2C_1})$. Cover $B(z,R)$ by $O_K(1)$ balls of radius $\epsilon R$ with centres in that ball and take the maximum of the corresponding cutoffs. Such a cover follows from (i) by packing disjoint balls of half the radius. If $\epsilon R<2$ use the indicator directly, and if $R>\diam G$ use the constant one. The new support lies inside $B(z,KR)$ and the energy of the maximum is at most the sum of the energies. This proves Theorem~\ref{thm:main}(iii) for the finite graphs.

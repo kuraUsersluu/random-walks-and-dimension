@@ -1,0 +1,57 @@
+\section{Combination of the two energy estimates}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:core}]
+We control the sum in \eqref{eq:barrier} at the same time as the individual terms. In part \textup{(ii)} we may take $0<\delta<\frac{1}{2}$. Put
+\[
+   H_n=\frac{\log(2+n)}n,\qquad W_n=\frac{\log^3(2+n)}n,\qquad
+   g_n=\begin{cases}
+           H_n W_n^{(D-2)/(2D-2)}&\text{in part \textup{(i)}},\\
+           n^{-3/2+\delta}&\text{in part \textup{(ii)}} .
+        \end{cases}
+\]
+It suffices to bound $\frac{c_n}{g_n}$ uniformly at indices $n$ where this ratio is at least as large as at every preceding positive index. Since $\sum_{i\ge1}g_i<\infty$, at such indices
+\begin{equation}\label{eq:sum}
+            \sum_{i=0}^n c_i\le 1+\frac{c_n}{g_n}\sum_{i\ge1}g_i
+                              \lesssim \frac{c_n}{g_n}.
+\end{equation}
+Here $\frac{c_n}{g_n}\ge \frac{c_1}{g_1}>0$.
+
+Choose an even $j$ with $\frac{n}{5}\le j\le \frac{n}{4}$, possible for all large $n$. Since $\frac{g_{\frac{j}{2}}}{g_n}$ is bounded, so is $\frac{c_{\frac{j}{2}}}{c_n}$. Also
+\[
+   \log(c_{j/2}/c_n)
+     =\frac j2(d_{j/2}-d_n)+\sum_{i=j/2}^{n-1}(d_i-d_n)
+     \ge\frac j2(d_{j/2}-d_n).
+\]
+This verifies \eqref{eq:slope}. The number $\epsilon$ in \eqref{eq:e} is positive by Lemma~\ref{lem:flat} and at most $1-\exp(-d_j)\to0$. The kernel $B$ is invariant under the transitive group preserving $Q$. Thus \eqref{eq:barrier} applies. Substituting \eqref{eq:sum} and cancelling $c_n$ gives
+\begin{equation}\label{eq:small}
+        g_n\sqrt\epsilon\lesssim n^{-3/2}(\log(2/\epsilon))^{5/2}.
+\end{equation}
+
+In both parts, with $u_o=\frac{Q^j\one_{\{o\}}}{\sqrt{a_{2j}}}$,
+\begin{equation}\label{eq:diagonal}
+       u_o(o)^2=\frac{a_j^2}{a_{2j}}\ge c_{2j}\ge c_n,
+\end{equation}
+where the first inequality uses $\frac{a_{2j}}{a_j}\le\exp(-j d_{2j})$.
+
+In part \textup{(i)} set $r=\min(n^2,\frac{c}{\sqrt\epsilon})$ with $c$ from \eqref{eq:flat}. The vector $\chi_o u_o$ is at least $\frac{u_o(o)}{2}$ on this ball. By Lemma~\ref{lem:capacity}, Proposition~\ref{prop:energy} and \eqref{eq:diagonal},
+\begin{equation}\label{eq:bounds}
+               c_n r^{D-2}\lesssim H_n .
+\end{equation}
+If $r=n^2$ this gives the claim directly. Otherwise $\log(\frac{2}{\epsilon})\lesssim\log n$ and \eqref{eq:small} gives
+\[
+                 \epsilon\lesssim
+                    H_n^2 W_n/g_n^2
+                    = W_n^{1/(D-1)}.
+\]
+Substitute $r=\frac{c}{\sqrt\epsilon}$ in \eqref{eq:bounds}. We obtain
+\[
+              c_n\lesssim H_n\epsilon^{(D-2)/2}
+                    \lesssim H_n W_n^{(D-2)/(2D-2)}=g_n .
+\]
+
+In part \textup{(ii)} we use only the norm of $u_o$. From \eqref{eq:flat} and \eqref{eq:diagonal},
+\[
+      1=\|u_o\|_2^2\ge\tfrac14 c_n V(c/\sqrt\epsilon).
+\]
+Because $c_n\gtrsim g_n\ge n^{-\frac{3}{2}}$ at the chosen indices, superpolynomial growth implies $\epsilon^{-1}=n^{o(1)}$. Equation \eqref{eq:small} would give $n^\delta\le n^{o(1)}$ if there were arbitrarily large such indices. Hence the ratio $\frac{c_n}{g_n}$ is bounded in this case as well.
+\end{proof}

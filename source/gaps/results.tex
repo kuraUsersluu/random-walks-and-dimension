@@ -1,0 +1,103 @@
+\section{The critical error in the renewal function}\label{sec:results}
+
+Start an irreducible reversible Markov chain on a countable state space at $o$, and put
+\[
+ T_o^+=\inf\{t\ge1:X_t=o\},\qquad
+ p_t=\PP_o(X_t=o),\qquad f_t=\PP_o(T_o^+=t),\qquad
+ G_t=\sum_{j=0}^t p_j .
+\]
+Write
+\begin{equation}\label{eq:paired}
+        R_t=G_t^2\frac{f_t+f_{t+1}}{p_t+p_{t+1}},\qquad
+        X(t)=G_t^2\,\frac{f_t}{p_t}\quad(p_t>0).
+\end{equation}
+We use two consecutive times in $R_t$ to include chains of period two. A local estimate at a single time also requires control of the negative spectral endpoint. Theorems on this distinction appear in \paperref{first}{thm:sign} and \paperref{parity}{thm:main}.
+
+\begin{theorem}\label{thm:critical}
+Suppose $c>0$ and the sequence
+\[
+                \frac{G_n-c\log n}{\sqrt{\log n}}
+\]
+has finite lower and upper limits $\ell_-,\ell_+$. Then the set of subsequential limits of $R_n$ is an interval $[s,1]$ with
+\begin{equation}\label{eq:critical}
+                s\ge\exp\left(-\frac{(\ell_+-\ell_-)^2}{c^2}\right).
+\end{equation}
+In particular $G_n=c\log n+\ell\sqrt{\log n}+o(\sqrt{\log n})$ implies $R_n\to1$. For every $c>0$ and every pair of finite $\ell_-\le\ell_+$ all values of $s$ allowed by \eqref{eq:critical} are attained on simple one-ended regular graphs of each degree $D\ge3$.
+\end{theorem}
+
+An interval assertion for slowly varying $G$ follows from \paperref{first}{thm:classification}. In the present setting $p_{2n}^{\frac{1}{2n}}\to1$ by recurrence. The new issue is the location of the lower endpoint. The error in $G$ controls both how much return mass can accumulate near a given time and how fast the local probabilities can decrease. Their product gives the square in \eqref{eq:critical}.
+
+\subsection{The logarithmic loss and the dyadic ratio}
+
+Let $E$ be a positive continuously differentiable function on a half-line with
+\begin{equation}\label{eq:scale}
+               E(x)\to\infty,\qquad E'(x)\to0 .
+\end{equation}
+In particular $E(x)=o(x)$. For $x=\log n$ and $r=E(x)$ consider
+\begin{equation}\label{eq:scaled}
+          Y_n=\frac{x}{r^2}\log\frac1{R_n},\qquad
+          Z_n=\frac1r\log\frac{p_n+p_{n+1}}{p_{2n}+p_{2n+1}} .
+\end{equation}
+The normalization of $Y_n$ records even a vanishing loss when $E(x)=o(\sqrt{x})$. The change of time from $n$ to $2n$ tests the local decay of the return probabilities.
+
+\begin{theorem}\label{thm:rate}
+Suppose $c>0$ and
+\begin{equation}\label{eq:osc}
+   \ell_-=\liminf_{n\to\infty}\frac{G_n-cx}{r},\qquad
+   \ell_+=\limsup_{n\to\infty}\frac{G_n-cx}{r}
+\end{equation}
+are finite. Put $K=\frac{\ell_+-\ell_-}{c}$. The sequences in \eqref{eq:scaled} are eventually finite and bounded. Their individual sets of subsequential limits are intervals $[0,u]$ and $[0,v]$, respectively, with
+\begin{equation}\label{eq:rate}
+              0\le v\le K/2,\qquad 0\le u\le 2Kv\le K^2.
+\end{equation}
+Every joint subsequential limit $(y,z)$ satisfies
+\begin{equation}\label{eq:region}
+            0\le z\le K/2,\qquad 0\le y\le K(K-z).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+Fix $E,c,\ell_-,\ell_+$ as above and an integer $D\ge3$. Among simple one-ended $D$-regular graphs satisfying \eqref{eq:osc}, every pair $(u,v)$ allowed in \eqref{eq:rate} occurs. There is also a single such graph for which the set of joint limits is the entire region \eqref{eq:region}.
+
+One may require either a bipartite graph or a nonbipartite graph with transition operator $P\ge(-1+\delta_D)I$, $\delta_D>0$. The same conclusions hold with $R_n$ replaced by $X(n)$ and the dyadic ratio replaced by $\frac{p_n}{p_{2n}}$, on the even times in the first version and separately on each parity in the second.
+\end{theorem}
+
+Theorem~\ref{thm:critical} follows by taking $E(x)=\sqrt x$. For example, at this scale a loss near the largest possible value $K^2$ forces the dyadic ratio on $[n,2n]$ to have logarithm $o(\sqrt{\log n})$. The preceding interval $[\lfloor \frac{n}{2}\rfloor,n]$ then has nearly the largest possible logarithmic drop. The estimate behind both assertions is
+\begin{equation}\label{eq:adjacent}
+ \begin{aligned}
+      Z_n&\le 2Z_{\lfloor n/2\rfloor}+o(1)\le K-Z_n+o(1),\\
+      Y_n&\le 2K Z_{\lfloor n/2\rfloor}+o(1).
+ \end{aligned}
+\end{equation}
+Sections~\ref{sec:interpolation} and~\ref{sec:bound} prove the estimates. Sections~\ref{sec:layers}--\ref{sec:sharp} construct the graphs. In Theorem~\ref{thm:joint} we further realize, at each fixed pair of upper limits $u,v$, the whole portion of \eqref{eq:region} with $y\le u$ and $z\le v$ on one graph.
+
+With a bounded remainder $G_n-c\log n$, the relative error in $R_n$ is $O(\frac{1}{\log n})$ and its sign becomes relevant. The criterion for this error to be $o(\frac{1}{\log n})$ is given in \paperref{correction}{thm:bounded}.
+
+\subsection{Intervals and changes of time scale}
+
+Write $\operatorname{Clust}$ for the set of subsequential limits at infinity. We also give a direct construction under the leading logarithmic equivalent alone.
+
+\begin{theorem}\label{thm:main}
+For each integer $D\ge3$, $c>0$ and $0\le s\le1$ there is a simple, connected, one-ended, infinite $D$-regular graph with root $o$ for which
+\begin{equation}\label{eq:goal}
+ G_t\sim c\log t,\qquad
+ \operatorname{Clust} X(t)=[s,1],\qquad
+ \limsup_{t\to\infty}\frac{p_t}{p_{2t}}=\infty.
+\end{equation}
+One can choose either of the following versions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The graph is bipartite. Use even $t$ for $X(t)$ and $\frac{p_t}{p_{2t}}$.
+\item The graph is nonbipartite and its transition operator satisfies $P\ge(-1+\delta_D)I$ for a constant $\delta_D>0$ depending only on $D$. All large times are available. The interval in \eqref{eq:goal} occurs separately on each parity.
+\end{enumerate}
+In both versions $R_t$ has cluster set $[s,1]$. The graph is recurrent and the spectral dimension at $o$ is two, in the sense that $-\frac{2\log p_{2n}}{\log n}\to2$.
+\end{theorem}
+
+In (i) the successive visits to the root occur at even times. Thus the ordinary return, first return and cumulative return sequences of the two-step walk on the root color class are exactly $p_{2n},f_{2n},G_{2n}$. In (ii) we use the original first return at each time, including the even times.
+
+For $s=1$ we obtain the local equivalent $f_t\sim \frac{p_t}{G_t^2}$ with unbounded $\frac{p_{2n}}{p_{4n}}$. For $s=0$ the same equivalent fails by unbounded factors along a subsequence, still with the same logarithmic leading term of $G$. Theorem~\ref{thm:independent} gives a finer choice. For any $0<\alpha<1$ and $H>0$ one can require, simultaneously with Theorem~\ref{thm:main},
+\begin{equation}\label{eq:spike}
+        \limsup_{t\to\infty}\frac{\log(p_t/p_{2t})}{(\log t)^\alpha}=H .
+\end{equation}
+
+\paragraph{The construction.}
+We use ordered layers in which the walk projects exactly to a nearest-neighbor chain. Large finite blocks carry most of the mass. The intervening layers supply most of the electrical resistance. For a range of times the principal contributions to $p_t$ come from just two consecutive large blocks. Killing at the root shifts the eigenvalue associated with each block. The small shift for the earlier block accumulates until the later block takes over. The value of $X(t)$ just before this change determines the lower endpoint $s$. We estimate the eigenvalues from the Green matrices and the root coordinates from the difference equations.

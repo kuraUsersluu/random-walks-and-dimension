@@ -1,0 +1,64 @@
+\section{The usual centering and its correction}\label{sec:center}
+
+The usual intensity is
+\[
+                       \theta_n=n\ell q^{r-1}.
+\]
+The difference between $\theta_n$ and \eqref{eq:intensity} can be detected at the single choice $r=\lfloor\frac{\log n}{\lambda}\rfloor$.
+
+\begin{theorem}\label{thm:center}
+Under \eqref{eq:mid} the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item As $n$ tends to infinity through all integers,
+\begin{equation}\label{eq:test}
+         (\log n)\sum_{i=1}^{S}v_i(e^{i d_n}-1)\longrightarrow0 .
+\end{equation}
+\item For every $r\asymp\log n$ the mean of $H_r$ and $-\log\PP_n(M_n<r)$ are both asymptotic to $\theta_n$. When $\theta_n\to\theta\in(0,\infty)$ along a subsequence, $H_r$ converges there to a Poisson variable of mean $\theta$.
+\item At $r=\lfloor\frac{\log n}{\lambda}\rfloor$,
+$\PP_n(M_n<r)-e^{-\theta_n}\to0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $S(k)=\lceil(\log k)^{A_0}\rceil$ for $k\ge2$. Assume \eqref{eq:test} and apply it at $k=\lfloor \frac{n}{8}\rfloor$. Increasing the truncation from $S(k)$ to $S(n)$ adds $O(S(k)^{-\gamma})$ to the sum by \eqref{eq:tilted}. Increasing the exponent parameter from $d_k$ to $b$ adds at most $C a S(n)=O((\log n)^{-3})$. Since the unweighted tail $\sum_{i>S(n)}v_i$ is also $O(S(n)^{-\gamma})$, we obtain
+\[
+              \sup_{0\le z\le b}|q_n(z)-q|=o(1/\log n).
+\]
+Thus $\frac{\mu(z)}{\theta_n}\to1$ uniformly. Theorem~\ref{thm:main} gives \textup{(ii)}, including the logarithmic equivalent by bounding the integral between the exponentials of the two extreme intensities. Clearly \textup{(ii)} gives \textup{(iii)}.
+
+For the converse, the spectral probability of $z<d_n-a$ tends to zero. Indeed
+\[
+     \int_{|x|>e^{-d_n+a}} |x|^n\dd\sigma(x)
+              \le e^{n(d_n-a)}u_{2n}\lesssim e^{-na} u_n .
+\]
+The last comparison follows by summing the even slopes up to $2n$, and using the adjacent even moment for odd $n$. If \eqref{eq:test} fails, there is an admissible subsequence along which the left side is at least a positive constant. In period two one may replace an odd index by the preceding even index since the slope increases and the omitted terms cost $O(S(n-1)^{-\gamma})$ before the logarithmic factor. In period one all large indices are admissible.
+
+Along this subsequence $q_n(z)\ge q+\frac{c}{\log n}$ with $\nu_n$-probability tending to one. This uses $\sum_{i>S}v_i=O(S^{-\gamma})$ and the cost $O(aS)$ for reducing $d_n$ to $\max(0,d_n-a)$. At the level in \textup{(iii)}, $\mu(z)\ge(1+c')\theta_n$ there for some $c'>0$. The numbers $\theta_n$ are bounded above and away from zero. Equation~\eqref{eq:pgf} at $s=0$ contradicts \textup{(iii)}.
+\end{proof}
+
+\begin{corollary}\label{cor:rapid}
+Assume \eqref{eq:mid} and $u_i=o(i^{-1-\frac{1}{\gamma}})$. The conditions of Theorem~\ref{thm:center} hold if and only if
+\begin{equation}\label{eq:rapid}
+                          -\log u_n=o(n/\log n)
+\end{equation}
+through admissible lengths. More generally, suppose $\theta_n\to\theta\in(0,\infty)$ and $z\log n$ under $\nu_n$ converges in law to a finite random variable $Y$. Then $H_r$ converges in distribution to a mixed Poisson law with intensity
+\begin{equation}\label{eq:shift}
+              \theta\exp\left(\frac{\sum_{i\ge1} i v_i}{\lambda q}\,Y\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Since $(d_j)$ is decreasing, $d_n\log n\to0$ is equivalent to \eqref{eq:rapid}. For necessity of the slope condition use $2n d_n\le-\log u_{2n}$. For sufficiency split $2\sum_{j<n}d_j$ at $\lfloor\sqrt n\rfloor$ and use adjacent even moments for admissible odd lengths. A single positive $v_i$ in \eqref{eq:test} forces $d_n\log n\to0$.
+
+For fixed $C$ and $0\le z\le\min(b,\frac{C}{\log n})$ we have uniformly
+\begin{equation}\label{eq:taylor}
+            q_n(z)=q+z\sum_{i\ge1}i v_i+o_C(1/\log n).
+\end{equation}
+Through $i\le\log n$ expand the exponential to first order. After multiplication by $\log n$ each error tends to zero at fixed $i$ and is at most $C' i v_i$. These bounds are summable since $1+\frac{1}{\gamma}>2$. The two discarded unweighted tails also contribute $o(\frac{1}{\log n})$ since $\sum_{i>\log n}i v_i=o(1)$.
+
+For larger $i\le S$ set $k=2\lfloor\frac{\log n}{2}\rfloor$. The even moments multiplied by $\exp(i d_{\lfloor \frac{n}{8}\rfloor})$ decrease up to $S+2$. Thus $u_i e^{iz}\le C' u_k$ in this range by comparison with $k$, using the preceding even time for odd $i$ and $aS=o(1)$. By \eqref{eq:tilted},
+\[
+   \sum_{\log n<i\le S} v_i e^{iz}
+       \lesssim_C\sum_{i\ge1}\min(u_k,i^{-1-\gamma})
+       \lesssim_C u_k^{\gamma/(1+\gamma)}=o(1/\log n),
+\]
+where the split is at $u_k^{-\frac{1}{1+\gamma}}$. This proves \eqref{eq:taylor}. In particular $d_n\log n\to0$ implies \eqref{eq:test}. For the last assertion use tightness of $z\log n$, $\frac{r}{\log n}\to\frac{1}{\lambda}$ and \eqref{eq:taylor} in \eqref{eq:intensity}, followed by Theorem~\ref{thm:main}.
+\end{proof}

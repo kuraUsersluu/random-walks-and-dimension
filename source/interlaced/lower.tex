@@ -1,0 +1,87 @@
+\section{Endpoint information and the largest atom}\label{sec:lower}
+
+\subsection{The lower tail of the information}
+
+Put $T_n=(c\log2)n(\log\log n)^{2\gamma-1}$. For each fixed $0<\theta\le1$ we show
+\begin{equation}\label{eq:cheap}
+                   \PP(B_n\le\theta T_n)=(\log n)^{-1/\theta+o(1)} .
+\end{equation}
+
+Let $m$ be the largest member of $\mathcal M$ at most $n$. Since $\frac{m}{n}=1+O(\frac{1}{\log n})$, we have $\frac{T_m}{T_n}=1+O(\frac{1}{\log n})$. There are at most $\exp(\theta T_n)$ endpoints with information at most $\theta T_n$. By~\eqref{eq:rank}, conditional on the affine maps each endpoint has probability at most $2^{-\dim U(F)}$ with $F=\{0,\ldots,m-1\}$ since its vectors are among $z_0,\ldots,z_n$. Apply~\eqref{eq:localrank} with $\alpha=\frac{1}{\log L}\sim\frac{1}{\log\log n}$ to obtain
+\[
+              \PP(B_n\le\theta T_n)
+                  \le(\log m)^{-1/\theta+o(1)}
+                            +\exp\big(\theta T_n-\theta(1+\alpha)T_m\big).
+\]
+The last term is at most $\exp(-\frac{\theta\alpha T_n}{2})$. This proves the upper bound even if we increase the threshold to $\theta(1+\frac{\alpha}{4})T_n$, using the corresponding count of endpoints.
+
+For the other direction take $0<\beta<\theta$. Since successive dimension ratios tend to one, we can take $j$ with $D_j\log2\sim\beta T_n$. Then $\log j\sim\log\log n$ and~\eqref{eq:tails} gives
+\[
+               ns_j\sim\frac{nc(\log\log n)^{2\gamma}}{D_j}
+                       \sim\frac1\beta\log\log n .
+\]
+In the set $A_{n,j}$ of~\eqref{eq:support} the total mass of endpoints with information greater than $\theta T_n$ is at most $|A_{n,j}|\exp(-\theta T_n)$. Hence
+\[
+               \PP(B_n\le\theta T_n)\ge(\log n)^{-1/\beta+o(1)}
+                                      -\exp((\beta-\theta+o(1))T_n).
+\]
+Let $\beta$ increase to $\theta$. This proves~\eqref{eq:cheap}.
+
+\subsection{Blocks of consecutive steps}
+
+We state the block argument separately since it also bounds the lower tail for general walks.
+
+\begin{proposition}\label{prop:blocks}
+For any step law on a countable group, $0\le\gamma\le\frac{1}{2}$ and $t>0$,
+\begin{equation}\label{eq:universal}
+   \liminf_n
+    \frac{-\log\PP\big(B_n\le tn(\log\log n)^{2\gamma-1}\big)}{\log\log n}
+       \le\frac1{4t}\left(\liminf_n
+                     \frac{a_n}{\sqrt n(\log\log n)^\gamma}\right)^2 .
+\end{equation}
+We use $-\log 0=+\infty$. No moment hypothesis is needed.
+\end{proposition}
+
+\begin{proof}
+Suppose the left side is positive and take any finite $q>0$ strictly below it. Then
+\[
+                \PP\big(B_m\le tm(\log\log m)^{2\gamma-1}\big)
+                        \le (\log m)^{-q}
+\]
+at every sufficiently large $m$. Fix $0<t'<t$. We apply the longest block argument of \papercite{constants}. For large $n$ put
+\[
+           d=t'(\log\log n)^{2\gamma-1},
+              \qquad u=\sqrt{qn\log\log n/d}.
+\]
+Use every integer length $m$ in $[\frac{u}{4},4u]$. Call a block of $m$ consecutive steps expensive if its product has $p_m$-probability below $\exp(-dm)$. Since $\log m\sim\frac{\log n}{2}$ uniformly, $dm\le tm(\log\log m)^{2\gamma-1}$ for large $n$. Thus the probability that this block is not expensive is at most
+\[
+                              \exp(-(q-o(1))\log\log n).
+\]
+
+Fix an endpoint $g$. If there is an expensive block, select one of maximum tested length $m$, and consider each possible position separately. Given all increments outside this block, the condition $X_n=g$ specifies its product. The conditional probability of realizing this product with an expensive block is at most $\exp(-dm)$. When there is a next tested length $m'=m+1$, no block of length $m'$ is expensive. On the two sides of the selected block we can test at least $\frac{n-m}{m'}-2$ disjoint blocks of length $m'$ determined by its position. These tests concern only the outside increments and are mutually independent. The negative logarithm of the probability for this position and length is therefore at least
+\begin{align*}
+     dm+\left((n-m)/m'-2\right)(q-o(1))\log\log n
+              &\ge (1-o(1))\left(dm+\frac{qn\log\log n}{m}\right)\\
+              &\ge (2-o(1))\sqrt{qdn\log\log n}.
+\end{align*}
+At the largest length $dm$ alone suffices. If there is no expensive block, use disjoint blocks at the shortest length, giving a cost at least $(4-o(1))\sqrt{qdn\log\log n}$. The logarithm of the number of positions and lengths is $O(\log n)$. Thus
+\[
+                 a_n\ge (2-o(1))\sqrt{qdn\log\log n}.
+\]
+Divide by $\sqrt n(\log\log n)^\gamma$ and let $t'$ increase to $t$. This gives a lower limit at least $2\sqrt{qt}$ for every such $q$, proving~\eqref{eq:universal}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:construction}]
+Apply~\eqref{eq:universal} with $t=c\log2$. By~\eqref{eq:cheap} its left side is one. Thus
+\[
+             \liminf_n \frac{a_n}{\sqrt n(\log\log n)^\gamma}
+                         \ge 2\sqrt{c\log2}.
+\]
+The upper bound of Section~\ref{sec:walk} now gives~\eqref{eq:upper}.
+
+For entropy,~\eqref{eq:cheap} gives $\liminf_n \frac{H(X_n)}{T_n}\ge\theta$ for every $0<\theta<1$ since $H(X_n)=\EE B_n$. For the matching upper bound, use \paperref{constants}{thm:rate} with~\eqref{eq:upper} and $\EE B^2<\infty$.
+
+Now $H(X_n)\sim T_n$, so applying~\eqref{eq:cheap} with fixed fractions just below and above $\theta$ yields~\eqref{eq:tail}.
+
+Finally $H(X_n)-H(X_{n-1})=I(\xi_1;X_n)$, the mutual information between the first step and the endpoint. Indeed $H(X_n\mid \xi_1)=H(X_{n-1})$. The increments decrease by data processing and therefore lie between $\frac{H(X_{2n})-H(X_n)}{n}$ and $\frac{H(X_n)}{n}$. Both are equivalent to $(c\log2)(\log\log n)^{2\gamma-1}$, giving~\eqref{eq:lower}.
+\end{proof}

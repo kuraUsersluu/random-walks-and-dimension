@@ -1,0 +1,76 @@
+\section{The size of the time window and the lower tail}\label{sec:scope}
+
+For a regular tree of degree $d\ge3$ the difference between the two maxima already appears in their leading terms. Write $h(z)$ for the generating function of the time to reach a specified neighbor from the current vertex, counting finite hits. A first step either hits this neighbor or requires a return to the current vertex before trying again. Hence
+\[
+ h(z)=\frac zd+\frac{d-1}{d}z h(z)^2,\qquad
+ \sum_{j\ge1}f_j z^j=z h(z)
+        =\frac{d}{2(d-1)}
+         \left(1-\sqrt{1-\frac{4(d-1)}{d^2}z^2}\right).
+\]
+The value at the branch point is less than one, so the renewal series for returns has the same radius $\frac{1}{\rho}=\frac{d}{2\sqrt{d-1}}$. Thus the bridge has $q=\frac{d}{2(d-1)}$ and the unconditioned walk has $q=\frac{1}{d-1}$. The normalized first-return coefficients at time $2k$ are comparable to $k^{-\frac{3}{2}}$ by the binomial expansion and Stirling's formula. Since $u_{2k}\ge v_{2k}$, \eqref{eq:flat} holds. Both laws therefore have the integer fluctuations in Theorem~\ref{thm:poisson}, with different centerings.
+
+\subsection*{The return tail and the time shift}
+
+The logarithmic conclusions use a fixed upper bound on each gap and send that bound to infinity after the length limit. At the scale of a single visit, the error from truncating $r-1$ gaps must instead be small relative to $q^{r-1}$. The bound \eqref{eq:short} costs $O(\frac{r}{\sqrt S})$ for a window of $S$ steps. There is also a cost for deleting the window. The return ratio must be close to one on the retained shifts. The choice $\frac{S}{(\log n)^2}\to\infty$ with $\frac{S(-\log u_n)}{n}\to0$ in \eqref{eq:window} meets these two requirements under \eqref{eq:flat}.
+
+The two requirements can pull in opposite directions. For the switch--walk--switch walk with fair two-state lamps over the regular tree, An and Pan \cite[Theorem~1, p.~2]{AP} obtain
+\[
+        -\log u_{2n}\sim \pi^2(\log(d-1))^2 n/(\log n)^2 .
+\]
+The walk moves to a uniformly chosen neighbor and resamples the lamp independently before and after moving. It is symmetric and transitive on the states with finitely many lit lamps, with spectral radius $\frac{2\sqrt{d-1}}{d}$ by their formula. In this example the two requirements on $S$ in \eqref{eq:window} are incompatible. Yet the actual $v_j$ have finite first moment, since $v_j\le u_j$. For \eqref{eq:short} alone one could then take $\frac{S}{\log n}\to\infty$ by bounding the total duration by its mean. The additional issue in \eqref{eq:half} is the tail \emph{after} multiplication by $\frac{u_{h-i}}{u_h}$. It suffices to control the first moment over a short initial segment of each bridge.
+
+By \eqref{eq:slow} and Theorem~\ref{thm:downward}, this walk has the Poisson limit, the precise upper tail and the downward asymptotic \eqref{eq:sharp}.
+
+More generally take a restricted wreath product $H\wr B$ with $H$ a nontrivial finitely generated group of polynomial growth and $B$ a finitely generated non-elementary hyperbolic group. For every symmetric finitely supported generating walk, \paperref{lamps}{thm:wreath} with one wreath product gives $-\log u_{2n}\asymp \frac{n}{(\log n)^2}$. This implies transience. For odd admissible lengths the same comparison follows from the adjacent moment ratios in \paperref{transitive}{sec:criterion}. Thus Theorem~\ref{thm:downward} applies throughout this class. For a base with a regular tree as Cayley graph and a projection constant on spheres, \paperref{lamps}{thm:sharp} gives the corresponding leading coefficient when the lamp admits the walk specified there.
+
+\subsection*{The role of long gaps in the lower bound}
+
+Deleting every loop at a thick point can remove a large fraction of the path. Restricting deletions to loops of length at most $S$ introduces a choice of positions for the retained loops. A single long gap already contributes $C(r-1)$ beyond the unit weight in \eqref{eq:site}. The estimate $r\epsilon_n\to0$ in \eqref{eq:shortcost} offsets this factor and controls the terms with more gaps by the binomial formula.
+
+There is a separate cost for restoring time. In Proposition~\ref{prop:restore} the comparison with the number of available two-step loops produces the factor $e^{dz}$ for a deleted loop of length $d$, up to the error in \eqref{eq:cost}. The ratio between the exponents in \eqref{eq:restore} and \eqref{eq:sharp} is therefore governed by
+\[
+ \left(\frac{q(z)}q\right)^{r-1}
+  =\exp\left(\frac{r-1}{q}\big(q(z)-q\big)(1+o(1))\right).
+\]
+Even a difference of order $\frac{1}{r}$ can change the leading constant. Keeping this factor and the probability $\eta$ separate permits a comparison on any class satisfying \eqref{eq:typical}, including one of small probability. At $z=0$ the first bound in \eqref{eq:shortcost} reduces the ratio to $1+o(1)$.
+
+\subsection*{Unbounded steps at spectral radius one}
+
+The power $\frac{3}{2}$ in \eqref{eq:mid} enters through sums of return probabilities. A smaller gain over the power one lengthens the time window. We state the dependence explicitly so that a bound for a subgraph of the allowed transitions can be used directly.
+
+\begin{corollary}\label{cor:core}
+Retain symmetry, irreducibility and transitivity but allow infinite row support also at $\rho=1$. Suppose that for some $0<\gamma<1$ and $\alpha\ge0$,
+\[
+         \frac{u_{2i}^2}{u_{4i}}\lesssim
+                      i^{-1-\gamma}\log^\alpha(2+i)\qquad(i\ge1).
+\]
+Then the walk is transient and Theorems~\ref{thm:maximum} and \ref{thm:lists} and Corollary~\ref{cor:profile} hold. So do the unconditioned conclusions of Theorems~\ref{thm:poisson} and \ref{thm:downward} and Corollary~\ref{cor:critical}. Their bridge conclusions hold under \eqref{eq:alternative}, in particular under \eqref{eq:slow}, or if
+\begin{equation}\label{eq:core}
+           -\log u_n=o\left(\frac{n}{(\log n)^{1/\gamma}(\log\log n)^{\alpha/\gamma}}\right).
+\end{equation}
+
+In particular, suppose that for some $w>0$ the graph joining distinct sites with $P(x,y)\ge w$ has a component whose ball volume divided by the square of the radius tends to infinity. Then one may take $\gamma=\frac{1}{3}$ and $\alpha=3$, giving the denominator $(\log n)^3(\log\log n)^9$ in \eqref{eq:core}.
+\end{corollary}
+\begin{proof}
+In the graph application the retained edges are invariant and all components are isomorphic. By \paperref{polynomial}{thm:bridge},
+\[
+           \frac{u_{2i}^2}{u_{4i}}=\frac{p_{2i}^2}{p_{4i}}
+                              \lesssim i^{-4/3}\log^3(2+i) .
+\]
+For the general bound, summability of the midpoint probabilities gives transience and \eqref{eq:return} by \paperref{transitive}{thm:criterion} and \paperref{transitive}{sec:criterion}. The same comparison of even and odd moments gives \eqref{eq:visit} and \eqref{eq:ordinary} with upper bound $C i^{-1-\gamma}\log^\alpha(2+i)$ for positive $i$. In the proof of Lemma~\ref{lem:exp} the error from the middle of the convolution is $O(m^{-\gamma}\log^\alpha(2+m))$, and the probability of a visit at the midpoint in the proof of Theorem~\ref{thm:lists} is $O(n^{-1-\gamma}\log^\alpha n)$. Both errors tend to zero, as required through Theorem~\ref{thm:maximum}.
+
+For the more precise estimates take
+\[
+       \frac{S}{(\log n)^{1/\gamma}(\log\log n)^{\alpha/\gamma}}
+                     \longrightarrow\infty,\qquad S\le(\log n)^{1+1/\gamma} .
+\]
+Keep the last requirement in \eqref{eq:window} for bridges, possible by \eqref{eq:core}. For the unconditioned walk only the size requirements are needed. The tail beyond $S$ in \eqref{eq:half} is now $O(S^{-\gamma}\log^\alpha S)$, and both truncated first moments in the proof of \eqref{eq:convolution} are $O(S^{1-\gamma}\log^\alpha S)$. This follows by summing over dyadic intervals on either side of $S$. Hence the errors in \eqref{eq:half} and \eqref{eq:shortcost} are of order at most
+\[
+                S^{-\gamma}\log^\alpha S=o(1/\log n).
+\]
+Thus the relative errors for $k=O(\log n)$ gaps are $o(1)$, and the small-level estimate of Corollary~\ref{cor:critical} holds with the same change in \eqref{eq:half}. Under \eqref{eq:alternative} use instead the shorter window of Proposition~\ref{prop:moment}. The tail there beyond $h^\delta$ is now $O(h^{-\gamma\delta}\log^\alpha h)$, still negligible after multiplication by $S$ for $h\ge\sqrt n$. Under \eqref{eq:slow}, the proof of \eqref{eq:smaller} again gives \eqref{eq:alternative}.
+
+The overlap bounds lose only powers of $\log n$. Take $B=\lceil(\log n)^{2+\frac{1}{\gamma}}\rceil$ in \eqref{eq:avoid}, so $\frac{S}{B}\to0$. The integral estimate uses $\frac{J}{B}\to1$, $\mu_n=o(\frac{n}{S})$ and the shift condition in \eqref{eq:window}, all preserved. In Lemma~\ref{lem:many} the sum with factor $j$ for an unreserved gap is now $O(n^{1-\gamma}\log^\alpha n)$, giving the same bound $2n\epsilon_n^k$ since $k S n^{-\gamma}\log^\alpha n=o(1)$ and $\epsilon_n\ge S^{-1}$. Lemma~\ref{lem:twostep} uses only the shift condition and $S=o(n^{\frac{1}{4}})$. The mean estimate at level $r-b$ gives the second bound in \eqref{eq:typical}, and \eqref{eq:shortcost} gives \eqref{eq:tilt} at $z=0$. Proposition~\ref{prop:restore} now gives the lower bound. These estimates prove all the stated extensions.
+\end{proof}
+
+The window bound \eqref{eq:core} uses only the midpoint estimate. For $\alpha=0$ its order is sharp in this generality. By \paperref{mixture}{thm:threshold} with ordinary return exponent $1+\gamma$, there are symmetric transitive walks satisfying the midpoint estimate and the corresponding big-$O$ bound in \eqref{eq:core} for which the avoidance probability at $r=\lfloor\frac{\log n}{\lambda}\rfloor$ differs from $e^{-\mu_n}$ by an amount bounded away from zero along a subsequence. For a given walk, \paperref{mixture}{thm:center} gives a necessary and sufficient condition for this centering by retaining the change in weight of each gap under a shift of the return time.

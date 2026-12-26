@@ -1,0 +1,65 @@
+\section{A local bound under exponential tilting}\label{sec:bounds}
+
+We use two elementary facts about slow variation. The ratios $\frac{\varphi(tx)}{\varphi(x)}$ tend to one uniformly for $t$ in compact subintervals of $(0,\infty)$, and for each $\eta>0$,
+\begin{equation}\label{eq:potter}
+      \frac{\varphi(i)}{\varphi(j)}
+      \le C_\eta\max\{(i/j)^\eta,(j/i)^\eta\},\qquad i,j\ge1 .
+\end{equation}
+For proofs see \paperref{parity}{sec:series}, enlarging the constant to include bounded integer arguments. Hence, uniformly on compact subintervals of $0<t<\infty$,
+\begin{equation}\label{eq:increment}
+       \frac{R_{\lfloor tn\rfloor}-R_n}{\varphi(n)}\longrightarrow\log t,
+       \qquad
+       \sum_{i\le n} i r_i\sim n\varphi(n).
+\end{equation}
+These are Riemann sums, with \eqref{eq:potter} for $\eta=\frac{1}{2}$ controlling the terms near zero in the second one. Taking $t$ arbitrarily small in the first gives $a_n\to\infty$. It follows that $R_n$ and $a_n$ are slowly varying, so they also satisfy \eqref{eq:potter} for large indices. A useful consequence when $m\to\infty$ and $\frac{m}{n}\to0$ is
+\begin{equation}\label{eq:gap}
+           \frac{R_n-R_m}{\varphi(n)+\varphi(m)}\longrightarrow\infty .
+\end{equation}
+Indeed we can retain both intervals $[m,Bm]$ and $[\frac{n}{B},n]$ for any fixed $B>1$.
+
+We first bound the mass at $n$ by marking several summands in a convolution. If their total duration is $m$, the spatial estimate costs a factor $m^{-\frac{d}{2}}$. Raising the time identity to a power $p>1+\frac{d}{2}$ compensates for this factor even when $m\ll n$. A single mark will then give the asymptotic formula. The estimates include $d=0$.
+
+\begin{lemma}\label{lem:tilt}
+For $b\ge0$ put $Z=\sum_{i\le n}r_i e^{-\frac{bi}{n}}$ and $v=\frac{k\varphi(n)}{Z}$. For any fixed integer $p>1+\frac{d}{2}$, all sufficiently large $n$ and all $k\ge1$,
+\begin{equation}\label{eq:tilt}
+     n^{1+d/2} Q_{n,k}(n,z)
+            \le C_p e^b \left(\frac{Z}{R_n}\right)^k
+                                v(1+v)^{p-1}.
+\end{equation}
+The constant is uniform in $b,k,z$.
+\end{lemma}
+\begin{proof}
+Under the new law with duration probabilities $\frac{r_i e^{-\frac{bi}{n}}}{Z}$ on $1\le i\le n$, the change back to the original law on $\{\tau_k=n\}$ costs exactly $e^b(\frac{Z}{R_n})^k$. Expand
+\[
+               n^p=(T_1+\cdots+T_k)^p
+\]
+on this event. For a term marking $\ell$ distinct steps, let their exponents be $j_1,\ldots,j_\ell\ge1$ with sum $p$. Fix the other steps. If the marked durations must sum to $m$, then $1\le m\le n$ for a nonzero contribution. At least one duration is at least $\frac{m}{\ell}$. By \eqref{eq:marks} the supremum of the convolution of the marked spatial laws is at most $C_p m^{-\frac{d}{2}}$.
+
+Choose $\eta>0$ so small that $p-1-\frac{d}{2}-p\eta>0$. Using \eqref{eq:potter} and dropping the exponential factors, the contribution for fixed marked positions is at most
+\[
+ C_p m^{-d/2}
+       \left(\frac{\varphi(n)n^\eta}{Z}\right)^\ell
+       \sum_{\substack{i_1+\cdots+i_\ell=m\\ i_h\ge1}}
+                        \prod_{h=1}^\ell i_h^{j_h-1-\eta}.
+\]
+The sum is at most $C_p m^{p-1-\ell\eta}$. To see this, choose a largest $i_h$, bound its factor by $C_p m^{j_h-1-\eta}$ and sum each remaining factor up to $m$. Thus the display is bounded by
+\[
+               C_p n^{p-1-d/2}\big(\varphi(n)/Z\big)^\ell.
+\]
+Averaging over the unmarked steps preserves the bound. There are at most $C_p k^\ell$ terms with $\ell$ marks. Summing over $\ell$ and dividing by $n^p$ proves \eqref{eq:tilt}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:bound} and its spatial version]
+For fixed $b$ the Riemann sum gives
+\[
+          \frac{R_n-Z}{\varphi(n)}
+             \longrightarrow \int_0^1(1-e^{-bt})\frac{\dd t}{t}.
+\]
+The integral grows without bound as $b\to\infty$. Choose $b$ with limit larger than $2A$. Then $\frac{Z}{R_n}\to1$, $v\sim \frac{k}{a_n}$ and $(\frac{Z}{R_n})^k\le e^{-\frac{2Ak}{a_n}}$ for all large $n$. The polynomial in \eqref{eq:tilt} costs at most one factor $e^{\frac{Ak}{a_n}}$ apart from $\frac{C_A k}{a_n}$. Apply \eqref{eq:change}, which holds also with displacements.
+\end{proof}
+
+If $n>N$, the right side of \eqref{eq:change} still gives an upper bound since the cutoff at $N$ discards terms. For $0<\delta\le \frac{n}{N}\le T<\infty$, \eqref{eq:increment} gives $\frac{R_n}{R_N}\le 1+\frac{C_T}{a_N}$ and $\frac{a_n}{a_N}\to1$ uniformly. Changing $A$ in \eqref{eq:bound} therefore yields, for every $A>0$,
+\begin{equation}\label{eq:compactbound}
+       N^{1+d/2} Q_{N,k}(n,z)
+                   \le C_{A,\delta,T}\frac{k}{a_N}e^{-A k/a_N}.
+\end{equation}

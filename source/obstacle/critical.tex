@@ -1,0 +1,42 @@
+\section{Pointwise and integrated bounds}\label{sec:critical}
+
+Assume $T(v)\asymp v L(v)$ at large $v$, with $L,M$ given by \eqref{eq:LM}. By \eqref{eq:U}, $U(v)\asymp M(v)$ for large $v$. Whenever $|\log x-\log n|\le C\log\log n$ for a fixed $C$, both $\frac{L(x)}{L(n)}$ and $\frac{M(x)}{M(n)}$ tend to one uniformly. We shall only change scales within such an interval.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:critical}]
+Take
+\[
+ v=\frac{n}{L(n)},\qquad w=\frac{n}{M(n)} .
+\]
+Then $\frac{U(w)T(w)}{n}\lesssim L(n)$ and $\frac{n}{v}=L(n)$. From \eqref{eq:U},
+\[
+ U(v)-U(w)\lesssim L(n)\left(1+\log\frac{M(n)}{L(n)}\right)
+ \lesssim L(n)\log\log n.
+\]
+Apply \eqref{eq:window}.
+\end{proof}
+
+For the lower bound, \eqref{eq:direct} already gives $h(n)\gtrsim \frac{L(n)^2}{nM(n)}$ by taking $v$ a sufficiently large multiple of $\frac{n}{L(n)}$. To gain the factor $\log\log n$ we use \eqref{eq:either} at a smaller volume.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:critical}]
+Take $B$ fixed and large enough that $T(\frac{v}{B})\le \frac{T(v)}{4}$ for all large $v$. Set
+\[
+ w=v/B,\qquad q=\frac{T(v)}{T(v)+8B}.
+\]
+Then $\frac{2v}{w(1-q)}=2B+\frac{T(v)}{4}\le \frac{T(v)}{2}$ eventually, while $q^n\ge\exp(-\frac{8Bn}{T(v)})$. Thus \eqref{eq:either} gives
+\[
+ v h(n)\ge\min\left\{\exp\left(-\frac{8Bn}{T(v)}\right),
+                     \frac{T(v)}{4vU(v)}\right\}.
+\]
+The second term has order $\frac{L(v)}{M(v)}$. Take $v=\frac{A n}{L(n)\log\log n}$ with $A$ sufficiently large. Then $\frac{8Bn}{T(v)}\le\log(\frac{M(v)}{L(v)})$, since $T(v)\gtrsim \frac{A n}{\log\log n}$ and $\log(\frac{M(v)}{L(v)})\asymp\log\log n$. Hence $h(n)\gtrsim \frac{L(v)}{v M(v)}$, which gives the desired bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sum}]
+Take $v=\frac{n}{L(n)}$ and $w=\frac{n}{M(n)}$ as before. For the upper bound use $S_n\le U(v)+\frac{n}{v}$. For the lower bound use
+\[
+ S_n\ge U(w)-\sqrt{h(n)U(w)T(w)}
+ \ge U(w)-O\big(L(n)\sqrt{\log\log n}\big)
+\]
+by Theorem~\ref{thm:critical}. Both $U(v)$ and $U(w)$ differ from $2\int_0^n \frac{T(y)\dd y}{y^2}$ by $O(L(n)\log\log n)$, by \eqref{eq:U}. This proves \eqref{eq:sum}. Integrating the asymptotic equivalent of $T$ gives the first two equivalents for $S_n$. For $\delta<-1$, subtract from $2\int_0^\infty \frac{T(y)\dd y}{y^2}$, which equals the full return sum by \paperref{stopping}{thm:green}.
+
+To see sharpness, use the tree in Theorem~\ref{thm:tree} at times with $n h(n)\gtrsim L(n)\log\log n$. On the interval from $n$ to $2n$ the integral in \eqref{eq:sum} increases by $O(L(n))$, while $S_{2n}-S_n\ge \frac{n h(n)}{3}$. At least one of the two errors therefore has order $L(n)\log\log n$.
+\end{proof}

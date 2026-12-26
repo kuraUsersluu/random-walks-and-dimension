@@ -1,0 +1,137 @@
+\section{The same ball counts in recurrent and transient graphs}\label{sec:results}
+
+A table of ball sizes has a row for each vertex and a column for each radius. We construct regular graphs on the same vertices whose tables agree entry by entry. For simple random walk the probability of ever returning to the root ranges over a closed interval ending at one.
+
+On a connected, locally finite, infinite graph let $P$ be the matrix of simple random walk. Write
+\[
+ T_o^+=\inf\{n\ge1:X_n=o\},\qquad q(G,o)=\PP_o(T_o^+<\infty).
+\]
+Use the shortest path distance, closed balls and counting measure. Write $\tau_A=\inf\{n\ge0:X_n\notin A\}$. A graph has one end if deleting any finite set of vertices leaves exactly one infinite component. We use $\asymp$ for two inequalities with fixed positive constants. 
+
+\begin{theorem}\label{thm:main}
+Fix an integer $D\ge3$, a real $Q>2$, an integer $g\ge3$ and $\frac{1}{D-1}<q_0<1$. There are simple connected one-ended $D$-regular graphs $G_q$ on a common countable set with root $o$, indexed by $q_0\le q\le1$, such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q(G_q,o)=q$. All graphs have girth greater than $g$.
+\item For every vertex $x$ and every $r\ge0$, the cardinality $|B_{G_q}(x,r)|$ is independent of $q$. For $r\ge1$ it lies between $c r^Q$ and $C r^Q$ uniformly in $x,q$. Every distance from $o$ is fixed pointwise.
+\item In each graph, uniformly over its vertices, for $n\ge2$,
+\begin{equation}\label{eq:firstexample}
+ P^{2n}(x,x)\asymp
+ \begin{cases}
+  1/n,& q=1,\\
+  1/(n(1+\log n)^2),&q<1.
+ \end{cases}
+\end{equation}
+The respective mean exit times from $B(x,r)$, starting at $x$, are for $r\ge1$ comparable to $r^Q$ and $\frac{r^Q}{(1+\log r)^2}$. These comparisons may depend on $q$.
+\end{enumerate}
+In particular every graph has the same volume dimension $Q$, walk dimension $Q$ and spectral dimension $2$, with all three defined by logarithmic limits.
+\end{theorem}
+
+The common identification in (ii) compares every center in one graph with the same center in each other graph. The sizes may vary with the center. A permutation matching the individual distances from a center to the other vertices will depend on that center.
+
+\subsection{Prescribing growth and time}
+
+We allow both scales to follow a common function whose logarithmic slope can change over arbitrarily long intervals. Fix increasing homeomorphisms of $[1,\infty)$ onto itself as our class of scales. Let $W$ be one such function satisfying, for $1\le r\le R$,
+\begin{equation}\label{eq:reference}
+ C_0^{-1}(R/r)^{2+\eta}\le W(R)/W(r)\le C_0(R/r)^\beta
+ \qquad(\eta>0,\ \beta<\infty,\ C_0\ge1).
+\end{equation}
+For $0\le\delta<1$ let $\mathcal F$ consist of the scales $F$ satisfying
+\begin{equation}\label{eq:window}
+ C_0^{-1}\frac{W(R)}{W(r)}
+ \le\frac{F(R)}{F(r)}
+ \le C_0\left(\frac Rr\right)^\delta\frac{W(R)}{W(r)}
+ \qquad (1\le r\le R).
+\end{equation}
+For $W(r)=r^\alpha$ with $\alpha>2$, this permits any fixed range of powers from $\alpha$ to $\alpha+\delta$. In general only the width relative to $W$ is restricted to be less than one. Throughout the construction $W,C_0,\eta,\beta,\delta$ are fixed.
+
+For increasing scales $V,\Psi$ as above, we say that a graph has the indicated two-sided estimates if $|B(x,r)|\asymp V(r)$ for $r\ge1$, $\EE_x\tau_{B(x,r)}\asymp\Psi(r)$, and, putting
+\[
+ \Phi_\Psi(d,n)=\sup_{s\ge1}\left(\frac d s-\frac n{\Psi(s)}\right),
+\]
+we have for $d=d(x,y)$, $n\ge1$ and every reachable pair at time $n$,
+\begin{equation}\label{eq:HK}
+ \frac{c}{V(\Psi^{-1}(n))}\exp[-C\Phi_\Psi(d,n)]
+ \le P^n(x,y)\le
+ \frac{C}{V(\Psi^{-1}(n))}\exp[-c\Phi_\Psi(d,n)] .
+\end{equation}
+The upper bound extends to all pairs. All our graphs also have a common $b$ such that $n\ge d+b$ implies reachability. For $\Psi(r)=r^\sigma$ the exponent is comparable up to an additive constant to $(\frac{d^\sigma}{n})^{\frac{1}{\sigma-1}}$ on $d\le n$.
+
+Prescribe a finite induced closed root ball $B$ of integral radius $r_0$ compatible with an infinite simple $D$-regular graph. Thus it is connected, all degrees are at most $D$, interior degrees equal $D$, and $s=\sum_{v\in B} b_v>0$ where $b_v=D-\deg_B(v)$. Set $a=D-1$. Fill each missing slot by one edge to the root of an independent infinite $a$-ary tree. Let $q_*$ be the return probability in this completion. For the associated resistance $R_*$ we have
+\begin{equation}\label{eq:endpoint}
+ R_*=\left[\left(L_B+\frac{a-1}{a}\operatorname{diag}(b_v)\right)^{-1}\right]_{oo},
+ \qquad q_*=1-\frac1{D R_*}.
+\end{equation}
+Here $L_B$ is the combinatorial Laplacian of $B$. Indeed a branch has resistance $\frac{a}{a-1}$ including its first edge, by equal splitting.
+
+\begin{theorem}\label{thm:profiles}
+Fix $D,B,g$ as above, $q_*<q_0<1$, and a single $V\in\mathcal F$. There is a family on one countable vertex set of simple connected one-ended $D$-regular graphs with the given root ball, with these properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The cardinality of each ball about each vertex is independent of the member and is comparable to $V(r)$ for $r\ge1$ with common constants. For every $x\in B$ the distances to all vertices are individually fixed. Any prescribed finite number of additional tree levels can be included.
+\item Every cycle of length at most $g$ is contained in $B$. For any preassigned finite radius $m$ one can also have isomorphic induced rooted balls of radius $m$ across the family at each vertex.
+\item For \emph{each} $\Psi\in\mathcal F$, among the targets $q\in[q_0,1]$ there is a member with that return probability and the two-sided estimates for $(V,\Psi)$ exactly when
+\begin{equation}\label{eq:integral}
+ q=1\quad\Longleftrightarrow\quad
+ \int_1^\infty\frac{\Psi(r)}{r V(r)}\,dr=\infty .
+\end{equation}
+\end{enumerate}
+All parameters in (i), (ii) are chosen before $\Psi,q$. The comparison constants for the specified time scale and heat kernel may depend on $\Psi,q$. For each member there is a scale $\widehat\Psi\asymp\Psi$ for which \eqref{eq:HK} and the exit estimates hold with uniform constants. The comparison between $\widehat\Psi$ and $\Psi$ is uniform at all sufficiently large radii, with the threshold allowed to depend on the pair $(\Psi,q)$.
+\end{theorem}
+
+Here is the exact condition for uniformity at the prescribed scales themselves. Call a pair $(\Psi,q)$ admissible if $\Psi\in\mathcal F$, $q_*<q\le1$ and \eqref{eq:integral} holds.
+
+\begin{theorem}\label{thm:uniform}
+Fix $V,D,B,g$ as above. For a nonempty collection of admissible pairs the conclusions of Theorem~\ref{thm:profiles} hold with common constants in the exit and heat kernel estimates for the prescribed $\Psi$ if and only if
+\[
+ \inf q>q_*\quad\text{and}\quad
+ \frac{1}{1-q}\asymp 1+\int_1^\infty\frac{\Psi(r)}{rV(r)}\dd r
+ \quad\text{on all pairs with }q<1.
+\]
+The first infimum is over the collection and the second comparison has constants independent of its transient members. For fixed $q_0$, a single family in Theorem~\ref{thm:profiles} works on every subcollection satisfying this condition.
+\end{theorem}
+
+\subsection{Necessity}
+
+The walk can return to its starting point at every even time. Cauchy--Schwarz and symmetry bound an odd return probability by the geometric mean of its two even neighbors. Group even times in successive intervals $[\Psi(L^j),\Psi(L^{j+1}))$ for a large fixed $L$. By \eqref{eq:reference}--\eqref{eq:window}, a block contains order $\Psi(L^j)$ such times, and each term is comparable to $\frac{1}{V(L^j)}$ by \eqref{eq:HK}. The same grouping in space gives
+\begin{equation}\label{eq:sumtest}
+ \frac1{1-q}=\sum_{n\ge0}P^n(o,o)
+ \asymp J(\Psi):=\sum_{j\ge0}\frac{\Psi(L^j)}{V(L^j)}
+ \asymp 1+\int_1^\infty \frac{\Psi(r)}{r V(r)}\dd r .
+\end{equation}
+The first equality follows by the strong Markov property. The comparisons are uniform when the estimates are uniform.
+
+The tree completion is the unique minimizer for the prescribed ball by \paperref{tuning}{thm:classification}. The common volume upper bound keeps all our graphs a fixed distance above $q_*$. Indeed $V$ has a polynomial upper bound by \eqref{eq:reference}--\eqref{eq:window}. Choose $k$ with $sa^{k-1}>C V(r_0+k)$. The number of vertices in a layer beyond $B$ must fall below the tree count by layer $k$. For each feasible first loss at an index up to $k$, \paperref{defect}{thm:first} gives a strict minimum above $q_*$. Take the least of these finitely many bounds.
+
+\subsection{A criterion without a reference function}
+
+One can check the hypotheses directly on the volume function and the proposed time functions. This is useful when their logarithmic slopes oscillate together.
+
+\begin{proposition}\label{prop:relative}
+Let $\mathcal C$ be a nonempty collection of increasing homeomorphisms of $[1,\infty)$ onto itself. It is contained in a class $\mathcal F$ of the form \eqref{eq:reference}--\eqref{eq:window} if and only if there exist $C\ge1$, $\eta>0$, $\beta<\infty$ and $0\le\delta<1$ such that for $1\le r\le R$,
+\begin{align*}
+ C^{-1}(R/r)^{2+\eta}\le\frac{F(R)}{F(r)}
+    &\le C(R/r)^\beta &&(F\in\mathcal C),\\
+ \sup_{F,G\in\mathcal C}\frac{F(R)G(r)}{F(r)G(R)}
+    &\le C(R/r)^\delta .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Necessity follows by multiplication and division in \eqref{eq:reference}--\eqref{eq:window}, allowing a change in the upper exponent and the constants. Conversely, take $\delta<\delta'<1$. Choose $A>1$ large enough that $C^{-1}A^{2+\eta}\ge A^{2+\frac{\eta}{2}}$ and $CA^\delta\le A^{\delta'}$. Set $W(1)=1$ and
+\[
+ \frac{W(A^{j+1})}{W(A^j)}
+    =\inf_{F\in\mathcal C}\frac{F(A^{j+1})}{F(A^j)}
+       \qquad (j\ge0).
+\]
+Interpolate linearly in logarithmic coordinates. Every logarithmic slope of $W$ lies between $2+\frac{\eta}{2}$ and $\beta+\log_A C$, so \eqref{eq:reference} holds with these exponents. Across a complete grid interval each quotient $\frac{F}{W}$ increases by a factor in $[1,A^{\delta'}]$ by the second hypothesis. Multiplication gives the window estimates between grid points. Each of the at most two partial end intervals changes the quotient by a uniformly bounded factor in either direction by the first hypothesis and the slope bounds for $W$. This gives \eqref{eq:window} with width $\delta'$.
+\end{proof}
+
+\subsection{An example and the construction}
+
+Theorem~\ref{thm:main} follows from Theorem~\ref{thm:profiles} by taking $B=\{o\}$ and $V(r)=r^Q$. For the recurrent case take $\Psi(r)=r^Q$. For the transient case take
+\[
+                 \Psi(r)=\frac{r^Q}{(1+A^{-1}\log r)^2}.
+\]
+Take $\max\{2,Q-1\}<\alpha<Q$, $W(r)=r^\alpha$, $\delta=Q-\alpha$ and $\frac{2}{A}\le\delta$. The logarithmic derivative in $\log r$ belongs to $[\alpha,Q]$. The integral converges for the second choice and diverges for the first. For the second choice, $r=\Psi^{-1}(n)$ satisfies $\log r\asymp\log n$ and $r^Q\asymp n(1+\log n)^2$, giving \eqref{eq:firstexample}.
+
+The sphere cardinalities at a vertex form its coordination sequence. The square grid and the $3.4.6.4$ tiling have the same sequence at every vertex \cite[Theorem~4]{GS}. Both are recurrent. M\'emoli and Needham \cite[Example~4.3]{MN} give a related example for local distance distributions on compact metric graphs with normalized length measure. Barlow \cite[Theorems~1--2]{Bar} determines the possible power exponents for volume and mean exit time under estimates uniform in the center. Murugan \cite[Theorem~5.13(a), p.~58 and the discussion on p.~59]{Mur} constructs graphs with prescribed volume and time scales under general scaling inequalities and records the recurrence test. The additional constraints here are the exact common counts, the degree, a prescribed neighborhood and the numerical return probability.
+
+We separate three choices. The volume function fixes the size of the network at each scale and the number of labels on its vertices. The time function determines a choice between two matchings inside each network. Their resistances differ, but walks between corresponding positions can follow the same sequences of heights after a permutation of targets. Finally, choosing the replacement on each edge from a fixed finite list adjusts the resistance to its exact value. The electrical calculation proves the return statement before we use any heat kernel theorem.

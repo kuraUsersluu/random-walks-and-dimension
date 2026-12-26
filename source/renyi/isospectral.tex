@@ -1,0 +1,79 @@
+\section{Identical returns and different entropy limits}\label{sec:isospectral}
+
+\subsection{Two assignments of seven characters}
+
+On $V=(\Z/2\Z)^3$ choose three distinct nontrivial characters. In case $A$ take the first two coordinate characters and their product. In case $B$ take the three coordinate characters. For $t>0$ define a measure on $V$ by its Fourier coefficients $\widehat\nu_t(\chi)=\sum_x\nu_t(x)\chi(x)$. Give the constant character coefficient one, the three chosen characters coefficient $a=e^{-t}$, and the remaining four coefficient $b=e^{-\frac{4t}{3}}$. Write $\nu_t^A,\nu_t^B$ for the two measures.
+
+The mass at zero is $\frac{1+3a+4b}{8}$ in both cases. For $x\ne0$ the mass depends on the number $i$ of chosen characters taking value $1$ there. By Fourier inversion it is
+\[
+                      c_i=\frac{1-b+(a-b)(2i-3)}8 .
+\]
+These are strictly increasing in $i$, and $c_0>0$ since $1-3e^{-t}+2e^{-\frac{4t}{3}}$ vanishes at zero and has positive derivative on $(0,\infty)$. Thus both measures are positive probabilities. Their convolution within each case adds the parameters, by multiplication of Fourier coefficients.
+
+The counts on the seven nonzero points are
+\[
+ \begin{array}{c|rrrr}
+                  i&0&1&2&3\\ \hline
+                  A&0&6&0&1\\
+                  B&1&3&3&0 .
+ \end{array}
+\]
+Indeed the three values in case $A$ have product one, and the first two signs are arbitrary with two choices of the last coordinate. In case $B$ the signs are independent before removing the origin.
+
+For any $C^3$ function $f$ on the positive half-line, the difference of the two sums of $f$ over the masses is therefore
+\begin{equation}\label{eq:difference}
+   f(c_3)-3f(c_2)+3f(c_1)-f(c_0)
+       =\int_{[0,h]^3} f'''(c_0+x+y+z)\dd x\dd y\dd z ,
+       \qquad h=(a-b)/4.
+\end{equation}
+For $f(s)=s^q$ the sign is that of $q(q-1)(q-2)$. For $f(s)=-s\log s$ the third derivative is positive. After taking the logarithm and dividing by $1-q$ in the power sum formula we obtain
+\begin{equation}\label{eq:sign}
+ H_q(\nu_t^A)>H_q(\nu_t^B)\quad(0<q<2),\qquad
+ H_q(\nu_t^A)<H_q(\nu_t^B)\quad(2<q<\infty).
+\end{equation}
+For the midpoint of the corresponding bridge the coordinate masses are $\frac{\nu_t(x)^2}{\nu_{2t}(0)}$. Their Shannon entropy is
+\[
+      \log\nu_{2t}(0)+\frac1{\nu_{2t}(0)}
+                               \sum_x -\nu_t(x)^2\log\nu_t(x)^2 .
+\]
+The third derivative of $-s^2\log s^2$ equals $-\frac{4}{s}$. Hence this entropy is strictly smaller in case $A$ at every $t>0$.
+
+\subsection{Placing the copies at different scales}
+
+For each $j\ge1$ choose a type $\sigma_j\in\{A,B\}$. Take independent increments in the coordinates with respective laws
+\[
+                         \nu^{\sigma_j}_{\lambda_j},
+                      \qquad \lambda_j=\kappa j^{-1/\alpha}
+\]
+for a fixed $\kappa>0$. The nonzero masses of the two types are $O(t)$ as $t\downarrow0$, so $\sum_j(1-\nu_{\lambda_j}^{\sigma_j}(0))<\infty$. The product has full support on the direct sum and finite entropy, since the coordinate entropies are $O(\lambda_j(1+|\log\lambda_j|))$ for large $j$. At every time $n$ its return probability is
+\[
+                \prod_{j\ge1}\frac{1+3e^{-n\lambda_j}
+                                       +4e^{-4n\lambda_j/3}}8 ,
+\]
+independent of all the choices of types.
+
+For either type $\sigma$ consider as $f_\sigma(t)$ any one of the following functions.
+\begin{itemize}
+\item $-\log\nu_t^\sigma(0)$,
+\item $H_q(\nu_t^\sigma)$, with $\alpha<q<\infty$,
+\item the Shannon entropy of the probability with masses
+                  $\frac{\nu_t^\sigma(x)^2}{\nu_{2t}^\sigma(0)}$.
+\end{itemize}
+All are positive, bounded and continuous for $t>0$. For each choice there is $\eta>\alpha$ such that both functions are $O(t^\eta)$ at zero. Indeed the nonzero masses away from the origin are $O(t)$ for the unconditioned step and $O(t^2)$ at the midpoint. For $q<1$ the endpoint power sum differs from one by $O(t^q)$, for $q>1$ by $O(t)$, and for Shannon entropy one may take any $\eta\in(\alpha,1)$.
+
+The corresponding quantity at time $n$ is $\sum_j f_{\sigma_j}(n\lambda_j)$. For constant type $\sigma$ we have
+\begin{equation}\label{eq:integral}
+        \lim_{n\to\infty}\frac1{n^\alpha}\sum_{j\ge1} f_\sigma(n\lambda_j)
+               =\kappa^\alpha\int_0^\infty f_\sigma(x^{-1/\alpha})\dd x .
+\end{equation}
+To see this, put $N=(\kappa n)^\alpha$ and integrate the step functions with index $j=\lceil Nx\rceil$. The integrands are bounded by a constant times $\min(1,x^{-\frac{\eta}{\alpha}})$. Choose $\kappa$ so that the first quantity in the list has limiting constant $C$. All the entropy constants in Theorem~\ref{thm:oscillations} are strictly separated by~\eqref{eq:sign} and the midpoint calculation.
+
+\subsection{One walk oscillating at all orders}
+
+Choose integers $1=J_1<J_2<\cdots$ with $\frac{J_{i+1}}{J_i}\to\infty$. Alternate the two types on the blocks $J_i\le j<J_{i+1}$. For each block take $n_i$ with
+\[
+                         (\kappa n_i)^\alpha\sim\sqrt{J_iJ_{i+1}} .
+\]
+For every fixed $x>0$ the index $\lceil(\kappa n_i)^\alpha x\rceil$ eventually belongs to that block. Thus the same dominated convergence as in~\eqref{eq:integral} gives the two constant-type limits along the even and odd subsequences of $n_i$ for every quantity in the list.
+
+At every time the sum is between its two constant-type values by the pointwise signs. Moreover the successive differences of the normalized sums tend to zero. Indeed with $N=(\kappa n)^\alpha$, $j=\lceil Nx\rceil$, the two arguments $n\lambda_j$ and $(n+1)\lambda_j$ tend to $x^{-\frac{1}{\alpha}}$. The difference of the corresponding values of $f_{\sigma_j}$ tends to zero since there are only two continuous functions. The same integrable bound applies, and $\frac{(n+1)^\alpha}{n^\alpha}\to1$. Consequently every intermediate value is a subsequential limit. This proves Theorem~\ref{thm:oscillations}.

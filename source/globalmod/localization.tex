@@ -1,0 +1,26 @@
+\section{Localization when \texorpdfstring{$Q\le\beta$}{Q is at most beta}}
+
+Take $\zeta\le0$. For $p=1$ we have $\beta=Q$ by \eqref{eq:data}. The inequality follows at once from
+\[
+ |f(v)-f(w)|\le\cE_1(f;B(x,r))\qquad(v,w\in B(x,r))
+\]
+by taking paths via $x$, averaging in $w$ and summing in $v$.
+
+Suppose $p>1$ and assume \eqref{eq:test} for a fixed $A\ge4$. Write $D=d(x,y)\ge T_A$. For $k\ge1$ take the average $\phi$ of the $k$ cutoffs from \eqref{eq:data} centred at $x$ with radii $2^jD$, $1\le j\le k$. As in Proposition~\ref{prop:sum},
+\[
+ \cE_p(\phi;X)\le C k^{-p}\sum_{j=1}^k(2^jD)^\zeta
+                         \le C k^{1-p}D^\zeta .
+\]
+Let $U=B(x,2^{k+2}D)$ and take $f:U\to[0,1]$ separating the two balls in \eqref{eq:test}. The function $f\phi$ extended by zero separates the same balls, and every edge meeting the support of $\phi$ lies inside $U$. Therefore
+\[
+ c_A D^\zeta\le \cE_p(f\phi;X)
+        \le 2^{p-1}\cE_p(f;U)+ C' k^{1-p}D^\zeta .
+\]
+Choose $k=k(A)$ so the last term is at most $\frac{c_A D^\zeta}{2}$. This gives a positive local lower bound after division by $D^\zeta$ at our chosen $A$.
+
+The local criterion \paperref{modulus}{thm:endpoint} gives \eqref{eq:PI} on graphs of relative volume growth exponent $Q$ and bounded degree when $\zeta=Q-\beta<1$, $\beta>0$, provided for one sufficiently large fixed $A$ there exist $L_0,T<\infty$ with
+\[
+ \inf_{D=d(x,y)\ge T}
+ D^{-\zeta}\capu_{p,B(x,L_0D)}(B(x,D/A),B(y,D/A))>0 .
+\]
+The threshold for $A$ depends only on the growth constants and the exponents. The local modulus there equals our capacity by Section~1. Ahlfors regularity supplies relative growth, and the preceding estimate applies with $L_0=2^{k+2}$ and $T=T_A$. This proves the positive part of Theorem~\ref{thm:main}.

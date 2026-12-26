@@ -1,0 +1,33 @@
+\section{One path at a fixed relative radius}\label{sec:endpoint}
+\begin{proof}[Proof of Theorem~\ref{thm:endpoint}]
+Suppose \eqref{eq:pi} fails. Take a sufficiently large $A$ with $c(A)>0$ and choose $L,T$ so that $c_{L,T}(A)>0$. Use Section~\ref{sec:normal} with these constants. For any $x\in X_0$ and $y\in X_1$, put $r=d(x,y)$ and $\rho=\frac{r}{A}$ in rescaled distance. For large $i$ we have $\frac{r}{h}\ge T$ and $\rho\ge 100h$. The $p$-energy of $f$ on $B(x,Lr)$ is at most
+\[
+  2(1+\Lambda)^\alpha |B_i|R_i^{-\beta}/K_i
+  \le C(1+\Lambda)^\alpha R_i^\zeta/K_i .
+\]
+This is $o((rR_i)^\zeta)$ as $i\to\infty$. If every connecting path in \eqref{eq:profile} had variation at least $\frac{1}{16}$, then $16|\Delta_e f|$ on the edges of that ball would be admissible, contradicting $c_{L,T}(A)>0$. Choose a path of smaller variation. Interchanging the endpoints and replacing $f$ by $1-f$ if needed, we have $f\ge\frac{7}{16}$ on the entire path and $f(x)=0$. Reflecting all medians preserves the estimates of Section~\ref{sec:normal}.
+
+Let $P$ be the segment starting in $B(x,\rho)$ up to the first point at distance at least $3\rho$ from $x$. It stays in $B(x,4\rho)$. Some $z\in P$ satisfies
+\[
+ \nu\big(B(z,t)\cap B(x,16\rho)\big)
+ \le C(t/\rho)\mu(B(x,\rho))\qquad(t\ge h).
+\]
+Indeed, if this failed at every point, choose a witnessing ball at each point and extract a disjoint subfamily whose triples cover $P$. The sum of their radii is at least $c\rho$. To see this, project by distance from $x$. The projected path contains all multiples of $h$ in $[\rho,3\rho]$, and a triple ball accounts for at most $1+\frac{6t}{h}$ such values. Summing over the disjoint balls now contradicts $\nu(B(x,16\rho))\le C\mu(B(x,\rho))$ from the maximal bound at $x$.
+
+For this $z$ and $h\le s\le8\rho$, sum the estimate at $t=2^js$ with weights $C2^{-j\alpha}$ to obtain
+\[
+ \int_{B(x,16\rho)}w_{z,s}\,d\nu
+ \le C(s/\rho)\mu(B(x,\rho)).
+\]
+On the complement use $d(z,u)\ge \frac{3d(x,u)}{4}$. By \eqref{eq:annuli} at $x$ and $\rho^\alpha\le C\mu(B(x,\rho))$,
+\[
+ \int_{V\setminus B(x,16\rho)}w_{z,s}\,d\nu+s^\alpha\nu(V)
+ \le C(s/\rho)^\alpha\mu(B(x,\rho)).
+\]
+Since $\mu(B(z,s))\ge c(\frac{s}{\rho})^Q\mu(B(x,\rho))$ by \eqref{eq:vd}, \eqref{eq:local} gives
+\[
+ |m_{B(z,s)}-m_{B(z,s/2)}|^p
+ \le C \rho^\beta(s/\rho)^{1-\zeta}.
+\]
+At $\zeta<1$ summing the $p$th roots along dyadic radii from $8\rho$ down to a singleton bounds $|f(z)-m_{B(z,8\rho)}|$ by $C\rho^{\frac{\beta}{p}}$. At $p=\zeta=1$ the right side is strictly less than one for large $A$, hence every binary median stays unchanged. Both conclusions contradict $f(z)\ge\frac{7}{16}$ and \eqref{eq:base}. All restrictions on the size of $A$ were independent of $L,T$ and $c_{L,T}(A)$.
+\end{proof}

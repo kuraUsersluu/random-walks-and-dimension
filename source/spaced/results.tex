@@ -1,0 +1,33 @@
+\section{The least coefficient height}\label{sec:result}
+
+Write $x^a=x_1^{a_1}\cdots x_d^{a_d}$ for $a\in\Z^d$ and
+$x^N=(x_1^N,\ldots,x_d^N)$ for a positive integer $N$. All Laurent polynomials have integer coefficients unless another ring is specified. For $u=\sum_a u_a x^a$ set $H(u)=\max_a|u_a|$.
+An irreducible Laurent polynomial $p$ is \emph{generalized cyclotomic} if it divides $x^a-1$ for some $a\ne0$. A Laurent polynomial $p$ has the \emph{spaced polynomial property} if there exists $N\ge1$ such that
+\[
+            p\nmid u(x^N)\qquad\text{for all }u\text{ with }H(u)=1.
+\]
+These are the definitions of Erschler, Frisch and Rychnovsky \cite[Definitions~1.1 and~5.2]{EFR}. They prove the obstruction from generalized cyclotomic factors in the irreducible case and establish the property for $1+x+y$ at spacing three \cite[Lemma~5.4 and Proposition~5.7]{EFR}. Their Question~1.2 asks for the converse for all irreducible $p$.
+
+\begin{theorem}\label{thm:height}
+Let $p$ be irreducible with at least two terms and let
+\[
+ s=\dim\operatorname{conv}(\supp p).
+\]
+If $p$ is not generalized cyclotomic, there exist $C\ge c>0$ depending only on $p$ such that for all sufficiently large $N$,
+\[
+ cN^s\ \le\
+ \min_{\substack{u\ne0\\p\mid u(x^N)}}\log H(u)
+ \ \le\ CN^s .
+\]
+\end{theorem}
+
+For example $p=1+x+y$ has $s=2$ and the minimum has order $N^2$. Indeed this polynomial is linear and monic in $y$, and $x^a(-1-x)^b=1$ in $\mathbb Q(x)$ forces $a=b=0$ by the orders at $0$ and $-1$. For $1+x^2y+x^4y^2$ the minimum is zero at every spacing since this polynomial divides $(x^2y)^3-1$.
+
+\begin{corollary}\label{cor:spaced}
+An irreducible Laurent polynomial has the spaced polynomial property if and only if it is not generalized cyclotomic. In that case every sufficiently large spacing works.
+\end{corollary}
+\begin{proof}
+If $p$ divides $x^a-1$ it divides $x^{Na}-1$ for every $N$. An irreducible polynomial with one term is a prime integer times a unit, so cannot divide a polynomial of height one. The remaining case follows from Theorem~\ref{thm:height}.
+\end{proof}
+
+The main issue in the lower bound is that $u$ may have arbitrarily many coefficients. We first reduce to $d=s$ and take one variable as the last coordinate. A nonunit coefficient at an exposed vertex can be detected by a product of $N^s$ rotations of $p$. For the other case we find one local branch of roots of modulus greater than one. Above a generic point in the first $s-1$ coordinates, this branch gives order $N^{s-1}$ distinct roots of the multiple, each of modulus at least $\exp(cN)$. Interpolation gives a formula for the top coefficient. Fourier estimates keep the formula uniform in the degrees in the first $s-1$ coordinates.

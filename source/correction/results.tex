@@ -1,0 +1,106 @@
+\section{The first two corrections}\label{sec:results}
+
+Consider an irreducible reversible Markov chain on a countably infinite set, started at $o$. Let $\rho$ be the norm of its transition operator on the Hilbert space of the reversible measure. Write
+\[
+ T=\inf\{k\ge1:X_k=o\},\qquad
+ p_n=\rho^{-n}\PP_o(X_n=o),\qquad f_n=\rho^{-n}\PP_o(T=n).
+\]
+Use $f_0=0$. Put
+\[
+       G_n=\sum_{i=0}^n p_i,\qquad u_n=p_n+p_{n+1},\qquad
+                R_n=G_n^2\frac{f_n+f_{n+1}}{u_n}.
+\]
+For a bridge, choose length $n$ or $n+1$ with probabilities $\frac{p_n}{u_n}$ and $\frac{p_{n+1}}{u_n}$, then condition the chain at the chosen length to end at $o$. Let $N_n$ count visits to $o$ including both endpoints. Thus $\PP(N_n=2)=\frac{R_n}{G_n^2}$ for $n\ge1$.
+
+Throughout the paper $L$ is a positive measurable slowly varying function, so $\frac{L(tx)}{L(x)}\to1$ for each $t>0$. Assume
+\begin{equation}\label{eq:order}
+                     p_{2n}\asymp L(n)/n .
+\end{equation}
+The symbol $\asymp$ denotes two-sided bounds by constant multiples. The ratio $\frac{L(n)}{G_n}$ tends to zero whether or not $G_n$ tends to infinity. We will use $L(n)$ as the size of a typical increment $G_{2n}-G_n$.
+
+\begin{theorem}\label{thm:correction}
+Under \eqref{eq:order},
+\begin{align}
+ \EE N_n-2G_n&=O(L(n)),\label{eq:mean}\\
+ R_n&=1-\frac{\EE N_n-2G_n}{G_n}
+                +O\left(\frac{L(n)^2}{G_n^2}\right).\label{eq:first}
+\end{align}
+Moreover,
+\begin{equation}\label{eq:rigidity}
+  R_n=1+o\left(\frac{L(n)}{G_n}\right)
+       \quad\Longleftrightarrow\quad
+  \frac{u_{\lfloor tn\rfloor}}{u_n}\longrightarrow t^{-1}
+          \quad\text{for every }t>0 .
+\end{equation}
+When $u_n\sim \frac{2L(n)}{n}$, the sharper expansion is
+\begin{equation}\label{eq:second}
+   R_n=1-\frac{\EE N_n-2G_n}{G_n}
+              -\frac{\pi^2}{2}\frac{L(n)^2}{G_n^2}
+              +o\left(\frac{L(n)^2}{G_n^2}\right).
+\end{equation}
+\end{theorem}
+
+The mean term is kept in \eqref{eq:second}. It is determined by ordinary returns alone,
+\[
+            \EE N_n=\frac{(p*p)_n+(p*p)_{n+1}}{u_n},
+              \qquad (p*p)_m=\sum_{i=0}^m p_i p_{m-i},
+\]
+by marking a visit. The leading equivalence between $R_n\to1$ and $\EE N_n\sim2G_n$ under broader hypotheses is proved in \paperref{first}{thm:criterion}. Here the difference at the smaller scale $L(n)$ detects regular variation.
+
+\subsection{Bounded errors in the renewal function}
+
+We state the dichotomy first in its logarithmic form. The proof applies more generally to a bounded error in units of $L(n)$.
+
+\begin{theorem}\label{thm:bounded}
+If $G_n=c\log n+O(1)$, $c>0$, then $(\log n)(R_n-1)$ is bounded. Exactly one of the following alternatives holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $n(p_n+p_{n+1})\to2c$ and $(\log n)(R_n-1)\to0$.
+\item $n(p_n+p_{n+1})$ does not converge and
+\[
+       \liminf_n(\log n)(R_n-1)<0<\limsup_n(\log n)(R_n-1).
+\]
+\end{enumerate}
+For each $c>0$ the second alternative occurs for simple random walk on one-ended simple regular graphs of every degree $D\ge3$, either bipartite or with spectrum bounded away from $-1$.
+\end{theorem}
+
+
+For comparison, larger errors in $G_n$ can produce order-one losses in $R_n$. The sharp bound at scale $\sqrt{\log n}$ and a realization of the possible joint limits with the dyadic return ratio appear in \paperref{gaps}{thm:critical} and \paperref{gaps}{thm:joint}.
+
+\subsection{The local law of the visit count}
+
+Write $P(z)=\sum_{i\ge0}p_i z^i$. For $j\ge1$ define
+\begin{equation}\label{eq:coef}
+          A_{j,n}=\frac{[z^{n+1}](1+z)(P(z)-G_n)^j}{u_n}.
+\end{equation}
+These are finite sums of ordinary return probabilities. Equivalently $\frac{[z^{n+1}](1+z)P(z)^j}{u_n}$ is $\EE\binom{N_n+j-2}{j-1}$, by placing $j-1$ weakly ordered marks among the visits, allowing repetitions. In particular
+\[
+     A_{1,n}=1,\qquad A_{2,n}=\EE N_n-2G_n,\qquad
+     A_{3,n}=\EE\binom{N_n+1}{2}-3G_n\EE N_n+3G_n^2 .
+\]
+
+\begin{theorem}\label{thm:local}
+Under \eqref{eq:order}, $A_{j,n}=O_j(L(n)^{j-1})$ for each $j\ge1$. Put $\phi_k(s)=(1-\frac{1}{s})^k$. There exists $b>0$ such that for every fixed integer $m\ge1$, uniformly over all integers $k\ge1$,
+\begin{equation}\label{eq:local}
+ \begin{aligned}
+ \PP(N_n=k+1)
+   &=\sum_{j=1}^{m}\frac{\phi_k^{(j)}(G_n)}{j!} A_{j,n}\\
+   &\quad+ O_m\left(\frac{k}{G_n^2}e^{-bk/G_n}
+                         \left(\frac{L(n)}{G_n}\right)^m\right).
+ \end{aligned}
+\end{equation}
+In particular
+\begin{equation}\label{eq:returns}
+       R_n=\sum_{j=1}^m\frac{(-1)^{j-1} A_{j,n}}{G_n^{j-1}}
+                    +O_m\left(\left(\frac{L(n)}{G_n}\right)^m\right).
+\end{equation}
+If $u_n\sim\frac{2L(n)}{n}$, then for each fixed $j$,
+\begin{equation}\label{eq:constants}
+       \frac{A_{j,n}}{L(n)^{j-1}}
+                \longrightarrow j!\,[s^j]\frac{e^{-\gamma s}}{\Gamma(s)},
+\end{equation}
+where $\gamma$ denotes Euler's constant.
+\end{theorem}
+
+The first term of \eqref{eq:local} is $kG_n^{-2}(1-\frac{1}{G_n})^{k-1}$, the probability at $k+1$ of a sum of two independent geometric variables on $\{1,2,\ldots\}$ with success probability $\frac{1}{G_n}$. The error in \eqref{eq:local} can be summed with any fixed polynomial weight in $\frac{k}{G_n}$ at cost $O_m((\frac{L(n)}{G_n})^m)$, with the constant also depending on the weight. Setting $k=1$ gives \eqref{eq:returns}. Formula \eqref{eq:constants} gives the limits $1,0,-\frac{\pi^2}{2}$ at $j=1,2,3$. Thus \eqref{eq:mean}--\eqref{eq:first} and \eqref{eq:second} follow from Theorem~\ref{thm:local}. The converse in \eqref{eq:rigidity} requires a separate argument in Section~\ref{sec:rigidity}.
+
+Section~\ref{sec:relative} identifies the first scale on which the geometric approximation has a nontrivial relative correction. Section~\ref{sec:logarithm} gives constant coefficients to all orders for a logarithmic renewal function with a sufficiently small remainder. Section~\ref{sec:individual} determines the precision retained when the two consecutive lengths are separated.

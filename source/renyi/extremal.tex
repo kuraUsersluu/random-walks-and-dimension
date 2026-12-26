@@ -1,0 +1,43 @@
+\section{Simultaneous attainment of the bounds}\label{sec:extremal}
+
+We use independent finite groups and briefly record the summation argument. Suppose $\nu_j$ are probabilities on finite groups with identities $e_j$ and $\sum_j(1-\nu_j(e_j))<\infty$. Their product is supported on the countable direct sum because almost surely only finitely many coordinates are active. Convolution powers are products, and all their entropies are sums of the corresponding coordinate entropies. For Shannon entropy this follows by writing the information as the sum of coordinate informations. For $q>1$, the expectation of the $(q-1)$st power of the sampled mass passes to the limit by bounded convergence. For $0<q<1$ use monotone convergence. Conditioning the product walk to return at any fixed time of positive probability gives independent coordinate bridges, by the product formula for joint probabilities.
+
+\subsection{Blocks of increasing size}
+
+Set $\delta=1-\alpha$, $d_j=\lceil j^\delta\rceil$ and $D_j=d_j\log 2$ for $j\ge1$. On the binary group of dimension $d_j$ let $U_j$ be uniform. Use the one-step law
+\[
+     e^{-\lambda_j}\delta_0+(1-e^{-\lambda_j})U_j,\qquad
+             \lambda_j=D_j j^{-(1+\delta)/\alpha}.
+\]
+The sum $\sum_j\lambda_j(D_j+|\log\lambda_j|+1)$ converges, since $2\delta-\frac{1+\delta}{\alpha}<-1$. Thus the product defines a walk of finite step entropy by recording the choice of uniform update and its value. Every point has positive mass, since all coordinate laws are positive and the product of the zero masses is positive.
+
+After $n$ steps the weight on $\delta_0$ in this mixture is $e^{-n\lambda_j}$. The largest atom is at zero, of mass
+\[
+                   e^{-n\lambda_j}+(1-e^{-n\lambda_j})e^{-D_j}.
+\]
+The kernel is positive semidefinite, since the convolution square of the symmetric product law with all rates halved is the given law. Hence $b_n=H_\infty(p_n)$ through all positive integers.
+
+Let $h_{q,j}(n)$ denote the entropy on the $j$th block. For $1<q\le\infty$,
+\begin{equation}\label{eq:block}
+                  0\le h_{q,j}(n)\le\min\{D_j,q'n\lambda_j\}.
+\end{equation}
+The first upper bound is the log size of the block and the second follows from the atom at zero. If $D_j\to\infty$ and $\frac{n\lambda_j}{D_j}\to y\in(0,\infty)$, then
+\[
+                     \frac{h_{q,j}(n)}{D_j}\longrightarrow
+                                                   \min\{1,q'y\}.
+\]
+For finite $q$ the power sum is the $q$th power of the displayed largest mass plus
+\[
+                 (e^{D_j}-1)(1-e^{-n\lambda_j})^q e^{-qD_j}.
+\]
+The logarithms of the two terms divided by $D_j$ tend to $-q\min(y,1)$ and $1-q$. This gives the limit, and the largest atom alone gives it at infinity.
+
+Take $N=n^{\frac{\alpha}{1+\delta}}$. At $j=\lceil Nx\rceil$ the ratio $\frac{n\lambda_j}{D_j}$ tends to $x^{-\frac{1+\delta}{\alpha}}$. Summing by integration of step functions gives
+\begin{align*}
+     \lim_{n\to\infty}\frac{H_q(p_n)}{n^\alpha}
+        &= (\log2)\int_0^\infty x^\delta\min\{1,q'x^{-(1+\delta)/\alpha}\}\dd x\\
+        &= (q')^\alpha C_0 ,
+\end{align*}
+where $C_0$ is the integral including the factor $\log2$ for $q'=1$. Indeed~\eqref{eq:block} divided by $N^\delta$ is bounded on $0<x\le1$ and at most a constant times $x^{\delta-\frac{1+\delta}{\alpha}}$ on $x\ge1$. The last equality rescales $x$ by $(q')^{\frac{\alpha}{1+\delta}}$. At order $q=\infty$ this proves $b_n\sim C_0 n^\alpha$, also at real times by monotonicity. Multiplying every rate by $(\frac{C}{C_0})^{\frac{1}{\alpha}}$ replaces $C_0$ by $C$.
+
+Thus the same walk has $H_q(p_n)\sim b_{q'n}$ for every $1<q\le\infty$. In~\eqref{eq:midorder} equality now holds to leading order at every fixed $r>\frac{1}{2}$, $r\ne1$. The two limits in~\eqref{eq:limmid} as $r$ approaches one from the two sides both equal $1-\alpha$. Monotonicity of entropy in its order gives the Shannon limit by squeezing. This proves Theorem~\ref{thm:bounds}.

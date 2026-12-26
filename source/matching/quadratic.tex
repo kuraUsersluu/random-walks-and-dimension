@@ -1,0 +1,54 @@
+\section{Simple walks with quadratic mean exit time}\label{sec:square}
+
+We will increase the mean exit time by adding finite trees. To control the effect of these trees, we first need a lower bound on the time spent away from the root.
+
+\begin{lemma}\label{lem:base}
+    Fix $\gamma \geq 1$. There is a one-ended planar graph of bounded degree on which simple random walk satisfies
+    \begin{equation}\label{eq:annulus}
+        |S_n| \asymp (n+1)^{\gamma-1}, \quad T(R) \lesssim R^2, \quad
+        \EE_o \sum_{t < \tau_R} \one_{\{R/4 \leq r(X_t) \leq R/2\}} \gtrsim R^2
+    \end{equation}
+    for $R$ sufficiently large. The walk can always be chosen recurrent. If $\gamma > 2$, it can also be chosen transient. In each case every non-root vertex has exactly one neighbor in the preceding layer.
+\end{lemma}
+
+\begin{proof}
+    For $b \geq 1$, take a tree with
+    \[
+        N_n = 2^{\lfloor (b-1)\log_2(n+1)\rfloor}
+    \]
+    vertices at level $n$. Each of them has $\frac{N_{n+1}}{N_n}$ children. These quotients are positive integers bounded in terms of $b$. Order the children according to the order of the parents. Draw each level on a horizontal line, with the edges between successive levels disjoint except at common endpoints. On any chosen level we may join consecutive points by horizontal edges. This keeps all distances to the root unchanged.
+
+    Take $b = \gamma$ and join each level into a path. The resulting graph has one end, since all levels are connected and every vertex has descendants at every later level. For $r(x) < R$, we have
+    \begin{equation}\label{eq:radial}
+        g_R(x) = \sum_{j = r(x)+1}^R \frac{1}{N_j}.
+    \end{equation}
+    Indeed, the difference on each horizontal edge is zero. On each edge into level $j$ the outward current is $\frac{1}{N_j}$, which gives \eqref{eq:potential}. The walk is recurrent for $\gamma \leq 2$ and transient for $\gamma > 2$. For $\frac{R}{4} \leq r(x) \leq \frac{R}{2}$, \eqref{eq:radial} gives $g_R(x) \asymp R^{2-\gamma}$. The annulus has order $R^\gamma$ vertices, giving the time lower bound in \eqref{eq:annulus}.
+
+    We give an upper bound that applies to all the graphs in this lemma. Each non-root vertex has one parent and at least one child. If $r(x)=n$, and $x$ has $\ell$ children, then for $n \geq 1$,
+    \[
+        \EE_x[r(X_1)^2 - n^2] = \frac{\ell(2n+1)-(2n-1)}{\deg(x)} \geq \frac{1}{D},
+    \]
+    where $D$ bounds the degrees. The lower bound also holds at $o$. Sum up to $\tau_R \wedge t$ and then let $t$ go to infinity to get $T(R) \leq D R^2$.
+
+    \smallskip
+    \noindent\textit{A recurrent example for $\gamma > 2$.}
+    Write $\gamma = b + k$ with $1 \leq b < 2$ and $k$ a positive integer. Start with the tree of parameter $b$ without horizontal edges. Repeat the following operation $k$ times. At each vertex of the present tree attach an infinite ray starting at that vertex. If the old sphere sizes were $A_n$, the new ones are $\sum_{j=0}^n A_j$. This increases their growth exponent by one at each step. Excursions into the added rays return almost surely. Erasing these excursions gives simple random walk on the old tree, so the new tree is recurrent. The degrees stay bounded after the $k$ operations.
+
+    To get one end we use the following observation. In a recurrent network with finite layers, fix $L_1=1$. After choosing $L_i$, take $L_{i+1} \geq 8 L_i$ so that the resistance between $S_{L_i}$ and $S_{L_{i+1}}$, each wired separately, is at least one. Such a choice is possible. Wire $B_{L_i+1}$ to a single vertex and remove loops. Starting from any outside neighbor, the original walk returns to this ball almost surely. Thus from the wired vertex the probability of hitting $S_L$ before returning tends to zero as $L \to \infty$. The expected number of visits to the wired vertex before hitting $S_L$ is the reciprocal of this probability, so the resistance tends to infinity by \eqref{eq:green}--\eqref{eq:potential}. Wiring just $S_{L_i}$ gives the same resistance to $S_L$.
+
+    Join each selected layer into a path. If we now wire each selected layer separately, the successive resistances add, each being at least one. Hence the graph with the added paths is recurrent. The same proof applies to any edges added within the selected layers. Each vertex has an infinite outward path, and the selected layers connect all such paths outside any fixed finite ball. Thus the graph has one end.
+
+    \smallskip
+    \noindent\textit{Time in an annulus.}
+    There is at most one selected layer in $[\frac{R}{4},\frac{R}{2}]$. For $\ell=\lfloor \frac{R}{128} \rfloor$ and all large $R$, choose an integer $a$ such that $[a-4\ell,a+4\ell]$ lies in this interval and avoids all selected layers. Stop first at $S_a$. Call the tree before the last attachment of rays the old tree.
+
+    If the walk is on a new ray at distance at least $\ell$ from the old tree, the expected time to move a distance $\ell$ in either direction along the ray is $\ell^2$. Until then it stays in the annulus. Otherwise it has probability at least $\frac{1}{2}$ of reaching the old tree before its distance from the old tree reaches $2\ell$. If it is already there we can start the trials at once.
+
+    Starting at this vertex of the old tree, make up to $\ell$ trials. A step to another old vertex completes a trial. A step into the new ray starts an excursion which we stop upon return or upon reaching depth $\ell$. In the latter case we end all trials. All the trials stay in the annulus, since the old vertex at the start is within $\ell$ levels of $a$, we take at most $\ell$ steps in the old tree, and the ray excursions have depth at most $\ell$.
+
+    On each trial the conditional probability of entering the ray is at least $\frac{1}{D}$. Given entry, the conditional mean duration, including the first step, is $1+(\ell-1)=\ell$. The chance of reaching depth $\ell$ before return is $\frac{1}{\ell}$. These formulas follow by solving the difference equations on $\{0,\ldots,\ell\}$, where the mean time to either endpoint from $j$ is $j(\ell-j)$ and the probability of reaching $\ell$ first is $\frac{j}{\ell}$. Thus the conditional mean time per trial is at least $\frac{\ell}{D}$, and the expected number of trials is at least
+    \[
+        \sum_{j=0}^{\ell-1} \left(1-\frac{1}{\ell}\right)^j \gtrsim \ell.
+    \]
+    Conditioning at the start of each trial gives the last bound in \eqref{eq:annulus}.
+\end{proof}

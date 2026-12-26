@@ -1,0 +1,39 @@
+\section{A finite network with equal off-diagonal response}\label{sec:network}
+
+A network with designated terminals has a response matrix sending potentials on the terminals to currents entering the network there. Extend the potentials harmonically to the interior and sum the outward potential drops divided by the edge resistances. Connectedness gives uniqueness by the maximum principle. Existence follows by solving the resulting finite linear system with invertible interior matrix.
+
+For $q$ terminals let $J$ be the projection onto constant boundary data, so $J f$ is constant with value $q^{-1}\sum_i f(i)$. We seek the response
+\begin{equation}\label{eq:response}
+                              u(I-J),\qquad u>0 .
+\end{equation}
+A star with $q$ arms gives it immediately. We need bounded degrees even at the central vertices.
+
+\begin{lemma}\label{lem:network}
+For each power of two $q\ge2$ there is a finite connected network with response~\eqref{eq:response}, positive rational resistances, terminal degrees one and interior degrees at most three. The $q$ terminal edges for $q\ge4$ can be chosen equal, with distinct interior endpoints of degree three.
+\end{lemma}
+\begin{proof}
+All response entries are rational by the defining linear system. We can prescribe any rational value $u>0$ once we have one such value, by scaling all resistances. For two terminals use one edge of resistance two, giving $u=1$.
+
+For $q=2^k\ge4$ place $q$ vertical lines indexed by $x\in\mathbb F_2^k$. List the $q-1$ nonconstant characters of this vector space as $\chi_1,\ldots,\chi_{q-1}$, with values in $\{1,-1\}$. Put one vertex on each line at each of the $q-1$ levels. Join consecutive levels by unit resistances along the lines.
+
+At level $j$ split the lines into the two classes $\chi_j=1$ and $\chi_j=-1$. On the $\frac{q}{2}$ vertices in each class put a copy of the smaller network, identifying its terminals with these vertices. Scale both copies to have response coefficient $x_j>0$, to be chosen below. The vertices now have degrees three between levels and two at either end of the lines. Add a unit edge to a new terminal at the top of each line. The network is connected. For any two indices a nonconstant character takes the same value at both, since $k\ge2$, and its level connects them.
+
+The characters form an orthogonal basis for data on any level. For boundary data proportional to a nonconstant character $\chi_i$, the two copies at level $j$ draw zero current if $i=j$, and current $x_j$ times the potential if $i\ne j$. In the latter case $\chi_i$ has mean zero on each of the two classes. Thus the response for this character is computed on one vertical line with a conductance $x_j$ to zero at each level except $i$. Solving this scalar problem and multiplying the resulting potentials by $\chi_i$ satisfies all the current equations.
+
+A conductance $t$ seen through a unit resistance becomes
+\[
+                              F(t)=\frac{t}{1+t}.
+\]
+With all conductances present, the conductance from level $j$ downwards is $u_j=x_j+F(u_{j+1})$, where $u_q=0$. Deleting $x_j$ or deleting $x_{j+1}$ gives the same conductance at level $j$ provided
+\[
+              F(x_{j+1}+F(u_{j+2}))=x_j+F(F(u_{j+2})).
+\]
+Start with $x_{q-1}=1$ and impose these equalities backwards. All $x_j$ are positive rational numbers by strict increase of $F$. The conductance at the top is now independent of the single deleted level, by comparison of successive deletions. The input edge transforms all these values by the same $F$. The constant character gives zero current, proving~\eqref{eq:response}.
+\end{proof}
+
+\begin{lemma}\label{lem:exit}
+If the internal network on the ports has response~\eqref{eq:response} and each external edge has unit conductance, the first external crossing has departure probabilities~\eqref{eq:transition} with $\lambda=\frac{1}{1+u}$. Holds do not affect this law.
+\end{lemma}
+\begin{proof}
+Stop on the first external crossing and pay $f(j)$ at departure $j$. Replace each external edge by an edge to a separate absorbing point with potential $f(j)$. If the vector of expected payoffs at the ports is $h$, summing the currents gives $u(I-J)h+h-f=0$. Hence $h=Jf+\frac{(I-J)f}{1+u}$. This also follows from the one-step equations, in which the terms for holds cancel.
+\end{proof}

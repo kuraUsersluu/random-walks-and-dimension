@@ -1,0 +1,39 @@
+\section{Matching ball counts after further replacements}\label{sec:height}
+
+Matching the number of vertices at each height suffices for balls about $u$. For all centers we must retain more information when we attach copies of graphs at every height.
+
+We use the positions of \paperref{tuning}{lem:word}. A vertex has one contact, itself, while an oriented edge has two, its lower and upper endpoints. The type of a position records whether it is a vertex or edge and the heights of its contacts. We will use the following property of two layered graphs.
+\begin{quote}
+There is a type-preserving bijection $\phi$ of positions. For every source position $z$ there is another type-preserving bijection $\tau_z$ with $\tau_z(z)=\phi(z)$. For every target position $v$ and every choice of a contact at each end, precisely the same finite height sequences occur on walks from the chosen contact of $z$ to that of $v$ as on walks from the corresponding contact of $\phi(z)$ to that of $\tau_z(v)$.
+\end{quote}
+Length zero is allowed, so even an intersection of two contact sets is tested. A vertex and an edge incident to it have separate roles in the two bijections. For example, a middle edge is identified by its left endpoint even when its right endpoint changes.
+
+\begin{lemma}\label{lem:lifting}
+Any two sign sequences yield graphs $H$ with the stated property. The fixed $\phi$ can be chosen by a common indexing of positions for all sequences.
+\end{lemma}
+\begin{proof}
+For two choices of the outer sign with identical inner blocks, this is \paperref{tuning}{lem:word}. The lemma permits the replacement of each outer edge by the same layered block. Its $\phi$ uses the common indices of the outer positions, including the index from the left at the middle matching, then identical names in the copies.
+
+We check the complementary operation. Keep the outer graph fixed and change all copies of an inner block to another satisfying the stated property with it. Match old vertices identically and use the given fixed correspondence in each copy, with edges assigned to their copies. If the source is an interior vertex or an edge of a copy, use the source-dependent target bijection there and the fixed one in other copies. For an old vertex source use the fixed one in all copies. Terminals are fixed since their height levels are singletons.
+
+Split a walk at visits to outer vertices. A segment with at least one end at a terminal of its copy can be replayed using the prescribed heights along a shortest terminal path through the corresponding other contact. All heights needed are present on this path. A segment with both ends interior and no such visit must be the entire walk, for which the property in the source copy applies. For a zero-length segment the same argument works at a terminal, and a common interior contact is covered by the source copy property. Each replay works in reverse as well. This proves the property under the complementary operation.
+
+Composing the bijections for the two operations proves the finite assertion by induction. For either terminal as source always use $\tau_z=\phi$, since one can replay heights on a terminal path through the given target contact. In particular this settles the common initial vertex $u$ in the union. Every other fixed source is eventually interior to the first copy or is an edge of that copy. From then on, the next outer change fixes its whole first copy in the target rule of \paperref{tuning}{lem:word}, since the source lies on the left. The inner change restricts there to the preceding target rule. The fixed position indices are also consistent on all these first copies. The increasing unions of these bijections are therefore bijections on $H$. Every finite walk occurs at a finite stage.
+\end{proof}
+
+\subsection{Copies with labels}
+
+Here is the exact form needed below. Over each vertex of $H$ put a copy of a set of labels. Over each oriented edge from height $t$ to $t+1$ put a graph joining the two sets of labels, with arbitrary private interior vertices. It may have many components. Its graph, its internal indexing and its attachments to both copies of the label set may depend on $t$. Use the \emph{same} rule on every edge at this height. One may also add the same graph on the labels at each vertex of a given height, and any common countable locally finite extension meeting the rest only at height zero. Assume the resulting graphs are connected and locally finite.
+
+\begin{lemma}\label{lem:labels}
+Across all signs the labeled graphs have the same cardinalities of balls about every vertex under the fixed identification by position, label and internal index. Distances from points in the common extension and from each point above $u$ are preserved individually.
+\end{lemma}
+\begin{proof}
+Associate an old labeled vertex with its vertex position and a private vertex with its edge position. For a source at position $z$, use $\tau_z$ on target positions and keep the internal indices and labels. Use the identity on the extra extension. We check lengths by replaying each finite walk. If the walk starts or ends inside an edge graph, retain its portion up to first contact or after last contact, including the label and the choice of lower or upper contact. A walk staying inside one edge graph can be copied there since $\tau_z(z)=\phi(z)$.
+
+Between successive visits to old labeled vertices, a crossing of an edge graph gives one step of the base walk. A return to the same end with a possibly changed label gives a pause. Delete the pauses for the moment. Lemma~\ref{lem:lifting} realizes the resulting height sequence between the specified contacts. On its steps copy the original crossings verbatim, because the directed layers are the same. Restore each pause by an incident edge in the original upward or downward direction. Such an edge exists at the matched height, since every base point lies on a full increasing ray from $u$. Edges within a label set need no base step. Portions in the common extension are copied at the unique height-zero vertex. This procedure gives walks of the same length in either direction, so the shortest lengths agree under the indicated target bijection.
+
+If the source is over $u$ or in the extension, every base walk starting at $u$ can be replayed on a ray through the \emph{fixed} target position, including a specified target edge. Use the same argument for the labels and any initial part in the extension. Hence in this case the fixed identification works on targets too.
+\end{proof}
+
+The matching proves existence of a walk of any specified length between the corresponding points. It allows the number of such walks to change.

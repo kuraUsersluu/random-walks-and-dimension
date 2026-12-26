@@ -1,0 +1,117 @@
+\section{Hilbert compression through the chain}\label{sec:compression}
+
+We prove \eqref{eq:answer}. Throughout this section put
+\[
+            t=\frac{d-1}{d},\qquad p_*=1-2t(1-\theta).
+\]
+The power $t$ is the cost exponent for the number of lamps in a simultaneous change. The power $p_*$ also accounts for the gain in the Hilbert norm when lifting a cocycle from one group to its parent.
+
+\subsection{Lower bound by cocycles}
+
+A Hilbert cocycle $B$ for an orthogonal representation $\pi$ satisfies $B(uv)=B(u)+\pi(u)B(v)$. It gives the orbit map at zero for an affine isometric action. We use the estimates of \paperref{reccompression}{lem:write} and \paperref{reccompression}{sec:lower}. We state the needed form and check the use of single scales and arbitrary last groups.
+
+Fix $0<\epsilon<\frac{1}{4}$. Give the last group the zero cocycle. In every parent, assume its children have $1$-Lipschitz cocycles $B_k$ and write $\lambda_k(v)$ for the value of the lamp at $v\in S_k$ of a given element $g$. Denote by $\lambda_k^*(m)$ the $m$th largest of the lengths $|\lambda_k(v)|$. There is a $1$-Lipschitz cocycle $B$ on the parent such that, writing $N(g)=1+\|B(g)\|$, one can choose $R\ge1$ for each $g$ with
+\begin{align}
+         R^{1-\epsilon}&\lesssim_\epsilon N(g),\label{eq:extent}\\
+         |g|&\lesssim_\epsilon R^{d+\epsilon}+
+          \sum_{k\le C_d R} k^{1+\epsilon}
+                    \max_{1\le m\le |S_k|}m^t\lambda_k^*(m),\label{eq:weighted}\\
+ \left(\sum_{v\in S_k}\big(1+\|B_k(\lambda_k(v))\|\big)^2\right)^{1/2}
+             &\lesssim_\epsilon k^{\theta-1+\epsilon}N(g)
+                                 \qquad(k\le C_d R).\label{eq:child}
+\end{align}
+Only present scales are used, and $R\le K_j$ in a parent $H_j$.
+
+For \eqref{eq:weighted}, the improvement over \eqref{eq:outerword} is that any $m$ even words of length at most $L$ at prescribed sites of one scale can be written in length $O_\epsilon(k^{1+\epsilon}m^t L)$, leaving other coordinates unchanged. This is \paperref{reccompression}{lem:sparse}. To recall its dependence on the group, for one letter per site it sweeps over all assignments of the bits at distances greater than $T=\max(1,k m^{-\frac{1}{d}})$ and sets the nearer bits separately at each pulse. The cost $O(k(\frac{k}{T})^{d-1}+mT)$ gives the stated power. The colouring and parity corrections use the same source properties as \eqref{eq:outerword} and \eqref{eq:oneword}, with no other scales to correct in a finite parent. Grouping the corrections by dyadic ranks and taking a smaller error exponent in the sparse estimate absorbs the number of batches. Only the parity homomorphisms and involutions of the child are required. With $R=K_j$ in a finite parent the entire cursor cycle is covered by a bounded number of sweeps of length $O(K_j)$.
+
+For \eqref{eq:extent} use the subgroup of elements represented by loops of the cursor confined to $[-R,R]$. On its right cosets take the unit vector proportional to the triangular weights $(1-\frac{|i|}{R})_+$ on the pure cursor positions $i$. The switches fix these cosets and the moves cost $O(\frac{1}{R})$ in norm. Take the coboundaries weighted by $R^{1-\epsilon}$ over dyadic $R$ up to the largest scale, or over all dyadic $R$ at the root. At the first overlap of the vector with its translate by $g$, a word for $g$ is confined to $[-2R,2R]$, since it is a product of a confined loop with pure moves at its two ends. The previous dyadic scale gives \eqref{eq:extent}. In the finite groups use the largest scale if no overlap occurs. Enlarging $C_d$ accommodates the doubled interval.
+
+Finally, the cocycle on the child lamps at scale $k$ has entries $B_k(\lambda_k(v))$, with representation $T_g$ acting by the permutation of $S_k$ and then the linear part of each lamp action. Add the coboundary $T_g h-h$ using the vector
+\[
+   h(x,\eta)=\frac12\sum_{i=1}^4 B_k(g_i)
+                 \left(1-\frac{\dist(x,\{c_i k,-c_i k\})}{k}\right)_+ .
+\]
+The value at each affected position is fixed by the corresponding affine involution. This cancels the pulse. The toggle of $f$ has zero cost, while the moves change each tent by at most $\frac{1}{k}$ by reflection symmetry. Weight these corrected cocycles by $k^{1-\theta-\epsilon}$. The squared costs on generators are summable uniformly over the scales since $|S_k|\asymp k^{2\theta}$. Multiply the orthogonal sum including the coset terms by a fixed small constant depending on $\epsilon$. Removing the coboundary at one scale now costs $O(k^\theta)$ in its unweighted norm. This is absorbed in the right side of \eqref{eq:child} by \eqref{eq:extent}. These arguments give the same constants at every depth.
+
+Put $\Lambda_k=\exp((\log\log k)^2)$ for the fixed outer scale of a chain. For every $1\le j<h$,
+\begin{equation}\label{eq:basecost}
+             \Lambda_k M (A/A_j)^{p_*}\gtrsim K_j^d .
+\end{equation}
+Indeed $\frac{A}{A_j}\le(2K_j)^{\frac{1}{1-\theta}}$ by the geometric exponents before rounding. By \eqref{eq:prod} and \eqref{eq:prod2},
+\begin{align*}
+      \Lambda_k M(A/A_j)^{p_*}
+        &\gtrsim \frac{k^w}{A_j^d} (A/A_j)^{p_*-d}\\
+        &\gtrsim K_j^{d/(1-\theta)+(p_*-d)/(1-\theta)}
+          = K_j^{1/(1-\theta)-2t}\ge K_j^d.
+\end{align*}
+The last inequality uses $d+2t\le2d\le \frac{1}{1-\theta}$.
+
+For $g\in H_j$ write $N_j(g)$ for one plus the norm of its cocycle. Inductively,
+\begin{equation}\label{eq:iterate}
+        |g|\le C_\epsilon^{h-j+1}\Lambda_k M
+                 (A/A_j)^{p_*+(1+2t)\epsilon}N_j(g)^{2t}
+                 \qquad (1\le j\le h).
+\end{equation}
+At $h$ use the diameter bound. For the induction step the first term of \eqref{eq:weighted} is covered by \eqref{eq:basecost} since $R\le K_j$. If the scale $K_j$ occurs in its sum, within the $m$ longest lamps there is one whose $N_{j+1}$ is bounded by
+\[
+                       C_\epsilon m^{-1/2}K_j^{\theta-1+\epsilon} N_j(g)
+\]
+by \eqref{eq:child}. Apply \eqref{eq:iterate} to that lamp. Its length bounds $\lambda_{K_j}^*(m)$ from above. The factor $m^{-t}$ cancels $m^t$, and the power of $K_j$ introduced in \eqref{eq:weighted} is
+\[
+            1+\epsilon+2t(\theta-1+\epsilon)=p_*+(1+2t)\epsilon.
+\]
+This proves \eqref{eq:iterate}.
+
+At the root perform the same step for every $k\le C_d R$. Its contribution is at most
+\[
+               C_\epsilon^{h+1}\Lambda_k M A^{p_*+(1+2t)\epsilon}
+                            N(g)^{2t}.
+\]
+Write $\omega=w-(d-p_*)\tau$. The identity
+\[
+                      \omega+2t=w-(d-1)\tau
+\]
+holds because $t=0$ or $\tau(1-\theta)=1$. This sum is at least $d$ by $d\le2\gamma$ when $w\ge2$, and directly when $w\le2$. In particular $\omega>0$. By \eqref{eq:prod2} and \eqref{eq:vol} the last display is at most $k^{\omega+O(\epsilon)+o(1)} N(g)^{2t}$ for fixed $\epsilon$. Summing over the geometrically separated scales and using \eqref{eq:extent} gives
+\[
+          |g|\lesssim_\epsilon R^{d+\epsilon}
+                      +R^{\omega+O(\epsilon)}N(g)^{2t}
+                  \lesssim_\epsilon N(g)^{w-(d-1)\tau+O(\epsilon)} .
+\]
+A bounded cocycle in the regular representation separates elements of bounded length. Letting $\epsilon$ decrease to zero proves the required equivariant lower bound.
+
+\subsection{Upper bound by a succession of single sites}
+
+For a cocycle $B$ on $E$ write $\cE(B)=\EE_{u\sim\nu}\|B(u)\|^2$. We first describe the estimate of \paperref{reccompression}{lem:low} in the form used here. Suppose a child group has a probability on its even subgroup supported on nonidentity elements of length at least $l$, with
+\[
+                        \EE\|B(u)\|^2\le D\,\cE(B)
+\]
+for every such child cocycle. In a parent with these lamps at scale $K$, there is a probability on the even subgroup supported on elements of length at least $2K l$, for which
+\begin{equation}\label{eq:lift}
+            \EE\|B(g)\|^2\le C K^2(1+D/K^d)\cE(B)
+\end{equation}
+for every parent cocycle on its even subgroup. This probability is a pure change at one uniformly chosen site from the set $X$ of all lamps with even horizontal position in $[0,\frac{K}{16})$, using the indicated child probability. Even words can be realized there by the sparse writing lemma. In any representing word, successive runs at this site using different generators require at least $4K$ moves between the runs. The number of runs is at least the child length and is at least two for these nonidentity even elements. This proves the length estimate.
+
+For the norm estimate let $\pi$ be the linear part of $B$. The product of the even groups on $X$ is finite, so on this product $B(g)=\pi(g)v-v$ by averaging an orbit. With $Q_x$ the average of $\pi$ against the measure $\nu$ in child factor $x$, the cited lemma gives
+\begin{equation}\label{eq:projection}
+          \|v-v_0\|^2+\sum_{x\in X}\langle v_0,(I-Q_x)v_0\rangle
+                        \lesssim K^2\cE(B)
+\end{equation}
+for a vector $v_0$. To verify its hypotheses in this setting, the four-letter list for $\nu$ is exactly the one of \paperref{reccompression}{sec:energy}. The parent walk used to realize simultaneous changes has the simple switch law \eqref{eq:walk}, and the visit estimate \paperref{recursive}{lem:hit} uses only the cursor and binary field with the indicated offsets. It applies with the same probability lower bound at every scale $K\ge2^{12}$ used here, taking the initial scales sufficiently large. In the proof of \paperref{reccompression}{lem:parallel} the four source positions are reached on four paths each confined to an interval of width $3K$. Flipping independent pulse coins at those visits gives the desired changes in a random subset of $X$ with inclusion probabilities bounded below. Each path difference is multiplied by the inverse of its translate by $\frac{iK}{2}$ for its letter $i$. Smaller periods divide these shifts in the outer group, and in a finite parent there are no smaller scales. The interval containing the four paths after their initial pure moves and the translated changes has width at most $40K$, smaller than the source separation at any larger scale present. Thus the cancellations in that proof are unchanged. Neither the visit argument nor the spectral projection in \eqref{eq:projection} requires a bound on the order of an individual lamp.
+
+Apply the assumed child estimate to $u\mapsto\pi_x(u)v_0-v_0$ in each factor. Its energy is $2\langle v_0,(I-Q_x)v_0\rangle$. Averaging over $X$ gives
+\[
+         \EE\|B(g)\|^2\le 8\|v-v_0\|^2+
+              \frac{4D}{|X|}\sum_{x\in X}
+                           \langle v_0,(I-Q_x)v_0\rangle .
+\]
+Use \eqref{eq:projection} and $|X|\asymp K^d$ to obtain \eqref{eq:lift}.
+
+To start the iteration, use the uniform measure on the even subgroup of $H_h$, conditioned on length at least $c M$ and nonidentity. This event has probability at least $\frac{1}{2}$ for small fixed $c$, by counting words and using $\log|\Gamma_M|\asymp M$. The displacement estimate holds with $D=O(1)$. Indeed before conditioning it follows by applying the gap of $\nu$ in Lemma~\ref{lem:last} to the Hilbert function $x\mapsto B(x)$ on this finite subgroup, coordinate by coordinate. The mean squared difference for two independent uniform elements is the mean squared displacement at one uniform element, by the cocycle identity. Conditioning costs at most a factor of two.
+
+Iterate \eqref{eq:lift} from $j=h-1$ down to $j=0$. Since $K_{j+1}^2\le4 K_j^d$ by \eqref{eq:steps}, the coefficient at level $j$ is at most $C^{h-j}K_j^2$ with a suitable fixed $C$. At the root there is therefore a probability supported on lengths at least $c M A$ with
+\[
+                        \EE\|B(g)\|^2\le C^h k^2\cE(B).
+\]
+A compression exponent $u$ realized by a cocycle on the group also bounds its restriction to the even subgroup from below in the ambient metric. Thus $(MA)^{2u}\lesssim C^h k^2$. Since $MA=k^{w-(d-1)\tau+o(1)}$ this gives $u\le\frac{1}{w-(d-1)\tau}$.
+
+The same upper bound holds for arbitrary Lipschitz maps. Indeed the group has finite sets becoming invariant under right multiplication by any fixed element. Take the subgroup of zero-cursor loops in $[-R,R]$ and its right translates by the pure cursor positions in the interval. The subgroup is finite, being generated by the switches at those positions inside the locally finite kernel. Its translates are disjoint, and only the two end translates can lose points under a generator. As in \paperref{reccompression}{sec:upper}, average the squared distances of a map after left translation by points of this union. A subsequential limit on all pairs is a left invariant squared Hilbert distance with the same compression bound. Polarization of the limiting distances gives a positive semidefinite Gram matrix, and left translations on the resulting vectors extend to affine isometries of their closed affine span. This gives a cocycle to which the upper bound applies. Theorem~\ref{thm:main} follows.

@@ -1,0 +1,79 @@
+\section{Numbers of positions and dimensions of the fields}\label{sec:parameters}
+
+For $i\ge0$ write
+\[
+                r_i=2^i,\qquad k_i=k(4^i),\qquad E_i=4^i/k_i.
+\]
+The number $E_i$ is the target entropy at time $r_i^2$. We will use the following consequences of~\eqref{eq:k},
+\begin{equation}\label{eq:E}
+       k_i\lesssim r_i,\qquad E_i\lesssim E_h\quad(i\le h),
+                  \qquad k_{i+1}\lesssim k_i .
+\end{equation}
+The last two are \paperref{budget}{lem:stable}, which gives $k(M)\lesssim(\frac{M}{N})k(N)$ for $M\ge N\ge1$ and nondecreasing $u$. For the first, $u(n)^3\ge n$ gives $b_n\ge t_n^{-\frac{1}{2}}$. Group $t_n\le4^i$ by $2^{-p-1}4^i<t_n\le2^{-p}4^i$, $p\ge0$. In each group $b_n\ge \frac{2^{\frac{p}{2}}}{r_i}$. Each successive factor-of-two range of $b_n$ contains at most four times because $n=b_n t_n^2$ is dyadic. Thus the sum in~\eqref{eq:k} at $k=\lceil C r_i\rceil$ is at most $4\sum_{p,l\ge0}\exp(-C2^{\frac{p}{2}+l})$, less than $\frac{1}{2}$ for large $C$.
+
+\subsection{The scales at which to end a cycle}
+
+Fix $i_0$ so large that $i^4<\frac{2^i}{16}$ for $i\ge i_0$. Select $s=i_0$ and then successively the first index $s$ at which $E_s$ is more than twice the value at the preceding selected index. Such indices exist by~\eqref{eq:E}. Use one cycle for each selected $s$. The choices ensure that
+\begin{align}
+   \sum_{\substack{s<i\\ s\ {\rm selected}}} E_s&\lesssim E_i,\label{eq:sum}\\
+   E_i&\le2E_s\quad\text{at the last selected }s\le i .\label{eq:last}
+\end{align}
+For~\eqref{eq:sum}, sum a geometric progression backwards and then use~\eqref{eq:E}.
+
+\subsection{The common restriction at each distance}
+
+When $t_n\ge1$ put $j_n=\lfloor\log_4 t_n\rfloor$. Choose the numbers
+\begin{equation}\label{eq:q}
+      q_i=\min\left\{\log(e+i),\
+           \inf_{\substack{t_n\ge1\\j_n\le i}} b_n 2^{i-j_n}\right\},
+                \qquad d_i=2^{\lceil\log_2(r_i q_i)\rceil}
+                       \qquad(i\ge i_0),
+\end{equation}
+with $\inf\varnothing=+\infty$. The logarithm uses the base $e$ of natural logarithms. Since $b_n\ge\frac{1}{\sqrt{t_n}}>\frac{1}{2r_{j_n}}$, we have $r_i q_i>\frac{1}{2}$ and $d_i$ is a positive integer. The strict bound persists under the infimum since only finitely many $n$ can have $t_n\le4^{i+1}$ and $b_n\le1$. Two bounds will be useful,
+\begin{equation}\label{eq:d}
+       E_i\lesssim r_i d_i,\qquad
+       r_{j_n}d_{j_n}\lesssim u(n)\quad(j_n\ge i_0).
+\end{equation}
+For the first, each $b_n$ in~\eqref{eq:q} has $k_{i+1}b_n\ge\log2$ since $t_n<4^{i+1}$. Thus $q_i\gtrsim \frac{1}{k_i}$. The second follows from $q_{j_n}\le b_n$ and $4^{j_n} b_n\le u(n)$.
+
+\subsection{Nesting the fields on one cycle}
+
+For a selected $s$ we use dimensions at levels $i_0\le i\le s$ given by
+\begin{equation}\label{eq:dimension}
+ D_i^{(s)}=\min\left\{
+       2^{\lceil\log_2(\max\{1,r_s/k_s\})\rceil},
+                   \ d_i,d_{i+1},\ldots,d_s\right\}.
+\end{equation}
+They are nondecreasing powers of two on the cycle. In particular
+\begin{equation}\label{eq:volume}
+                   r_s D_s^{(s)}\lesssim E_s
+\end{equation}
+by~\eqref{eq:E}. At any fixed level $i$ the earlier dimensions are determined by the single value $D_i^{(s)}$. For $l<i$,
+\begin{equation}\label{eq:prefix}
+          D_l^{(s)}=\min\{d_l,\ldots,d_{i-1},D_i^{(s)}\}.
+\end{equation}
+This allows identical choices of matrices through level $i$ on cycles with the same value at that level.
+
+\begin{lemma}\label{lem:sum}
+Uniformly in the selected indices $s$,
+\begin{equation}\label{eq:tails}
+      D_i^{(s)}\gtrsim r_i/k_s,\qquad
+      \lim_{C\to\infty}\sup_s\sum_{i=i_0}^s
+              \exp\left(-C k_s D_i^{(s)}/r_i\right)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every $q_h$ with $h\le s$ is bounded below by $\frac{c}{k_s}$ as in~\eqref{eq:d}, using $k_{s+1}\lesssim k_s$. The first bound follows from~\eqref{eq:dimension}. For the second, the first entry of the minimum contributes at most $\sum_{l\ge0}e^{-C 2^l}$. For an entry $d_h$, sum over $i\le h$ to get
+\[
+      \sum_{i=i_0}^h e^{-C k_s d_h/r_i}
+                \le\sum_{l\ge0} e^{-C k_s q_h 2^l}
+                \lesssim e^{-C k_s q_h}\quad(C\ge1).
+\]
+Here we used $k_s q_h\gtrsim1$. The terms from $\log(e+h)$ now sum to at most $\sum_{h\ge0}(e+h)^{-C}$. Sum the remaining terms first over $h\ge j_n$ using the same geometric bound. They contribute at most a constant times
+\[
+                      \sum_{t_n\le 4^{s+1}} e^{-C k_s b_n},
+\]
+which tends to zero uniformly by~\eqref{eq:k} and $k_{s+1}\lesssim k_s$. This proves the lemma.
+\end{proof}
+
+It matters in~\eqref{eq:dimension} that $\frac{r_s}{k_s}$ is imposed only at the last index. Replacing $d_i$ by $\frac{r_i}{k_i}$ at every index could spoil~\eqref{eq:tails}. For instance at $u(n)=\sqrt n$ we have $k_i\asymp\log(2+i)$ for large $i$. On $\frac{s}{2}\le i\le s$ the ratios $\frac{k_s}{k_i}$ would then stay bounded at order $s$ different levels.

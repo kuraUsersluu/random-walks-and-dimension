@@ -1,0 +1,37 @@
+\section{Independent sums over a finite field}\label{sec:choice}
+
+We isolate the linear algebra behind the choice of direction. All dimensions in this section are over $\mathbb F_2$.
+
+\begin{lemma}\label{lem:direct}
+Let $F=\mathbb F_{2^d}$ and let $U_1,\ldots,U_l$ be subspaces of $F^2$ with $\sum_p\dim U_p\le \frac{d}{2}$. Between each consecutive pair place a product of fixed invertible matrices and one or more shears $S_z(b)$ from~\eqref{eq:shear}. Take a common uniform $z\in F$ and independent uniform $b\in F$ for all the shears, independent also of $z$. Write $M_1=I$ and let $M_p$ be the ordered product of all matrices placed before $U_p$. Then
+\begin{equation}\label{eq:direct}
+             \PP\left(\sum_{p=1}^l M_p U_p
+                          \text{ is not a direct sum}\right)
+                     \le 2^{1-d/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a tuple $v_p\in U_p$ with last nonzero entry $v_h$. If $h=1$ the sum of the transformed vectors is nonzero. Otherwise write
+\[
+                         M_h=A S_z(b)B
+\]
+using the last shear between $U_{h-1}$ and $U_h$. The matrix $B$ is fixed. The chance that $Bv_h$ lies on the line spanned by $(1,z)^{\mathsf T}$ is at most $2^{-d}$, since $Bv_h\ne0$. Outside this event condition on $z$ and on all the other parameters. The coefficient of $b$ in $M_h v_h$ is nonzero by~\eqref{eq:shear} and invertibility of $A$. Earlier terms are fixed, so at most one $b$ makes the sum zero. Thus the probability for the tuple is at most $2^{1-d}$. Sum over at most $2^{\frac{d}{2}}$ tuples.
+\end{proof}
+
+\subsection{The same choices on all cycles}
+
+For given $i,d$ the earlier levels of any cycle with $D_i^{(s)}=d$ are determined by~\eqref{eq:prefix}. In $I_i$ compute the linear parts at the visits to $x$ with initial matrix $I$, using just these earlier levels and level $i$. Denote the vectors obtained by applying these matrices to $(1,0)^{\mathsf T}$ by $v_a$, where $a$ is the index of a visit.
+
+For $d\ge2$, select the visits of $I_i$ whose indices are multiples of a dyadic stride, taking the smallest such stride that selects at most $\frac{d}{2}$ visits. In each part at level $i-1$ take the span of the selected $v_a$. Call the test at $(i,d)$ successful if the sum of the spans from these parts is direct. Since the progressions through visit zero are nested, success implies the same conclusion for any subset of a progression through this visit with dyadic stride and at most $\frac{d}{2}$ terms in $I_i$.
+
+\begin{lemma}\label{lem:choice}
+The parameters of Section~\ref{sec:group} can be chosen so that, for each $i$ and each occurring $d\ge2$,
+\begin{equation}\label{eq:bad}
+        \PP(\text{failure at }(i,d))\le\epsilon_i+2^{1-d/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Proceed by increasing $i$. With earlier choices fixed, draw $z_{i,d}$ and all $b_{i,d,v}$ independently and uniformly in $F_d$. Fix a path for which the rows of~\eqref{eq:row} are independent. The parameters in~\eqref{eq:row} are then jointly uniform by surjectivity of the same matrix over $F_d$. They are independent of the direction. Compute each part's subspace with its first linear part reset to $I$. These subspaces are fixed because no level $i$ shear occurs within a part. Their total dimension is at most the number of selected visits. Between initial matrices of successive parts there are fixed lower-level matrices and at least one of the independent shears. Lemma~\ref{lem:direct} therefore applies. Averaging over the paths gives~\eqref{eq:bad} on average over the parameters by Lemma~\ref{lem:visits}. Choose parameters attaining at most this average. The different $d$ at the same $i$ impose separate conditions. No later choice affects this test.
+\end{proof}
+
+We can make a linear switch nontrivial by prescribing a nonzero coefficient at the first level and, if necessary, starting the estimates one level later. This only changes one $\epsilon_i$. For $d=1$ use arbitrary coefficients. Small dimensions will be handled by retaining at most one visit in an entire interval.

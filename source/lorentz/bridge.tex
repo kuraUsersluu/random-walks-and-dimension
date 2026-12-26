@@ -1,0 +1,42 @@
+\section{Observation times away from the midpoint}\label{sec:bridge}
+
+Suppose $N$ is even and $0<m<\frac{N}{2}$. Write $l=N-m$,
+$\pi_{m,N}(x)=e^{b_N}p_m(x)p_l(x)$. For each $q>2$ let
+$s=\frac{ql}{q-1}$ and $\frac{1}{r}=\frac{1}{2}+\frac{1}{q}$. Then
+\begin{equation}\label{eq:off}
+ H_1(\pi_{m,N})\ge
+ \frac{b_{2m}/2+(1-1/q)b_s-b_N}{1/2-1/q}
+       +2h_{q-1}(L_s)-\frac{2q}{q-2}\log(q-1).
+\end{equation}
+Indeed H\"older gives
+\[
+    \|\pi_{m,N}\|_r\le e^{b_N-b_{2m}/2}\|p_l\|_q ,
+    \qquad
+    \int_0^1u^{q-2}\lambda(u)^{lq}\dd u
+           =e^{-(q-1)b_s-(q-2)h_{q-1}(L_s)} .
+\]
+Apply Theorem~\ref{thm:weighted} and use $H_1\ge H_r$.
+The same choice with the unweighted Hausdorff--Young estimate of \paperref{renyi}{thm:bounds}
+$\|p_l\|_q\le e^{-(1-\frac{1}{q})b_s}$ drops the last two terms.
+For $\frac{N}{3}<m<\frac{N}{2}$ one can take $s=2m$, or $q=\frac{2m}{3m-N}$.
+The first term then equals
+\[
+                 b_N-N\frac{b_N-b_{2m}}{N-2m}.
+\]
+The additive loss in the weighted estimate stays bounded as
+$\frac{m}{N}\to\frac{1}{2}$, and approaches four. For $m\le \frac{N}{3}$ taking $q=\infty$
+in the unweighted estimate gives $b_{2m}+2b_l-2b_N$.
+
+
+\subsection*{The loss at a different time}
+
+Even a single step away from the midpoint the term $b_N-Nb_N'$ can be too large. Fix even $N$ and $1\le m<\frac{N}{2}$. On $\Z/2\Z$ use the law assigning probabilities $\frac{1+\lambda}{2}$ and $\frac{1-\lambda}{2}$ to zero and one, where $0<\lambda<1$. Then
+\[
+       b_N-Nb_N'=\log2-\log(1+\lambda^N)
+                     +\frac{N\lambda^N\log\lambda}{1+\lambda^N}.
+\]
+The probabilities on the bridge at time $m$ are $\frac{1\pm z}{2}$ with
+\[
+                    z=\frac{\lambda^m+\lambda^{N-m}}{1+\lambda^N}.
+\]
+Their entropy is $\log2-\frac{z^2}{2}+O(z^4)$. Since $2m<N$, for sufficiently small $\lambda$ the bridge entropy is strictly below $b_N-Nb_N'$. Independent products of the law multiply the difference by the number of coordinates. Thus no additive constant independent of the walk suffices at this observation time, even with the correction omitted. The secant in~\eqref{eq:off} allows for this change.

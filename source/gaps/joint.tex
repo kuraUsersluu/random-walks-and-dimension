@@ -1,0 +1,260 @@
+\section{Joint limits at fixed individual maxima}\label{sec:joint}
+
+The construction in Section~\ref{sec:sharp} gives all possible pairs of upper limits. We now fill the entire region allowed by each such pair.
+\begin{theorem}\label{thm:joint}
+Under the assumptions of Theorem~\ref{thm:sharp}, fix $u,v$ satisfying \eqref{eq:rate}. There is a single graph of either specified type on which the set of joint subsequential limits of $(Y_n,Z_n)$ is
+\begin{equation}\label{eq:fixedregion}
+       \{(y,z):0\le z\le v,\quad 0\le y\le\min(u,K(K-z))\}.
+\end{equation}
+The same set occurs for the individual-time quantities specified in Theorem~\ref{thm:sharp}, separately on each admissible parity.
+\end{theorem}
+
+\subsection{Two changes of slope}
+
+If $u=0$, Theorems~\ref{thm:rate} and~\ref{thm:sharp} already give the assertion. Assume $u>0$. For any interior point $(y,z)$ of \eqref{eq:fixedregion} choose
+\begin{equation}\label{eq:break}
+     \max(z,y/K)<\alpha<\min(2v,K-z),\qquad
+                \tau=y/\alpha .
+\end{equation}
+The interval is nonempty since $z<v$, $y<u\le2Kv$ and $y<K(K-z)$. In particular $0<\tau<K$.
+
+At times $n$ of order $E_j T_j$ near a chosen block $j$, the logarithmic decay of $p_n+p_{n+1}$ in units of $E_j$ will follow the function
+\begin{equation}\label{eq:bent}
+    \Phi(t)=\min\{t,\ \alpha-z+(z/\alpha)t,\ \alpha+z\},
+                \qquad t=\frac{n}{E_j T_j}.
+\end{equation}
+Its slopes are $1,\frac{z}{\alpha},0$, with changes at $\alpha$ and $2\alpha$. The difference $\Phi(2t)-\Phi(t)$ is linear between the successive points $0,\frac{\alpha}{2},\alpha,2\alpha$, where its values are $0,\frac{\alpha}{2},z,0$. Hence its maximum is at most $v$. For $0<t<\alpha$ the normalized loss will tend to $\tau t$. Letting $t$ increase to $\alpha$ will then give $(y,z)$.
+
+We use two consecutive blocks with time scales in the ratio $\frac{\alpha}{z}$ and with very different masses. To give the larger block the required time scale we make its resistance to the next block small.
+
+\subsection{Connections at a larger width}
+
+At a selected connection, end the decreasing side of a large block at depth $L$ and begin the increasing side of the next large block at depth $L$. Use $m$ short blocks with the same end width $Da^L$ between them. In version (i) each such block consists of two central layers at depth $L$. In version (ii) it uses depths $L,L+1$ on each side, with the central layers at $L+1$. Keep the rules for edges from Section~\ref{sec:layers}, including the perfect matchings between blocks. We will always have $L$ strictly smaller than both large depths.
+
+The matching edges at the shortened ends supply the missing edges toward the lower depths. The connectivity and degree checks in Section~\ref{sec:layers} still apply. In version (ii) every central sibling group has a parent, and after removing the centers the remaining trees are still joined in pairs at their roots. Thus the proof of Lemma~\ref{lem:negative} gives the same spectral bound. The graphs are simple and one-ended, and the projection still preserves all visits to the root.
+
+All conductances in these short blocks and the matching links are multiplied by $a^L$ compared with their ordinary values. The two portions of the large blocks between their centers and the shortened ends have resistance $O(a^{-L})$ by \eqref{eq:within}. Hence the resistance between the two large centers is
+\begin{equation}\label{eq:wide}
+                         (C_* m+O(1))a^{-L}.
+\end{equation}
+We keep $M_i$ for the \emph{actual} mass of block $i$, so the formula for $M_i$ in \eqref{eq:parameters} now has a subtraction of $O(a^L)$ at a shortened block. Equations \eqref{eq:within} continue to hold on the remaining layers.
+
+\subsection{Placing pairs of blocks}
+
+Choose a countable dense set in the interior of \eqref{eq:fixedregion}. For each point choose one triple $(\alpha,z,\tau)$ by \eqref{eq:break}, and list the triples so each occurs infinitely often. At the $k$th occurrence in this list, use a distinguished pair of indices $j,j+1$. We specify
+\begin{equation}\label{eq:doublegap}
+ \begin{aligned}
+   A_j&=(\alpha-z)E_j+O(1),& A_{j+1}&=2z E_j+O(1),\\
+   \ell_j&=c\tau E_j+O(1),&
+   \frac{T_{j+1}}{T_j}&=\frac{\alpha}{z}
+                 \left(1+O\left(\frac{\log E_j}{E_j}\right)\right).
+ \end{aligned}
+\end{equation}
+Use an ordinary connection between $j$ and $j+1$ and the wider connection only between $j+1$ and $j+2$. Delay the start of the pair until
+\begin{equation}\label{eq:delay}
+      \min(z,\tau,\alpha-z)\ge\frac1{\log E_j},
+                 \qquad \frac{E_j}{b_j}\le\frac{\alpha-z}{k}.
+\end{equation}
+For each fixed triple both conditions hold at all sufficiently late indices. They allow uniform estimates even for pairs with nearly equal time scales.
+
+To see that \eqref{eq:doublegap} is possible, first choose the two new depths by rounding the desired logarithms of the full masses. Take
+\[
+             L=\left\lfloor\frac{(\alpha-z)E_j}{\log a}\right\rfloor .
+\]
+Since $E_j=o(b_j)$, we have $L=o(b_j)$ and the relative change in either mass due to shortening is at most $\exp(-\frac{b_j}{2})$ eventually. Thus both log gaps have the stated accuracy and $\frac{a^L M_j}{M_{j+1}}\asymp1$. Choose $\ell_j$ by rounding the number of ordinary short blocks. For the wider connection take $m$ to be the nearest integer to
+\[
+                    \frac{\alpha}{z}\frac{\ell_j M_j a^L}{C_* M_{j+1}}.
+\]
+This quantity is between constant multiples of $\frac{E_j}{\log E_j}$ and $E_j\log E_j$ by \eqref{eq:delay}. Now \eqref{eq:wide} gives the indicated time ratio. In particular
+\[
+          \ell_{j+1}\le\exp\left(-\frac{E_j}{2\log E_j}\right)
+\]
+eventually. The total mass of the intervening short blocks is at most $\exp(O(E_j))$.
+
+Use \eqref{eq:ordinary} between successive distinguished pairs. As in \eqref{eq:target}, let the normalized target run to $0$, then to $K$, then to $K-\tau$ over intervals of length $k$ in the variable $s$ before the $k$th pair. Hold the last value until \eqref{eq:delay} holds. The normalized offsets
+\[
+                   \frac{r_i-c b_i-\ell_-E_i}{c E_i}
+\]
+at $i=j,j+1,j+2$ are then, respectively,
+\[
+             K-\tau+o(1),\quad K-\alpha+z+o(1),\quad
+                    K-\alpha-z+o(1).
+\]
+Indeed $E_{j+1},E_{j+2}\sim E_j$ by \eqref{eq:scale}. Restart the interpolation at the actual offset at $j+2$. The rounding argument of Section~\ref{sec:sharp} applies on the ordinary stretches. For any fixed $C$ each interval $[x-C E(x),x+C E(x)]$ eventually meets at most one distinguished pair of intervals $[b_j,b_{j+2}]$, since it has bounded length in the variable $s$.
+
+\subsection{Bounds for the cumulative return sum}
+
+The small value of $\ell_{j+1}$ at a distinguished pair requires a change in \eqref{eq:rows}. For $l=1,2$ we have
+\begin{equation}\label{eq:widerows}
+          \sum_{y<x_{i+1}}m_y(r_{i+1}-R(y))^l
+                        \le C M_i(1+\ell_i)^l .
+\end{equation}
+In fact every $A_i$ is at least a positive constant times $\sqrt{E_i}$ eventually, and $1+\ell_i=O(E_i)$. All short blocks between $i$ and $i+1$ together have mass $o(M_i)$, including at the wider connections. Thus the mass before block $i$ is $O(M_{i-1})$. The recursion in Lemma~\ref{lem:cumulative} bounds the sum in \eqref{eq:widerows} by twice the preceding sum plus $C M_i(1+\ell_i)^l$. The added terms grow by factors tending to infinity, proving the estimate.
+
+The proof of \eqref{eq:stairs} now gives
+\begin{equation}\label{eq:widestairs}
+       r_i-C\frac{M_{i-1}(1+\ell_{i-1})^2}{n}
+                  \le G_n\le r_i+C\frac n{M_i}.
+\end{equation}
+On $M_i\le n<M_{i+1}$, \eqref{eq:coarse} still holds, and $G_n=r_{i+1}+O(1)$ once $n\ge M_i(1+\ell_i)^3$. Up to that time $\log n=b_i+O(\log E_i)$. In particular the normalized offset over the distinguished pair increases from $K-\tau+o(1)$ to $K+o(1)$ during a logarithmic time interval of length $o(E_j)$, then decreases to $K-\alpha-z+o(1)$ up to an error $o(1)$ throughout the decline. The second resistance increment is $o(1)$. Together with the ordinary stretches, which visit both prescribed endpoints, this proves \eqref{eq:osc}.
+
+For use with Proposition~\ref{prop:local} we record two consequences. Write $x=\log n$, $r=E(x)$ as before. Over any fixed window $[x-Cr,x+Cr]$ all nearby $E_i$ are asymptotic to $r$, including for an interval $[b_i,b_{i+1}]$ containing one of the endpoints, since $A_i=O(E_i)$. The interval from $\log\lfloor \frac{n}{2r^2}\rfloor$ to $\log(n+1)$ has length $O(\log r)$. The argument following \eqref{eq:maxima}, using \eqref{eq:widestairs}, gives
+\begin{equation}\label{eq:wideincrement}
+    \frac{G_{n+1}-G_{\lfloor n/(2r^2)\rfloor}}{c r}
+       \le \tau+o(1)
+\end{equation}
+when a distinguished pair lies in the window. The left side is $o(1)$ unless $|x-b_j|=O(\log r)$ for the first index $j$ of such a pair. Indeed outside the rise at $b_j$ the error from each intersected interval is $O(1+\sqrt r)$, and at most two intervals are met.
+
+Also, a fixed interval of positive length $\delta r$ on the log scale within the window, covered by ordinary steps, gives an increment $(c\delta+o(1))r$ in $G$. To see this sum $\ell_i\sim c A_i$ over the included steps, with at most two endpoint errors $O(\sqrt r)$. If this holds on $[\log(2n),\log(2n)+\delta r]$ for arbitrarily small fixed $\delta>0$, then $Z_n\to0$. Indeed monotonicity of the even pairs gives $U_{2n}(1)\gtrsim_\delta \frac{r}{n\exp(\delta r)}$, while \eqref{eq:local} bounds $U_n(1)$ above by $\frac{C r}{n}$.
+
+\subsection{The two close time scales}
+
+Fix a distinguished pair $j,j+1$ and kill at $b=x_{j+2}$. We use the Green matrix $\mathcal G_q$ and the notation $H_i$ from Section~\ref{sec:green}. Put
+\[
+                        S_i=T_i H_i/H_{i+1}.
+\]
+Write $\varepsilon_j$ in this section for errors $O_N(E_j^{-N})$ for every $N>0$, uniformly in $q$. We verify the relevant spectral estimates since the time scales no longer have the separation in \eqref{eq:general}.
+
+\begin{lemma}\label{lem:close}
+For $i=j,j+1$ the two largest eigenvalues of $\mathcal G_q$ are $S_i(1+\varepsilon_j)$, the larger one corresponding to $j+1$. All other eigenvalues are at most $\varepsilon_j T_j$ for a nonnegative error. If $\beta_i$ is the squared coordinate at layer one of the corresponding unit eigenvector, then uniformly for $0\le q\le1$,
+\begin{equation}\label{eq:closeweights}
+       \beta_j=\frac{1+o(1)}{M_j H_j^2},\qquad
+       \beta_{j+1}=\frac{1+o(1)}
+          {M_{j+1} H_{j+1}^2(1-S_j/S_{j+1})^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The kernel identity \eqref{eq:kernels} still holds. In the approximation by \eqref{eq:ranks}, the entry estimates in the proof of Lemma~\ref{lem:eigen} involving short blocks now allow a factor $\exp(o(b_j))$ for their increased sizes. Indeed every preceding short layer has mass at most $\exp(o(b_j))$ since its width is $Da^L$ up to a constant, with $L=O(E_i)=o(b_i)$ at the corresponding pair. There are polynomially many layers in $b_j$, by the bounds on the depths and the numbers of short blocks. The final partial block starts at depth $L$ and has the same bound $R(b)-R(y)\le C a^{-l}$ at every remaining depth $l$. Thus the operator norm error is at most
+\[
+                   \exp(o(b_j))\sqrt{M_{j+1}}=\varepsilon_j T_j .
+\]
+
+Each term of \eqref{eq:ranks} has norm $O(T_i)$. The terms with $i<j$ have total norm $O(T_{j-1})=\varepsilon_j T_j$. In fact successive $T_i$ grow by factors at least $\exp(c_1\sqrt{E_i})$ for some $c_1>0$ except from the first to the second index in a distinguished pair. Within a pair the ratio exceeds one by \eqref{eq:doublegap} and \eqref{eq:delay}. Thus the scales grow at least geometrically every two steps. For the last two summands the normalized directions differ by $\varepsilon_j$ from the normalized block indicators and $\|v_i\|_2^2=M_i(1+\varepsilon_j)$, since $\frac{M_{i-1}}{M_i}=\varepsilon_j$. Here $\frac{T_{j+1}}{T_j}=O(\log E_j)$, so replacing these two terms by diagonal entries $S_j,S_{j+1}$ in the block basis costs at most $\varepsilon_j T_j$.
+
+We have
+\begin{equation}\label{eq:closegap}
+  \frac{S_{j+1}}{S_j}
+     =\frac{T_{j+1}}{T_j}\frac{H_{j+1}}{H_j}\frac{H_{j+1}}{H_{j+2}}
+     \ge 1+\frac{c_2}{\log E_j}
+\end{equation}
+for a fixed $c_2>0$. Indeed $H_{j+1}\ge H_j$ and $\frac{H_{j+2}}{H_{j+1}}=1+O(\frac{\ell_{j+1}}{r_{j+1}})=1+\varepsilon_j$, while $\alpha-z\ge\frac{1}{\log E_j}$. Since $S_j\sim T_j$, the min-max principle and the residual argument of Lemma~\ref{lem:eigen} give the asserted eigenvalues and a norm error $\varepsilon_j$ for both eigenvectors relative to the respective normalized block indicators. The extra factor $O(\log E_j)$ in the residual estimate is absorbed in $\varepsilon_j$.
+
+For the first block the proof of Lemma~\ref{lem:weights} applies by \eqref{eq:widerows} and $\frac{T_{j-1}}{T_j}=\varepsilon_j$. For the other block take a unit eigenvector $\psi$ in \eqref{eq:recur} with $\lambda=\lambda_{j+1}(q)$, so that $1-\lambda=\frac{1+\varepsilon_j}{S_{j+1}}$. For $x\le x_{j+1}$ the absolute values of the coefficients in the sum there are bounded by
+\[
+       h_y=(1-\lambda)m_y(r_{j+1}-R(y)),\qquad
+       \sum_{1\le y<x_{j+1}}h_y=O(1)
+\]
+by \eqref{eq:widerows}. The bracket in the first line of \eqref{eq:recur} differs from $H(x)$ by $O((1-\lambda)r_{j+1})=\varepsilon_j$. The bound at each $x$ uses only values at smaller indices. Iteration gives
+\[
+      \max_{1\le x\le x_{j+1}} |\psi(x)|
+         \le C |\psi(1)| H_{j+1}\prod_{1\le y<x_{j+1}}(1+h_y)
+         \le C' |\psi(1)|H_{j+1}.
+\]
+For $x$ anywhere in block $j$,
+\[
+       \sum_{y<x}m_y(R(x)-R(y))=O(T_{j-1}+M_j)
+\]
+by \eqref{eq:widerows} and bounded resistance within the block. Also $|H(x)-H_j|\le C(1-q)\le \frac{C H_j}{r_j}$. Substitution in \eqref{eq:recur}, using $H_{j+1}\sim H_j$ and $\ell_j\gtrsim \frac{E_j}{\log E_j}$, yields
+\[
+             \psi(x)=\psi(1)H_j\left(1+O\left(\frac{\log E_j}{E_j}\right)\right).
+\]
+At $x=x_{j+1}$ the sum in \eqref{eq:recur} before multiplication by $1-\lambda$ therefore has contribution
+\[
+            \psi(1)H_j T_j\left(1+O\left(\frac{\log E_j}{E_j}\right)\right)
+\]
+from block $j$, since $r_{j+1}-R(y)=\ell_j+O(1)$ on it. The layers before block $j$ have total coefficient $O(T_{j-1}+\ell_j M_{j-1})$. The ordinary short blocks between $j$ and $j+1$ and the increasing side of block $j+1$ cost $O(\ell_j^2+b_{j+1})$ by \eqref{eq:within}. After multiplication by $1-\lambda$ all these remaining layers contribute at most $\varepsilon_j |\psi(1)|H_{j+1}$ in absolute value. We obtain
+\[
+          \psi(x_{j+1})=\psi(1)H_{j+1}
+              \left(1-\frac{S_j}{S_{j+1}}
+                          +O\left(\frac{\log E_j}{E_j}\right)\right).
+\]
+The first two terms in parentheses have difference at least $\frac{c_3}{\log E_j}$ by \eqref{eq:closegap}. Since $\psi(x_{j+1})^2=\frac{1+\varepsilon_j}{M_{j+1}}$, this proves \eqref{eq:closeweights}.
+\end{proof}
+
+\subsection{The logarithmic decay near a distinguished pair}
+
+For the paired probabilities $U_l(1)$ we now establish \eqref{eq:bent} with a quantitative error. Uniformly on
+\[
+                  M_j E_j^{-6}\le l\le 4M_j E_j^6
+\]
+we have
+\begin{equation}\label{eq:twobends}
+      -\log\big(M_j U_l(1)\big)
+          =E_j\,\Phi\left(\frac l{E_j T_j}\right)+O(\log E_j).
+\end{equation}
+To see this, first take $l\ge T_j$. The two terms in the killed spectral expansion are given by Lemma~\ref{lem:close}, with $\sigma$ as in Section~\ref{sec:terms}. Summing the adjacent times changes the logarithmic estimates by at most a bounded amount, since both eigenvalues tend to one and the bipartite version contributes at one of the two times. After multiplication by $M_j$, the two negative logarithms are
+\begin{align*}
+    &\frac l{T_j}(1+\varepsilon_j)+O(1),\\
+    &(\alpha-z)E_j+\frac z\alpha\frac l{T_j}
+          \left(1+O\left(\frac{\log E_j}{E_j}\right)\right)
+                              +O(\log E_j).
+\end{align*}
+Here the last error includes the weight correction in \eqref{eq:closeweights}. The contribution of the other eigenvalues is $o(\frac{1}{M_{j+2}})$. Indeed \eqref{eq:tail} holds with $\frac{L_j}{T_j}=\varepsilon_j$ by the spectral estimate just proved, and \eqref{eq:local} gives $B_{2\lfloor \frac{l}{4}\rfloor}(1)\le \frac{C E_j}{l}$. Thus the exponential factor in \eqref{eq:tail} absorbs $\frac{M_{j+2}}{M_j}=\exp(O(E_j))$.
+
+By \eqref{eq:kill} the full probability exceeds the killed one by at most $\frac{C}{M_{j+2}}$. Conversely, the ordinary step after $b_{j+2}$ gives
+\[
+      G_{\lceil M_{j+2}(1+\ell_{j+2})^3\rceil}-G_{M_{j+2}}
+                     \gtrsim\sqrt{E_j}
+\]
+by \eqref{eq:widestairs}. Summing the even pairs over this interval gives $U_l(1)\gtrsim \frac{1}{M_{j+2} E_j^C}$ for all the indicated earlier indices, using \eqref{eq:step} for odd $l$. Together these bounds allow us to take the minimum of the two displayed logarithms and $\log(\frac{M_{j+2}}{M_j})=(\alpha+z)E_j+O(1)$, up to $O(\log E_j)$. In this minimum the relative error $O(\frac{\log E_j}{E_j})$ costs only $O(\log E_j)$, since the third term is $O(E_j)$ and the slopes are nonnegative. This proves \eqref{eq:twobends} for $l\ge T_j$.
+
+For $l<T_j$ in the indicated range, the first term alone gives $U_l(1)\gtrsim\frac{1}{M_j}$, by taking the even time in the pair. The upper bound $U_l(1)\le \frac{C E_j}{l}$ and $0\le E_j \Phi(\frac{l}{E_j T_j})\le1$ prove the rest of \eqref{eq:twobends}.
+
+\subsection{Control at all times}
+
+We show that the construction gives $\limsup Y_n\le u$ and $\limsup Z_n\le v$. It suffices to consider even $n$ by \eqref{eq:step}. First consider times in the intervals
+\begin{equation}\label{eq:jointwindow}
+                  M_j E_j^{-5}\le n\le M_j E_j^5
+\end{equation}
+at distinguished pairs. Put $t=\frac{n}{E_j T_j}$. Equations \eqref{eq:twobends} and \eqref{eq:step} yield
+\[
+       Z_n=\Phi(2t)-\Phi(t)+o(1),\qquad
+       Z_{\lfloor n/2\rfloor}=\Phi(t)-\Phi(t/2)+o(1).
+\]
+We have used $r=E(\log n)\sim E_j$ and boundedness of $\Phi$. Thus $Z_n\le v+o(1)$.
+
+Take any subsequence in \eqref{eq:jointwindow} along which $t$ has a limit in $[0,\infty]$ and the three bounded parameters $\alpha,z,\tau$ converge. If $t\to\infty$ or $t\to0$ or $\alpha\to0$, then $\Phi(t)-\Phi(\frac{t}{2})\to0$, so $Y_n\to0$ by Proposition~\ref{prop:local}. For a finite positive limit of $t$ with $\lim(t-\alpha)\le0$ we have $2(\Phi(t)-\Phi(\frac{t}{2}))\le\alpha+o(1)$. By \eqref{eq:wideincrement} and \eqref{eq:ybound},
+\[
+                         Y_n\le \tau\alpha+o(1)\le u+o(1).
+\]
+
+It remains to consider $t$ bounded above with $t\ge\alpha+\delta$ for some fixed $\delta>0$. In this case $Y_n\to0$. We verify a quantitative loss in the chord estimate of Section~\ref{sec:bound} to include the case $\alpha-z\to0$. For $q=1$ the chord of the even interpolation of $\log U_i(1)$ on $[m,n]$, with $m$ the even integer nearest $\frac{n}{\sqrt r}$, exceeds the interpolated value at $\frac{n}{2}$ by
+\[
+                  E_j\big(\Phi(t/2)-\Phi(t)/2\big)+O(\sqrt{E_j}).
+\]
+Indeed \eqref{eq:twobends} applies at all three arguments, $\frac{m}{n}=O(\frac{1}{\sqrt{E_j}})$ and $\Phi(\frac{mt}{n})=O(\frac{1}{\sqrt{E_j}})$. For $\alpha+\delta\le t\le2\alpha$ the difference in parentheses is $\frac{(\alpha-z)(t-\alpha)}{2\alpha}$. For $t\ge2\alpha$ it is at least $\frac{\alpha-z}{2}$. By \eqref{eq:logsurvive}, changing from $q=1$ to any $q\in[0,1]$ changes the chord excess by $O(\frac{E_j^2}{b_j}+\frac{E_j}{b_j})$, since the common logarithmic correction cancels and $G$ varies by $O(E_j)$ on this interval. Thus \eqref{eq:delay} gives an excess at least $c_\delta(\alpha-z)E_j\to\infty$, uniformly in $q$.
+
+For every fixed $0<\epsilon<\frac{1}{2}$, concavity of the excess gives a gain of at least a factor $\exp(c'_\delta\epsilon(\alpha-z)E_j)$ in the denominator of the product bound \eqref{eq:product} for $\epsilon n\le i\le \frac{n}{2}$ with $l=m$. As in the proof of \eqref{eq:central}, the contribution from $m\le i<\epsilon n$ is $O(\frac{\epsilon r^2}{A^2})$, and the earlier terms give $2C_n+o(\frac{r^2}{A^2})$. Letting $\epsilon\downarrow0$ and integrating proves $Y_n\to0$.
+
+Outside all intervals \eqref{eq:jointwindow} the short increment in \eqref{eq:ybound} is $o(r)$. Indeed the only possible contribution of order $r$ comes from the first rise at a distinguished pair with $\log n=b_j+O(E_j)$. For $n<M_j E_j^{-5}$ its upper endpoint has $G_{n+1}\le r_j+O(1)$, and for $n>M_j E_j^5$ the lower endpoint already satisfies
+\[
+         G_{\lfloor n/(2r^2)\rfloor}
+           \ge r_{j+1}-C M_j(1+\ell_j)^2 r^2/n
+           \ge r_{j+1}-o(1)
+\]
+by \eqref{eq:widestairs}. Hence $Y_n\to0$ at these times.
+
+For $M_j E_j^5<n\le \frac{M_{j+2}}{2}$, the value of $\Phi$ at the even time just below $M_j E_j^5$ in \eqref{eq:twobends} has reached its constant value $\alpha+z$, since $\ell_j=O(E_j)$. Monotonicity on even indices and the lower bound from the ordinary step after $b_{j+2}$ therefore give
+\[
+     \frac1{M_{j+2} E_j^C}\lesssim U_{2n}(1)\le U_n(1)
+            \lesssim\frac{E_j^C}{M_{j+2}} .
+\]
+Thus $Z_n=o(1)$. Before a distinguished pair, if $n<M_j E_j^{-5}$ and $\log n=b_j+o(E_j)$, the first principal term at the even time nearest $M_j$ and monotonicity give $U_{2n}(1)\gtrsim \frac{1}{M_j}$. Together with $U_n(1)\le \frac{C r}{n}$ this gives $Z_n=o(1)$. In all remaining cases one can pass to a subsequence on which some forward interval $[\log(2n),\log(2n)+\delta r]$ of fixed relative length $\delta>0$ is covered by ordinary steps. Indeed the preceding pair has ended by $\log(2n)$ and the next one is separated from it by a positive multiple of $r$ along such a subsequence. The ordinary increment estimate following \eqref{eq:wideincrement} gives $Z_n\to0$. This finishes the control at all times.
+
+\subsection{Attainment of the interior points}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:joint}]
+Fix one of the triples occurring infinitely often. Take $0<t<\alpha$ fixed and $n$ the nearest even integer to $t E_j T_j$ along these occurrences. We have $Z_n\to \Phi(2t)-\Phi(t)$ and $2Z_{\lfloor \frac{n}{2}\rfloor}\to t$. Hence $\limsup Y_n\le\tau t$ by \eqref{eq:wideincrement} and \eqref{eq:ybound}.
+
+For the lower bound take $0<\delta<\frac{1}{2}$. On $\delta n\le i\le n+1$ the term from block $j$ in the killed spectral expansion dominates at admissible indices uniformly in $q$. In fact, with $s=\frac{i}{E_j T_j}$, the second term's negative logarithm exceeds the first by
+\[
+                   \big((\alpha-z)(1-s/\alpha)+o(1)\big)E_j .
+\]
+This follows from \eqref{eq:doublegap}, \eqref{eq:closeweights} and $\frac{H_{j+1}}{H_j},\frac{H_{j+2}}{H_{j+1}}\to1$. The difference is bounded below by a positive multiple of $E_j$, since $s\le t+o(1)$ and the triple is fixed. The error \eqref{eq:kill} is smaller still. In \eqref{eq:tail} the bound at the earlier time from \eqref{eq:local} now has the additional factor $O(H_j^{-2})$, which gives the same negligible relative remainder as at $q=1$. Thus \eqref{eq:one} holds at admissible indices. The integration in Lemma~\ref{lem:step} gives
+\[
+         Y_n\ge (1-2\delta+o(1))\frac{(\log n)n}{r^2 M_j r_j}-o(1),
+               \qquad
+         \frac{(\log n)n}{r^2 M_j r_j}\longrightarrow \tau t .
+\]
+Let $\delta$ decrease to zero. We obtain the joint limit $(\tau t,\Phi(2t)-\Phi(t))$. Letting $t$ increase to $\alpha$ gives $(\tau\alpha,z)=(y,z)$ by closedness. This proves attainment on a dense subset of the interior of \eqref{eq:fixedregion}, hence throughout the region. The bounds just proved and Theorem~\ref{thm:rate} exclude every other limit. The parity comparisons at the end of Section~\ref{sec:sharp} apply unchanged, since the spectral lower bound in version (ii) is preserved.
+\end{proof}

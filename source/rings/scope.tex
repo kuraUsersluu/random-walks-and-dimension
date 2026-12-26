@@ -1,0 +1,19 @@
+\section{Scope of the criteria}\label{sec:scope}
+
+\subsection{The difference between the variance and overlap tests}
+
+The boundary inequality in Theorem~\ref{thm:trace} can hold with a uniform constant even when both the hitting overlap in \eqref{eq:overlap} and the resistance bound in \eqref{eq:mean-distance} fail. For each $n\ge1$ take a bipartite network with both sides indexed by $(\Z/4\Z)^n$. Join $x$ on the left to $y$ on the right by a unit edge when every coordinate of $y-x$ belongs to $\{0,1\}$. There are no other edges. The network is connected because two-step paths realize each coordinate increment.
+
+The two boundaries are the two sides. Each hitting kernel is a single step. From the left the coordinate kernel is $\frac{I+S}{2}$, with $S$ the cyclic shift, and the full kernel is its $n$-fold tensor power. The coordinate round trip has eigenvalues $1,\frac{1}{2},\frac{1}{2},0$, as seen on the four Fourier modes. The largest eigenvalue on nonconstant modes of the product is therefore $\frac{1}{2}$. By Proposition~\ref{prop:hit}, $\rho=\frac{1}{\sqrt2}$, and Theorem~\ref{thm:trace} gives $T_L,T_R\le2$. In fact both equal two since the reduced form has no edges joining vertices on the same side.
+
+Two starting points differing by two in one coordinate have disjoint hitting supports, on either side. Also $r=8^{-n}$ since there are $8^n$ edges, and the wired current distribution is uniform. Between distinct vertices on one side the resistance is at least $2^{-n}$ by the cut at the source. Consequently the left side of \eqref{eq:mean-distance}, divided by $r$, is at least $(1-4^{-n})4^n$. The variance inequality takes a supremum over functions after averaging, and the estimate by individual resistances takes a separate supremum for each pair.
+
+\subsection{Information retained by the moments}
+
+The lower bound of Theorem~\ref{thm:moments} applies to the sums $m_0,\ldots,m_{m-1}$. Its proof uses cancellation between different parts of the chain. Indeed the two measures supported on alternating nodes have different supports, yet the sums of their first $m$ moments agree. Keeping the individual blocks of $C$ and the vectors $z_j$ would allow one to solve the full finite system \eqref{eq:system}. The blocks and vectors themselves require only local calculations, but the solution can depend on the whole chain.
+
+\subsection{The order of the radii}
+
+Theorem~\ref{thm:counter} allows the lengths $l_k$ to be fixed in advance with arbitrary growth. The graph depends on that sequence. For each \emph{given} recurrent graph and any fixed $k$, the resistance $R_{k,k+l}$ tends to infinity with $l$. Indeed wiring the finite sphere $S_k$ leaves a recurrent network, since finitely supported potentials of energy tending to zero and equal to one at $o$ tend to one throughout $S_k$. Truncating and rescaling them to equal one on $S_k$ gives the same zero-capacity conclusion for that sphere. Thus one could choose $l_k$ after seeing the graph so as to ensure $R_{k,k+l_k}\ge1$ for every $k$.
+
+A bound on the angle makes the two-annulus test sufficient. Without it, the nonnegative terms of Theorem~\ref{thm:series} use all finite ranges of interaction. The counterexample controls even the order of the resistances in the prescribed ranges, and shows that their summability alone cannot replace those terms.

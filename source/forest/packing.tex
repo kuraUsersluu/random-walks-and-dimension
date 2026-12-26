@@ -1,0 +1,118 @@
+\section{Local estimates for the flow}\label{sec:packing}
+In this section assume $\theta<1$. We use two consequences of \eqref{eq:modulus}. If $0<s\le a$, then $\phi(s)\ge(\frac{s}{a})^\theta\phi(a)$. If $t\ge0$, then
+\begin{equation}\label{eq:increment}
+ \phi(a+t)-\phi(a)\le \theta(t/a)\phi(a).
+\end{equation}
+The second inequality follows from $(1+\frac{t}{a})^\theta\le1+\frac{\theta t}{a}$.
+
+We need a local bound on the work of the jumps as well as on the original energy. For a path $P$ let $b_P$ be the sum of the drops of $u$ on all its arcs with both endpoints in $B(v,r)$. The path can leave the ball and return. By monotonicity along $P$,
+\begin{equation}\label{eq:ballosc}
+ 0\le b_P\le H\phi(2r).
+\end{equation}
+Indeed the right side bounds the drop between the first and last visits.
+
+\begin{proposition}\label{prop:localwork}
+For $1\le r\le R$,
+\[
+ \sum_P a_P b_P
+ \le C_{p,\theta}H^p(\phi(r)/r)^p\mu(B(v,D_\theta r)).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $V_r=\mu(B(v,D_\theta r))$. When $r\ge \frac{R}{8}$ and the left side is positive, $B(v,r)$ contains a point with positive value, hence a point of $B(z,2R)$. Thus $B(z,2R)\subset B(v,D_\theta r)$. Use $\sum_P a_Pb_P\le T$, \eqref{eq:global} and $\frac{\phi(r)}{r}\ge\frac{1}{R}$. Assume henceforth $1\le r<\frac{R}{8}$ and consider only paths with $b_P>0$.
+
+\subsection*{Counting original edges}
+
+For any group of paths, choose one segment $P_0$ of each path in the group, lying in $B(v,D_\theta r)$. Write $s_e$ for the total weight of the chosen segments using an original edge $e$, and $w_P$ for the total drop of $u$ along $P_0$. For $p>1$ put $p'=\frac{p}{p-1}$. Then $s_e\le j_e$ gives
+\begin{align}
+ \sum_e c_e^{1-p'}s_e^{p'}
+ &\le \sum_e s_e|\Delta_e u|
+ \le \sum_P a_P w_P.\label{eq:segments}
+\end{align}
+Apply H\"older's inequality with $\sum_e c_e\le V_r$ over these original edges. For $p=1$ use $s_e\le c_e$. We obtain, with the last factor interpreted as one at $p=1$,
+\begin{equation}\label{eq:count}
+ \sum_e s_e\le V_r^{1/p}\left(\sum_P a_P w_P\right)^{1-1/p}.
+\end{equation}
+All path sums here are over this group. Suppose each segment uses at least $c_\theta r$ original edges. Since $w_P\le H\phi(2D_\theta r)\le 2D_\theta H\phi(r)$, the total path weight $m$ satisfies
+\[
+ c_\theta r m\le\sum_e s_e\le V_r^{1/p}\big(2D_\theta H\phi(r)m\big)^{1-1/p}.
+\]
+Combining this with \eqref{eq:ballosc} bounds the contribution of the group by
+\begin{equation}\label{eq:group}
+ \sum_P a_P b_P\le C_{p,\theta} V_r H^p(\phi(r)/r)^p.
+\end{equation}
+In finding segments we may read any path backwards and use $1-u$ in place of $u$. This leaves all drop magnitudes and edge counts unchanged.
+
+\subsection*{A jump of length comparable to the radius}
+
+Fix $0<\delta<1$ so small that $5^\theta\delta^{1-\theta}\le\frac{1}{2}$. Consider paths with a jump $x\to y$ of length $a\in[\delta r,Lr]$ having at least one endpoint in $B(v,3r)$. The boundary endpoints of the path are at distance at least $R\ge8a$. Thus, in one of the two readings of the path, the final endpoint is at distance greater than $a$ from the second endpoint of the jump. Use this reading and denote the ordered endpoints by $x,y$.
+
+Choose $0<\eta<1$ with $\theta\eta^{1-\theta}\le\frac{1}{8}$, then $0<t<1$ with
+\[
+ \theta(1+t)<1,\qquad
+ \theta t<1+\eta^\theta-(1+\eta)^\theta .
+\]
+Take the segment from $y$ through the first step leaving $B(y,ta)$. For a jump of length $s$ in this segment, the distance from $x$ to its far endpoint is at most $a+ta+s$. Thus
+\[
+ \phi(a)+\phi(s)\le\phi(a+ta+s).
+\]
+If $s\ge a$, \eqref{eq:increment} gives $\phi(a)\le\frac{\theta(1+t)a\phi(s)}{s}\le\theta(1+t)\phi(a)$, impossible. For $s<a$, division by $\phi(a)$ gives
+\[
+ 1+(s/a)^\theta\le(1+t+s/a)^\theta .
+\]
+The function $b\mapsto 1+b^\theta-(1+b)^\theta$ is increasing for $b>0$, and increasing the argument of $(1+b)^\theta$ by $t$ adds at most $\theta t$. Thus $s<\eta a$.
+
+Let $S$ be the sum of the jump lengths in the segment. Comparing $x$ to the endpoint of the last such jump gives
+\[
+ \sum_s\phi(s)\le\phi(a+ta+S)-\phi(a)
+ \le\theta\phi(a)(ta+S)/a.
+\]
+This holds also when there are no jumps. For $s<\eta a$ we have $s\le\frac{\eta^{1-\theta}a\phi(s)}{\phi(a)}$, hence $S\le\frac{ta+S}{8}$.
+The segment consequently contains at least $ta-S\ge \frac{6ta}{7}$ original edges. All vertices through the exit are within $ta+S+1$ of $y$, so the segment lies in $B(v,D_\theta r)$. We may apply \eqref{eq:group}.
+
+\subsection*{Leaving the larger ball}
+
+On all remaining paths the jumps touching $B(v,3r)$ have length either less than $\delta r$ or greater than $Lr$. Call these jumps short and long respectively. Select an arc contributing to $b_P$. Take the maximal consecutive segment containing this arc with all vertices in $B(v,3r)$.
+
+If at either end the path leaves $B(v,3r)$ by an original edge or a short jump, read the path in that direction. Start at the endpoint of the selected arc facing that exit and stop just after the exit. The endpoints of this new segment are at distance at least $2r$ and at most $5r$. All its jumps are short. Their lengths therefore sum to at most
+\[
+ \frac{(\delta r)^{1-\theta}(5r)^\theta}{\phi(5r)}\sum_s\phi(s)
+ \le (\delta r)^{1-\theta}(5r)^\theta\le r/2 ,
+\]
+where $s$ ranges over those jump lengths and the sum of $\phi(s)$ is bounded by the drop divided by $H$. This leaves at least $r$ original edges, and again \eqref{eq:group} applies.
+
+Otherwise each end of the maximal segment is a boundary endpoint of the path or is adjacent to a long jump. Both ends cannot be boundary endpoints since $6r<R$. They cannot both be adjacent to long jumps either. Indeed, if the two lengths are $a\le b$, then
+\[
+ \phi(a)+\phi(b)\le\phi(a+b+6r)
+\]
+by the accumulated drop. On the other hand
+\begin{align*}
+ \phi(a)+\phi(b)-\phi(a+b)
+ &\ge \phi(b)\big[1+(a/b)^\theta-(1+a/b)^\theta\big]\\
+ &\ge (2-2^\theta)(a/b)^\theta\phi(b),\\
+ \phi(a+b+6r)-\phi(a+b)
+ &\le 6r\phi(b)/b .
+\end{align*}
+The second line uses $\frac{(1+x)^\theta-1}{x^\theta}\le2^\theta-1$ for $0<x\le1$, by differentiation. Since $(\frac{a}{b})^\theta\ge \frac{a}{b}$, the inequalities are incompatible with $a>Lr$.
+
+\subsection*{A boundary endpoint followed by a long jump}
+
+We are left with a path starting, in the appropriate reading, at a boundary vertex $a$ in $B(v,3r)$, proceeding inside this ball to $x$, and then jumping to $y$ with $b=d(x,y)>Lr$. After that jump the path cannot revisit $B(v,r)$. Such a visit would yield a drop of at least $H\phi(b)$ from $x$ over a distance of at most $4r$.
+
+For our final group choose the segment from $a$ to $x$. Its drop $w_P$ satisfies
+\[
+ b_P\le w_P\le H(\phi(b+d(a,x))-\phi(b))
+ \le H\theta\phi(b)d(a,x)/b .
+\]
+The first inequality uses the absence of later visits, and the second compares $a$ to $y$. All jumps in this segment are short. Their lengths sum to at most
+\[
+ (\delta r/b)^{1-\theta}\frac{b w_P}{H\phi(b)}\le d(a,x)/2.
+\]
+Thus if $n_P$ is the number of original edges in this segment, then $d(a,x)\le2n_P$ and $w_P\le\frac{2H\phi(r)n_P}{r}$. With $W=\sum_P a_P w_P$ over this group, \eqref{eq:count} gives
+\[
+ W\le 2H\frac{\phi(r)}r\sum_e s_e
+ \le 2H\frac{\phi(r)}r V_r^{1/p} W^{1-1/p}.
+\]
+This proves \eqref{eq:group} for the last group and completes the proof.
+\end{proof}

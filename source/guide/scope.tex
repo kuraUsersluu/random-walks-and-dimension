@@ -1,0 +1,44 @@
+\section{The return event and the assumptions on the walk}\label{sec:scope}
+
+\subsection{Holding and sampling}
+
+Suppose a chain at $o$ holds there with probability $h<1$. Write $q_{\rm dep}$ for the probability of a visit after the first departure. The exit location has the law of the first step conditioned to leave, since the number of initial holds is geometric. Thus
+\[
+               q=h+(1-h)q_{\rm dep}.
+\]
+Under $Q\mapsto 1-r+rQ$ in Section~\ref{sec:values}, the return probability becomes $1-r(1-q)$. The sequence of states seen at changes of position has the same law. For the exact power law there, $h=2^{-\frac{d}{2}}$ and
+\[
+             q_{\rm dep}=1-\frac1{(1-2^{-d/2})\zeta(d/2)}
+                                     \qquad(d>2).
+\]
+For the two simple walks in the table $h=0$.
+
+Sampling can skip visits altogether. Observe simple walk on $\Z$ only at times $4^j$, $j\ge1$. The sum of the probabilities of the observed returns is finite by the lattice estimate. Thus only finitely many are observed almost surely, although the original walk returns infinitely often. The waiting times between observations now grow geometrically.
+
+\subsection{Memory}
+
+Start at zero. In one process draw an independent fair bit at each positive time. In another, draw one fair bit and use it at every positive time. Both models have $p_n=\frac{1}{2}$ for $n\ge1$. Their probabilities of ever returning are one and $\frac{1}{2}$ respectively. In the second process, observing a first return reveals the bit, so the conditional probability of another return is one. Enlarging the state to remember this bit changes a visit to the original location into a visit to a set of states. A renewal argument for this set would need the law of the next visit from each possible state of entry.
+
+\subsection{A point and its neighbourhoods}
+
+For a continuous process a transition density has units reciprocal to those of the reference measure. Its value at one point cannot be substituted for the probability in~\eqref{eq:green}. A radial example allows a real dimension parameter. Let $R$ be the Bessel process of dimension $d>0$ started at $x>0$ and let $H_a$ be its first hit of $a$. For $0<r<x$,
+\[
+       \PP_x(H_r<\infty)=
+        \begin{cases}
+          1,& d\le2,\\
+          (r/x)^{d-2},& d>2,
+        \end{cases}
+     \qquad
+       \PP_x(H_0<\infty)=
+        \begin{cases}
+          1,&0<d<2,\\
+          0,&d\ge2.
+        \end{cases}
+\]
+The calculation following \paperref{stopping}{prop:bessel} stops the harmonic function $R^{2-d}$ or $\log R$ between $r$ and an outer level $M>x$. At $d=2$ the probability of reaching $r$ first is
+\[
+                       \frac{\log(M/x)}{\log(M/r)} .
+\]
+Sending $M$ to infinity first gives one for every fixed $r$. Sending $r$ to zero first gives zero for every fixed $M$. This order of limits distinguishes approach to the origin from hitting it.
+
+For a fixed discrete return event with a restart,~\eqref{eq:green} is exact. With a two-sided heat kernel estimate,~\eqref{eq:test} decides recurrence from the whole volume and time scales. Replacing these scales by two exponents makes the equality case depend on the omitted factors. The family with identical ball counts in Section~\ref{sec:geometry} shows this loss even for simple walks of fixed degree.

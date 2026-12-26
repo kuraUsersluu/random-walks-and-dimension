@@ -1,0 +1,32 @@
+\section{Metric information and the endpoints}\label{sec:scope}
+
+\subsection{Fixed neighborhoods and exact distances}
+
+For two graphs on the same vertices, the bijection $\tau_y$ of Theorem~\ref{thm:same} can depend on $y$. If one bijection worked as a distance-preserving relabeling of all pairs, it would preserve the edges, since adjacency is the relation $d=1$. This distinction remains even when $V_0$ has bounded covering radius. For instance, if $V_0$ contained an endpoint of every edge in every realization, the distance functions in (ii) would specify the whole graph. The construction leaves edges with both endpoints outside $V_0$ and permits the matching there to vary.
+
+The finite neighborhood can be arbitrarily large. Given a time horizon $m$, keep the labeled radius-$m$ ball at $o$ fixed. The entire rooted path through time $m$ then has the same law, since every step has probability $\frac{1}{D}$ on its available edges. If a single family agreed on the labeled balls at all integer radii, the union of the induced subgraphs would determine every edge. Thus the freedom here lies in choosing the family after fixing the horizon.
+
+Theorem~\ref{thm:uniform} also gives a restriction on common distance counts at the lower endpoint. There is a quantitative version. In a $D$-regular graph, if the first sphere smaller than the tree sphere has radius $k$, then
+\[
+ q(G,o)-\frac1a\ge\frac{2(a-1)}{a(a^{2k}+1)},\qquad a=D-1 .
+\]
+The cycle of length $2k$ through $o$ with independent branches filling its degrees attains this bound. For an arbitrary prescribed ball the analogous minimum reduces to a finite list of additional connections between deficient vertices. See \paperref{defect}{thm:first} and \paperref{defect}{thm:firstcycle}.
+
+\subsection{Nonintegral growth exponents}
+
+Suppose $X$ is a transient graph with $\#B(x,r)\asymp V(r)$ uniformly for $r\ge1$, where $V$ is doubling. This estimate passes to a bounded degree quasi-isometric graph. To check it, the images of a ball of radius $r$ lie in a ball of radius $Lr+C$, and the fibres have bounded size. For the other direction the uniformly dense image and the lower distance bound cover a ball of radius comparable to $r$ in $X$ by bounded-radius balls around images of vertices of the given ball, for large $r$. Doubling handles fixed factors, and degree bounds handle bounded radii. The constants are uniform for a uniform family of rooted quasi-isometries with common degree bounds.
+
+Such a graph cannot be quasi-isometric to $B^\infty$, which has exponential growth. For $V(r)=r^Q$ with any $Q>2$, transient starting graphs are available from \cite[Theorem~5.13(a)]{Mur} with scale $r^2$. Here the volume estimate at radius one gives a uniform degree bound, and the diagonal upper bound at time $n$ is $C n^{-\frac{Q}{2}}$, which is summable. Thus for every $Q$ strictly between two and three and each $D\ge3$, even one fixed transient class realizes all values $\frac{1}{D-1}<q<1$ when only the root is prescribed. The stronger agreement in Theorem~\ref{thm:same} holds on every closed subinterval. Theorem~\ref{thm:classification} also applies to recurrent classes of the same growth exponent.
+
+
+If the time scale is fixed at $r^2$, the constructions in \paperref{gaussian}{thm:real} prescribe the interval with Gaussian estimates and one end. To realize both transience and recurrence with identical ball counts one must allow more than one quasi-isometry class. Indeed the full fixed-distance condition of Theorem~\ref{thm:same}(ii) together with a common covering radius already implies bi-Lipschitz equivalence. Keeping only the counts at every center allows both behaviors, even at the same spectral dimension two, as shown in \paperref{spheres}{thm:main}.
+
+\subsection{Finite versus infinite changes}
+
+On a fixed countable graph there are only countably many ways to replace finitely many edges by finite unweighted networks. Even with an unrestricted bound on their sizes, such modifications miss almost every real target in an interval. Infinite modifications are necessary in this sense. Proposition~\ref{prop:tuning} controls their size edge by edge. The sharpness estimate on the regular tree also applies to arbitrary replacements by finite networks of unit resistors. Indeed, a connected piece with $N$ new vertices has a terminal path of length at most $N+1$, hence resistance at most $N+1$. Testing the old current again gives the same linear lower bound on the maximum size of a replacement outside the protected levels.
+
+Choosing the increments in Proposition~\ref{prop:tuning} uses the current to infinity. Wired finite problems supply increasing lower bounds for resistance. To control the errors of their currents quantitatively one also needs an upper bound. In fact if $I^{(m)}$ is the minimizing wired current extended by zero and $R^{(m)}$ its energy, then
+\[
+ \sum_e r_e|I^{(m)}(e)-I_r(e)|^2=R(r)-R^{(m)} .
+\]
+The restriction of $I_r$ is a competing flow in the finite problem. Orthogonality there, followed by adding the remaining energy of $I_r$, proves the formula. In particular any explicit trial flow of energy close to $R^{(m)}$ certifies all current errors at once. For Gaussian profiles \paperref{gaussian}{thm:computable} gives a different, exact test for the existence of a computable realization with computable return probability. It uses a positive series attached to the volume profile.

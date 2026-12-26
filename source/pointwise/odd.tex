@@ -1,0 +1,39 @@
+\section{Odd returns on a fixed graph}\label{sec:odd}
+
+The factor $\frac{m_n}{p_n}$ in \eqref{eq:both} measures cancellation between the positive and negative parts of the spectrum. A single odd return gives quantitative control of this cancellation for longer walks.
+
+\begin{proposition}\label{prop:odd}
+Suppose $g$ is odd with $p_g>0$, and let $\rho=\|P\|_{2\to2}$, $\delta=\frac{p_g}{\rho^g}$. For odd $n\ge g$ let $q$ be the largest odd integer at most $\frac{n}{g}$. Then
+\[
+ \frac{m_n}{p_n}\le
+ \frac{1+((1-\delta)/(1+\delta))^q}
+      {1-((1-\delta)/(1+\delta))^q}.
+\]
+\end{proposition}
+\begin{proof}
+There is a return at $n$ by adjoining two-step returns to a walk returning at $g$. The matrix $P^g-p_g I$ has nonnegative entries by transitivity. Therefore
+\[
+ 0\le\langle\delta_o,P^{n-gq}(P^g-p_g I)^q\delta_o\rangle
+ =\int t^{n-gq}(t^g-p_g)^q\dd\mu(t),
+\]
+where $\mu$ is the spectral measure at $o$. The power $n-gq$ is even. For $t<0$ the integrand is at most $-(1+\delta)^q|t|^n$, and for $t\ge0$ it is at most $(1-\delta)^q t^n$, since $|t|\le\rho$. Hence the negative half of the absolute $n$th moment is at most $(\frac{1-\delta}{1+\delta})^q$ times the positive half. The sum of the two moments is $m_n$ and the positive part minus the negative part is $p_n$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:gaussian}]
+On a fixed nonbipartite graph, Proposition~\ref{prop:odd} gives $\log(\frac{m_n}{p_n})=O(e^{-cn})$ for some $c>0$ along odd lengths. When $r\ge2$, one of $k,l$ is odd. The stronger estimate for that interval in Lemma~\ref{lem:line} gives an extra factor at most
+\[
+ \exp\left(-\left(\tfrac{20}{27}-\log2\right)\frac{r^2}{2n^2}\right)
+\]
+in \eqref{eq:both}, since both ratios $\frac{l}{k},\frac{k}{l}$ are at least $\frac{1}{n}$. This absorbs $\frac{m_n}{p_n}$ uniformly for large $n$. At distance one and $2\le k\le l$ the strict margin $\sqrt{\frac{2}{3}}<2^{-\frac{1}{4}}$ suffices. For $k=1<l$ the difference between $\frac{1}{2}$ and the desired exponent of two is $\frac{l-1}{2ln}\ge\frac{1}{4n}$, again sufficient. Time reversal covers $k>l$.
+\end{proof}
+
+\begin{corollary}\label{cor:long}
+For each $0<c<\frac{\pi}{2}$, all sufficiently large even lengths satisfy
+\[
+ \PP_n(X_k=x)\le \exp(-c r^2/n)
+\]
+uniformly in the graph, $x$ and $0<k<n$. On each fixed graph the same conclusion holds for all sufficiently large admissible lengths. In particular one may take $c=\log 3$.
+\end{corollary}
+\begin{proof}
+Fix $c<c'<\frac{\pi}{2}$. Since $A_j\ge \frac{r(r-2)}{4}$ for either parity, the second estimate of Proposition~\ref{prop:strip} gives $(\frac{m_n}{p_n})\exp(-\frac{c'r^2}{n})$ when $r$ exceeds a threshold depending only on $c'$. The ratio is one at even lengths. At odd lengths on a fixed graph its logarithm is exponentially small by Proposition~\ref{prop:odd}, and the gap $\frac{(c'-c)r^2}{n}$ absorbs it. For the finitely many smaller positive radii use Lemma~\ref{lem:neighbor} at $r=1$ and the residual bound $H_k=H_l=\frac{1}{2}$ of Theorem~\ref{thm:three} for $r\ge2$. After multiplication by $\frac{p_n}{m_n}$ these bound the probabilities uniformly away from one. At $r=0$ the assertion is immediate.
+\end{proof}

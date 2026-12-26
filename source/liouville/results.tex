@@ -1,0 +1,65 @@
+\section{The return series}\label{sec:results}
+
+Let $\mu$ be a symmetric probability measure whose support generates a countable group $G$. Write $X_n=g_1\cdots g_n$ for products of independent increments of law $\mu$ and let
+\[
+                  R(n)=-\log\mu^{*2n}(e).
+\]
+The walk is Liouville if every bounded function satisfying $f(y)=\sum_g\mu(g)f(yg)$ is constant. For finitely generated groups, Peres and Zheng \cite[Theorem~1.1 and p.~2]{PZ} prove this property for symmetric generating laws of finite entropy when $R(n)=o(\sqrt n)$ and ask about $R(n)=O(\sqrt n)$. Zhao \cite[Corollary~2]{Z} proves the implication on countable groups even for $\liminf_n \frac{R(n)}{\sqrt n}<\infty$, without an entropy assumption. We consider the weaker condition
+\begin{equation}\label{eq:series}
+                  \sum_{j\ge1}\frac{2^j}{(1+R(2^j))^2}=\infty .
+\end{equation}
+For instance, $R(n)\lesssim\sqrt{n\log n\log\log n}$ for large $n$ suffices. The $1$ in the denominator includes finite quotients with certain return at even times. Projection to any quotient increases return probabilities and hence preserves~\eqref{eq:series}. All logarithms are natural. Comparison constants may depend on the group, the walk and the chosen generators.
+
+\subsection{A condition on conjugates}
+
+Following \cite[Definition~3.2]{EFR}, a list $a_1,\ldots,a_l$ is cube independent if the $2^l$ products
+\[
+                     a_1^{\epsilon_1}\cdots a_l^{\epsilon_l},
+              \qquad \epsilon_i\in\{0,1\},
+\]
+are distinct. In a direct sum of groups, choosing one nonidentity element in each of several different summands gives commuting cube independent elements.
+
+\begin{theorem}\label{thm:class}
+Suppose~\eqref{eq:series} holds. Let $a\in G$ and assume there is $c>0$ such that every finite subset $F$ of its conjugacy class contains at least $c|F|$ commuting cube independent elements. Then $X_n^{-1}aX_n$ returns to $a$ infinitely often almost surely, and every bounded $\mu$-harmonic function satisfies
+\[
+                         f(ya)=f(y)\qquad(y\in G).
+\]
+\end{theorem}
+
+The last implication from recurrence to harmonic invariance is Gournay's centralizer lemma \cite[Lemma~4.1]{G}. Indeed $X_n^{-1}aX_n=a$ exactly when $X_n$ belongs to the centralizer of $a$, and symmetry and generation put $a$ in the support of some convolution power. Gournay also treats successive quotients and recurrent permutation actions with abelian lamps \cite[Theorem~4.7 and Example~5.1]{G}. Here the input for recurrence is the return probability on $G$.
+
+Each scale in~\eqref{eq:series} gives a function on the conjugacy class supported on at most $C(1+R(2^j))$ points. We bound the mixed Dirichlet energies of these functions. Taking a weighted average across scales proves recurrence even when the separate energies are bounded away from zero. Section~\ref{sec:quotients} applies the theorem successively to normal subgroups.
+
+\subsection{Wreath products}
+
+Let a countable group $B$ act transitively on a countable set $S$. Write
+\[
+       G=\Lambda^{(S)}\rtimes B,\qquad
+       (f,b)(f',b')=(f\cdot f'(b^{-1}\,\cdot\,),bb')
+\]
+for the permutational wreath product with nontrivial lamp group $\Lambda$. The functions in $\Lambda^{(S)}$ have finite support. Write $\delta_x(w)$ for the switch with value $w\in\Lambda$ at $x\in S$. Let $\mu_B$ be the projection of $\mu$ to $B$. The walk on $S$ moves from $x$ to $b^{-1}x$ with $b$ sampled from $\mu_B$. Cancellations in the product above depend on returns of this walk.
+
+For a discrete random variable $Z$ write $H(Z)$ for its Shannon entropy. When $H(\mu)<\infty$, subadditivity gives the asymptotic entropy
+\[
+                       h(\mu)=\lim_{n\to\infty}H(X_n)/n .
+\]
+
+\begin{theorem}\label{thm:wreath}
+For every symmetric generating law on the wreath product, condition~\eqref{eq:series} implies recurrence of the walk on $S$.
+
+Suppose in addition that $S$ is infinite, both groups are finitely generated, $H(\mu)<\infty$ and for some $1\le p\le2$,
+\begin{equation}\label{eq:lampmoment}
+         \sum_{(f,b)\in G}\mu(f,b)\sum_{x\in S}|f(x)|_\Lambda^p<\infty ,
+\end{equation}
+where $|\cdot|_\Lambda$ is a word length. Then~\eqref{eq:series} implies $h(\mu)=h(\mu_B)$. More precisely, if the walk on $S$ is recurrent and $h(\mu)>h(\mu_B)$, then
+\begin{align}
+             \sum_{j\ge1}
+              \frac{2^{j(p+1)/2}}{(1+R(2^j))^{(p+3)/2}}
+                       &<\infty &&(1\le p<2),\label{eq:lampseries}\\
+                    R(n)&\gtrsim n^{3/5} &&(p=2,\ n\text{ large}).\label{eq:lamppower}
+\end{align}
+\end{theorem}
+
+A finite $p$-th moment on $G$ implies both integrability assumptions. Indeed the total lamp length is bounded by a constant times the word length on $G$, and $\sum_x|f(x)|_\Lambda^p\le(\sum_x|f(x)|_\Lambda)^p$. A finite first moment implies finite entropy by comparison with a probability proportional to $e^{-C|g|}$ for sufficiently large $C$.
+
+In the recurrent case the expected number of different sites used up to time $n$ is sublinear. The second part of the theorem concerns the information that a single lamp group may still store after many changes. We sample successive changes of one lamp, averaging over the initial site. If the lamps contribute positive asymptotic entropy then the product of $k$ changes carries order $k$ entropy. We transfer this estimate to many sites using almost invariant vectors on $G$. With a second moment we can use $k$ of order $r^2$ at every site within distance $r$. For longer jumps we choose the block length using the second moment truncated at $r$.

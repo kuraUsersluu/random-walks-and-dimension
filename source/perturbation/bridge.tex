@@ -1,0 +1,88 @@
+\section{A second moment bound from the bridge}\label{sec:bridge}
+
+Let $m$ be Haar probability measure on the compact group $\widehat G$ of characters $\chi\colon G\to\{z\in\mathbb C:|z|=1\}$. Write
+\[
+    \phi(\chi)=\widehat\mu(\chi)=\sum_x\mu(x)\operatorname{Re}\chi(x).
+\]
+Symmetry makes the Fourier transform real. For even $N\geq4$ set
+\[
+    I_N(\mu)=\int \phi_+^N\dd m,\qquad
+    \dd\PP_{\mu,N}=\frac{\phi_+^N}{I_N(\mu)}\dd m,
+    \qquad \phi_+=\max(\phi,0).
+\]
+Generation implies that $\phi=1$ only at the trivial character. Every neighborhood of this character has positive Haar measure. Hence $\sqrt[N]{I_N(\mu)}\to1$ and $\chi$ converges in probability to the trivial character under $\PP_{\mu,N}$.
+
+A character with $\phi=-1$ must be $-1$ on every step. Such a character exists exactly when $\pi_\mu=2$. In this case any two words with the same sum have lengths of the same parity, and assigning to a word of length $k$ the sign $(-1)^k$ defines the character. Translation by it changes $\phi$ to $-\phi$. If $\pi_\mu=1$, compactness gives $\min\phi>-1$. Fourier inversion therefore gives
+\begin{equation}\label{eq:period}
+    p_N(\mu)=\int\phi^N\dd m\sim\pi_\mu I_N(\mu).
+\end{equation}
+
+For a real odd $f\in L^2(\mu)$ define
+\[
+    Z_N(f)=\sqrt N\sum_x\mu(x)f(x)\operatorname{Im}\chi(x).
+\]
+The next bound controls all such linear combinations. We will also need control of the real part for steps of arbitrarily small probability.
+
+\begin{lemma}\label{lem:bridge}
+As $N$ tends to infinity through even integers,
+\begin{equation}\label{eq:linear}
+    \EE_{\mu,N}\left[\frac{Z_N(f)^2}{\phi^2}\right]
+    \leq (1+o(1))\|f\|_\mu^2
+\end{equation}
+uniformly in real odd $f\in L^2(\mu)$. For all $g\in G$ and all sufficiently large even $N$,
+\begin{equation}\label{eq:word}
+    N\EE_{\mu,N}|1-\chi(g)|^2\leq C_\mu\ell_\mu(g)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $X_1,\ldots,X_N$ be independent steps of law $\mu$. Expanding the square and using Fourier inversion for the return event, we get
+\begin{align*}
+    0 &\leq \frac1N\EE\left[\left(\sum_{j=1}^N f(X_j)\right)^2
+                      \one_{\{X_1+\cdots+X_N=0\}}\right] \\
+      &=\sum_x\mu(x)f(x)^2\mu^{*(N-1)}(-x)
+          -\frac{N-1}{N}\int Z_N(f)^2\phi^{N-2}\dd m .
+\end{align*}
+The sign follows from $\sum_x\mu(x)f(x)\chi(x)=\mathrm i \frac{Z_N(f)}{\sqrt N}$. The sum is at most $\|f\|_\mu^2\int|\phi|^{N-1}\dd m$. This integral is asymptotic to $p_N(\mu)$, since on $|\phi|\leq1-\epsilon$ the contribution is exponentially small and on the complement the ratio of the two integrands lies between one and $(1-\epsilon)^{-1}$. In period two, translation by the sign character also changes $Z_N(f)$ to $-Z_N(f)$. Thus in both periods
+\[
+    \pi_\mu\int_{\{\phi>0\}}Z_N(f)^2\phi^{N-2}\dd m
+        \leq\int Z_N(f)^2\phi^{N-2}\dd m .
+\]
+Dividing by $\pi_\mu I_N(\mu)$ and using~\eqref{eq:period} gives~\eqref{eq:linear}.
+
+For $x\in\supp\mu$ let
+\[
+    u_x=\frac{\one_{\{x\}}-\one_{\{-x\}}}{2\mu(x)}.
+\]
+We have $Z_N(u_x)=\sqrt N\operatorname{Im}\chi(x)$ and $\|u_x\|_\mu^2\leq\mu(x)^{-1}$. On $\operatorname{Re}\chi(x)\geq0$, the inequality $|1-\chi(x)|^2\leq2(\operatorname{Im}\chi(x))^2$ gives the desired bound for this step.
+
+For the other half of the circle write
+\[
+    \mu=a\,\frac{\delta_x+\delta_{-x}}2+(1-a)\rho,\qquad a=\frac{\mu(x)}2.
+\]
+On $\{\phi>0,\ \operatorname{Re}\chi(x)<0\}$ we have $\phi\leq(1-a)\widehat\rho$. Hence
+\begin{equation}\label{eq:negative}
+    I_N(\mu)\,\PP_{\mu,N}(\operatorname{Re}\chi(x)<0)
+       \leq(1-a)^N p_N(\rho).
+\end{equation}
+Let $J$ count the steps from the first component. Conditional on an even $J$, the probability of equally many choices of the two signs is at least $\frac{c}{\sqrt{1+J}}$ by the central binomial coefficient bound. This event makes their sum zero even if $x=-x$. Since $p_{N-J}(\rho)\geq p_N(\rho)$ for even $J$ by Fourier inversion, with $p_0(\rho)=1$,
+\[
+    p_N(\mu)\geq c\,p_N(\rho)\,\EE\left[\frac{\one_{\{J\ {\rm even}\}}}{\sqrt{1+J}}\right]
+        \geq\frac{c'\,p_N(\rho)}{\sqrt{1+Na}}.
+\]
+For the last inequality apply Jensen's inequality conditionally. The binomial law of $J$ gives
+\[
+    \PP(J\ {\rm even})=\frac{1+(1-2a)^N}{2}\geq\frac12,\qquad
+    \EE[J\mid J\ {\rm even}]\leq2Na.
+\]
+By~\eqref{eq:period} and~\eqref{eq:negative}, the probability of the negative half is at most $C_\mu\sqrt{1+Na}\,e^{-Na}$. The factor $N$ costs at most the reciprocal step probability, uniformly even for rare steps, since
+\[
+       N\sqrt{1+Na}\,e^{-Na}
+           \leq \frac{2}{\mu(x)}\sup_{t\ge0}t\sqrt{1+t}\,e^{-t}.
+\]
+Combining the two halves gives
+\[
+    N\EE_{\mu,N}|1-\chi(x)|^2\leq \frac{C_\mu}{\mu(x)}.
+\]
+Finally, if $g=x_1+\cdots+x_k$ then $|1-\chi(g)|\leq\sum_j|1-\chi(x_j)|$. The triangle inequality in $L^2(\PP_{\mu,N})$ followed by the infimum over representations proves~\eqref{eq:word}.
+\end{proof}

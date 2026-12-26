@@ -1,0 +1,42 @@
+\section{The change of formula at order two}\label{sec:results}
+
+Consider a random walk from the identity of a countable group with independent increments of a symmetric law $\mu$. Write $p_n=\mu^{*n}$ and let $\rho$ be the norm on counting $\ell^2$ of its transition operator $P$. For $1<q<\infty$ put $q'=\frac{q}{q-1}$ and
+\[
+       H_q(p_n)=-q'\log\|p_n\|_q,\qquad
+                     h_q=\lim_{n\to\infty}\frac{H_q(p_n)}n .
+\]
+The limit exists by subadditivity, since taking the product of two independent endpoints cannot increase their joint R\'enyi entropy. Indeed $(\sum_i a_i)^q\ge\sum_i a_i^q$ for nonnegative masses.
+
+For finitely supported symmetric laws, Golubeva, Pan and Tamuz \cite[Theorem~1 and p.~2]{GPT} give $h_q=-q'\log\rho$ for $q>2$. They ask about differentiability of the asymptotic R\'enyi entropy on $(1,\infty)$. For simple walks on free groups they prove a change of formula at order two, with a discontinuity in the second derivative \cite[Theorem~3 and eq.~(3.3)]{GPT}. We treat the joining point for arbitrary symmetric laws.
+
+\begin{theorem}\label{thm:derivative}
+Let $\mu$ be any symmetric probability on a countable group. Set $u=\arcosh(\frac{1}{\rho})$. For $1<q\le2$,
+\begin{equation}\label{eq:bounds}
+          0\le -q'\log\rho-h_q
+             \le q'\log\cosh\left(\left(\frac2q-1\right)u\right).
+\end{equation}
+For $2\le q<\infty$ one has $h_q=-q'\log\rho$. In particular
+\[
+              h'_2=\log\rho,\qquad
+     \limsup_{q\uparrow2}\frac{-q'\log\rho-h_q}{(2-q)^2}
+                            \le\frac{u^2}{4}.
+\]
+The upper bound in~\eqref{eq:bounds} is attained for all $1<q\le2$ by simple random walk on each regular tree of finite degree at least three, realized as a Cayley graph.
+\end{theorem}
+
+The lower bound on $h_q$ in~\eqref{eq:bounds} is positive for $\rho<1$. At the other endpoint it gives
+\[
+       \liminf_{q\downarrow1}h_q
+            \ge 2u\tanh u
+            =2\sqrt{1-\rho^2}\,\operatorname{artanh}\sqrt{1-\rho^2}.
+\]
+Indeed $\log\cosh u=-\log\rho$ and $q'(1-(\frac{2}{q}-1))=2$. If $\mu$ has finite Shannon entropy, then $h_1\ge h_q$ by Jensen's inequality. This recovers the entropy bound of Gou\"ezel, Math\'eus and Maucourant \cite[Theorem~1.2, eq.~(1.1)]{GMM}. The argument below bounds a full interval of orders directly by symmetrizing a sum over oriented transitions.
+
+\subsection*{A finite-time estimate}
+
+For a symmetric Markov kernel on a countable set, write again $\rho=\|P\|_{2\to2}$ and $u=\arcosh(\frac{1}{\rho})$. We prove that for all $1<q<\infty$ and $n\ge1$,
+\begin{equation}\label{eq:norm}
+             \|P^n\|_{q\to q}\le 2\,
+             \left[\rho\cosh\left(\left(\frac2q-1\right)u\right)\right]^n.
+\end{equation}
+This gives a bound on the $\ell^q$ spectral radius as well as on the $\ell^q$ norm of each row. Section~\ref{sec:bridge} uses the estimate on two rows to control the entropy at an intermediate time on a bridge. Section~\ref{sec:sharp} computes the exponential rate in~\eqref{eq:norm} for regular trees and constructs symmetric kernels attaining it at every $\rho\in(0,1]$.

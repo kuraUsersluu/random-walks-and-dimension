@@ -1,0 +1,73 @@
+\section{A variance criterion for the angle}\label{sec:trace}
+
+We now characterize the angle condition by a trace inequality using the distribution of the wired current. This criterion also gives a sufficient condition expressed entirely in terms of resistances.
+
+Fix a connected annulus, suppress its index and write $L,R$ for the two boundaries in this section only. Write $r$ for the resistance between them and $\nu$ for the probability distribution of the unit current leaving $L$ when both boundaries are wired separately. For a function $f$ on the annulus set
+\[
+ \mathcal D(f)=\sum_{\{x,y\}}c(x,y)(f(x)-f(y))^2 .
+\]
+Let $T_L$ be the least nonnegative constant in
+\begin{equation}\label{eq:trace}
+ \Var_\nu f\le T_L r\mathcal D(f).
+\end{equation}
+Use the arriving current distribution for the analogous constant $T_R$.
+
+\begin{theorem}\label{thm:trace}
+For the cosine $\rho$ defined in \eqref{eq:angle},
+\begin{equation}\label{eq:variance}
+ \frac{\rho^2}{1-\rho^2}\le T_L\le\frac1{1-\rho^2}.
+\end{equation}
+The same inequalities hold for $T_R$. Both bounds are sharp at every $0\le\rho<1$.
+\end{theorem}
+\begin{proof}
+Minimize $\mathcal D$ over the interior vertices for prescribed boundary values $u,v$. The resulting quadratic form has matrix
+\[
+ \begin{pmatrix}A&-D\\-D^{\mathsf T}&B\end{pmatrix}.
+\]
+Its row sums vanish and its off-diagonal entries are nonpositive. Indeed eliminating a vertex $z$ adds $\frac{c(x,z)c(z,y)}{\sum_w c(z,w)}$ to the conductance between the remaining vertices $x,y$. The diagonal blocks $A,B$ are positive definite by connectedness. Thus $D$ is entrywise nonnegative and
+\[
+ q=A\one=D\one=\nu/r,
+\]
+using column vectors. The last equality follows by setting $u=\one$, $v=0$, since unit potential difference gives total current $\frac{1}{r}$.
+
+If only $u$ is prescribed, the minimizing $v$ is $B^{-1}D^{\mathsf T}u$. This is the harmonic extension to $R$ of data on $L$, hence the action of $H_{RL}$ on functions. Likewise $H_{LR}=A^{-1}D$. In the inner product with matrix $A$, the round trip
+\[
+ H_{LR}H_{RL}=A^{-1}DB^{-1}D^{\mathsf T}
+\]
+is positive semidefinite and self-adjoint. The orthogonal complement of constants consists of $u$ with $q^{\mathsf T}u=0$. Its spectrum there agrees with that of the dual operator on zero-mass measures, since $u\mapsto Au$ identifies these two spaces. By Proposition~\ref{prop:hit}, writing $E(u)$ for the minimum energy with $u$ fixed on $L$, we obtain
+\[
+ E(u)=u^{\mathsf T}(A-DB^{-1}D^{\mathsf T})u,\qquad
+ \sup_{\substack{u\ne0\\ q^{\mathsf T}u=0}}\frac{u^{\mathsf T}Au}{E(u)}
+ =\frac1{1-\rho^2}
+\]
+when $L$ has at least two vertices.
+
+The edges within $L$ after elimination contribute $u^{\mathsf T}Au-\sum_x q(x)u(x)^2$ and are present for every $v$. This contribution is nonnegative and at most $E(u)$. For centered $u$ this gives
+\[
+ u^{\mathsf T}Au-E(u)
+ \le \frac{\Var_\nu u}{r}
+ =\sum_x q(x)u(x)^2
+ \le u^{\mathsf T}Au .
+\]
+Divide by $E(u)$ and take the supremum. If $L$ is a singleton then $\rho=T_L=0$. Interchanging the boundaries proves the claim for $T_R$.
+
+For sharpness use two vertices per boundary, two unit edges joining corresponding vertices and one edge of conductance $a$ within $L$ and of conductance $b$ within $R$. A zero conductance means the edge is omitted. On the antisymmetric mode,
+\[
+ \rho^2=\frac1{(1+2a)(1+2b)},\qquad
+ T_L=\frac1{(1+2a)(1-\rho^2)}.
+\]
+For $0<\rho<1$, taking $b=0$ realizes the lower bound and $a=0$ the upper bound. For $\rho=0$ a singleton $L$ gives the lower bound. Two vertices in $L$ joined by unit edges to a single vertex in $R$ give $T_L=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:diameter}
+Suppose that on each annulus at least one boundary, written $L$, satisfies
+\begin{equation}\label{eq:mean-distance}
+ \sum_{x,y\in L}\nu(x)\nu(y)\Reff^{A_i}(x,y)\le 2K r_i
+\end{equation}
+for a common finite $K$. Resistances in the sum are measured in the annulus with no wiring. Then $\rho_i\le\sqrt{\frac{K}{1+K}}$ and Corollary~\ref{cor:criterion} applies.
+\end{corollary}
+\begin{proof}
+The resistance inequality $(f(x)-f(y))^2\le\Reff^{A_i}(x,y)\mathcal D(f)$ follows by pairing the minimizing unit flow with the differences of $f$. Average it over two independent points of law $\nu$ and divide by two. This gives $T_L\le K$. Apply the lower bound of Theorem~\ref{thm:trace}.
+\end{proof}
+
+For instance, \eqref{eq:mean-distance} holds if the resistance diameter of the support of the wired current on one side is at most $2K r_i$. The trace criterion itself uses an average of squared differences of a single function. Its constant can remain bounded when the average of the individual resistance bounds diverges, as shown in Section~\ref{sec:scope}.

@@ -1,0 +1,83 @@
+\section{The effect of additional mean exit data}\label{sec:scope}
+
+\subsection{A lower bound at other centers}
+
+A lower bound for the mean exit time throughout the inner half of a ball gives a lower bound for the resistance of its outer annulus. Write $T_x(R)$ for the mean exit time from the ball of radius $R$ centered at $x$, starting at $x$.
+
+\begin{proposition}\label{prop:uniform}
+    For a network as in Section~1, suppose that for $R = 2^j$, $j \geq 0$, there is a number $t_R > 0$ such that $\EE_x\tau_{2R} \geq t_R$ for every $x \in B_R$. If
+    \[
+        \sum_{j \geq 0} \frac{t_{2^j}}{V(2^{j+1})} = \infty,
+    \]
+    the walk is recurrent. Since the ball of radius $R$ about $x\in B_R$ lies in $B_{2R}$, the hypothesis follows from $T_x(R)\ge t_R$ on $B_R$. In particular, $V(R) \lesssim R^d$ and $T_x(R) \gtrsim R^w$ uniformly in $x \in B_R$ imply recurrence when $w \geq d$.
+\end{proposition}
+
+\begin{proof}
+    Set $u(x) = \EE_x \tau_{2R}$ on $B_{2R}$ and zero outside. The hypothesis gives $u \geq t_R$ on $B_R$. Put $f = \min\{\frac{u}{t_R},1\}$. For any two values of $u$, the corresponding differences satisfy $t_R(f(x)-f(y))^2 \leq (u(x)-u(y))(f(x)-f(y))$. By the first step equation $(I-P)u = 1$ on $B_{2R}$,
+    \[
+        t_R \cE(f) \leq \cE(u,f) = \sum_{x \in B_{2R}} m(x) f(x) \leq V(2R).
+    \]
+    Only edges with smaller endpoint radius between $R-1$ and $2R-1$ can contribute. For either parity of $j$, omit $j=0$ and take $R=2^j$. The contributing edge sets are then disjoint. Choose a parity for which the series diverges. A unit flow from $o$ to a layer beyond $2R$ has pairing one with the differences of $f$. Its energy on the contributing edges is at least $\frac{1}{\cE(f)} \geq \frac{t_R}{V(2R)}$. Summing gives the result.
+\end{proof}
+
+In particular, the identity $\EE_x\tau_{2R}=(2R)^d-r(x)^d$ would give $t_R=(2^d-1)R^d$. This rules out such an identity for the transient walk at $w=d$ in Theorem~\ref{thm:exact}.
+
+\subsection{Optimal stopping at the critical exponent}
+
+The two walks of Section~\ref{sec:critical} have identical mean exit times $F(R)\asymp R^d$ and unit vertex masses. Consider instead the minimum mean $T_o(v)$ of an almost surely finite randomized stopping time from $o$ whose terminal probability at each vertex is at most $\frac{1}{v}$. For these same two walks we have
+\[
+ T_o^{\mathrm{rec}}(v)\asymp v,\qquad
+ T_o^{\mathrm{tr}}(v)=o(v)\qquad(v\to\infty).
+\]
+
+Indeed, the recurrent walk is radial. The voltage $g_R$ is constant on $S_{R-1}$ by Proposition~\ref{prop:inverse} and its proof. Each point of $S_R$ receives the same inward conductance, so the last step into $S_R$ gives the uniform first entrance law. By \paperref{dimensions}{prop:spheres}, for an irreducible reversible walk on a locally finite graph with first entrances proportional to mass on each sphere,
+\[
+ T_o(v)=\sum_{n\ge1}\big(F(n)-F(n-1)\big)(1-V(n)/v)_+ .
+\]
+Here $V(n)$ counts the levels strictly below $n$. Summing over $V(n)\le \frac{v}{2}$ for a lower bound and over $V(n)<v$ for an upper bound gives the first estimate since $V(n)\asymp F(n)\asymp n^d$.
+
+For the transient walk, reversibility and \paperref{stopping}{thm:green} give
+\[
+ \frac{T_o(v)}{2v}\le \int_v^{2v}T_o(u)\frac{\dd u}{u^2}
+ \le \int_v^\infty T_o(u)\frac{\dd u}{u^2}\longrightarrow0,
+\]
+using monotonicity and finiteness of the return sum. Thus the freedom to choose a stopping rule separates the walks even at the level of orders of growth.
+
+\subsection{Finitely many transition probabilities}
+
+In the strict case, prescribing all the means in \eqref{eq:all} is also restrictive for simple random walk. To see the reason we allow a general increasing function $F$ in place of the power. Write $C_n$ for the conductance between levels $n-1$ and $n$, without assuming constant transition probabilities within a level.
+
+\begin{proposition}\label{prop:finite}
+Suppose $\EE_x\tau_R=F(R)-F(r(x))$ for every $x\in B_R$ and every $R$, and $a_n=F(n)-F(n-1)\to\infty$. If the pairs
+\[
+ \big(P(x,S_{n-1}),P(x,S_{n+1})\big),\qquad x\in S_n,\quad n\ge1,
+\]
+take only finitely many values, then both probabilities are constant on each sufficiently distant sphere. The walk is recurrent if and only if
+\[
+ \sum_{n\ge1}\frac{a_n}{V(n)}=\infty.
+\]
+\end{proposition}
+\begin{proof}
+Adding a constant to $F$ has no effect, so take $F(0)=0$. At each $x\in S_n$ the first step equation gives
+\begin{equation}\label{eq:local}
+ P(x,S_{n+1})a_{n+1}-P(x,S_{n-1})a_n=1,
+\end{equation}
+where the second term is omitted at $o$. Multiplying by $m(x)$ and summing over $B_n$ cancels all internal edges and gives $C_na_n=V(n)$.
+
+Two distinct probability pairs on the same sphere give two distinct linear equations in $a_n,a_{n+1}$. Their coefficient vectors cannot be proportional since both right sides are one and a common solution exists. Hence these pairs determine $a_n$ uniquely. Finitely many pairs permit only finitely many such values, so the occurrence of two distinct pairs is impossible for large $n$.
+
+Every unit flow has energy at least $\sum_{n\le R}\frac{1}{C_n}$ up to $S_R$. If this sum stays bounded, start beyond the exceptional spheres and use the flow $\frac{c(x,y)}{C_n}$ on edges directed into $S_n$. At each intermediate vertex $x\in S_n$ both the arriving and departing flow equal $\frac{m(x)}{m(S_n)}$ by constancy on that sphere and reversibility. Connect the initial finite distribution to the root along finite paths. This gives a unit flow of finite energy, proving transience.
+\end{proof}
+
+\begin{corollary}\label{cor:finite-power}
+Under the hypotheses of Proposition~\ref{prop:finite}, if $\frac{a_{n+1}}{a_n}\to1$, the walk is recurrent. In particular, the identity $\EE_x\tau_R=R^w-r(x)^w$ with $w\ge2$ and finitely many transition pairs requires $w=2$ and $V(R)\asymp R$.
+\end{corollary}
+\begin{proof}
+Divide \eqref{eq:local} by $a_n$. The difference of the outward and inward probabilities tends to zero uniformly on $S_n$, hence vanishes eventually by finiteness. Summation against $m$ gives $C_{n+1}=C_n$ at all sufficiently large levels, so the cutset sum diverges. For the power function, the common probability $p$ at each such vertex satisfies
+\[
+ p\big((n+1)^w-2n^w+(n-1)^w\big)=1 .
+\]
+For $w>2$ the second difference tends to infinity, contradicting the positive lower bound on $p$. For $w=2$ we obtain $p=\frac{1}{2}$ and $m(S_n)=2C_n$, which is eventually constant.
+\end{proof}
+
+For bounded-degree simple random walk the hypothesis of finitely many pairs is automatic. If $V(n)\asymp n^d$ and $|S_n|\lesssim n^{d-1}$, the identity $C_n a_n=V(n)$ gives $a_n\gtrsim n$. Thus an exact radial mean exit function forces the series criterion in this setting. For symmetric matrices with general entries, Section~\ref{sec:strict} gives the opposite conclusion even with maximum degree five. Any two systems of conductances on a common graph that are bounded above and below by positive constant multiples of each other have the same recurrence type by \eqref{eq:dirichlet}. The small conductances in the two constructions allow this comparison to fail.

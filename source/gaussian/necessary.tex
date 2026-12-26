@@ -1,0 +1,30 @@
+\section{Necessary bounds and uniformity}\label{sec:necessary}
+
+For every bounded degree graph satisfying \eqref{eq:v} and \eqref{eq:p}, the cutoff
+\[
+ \phi(z)=\left(2-\frac{d(x,z)}r\right)_+\wedge 1
+\]
+has energy at most $\frac{C|B(x,r)|}{r^2}$. Indeed the differences are at most $\frac{1}{r}$ and only edges incident to $2B$ can contribute. Thus volume doubling, the Poincar\'e inequality and the annular capacity upper bound hold at $\Psi(r)=r^2$. By \paperref{regularity}{thm:kernel}, on infinite graphs the mean exit time is comparable to $r^2$ and the sum of the two consecutive transition probabilities satisfies \eqref{eq:gauss} for $d(x,y)\le n$. The exponent in that theorem is
+\[
+ \sup_{t\ge1}\left(\frac d t-\frac n{t^2}\right)
+ =\frac{d^2}{4n}\qquad (0\le d\le n).
+\]
+The same estimates hold at each reachable time for the original walk if there is an odd closed walk of uniformly bounded length at every vertex. The other single-time requirement on positive holding probabilities is vacuous for simple random walk.
+
+Conversely, for the simple walk assume \eqref{eq:v} and \eqref{eq:gauss} at every reachable time. For $d\le n$ one of $n,n+1$ is reachable by following a shortest path and adding backtracks. The paired lower bound follows, and the paired upper bound follows from \eqref{eq:gauss} even for $d=n+1$ since $n+1\le2n$. In the latter case the supremum above still equals $\frac{d^2}{4n}$ because $d\le2n$. For $d>n+1$ both entries vanish. Thus the converse in \paperref{regularity}{thm:kernel} gives \eqref{eq:p}, after reducing the dilation to two by \paperref{regularity}{lem:dilation}.
+
+In particular at any root,
+\begin{equation}\label{eq:greenbound}
+ G(o,o)\asymp 1+\sum_{n\ge1}\frac1{V(\sqrt n)}
+ \asymp 1+\int_1^\infty\frac{\dd t}{V(\sqrt t)}
+ =1+2I(W).
+\end{equation}
+Each positive time enters the paired sum once or twice and $V$ is nondecreasing. This forces recurrence for divergent $I(W)$ and separates the return probabilities from one uniformly when $I(W)$ is finite and the geometric constants are common.
+
+For the other endpoint, \paperref{tuning}{thm:classification} gives $q(o)\ge q_*$ for every infinite $D$-regular graph with induced root ball $B_0$, with equality only for $B_0^\infty$. Doubling gives polynomial upper growth while $B_0^\infty$ has $s a^{j-1}$ vertices at distance $r_0+j$ for $j\ge1$. Thus equality is impossible. In fact a common upper volume bound separates $q(o)$ from $q_*$ by a positive amount. Otherwise take graphs with $q(o)\to q_*$ and pass to a subsequence agreeing eventually on each finite rooted ball up to isomorphism. Such a subsequence exists by the degree bound. The limit is infinite, $D$-regular, has root ball $B_0$ and retains the upper volume bound. For each fixed $n$, the return probability at time $n$ converges to that in the limit graph. Fatou's lemma gives $G(o,o)\le \frac{1}{1-q_*}$ there, forcing equality at the excluded endpoint.
+
+For $B_0$ a tree ball one can read a quantitative separation directly from a single layer. Let $e_j$ count edges from distance $j$ to $j+1$. Then $e_j\le D a^j$, and
+\[
+ G(o,o)\ge D\sum_{j\ge0}\frac1{e_j}.
+\]
+Indeed, ground a distant sphere and send a unit current from $o$. It crosses each intermediate cut with net current one, so its energy is at least the sum of the reciprocal cut sizes by Cauchy--Schwarz. Multiply by $D$ and let the sphere recede, as in Section~\ref{sec:resistance}. If $|B(o,j)|\le \frac{a^j}{2}$ then $e_j\le \frac{D a^j}{2}$, giving $G(o,o)\ge \frac{a}{a-1}+a^{-j}$. A common polynomial upper bound gives one such $j$ for the whole family. For a general $B_0$, a finite calculation also gives a gap. Choose $k$ with $s a^{k-1}>C V(r_0+k)$ using the common bound in \eqref{eq:v}. The first sphere smaller than the corresponding one in $B_0^\infty$ occurs at most $k$ layers beyond $B_0$. Take the least of the strictly larger minima for the feasible indices $1,\ldots,k$ in \paperref{defect}{thm:first}.

@@ -1,0 +1,37 @@
+\section{The minimum and the prescribed quasi-isometry class}\label{sec:prefix}
+
+\subsection{A covering map fixing the ball}
+
+If $G$ has the prescribed ball, there is a covering $\pi:B^\infty\to G$ which is the identity on the marked copy of $B$. At every deficient vertex match the attached edges to the unaccounted-for incident edges in $G$. Continue outwards recursively. At a new vertex match its children to all edges at the image except the edge just used to arrive. This is a local bijection, hence surjective by connectedness. The projection of simple random walk is simple random walk.
+
+Write $\mathcal G_H(u,v)=\sum_{n\ge0}P_H^n(u,v)$ for the Green kernel of a graph $H$. Projection and summation of nonnegative terms give
+\begin{equation}\label{eq:cover}
+ \frac1{1-q(G,o)}= \mathcal G_G(o,o)
+   =\sum_{z\in\pi^{-1}(o)}\mathcal G_{B^\infty}(o,z)
+   \ge \mathcal G_{B^\infty}(o,o)=\frac1{1-q_*}.
+\end{equation}
+The first and last identities follow from successive returns. The tree completion is transient since one may send a unit flow out along any attached branch. We can now verify the finite computation of $R_*$ in \eqref{eq:qm}. For current $i$ into a branch each successive layer has $a^j$ edges with net current $i$, hence the minimum energy is $i^2t_*$ by uniform division. The map of fibres given by lifting any fixed path is bijective, with inverse given by its reversal. Thus a noninjective covering has at least two preimages over $o$. Every additional summand in \eqref{eq:cover} is strictly positive. This proves the lower bound and its rigidity. Related uses of lifted closed walks can be found in \cite[Definition~9 and the proof of Corollary~20]{AGV}.
+
+When $B$ consists only of $o$, $R_*=\frac{t_*}{D}$ gives $q_*=\frac{1}{a}$. More generally $B^\infty$ is quasi-isometric to the $D$-regular tree. To see this, contract the finite core and view the resulting graph as finitely many copies of an $a$-ary tree attached to a point. A rooted $m$-ary tree for $m\ge2$ is quasi-isometric to the binary tree. Choose a finite full binary tree with $m$ leaves and encode children by its leaf words. The leaf words form a prefix code of bounded length. The images of two paths can share at most one additional partial word after their common sequence of symbols, and every binary word is within bounded distance of a complete encoding. The same finite construction can encode the initial choice of one of the attached branches, omitting this choice for a single branch. It also applies to the initial $D$ choices of the $D$-regular tree. Contracting or expanding the fixed finite core changes distances by at most a fixed additive constant.
+
+\subsection{Attaching many copies of a network}
+
+Our aim is to enter the prescribed class while increasing $R_*$ by as little as desired. Retain $H+1$ complete tree levels beyond $B$ and distribute the current over their leaves. Separate infinite copies at the leaves could change the number of ends. We join corresponding vertices at uniformly bounded distances, without requiring any current on the joining edges. 
+
+First turn $X$ into a graph $Y$ of degree at most three. Replace each vertex by a cycle of length $\max(3,\deg_X v+1)$. Use distinct cycle vertices for the incident edges, and subdivide each cycle edge and each edge between cycles once. Fix a spare vertex $y_0$ of degree two in the cycle over $x_0$. The cycle sizes are bounded, so projection to $X$ is a quasi-isometry. Moreover every degree-three vertex has a neighbour of degree two, also after raising the degree of $y_0$ by one.
+
+Keep the finite ball $B$ with $H+1$ levels of the attached branches of $B^\infty$, for $H\ge1$. Denote this finite subgraph by $P_H$ and its edge set by $F_H$. Its
+\[
+ N=s a^H
+\]
+terminal leaves are identified with $y_0$ in $N$ disjoint copies of $Y$, one copy per leaf. Take $H$ large enough that $N\ge D$. The number $N$ is even. If $a$ is odd then $D$ is even and $s=D\#B-2\#E(B)$ is even.
+
+For each $y\in Y$ its $N$ copies now have the same degree $d\le3$, including the incoming tree edge at $y_0$. Add $D-d$ disjoint copies of a connected $(D-1)$-regular graph on $N$ vertices, joining each of its vertices by one edge to the corresponding copy of $y$. For example, on a cyclic group of order $N$ use both signs of $1,\ldots,\lfloor\frac{D-1}{2}\rfloor$ and, for odd $D-1$, also the antipodal edges. This is simple for even $N\ge D$ and connected since $D\ge3$. It fills exactly the missing degrees. A vertex with $d=D$ necessarily has $d=D=3$ and is adjacent within its copy to a vertex with added connections. Thus corresponding vertices in all copies are at bounded distance, with the bound allowed to depend on $H$. Projection to $Y$ contracting the added connections and the finite prefix is a quasi-isometry. Explicitly, one may travel between corresponding copies at bounded cost and follow any path within one copy. Paths project to walks of no larger length. We take the projection of the whole prefix to be $y_0$.
+
+The resulting graph $G_H$ has the required ball. For recurrent $X$ this already proves existence. Suppose $X$ is transient and choose a finite-energy unit flow from $y_0$ in $Y$, of energy $R_Y$. Keep the minimizing flow of $B^\infty$ on $P_H$. If the currents on the initial $s$ branches in this flow are $i_1,\ldots,i_s$, each branch at its last level has $a^H$ equal currents $\frac{i_j}{a^H}$. Continue from each leaf with the corresponding multiple of the chosen flow on $Y$, using zero on all added connections. This is a unit flow regardless of the relative voltages of different copies.
+
+For any resistances equal to one on $F_H$ and at most $M$ outside it, this trial flow gives
+\begin{equation}\label{eq:initial}
+ R_{G_H}(r)\le R_*+M R_Y a^{-H}\sum_{j=1}^s i_j^2 .
+\end{equation}
+In particular the unweighted resistances approach $R_*$ by \eqref{eq:cover}. Given a target strictly above $q_*$ and below one, choose $H$ sufficiently large and use Theorem~\ref{thm:up} protecting $F_H$. Together with \eqref{eq:escape} and invariance under quasi-isometry this proves Theorem~\ref{thm:classification}.

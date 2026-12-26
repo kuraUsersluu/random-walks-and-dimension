@@ -1,0 +1,75 @@
+\section{Confinement on a hyperbolic base}\label{sec:hyperbolic}
+
+The relevant scale of a finite set on a hyperbolic base is the logarithm of its size. The next estimate gives both sides at this scale for the projected walk, including when its steps have unequal weights.
+
+\begin{proposition}\label{prop:hyperbolic}
+Suppose $Q$ is any symmetric finitely supported generating walk on a non-elementary Gromov-hyperbolic group $B$. Then
+\[
+ g(L)=\inf_{1\le\#E\le L}\big(1-\|Q_E\|/\rho\big)
+             \asymp(\log L)^{-2}
+\]
+as $L\to\infty$, where $\rho=\|Q\|$. For the upper bound one may take a ball.
+\end{proposition}
+
+\begin{proof}
+Let $R=\frac{1}{\rho}$ and
+\[
+       G_r(x,y)=\sum_{n\ge0} r^n Q^n(x,y),\qquad G=G_R .
+\]
+We use three results of Gou\"ezel, all for the class of walks in the statement. The local limit theorem \cite[Theorem~1.1, p.~2]{Gou} gives $R^{2n}Q^{2n}(e,e)\sim c n^{-\frac{3}{2}}$ in either period. In particular $G(e,e)<\infty$ by Cauchy--Schwarz at odd times. The uniform Ancona inequalities \cite[Theorem~2.3]{Gou} give
+\begin{equation}\label{eq:ancona}
+  G_r(x,y)\le C G_r(x,z)G_r(z,y)\qquad(1\le r\le R)
+\end{equation}
+if $z$ is within fixed distance of a geodesic from $x$ to $y$, with $C$ depending on that distance. Finally \cite[Lemma~2.5]{Gou} gives the upper bound in
+\begin{equation}\label{eq:spheres}
+      c\le \sum_{|x|=j}G(e,x)^2\le C,\qquad j\ge0,
+\end{equation}
+where $|x|$ is word length for the support of $Q$.
+
+For the lower bound fix $j$ and take $1\le r<R$. By symmetry,
+\[
+ T_r=\sum_yG_r(e,y)^2=\sum_{n\ge0}(n+1)r^n Q^n(e,e)
+       \longrightarrow\infty
+\]
+as $r\uparrow R$, by the even local limit. For each $y$ of length at least $j$, choose a point $x$ of length $j$ on a geodesic from $e$ to $y$. Applying \eqref{eq:ancona}, then summing the squares for each such $x$, gives
+\[
+ T_r\le \sum_{|y|<j}G(e,y)^2+
+                        C T_r\sum_{|x|=j}G_r(e,x)^2 .
+\]
+Divide by $T_r$ and let $r\uparrow R$. The constant in \eqref{eq:ancona} is independent of $j$, giving the desired lower bound.
+
+We also need exponential decay in distance. Cauchy--Schwarz between the two halves of a path gives $R^n Q^n(x,y)\le C(1+n)^{-\frac{3}{2}}$ by the diagonal estimate. Summing over $n\ge\dist(x,y)$ shows that $G(x,y)$ tends uniformly to zero with distance. Choose a length $m$ such that the constant in \eqref{eq:ancona} on a geodesic times $\sup_{|x|=m}G(e,x)$ is below $\frac{1}{2}$. Splitting the geodesic at intervals of length $m$ now gives
+\begin{equation}\label{eq:expgreen}
+                G(x,y)\le C e^{-c\dist(x,y)} .
+\end{equation}
+
+\smallskip
+\noindent\emph{The lower bound on $g(L)$.}
+Put $w(x)=G(e,x)$. We claim that
+\begin{equation}\label{eq:schur}
+ \sum_{\dist(x,y)\le m}G(x,y)w(y)\le C(m+1)^2w(x)
+                                      \qquad(m\ge1).
+\end{equation}
+Fix a geodesic from $e$ to $x$. For each $y$ in the sum there is a vertex $z$ of this geodesic within a fixed distance of both other sides of the triangle $e,x,y$. Indeed by thinness the geodesic is covered by the two corresponding neighborhoods. Passing from a vertex in one to the next in the other increases the required distance by at most one. In particular $\dist(z,x),\dist(z,y)\le m+C$. Apply \eqref{eq:ancona} twice to obtain
+\[
+ G(x,y)G(e,y)\le C G(e,z)G(z,x)G(z,y)^2
+                          \le C G(e,x)G(z,y)^2.
+\]
+The last inequality follows by counting paths from $e$ to $x$ through the first hit of $z$, whose total weight is $\frac{G(e,z)G(z,x)}{G(e,e)}$. For each $z$, summing $G(z,y)^2$ over the ball of radius $m+C$ costs at most $C(m+1)$ by \eqref{eq:spheres}. There are at most $m+C+1$ choices of $z$. This proves \eqref{eq:schur}.
+
+The symmetric kernel in \eqref{eq:schur} therefore has norm at most $C(m+1)^2$. Indeed in the quadratic form bound $2|u(x)u(y)|$ by $\frac{u(x)^2w(y)}{w(x)}+\frac{u(y)^2w(x)}{w(y)}$ for real $u$. On a set $E$ of size at most $L$ the remaining part of $G$ has row sums at most $CL e^{-cm}$ by \eqref{eq:expgreen}. Choosing $m=\lceil C'\log L\rceil$ proves that the compression of $G$ to $E$ has norm at most $C(\log L)^2$. The matrix $\sum_{j\ge0}(\frac{Q_E}{\rho})^j$ is bounded entrywise by this compression, by counting only paths staying in $E$. Thus $\|Q_E\|<\rho$, and
+\[
+  (1-\|Q_E\|/\rho)^{-1}
+      =\|(I-Q_E/\rho)^{-1}\|\le C(\log L)^2 .
+\]
+
+\smallskip
+\noindent\emph{Trial functions on balls.}
+For an integer $m\ge4$ let $\phi(x)=\max(0,1-\big|\frac{2|x|}{m}-1\big|)$, so $\phi$ vanishes at $e$ and outside the ball of radius $m$. By \eqref{eq:spheres}, $\|\phi w\|_2^2\ge cm$. Since $(I-\frac{Q}{\rho})w=\one_{\{e\}}$, expansion of the square gives
+\[
+ \langle\phi w,(I-Q/\rho)\phi w\rangle
+    =\frac1{2\rho}\sum_{x,y}Q(x,y)w(x)w(y)(\phi(x)-\phi(y))^2
+    \le C/m .
+\]
+Indeed adjacent differences are at most $\frac{2}{m}$, and the sum of $w(x)^2$ on the ball of radius $m+1$ is $O(m)$ by \eqref{eq:spheres}. Taking $m=\lfloor\epsilon\log L\rfloor$ for small fixed $\epsilon>0$ makes the size of the ball at most $L$ by finite generation. The quotient gives $g(L)\le \frac{C}{(\log L)^2}$.
+\end{proof}

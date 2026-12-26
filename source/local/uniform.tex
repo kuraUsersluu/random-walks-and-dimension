@@ -1,0 +1,69 @@
+\section{Uniform lower bounds and strict volume growth}\label{sec:uniform}
+
+Averages of cutoffs also give an inverse estimate for volume. If $k$ cutoffs vary on disjoint annuli, the energy of their average is at most $k^{1-p}$ times the largest individual energy. The number of available annuli is comparable to $\log A$.
+
+\begin{lemma}\label{lem:strict}
+Assume \eqref{eq:vd}, \eqref{eq:cut} and \eqref{eq:global} for continuous tests. If
+\begin{equation}\label{eq:loggain}
+ \limsup_{A\to\infty}c_A(\log A)^{p-1}=\infty,
+\end{equation}
+then \eqref{eq:vd} holds with some exponent strictly less than $\beta$.
+\end{lemma}
+\begin{proof}
+For $x\in X$ and $0<R\le\diam X$, there exists $y$ with $\frac{R}{8}\le d(x,y)<\frac{R}{4}$. Otherwise the cutoff at $\frac{R}{8}$ takes only the values zero and one. Both values occur, since the eccentricity of $x$ is at least half the diameter. By continuity the two level sets are open, so locality gives zero energy. Taking sufficiently small balls at points of these sets contradicts \eqref{eq:global}.
+
+Write $s=d(x,y)$ and, for $A\ge32$, take
+\[
+ k=\lfloor\log_4(A/8)\rfloor,\qquad t_j=4^{-j}R/32,\quad 0\le j<k .
+\]
+As $t_{k-1}=\frac{R}{8\cdot4^k}\ge \frac{R}{A}$ and $2t_0\le \frac{s}{2}$, the cutoffs at these radii about $x$ and their average all separate the prescribed balls at distance $s$. By disjointness of their energy supports, \eqref{eq:global} and doubling,
+\[
+ c\,c_A H(x,R)\le c_A H(x,s)
+ \le C_{\rm cut}k^{-p}\sum_{j<k}H(x,t_j)
+ \le C_{\rm cut}k^{1-p}\max_{j<k}H(x,t_j).
+\]
+By \eqref{eq:loggain} we can fix one $A$ so large that for every $x,R$ there exists $t\in[\frac{R}{A},\frac{R}{32}]$ with $H(x,t)\ge2H(x,R)$.
+
+Iterate starting at $R$ and stop at the last radius $R_m\ge r$ before crossing below $r$, where $0<r\le R$. We have $R_m<Ar$ and $R_m\ge R A^{-m}$. Consequently
+\[
+ H(x,R)\le2^{-m}H(x,R_m)
+ \le C(A) (r/R)^\kappa H(x,r),\qquad
+ 0<\kappa<\min\{\beta,\log_A 2\}.
+\]
+The last step uses \eqref{eq:vd} at the bounded ratio $\frac{R_m}{r}$. This yields exponent $\beta-\kappa$. For a finite diameter $D$, the bound $\mu(X)\le C_V 2^\alpha\mu(B(x,D))$ extends the estimate to larger radii.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Assume (i). By Lemma~\ref{lem:strict} we may take $\alpha<\beta$. Lemma~\ref{lem:localize} yields \eqref{eq:local} with constants $c>0$ and $L\ge2$ independent of $A$. Let $x,y\in B=B(o,R)$ with $s=d(x,y)>0$ and $\delta=|f(x)-f(y)|>0$, where $f\in\F$ is continuous. Interchange $x,y$ if necessary so $|f(x)|\ge\frac{\delta}{2}$. The Lipschitz map
+\[
+ g(t)=\min\{1,(2-4|t-f(x)|/\delta)_+\}
+\]
+vanishes at zero, and $g(f)$ takes values one and zero in neighborhoods of $x$ and $y$. Use an aperture large enough that the prescribed balls fit inside these neighborhoods. Then
+\[
+ c H(x,s)\le \energy{g(f)}(B(x,Ls))
+ \le (4/\delta)^p \energy f((1+2L)B).
+\]
+Since $B\subset B(x,2R)$ and $s\le 2R$, we have
+\[
+ H(o,R)\le 2^\beta H(x,2R)\le 2^\beta C_V (s/(2R))^{\beta-\alpha}H(x,s).
+\]
+This gives \eqref{eq:uniformosc}. Integrating and using regularity as in the proof of Theorem~\ref{thm:main} proves \eqref{eq:pi}.
+
+Conversely, suppose (ii) and choose $\alpha<\beta$. Take any test $u$ at distance $r$. At either center $z=x,y$, put $B_j=B(z,2^{-j}r)$. By H\"older's inequality, doubling and \eqref{eq:pi},
+\[
+ \begin{aligned}
+ |u_{B_j}-u_{B_{j+1}}|
+ &\le \left(\frac{1}{\mu(B_{j+1})}\int_{B_j}|u-u_{B_j}|^p\dd\mu\right)^{1/p}\\
+ &\le C\left(\frac{\cE(u)}{H(z,2^{-j}r)}\right)^{1/p}
+ \le C\,2^{-j(\beta-\alpha)/p}\left(\frac{\cE(u)}{H(x,r)}\right)^{1/p}.
+ \end{aligned}
+\]
+Both initial averages differ from $u_{B(x,2r)}$ by at most $C(\frac{\cE(u)}{H(x,r)})^{\frac{1}{p}}$ by the same argument. The means on the two sequences eventually equal one and zero. Summing the two geometric series gives $1\le C(\frac{\cE(u)}{H(x,r)})^{\frac{1}{p}}$ independently of $A$.
+\end{proof}
+
+\begin{corollary}\label{cor:gain}
+Under \eqref{eq:vd}, \eqref{eq:core} and \eqref{eq:cut}, if \eqref{eq:global} holds with \eqref{eq:loggain}, then it holds uniformly in $A$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:strict}, Theorem~\ref{thm:global} and Theorem~\ref{thm:uniform} in order.
+\end{proof}

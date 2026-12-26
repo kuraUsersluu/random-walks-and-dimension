@@ -1,0 +1,56 @@
+\section{The norms of the columns}\label{sec:columns}
+
+Fix $L\ge1$ with $\sigma L^2=O(1)$. Write $f_z=f(z)$. We put the entries of the Green kernel from Lemma~\ref{lem:selection} into a vector at each vertex $z$, scaling each row by the corresponding value of $f$. Add one coordinate $Lf_z$. This ensures that the norm of the vector dominates $Lf_z$, which will allow us to change weights in the energy estimates. Define
+\begin{equation}\label{eq:columns}
+ u_z=\bigl(Lf_z,(f_x q(x,z))_x\bigr),\qquad
+ M_z=\|u_z\|_2,\qquad v_z=u_z/M_z,\qquad g_z=f_z/M_z .
+\end{equation}
+We set $v_z=0$ and $g_z=0$ when $M_z=0$. These vectors have nonnegative coordinates and $\sum_z\|u_z\|_2^2<\infty$ by \eqref{eq:norm} below. In particular each sum $\sum_y Q(z,y)u_y$ converges absolutely in the vector norm by Cauchy--Schwarz.
+
+Write
+\begin{align}
+ F_z&=f_z\sqrt{g_z}=M_z g_z^{3/2},
+ &A&=\sum_z F_z^2 ,\label{eq:F}\\
+ D_z&=\sum_y Q(z,y)M_y(1-\langle v_z,v_y\rangle),
+ &J&=QM-\lambda M. \label{eq:defect}
+\end{align}
+At $M_zM_y>0$ the last factor in $D_z$ is $\frac{\|v_z-v_y\|_2^2}{2}$. Thus $D_z$ measures differences in direction. The following estimate bounds them in terms of $A$, even when $A$ tends to zero.
+
+\begin{lemma}\label{lem:columns}
+With the hypotheses and choice of indices in Lemma~\ref{lem:selection},
+\begin{align}
+ 0\le g_z&\le L^{-1},\qquad
+ \|M\|_2^2=L^2+(q^2)(o,o),\qquad
+ \frac1{\|M\|_2}\le A\le\frac1L,\qquad \sigma\|M\|_2\le CA, \label{eq:norm}\\
+ \sum_z f_z D_z &+\sum_z f_z(J_z)_+\le C A. \label{eq:D}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first bound follows from $M_z\ge Lf_z$. For the equality, use Tonelli to sum the squared coordinates in \eqref{eq:columns} and use $\|f\|_2=1$ and the common diagonal of $q^2$. Cauchy--Schwarz gives
+\[
+ 1=\sum_z f_z^2
+ \le\left(\sum_z f_z^2 g_z\right)^{1/2}
+     \left(\sum_z f_z M_z\right)^{1/2}
+ \le (A\|M\|_2)^{1/2}.
+\]
+Since $\sigma(L^2+m)=O(1)$, \eqref{eq:kernel} gives $\sigma\|M\|_2^2=O(1)$, proving \eqref{eq:norm}.
+
+To estimate $D_z$, observe that
+\[
+ J_z=D_z+\left\langle v_z,\sum_y Q(z,y)u_y-\lambda u_z\right\rangle .
+\]
+This identity holds also at $M_z=0$. The first coordinate in the inner product costs at most $L|(Qf-\lambda f)_z|$. For the others use symmetry and the identity on $\ell^2$
+\[
+ Qq-\lambda q=-\lambda I+\lambda^{-m}Q^{m+1}.
+\]
+The second term has nonnegative entries. In the first, only the coordinate $x=z$ contributes. Since $(v_z)_z=\frac{f_z q(z,z)}{M_z}$ at $M_z>0$, this gives
+\[
+ J_z\ge D_z-L|(Qf-\lambda f)_z|-\lambda q(o,o) f_zg_z .
+\]
+Pairing with $f$ and using $\langle f,J\rangle=\langle Qf-\lambda f,M\rangle$ yields
+\[
+ \sum_z f_zD_z
+ \le \sigma\|M\|_2+L\sigma+\lambda q(o,o) A\le C A.
+\]
+As $D_z\ge0$, the same calculation bounds the positive part of $J$ paired with $f$. Indeed the two error terms bound the negative part of $J$, so $\sum_z f_z(J_z)_+$ is at most the same right side.
+\end{proof}

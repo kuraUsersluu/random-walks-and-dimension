@@ -1,0 +1,91 @@
+\section{A covering estimate for the projected ranks}\label{sec:cover}
+
+Keep the stage from $i$ to $j$ and the target $x=x_r$ from~\eqref{eq:target}. To pass information to the next stage we need the error to scale with the proportion of requested coordinates.
+
+\begin{proposition}\label{prop:stage}
+Suppose that for each level $i$ interval $I'$ there is an error $0\le E(I')\le x|I'|$ such that, for every subset $S'$ of the $p$ original coordinates,
+\[
+                    r_{I'}(S')\ge (x|I'|-E(I'))\frac{|S'|}p.
+\]
+For a level $j$ interval $I$ put
+\[
+                E_{\mathrm{in}}=\sum_{\substack{I'\subseteq I\\\text{level }i}}E(I').
+\]
+If $E_{\mathrm{in}}\le\frac{\tau x|I|}{4}$, then for every subset $S$ of the $pM$ final coordinates,
+\begin{equation}\label{eq:stage}
+    r_I(S)\ge\big(x|I|-E_{\mathrm{in}}-2Mx|I\cap\mathcal E_r|\big)
+                                            \frac{|S|}{pM}.
+\end{equation}
+\end{proposition}
+
+\subsection{From the rank recursion to a covering}
+
+Apply~\eqref{eq:projection} successively, beginning with $S$ in the final interval. We describe a term in the resulting minimum. For each temporal interval at each level $l>i$, there is a requested set of coordinates. A subset can be removed at cost $1-\eta$ times the sum of its degrees. The predecessors of the other requested coordinates are requested on each child interval. If a predecessor occurs twice it is requested only once. At level $i$ charge $\frac{x|I'|-E(I')}{p}$ for each requested coordinate. At a defective interval above level $i$ stop the recursion and use zero as a lower bound. All times in this interval belong to $\mathcal E_r$.
+
+Add $\frac{x|I|}{pM}$ for every final coordinate outside $S$. Work separately over each original coordinate and multiply all its charges by $\frac{p}{x}$. If $z_0$ of its $M$ final labels belong to $S$, it suffices to prove a lower bound on its total scaled charges of
+\begin{equation}\label{eq:needed}
+            |I|-\frac{z_0}M\left(\frac{E_{\mathrm{in}}}x
+                                          +2M|I\cap\mathcal E_r|\right).
+\end{equation}
+Indeed $\sum z_0=|S|$, and subtracting the added charges after summing gives~\eqref{eq:stage}.
+
+We may assume $I$ is neither long nor exceptional in its entirety, since otherwise~\eqref{eq:stage} follows from nonnegativity. By~\eqref{eq:localx}, $(1-\eta)D_j\ge x|I|$, since $|I|\le(\frac{1}{2}+\rho)W_j$. Thus a removal at level $j$ costs at least $\frac{|I|}{M}$ per final label after scaling. Count such labels together with those outside $S$. Let $z\le z_0$ be the number of labels remaining. If $z=0$ these final payments already give~\eqref{eq:needed}.
+
+A label $u$ removed at an intermediate interval $J$ covers the pairs $(t,v)$ for times $t\in J$ and final labels $v$ descending from $u$. Its scaled cost at level $l$ is
+\[
+                     \frac{(1-\eta)p\,d_l(u)}{x}.
+\]
+At the initial level a charged original coordinate covers all its labels on its interval $I'$. Temporarily raise the scaled charge from $|I'|-\frac{E(I')}{x}$ to $|I'|$. This adds at most $\frac{E_{\mathrm{in}}}{x}$ for the original coordinate under consideration. Outside $\mathcal E_r$ every pair is covered by one of these charges or by the final-level charges. Indeed following a final label to its successive predecessors either meets a removal or reaches level $i$. Even when two labels have the same predecessor, a charge for that predecessor covers both.
+
+\subsection{Charges on intervals that are not long}
+
+When $J$ does not satisfy~\eqref{eq:long},~\eqref{eq:localx} gives
+\[
+       \frac{(1-\eta)p\,d_l(u)}x
+           \ge p\nu_l(u)\frac{(1-\eta)c_{r+1}}b W_l
+           \ge 2(1+\rho)p\nu_l(u)|J|,
+\]
+since $(1+\rho)(1+2\rho)\le1+4\rho$. Thus we can distribute the charge at the rate $2(1+\rho)p\nu_l(u)$ per time. Different times may use different divisions of this amount among the final labels descending from $u$. Distribute the initial charges at rate one per time.
+
+Suppose first that $0<z<M$. At every nonexceptional time outside long intermediate intervals, we can give each remaining label $\frac{1+\rho}{M}$ unless an initial charge already gives a full unit. Indeed the mass of each final label is $\frac{1}{pM}$ under $\nu_j$, and $\nu_j(u)\le2\nu_l(u)$ by~\eqref{eq:shares}. Thus the distributed charges are at least
+\[
+             \min(1,(1+\rho)z/M)\ge z/M+\tau.
+\]
+By~\eqref{eq:final} there are at most $\delta |I|$ times in long intermediate intervals apart from the exceptional times. Adding the final payments and restoring the initial errors gives at least
+\begin{align*}
+      &(1-z/M)|I|+(z/M+\tau)\big((1-\delta)|I|-|I\cap\mathcal E_r|\big)
+                                  -E_{\mathrm{in}}/x \\
+      &\hspace{4em}\ge |I|-|I\cap\mathcal E_r|.
+\end{align*}
+Here $\frac{z}{M}+\tau\le1$, $4\delta<\tau$ and $\frac{E_{\mathrm{in}}}{x}\le\frac{\tau|I|}{4}$. This proves~\eqref{eq:needed} since $z_0\ge1$.
+
+\subsection{Charges on long intervals}
+
+It remains to treat the case when all labels are requested below the final level. For this original coordinate consider the maximal long intervals on which a removal was made, restricting to levels $i+MN\le l\le j-a'$. Maximality is by inclusion in the hierarchy of temporal intervals, so when two intervals coincide as sets the one at the higher level comes first. These maximal intervals are disjoint. Outside them and the exceptional set, the distributed charges already cover a unit per time by assigning each of the $M$ labels a share $\frac{1}{M}$ as above.
+
+Fix one maximal interval $J$ at level $l$ which contains a nonexceptional time. It satisfies~\eqref{eq:near} and~\eqref{eq:far}. First consider $t\in J$ outside the exceptional set and outside the set counted in~\eqref{eq:far}. If an initial charge covers $t$, we already have a unit. Otherwise divide the unit among labels in the proportions
+\[
+                         p\nu_{k(t)}(v),\qquad M\le v<2M .
+\]
+These sum to one. The level $k(t)$ is in part~2 of the construction, so the labels are exactly the final ones. An interval with distributed payments at level $h$ can cover all the shares assigned to descendants of its removed coordinate $u$. Indeed $\nu_{k(t)}(u)\le2\nu_h(u)$ by Lemma~\ref{lem:shares} if $h\le k(t)$. For $h>k(t)$ both levels belong to part~2, and the same comparison holds in reverse. Any remaining share must be covered by a removal of $v$ on a long interval at some level $h$ between $k(t)$ and $l$. Indeed the earlier long intervals of~\eqref{eq:far} were excluded, and $k(t)$ is the earliest of the nearby long levels. Higher long removals are excluded by maximality or exceptionality.
+
+For any one such removal the sum of the shares it has to cover is at most
+\begin{align*}
+       \sum_{t\text{ assigned to this removal}}p\nu_{k(t)}(v)
+             &\le p\,d_h(v)\sum_{t\in J}\frac1{D_{k(t)}}\\
+             &\le \frac{p\,d_h(v)}x\,\frac b{c_{r+1}}(1+\rho)
+              =\kappa\,\frac{(1-\eta)p\,d_h(v)}x .
+\end{align*}
+The first inequality uses that the degree of $v$ is nondecreasing in part~2. The second follows from~\eqref{eq:near} and~\eqref{eq:localx}. Thus at most a fraction $\kappa<1$ of each such charge is needed.
+
+In particular there is a removal on $J$ itself. Its remaining charge is at least
+\[
+          (1-\kappa)\frac{(1-\eta)D_l}{2Mx}
+                \ge (1-\kappa)\frac{c_{r+1}(1-\eta)}{2Mb} W_l
+                \ge \delta W_l,
+\]
+by $p\nu_l(v)\ge\frac{1}{2M}$,~\eqref{eq:localx} and~\eqref{eq:delta}. This pays one unit for each time excluded by~\eqref{eq:far}. We have accounted for every nonexceptional time in $J$. Summing over the disjoint maximal intervals and the times outside them, then restoring the initial errors, gives at least
+\[
+                   |I|-|I\cap\mathcal E_r|-E_{\mathrm{in}}/x.
+\]
+This proves~\eqref{eq:needed} since $z_0=z=M$, completing the proof of Proposition~\ref{prop:stage}.

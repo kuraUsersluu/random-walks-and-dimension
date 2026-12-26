@@ -1,0 +1,42 @@
+\section{Approximation with one exponent in each gap}
+
+For $n\ge2$ set $\mu_n=\frac{\lambda_n}{n}$ and let $\Gamma$ be the increasing enumeration of $\Lambda\cup\{\mu_n:n\ge2\}$. These are integers, and
+\[
+ \frac{\mu_n}{\lambda_{n-1}}=10n,\qquad
+ \frac{\lambda_n}{\mu_n}=n .
+\]
+Both sequences of ratios tend to infinity. In particular $\sum_{\gamma\in\Gamma}\frac{1}{\gamma}<\infty$.
+
+For $j\ge1$ define
+\[
+ Q_j(x)=S_j(x)-S_j(y_j)(x/y_j)^{\mu_{j+1}} .
+\]
+We prove that $Q_j\to g$ in $L^p(A)$ for every fixed $1\le p<\infty$ by considering three portions of $A$.
+
+\emph{The intervals before $I_j$.}
+For $0\le x\le y_{j-1}$, \eqref{eq:small} bounds the tail after $S_j$ by $2\sum_{n\ge j+1}e^{-T_n}$. On this same interval Lemma~\ref{lem:local} gives
+\[
+ |Q_j(x)-S_j(x)|
+ \le \frac{C}{c_j}e^{-\mu_{j+1}t_j}
+ \le C\exp\bigl((\tfrac54-10(j+1))T_j\bigr).
+\]
+Both bounds tend to zero. The same estimates hold for $|z|\le y_{j-1}$ by taking absolute values term by term. Thus $Q_j$ also converges to $g$ uniformly on compact subsets of the disk.
+
+\emph{The interval $I_j$.}
+The polynomial $Q_j$ vanishes at $y_j$. The derivative estimate in the proof of Lemma~\ref{lem:local} holds with $S_j$ in place of $S_{j+1}$. The derivative of the correction in $t=-\log x$ has absolute value at most $\mu_{j+1}|S_j(y_j)|\le \frac{C\lambda_{j+1}}{c_j}$. Hence
+\[
+ \sup_{I_j}|Q_j|\le C2^j\lambda_{j+1},\qquad
+ \int_{I_j}|Q_j-g|^p\dd x\le C^p2^jc_j(2^j\lambda_{j+1})^p\longrightarrow0.
+\]
+
+\emph{The intervals after $I_j$.}
+By \eqref{eq:width} and Lemma~\ref{lem:local},
+\[
+ \sup_{[0,1]}|Q_j|
+ \le 2j\exp(9T_j/4)
+ + C\exp\left(\tfrac54 T_j+\frac{2T_{j+1}}{j+1}\right)
+ \le \exp(o(T_{j+1})).
+\]
+The intervals have total length at most $\sum_{k>j} 2^k c_k\le 2^{j+2}e^{-T_{j+1}}$. Thus the integral of $|Q_j|^p$ over these intervals tends to zero. The same holds for $|g|^p$ by integrability.
+
+This proves $g|_A\in M_p(\Gamma)$ and finishes the unweighted assertion of Theorem~\ref{thm:failure}.

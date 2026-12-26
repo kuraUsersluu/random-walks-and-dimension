@@ -1,0 +1,40 @@
+\section{The largest entries above the transition}\label{sec:extremes}
+
+Suppose $k=o(n)$ and $\frac{k}{a(n)}\to\infty$. Use $h,s,b$ from Section~\ref{sec:results}. By \eqref{eq:potter},
+\[
+   \log\frac{\varphi(h\log s)}{\varphi(h)}
+             =o(\log\log s),\qquad b\sim\log s .
+\]
+Write $X$ for a draw from $p_h$. For every fixed real $x$ and $r=0,1,2$,
+\begin{equation}\label{eq:extremes}
+ k\EE\left[(X/h)^r\one_{\{X/h>b+x\}}\right]
+                         \sim b^r e^{-x}.
+\end{equation}
+Indeed the unnormalized tail sum in \eqref{eq:tilt}, with factor $(\frac{i}{h})^r$, is asymptotic to
+\[
+               \varphi(hb) b^{r-1} e^{-b}
+                               \int_x^\infty e^{-y}\dd y .
+\]
+To see this, put $y=\frac{i}{h}-b$ and group consecutive $d$ indices. On every bounded interval of $y$ the slowly varying factor divided by $\varphi(hb)$ tends uniformly to one. The term of a group that overlaps an endpoint costs $O(\frac{1}{h})$ relative to the stated scale. For $y$ large and positive the rescaled sum is bounded by the corresponding sum of $\frac{C(1+y)^{r+1}e^{-y}}{h}$ by \eqref{eq:potter}. Thus the formula holds for the whole half-line. Finally, $\varphi(hb)\sim\varphi(h\log s)$ and
+\[
+          \frac{k}{B_h}\frac{\varphi(hb)}{b}e^{-b}\longrightarrow1
+\]
+by \eqref{eq:center} and \eqref{eq:tiltmoments}. This proves \eqref{eq:extremes}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:tilted}]
+Let $g$ be a nonnegative step function that vanishes below a fixed real point and has finitely many intervals of constancy. Its last interval may extend to infinity. Multiply each tilted probability $p_h(i)$ by $e^{-g(\frac{i}{h}-b)}$, and denote the sum of the modified probabilities by $c_g$. By \eqref{eq:extremes},
+\[
+          k(1-c_g)\longrightarrow
+                       \int_\R(1-e^{-g(x)})e^{-x}\dd x .
+\]
+Normalize by $c_g$ and call the resulting law $p$. Its mean $\mu$ satisfies $|k\mu-n|=O_g(h b)=o(h\sqrt s)$ by \eqref{eq:extremes}, using also $k(1-c_g)=O_g(1)$. Its variance is asymptotic to $\sigma_h^2$, as noted in Section~\ref{sec:tilt}. Thus the modified and unmodified laws have asymptotically equal probabilities of the required sum window by Lemma~\ref{lem:ll}.
+
+On each allowed total the tilting factor differs from $B_h^k e^{\frac{n}{h}}$ by a relative $o(1)$ uniformly. Dividing the two sums of weights gives
+\[
+   \EE\exp\left(-\sum_{i=1}^k g(J_i/h-b)\right)
+    =(1+o(1))c_g^k
+    \longrightarrow
+      \exp\left(-\int_\R(1-e^{-g(x)})e^{-x}\dd x\right).
+\]
+This proves the joint Poisson count limits by Laplace transforms. It also gives convergence of the point processes by approximating nonnegative continuous functions of compact support above and below by step functions. The count in $(x,\infty)$ has limiting probability $\exp(-e^{-x})$ of being zero, which proves \eqref{eq:gumbel}.
+\end{proof}

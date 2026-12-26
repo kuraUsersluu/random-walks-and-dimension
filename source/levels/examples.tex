@@ -1,0 +1,58 @@
+\section{Examples at each precision}\label{sec:examples}
+
+Prescribe finite positive rates $\tau_m$ for $m\ge0$ with $\tau_m\downarrow0$. Then $F_m=\exp(-\tau_m)$ defines a level distribution. The positive rates at every finite level make the support of the walk the entire group. We use
+\[
+    \beta=\frac{1-\alpha}{\alpha},\qquad
+    \phi_s(x)=cx+sdx^{-\beta},\qquad
+    x_*=(\beta d s/c)^\alpha .
+\]
+The minimum of $\phi_s$ is attained at $x_*$ and is $B=c(1+\frac{1}{\beta})x_*$. Choose $d>0$ to give $B=Cs^\alpha$. The shape of the minimum follows from
+\[
+            \frac{\phi_s(x)}{cx_*}
+                     =\frac{x}{x_*}+\frac1\beta(x/x_*)^{-\beta}.
+\]
+On $\frac{x_*}{2}\le x\le2x_*$ the excess over $B$ is comparable to $\frac{(x-x_*)^2}{x_*}$ by Taylor's theorem. Below this interval it is at least a fixed positive multiple of $x_*$. Above the interval it grows at least linearly starting at a positive multiple of $x_*$. In particular
+\begin{equation}\label{eq:sum}
+           \sum_{m\ge1}\exp(-p\phi_s(m))\asymp_p\sqrt{x_*}\,e^{-pB}
+                                      \qquad(p>0)
+\end{equation}
+for large $s$, by comparison with a Gaussian sum in the central interval. Constants throughout the examples may depend on $d,\alpha$ and fixed orders.
+
+\subsection{Several levels of equal cost}
+
+Choose increasing positive integers $m_j$ with $m_{j+1}\le 2m_j$. On $[m_j,m_{j+1}]$ use the chord joining the values of $dx^{-\beta}$ at the endpoints, taking its values at the integers for $\tau_m$. For the finitely many earlier indices take larger values with successive slopes no greater than that of the first chord. Thus the entire sequence is convex. All earlier indices give contributions exponentially small in $s$.
+
+Let $s_j$ be $c$ divided by the absolute slope of chord $j$. At $s=s_j$ the entire chord minimizes $cm+s\tau_m$. Hence
+\begin{equation}\label{eq:flat}
+      \max_m w_m(s_j)\le\frac1{m_{j+1}-m_j+1},\qquad
+      H_r(w(s_j))\ge\log(m_{j+1}-m_j+1)
+\end{equation}
+for every $r>0$. Changing $s_j$ by a bounded amount multiplies every unnormalized weight by a factor bounded above and below, since $\tau_0<\infty$. Thus the entropy lower bound holds up to a constant also at $s=q'n_j$ for the nearest integer $n_j$ to $\frac{s_j}{q'}$, and at even bridge lengths. At $s_j$ the minimizer $x_*$ of the smooth function belongs to $[m_j,m_{j+1}]$ by the mean value theorem. Then $b_{s_j}\asymp m_j$, by evaluation at $m_j$ for the upper bound and~\eqref{eq:sum} for the lower bound, since the chords are above the function.
+
+Taking $m_j=2^j$ now attains~\eqref{eq:global} up to a bounded error. To attain the leading coefficient under regular variation take
+\[
+             m_{j+1}=m_j+\lceil m_j/L(m_j)\rceil ,
+\]
+where $L$ tends to infinity arbitrarily slowly, with $\log L(m)=o(\log m)$. Start at a sufficiently large $m_1$. The node nearest to $x_*$ lies at distance $o(x_*)$, giving $b_s\le B+o(B)$, while~\eqref{eq:sum} gives $b_s\ge B-O(\log B)$. Along $s_j$ the loss from $\log b_{s_j}$ in~\eqref{eq:flat} is at most $\log L(m_j)+O(1)$. For instance given any increasing unbounded $\eta(s)$, one can take $\log L(x)=\min(\sqrt{\log x},\sqrt{\eta(x)})$ for all large $x$. Then $s_j\asymp m_j^{\frac{1}{\alpha}}$ and the loss is $o(\eta(s_j))$.
+
+For $0<\delta<1$ write $v=\frac{1+\delta}{2}$ and use chord lengths $\lceil m_j^v\rceil$. The nearest node to $x_*$ has distance $O(x_*^v)$ and excess cost $O(x_*^{2v-1})$. Since $2v-1=\delta$, together with $b_s\ge B-O(\log B)$ this proves~\eqref{eq:accuracy}. Formula~\eqref{eq:flat} gives the full coefficient $v$ in~\eqref{eq:precise} along $s_j$.
+
+\subsection{A bounded error in the return cost}
+
+For all large $m$ take
+\[
+         y_m=m-\frac{\log m}{2c},\qquad \tau_m=d y_m^{-\beta}.
+\]
+Fill the initial indices with finitely many larger rates. The summands for large $m$ satisfy
+\[
+                       e^{-cm-s\tau_m}=m^{-1/2}e^{-\phi_s(y_m)} .
+\]
+The spacings of $y_m$ are bounded above and below by positive constants. On $\frac{x_*}{2}\le y_m\le2x_*$ we have $m\asymp x_*$, so the Gaussian comparison as in~\eqref{eq:sum} cancels the factor $m^{-\frac{1}{2}}$. The sums outside this interval are exponentially smaller by the estimates on the shape of $\phi_s$. Thus $e^{-b_s}\asymp e^{-B}$ and the largest single weight $w_m(s)$ is $O(B^{-\frac{1}{2}})$. This gives the lower bound $\tfrac12\log B-O(1)$ for every order, at every sufficiently large $s$.
+
+To keep the correction bounded set $\tau_m=d j^{-2\beta}$ on $j^2\le m<(j+1)^2$ for $j\ge1$, and $\tau_0=d$. For every $p>0$,
+\[
+          \sum_{m\ge0}e^{-p(cm+s\tau_m)}
+                     \asymp_p\sum_{j\ge1}e^{-p\phi_s(j^2)}
+                     \asymp_p e^{-pB}.
+\]
+The first estimate sums a geometric series on each interval. For the second, on the central interval $\frac{(j^2-x_*)^2}{x_*}\asymp(j-\sqrt{x_*})^2$. The nearest integer to $\sqrt{x_*}$ gives the lower bound. The other terms are controlled as in~\eqref{eq:sum}. Taking $p=1$ gives $b_s=B+O(1)$. Taking any $0<p<1$ bounds the power sum of $w(s)$ uniformly for large $s$ and hence bounds the entropies of all fixed positive orders. This proves the remaining assertions of Theorem~\ref{thm:precision}.

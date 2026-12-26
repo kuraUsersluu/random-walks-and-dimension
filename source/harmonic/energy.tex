@@ -1,0 +1,65 @@
+\section{Harmonic functions and finite energy}\label{sec:energy}
+
+We continue with the kernel $Q$ of Theorem~\ref{thm:tilt}, allowing also row sum one in this section. For a positive function $H$ with $QH=H$ and $H(o)=1$, the transition probabilities
+\begin{equation}\label{eq:doob}
+ P^H(z,y)=Q(z,y)\frac{H(y)}{H(z)}
+\end{equation}
+are reversible with respect to the weights $H(z)^2$. Write
+\[
+ \cE_H(v)=\frac12\sum_{z,y} Q(z,y)H(z)H(y)|v(z)-v(y)|^2 .
+\]
+We first justify finiteness of the Green function without a bound on the row sum.
+
+\begin{lemma}\label{lem:finite}
+If $\sum_y Q(o,y)>1$, then $U<\infty$.
+\end{lemma}
+\begin{proof}
+Suppose $U_m=\sum_{i=0}^m a_i\to\infty$ and write $G_m=\sum_{i=0}^m Q^i$. The functions $\frac{G_m(o,\cdot)}{U_m}$ have values in $[0,1]$ by positive semidefiniteness and the common diagonal. Pass to a pointwise limit $H$ along a subsequence. Since $QG_m=G_m-I+Q^{m+1}$ and the entries of $Q^{m+1}$ are bounded by one, Fatou's lemma gives $QH\le H$. Also $H(o)=1$, so connectedness gives $H>0$.
+
+For any nonnegative $v\in\ell^2$, expansion of the squares gives
+\begin{equation}\label{eq:ground}
+ \cE_H(v/H)=\sum_z v(z)^2\frac{QH(z)}{H(z)}-\langle v,Qv\rangle
+                    \le \langle v,(I-Q)v\rangle .
+\end{equation}
+Here the energy formula makes sense also when $QH\le H$. For $v=G_m(x,\cdot)$ the last expression is at most $U_m$ since $(I-Q)G_m=I-Q^{m+1}$. Divide $v$ by $U_m$. Now its energy in \eqref{eq:ground} is at most $\frac{1}{U_m}$, so the difference of the quotients across each fixed edge tends to zero. Along finite paths from $x$ this gives
+\[
+             \frac{G_m(x,y)}{U_m H(y)}\longrightarrow\frac1{H(x)}
+                         \qquad\text{for every }x,y .
+\]
+The left side is at most $\frac{1}{H(y)}$, so $H(y)\le H(x)$ for all $x,y$. Thus $H$ is constant and $QH\le H$ contradicts the row sum.
+\end{proof}
+
+We now assume $U<\infty$. We will choose $H$ at random and, given $H$, start $X$ from $o$ with the transition probabilities \eqref{eq:doob}.
+
+\begin{proposition}\label{prop:energy}
+Suppose that the numbers $\frac{H(X_i)}{H(X_{i-1})}$ are the marks of a stationary Markov chain satisfying \eqref{eq:reversal}. If there is a function $\phi$ satisfying
+\begin{equation}\label{eq:harmonic}
+ Q\phi=\phi,\qquad 0<\phi\le1,\qquad \phi(o)=1,\qquad
+ \EE\cE_H(\phi/H)<\infty,
+\end{equation}
+then the row sum of $Q$ is one.
+\end{proposition}
+
+\begin{proof}
+Since $P^H(\frac{\phi}{H})=\frac{\phi}{H}$, the process
+\[
+                  Z_n=\frac{\phi(X_n)}{H(X_n)}
+\]
+is a positive martingale of initial value one, with $H$ included in the initial information. Put $G(z,y)=\sum_{i\ge0}Q^i(z,y)$. By symmetry and telescoping in \eqref{eq:doob},
+\[
+ \sum_{j\ge0}(P^H)^j(o,z)=G(o,z)H(z)
+       =H(z)^2\sum_{j\ge0}(P^H)^j(z,o)\le U H(z)^2 .
+\]
+Indeed the expected number of visits to $o$ from $z$ is the probability of ever hitting $o$ times the expected number $U$ starting there. Hence
+\begin{align*}
+ \sum_{n\ge0}\EE(Z_{n+1}-Z_n)^2
+ &=\EE\sum_{z,y}\left(\sum_{n\ge0}(P^H)^n(o,z)\right)
+     P^H(z,y)\left|\frac{\phi(y)}{H(y)}-\frac{\phi(z)}{H(z)}\right|^2\\
+ &\le 2U\EE\cE_H(\phi/H)<\infty .
+\end{align*}
+Thus $Z_n$ converges almost surely and in $L^2$ to a variable of mean one.
+
+The product in Lemma~\ref{lem:ratios} is $\Pi_n=H(X_n)$. Since $\Pi_n Z_n=\phi(X_n)\le1$ and $\limsup \Pi_n\ge1$, the limit of $Z_n$ is at most one. Its mean forces equality, and taking conditional expectations gives $Z_n=1$ at every time. In particular $m_1=H(X_1)=\phi(X_1)\le1$ almost surely. Its law is invariant under inversion, so $m_1=1$ almost surely. Given $H$, every $y$ with $Q(o,y)>0$ has positive probability of being $X_1$. It follows that almost surely $H(y)=1$ for all such $y$, and the equality $QH(o)=1$ proves the assertion.
+\end{proof}
+
+The effectiveness of the second moment estimate comes from using the same reversible weights in the energy and in the bound on expected visits. It permits the comparison of the two harmonic functions without an a priori bound on $\frac{\phi}{H}$.

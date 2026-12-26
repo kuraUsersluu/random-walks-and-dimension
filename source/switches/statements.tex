@@ -1,0 +1,67 @@
+\section{Ball modulus, oscillation and cutoffs}
+Murugan and Shimizu \cite[Theorems~4.2 and 5.9, Problem~12.1]{MS} ask about the restriction $\zeta<1$ in two implications for graphs. Given volume growth of order $r^Q$, the first derives a Poincar\'e inequality of order $Q-\zeta$ from a lower bound of order $r^\zeta$ on the modulus between balls. The second, with an additional capacity upper bound, produces a cutoff that has both small energy and a uniform H\"older estimate after rescaling. We give examples for both implications using the same family of graphs. We work with unweighted graphs and use the long version of \cite{MS} throughout.
+
+All graphs $G=(V,E)$ have unit conductances, graph distance $d$, counting measure and open balls. Write
+\[
+ E_q(u)=\sum_{\{v,w\}\in E}|u(v)-u(w)|^q .
+\]
+For $q\ge1$ write $E_{q,U}$ for the same sum over edges with both endpoints in $U$. A Poincar\'e inequality of order $\gamma$ at exponent $q$ means
+\begin{equation}\label{eq:pi}
+ \sum_{v\in B}|f(v)-f_B|^q\le C_P r^\gamma E_{q,\lambda B}(f)
+\end{equation}
+for every real $f$ and every ball $B=B(z,r)$, $r\ge1$, with some constants $C_P,\lambda\ge1$. Here $f_B$ is the arithmetic mean. At $q>1$ call $g$ $q$-harmonic on a vertex set if at every vertex there
+\[
+ \sum_{w\sim v}|g(v)-g(w)|^{q-2}(g(v)-g(w))=0,
+\]
+taking zero summands for equal values. The elliptic Harnack inequality asks for some $\alpha\in(0,1)$ and $C<\infty$ such that $\sup_{\alpha B}g\le C\inf_{\alpha B}g$ for every nonnegative $g$ that is $q$-harmonic on $B$.
+
+For $K>1$ a cutoff at $(z,R,K)$ takes values in $[0,1]$, equals one on $B(z,R)$ and vanishes outside $B(z,KR)$. The infimum of its $p$-energy is $\capc(z,R,K)$. Write $\capc^\omega(z,R,K)$ for the same infimum with the additional requirement
+\[
+ |u(v)-u(w)|\le \omega(d(v,w)/R)\qquad(v,w\in V),
+\]
+where $\omega$ is nonnegative and nondecreasing on $[0,\infty)$ with $\lim_{t\downarrow0}\omega(t)=0$. Empty infima are infinite.
+
+\begin{theorem}\label{thm:main}
+Let $1<p<\infty$, $\beta\ge p$ and $\zeta=Q-\beta\ge1$. Write
+\[
+ s=p+\zeta-1,\qquad p\le s\le Q-1.
+\]
+There exist finite connected simple graphs $G_j$ with $\diam G_j\to\infty$ and a single one-ended infinite graph $G_\infty$ with the following properties. The degree bound and all estimates are uniform. Write $G$ for any one of these graphs, taking $\diam G_\infty=\infty$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\#B(z,r)\asymp r^Q$ for all $1\le r\le\diam G$.
+\item For each $A\ge1$ and $d(v,w)\le Ar$, $1\le r\le\diam G$, there are at least $c_A r^s$ vertex-disjoint paths from $B(v,r)$ to $B(w,r)$ of lengths at most $C_A r$.
+\item For every $K>1$,
+\[
+ \capc(z,R,K)\asymp_K R^\zeta
+ \quad\left(1\le R\le\frac{\diam G}{4(K+3)}\right).
+\]
+The upper estimate holds for all $R\ge1$.
+\item If $\beta>p$, there are centres $z_j$ and radii $R_j\to\infty$ with $R_j=o(\diam G_j)$ in the finite case, and a fixed $z_j=o$ in the infinite case, such that for every fixed $K>1$ and $\omega$ as above,
+\[
+ \lim_{j\to\infty}R_j^{-\zeta}\capc^\omega(z_j,R_j,K)=+\infty .
+\]
+For $\omega(t)=H t^\theta$, $H,\theta>0$, there is $\delta=\delta(p,Q,\beta,\theta)>0$ such that for all sufficiently large $j$,
+\begin{equation}\label{eq:extra}
+ R_j^{-\zeta}\capc^\omega(z_j,R_j,K)
+ \gtrsim_K
+ \begin{cases}
+ (\log R_j)^\delta,&\zeta=1,\\
+ R_j^\delta,&\zeta>1 .
+ \end{cases}
+\end{equation}
+\item For every $1\le q\le s$, \eqref{eq:pi} fails with $\gamma=Q-1-s+q$. For every $p\le q<\infty$, \eqref{eq:pi} also fails with $\gamma=Q-1$. For $1<q\le s$ the elliptic Harnack inequality also fails. On the finite graphs failure means that there is no choice of uniform constants. Simple random walk on the infinite graph is transient.
+\end{enumerate}
+The threshold in \eqref{eq:extra} may depend on $K,H,\theta$.
+\end{theorem}
+
+By the edge or vertex $q$-modulus of a family of paths we mean the infimum of the sum of the $q$th powers of a nonnegative density on edges or vertices, respectively, whose sum along each path is at least one.
+In (ii) we allow a two-step walk to a neighbour and back if the two balls are the same singleton. H\"older's inequality on each of the disjoint paths gives a lower bound $c_{A,q} r^{1+s-q}$ for both vertex and edge $q$-modulus. Indeed a nonnegative density with sum at least one on each path has $q$th power sum at least $c_{A,q} r^{1-q}$ there. For balls at set distance at most $\kappa r$ take $A=\kappa+2$. Thus (ii) implies the uniform combinatorial ball Loewner condition $\BCL_q(1+s-q)$ of \cite[Definition~3.1]{MS} on the infinite graph. On the finite graphs this is \cite[Definition~6.7(2)]{MS} for $q>1$, with the same formula extended to $q=1$. The lower bound in (iii) follows by taking the second centre at distance $\lceil(K+2)R\rceil$, possible since the eccentricity of every vertex is at least half the diameter. Apply (ii) to the edge differences of any cutoff.
+
+In particular, for $q=p$ the order of the failed inequality is exactly $\beta$. The examples at $\beta=p$ include the case $p=2$, $Q=3$. Theorem~\ref{thm:critical} below prescribes the dependence of the modulus lower bound on the separation at $\zeta=1$.
+
+\subsection*{Construction}
+The graph has horizontal rows indexed by strings of digits. A change of the $i$th digit is possible at designated columns spaced $b^i$ apart. The lower $k$ digits determine a function $F_1$ with large oscillation, whose value changes only at switches of digit one. The main task is to give many paths between balls while keeping the total energy of those switches small. Each path retains a suffix that distinguishes it from the other paths. To preserve the suffix at a switch, the two strings must agree on a value before reaching that suffix. We interpolate to a common target and confine the costly differences to a small fraction of the columns.
+
+At the upper levels, a horizontal step crossing a cell boundary requires that all finer digits pass one common test, labelled $0$ or $1$. If just one test is possible, the values determined by the lower digits must all equal that label. A cutoff of small energy interpolates between the two horizontal projections using the last of these values.
+
+A regular cutoff can change little when we replace the lower digits at a fixed column. We exploit this by tracing a family of horizontal walks and making such replacements just before a test is needed. Near a test we compress several upper digits into the intersection of their two allowed sets. Away from these positions we can use the whole union. The difference in size between the union and a single allowed set produces the extra factor in \eqref{eq:extra}.

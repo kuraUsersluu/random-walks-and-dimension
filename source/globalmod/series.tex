@@ -1,0 +1,74 @@
+\section{The two endpoints of a path}\label{sec:series}
+
+Suppose $V_x(2r)\le C V_x(r)$, and replace $r^\beta$ in \eqref{eq:PI} by $\Psi(r)$, where $\Psi$ is increasing, $\Psi(1)=1$ and $\Psi(2r)\le C\Psi(r)$ for $r\ge1$. Assume also
+\begin{equation}\label{eq:cap}
+ \capu_{p,X}(B(x,r),X\setminus B(x,2r))\le C V_x(r)/\Psi(r).
+\end{equation}
+Let $p'$ be the conjugate exponent, taking $p'=\infty$ at $p=1$. For $1\le r\le R$ put
+\[
+ S_x(r,R)=
+ \left\|\left(\left(\frac{\Psi(2^jr)}{V_x(2^jr)}\right)^{1/p}\right)_{j\ge0,\,2^jr\le R}\right\|_{\ell^{p'}} .
+\]
+At $p=1$ this is a maximum. For $p>1$ its $p'$th power is the sum of the weights $W_x(t)=(\frac{\Psi(t)}{V_x(t)})^{\frac{1}{p-1}}$ over these dyadic radii. These weights give the optimal distribution of a unit drop among scales for the cost $\sum_t \frac{a_t^p V_x(t)}{\Psi(t)}$. Indeed, subject to $a_t\ge0$ and $\sum_t a_t=1$, H\"older's inequality gives the minimum $S_x(r,R)^{-p}$, attained with $a_t$ proportional to $W_x(t)$. For $p=1$ a single minimizing scale suffices.
+
+\begin{proposition}\label{prop:sum}
+For $D=d(x,y)$, $1\le r\le \frac{D}{4}$ and $B(x,2D)\subset U\subset X$,
+\begin{equation}\label{eq:twoballs}
+ \capu_{p,U}(B(x,r),B(y,r))\asymp
+                    \big(S_x(r,D)+S_y(r,D)\big)^{-p}.
+\end{equation}
+For $R\ge2r\ge2$,
+\begin{equation}\label{eq:ring}
+ \capu_{p,X}(B(x,r),X\setminus B(x,R))\asymp S_x(r,R)^{-p}.
+\end{equation}
+The upper bounds hold without the Poincar\'e inequality.
+\end{proposition}
+\begin{proof}
+For $t=2^jr\le \frac{R}{2}$ take a cutoff $\phi_t$ from \eqref{eq:cap} at $x$. For $p>1$ take the weighted average of these functions with weights $W_x(t)$. On each edge only boundedly many cutoffs have a nonzero difference, since each varies only on edges meeting the annulus between $t$ and $2t$, up to one edge at the boundary. Thus the average has energy at most
+\[
+ \frac{C}{S_x(r,R/2)^{pp'}}
+       \sum_{t=2^jr\le R/2} W_x(t)^p\frac{V_x(t)}{\Psi(t)}
+    = C S_x(r,R/2)^{-p}\asymp S_x(r,R)^{-p}.
+\]
+For $p=1$ choose the single cutoff maximizing $\frac{\Psi(t)}{V_x(t)}$, with the same upper bound. The last comparison uses doubling of both $\Psi$ and the volume.
+Here and below the dyadic sums start at $j=0$. This proves the upper bound in \eqref{eq:ring}. Use $R=\frac{D}{2}$ at the endpoint with larger sum to get the upper bound in \eqref{eq:twoballs}, replacing the average by one minus itself if needed.
+
+For the reverse bound in \eqref{eq:twoballs} take a shortest path $v_0=x,\ldots,v_D=y$. At index $i$ let
+\[
+ h_i=r+\min(i,D-i),\qquad \rho_i=h_i/(32\lambda),\qquad
+ B_i=B(v_i,\rho_i).
+\]
+Starting with $i=0$, pass to $k=\min(D,i+\max(1,\lfloor \frac{\rho_i}{2}\rfloor))$ until reaching $D$. The first and last means of any admissible function are one and zero. For each step let $w_i$ be the nearer of $x,y$ to $v_i$, breaking ties arbitrarily. We have
+\begin{equation}\label{eq:step}
+ |f_{B_i}-f_{B_k}|
+ \le C\left(\frac{\Psi(h_i)}{V_{w_i}(h_i)}\right)^{1/p}
+       \cE_p(f;B(v_i,\max(3,h_i/16)))^{1/p}.
+\end{equation}
+Indeed if $\rho_i\ge2$ then the radii differ by at most $\frac{\rho_i}{64\lambda}$ and both balls contain $B(v_i,\frac{\rho_i}{4})$. Compare each mean to the mean there using the Poincar\'e inequality on its own ball. The two volumes are comparable to $V_{w_i}(h_i)$ by doubling, and both enlarged balls lie in $B(v_i,\frac{h_i}{16})$. If $\rho_i<2$ the centres are adjacent and the two means can be compared along paths through them in $B(v_i,3)$. All factors involving $h_i$ are then bounded above and below by fixed positive constants.
+
+For each $j$ only boundedly many selected indices have $2^jr\le h_i<2^{j+1}r$. In fact these indices lie in two intervals of length at most $2^{j+1}r$, and each step except possibly the last has length at least $\frac{h_i}{128\lambda}$. The energy balls in \eqref{eq:step} lie in $B(x,2D)$ and have bounded overlap. At any point $z$ of such a ball, $r+\min(d(z,x),d(z,y))$ is comparable to $h_i$. Hence summing \eqref{eq:step} and applying H\"older's inequality gives
+\[
+ 1\le C\big(S_x(r,D)+S_y(r,D)\big)
+                      \cE_p(f;U)^{1/p}.
+\]
+At $p=1$ pull out the largest coefficient and sum the local energies. This proves \eqref{eq:twoballs}.
+
+For \eqref{eq:ring}, take a shortest path of length $\lceil6R\rceil$ from $x$. Stop the same chain at index $\lceil2R\rceil$, shortening the last step if necessary. The final ball lies outside $B(x,R)$. All indices are in the first half of the path, so all $w_i=x$. Since $h_i\le4R$, the norm of the coefficients is at most $C S_x(r,R)$ by doubling. This gives the lower bound in \eqref{eq:ring}.
+\end{proof}
+
+In particular, for the capacity of $B(x,r)$ against infinity, defined by minimizing total energy over finitely supported functions equal to one on the ball, \eqref{eq:ring} gives
+\[
+ \capu_p(B(x,r),\infty)\asymp
+       S_x(r,\infty)^{-p}
+\]
+with value zero for an infinite norm. Here $S_x(r,\infty)$ uses all indices $j\ge0$.
+Indeed the admissible classes in \eqref{eq:ring} increase to this class. Vanishing capacity of a vertex is the definition of $p$-parabolicity used here. The capacity of $x$ against infinity is comparable to that of $B(x,1)$. For a competitor equal to one at $x$, either some neighbour has value below $\frac{1}{2}$, so the energy is at least $2^{-p}$, or doubling the function and clipping at one gives a competitor for $B(x,1)$. The indicator of $B(x,1)$ has bounded energy.
+
+For simple random walk and $p=2$ this gives, with $T_x^+$ the first positive return time,
+\[
+ \deg(x)\,\PP_x(T_x^+=\infty)
+       \asymp \left(\sum_{j\ge0}\frac{\Psi(2^j)}{V_x(2^j)}\right)^{-1}.
+\]
+Indeed the probability of hitting $x$ before leaving $B(x,R)$, allowing a hit at time zero, minimizes the energy for the condenser with plates $\{x\}$ and $X\setminus B(x,R)$. It is harmonic at the free vertices, so summation by parts gives its energy as $\deg(x)$ times the probability from $x$ of exit before a positive return. The walk exits every finite ball almost surely, and the identity follows by letting $R$ tend to infinity.
+
+Under \eqref{eq:data} with $\Psi(t)=t^\beta$, the entries in the norm are comparable to $t^{-\frac{\zeta}{p}}$. For $\zeta>0$ the smallest scale dominates, and for $\zeta<0$ the largest does. At $\zeta=0$ the norm for $r=\frac{D}{A}$, $R=D$ is comparable to $(1+\log A)^{\frac{1}{p'}}$. This gives \eqref{eq:profile} and the first implication of Theorem~\ref{thm:main}.

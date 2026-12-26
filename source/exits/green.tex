@@ -1,0 +1,111 @@
+\section{Green bounds from rearrangement}\label{sec:green}
+
+\subsection{An upper bound with arbitrary volume weights}
+
+Let $\lambda$ be a positive measure on $(0,\infty)$ and assume
+\[
+ A_\lambda=\sup_{v>0}v\lambda([v,\infty))<\infty.
+\]
+For a single graph ball $B$ the bound
+\[
+ \PP_o(\tau_B>n)^2\le\PP_o(X_n\in B)^2
+ \le m(B)\,P^{2n}(o,o)/m(o)
+\]
+appears, for example, in Lee \cite[(4.4)--(4.5)]{Lee}. We use rearrangement before summing, so that a fixed time can contribute to every volume budget. The next estimate applies both to $\frac{dv}{v^2}$ and to discrete measures.
+
+\begin{proposition}\label{prop:hardy}
+For any $D$ containing $o$, write $F_{2,D}(o,v)$ for the supremum in \eqref{eq:budget-test} with $\Phi(u)=u^2$ and $A\subseteq D$. Then
+\begin{equation}\label{eq:hardy}
+ \int_0^\infty F_{2,D}(o,v)\,d\lambda(v)
+ \le 4A_\lambda\sum_{n\ge0}\frac{P_D^{2n}(o,o)}{m(o)}
+ \le 4A_\lambda g_D(o,o).
+\end{equation}
+\end{proposition}
+\begin{proof}
+First take $D$ finite. For a nonnegative function $h$ on $D$ put its values in decreasing order on consecutive intervals of lengths $m(x)$, using right-continuous values. Extend by zero and call the result $h^*$. With $H(v)=\int_0^v h^*(u)\,du$, integration by parts gives
+\begin{equation}\label{eq:parts}
+ \int_0^\infty (H(v)/v)^2\,dv
+ =2\int_0^\infty (H(v)/v) h^*(v)\,dv .
+\end{equation}
+The boundary terms vanish since the rearrangement is bounded with compact support in $[0,\infty)$. Hence $\|\frac{H(v)}{v}\|_2\le2\|h^*\|_2$ by Cauchy--Schwarz. Tonelli's theorem now gives
+\[
+ \int_0^\infty H(v)^2\,d\lambda(v)
+ =2\int_0^\infty H(u)h^*(u)\lambda([u,\infty))\,du
+ \le4A_\lambda\|h^*\|_2^2 .
+\]
+This is the weighted Hardy bound for an ordered family of intervals. For a general formulation see \cite[Theorems 2.4 and 3.8]{Sinn}.
+
+Apply this argument for each $n$ to $h(x)=\frac{P_D^n(o,x)}{m(x)}$. Every admissible set in $D$ satisfies
+\[
+ \PP_o(\tau_A>n)\le\sum_{x\in A}m(x)h(x)\le H(v),
+ \qquad
+ \|h^*\|_2^2=\sum_x\frac{P_D^n(o,x)^2}{m(x)}
+ =\frac{P_D^{2n}(o,o)}{m(o)}.
+\]
+The last equality uses reversibility. The function $H$ is independent of the choice of $A$. Sum $H(v)^2$ in time and integrate in volume. For general $D$, take an increasing finite exhaustion. Every finite candidate lies in some member of the exhaustion, and both sides increase to their limits.
+\end{proof}
+
+For sets of volumes $V_j$ and weights $w_j$ take $\lambda=\sum_j w_j\delta_{V_j}$. If $V_j$ is nondecreasing, then $A_\lambda=\sup_j V_j\sum_{i\ge j}w_i$, including repeated volumes. In particular the balls in Theorem~\ref{thm:balls} with weights $2^{-jd}$ satisfy $A_\lambda<\infty$. Since a finite nondecreasing transform bounded by a multiple of $u^2$ near zero satisfies this bound on $[0,1]$, we obtain (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) in that theorem.
+
+\subsection{The discounted supremum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:resolvent}]
+Again kill on leaving a finite $D$ and restrict the candidates to $A\subseteq D$, writing $M_{z,D}$ for the supremum. Put
+\[
+ h_z(x)=\frac1{m(x)}\sum_{n\ge0}z^n P_D^n(o,x),\qquad x\in D .
+\]
+By reversibility $(I-zP_D)h_z=\frac{\one_{\{o\}}}{m(o)}$. The semigroup identity gives
+\begin{equation}\label{eq:square}
+ \int_0^1\sum_{x\in D}m(x)h_z(x)^2\,dz
+ =\int_0^1\sum_{n\ge0}(n+1)z^n\frac{P_D^n(o,o)}{m(o)}\,dz
+ =g_D(o,o).
+\end{equation}
+For fixed $z$, abbreviate $h_z^*$ by $h^*$ and use $H(v)=\int_0^v h^*$. As in the previous proof, $M_{z,D}(v)\le H(v)$. For a lower bound take $c=h^*(v)$ and $A=\{x:h_z(x)>c\}$. This has mass at most $v$ and contains $o$ whenever nonempty, by the maximum principle. On $A$,
+\[
+ (I-zP_A)(h_z-c)
+ =\one_{\{o\}}/m(o)+zP_{A,D\setminus A} h_z-c(1-zP_A\one)
+ \le\one_{\{o\}}/m(o).
+\]
+Here $P_{A,D\setminus A}$ sums over destinations in $D\setminus A$, where $h_z\le c$. Applying the positive inverse and summing against $m$ gives
+\[
+ H(v)-v h^*(v)
+ =\sum_{x\in A}m(x)(h_z(x)-c)
+ \le M_{z,D}(v).
+\]
+The equality allows ties and holds also if $A$ is empty. Subtracting twice the cross term by \eqref{eq:parts} yields
+\[
+ \|h^*\|_2^2
+ =\|H(v)/v-h^*(v)\|_2^2
+ \le\int_0^\infty M_{z,D}(v)^2\,\frac{dv}{v^2}
+ \le4\|h^*\|_2^2.
+\]
+Integrate in $z$, use \eqref{eq:square} and exhaust the state space.
+
+For sharpness take simple random walk on a $k$-regular tree, $k\ge3$, with $m(x)=1$. Starting at distance one, the chance to reach zero is $\frac{1}{k-1}$ by the geometric solution of the radial difference equation with an outer boundary tending to infinity. Thus $g(o,o)=\frac{k-1}{k-2}$. In the upper estimate separate the $n=0$ term in $h_z$. Its contribution to the supremum is bounded by $\one_{\{v\ge1\}}$, of norm one in $\frac{dz\,dv}{v^2}$. For the remainder apply the Hardy bound to $h_z-\one_{\{o\}}$. By \eqref{eq:square} and $h_z(o)\ge1$, its integrated squared norm before applying Hardy is at most $g(o,o)-1$. Hence
+\[
+ J(o)^{1/2}\le1+2(g(o,o)-1)^{1/2}.
+\]
+Letting $k$ grow proves sharpness.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound \eqref{eq:positive}]
+Assume $\int_1^\infty \frac{du}{u\ell(u)}<\infty$. For nondecreasing $\ell$ this is equivalent to convergence of the corresponding series on any geometric sequence. Fix a budget $v$ and abbreviate $F=F_\Phi(o,v)$. We may assume $0<F<\infty$, since otherwise either no set is available or the upper estimate below is automatic. Whenever an admissible set exists, $F\ge\Phi(1)\ge1$.
+
+Put $t=(1-z)^{-1}$ and $s(t)=\frac{M_z(v)}{t}$. For any admissible set write $u_n=\PP_o(\tau_A>n)$. The weights $\frac{z^n}{t}$ sum to one. For $t\ge\max\{1,F\}$ set $y=(\frac{F}{t})^{\frac{1}{4}}$. Split the weighted average of $u_n$ according to whether $u_n>y$. The two pieces satisfy
+\begin{align*}
+ \frac1t\sum_{u_n>y}z^n u_n
+ &\le\frac1{ty}\sum_n u_n^2\le (F/t)^{3/4},\\
+ \left(\frac1t\sum_{u_n\le y}z^n u_n\right)^2
+ &\le\frac1t\sum_{u_n\le y}u_n^2
+ \le\frac{F}{t\ell(1/y)} .
+\end{align*}
+These bounds are independent of $A$. Since $s(t)\le1$, the substitution $dz=\frac{dt}{t^2}$ gives
+\begin{align*}
+ \int_0^1M_z(v)^2\,dz
+ &=\int_1^\infty s(t)^2\,dt\\
+ &\le F+2\int_F^\infty
+   \left((F/t)^{3/2}+\frac{F}{t\ell((t/F)^{1/4})}\right)dt\\
+ &=F\left(5+8\int_1^\infty\frac{du}{u\ell(u)}\right).
+\end{align*}
+Integrating in $v$ and applying Theorem~\ref{thm:resolvent} proves \eqref{eq:positive}. Only monotonicity of $\ell$ and $\ell\ge1$ are needed for this implication.
+\end{proof}

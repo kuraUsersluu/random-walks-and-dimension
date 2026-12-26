@@ -1,0 +1,29 @@
+\section{A prescribed sequence at all times}\label{sec:results}
+
+Write $p_n=P^n(o,o)$ for the return probabilities of a symmetric transitive Markov chain. Fix $0<\alpha<1$. We seek a law giving
+\begin{equation}\label{eq:return}
+                      p_n=\exp(-Cn^\alpha)\qquad(n\ge1)
+\end{equation}
+with a prescribed $C>0$. The first part of the following theorem takes place on the integers with a fixed distribution of independent increments. The converse allows arbitrary countable state spaces.
+
+\begin{theorem}\label{thm:stable}
+If
+\begin{equation}\label{eq:constant}
+                     C\ge\alpha^{\alpha-1}(1-\alpha)^{-\alpha},
+\end{equation}
+there exists a symmetric law of full support on $\Z$ satisfying~\eqref{eq:return}. Conversely there is an absolute constant $c>0$ such that every symmetric transitive chain satisfying~\eqref{eq:return} has
+\[
+                  C\ge\frac{c}{\alpha(1-\alpha)} .
+\]
+As $\alpha\downarrow0$ one necessarily has $\liminf\alpha C\ge\frac{1}{2}$, uniformly in the choice of the chain.
+\end{theorem}
+
+The product of the right side of~\eqref{eq:constant} with $\alpha(1-\alpha)$ is $\alpha^\alpha(1-\alpha)^{1-\alpha}$, between $\frac{1}{2}$ and one. Thus the two bounds give the same order at both endpoints.
+
+At the level of comparison up to constants and scaling of time, Saloff-Coste and Zheng \cite[Theorem~1.7, Remark~1.8 and Example~2.2]{SCZ} give examples on groups of polynomial growth, including $\Z$, using weak logarithmic moments. For a logarithmic weight of order $\eta>0$ the rate is a stretched exponential of exponent $\frac{1}{1+\eta}$. Prescribing the entire sequence~\eqref{eq:return} also determines a probability measure on the spectrum.
+
+Indeed the spectral measure $\rho$ at $\delta_o$ is supported on $[-1,1]$, with moments $p_n$. Let $S_\alpha$ be positive with Laplace transform $\EE e^{-sS_\alpha}=e^{-s^\alpha}$. The desired measure is the distribution of
+\[
+                         X=\exp(-C^{1/\alpha}S_\alpha).
+\]
+It has the right moments, which determine a measure on a compact interval by polynomial approximation. We first construct a Fourier multiplier with this distribution. Next we obtain the restriction for small $\alpha$ from a bound on the upper tail of any diagonal spectral measure with support $[0,1]$. The third moment supplies the restriction near one.

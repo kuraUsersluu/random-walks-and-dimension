@@ -1,0 +1,77 @@
+\section{Returning in a prescribed number of steps}
+
+Let $P$ temporarily be any transition matrix on a countable set, reversible for positive finite weights $\pi(x)$ normalized by $\pi(o)=1$. For $m\ge0$, the function $P^m(x,o)$ gives the probability of a return to $o$ in $m$ more steps from $x$, allowing intermediate visits. Write $\EE_n$ for expectation under the bridge of length $n$.
+
+\begin{lemma}\label{lem:neighbor}
+If $0\le m\le l\le k$ are integers of the same parity, then
+\begin{equation}\label{eq:prescribed}
+ \EE_{k+l} P^m(X_k,o)
+ \ge \frac{p_{k+m}^3}{p_{k+l}\,p_{2k-l+m}}
+ \ge \frac{p_{k+m}^2}{p_{k+l}}
+ \ge \EE_o P^m(X_k,o).
+\end{equation}
+In particular, for simple random walk on a regular graph and odd $k\ge l\ge1$,
+\[
+             \EE(qu)\ge b^2,\qquad
+             \PP_n(X_k\sim o)\ge\frac bc\,\PP_o(X_k\sim o).
+\]
+\end{lemma}
+
+\begin{proof}
+Use the inner product on $\ell^2(\pi)$ and put
+\[
+ f(x)=P^m(x,o),\qquad u(x)=P^l(x,o),\qquad q(x)=P^k(x,o).
+\]
+By reversibility, $\pi(x)f(x)=P^m(o,x)$ is a probability distribution. Also $u,q$ are positive on the support of $f$, by adding pairs of reversed steps. Let $g$ be real and supported on a finite subset of this support. For $W=P^{l-m}$, reversibility and nonnegative entries give
+\[
+       \langle g,Wg\rangle
+           \le \sum_{x:f(x)>0}\pi(x)\frac{u(x)}{f(x)}g(x)^2.
+\]
+Indeed $Wf=u$, and the difference is half the sum over $x,y$ in the support of $f$ of
+$\pi(x)W(x,y)f(x)f(y)(\frac{g(x)}{f(x)}-\frac{g(y)}{f(y)})^2$.
+Since $l-m$ is even, Cauchy--Schwarz now gives
+\[
+ \begin{aligned}
+  \langle g,q\rangle^2
+  &=\langle P^{(l-m)/2}g,P^{k-(l-m)/2}\delta_o\rangle^2\\
+  &\le p_{2k-l+m}\langle g,Wg\rangle
+  \le p_{2k-l+m}\sum_{x:f(x)>0}\pi(x)\frac{u(x)}{f(x)}g(x)^2.
+ \end{aligned}
+\]
+Take $g=\frac{fq}{u}$ on successively larger finite subsets and zero elsewhere. Cancelling the common factor before passing to the limit yields
+\[
+                 \sum_{x:f(x)>0} P^m(o,x)\frac{q(x)^2}{u(x)}
+                    \le p_{2k-l+m}.
+\]
+Thus with $Y$ distributed according to $P^m(o,\cdot)$,
+\[
+  p_{k+m}^3
+  =(\EE q(Y))^3\le (\EE q(Y)^{3/2})^2
+  \le p_{2k-l+m}\,\EE[q(Y)u(Y)] .
+\]
+By reversibility and the Markov property,
+\[
+ \EE[q(Y)u(Y)]
+ =\sum_x P^k(o,x)P^l(x,o)P^m(x,o)
+ =p_{k+l}\EE_{k+l}P^m(X_k,o).
+\]
+This proves the first inequality in \eqref{eq:prescribed}. The remaining ones follow from $p_{2k-l+m}\le p_{k+m}$, $p_{k+l}\le p_{k+m}$ and $\EE_o P^m(X_k,o)=p_{k+m}$. Here even returns are positive and nonincreasing since $P$ is a self-adjoint contraction. On a regular graph take $m=1$, so $Y$ is a uniform neighbor and $P(X_k,o)=\frac{\one_{\{X_k\sim o\}}}{D}$.
+\end{proof}
+
+\subsection{Odd cycles}
+
+On a bipartite graph the origin is inaccessible at time $k$, so Lemma~\ref{lem:neighbor} suffices. The bound is strict unless $b=c$. Since $k+1<n$, this equality forces the spectral measure at $o$ to be supported on $\{0,\pm1\}$, so $p_4=p_2=\frac{1}{D}$. Every two-step endpoint has probability at most $\frac{1}{D}$ and the sum of their squared probabilities is $p_4$. Thus every such endpoint has probability $\frac{1}{D}$, hence the same neighbor set as $o$. This forces $K_{D,D}$.
+
+Degree one and complete graphs are now covered. The only remaining graphs of degree at most two are odd cycles of length $N\ge5$. Here we can compare directly.
+
+For odd $j$ write $a_j=p_j$ and $b_j=p_{j+1}$. By reflection the two neighbors have probability $b_j$ at time $j$. On the cycle the odd-time probabilities are largest there and smallest at $o$. Indeed, label the vertices by odd residues modulo $2N$, reduced modulo $N$, so the origin corresponds to $N$. At time one the masses are decreasing in distance from zero on the $2N$-cycle. Two more steps average the masses at the odd residues $i-2,i,i+2$ with weights $\frac{1}{4},\frac{1}{2},\frac{1}{4}$. This preserves the order by subtraction at consecutive odd residues, using reflection at both ends.
+
+We also have $2b_j+a_j>\frac{3}{N}$. To see this, remove the mass $\frac{1}{N}$ at the eigenvalue one from the spectral probability at $o$, and normalize the remainder. Its second moment is $\frac{N-2}{2N-2}>\frac{1}{4}$, since $p_2=\frac{1}{2}$. The ratios of consecutive absolute moments are nondecreasing by Cauchy--Schwarz. Each ratio of order $j+1$ to order $j$, $j\ge1$, is therefore greater than $\frac{1}{2}$, so $|a_j-\frac{1}{N}|<2(b_j-\frac{1}{N})$.
+
+The two observations give
+\[
+ b_l-c=\sum_y P^k(o,y)\big(b_l-P^l(o,y)\big)
+      \ge a_k(N b_l-1).
+\]
+Since $b_l-a_l<3(b_l-\frac{1}{N})$, for $a_k>0$ we obtain
+$(2b_k+a_k)(b_l-c)>a_k(b_l-a_l)$, the strict form of \eqref{eq:goal} for $D=2$. For $a_k=0$ the same strict inequality follows from $b_l>c$, since $p_4<p_2$ gives spectral mass at $0<|\lambda|<1$.

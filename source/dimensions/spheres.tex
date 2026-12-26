@@ -1,0 +1,49 @@
+\section{Stopping when each sphere is hit in proportion to mass}\label{sec:spheres}
+
+We now fix a stronger collection of data at the root. In Theorem~\ref{thm:ladder} even the entire function $T_o$ will be shared by the walks. First we check the restriction imposed by the additional volume bound.
+
+\subsection{The upper dimension under polynomial volume growth}
+
+Suppose $T_o(v)=v^{\frac{2}{d}+o(1)}$ and $m(B_n)\lesssim n^d$, where $d>2$. Theorem~\ref{thm:range} gives $4-\frac{4}{d}\le2a\le2b$. To prove $2b\le d$, let $Z_t$ be simple random walk on $\Z$ started at zero and $C_k$ the Chebyshev polynomial determined by $C_k(\cos\theta)=\cos(k\theta)$. Taking real parts in $\EE e^{i\theta Z_t}=(\cos\theta)^t$ and using the spectral theorem gives
+\[
+ P^t=\EE C_{|Z_t|}(P).
+\]
+Each polynomial has operator norm at most one and connects only pairs at distance at most its degree. Apply the identity to normalized point vectors and use $\EE e^{uZ_t}\le e^{\frac{tu^2}{2}}$ to obtain the Carne--Varopoulos bound
+\[
+ P^t(o,x)\le2\sqrt{\frac{m(x)}{m(o)}}\exp\{-\dist(o,x)^2/(2t)\}.
+\]
+Since $\sqrt{m(x)}\le m(x)$, summation on dyadic annuli outside radius $A\sqrt{t\log t}$ gives an upper bound
+$C\sum_{j\ge0}(2^{j+1}A\sqrt{t\log t})^d t^{-\frac{4^j A^2}{2}}=o(1)$ for $A$ sufficiently large. Cauchy--Schwarz on the remaining ball gives $p_{2t}(o,o)\gtrsim(t\log t)^{-\frac{d}{2}}$. This proves the last bound in \eqref{eq:triangle}.
+
+\subsection{An exact formula from first entrances}
+
+Let the support be locally finite. Write $S_i$ for the spheres, $B_n$ for the closed balls, $\tau_i$ for the first arrivals at $S_i$, and $V_n=m(B_n)$. Define
+\[
+ g_n(x)=\frac{1}{m(x)}\EE_o\sum_{j<\tau_{n+1}}\one_{\{X_j=x\}},
+ \qquad R_n=g_n(o),\qquad R_{-1}=0 .
+\]
+As before $L=I-P$ and $f=\frac{\one_{\{o\}}}{m(o)}$. The key condition is
+\begin{equation}\label{eq:sphere}
+ \PP_o(X_{\tau_n}=x)=m(x)/m(S_n)\qquad (x\in S_n,\ n\ge1).
+\end{equation}
+The potential $g_n$ is zero off $B_n$. By counting arrivals and using reversibility,
+\begin{equation}\label{eq:balance}
+ m(x)Lg_n(x)=\one_{\{o\}}(x)-\PP_o(X_{\tau_{n+1}}=x).
+\end{equation}
+Thus $g_n$ is the voltage for one unit of current from $o$ to the grounded sphere $S_{n+1}$, and $R_n$ is the corresponding resistance. In particular, the outward current at each grounded vertex is the exit mass there.
+
+\begin{proposition}\label{prop:spheres}
+Under \eqref{eq:sphere}, set $H_n=\EE_o\tau_{n+1}$ and $H_{-1}=0$. Then
+\begin{align}
+ H_n-H_{n-1}&=V_n(R_n-R_{n-1}),\label{eq:step}\\
+ T_o(v)&=\sum_{n\ge0}V_n(R_n-R_{n-1})(1-V_n/v)_+.\label{eq:spherecost}
+\end{align}
+For $V_n\le v\le V_{n+1}$, an optimal rule is to sample a radius independently and stop on first hitting its sphere. Assign probability $\frac{m(S_i)}{v}$ to $i\le n$ and the remaining probability to $n+1$.
+\end{proposition}
+\begin{proof}
+Use $g_{-1}=0$. For $n\ge1$ the function $g_n-g_{n-1}$ is harmonic on $B_{n-1}$. Stopping at $\tau_i$ for $i\le n$ takes place in the finite ball $B_n$. Optional stopping and \eqref{eq:sphere} show that its $m$-average on $S_i$ equals its value at $o$. Integrate over $B_n$ to get \eqref{eq:step}, also immediate for $n=0$.
+
+The stated rule fills the entire allowance on $B_n$ by \eqref{eq:sphere}, including the initial mass at $S_0=\{o\}$. Its density of departures $u$ vanishes off $B_n$ and satisfies $Lu=f-\frac{1}{v}$ on $B_n$ by counting arrivals. Every competing finite-mean rule has a nonnegative departure density $w$ satisfying $Lw\ge f-\frac{1}{v}$. Thus $w\ge u$ by the minimum principle on $B_n$. The expected time of the stated rule is the sum over $j$ of the mean increment $H_j-H_{j-1}$ times the probability that the selected radius exceeds $j$. That probability is $(1-\frac{V_j}{v})_+$. This gives \eqref{eq:spherecost}. For $v<V_0$ one stops immediately.
+\end{proof}
+
+The number of visits to $o$ before $\tau_{n+1}$, including time zero, has the geometric law on $\{1,2,\ldots\}$ with mean $m(o)R_n$, by restarting at each return. Thus the common data in Theorem~\ref{thm:ladder} follow once $m$, \eqref{eq:sphere} and the sequence $R_n$ have been fixed. This argument uses the marginal distributions of the first entrances. In particular, it works when the distance process has memory.

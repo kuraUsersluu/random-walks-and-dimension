@@ -1,0 +1,35 @@
+\section{Hilbert compression and the logarithmic examples}\label{sec:compression}
+
+Recall that the Hilbert compression exponent is the supremum of the $a\in[0,1]$ for which a Lipschitz map $F$ satisfies
+\[
+             \|F(g)-F(h)\|\ge c |g^{-1}h|^a\qquad(g\ne h).
+\]
+For equivariant compression the map must be an orbit map for an affine isometric action.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:rates}]
+Normalize the vectors $v_j$ used in Proposition~\ref{prop:return} to unit length. Denote right translation on $\ell^2(G)$ by $T_g v(y)=v(yg)$. For $0<\epsilon<1$ use the cocycle
+\[
+             F(g)=\bigoplus_{j\ge j_0}
+                       2^{(1-\epsilon)j}(T_g v_j-v_j).
+\]
+The differences at the generators have norm $O(2^{-j})$ before weighting, as verified there. Thus the sum converges on generators and hence on all words by the cocycle identity. It gives a Lipschitz orbit map. By Lemma~\ref{lem:write} each point of $\supp v_j$ has length at most $C4^j\log(e+j)$, since the integer field has total absolute value $O(4^j)$. If $|g|>2C4^j\log(e+j)$ the two supports in that component are disjoint. Taking the largest such $j$ and adjoining the bounded cocycle $g\mapsto T_g\one_{\{e\}}-\one_{\{e\}}$ for the remaining short words gives every power below $\frac{1-\epsilon}{2}$. Let $\epsilon$ decrease to zero.
+
+For the unrestricted upper bound, take the sets with the support restrictions of $v_j$ and $|z|\le m$, $|f(x)|\le m$ for all $x$, where $m=2^{j-2}$. The fraction of points leaving these sets under each generator is $O(\frac{1}{m})$, by counting the two ends in the appropriate coordinate. Reflect attempted exits into holding, and start uniformly on the finite set. The resulting walk $Y_i$ is stationary and reversible. For a Lipschitz Hilbert map,
+\[
+    \EE\|F(Y_n)-F(Y_0)\|^2
+           \le n\,\EE\|F(Y_1)-F(Y_0)\|^2\lesssim n
+\]
+by diagonalization and $1-t^n\le n(1-t)$ on $[-1,1]$. Use any of the fixed symmetric finitely supported laws, for which the fraction of exits is still $O(\frac{1}{m})$ by telescoping. For fixed $n$ the chance of an attempted exit tends to zero. A compression power $a>\frac{1}{2}$ would therefore give $L(n)^{2a}\lesssim n$ by Jensen's inequality and passage to the limit, contrary to $L(n)\gtrsim \frac{n}{\log\log(10+n)}$. This proves both assertions on compression and completes the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:log}]
+Take
+\[
+                   u(n)=\sqrt n\,(\log\log(e^e+n))^\gamma .
+\]
+For dyadic $n=2^\ell$ with large $\ell$, $j_n\asymp\ell$ and $b_n\asymp (\log(e+\ell))^{2\gamma}$. Also $j_n$ is eventually nondecreasing, with successive differences at most one, since $\frac{t_{2n}}{t_n}\to\sqrt 2$. Thus~\eqref{eq:q} gives $q_j\asymp (\log(e+j))^{2\gamma}$. For the lower bound there, terms with $j_n<\frac{j}{2}$ gain a factor $2^{\frac{j}{2}}$ and the others have the required lower bound on $b_n$. In~\eqref{eq:return} use the index with $2^{3j}D_j\le n<2^{3j+3}D_{j+1}$. Then $j\asymp\log n$ and
+\[
+                R(n)\asymp4^j q_j\asymp\sqrt{n q_j}.
+\]
+Finally $k(N)\asymp(\log\log N)^{1-2\gamma}$ by the calculation in \paperref{budget}{sec:scope}. Indeed the dyadic times in $[N,N^2]$ force this lower bound. For the upper bound, multiplying $b_{2^\ell}$ by a large constant times $(\log\log N)^{1-2\gamma}$ dominates $3\log(e+\ell)$ for $2^\ell\le N^2$, and the terms above $N^2$ use $b_n\ge \frac{n}{N^2}$ when $t_n\le N$. Apply~\eqref{eq:rates}.
+\end{proof}

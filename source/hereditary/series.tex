@@ -1,0 +1,56 @@
+\section{An analytic sum outside the closed span}
+
+Fix $M,b,v$ as in Lemma~\ref{lem:cancellation}. The bounded function
+\[
+ h(x)=\sum_{j\ge0}\frac{b_j c_j}{|I_j|}\one_{I_j}(x)
+\]
+on $A$ defines a continuous functional $f\mapsto\int_A fh\dd x$ on every $L^p(A)$, $1\le p<\infty$. Equation~\eqref{eq:rows} gives
+\[
+ \int_A u_n h\dd x=\sum_{j\ge0}D_{nj}b_j=0 \qquad(n\ge1).
+\]
+Consequently this functional vanishes on $M_p(\Lambda)$.
+
+Consider the series and partial sums
+\[
+ g(z)=\sum_{n\ge1} v_n u_n(z),\qquad
+ S_j(z)=\sum_{n=1}^j v_n u_n(z) .
+\]
+Since $\log(c_n^{-1}y_n^{-\lambda_n})\le\frac{9T_n}{4}=o(\lambda_n)$, the series converges absolutely and uniformly on compact subsets of the open unit disk. All its coefficients at the exponents in $\Lambda$ are nonzero. On each fixed interval we may integrate term by term. In particular
+\begin{equation}\label{eq:mean}
+ \frac{c_j}{|I_j|}\int_{I_j}g(x)\dd x
+ =\sum_{n\ge1}D_{nj}v_n
+ =0\qquad (j\ge1).
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+For $j\ge1$ we have
+\[
+ \sup_{I_j}|g|\le C2^j\lambda_{j+1},\qquad
+ \sup_{I_j}|S_j|\le C/c_j .
+\]
+\end{lemma}
+\begin{proof}
+On $I_j$ the terms after $j+1$ contribute at most $2\sum_{n\ge j+2}e^{-T_n}$ by \eqref{eq:small}. To estimate the earlier terms, \eqref{eq:entries} and the two equalities at $n=j,j+1$ give
+\[
+ c_j\sum_{n=1}^{j+1}u_n(y_j)\le 2+(j-1)e^{-4T_j/5}\le C .
+\]
+This proves the bound for $S_j$. For $S_{j+1}$, differentiation in $t=-\log x$ on $[t_j,t_j+2^jc_j]$ gives
+\[
+ \left|\frac{\dd}{\dd t} S_{j+1}(e^{-t})\right|
+ \le 2\lambda_{j+1}\sum_{n=1}^{j+1}u_n(y_j)
+ \le C\lambda_{j+1}/c_j .
+\]
+The oscillation of $S_{j+1}$ on $I_j$ is therefore at most $C2^j\lambda_{j+1}$. The tail bound gives the same estimate for the oscillation of $g$. Its mean is zero by \eqref{eq:mean}, which proves the first assertion.
+\end{proof}
+
+For every fixed $1\le p<\infty$,
+\[
+ \sum_{j\ge1}\int_{I_j}|g(x)|^p\dd x
+ \le C^p\sum_{j\ge1}2^jc_j(2^j\lambda_{j+1})^p<\infty,
+\]
+since $\log\lambda_{j+1}=O_M(j\log(j+1))$ and $c_j\le e^{-T_j}$. The function is bounded on $I_0$. We can now sum its integrals over the disjoint intervals. Equations~\eqref{eq:mean} and \eqref{eq:first} give
+\[
+ \int_A g h\dd x=\frac1{|I_0|}\int_{I_0}g(x)\dd x
+ =\sum_{n\ge1}D_{n0}v_n>\tfrac12 .
+\]
+Thus $g|_A\notin M_p(\Lambda)$. The order of summation matters here. The array of absolute values $|v_n D_{nj}b_j|$ has divergent sum already on $j=n$.

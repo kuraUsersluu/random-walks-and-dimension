@@ -1,0 +1,48 @@
+\section{The distance from either end}\label{sec:ends}
+
+Assume $a>1$. We continue to use $x$ with $n=x^2W(x)$. For even $j\le \frac{n}{2}$ the bridge density on the first $j$ steps is at most
+\begin{equation}\label{eq:density}
+            p_{n-j}/p_n\le\exp(j f(n)/n)\le\exp(C_1 j/x^2),
+\end{equation}
+by the even entry bound and concavity. For the observation time $j$ take $z$ with $j=zW(z)$. Thus
+\[
+       v(j)=W(z),\qquad \frac{v(j)^2}{j}=\frac{j}{z^2},
+       \qquad m_n(j)=W(\min\{x,z\}).
+\]
+
+\subsection*{Upper estimate}
+
+For $z\le\epsilon x$, with $\epsilon>0$ a sufficiently small fixed constant, the factor in \eqref{eq:density} is absorbed by half the exponent in \eqref{eq:fast}. Hence
+\[
+                  \PP_n(d(o,X_j)>C v(j))\le C e^{-c v(j)^2/j}.
+\]
+For $z\ge\epsilon x$, the scale $m_n(j)$ is at least $\epsilon^b F(n)$, so we use the upper bound for the whole path from Section~\ref{sec:profile}.
+
+\subsection*{Lower estimate}
+
+Put $y=\min\{x,z\}$ and first take $j\le\delta n$ for a small fixed $\delta>0$ to be chosen. Use \eqref{eq:small} at
+\[
+                       b_0 y/32<k=k_i\le b_0 y
+\]
+with $0<b_0<1$ small and $y$ sufficiently large. The loss from \eqref{eq:density} is absorbed into the first term of \eqref{eq:small} by taking $C_1 b_0^2<\frac{c}{2}$. The resulting term is at most $C\exp(-\frac{c' j}{z^2})$. Moreover
+\[
+                j/k\ge W(y),\qquad L_i\gtrsim_{b_0} W(y).
+\]
+For the second term take $E$ to be a ball of radius $c_2 W(y)$. By reducing $c_2$ this term is at most $\exp(-c_3 W(y))$ before conditioning. Both constants are chosen after $b_0$. To pay for conditioning use
+\[
+       j/x^2\le
+       \begin{cases}
+           W(z)/x,& z\le x,\\
+           \delta W(x),& z\ge x .
+       \end{cases}
+\]
+Thus for $\delta$ sufficiently small and $x$ sufficiently large the second term is at most $\exp(-\frac{c_3 W(y)}{2})$ after conditioning. If $y=z$ then $W(y)\ge \frac{j}{z^2}$. If $y=x$ then $W(y)=F(n)$. This proves the desired lower estimate in this time range. For $\delta n\le j\le \frac{n}{2}$ use the simultaneous central estimate.
+
+\subsection*{Summation}
+
+The function $\frac{v(t)^2}{t}$ grows at least as a power. Indeed $\frac{v(t)}{v(h)}\ge(\frac{t}{h})^{\frac{a}{1+a}}$ for $t\ge h$ by \eqref{eq:growth} and \eqref{eq:clocks}. Grouping times between $2^l h$ and $2^{l+1}h$ gives
+\[
+ \sum_{j\ge h}\exp(-c v(j)^2/j)
+              \le C\exp(-c' v(h)^2/h),
+\]
+since $\frac{v(h)^2}{h}\ge h^{\frac{a-1}{a+1}}$. Also $\frac{v(n)^2}{n}\le F(n)$, since $n=zW(z)=x^2W(x)$ implies $z\ge x$. Hence the terms $n\exp(-c F(n))$ are absorbed as well. Use the estimate from time $\frac{h}{2}$ on for even times, changing constants by \eqref{eq:growth}. Insert the odd times by the one-step distance bound and cover the second half by reversal. Bounded $h$ is covered by increasing the prefactor of the exceptional probability. This completes the proof of Theorem~\ref{thm:functions}.

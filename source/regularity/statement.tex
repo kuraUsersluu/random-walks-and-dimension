@@ -1,0 +1,91 @@
+\section{Energy and transition probabilities}\label{sec:setup}
+
+A Poincar\'e inequality puts a lower bound on the energy needed to separate two large parts of a ball. An upper bound on annular capacity supplies an inexpensive way of separating the ball from its exterior. If both bounds use the same function of the radius, that function measures the time to leave the ball for a reversible random walk. We prove this directly on the vertex set and obtain a characterization by transition probabilities. A second issue concerns the time at which a lower estimate is valid. Even for a walk of period one, some positive transition probabilities can be exponentially smaller than the estimate at the next step.
+
+Let $G$ be a connected graph with at least two vertices, graph distance $d$ and degree at most $D$. Distinct neighbors have symmetric conductances $c_{xy}\in[c_0,C_0]$ with $c_0>0$. Allow $0\le c_{xx}\le C_0$ and set all other conductances to zero. For $1<p<\infty$ we use
+\[
+ \cE_p(f;U)=
+ \sum_{\substack{\{x,y\}\text{ edge}\\x,y\in U}} c_{xy}|f(x)-f(y)|^p,
+ \qquad f_U=\frac1{|U|}\sum_{x\in U} f(x)
+\]
+with the mean defined for finite nonempty $U$. Each edge occurs once. Write $\cE_p(f)$ for the full energy. Balls are closed, $V_x(r)=|B(x,r)|$ and $aB=B(x,ar)$ for $B=B(x,r)$.
+
+Let $\Psi$ be an increasing homeomorphism of $[1,\infty)$ onto itself, extended by one below one. Consider the following three conditions at all centers and radii $r\ge1$ with one fixed $\lambda\ge1$.
+\begin{align}
+ |2B|&\le C|B|, \tag{VD}\label{eq:VD}\\
+ \sum_B |f-f_B|^p&\le C\Psi(r)\cE_p(f;\lambda B)
+                   \quad\text{for every } f, \tag{PI}\label{eq:PI}\\
+ \inf_\phi \cE_p(\phi)&\le C |B|/\Psi(r).
+                      \tag{Cap}\label{eq:Cap}
+\end{align}
+Here $0\le\phi\le1$, $\phi=1$ on $B$ and $\phi=0$ off $2B$. If $2B$ is the entire graph the constant one is admissible. For finite graphs it suffices to check radii through the diameter. Constants in implications are uniform given the displayed data, $p,D,c_0,C_0$ and the constants in the hypotheses. They may change from line to line. We use $\lesssim$ for inequality up to such a factor and $\asymp$ for comparison in both directions.
+
+\subsection{The elliptic conclusion}
+
+Call $u$ superharmonic at $x$ for the $p$-energy if
+\[
+ \sum_{y\sim x}c_{xy}|u(x)-u(y)|^{p-2}(u(x)-u(y))\ge0 ,
+\]
+where equal values contribute zero. The reverse inequality defines subharmonicity and equality defines harmonicity. We specify when a growth condition of the following form is used,
+\begin{equation}\label{eq:powers}
+ c(R/r)^{\beta_-}\le\frac{\Psi(R)}{\Psi(r)}
+         \le C(R/r)^{\beta_+},
+ \qquad R\ge r\ge1,\quad 0<\beta_-\le\beta_+<\infty .
+\end{equation}
+
+\begin{theorem}\label{thm:elliptic}
+Assume \eqref{eq:VD}, \eqref{eq:PI} and \eqref{eq:Cap} on a finite or infinite graph.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $u$ is harmonic in $B(x,2r)$ and nonnegative there and on its neighbors, then
+\[
+ \sup_{B(x,r)}u\le C\inf_{B(x,r)}u .
+\]
+If $u$ is harmonic in $B(x,t)$, then for some $\theta>0$,
+\[
+ \osc_{B(x,s)}u\le C(s/t)^\theta\osc_{B(x,t)}u,\qquad 1\le s\le t.
+\]
+\item Fix $K>1$. On finite graphs with $K\le2$ assume in addition \eqref{eq:powers}. For every $z$ and $R\ge1$ there is a function $\phi$ with values in $[0,1]$, equal to one on $B(z,R)$ and zero at $d(z,\cdot)\ge KR$, satisfying
+\begin{equation}\label{eq:HC}
+ \cE_p(\phi)\le C_K\frac{V_z(R)}{\Psi(R)},\qquad
+ |\phi(x)-\phi(y)|\le C_K\left(\frac{d(x,y)}R\right)^{\theta_K}
+\end{equation}
+for some $\theta_K>0$ and all $x,y$.
+\end{enumerate}
+\end{theorem}
+
+The finite graph distinction in (ii) concerns uniformity over families. Section~\ref{sec:scope} gives a counterexample for every $1<K\le2$ without \eqref{eq:powers}. On infinite graphs the three energy and volume assumptions imply \eqref{eq:powers} with $\beta_-=p$.
+
+\subsection{The quadratic case}
+
+Let $P(x,y)=\frac{c_{xy}}{m(x)}$ where $m(x)=\sum_y c_{xy}$. For the resulting walk write $\tau_U=\inf\{n\ge0:X_n\notin U\}$. For $n\ge1$ define
+\[
+ r_n=\Psi^{-1}(n),\qquad
+ \Phi(d,n)=\sup_{s\ge1}\left(\frac d s-\frac n{\Psi(s)}\right).
+\]
+Throughout, $n$ is a reachable time from $x$ to $y$ if $P^n(x,y)>0$.
+
+\begin{theorem}\label{thm:kernel}
+For $p=2$ on an infinite graph the following statements are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Conditions \eqref{eq:VD}, \eqref{eq:PI} and \eqref{eq:Cap} hold.
+\item The scale satisfies \eqref{eq:powers} with $\beta_->1$, and for $d=d(x,y)$ and $n\ge1$,
+\begin{equation}\label{eq:HK}
+ \frac{c}{V_x(r_n)}e^{-C\Phi(d,n)}
+ \le P^n(x,y)+P^{n+1}(x,y)
+ \le \frac{C}{V_x(r_n)}e^{-c\Phi(d,n)} .
+\end{equation}
+The lower bound is required for $d\le n$ and the upper bound for all $d$.
+\end{enumerate}
+Under either statement $\EE_x\tau_{B(x,r)}\asymp\Psi(r)$ for $r\ge1$. The two bounds in \eqref{eq:HK} hold with $P^n(x,y)$ alone at every reachable time if and only if both of the following conditions hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The positive holding probabilities, if any, have a common positive lower bound.
+\item The transition graph is bipartite or each vertex admits an odd closed walk of uniformly bounded length. A holding step counts as a loop.
+\end{enumerate}
+The single-time constants can also depend on the bounds in \textup{(a)} and \textup{(b)}.
+\end{theorem}
+
+\subsection{Relation to earlier results}
+
+Grigor'yan and Telcs \cite[Theorem~3.1]{GT} assume a uniform lower bound on edge transition probabilities and characterize power scale heat kernel bounds by doubling, elliptic Harnack and mean exit time estimates, or by the corresponding resistance estimates. Telcs \cite[Theorems~4.13, 4.16 and 4.17]{Tel} gives a general scale version under control of transition weights. In the theory of local Dirichlet spaces Eriksson-Bique \cite[Theorems~1.1 and 3.3]{EB} obtains a heat kernel characterization for quadratic forms and derives the cutoff Sobolev inequality from doubling, Poincar\'e and capacity estimates for $p$-energies. Yang \cite[Theorem~2.3]{Yang} derives elliptic Harnack from doubling, Poincar\'e and a cutoff Sobolev inequality. Murugan \cite[proof of Lemma~4.6, p.~25]{Carpets} applies this approach on cables of carpet graphs.
+
+We adapt the blending of averages and the truncation comparison in \cite[Lemmas~1.6 and 3.1]{EB} to edges. We first estimate the interior energy of a subharmonic function. A bound on adjacent values then controls the number of dyadic truncations contributing to the same edge. The resulting lower estimate for superharmonic functions also works where a cutoff attains a prescribed boundary value. In the heat kernel proof, the small exceptional set estimate and the interior oscillation bound suffice. A discounted exit probability gives the time scale, and the operator $(I-P^2)P^n$ controls the spatial variation of the averaged kernel. For the converse we use a walk reflected on a larger ball and a time average of a ball indicator.

@@ -1,0 +1,98 @@
+\section{The modulus profile}
+
+A lower bound on the modulus of paths between balls measures the cost of separating two entire balls. A Poincar\'e inequality measures the cost of separating sets of large volume, which can have empty interior at the relevant scale. We study the loss in passing from the first lower bound to the second. Our criteria depend on the rate at which modulus can decrease as the two balls shrink around their centres.
+
+Fix $1\le p<\infty$, $Q\ge1$, $\beta>0$ and set $\zeta=Q-\beta$. We allow a family $\G$ of connected simple undirected graphs $G=(V,E)$ with at least two vertices each, including a single infinite graph. Degrees are uniformly bounded. Use closed balls in graph distance and counting measure. Assume
+\begin{equation}\label{eq:vd}
+ \frac{|B(z,t)|}{|B(z,s)|}\le C_0(t/s)^Q
+ \qquad(1\le s\le t\le\diam G).
+\end{equation}
+Include the degree bound in $C_0$. In part of the paper we use the stronger Ahlfors regularity assumption
+\begin{equation}\label{eq:ar}
+ C_0^{-1}t^Q\le \#B(z,t)\le C_0t^Q
+ \qquad (z\in V,\ 1\le t\le \diam G)
+\end{equation}
+with $C_0$ independent of $G$. For $U\subset V$, put
+\[
+ E_U(f)=\sum_{\{u,v\}\in E,\ u,v\in U}|f(u)-f(v)|^p.
+\]
+A uniform Poincar\'e inequality means that for some $C_P,\lambda\ge1$,
+\begin{equation}\label{eq:pi}
+ \sum_{u\in B}|f(u)-f_B|^p\le C_P t^\beta E_{\lambda B}(f)
+\end{equation}
+for every graph in the family, every ball $B=B(z,t)$ of radius $t\ge1$ and every $f:V\to\R$. Here $f_B$ denotes the arithmetic mean.
+
+For a family of paths $\mathcal P$, its edge modulus is
+\[
+ \Mod_p(\mathcal P)
+ =\inf\left\{\sum_{e\in E}\sigma(e)^p:
+       \ \sigma\ge0,\quad
+       \sum_{e\in\gamma}\sigma(e)\ge1\quad(\gamma\in\mathcal P)\right\}.
+\]
+For paths between disjoint sets the families used in the proofs are closed under loop erasure, so simple paths suffice. We count edge occurrences with multiplicity. If $\mathcal P$ consists of all paths in $U$ between two disjoint nonempty subsets of $U$, the modulus equals the infimum of $E_U(f)$ over functions equal to $0$ and $1$ on the respective sets. Indeed, absolute edge differences are admissible. Conversely, for any admissible density take its path distance in $U$ from the first set, capped at $1$.
+
+For $A\ge3$, $L\ge2$ and $T\ge1$, define
+\begin{align}
+ c_{L,T}(A)
+ &=\inf_{G\in\G,\ x,y\in V,\ r=d(x,y)\ge T}
+ \frac{\Mod_p(\mathcal P_{A,L}(x,y))}{r^\zeta}, \label{eq:profile}\\
+ \mathcal P_{A,L}(x,y)
+ &=\{\gamma\subset B(x,Lr):
+     \gamma\text{ joins } B(x,r/A)\text{ to } B(y,r/A)\}.\notag
+\end{align}
+The infimum of the empty set is $+\infty$. The normalization is $r^{Q-\beta}=r^\zeta$.
+To allow both parameters to depend arbitrarily on $A$, put
+\[
+ c(A)=\sup_{2\le L<\infty,\ 1\le T<\infty} c_{L,T}(A).
+\]
+This is nonincreasing in $A$. We use $\log^+t=\max(0,\log t)$ for $t>0$, with $\log^+(\frac{1}{0})=+\infty$ and $\log^+(\frac{1}{\infty})=0$. Terms with infinite denominator are zero.
+
+\begin{theorem}\label{thm:endpoint}
+Suppose \eqref{eq:vd} holds. Assume either $\zeta<1$ or $p=\zeta=1$. There exists $A_0$, depending only on $p,\beta,Q,C_0$, such that $c(A)>0$ for one $A\ge A_0$ implies \eqref{eq:pi}. One can take $\lambda=2$.
+\end{theorem}
+
+Murugan and Shimizu \cite[Theorem~4.2]{MS} prove the implication for $1-p\le\zeta<1$ under a modulus hypothesis at every fixed relative radius. Their Problem~12.1 asks about removing the restriction $\zeta<1$. Theorem~\ref{thm:endpoint} gives the endpoint for $p=1$. A reduction to indicators forces a change of median to occur in a single step. For $p>1$ many small changes can add up to the same oscillation. The next theorem quantifies this distinction.
+
+We use the following upper bound on annular capacity. For each ball $B=B(z,t)$ of radius $1\le t\le\diam G$ there is a function $\psi$ into $[0,1]$ such that
+\begin{equation}\label{eq:cap}
+ \psi|_B=1,\qquad \psi|_{V\setminus 2B}=0,\qquad
+ E_V(\psi)\le C_0 t^\zeta .
+\end{equation}
+For $\beta=p$ this follows from \eqref{eq:ar} by a distance cutoff, increasing $C_0$. If a capacity bound is given only up to a fixed positive fraction of the diameter, one can cover a larger $B$ by boundedly many smaller balls of radius comparable to $t$ and take the maximum of their cutoffs. This works also with open balls, using centres in $B$ and radii at most $\frac{t}{4}$. At bounded radii an indicator suffices.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:ar} and \eqref{eq:cap} with $\beta\ge p$ and $\zeta\ge1$. If \eqref{eq:pi} fails, the following conclusions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $\zeta=1$ and $p>1$,
+\begin{equation}\label{eq:series}
+ \sum_{j\ge2}
+ \frac{2^{j(Q-1)}}{\big(1+\log^+(1/c(2^j))\big)^{p-1}}<\infty .
+\end{equation}
+\item For $\zeta>1$,
+\begin{equation}\label{eq:super}
+ \sum_{j\ge2}
+ \left(2^{j(Q+p\beta/(\zeta-1))}c(2^j)\right)^{(\zeta-1)/(p+\zeta-1)}<\infty .
+\end{equation}
+\end{enumerate}
+The sums are bounded in terms of $p,\beta,Q,C_0$ alone.
+\end{theorem}
+
+For instance, at $\zeta=1$ and $p>1$ the lower bound
+\[
+ c(A)\ge c_* \exp\!\left(-C_* A^{(Q-1)/(p-1)}(\log A)^{1/(p-1)}\right)
+\]
+forces \eqref{eq:pi}, since the terms of \eqref{eq:series} are then bounded below by a positive multiple of $\frac{1}{j}$. For $\zeta>1$ write $S_*=Q+\frac{p\beta}{\zeta-1}$. Then
+\[
+ c(A)\ge c_* A^{-S_*}(\log A)^{-(p+\zeta-1)/(\zeta-1)}
+\]
+forces \eqref{eq:pi} by \eqref{eq:super}. Section~\ref{sec:scope} gives the converse constructions for general positive nonincreasing lower bounds.
+
+When \eqref{eq:pi} fails, the diameters in the family must be unbounded, by comparison along shortest paths. Taking $r$ arbitrarily large in \eqref{eq:profile}, the cutoff on $B(x,\frac{r}{A})$ gives
+\begin{equation}\label{eq:capcost}
+ c(A)\le C A^{-\zeta}
+ \qquad (A\ge3)
+\end{equation}
+under \eqref{eq:cap}. At $A=3$ one can reduce the outer factor to $\frac{3}{2}$ by a bounded covering. A distance cutoff in the same argument gives $c(A)=0$ if $\beta<p$ under \eqref{eq:vd} alone. At the opposite extreme, $\zeta\le 1-p$ gives \eqref{eq:pi} directly by applying H\"older's inequality on paths through the centre and using $|B(z,t)|\le Ct^Q$ for $t\ge1$.
+
+\subsection*{Proof strategy}
+A small energy relative to oscillation gives two large sets of well-controlled centres, one at each extreme of a function. A probability measure on paths between small balls about two such centres produces paths on which the function barely varies. Therefore near one endpoint the value on the path differs from the median on a surrounding ball. The smaller the radii at which this discrepancy arises, the less energy one individual path might need. To account for this, we bound the expected mass a sparse part of a path can place on a set of points whose local energies are large. The key is to test a path meeting a ball by the upper capacity of that ball. This works at the radius of the median comparison, independently of the mesh. The absence of any loss at small mesh permits $\beta>p$.

@@ -1,0 +1,70 @@
+\section{From a signed measure to a path}\label{sec:reduction}
+
+Write $t^0=1$ also at zero. A finite complex Borel measure $\mu$ on $[0,\infty)$ is subject to the two bounds
+\begin{equation}\label{eq:budgets}
+ \int\dd|\mu|\le1,\qquad \int t^n\dd|\mu|(t)\le1 .
+\end{equation}
+These are the moments of the variation with exponents zero and $n$. For real $0\le s\le n$ write $H_\mu(s)=\int t^s\dd\mu(t)$. A zero of multiplicity $m$ at an interior exponent $\lambda$ means that $\mu$ annihilates $t^\lambda(\log t)^i$ for $0\le i<m$, using the continuous extension at zero. The derivatives exist by \eqref{eq:budgets}.
+
+\begin{theorem}\label{thm:measure}
+Let $n>0$ be real and $\Lambda$ a finite multiset in $[0,n)$ of size $d$, with zero allowed at most once. Suppose $\mu$ satisfies \eqref{eq:budgets} and $H_\mu$ vanishes on $\Lambda$ with the prescribed multiplicities. There is a real signed measure $\sigma$ on exactly $d+1$ points of $[0,\infty)$ satisfying the same zero conditions and
+\[
+ \int\dd|\sigma|=\int t^n\dd|\sigma|(t)=1.
+\]
+Its support contains zero exactly when $0\in\Lambda$. For every $0<s<n$ outside $\Lambda$,
+\begin{equation}\label{eq:dom}
+ |H_\mu(s)|\le |H_\sigma(s)|,\qquad
+ \operatorname{sgn}H_\sigma(s)
+     =\operatorname{sgn}\prod_{\lambda\in\Lambda}(s-\lambda).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path} assuming Theorem~\ref{thm:measure}]
+Scale $M$ by $m_n^{-\frac{1}{n}}$ so that its new $m_n$ equals one. Let $E$ be its spectral resolution. Push $\langle f,E(\dd u)g\rangle$ forward by $t=|u|$, multiplying first by $\operatorname{sgn}u$ when $r$ is odd. The measure obtained satisfies \eqref{eq:budgets} by spectral Cauchy--Schwarz. Indeed for each nonnegative bounded Borel function $b$,
+\[
+ \int b(u)\dd|\langle f,E(\cdot)g\rangle|(u)
+ \le \langle f,b(M)f\rangle^{1/2}\langle g,b(M)g\rangle^{1/2}
+\]
+by Cauchy--Schwarz first on the projections in a partition and then on the sum, followed by simple function approximation. Take $b=1,|u|^n$ on the spectrum. The moments of parity $r$ are the required matrix elements. Use Theorem~\ref{thm:measure} with
+\[
+ \Lambda=\{j:0\le j<r,\ j\equiv r\bmod2\},\qquad d=\lfloor r/2\rfloor .
+\]
+In particular the resulting signed measure $\sigma$ has $H_\sigma(r)>0$.
+
+Split the absolute mass at each positive node $t$ equally between $t$ and $-t$, retaining any mass at zero. This gives a probability measure on exactly $r+1$ points. In its real $L^2$ space take $A$ to be multiplication by $u$, and take the unit vectors
+\[
+ v(u)=1,\qquad w(u)=
+ \operatorname{sgn}\sigma(\{|u|\})
+ \begin{cases}
+ 1,& r\ \text{even},\\
+ \operatorname{sgn}u,& r\ \text{odd}.
+ \end{cases}
+\]
+The odd case has no node at zero. The vectors have identical spectral measures for $A$ and absolute $n$th moment one. Their mixed moments satisfy
+\[
+ \langle v,A^j w\rangle=
+ \begin{cases}H_\sigma(j),&j\equiv r\bmod2,\\0,&\text{otherwise}.\end{cases}
+\]
+
+Orthonormalize $1,u,\ldots,u^r$ in that order, choosing positive leading coefficients. They are independent by the distinctness of the nodes. The matrix $J$ of $A$ is tridiagonal by degree and symmetry, has zero diagonal by parity, and has positive adjacent entries by the leading coefficients. The first vector is $v$. The last is $w$ since $w$ is orthogonal to the lower powers and $\langle v,A^r w\rangle>0$. Thus \eqref{eq:dom} gives all the desired inequalities. Reversing the basis gives another such tridiagonal matrix with the same spectral measure at its first coordinate. That measure determines the orthonormal polynomials with positive leading coefficients, hence all the entries. This proves reflection invariance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:walk}]
+Apply Theorem~\ref{thm:path} in $\ell^2(\pi)$ with $M=P$, $f=\frac{\one_{\{o\}}}{\sqrt{\pi(o)}}$ and $g=\frac{\one_{\{x\}}}{\sqrt{\pi(x)}}$. Fewer than $r$ steps cannot reach $x$. We have $m_n=\sqrt{p_n(o)p_n(x)}>0$ and
+\[
+ \langle f,P^k g\rangle\langle g,P^{n-k} f\rangle
+      =P^k(o,x)P^{n-k}(x,o)
+      \le m_n (J^k)_{0r}(J^{n-k})_{r0}.
+\]
+Take a strictly positive eigenvector $h$ of $J$ for its largest eigenvalue $\rho$, which exists by irreducibility and nonnegativity. The kernel
+\[
+ Q(i,j)=\frac{J_{ij}h(j)}{\rho h(i)}
+\]
+is a Markov kernel reversible for weights $h(i)^2$. It is invariant under reflection by uniqueness of the positive eigenvector up to scale. In the bridge the eigenvector ratios telescope and the powers of $\rho$ cancel, giving
+\[
+ \PP_0(Y_k=r\mid Y_n=0)=
+       \frac{(J^k)_{0r}(J^{n-k})_{r0}}{(J^n)_{00}}
+       =(J^k)_{0r}(J^{n-k})_{r0}.
+\]
+Divide the preceding inequality by $p_n(o)$. For the other parity replace $r$ by $r+1$. Every smaller index of that parity is still less than $r$, and if $r+1>\frac{n}{2}$ at least one time interval is too short.
+\end{proof}

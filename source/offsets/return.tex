@@ -1,0 +1,54 @@
+\section{Return probabilities}\label{sec:return}
+
+\begin{proposition}\label{prop:return}
+Whenever~\eqref{eq:degree} holds, every symmetric finitely supported generating law on $G$ satisfies
+\begin{equation}\label{eq:return}
+            R(n)\asymp\inf_{j\ge j_0}
+                 \left(4^j q_j+\frac{n}{4^j}\right)
+                       \qquad(n\text{ large}).
+\end{equation}
+In particular $R(n)\lesssim u(n)$.
+\end{proposition}
+\begin{proof}
+Write $r=2^j$, $m=\frac{r}{4}$. For $s\in\Z$ put $\phi_m(s)=(1-\frac{|s|}{m})_+$. Use the finitely supported vector
+\[
+ v_j(\lambda,(f,z))=
+    \one_{\{\supp f,\ \supp\lambda\ \subseteq[-m,m],\ \lambda(x)\in K_j\ \forall x\}}
+                     \phi_m(z)\prod_{|x|\le m}\phi_m(f(x)).
+\]
+The logarithm of its support size is $O(r D_j+r\log r)=O(r D_j)$. On the support, a right additive switch uses a coefficient in $K_j$ and preserves $v_j$. This switch is an involution, so it preserves the vector everywhere. For the shifts and the integer changes the squared norm of the difference is $O(r^{-2}\|v_j\|_2^2)$, by the one-dimensional ratio
+\[
+        \sum_{s\in\Z}(\phi_m(s+1)-\phi_m(s))^2
+                        \lesssim m^{-2}\sum_{s\in\Z}\phi_m(s)^2 .
+\]
+For the integer changes apply the ratio at each fixed cursor. By telescoping, the same estimate holds for each step of the given law. If $P$ denotes its right convolution operator, spectral Jensen and the triangle inequality on the translates of a point mass give
+\[
+ (1-C/r^2)^{2n}\|v_j\|_2^2\le\|P^n v_j\|_2^2
+                  \le e^{-R(n)}\|v_j\|_1^2
+\]
+for all sufficiently large $r$. Thus $R(n)\lesssim rD_j+\frac{n}{r^2}$. For the finitely many smaller radii use $R(n)\lesssim n$ by repeating a two-step return.
+
+\subsection*{Independent additions by short words}
+
+At each $x\in[-r,r]$ an entire basis of $K_j$ can be reached by individual conjugates of the additive switch of length $O(r)$. To see this, denote the product in~\eqref{eq:degree} at level $i$ by $a_i$. A basis is
+\[
+             \prod_{i=j_0}^j a_i^{h_i},\qquad
+           0\le h_{j_0}<D_{j_0},\qquad
+           0\le h_i<D_i/D_{i-1}\quad(i>j_0).
+\]
+Indeed $a_i$ generates each field extension and the relative degrees after the first are at most four. To obtain the product at $x$ set $f$ at each offset of level $i$ equal to $\sum_{\ell=i}^j h_\ell$. All entries have size $O(1+j)$, at $O(j^5)$ positions within distance $O(r)$. This costs $O(r+j^6)=O(r)$ including the travel. Conjugate the switch by this base word ending at $x$.
+
+There are $(2r+1)D_j$ independent commuting binary additions of this kind. As in \paperref{envelopes}{sec:return}, every nonempty finite $A$ of size at most $\exp(c rD_j)$ satisfies, for small $c>0$,
+\[
+                   \sum_s\mu(s)|As\triangle A|\gtrsim |A|/r .
+\]
+Indeed a smaller left boundary than $\frac{\epsilon |A|}{r}$ gives, by telescoping, probability at least $1-C\epsilon$ of remaining in $A$ under each of the additions for a uniform point in $A$. Extend their vectors to a basis of the additive group. Conditional on the base and on all other bits of the additive field, each of the chosen bits is then fair with probability at least $1-C\epsilon$ and otherwise fixed. The entropy chain rule gives $\log|A|\ge(2r+1)D_j(1-C\epsilon)\log2$. Invert sets for the right boundary.
+
+For clarity, the rest of the boundary argument in \paperref{envelopes}{sec:return} uses only this bound. It passes to even words by adjoining one odd translate if the even subgroup has index two. Integration over level sets of squares gives energy at least $c'r^{-2}$ for unit vectors of support size at most $\exp(c''rD_j)$ under $Q=P^2$. Truncating $Q^l\one_{\{e\}}$ from below by subtracting $\exp(-c''rD_j)$ and taking the positive part preserves at least half its norm as long as its squared norm exceeds $4\exp(-c''rD_j)$. Positivity of $Q$ then gives decay by a factor at most $1-\frac{c'''}{r^2}$ per step until this threshold is crossed. Consequently
+\[
+                R(n)\gtrsim\min\{rD_j,n/r^2\}-O(1).
+\]
+Consecutive $r^3D_j$ have ratio between eight and $32$. Take $j$ with $r^3D_j\le n<(2r)^3D_{j+1}$ to see that the lower bound matches the upper one. This proves~\eqref{eq:return}.
+
+For dyadic $n$ with $j_n\ge j_0$, take $j=j_n$ in the upper estimate. Then $4^j q_j\le t_n b_n=u(n)$ and $\frac{n}{4^j}\le4u(n)$. When $t_n<4^{j_0}$ use $R(n)\lesssim n$. For times between $n$ and $2n$, the cost is bounded by $R(2n)\le 2 R(n)$ by symmetry and concatenation, while $u$ is nondecreasing.
+\end{proof}

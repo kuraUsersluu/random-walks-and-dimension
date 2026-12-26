@@ -1,0 +1,31 @@
+\section{A shorter time window}\label{sec:moment}
+
+We give an alternative to \eqref{eq:flat} that will also be useful for estimating the cost of changing a path's duration. The original window meets two requirements. It retains almost all the weight of $r-1$ gaps by \eqref{eq:short}, and its deletion changes a return probability by a factor close to one. If the gaps have shorter tails the required window can be reduced.
+
+\begin{proposition}\label{prop:moment}
+The bridge conclusions of Theorem~\ref{thm:poisson} and Corollary~\ref{cor:critical} also hold if, for some $0<\delta<1$,
+\begin{equation}\label{eq:alternative}
+ -\log u_n=o(n/\log n),\qquad
+ \sup_{h:u_h>0}\ \sum_{1\le i\le h^\delta} i\,\frac{v_i u_{h-i}}{u_h}<\infty .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:return} the second assumption gives $\sum_i i v_i<\infty$ by passing to the limit in each partial sum. Choose $S$ as in \eqref{eq:window} with the lower condition weakened to $\frac{S}{\log n}\to\infty$. The first assumption permits this choice. Lemma~\ref{lem:shift} gives the same shift estimate. For $h\ge\sqrt n$ the terms $h^\delta<i\le \frac{h}{2}$ contribute $O(h^{-\frac{\delta}{2}})$ by \eqref{eq:visit}. Thus
+\[
+   \sum_{i\le h/2}\min(i,S)\frac{v_i u_{h-i}}{u_h}
+           \le C+O(S h^{-\delta/2})=O(1).
+\]
+This gives error $O(\frac{1}{S})$ in \eqref{eq:half} by using the shift estimate up to $S$ and the last display for larger $i$. Both truncated first moments in the proof of \eqref{eq:convolution} are now bounded by constants, so the relative errors are $O(\frac{k}{S})$ in place of $O(\frac{k}{\sqrt S})$. This proves \eqref{eq:short} at the new window size as well. The overlap estimates and the integration in \eqref{eq:integral} use only these bounds, $S\le(\log n)^3$, $S\to\infty$ and the last condition in \eqref{eq:window}. They apply without further changes. In the small-level bound for Corollary~\ref{cor:critical} use $(q+\frac{C'}{S})^{r-1}\lesssim_C q^{r-1}$ for $r\le C\log n$.
+\end{proof}
+
+\begin{corollary}\label{cor:lamps}
+Under \eqref{eq:slow}, the bridge conclusions of Theorem~\ref{thm:poisson} hold.
+\end{corollary}
+\begin{proof}
+We prove the estimate
+\begin{equation}\label{eq:smaller}
+ \frac{v_i u_{h-i}}{u_h}\le C\exp\big(-c i/(\log i)^\beta\big)
+                   \qquad(2\le i\le h^\delta)
+\end{equation}
+for some fixed $0<\delta<1$ and admissible $h$. Indeed the even-moment comparison in Lemma~\ref{lem:shift} gives $\frac{u_{h-i}}{u_h}\le C\exp(\frac{Ci}{(\log h)^\beta})$ for positive terms with $i\le \frac{h}{2}$. At large $i$ use $v_i\le u_i\le\exp(-\frac{c' i}{(\log i)^\beta})$ and choose $\delta$ so that $C\delta^\beta<\frac{c'}{2}$. Enlarge the constant for bounded indices. This gives the uniform first moment in \eqref{eq:alternative} and its other condition follows from $\beta>1$.
+\end{proof}

@@ -1,0 +1,30 @@
+\section{The input supplied by the return probabilities}\label{sec:scope}
+
+\subsection{The spectrum and its upper tail}
+
+The dyadic levels in~\eqref{eq:R} use the actual spectral distribution. In particular they retain intervals where $F$ is constant. If a bound $b(s)\le u(s)$ is all that is available, then~\eqref{eq:laplace} gives
+\[
+                 F(t)\ge e^{-u(s)}-e^{-st}
+\]
+by separating $\frac{T}{s}\le t$ from its complement. This estimate can be optimized over $s$. For $u(s)=Cs^\alpha$, requiring $st>(1+\epsilon)u(s)$ leads to the correct power $t^{-\frac{\alpha}{1-\alpha}}$ for a bound on $-\log F(t)$. The sharper coefficient in Lemma~\ref{lem:tauber} uses both sides of~\eqref{eq:regular} to locate the scale of $Z$ under exponential weighting. The proof of the moment formula uses that coefficient at every fixed multiple of $\frac{1}{n}$.
+
+For $q>1$ the Hausdorff--Young inequalities in \paperref{renyi}{thm:bounds} use a single spectral moment at time $\frac{qn}{q-1}$ in the finite order case. The comparison in Theorem~\ref{thm:model} retains the entire distribution of $M_n$. Sending $q$ to one in~\eqref{eq:constants} gives a bounded cost precisely because the comparison still uses these levels.
+
+The model and the original chain need not have comparable entropy. For example, let $0<\gamma\le\frac{1}{2}$ and use the symmetric example in \paperref{interlaced}{thm:optimal}. Its step entropy is finite. Its abelian model from Theorem~\ref{thm:model} has infinite entropy at each time. Indeed Lemma~\ref{lem:tauber} at $\alpha=\frac{1}{2}$ and the scale in~\eqref{eq:scale} give
+\[
+                 -\log F(t)\sim\frac{h}{t}
+                          \big(\log\log(1/t)\big)^{2\gamma}
+                  \quad(t\downarrow0),
+\]
+where $2\sqrt h$ is the coefficient of $\sqrt s(\log\log s)^\gamma$. The integral of this function near zero diverges. Thus $\EE R_n=\infty$ and~\eqref{eq:shift} proves the assertion. The same conclusion holds at $\gamma=0$. For bounds under restrictions on step information see \paperref{constants}{thm:rate} and \paperref{budget}{thm:entropy}.
+
+\subsection{Normality and the spectral radius}
+
+Normality enters twice. It lets $U^n$ preserve the tested subspace in~\eqref{eq:test}, and it makes one function $F$ work for every power of $P$. At a single time on a group one can still use the polar decomposition of $(P^*)^n$ itself. In fact the positive-time spectral projections of its modulus and those of the modulus of its adjoint have equal diagonal. To see this, write $A$ for the partial isometry times the square root of a spectral weight $D$ supported on positive singular values, as in~\eqref{eq:cut}. The two weights are $A^*A$ and $AA^*$. On a group $A$ commutes with left translations, so the sum of the squared absolute entries in the identity row equals that in the identity column by inversion. The proof of Lemma~\ref{lem:rank} then works with the distribution of these singular values in place of that of $|P|^n$. Without a relation among the distributions at different times the resulting sequence of levels has no prescribed maximum law. For a normal walk the collision probability itself can be unrelated to the return probability. A deterministic shift on $\Z$ has collision probability one and return probability zero at all positive times. The block estimate in \paperref{interlaced}{prop:blocks} gives a lower-limit version of~\eqref{eq:critical} for group walks without a normality assumption, in terms of the largest atom.
+
+If $\rho<1$, then $F(t)=0$ on $0\le t<-\log\rho$. The levels in~\eqref{eq:R} would be infinite with positive probability. There is also a direct obstruction to~\eqref{eq:return} on the binary group. Any step law there gives mass at least $1-\epsilon$ to some finite subgroup $V_m$. Staying in that subgroup at each step has probability at least $(1-\epsilon)^n$, so the even return probability is at least $2^{-m}(1-\epsilon)^{2n}$ by symmetry and Cauchy--Schwarz. Taking $2n$th roots and then $\epsilon\downarrow0$ gives spectral radius one. Thus exponential decay of even returns cannot be preserved by this abelian construction. In that range \paperref{renyirate}{thm:derivative} gives sharp estimates on the linear rates near order two for symmetric group walks.
+
+
+\subsection{The effect of rounding on entropies}
+
+For every fixed $q>1$, \paperref{levels}{thm:binary} and \paperref{levels}{thm:precision} compute the model's entropy at order $q$ to bounded error from the distribution of its levels. In particular it differs from $b(\frac{qn}{q-1})$ by $O_q(\log(2+b(\frac{qn}{q-1})))$. For the bridge, logarithmic derivatives of the spectral moments also enter. The example in \paperref{levels}{sec:rounding} shows that rounding can then change the leading expression by an unbounded amount, even for a power-law cost known to bounded error.

@@ -1,0 +1,42 @@
+\section{Two distinctions at the diffusive scale}\label{sec:results}
+
+Let $X_n$ be simple random walk from the identity on the Cayley graph of an infinite finitely generated group. Write
+\[
+          D_n=|X_n|,\qquad M_n=\max_{0\le j\le n}|X_j|,
+                 \qquad L(n)=\EE D_n
+\]
+for word length, maximum distance and mean distance. The walk is diffusive if $L(n)\asymp\sqrt n$, and diffusive along a subsequence if $\liminf_n \frac{L(n)}{\sqrt n}<\infty$. It is cautious if for every $c>0$,
+\[
+                    \limsup_n\PP(M_n\le c\sqrt n)>0.
+\]
+Here $\lesssim$ denotes a constant factor bound and $\asymp$ a bound in both directions.
+
+Erschler and Zheng \cite[pp.~3 and~23, Questions~1.2 and~6.1]{EZ2} ask about convergence in law of $\frac{D_n}{L(n)}$ for diffusive walks and for groups admitting controlled F{\o}lner pairs. Recall that such pairs are finite nonempty sets $F'_r\subset F_r$ for every integer $r\ge1$, with
+\[
+   |F_r|\le C|F'_r|,\qquad d(F'_r,G\setminus F_r)\ge r,
+                       \qquad F_r\subset B(e,Cr).
+\]
+
+\begin{theorem}\label{thm:limits}
+There is a group with controlled F{\o}lner pairs and a diffusive simple random walk for which $\frac{D_n}{L(n)}$ does not converge in law. In fact no deterministic positive normalization gives a finite limit in law other than zero. The group is locally finite by cyclic, and the Cayley graph has degree $32$.
+\end{theorem}
+
+The two conditions of diffusivity along a subsequence and cautiousness are compared in \cite[p.~1367, (1.1)--(1.2)]{EZ}. Cautiousness implies diffusivity along a subsequence. In fact \paperref{quantiles}{thm:small} gives
+\[
+                 \PP(D_n\le r)\,\EE M_n\le 4r+2.
+\]
+Thus one fixed multiple of $\sqrt n$ and the endpoint in place of the maximum suffice for this implication.
+
+\begin{theorem}\label{thm:cautious}
+There is a simple random walk on a locally finite by cyclic group such that
+\begin{equation}\label{eq:failure}
+       \liminf_{n\to\infty}\frac{L(n)}{\sqrt n}<\infty,\qquad
+       \lim_{n\to\infty}\PP(D_n\le c\sqrt n)=0
+                       \quad\text{for some }c>0 .
+\end{equation}
+In particular the walk is diffusive along a subsequence and is not cautious. For every $m\ge3$ there is also a simple walk satisfying~\eqref{eq:failure} on a nonbipartite cubic Cayley graph of girth $m$.
+\end{theorem}
+
+The last section also gives an exact criterion for diffusivity at all times within our construction.
+
+Both examples use switches at a distance, as in the diagonal products of \cite[Sections~2 and~3]{BZ}. Here we use cycles of length $2k$ with the switches at opposite points. If the shortest alternating word for one lamp has length $l$, every path producing it must travel at least $(l-1)k$. Indeed each change of switch type takes the cursor to the opposite point. On the other hand, $l$ circuits suffice to write words of length at most $l$ at all the lamps together. This makes the largest lamp length relevant. The first example uses the large number of lamps to realize a long alternating word somewhere. The second needs to bound the largest length while keeping most individual lengths large. We do this by choosing the geometry of the translation lattice of each lamp group.

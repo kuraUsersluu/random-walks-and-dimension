@@ -1,0 +1,134 @@
+\section{A recurrent graph for the optimized test}\label{sec:stages}
+
+We now turn to the counterexample in Theorem~\ref{thm:optimized}(ii). The parameter $d$ from the preceding sections is no longer used. Here and below the local construction parameters refer to this graph. Constants may depend on $\ell$, the parameter $\delta$ of \eqref{eq:tailcondition} and the fixed exponent chosen below, but are independent of the indices of stages, chambers and budgets. We will arrange that the contribution of a stage of resistance $R$ is at most a constant times $\frac{R}{S}$, apart from summable errors. The parameter $S$ measures the spacing between groups. The stages with $R=1$ force recurrence while their spacings grow fast enough to make the sum of $\frac{R}{S}$ finite.
+
+In a stage, parallel paths carry the walk between its two ends. Each group consists of chambers of the same size attached to these paths. Chamber sizes double from one group to the next. Thus a given volume budget determines a group beyond which at least half of each chamber must be excluded. The attachments of these later groups begin well before the walk reaches the end of the stage. They allow current to escape from the permitted set, reducing the expected occupation of chambers that fit the budget. We first arrange the positions and lengths of the attachments. The absolute sizes of the chambers can then be chosen last.
+
+\subsection{Finite graphs used in the construction}
+
+We first construct a finite graph on any prescribed number $M\ge2$ of vertices with maximum degree at most $64$ and an absolute constant $C_*$ such that
+\begin{equation}\label{eq:gap}
+ \sum_x(f(x)-\bar f)^2
+ \le C_*\sum_{\{x,y\}\in E}(f(x)-f(y))^2.
+\end{equation}
+Here $\bar f$ is the unweighted mean. Write $\cE(f)$ for the sum of squared differences on the right, without the constant $C_*$. We recall a short existence proof. Take $32$ independent uniform permutations, join each point to its images and discard loops and duplicate edges. For a given $s\le \frac{M}{2}$, the probability that some $s$-set has fewer than $\frac{s}{2}$ outside neighbors is at most
+\[
+ \binom Ms\binom M{\lfloor s/2\rfloor}\left(\frac{3s}{2M}\right)^{32s}
+ \le\left[e\sqrt{2e}\left(\frac Ms\right)^{3/2}
+ \left(\frac{3s}{2M}\right)^{32}\right]^s .
+\]
+Indeed, all images of the set must lie in its union with some $\lfloor \frac{s}{2}\rfloor$ other vertices. The bracket is less than $\frac{1}{3}$ for $\frac{s}{M}\le\frac{1}{2}$, so a graph with the required expansion exists. For a nonnegative $h$ supported on at most half the vertices, integrate the edge boundary of $\{h^2>t\}$ over $t$ to get
+\[
+ \tfrac12\sum_x h(x)^2
+ \le\sum_{\{x,y\}\in E}|h(x)^2-h(y)^2|
+ \le\left(128\sum_x h(x)^2\right)^{1/2}\cE(h)^{1/2}.
+\]
+Apply this to the positive and negative parts of $f$ minus a median. Their energies sum to at most $\cE(f)$, which proves \eqref{eq:gap}. 
+To reduce the degree, replace each vertex by a cycle of length $65$. At each cycle use distinct vertices for the old incident edges. Reserve one unused vertex as a possible attachment point. The resulting graph has maximum degree three, and each reserved vertex has degree two. The estimate \eqref{eq:gap} still holds with a larger absolute constant. Indeed, write $b_i$ for the mean on cycle $i$. Summing the variance bound on a cycle gives
+\[
+ \sum_i\sum_{x\text{ on }i}|f(x)-b_i|^2\le 65^2\cE(f)
+\]
+by taking paths inside each cycle. For each old edge $\{i,j\}$, with new endpoints $x,y$, use
+\[
+ |b_i-b_j|^2\le 3\big(|b_i-f(x)|^2+|f(x)-f(y)|^2+|f(y)-b_j|^2\big).
+\]
+Summing and applying \eqref{eq:gap} to $(b_i)$ on the old graph bounds $65\sum_i(b_i-\bar f)^2$ by another absolute multiple of $\cE(f)$. This proves the claim. We now call the modified graphs chambers, denote their full size by $M$, and use $C_*$ for the enlarged constant. Every sufficiently large multiple of $65$ is available, with $\frac{M}{65}$ reserved vertices.
+
+\subsection{The choice of scales}
+
+Assume \eqref{eq:tailcondition} and choose an integer $q\ge6$ with $q\delta\ge8$. For integers $n\ge1$ set
+\[
+ \begin{aligned}
+  h_n&=\ell(4^{2qn})+4^{4n}\Theta(4^{qn}),\\
+  r_n&=\sup_{m\ge n}\min(h_m,m^2)2^{-(m-n)/4},\qquad
+  \mathcal G=\{n:h_n\le n^2\}.
+ \end{aligned}
+\]
+The term with $\Theta$ will control the time spent in a chamber beyond a truncation level. The envelope $r_n$ allows the coefficients of consecutive scales to change in one direction only at a bounded rate. We claim
+\begin{equation}\label{eq:rseq}
+ 1\le r_n\le C n^2,\qquad r_{n+1}\le 2^{1/4}r_n,\qquad
+ \sum_{\substack{n\in\mathcal G\\ n\ {\rm odd}}}\frac1{r_n}=\infty .
+\end{equation}
+The first two estimates follow directly from the supremum. For large $n$, the terms with $m>2n$ are bounded by $m^2 2^{-\frac{m}{8}}\le1$. For $n\le m\le2n$, putting $y=4^{qn}$ gives
+\[
+ h_m\le\ell(y^4)+4^{8n}\Theta(y)\le\ell(y^4)+y^\delta\Theta(y).
+\]
+For $4^{-2q}y\le t\le y$ the last expression is at most $C(\ell(t^4)+t^\delta\Theta(t))$. Indeed $\frac{\ell(v)}{v^2}=\Phi(\frac{1}{v})$ and $\Theta(v)$ are nonincreasing. The integral in \eqref{eq:tailcondition} over that interval is therefore at most $\frac{C'}{r_n}$. Taking odd $n$ covers a tail of the integral. For $n\notin\mathcal G$, $r_n\ge n^2$, so these indices may be discarded. This proves \eqref{eq:rseq}.
+
+Take a large power of two $S$ with $n_1=2\log_2 S+1\in\mathcal G$. For $k\ge1$ define
+\begin{equation}\label{eq:coeff}
+ n_k=2\log_2 S+k,\quad a_k=4^{n_k}=S^4 4^k,\quad
+ \gamma_k=1/r_{n_k},\quad \mathcal K=\{k:n_k\in\mathcal G\}.
+\end{equation}
+Only indices $k\in\mathcal K$ will have chambers. In particular $1\in\mathcal K$. Fix the minimum allowed $S$ large enough that $\gamma_k^{-1}\le a_k$ and $\frac{16a_1^2 S^{-16}}{\gamma_1}\le1$ by \eqref{eq:rseq}. For each such $S$, $\sum_{k\in\mathcal K}\gamma_k=\infty$ and
+\begin{equation}\label{eq:pay}
+ \ell(a_k^{2q})\le\gamma_k^{-1}\quad(k\in\mathcal K),\qquad
+ \gamma_k/\gamma_l\le 2^{(l-k)/4}\quad(k\le l).
+\end{equation}
+
+Fix an increasing sequence of allowed values $S^{(0)},S^{(1)},\ldots$ with $S^{(r)}\ge2^r$. Put $L_s=2^{s+s_0}$ for $s\ge1$. Choose a strictly increasing sequence of stages $s_r$, $r\ge1$, at which we set $S_{s_r}=S^{(r)}$ and $R_{s_r}=1$. At all other stages set $S_s=S^{(0)}$ and $R_s=2^{-s}$. We choose $s_0$ and then $s_r$ so that in each stage, writing $L=L_s$, $S=S_s$, $R=R_s$,
+\begin{equation}\label{eq:attencond}
+ S\le L,\qquad \sum_{\substack{1\le k\le L\\k\in\mathcal K}}\gamma_k\ge 2048 S\log S .
+\end{equation}
+First ensure the two inequalities at $L_1$ for $S^{(0)}$, then wait as long as needed for each new $S$. This gives
+\begin{equation}\label{eq:two}
+ \sum_s R_s=\infty,\qquad \sum_s R_s/S_s<\infty .
+\end{equation}
+We have kept $L_{s+1}=2L_s$ even if the selected stages $s_r$ are very far apart. This will control the occupation of subsequent stages.
+
+\subsection{The paths and the attachments}
+
+In each stage put
+\begin{equation}\label{eq:parameters}
+ N=4^{20L},\quad Z=NS,\quad W=Z^4,\quad H=R Z^3,\quad \rho=\frac HW=\frac RZ,\quad b=\frac{a_L}{S}.
+\end{equation}
+Here $b=S^3 4^L$ is an integer, $b<\frac{N}{4}$, and $H$ is an integer multiple of $L$. All widths $W$ are powers of two, strictly increasing from stage to stage. Subscripts $s$ will distinguish the stages when necessary. We take $s_0$ sufficiently large from the outset that $\frac{H}{\sqrt W}=RZ\ge 4C_*$ and the final inequality for $U(Z)$ in \eqref{eq:start2} holds at every stage. Both follow uniformly from $1\le S\le L$, $R\ge2^{-s}$ and $L_{s+1}=2L_s$.
+
+Make $W$ disjoint parallel paths of length $HZ$ in each stage. For $0\le x\le Z$ with $Hx$ integral, the section at $x$ consists of the vertices at distance $Hx$ along the paths. A complete binary tree from the root $o$ has the first section of the first stage as its leaves.
+
+To connect stage $s$ to stage $s+1$, insert another chamber $\mathcal C_s$ with $W_s$ distinct input vertices and $W_s$ distinct output vertices, all reserved and with the two sets disjoint. Require the distance between the two sets inside the chamber to be at least $D_s$, a finite integer chosen in Section~\ref{sec:budget}. This can be done for every sufficiently large chamber size. Indeed the $D_s$-neighborhoods of the inputs contain at most $3W_s 2^{D_s}$ vertices by the degree bound. Join the vertices of the final section bijectively to the inputs by single edges. Join each output by one edge to the root of a separate complete binary tree with $\frac{W_{s+1}}{W_s}$ leaves. Identify these leaves bijectively with the first section of stage $s+1$.
+
+These connecting chambers have two roles. Inequality \eqref{eq:gap} keeps the resistance between the two sets small when the whole chamber is available. A walk confined to at most half of it is unlikely to cover the distance $D_s$ before it leaves the permitted set.
+
+In each stage there are $N-b$ groups with indices $b+1\le j\le N$. Group $j$ has one chamber for each $k\in\mathcal K$ with $1\le k\le L$. Their common vertex count $M_j$ doubles at each successive group of the stage. More precisely,
+\begin{equation}\label{eq:sizes}
+ M_j=B_s\,2^{j-b-1},\qquad b+1\le j\le N,
+\end{equation}
+where $B_s$ is a multiple of $65$ at least $65W_s$. We choose $B_s$ in Section~\ref{sec:budget}, subject to strict increase of chamber sizes across stages. Groups are ordered lexicographically by $(s,j)$. The connecting chamber $\mathcal C_s$ has size $B_s^\prime$ strictly between $M_N$ and $B_{s+1}$. We call the chambers indexed by $(j,k)$ ordinary chambers.
+
+Write $B=jS$. For each retained $k$ the corresponding chamber of group $j$ attaches at
+\begin{equation}\label{eq:attachment}
+ x_{j,k}=B-a_k+\frac{k-1}{L},\qquad
+ d_k=\left\lceil\frac{H a_k^2}{\gamma_k}\right\rceil .
+\end{equation}
+Join the $W$ vertices at this section to $W$ distinct reserved vertices of the chamber by disjoint paths of length $d_k$ with fresh interior vertices. Call these paths leads. Each section used lies strictly between $0$ and $Z$. The fractional part of $x_{j,k}$ determines $k$ and then $j$ is determined. The divisibility of $H$ by $L$ ensures that these are actual vertices.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.96cm,y=.82cm,>=Latex,font=\small]
+\foreach \y in {0,.29,.58}{
+  \draw[navy,thick] (0,\y)--(12.7,\y);
+}
+\draw[navy,densely dashed] (11.25,-.38)--(11.25,2.5) node[above] {$B=jS$};
+\foreach \x/\k/\y in {1.25/3/2.85,6.3/2/2.03,9.25/1/1.3}{
+ \foreach \i in {0,1,2}{
+    \draw[lake] (\x+.085*\i,.29*\i)--(\x+.085*\i,\y);
+    \fill[lake] (\x+.085*\i,.29*\i) circle (1.1pt);
+ }
+ \draw[fill=lake!8,draw=lake,rounded corners=2pt] (\x-.68,\y) rectangle ++(1.55,.66);
+ \node at (\x+.095,\y+.33) {$M_j$};
+ \node[anchor=west] at (\x+.26,.46*\y+.37) {$d_{\k}$};
+ \node[below] at (\x+.08,-.17) {$x_{j,\k}$};
+}
+\node[navy,above] at (3.86,.67) {$W$ parallel paths};
+\end{tikzpicture}
+\caption{Three chambers of one group, shown when indices 1 through 3 are retained. Each chamber has one lead from every path. Other groups attach at other sections. Distances are schematic.}
+\end{figure}
+
+The graph is connected, simple and of maximum degree at most three. In the final step we will make it regular. Beyond any fixed stage all paths communicate through later chambers. The union of finitely many stages and their connecting trees is finite. Thus the graph has one end.
+
+\begin{lemma}\label{lem:rec}
+The walk is recurrent for every choice of the chamber sizes.
+\end{lemma}
+\begin{proof}
+Each of the $HZ$ cuts across the parallel paths of a stage separates $o$ from infinity and contains $W$ edges. Each ordinary chamber attaches to just one section, and each connecting chamber lies between stages. None bypasses a cut. Ground a later section and send unit current from $o$ to it. Cauchy--Schwarz gives energy at least $\frac{1}{W}$ on each cut, hence at least $\frac{HZ}{W}=R$ per completed stage. The energy equals the Green density at $o$ for the killed chain, by the Green equation recalled below. Exhaustion and \eqref{eq:two} give recurrence.
+\end{proof}

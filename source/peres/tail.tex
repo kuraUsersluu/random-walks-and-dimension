@@ -1,0 +1,46 @@
+\section{The tail and the critical rate}\label{sec:tail}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+Condition~\eqref{eq:series} and Theorem~\ref{thm:information} force $I(Y;X_n)\to0$ for every finite observation. Indeed a strictly positive lower bound would give a fixed $\delta>0$ in~\eqref{eq:finite} for all $N$.
+
+For an indicator $Y=\one_{\{\xi_1=s\}}$, the mutual information is the expected relative entropy of its posterior with respect to its law. The inequality $\log t\le t-1$ shows that relative entropy dominates the squared $\ell^2$ distance of the square roots. Thus
+\[
+          \PP(\xi_1=s\mid X_n)\longrightarrow\mu(s)
+                          \quad\text{in }L^1 .
+\]
+Summing over a finite set of arbitrarily large $\mu$-mass and using that the expected posterior mass outside equals the $\mu$-mass outside gives
+\[
+               d_n=\EE\|\mathcal L(\xi_1\mid X_n)-\mu\|_{\rm TV}\to0 ,
+\]
+where total variation is half the $\ell^1$ distance.
+
+For $n\ge k$ the expected total variation distance in the theorem is bounded by $\sum_{i=1}^k d_{n-i+1}$. Indeed factor the conditional law by the chain rule and replace the factors from last to first by their unconditional laws. The average distance in the $i$th replacement is that of the first increment in a block of length $n-i+1$, after removing the preceding increments. This proves convergence in mean.
+
+For almost sure convergence, conditioning the first $k$ increments on $\sigma(X_n,X_{n+1},\ldots)$ gives the same law as conditioning on $X_n$, by independence of the increments after $n$. Reverse martingale convergence gives almost sure convergence on every atom to the corresponding conditional probability given the tail. The convergence in mean identifies these limiting probabilities as $\mu^{\otimes k}$. On a countable set, convergence on all atoms to a probability implies total variation convergence by restricting to a finite set of large limiting mass. The tail is independent of each finite initial segment, hence of the entire increment sequence and therefore of itself.
+
+If $f$ is bounded and $\mu$-harmonic, meaning $f(y)=\sum_s\mu(s)f(ys)$, then
+\[
+ \mu(s)(f(ys)-f(y))=
+        \EE[(\PP(\xi_1=s\mid X_n)-\mu(s))f(yX_n)]\longrightarrow0 .
+\]
+Right multiplication by every support element thus leaves $f$ unchanged, giving the coset assertion.
+
+Finally suppose $H(\mu)<\infty$. Then
+$H(X_n)-H(X_{n-1})=I(\xi_1;X_n)$ by conditioning on the first increment. For a finite observation $Y$ we have
+\[
+                 I(\xi_1;X_n)\le I(Y;X_n)+H(\xi_1\mid Y).
+\]
+Revealing $\xi_1$ on a finite set and assigning one symbol outside makes the last entropy arbitrarily small. The differences tend to zero, giving $H(X_n)=o(n)$.
+\end{proof}
+
+\begin{proof}[Proof of the information bound in Corollary~\ref{cor:rate}]
+Set $\delta=\min(1,N^{-1}\sum_{i=1}^N I(Y;X_i))$ and assume it is positive. Since $\frac{a_n^2}{n}\le K_N^2$ for $n\le N$, Theorem~\ref{thm:information} gives
+\[
+            (\log N)\exp(-C K_N^2/\delta)\lesssim (1+b)^2/\delta^2.
+\]
+Taking logarithms yields
+\[
+       \log\log N\le O_b(1)+2\log(1/\delta)+C K_N^2/\delta .
+\]
+Thus $\delta\lesssim_b \frac{K_N^2}{\log\log N}$. The average before truncation is at most $\max(1,b)\delta$, since $I(Y;X_i)\le H(Y)\le b$.
+\end{proof}

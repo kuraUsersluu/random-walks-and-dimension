@@ -1,0 +1,59 @@
+\section{The first return and the path between visits}\label{sec:bridges}
+
+Write $f_n=\PP_o(T=n)$ and $U(z)=\sum_{n\ge0}p_nz^n$. Splitting at the first positive visit gives, for $n\ge1$ and $0<z<1$,
+\[
+       p_n=\sum_{k=1}^n f_kp_{n-k},\qquad
+       \sum_{k\ge1} f_kz^k=1-\frac1{U(z)},\qquad
+       \sum_{n\ge0}\PP_o(T>n)z^n=\frac1{(1-z)U(z)} .
+\]
+The last equality follows by summing the tails, including the possibility $T=\infty$. These formulas determine the law of $T$ from the ordinary returns.
+
+Condition the walk to be back at time $n$ with $p_n>0$. This is the bridge of length $n$. On this bridge the probability of no intermediate visit is $\frac{f_n}{p_n}$. Counting visits, including both endpoints, gives mean
+\[
+                  \sum_{i=0}^n\frac{p_i p_{n-i}}{p_n}.
+\]
+For example, if $p_n>0$ eventually and both $p_n$ and $f_n$ are eventually nonincreasing, \paperref{first}{thm:criterion} with a single length gives, for $G_n=\sum_{i=0}^n p_i$,
+\[
+        f_n\sim\frac{p_n}{G_n^2}
+          \quad\Longleftrightarrow\quad
+        \sum_{i=0}^n\frac{p_i p_{n-i}}{p_n}\sim2G_n .
+\]
+The two ends of the bridge account for the factor two when visits in the middle are negligible. For walks with a period the same article gives a criterion using consecutive lengths. For an irreducible reversible chain on a countable space, \paperref{gaps}{thm:critical} gives, for $c>0$ and $\ell\in\R$,
+\[
+ G_n=c\log n+\ell\sqrt{\log n}+o(\sqrt{\log n})
+   \quad\Longrightarrow\quad
+ G_n^2\frac{f_n+f_{n+1}}{p_n+p_{n+1}}\longrightarrow1 .
+\]
+
+\subsection{A transitive graph}
+
+Let the walk now be simple random walk on an infinite connected locally finite vertex-transitive graph and assume transience. Put $\rho=\|P\|_{\ell^2\to\ell^2}$ for counting measure. Along times with $p_n>0$,
+\[
+          \frac{f_n}{p_n}\longrightarrow\frac1{U(1/\rho)^2},
+        \qquad
+          \frac{\#\{X_0,\ldots,X_{n-1}\}}{n}
+                   \longrightarrow\frac1{U(1/\rho)}
+               \quad\text{in bridge probability}.
+\]
+See \paperref{harmonic}{thm:main}. For $\rho=1$ the second constant is the ordinary escape probability $1-q$. For $\rho<1$, weighting by $\rho^{-n}$ increases the Green sum. On a bridge of a prescribed length this weighting leaves relative path probabilities unchanged, since every decomposition into excursions has the same total length.
+
+A quantitative estimate behind these conclusions is \paperref{barrier}{thm:main},
+\[
+             \PP_o(X_{2n}=o\mid X_{4n}=o)
+                     =\frac{p_{2n}^2}{p_{4n}}\le Cn^{-3/2}.
+\]
+The probability of a visit at any specified vertex also admits a distance bound. For simple walk on any infinite connected locally finite vertex-transitive simple graph and even $N$, \paperref{pointwise}{thm:three} gives
+\[
+       \PP_o(X_k=x\mid X_N=o)\le 3^{-\dist(o,x)^2/N}
+                                \qquad (0<k<N).
+\]
+There can be many vertices at a given distance. For each $\frac{1}{3}\le\gamma<1$ a fixed Cayley graph in \paperref{speeds}{thm:powers} has bridges with maximum distance of order $N^\gamma$ with probability tending to one as $N$ runs through even lengths.
+
+\subsection{The distribution across vertices}
+
+For a symmetric transition matrix let $p_n(x)=P^n(o,x)$, retaining $p_n=p_n(o)$ for returns. The bridge midpoint probabilities and the order-two entropy of the ordinary endpoint satisfy
+\[
+    \PP_o(X_n=x\mid X_{2n}=o)=\frac{p_n(x)^2}{p_{2n}},
+           \qquad -\log\sum_x p_n(x)^2=-\log p_{2n}.
+\]
+Thus an even return gives the sum of the squares. It does not specify which vertex carries each mass. In \paperref{renyi}{thm:oscillations}, walks with the same returns at every time have different leading constants for the Shannon entropy of these midpoint probabilities. For the law on $\Z$ in Section~\ref{sec:values}, the additional ordering of the Fourier transform gives estimates within a bounded additive error by \paperref{fourier}{thm:bridge}.

@@ -1,0 +1,67 @@
+\section{A bound by a spectral moment}\label{sec:moments}
+
+\begin{theorem}\label{thm:moment}
+Let $M$ be a bounded self-adjoint operator on a Hilbert space, and let $f,g$ be unit vectors such that
+\[
+ \langle f,M^i g\rangle=0\qquad(0\le i<r)
+\]
+for a nonnegative integer $r$. For integers $0<j<n$,
+\begin{equation}\label{eq:moment}
+ |\langle f,M^j g\rangle|
+ \le h_j(r)^{1-j/n}
+ \big(\langle f,|M|^n f\rangle\langle g,|M|^n g\rangle\big)^{j/(2n)} .
+\end{equation}
+More generally $h_j(r)$ can be replaced by any $H\in[0,1]$ for which a polynomial $Q$ of degree less than $r$ satisfies
+\begin{equation}\label{eq:residual}
+ |z^j-Q(z)|\le H+(|z|^j-1)_+\qquad(z\in\R).
+\end{equation}
+Here the zero polynomial is always admissible as a polynomial of degree less than $r$.
+\end{theorem}
+\begin{proof}
+Write $T_i(\cos u)=\cos(iu)$ for the Chebyshev polynomials. The polynomial identity
+\[
+ z^j=\EE T_{|S_j|}(z)
+\]
+follows at $z=\cos u$ by taking real parts in $\EE e^{iuS_j}=(\cos u)^j$. In the matrix element of $M^j$ we can therefore replace $t^j$ by
+\[
+ a^j\EE\big[T_{|S_j|}(t/a)\one_{\{|S_j|\ge r\}}\big]\qquad (a>0).
+\]
+For $|t|\le a$ its absolute value is at most $a^j h_j(r)$. For $|t|>a$ all the terms in the full expansion have the same sign, since $|S_j|$ has parity $j$. Each $|T_i(\frac{t}{a})|$ is at least one by $T_i(\cosh u)=\cosh(iu)$. Removing the degrees below $r$ thus removes at least $a^j(1-h_j(r))$ in absolute value. In both cases the bound is
+\begin{equation}\label{eq:cutoff}
+ a^j h_j(r)+(|t|^j-a^j)_+ .
+\end{equation}
+This verifies \eqref{eq:residual} for $H=h_j(r)$ by taking $a=1$ and $Q$ equal to the discarded terms. For any $Q,H$ satisfying \eqref{eq:residual}, subtract $a^j Q(\frac{t}{a})$ in the matrix element. Its absolute residual satisfies \eqref{eq:cutoff} with $H$ in place of $h_j(r)$.
+
+Write $E$ for the spectral resolution of $M$, and let $\nu$ be the total variation of $\langle f,E(\cdot)g\rangle$. For every nonnegative bounded Borel function $b$,
+\[
+ \int b\dd\nu\le
+ \langle f,b(M)f\rangle^{1/2}\langle g,b(M)g\rangle^{1/2}.
+\]
+For simple functions this follows by Cauchy--Schwarz first on each spectral projection and then on the resulting finite sum. Increasing approximation proves the assertion. In particular $\nu$ has mass at most one. Add its missing mass at zero to make it a probability.
+
+Integrating the scaled estimate gives, for every $u=a^j\ge0$ by continuity,
+\[
+ |\langle f,M^j g\rangle|
+ \le u H+\int (|t|^j-u)_+\dd\nu(t).
+\]
+We choose $u$ so that the two terms together integrate $|t|^j$ over the largest fraction $H$ of its values. Specifically, take $u$ with $\nu\{|t|^j>u\}\le H\le\nu\{|t|^j\ge u\}$. Keep all the mass above $u$ and just enough at $u$ to form a submeasure $\sigma\le\nu$ of mass $H$. This choice makes the right side exactly $\int |t|^j\dd\sigma$. By H\"older,
+\[
+ \int |t|^j\dd\sigma
+ \le H^{1-j/n}\left(\int |t|^n\dd\nu\right)^{j/n}.
+\]
+The spectral bound with $b(t)=|t|^n$ on the spectrum gives \eqref{eq:moment}.
+\end{proof}
+
+For the walk in Section~\ref{sec:statement} define
+\[
+ m_n=\langle\delta_o,|P|^n\delta_o\rangle .
+\]
+This moment is independent of the vertex and equals $p_n$ for even $n$. With $M=P$ on counting $\ell^2$, $f=\delta_o$, $g=\delta_x$, a walk of fewer than $r$ steps cannot reach $x$. Thus
+\begin{equation}\label{eq:each}
+ P^j(o,x)\le m_n^{j/n}h_j(r)^{1-j/n}\qquad (0<j<n).
+\end{equation}
+Multiplication at $j=k,l$ gives
+\begin{equation}\label{eq:both}
+ \PP_n(X_k=x)\le\frac{m_n}{p_n}h_k(r)^{l/n}h_l(r)^{k/n},
+\end{equation}
+proving \eqref{eq:line} for even $n$.

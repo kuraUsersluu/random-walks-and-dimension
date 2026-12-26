@@ -1,0 +1,58 @@
+\section{Several loops under one weight}\label{sec:loops}
+
+We now assume that $W$ is nonincreasing. The additional assumption will be used only for upper bounds on contributions from long gaps. Consider specified distinct times on the cycle of $n$ steps, requiring the positions at all of them to agree. Some of the cyclic gaps between consecutive specified times are required to be first returns to this common vertex. Write $i_1,\ldots,i_k$ for their lengths and $h_1,\ldots,h_l$ for the lengths of the other gaps. In the latter gaps intermediate returns are allowed. Denote this event by $E$.
+
+\begin{lemma}\label{lem:loops}
+Suppose $k+l=O(\log n)$, $l\ge1$, and the first-return gaps all have length at most $S$. Put $t=\sum_{j=1}^k i_j$ and $N=n-t$. For positive contributions,
+\begin{equation}\label{eq:loops}
+ \EE_n[W(B)\one_E]\le
+    (1+o(1))l\,\frac{\prod_{j=1}^l u_{h_j}}{u_N}
+       \int w(z)\prod_{j=1}^k\big(v_{i_j}e^{i_j z}\big)\dd\nu_n(z).
+\end{equation}
+The error is uniform for the indicated lengths. When $l=1$ the formula holds with asymptotic equality.
+\end{lemma}
+
+The factor $l$ suffices because the binomial parameters for all gaps can be compared with the smallest one. Estimating the cost of the weight separately for each loop would introduce a power of its expectation.
+
+\begin{proof}
+Remove all marks meeting the first-return gaps or straddling a specified time. By \eqref{eq:remove} this costs a relative $1+o(1)$, as $t\le kS$. At any fixed pattern of the remaining marks the weight of a closed path with the specifications factors into return weights for its cyclic gaps. To see this first require only equality at the specified times. For intervals between these times in linear order the diagonal of each product is constant by transitivity. For the interval crossing the cut at time zero sum over the common vertex. The two outside pieces give the diagonal at $o$ of their product, and the two factors commute since both are polynomials in $A$. This gives the same rule for that interval. Inclusion-exclusion for additional equalities inside the required first-return gaps gives exactly the factors $v_{i_j}$, including for a gap across the cut. There are no remaining marks in such gaps.
+
+Let $m_j$ be the number of remaining marks in the gap of length $h_j$. The expression to estimate is therefore, up to the relative removal error,
+\begin{equation}\label{eq:product}
+  \frac{\prod_{j=1}^k v_{i_j}\prod_{j=1}^l u_{h_j}}{u_n}
+                \EE W(C_1+\cdots+C_l),
+\end{equation}
+where the $C_j$ are independent counts of the $m_j$ marked two-step returns on bridges of the respective lengths. This factorization concerns the indicators at the marked pairs. It makes no assertion about conditional independence of the spatial locations. We have $m_j\le \frac{h_j}{6}+2$, also for the gap across the cut.
+
+\subsection*{Replacing a single loop}
+
+For a positive length $h$ let $\xi_h$ be the law of $z=-\log |x|$ under the measure proportional to
+$|x|^h\one_{\{|x|\ge x_0\}}\dd\sigma(x)$ with $x_0$ as in the proof of Lemma~\ref{lem:marks}. Keep the other counts fixed with sum $c'$. If $h_j\ge(\log n)^2$, the two-step calculation and \eqref{eq:farprobes} give
+\begin{equation}\label{eq:singleloop}
+  \EE W(c'+C_j)=
+       (1+O(e^{-c h_j}))\int
+        \EE W\big(c'+\operatorname{Bin}(m_j,p(z))\big)\dd\xi_{h_j}(z).
+\end{equation}
+Indeed $m_j\le \frac{h_j}{4}$ in this range. The absolute error before normalization from $|x|<x_0$ is at most $e^{-c h_j}W(c')$. The binomial expectation is at least $e^{-2m_j n^{-\epsilon}}W(c')$, and $u_{h_j}=e^{-o(h_j)}$ through admissible lengths. The normalization error for $\xi_{h_j}$ has the same exponential bound. If $h_j<(\log n)^2$, both sides without the error factor are within a factor $\exp(O((\log n)^2 n^{-\epsilon}))$ of $W(c')$. These errors accumulate to $1+o(1)$ over $O(\log n)$ loops.
+
+Since $h_j\le N$, the density of $\xi_N$ relative to $\xi_{h_j}$ is proportional to $e^{-(N-h_j)z}$. The binomial expectation in \eqref{eq:singleloop} is also nonincreasing in $z$, by coupling with uniform random variables. Its integral can therefore only increase on replacing $\xi_{h_j}$ by $\xi_N$, by the nonnegative covariance of two decreasing functions of one variable.
+
+\subsection*{One spectral variable for all the loops}
+
+Perform these comparisons successively. We have independent parameters $z_j$ with common law $\xi_N$. Conditional on them, coupling all the Bernoulli trials with success parameter $p(\min_j z_j)$ can only decrease their sum. Since $W$ is nonincreasing this gives an upper bound on the expectation. Restoring the dropped marks in this binomial calculation changes it by a factor $1+o(1)$. Now
+\[
+          w(\min_j z_j)=\max_j w(z_j)\le\sum_{j=1}^l w(z_j),
+\]
+where the binomial average is extended to $0\le z\le-\log x_0$. Thus the expectation in \eqref{eq:product} is at most $(1+o(1))l\int w\dd\xi_N$. When $l=1$ neither the replacement of the spectral law nor the final bound loses anything.
+
+The normalizing constant for $\xi_N$ is $(1+O(e^{-cN}))u_N$. As $N=n-t$, \eqref{eq:far} and $t=O(S\log n)$ give
+\[
+      \int w\dd\xi_N
+           =(1+o(1))\frac{u_n}{u_N}\int e^{tz}w(z)\dd\nu_n(z).
+\]
+For the relative error one can scale $\max W=1$ and use $w\ge e^{-2mn^{-\epsilon}}$. Inserting this expression in \eqref{eq:product} proves \eqref{eq:loops}.
+\end{proof}
+
+\subsection{Summation over the unrestricted gaps}
+
+When summing $\frac{\prod_j u_{h_j}}{u_N}$ with $\sum h_j=N$, reserve a largest gap. Until this gap is the only one left, a gap $i$ removed from a remaining total $h$ satisfies $i\le \frac{h}{2}$. Its factor $\frac{u_i u_{h-i}}{u_h}$ is bounded by $C(1+i)^{-1-\gamma}$ by \eqref{eq:middle}. These factors telescope and the final one-gap ratio is one. Thus for a prescribed choice of largest gap, each other unrestricted gap constrained to exceed $S$ costs at most $C S^{-\gamma}$ in the sum, and a gap with no constraint costs at most $C$. This estimate applies uniformly in $N$, which may depend on the lengths of the first-return gaps.

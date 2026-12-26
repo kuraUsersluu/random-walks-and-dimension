@@ -1,0 +1,34 @@
+\subsection{Localization from the dependence on aperture}
+
+For a general doubling measure one can also use the dependence of \eqref{eq:global} on $A$ to control the cost of successive cutoffs.
+
+\begin{theorem}\label{thm:series}
+Assume \eqref{eq:vd}, \eqref{eq:cut} and \eqref{eq:global} for continuous tests. If
+\begin{equation}\label{eq:series}
+ \sum_{j\ge3} c_{4^j}^{1/(p-1)}=\infty ,
+\end{equation}
+then \eqref{eq:local} holds for continuous tests, and \eqref{eq:vd} holds with every exponent greater than $\beta$. Under \eqref{eq:core} this implies \eqref{eq:pi}.
+\end{theorem}
+
+\begin{proof}
+For every $0<R\le\diam X$ choose $y$ with $\frac{R}{8}\le d(x,y)<\frac{R}{4}$, as in Lemma~\ref{lem:strict}. For $j\ge3$ the cutoff at $r=4^{-j}R$ about $x$ separates the two balls at aperture $4^j$. Hence
+\begin{equation}\label{eq:ratio}
+ c_{4^j}H(x,4^jr)\le C H(x,r)
+ \qquad(4^jr\le\diam X).
+\end{equation}
+For any $\delta>0$, \eqref{eq:series} gives some fixed $j$ with $\frac{C}{c_{4^j}}\le4^{j\delta}$. Iterating \eqref{eq:ratio} in ratios $4^j$ and using \eqref{eq:vd} for the last bounded ratio gives upper volume exponent $\beta+\delta$, extending above the diameter as in Lemma~\ref{lem:strict}.
+
+For localization at a fixed $A$ and distance $r$, take $N\ge3$. If $4^Nr>\diam X$, the local estimate holds with $L_A=2\cdot4^N$ by \eqref{eq:global}. Otherwise let $\psi_j$ be the cutoffs at $4^jr$ about $x$ for $3\le j\le N$ and put
+\[
+ b_j=c_{4^j}^{1/(p-1)},\qquad
+ \eta=\frac{\sum_{j=3}^N b_j\psi_j}{\sum_{j=3}^N b_j}.
+\]
+Disjointness of the closed annuli and \eqref{eq:ratio} give
+\[
+ \cE(\eta)
+ \le C\,\frac{\sum_{j=3}^N b_j^p H(x,4^jr)}
+                {(\sum_{j=3}^N b_j)^p}
+ \le C H(x,r)\Big(\sum_{j=3}^N b_j\Big)^{1-p}.
+\]
+Choose $N$ so this is at most $2^{-p}c_A H(x,r)$. The minimum argument of Lemma~\ref{lem:localize} now gives \eqref{eq:local} with $L_A=4^{N+1}$ in both cases. Taking $\delta<1$ and applying Theorem~\ref{thm:main} proves the last assertion.
+\end{proof}

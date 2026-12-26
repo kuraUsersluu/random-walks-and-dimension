@@ -1,0 +1,85 @@
+\section{The convergence parameter and parity}\label{sec:criterion}
+
+For $n\ge0$ let $\widehat p_n=\rho^{-n}p_n$ and $\widehat f_n=\rho^{-n}f_n$. Thus $a_j=\widehat p_{2j}$. The spectral measure of $P$ at $o$ has support reaching absolute value $\rho$. Indeed if a spectral projection is nonzero it is nonzero on some coordinate vector, hence on every coordinate vector by transitivity. The even moments therefore give
+\[
+  0<a_j\le1,\qquad a_j^{1/j}\to1,\qquad
+  a_j^2\le a_{j-1}a_{j+1}.
+\]
+The last inequality is Cauchy--Schwarz. In particular $\frac{a_{j+1}}{a_j}$ increases to one. The top of the spectrum of $P$ is $\rho$, because taking absolute values of the entries of a vector can only increase the quadratic form relative to its absolute value.
+
+\subsection{Finiteness at the convergence parameter}
+
+We recall the argument for the finiteness assertion in this setting. For simple walks see \cite[Lemma~6.10]{Tang}. Decomposing at the first return gives
+\[
+ U(z)=\frac1{1-\sum_{n\ge1}f_nz^n},\qquad 0\le z<1/\rho .
+\]
+In particular $\sum_{n\ge1}\widehat f_n\le1$. For these $z$ write $U_z(x,y)=\sum_{n\ge0}z^nP^n(x,y)$. The diagonal is constant, equal to $U(z)$. For distinct neighbors $x,y$ let $K_z(x,x)$ count the same weighted loops at $x$ with no visit to $y$. By adding the two steps from $y$ to $x$ and back outside the loop we obtain first-return paths at $y$. Thus for $0<z<\frac{1}{\rho}$,
+\[
+ K_z(x,x)\le z^{-2}P(x,y)^{-2}.
+\]
+The generating function of the first hit of $y$ from $x$ is $\frac{U_z(x,y)}{U(z)}$. Splitting the loops at this hit and using symmetry gives
+\[
+ U(z)=K_z(x,x)+\frac{U_z(x,y)^2}{U(z)} .
+\]
+If $U(z)$ diverges at $\frac{1}{\rho}$, then $\frac{U_z(x,y)}{U(z)}\to1$ for every neighbor and trivially for $x=y$. For every pair $x,y$ we have $0\le \frac{U_z(x,y)}{U(z)}\le1$ by Cauchy--Schwarz for the positive operator $(I-zP)^{-1}$. Divide $U(z)=1+z\sum_yP(x,y)U_z(y,x)$ by $U(z)$ and pass to the limit by dominated convergence against the transition probabilities at $x$. The result is $1=\frac{1}{\rho}$. Divergence at one contradicts transience. Since $p_2>0$ this proves $1<U(\frac{1}{\rho})<\infty$.
+
+\subsection{Ordinary and first returns at odd times}
+
+If some odd return is possible, choose an odd $l$ with $p_l=\theta>0$. The operator $P^l-\theta I$ is entrywise nonnegative by transitivity. Its norm is the top of its spectrum, namely $\rho^l-\theta$. In particular
+\begin{equation}\label{eq:neg}
+ \inf\operatorname{spec}P^l\ge2\theta-\rho^l>-\rho^l,
+ \qquad \inf\operatorname{spec}(P/\rho)>-1 .
+\end{equation}
+The same strict lower bound holds for the compression of $\frac{P}{\rho}$ off $o$.
+
+In either period, the ordinary moments of $\frac{P}{\rho}$ at $o$ are the $\widehat p_n$. For first returns, let $Q$ be its compression off $o$ and $w$ be $(\frac{P}{\rho})\one_{\{o\}}$ restricted off $o$. Then
+\[
+ \widehat f_n=\langle w,Q^{n-2}w\rangle,\qquad n\ge2 ,
+\]
+by summing paths avoiding $o$ at all intermediate times. For transient walks the even moments here have root limit one. Otherwise both even and odd $\widehat f_n$ would decay exponentially by the moment formula. Since $\sum\widehat f_n=1-\frac{1}{U(\frac{1}{\rho})}<1$, the weighted renewal series for $\widehat p_n$ would converge at some argument greater than one. This contradicts $a_j^{\frac{1}{j}}\to1$. Log-convexity of the even moments now gives
+\begin{equation}\label{eq:evenodd}
+  \widehat p_{2j+2}\sim\widehat p_{2j},\qquad
+  \widehat f_{2j+2}\sim\widehat f_{2j}.
+\end{equation}
+If odd returns are possible, the contribution of negative spectral values to each moment sequence is exponentially small by \eqref{eq:neg}. The positive spectral moments at odd indices lie between their adjacent even values. Consequently in this case
+\begin{equation}\label{eq:odd}
+ \widehat p_{n+1}\sim\widehat p_n,\qquad
+ \widehat f_{n+1}\sim\widehat f_n.
+\end{equation}
+For ordinary returns alone both ratio assertions hold also in the recurrent case. In the transient case both sequences are eventually positive along the admissible lengths, and any fixed shift preserving the period has ratio tending to one.
+
+\subsection{The upper limit and the middle of a bridge}
+
+Put $\ell=\frac{1}{U(\frac{1}{\rho})}$, so $\sum_{j\ge1}\widehat f_j=1-\ell$. At an admissible time $n$ split the renewal identity
+\begin{equation}\label{eq:renew}
+               1=\sum_{j=1}^n\widehat f_j\,
+                              \frac{\widehat p_{n-j}}{\widehat p_n}
+\end{equation}
+at the two ends. For each fixed $m$ the contributions from $j<m$ and $n-j<m$ sum to
+\begin{equation}\label{eq:ends}
+ \sum_{j=1}^{m-1}\widehat f_j+
+             \frac{f_n}{p_n}\sum_{i=0}^{m-1}\widehat p_i +o(1).
+\end{equation}
+Indeed for $j=n-i$ with $p_i>0$ the factor $\frac{\widehat f_{n-i}}{\widehat f_n}$ tends to one by the preceding subsection. The remaining terms are nonnegative. Along a subsequence attaining the upper limit, letting $m$ increase therefore gives
+\[
+                 1\ge 1-\ell+\frac1\ell\limsup\frac{f_n}{p_n}.
+\]
+
+To prove the reverse inequality suppose that $\widehat f_j\le c\widehat p_j$ eventually for some $0<c<\ell^2$. Define
+\[
+ F_N(z)=\sum_{j=1}^N\widehat f_j z^j,\qquad
+ D_m(z)=\sum_{j=0}^{m-1}(\widehat f_j-c\widehat p_j)z^j,
+\]
+where $f_0=0$. The coefficients of $(1-F_N)^{-1}$ through index $N$ are the $\widehat p_j$ by renewal. Higher coefficients are nonnegative. Thus for $N\ge m$ sufficiently large and $z\ge1$ with $F_N(z)<1$,
+\begin{equation}\label{eq:barrier}
+           F_N(z)-\frac{c}{1-F_N(z)}\le D_m(z).
+\end{equation}
+The function $\phi(y)=y-\frac{c}{1-y}$ has $\phi'(1-\ell)>0$. Choose $1-\ell<y<1$ so close to $1-\ell$ that
+\[
+             \phi(y)>\phi(1-\ell)=\lim_{m\to\infty}D_m(1).
+\]
+Fix $m$ large enough for \eqref{eq:barrier} and then $z_0>1$ with $D_m(z)<\phi(y)$ on $[1,z_0]$. Since $F_N(1)\le1-\ell<y$, continuity and \eqref{eq:barrier} prevent $F_N$ from reaching $y$ anywhere on this interval. Hence $\sum_{j\ge1}\widehat f_j z_0^j\le y<1$, so $\sum_{j\ge0}\widehat p_j z_0^j<\infty$ by renewal, contradicting the root limit. This proves $\limsup \frac{f_n}{p_n}=\ell^2$.
+
+Finally \eqref{eq:middle} implies that the middle of \eqref{eq:renew} is negligible, since $\widehat f_j\le\widehat p_j$ and the factors of $\rho$ cancel. Then \eqref{eq:ends} forces every subsequential limit to equal $\ell^2$. Conversely, if $\frac{f_n}{p_n}\to\ell^2$, the two ends in \eqref{eq:ends} exhaust \eqref{eq:renew} in the successive limits. For large $m$, $\widehat f_j\ge(\frac{\ell^2}{2})\widehat p_j$ for $j\ge m$, including the zero terms. Thus \eqref{eq:middle} follows. This proves the equivalence of \textup{(i)} and \textup{(ii)} in Theorem~\ref{thm:criterion}.
+
+The argument here uses fixed shifts at single admissible lengths. A broader criterion based on two consecutive lengths for reversible chains is given in \paperref{first}{thm:classification}, with exponential weighting in \paperref{first}{cor:tilt}. The separation from the negative spectral endpoint in \eqref{eq:neg} is also the condition used here to pass to individual lengths in the aperiodic case, as in \paperref{first}{thm:sign}.

@@ -1,0 +1,61 @@
+\section{Two notions of capacity}
+When a function separates two balls, its energy can be concentrated very far from both of them. We identify the threshold at which an upper bound on the energy of annular cutoffs prevents this from changing the Poincar\'e implication.
+
+Let $X$ be an infinite connected simple graph of bounded degree, with unit edge lengths and counting measure. Write $B(x,r)$ for a closed ball and $V_x(r)=|B(x,r)|$. For $1\le p<\infty$, $U\subset X$ and disjoint $E,F\subset U$, set
+\[
+ \cE_p(f;U)=\sum_{\substack{\{v,w\}\text{ edge}\\v,w\in U}}|f(v)-f(w)|^p,\qquad
+ \capu_{p,U}(E,F)=\inf_{f|_E=1,\ f|_F=0}\cE_p(f;U).
+\]
+We may restrict $f$ to $[0,1]$. There is no support condition, even when $U=X$. We call $\capu_{p,X}$ the global capacity. For a local capacity we take $U$ to be a fixed enlargement of a ball containing $E$ and $F$. This capacity also equals the edge $p$-modulus of all finite paths in $U$ joining $E$ to $F$. Indeed the edge differences of $f$ in absolute value give an admissible density. Conversely, for an admissible density use the path distance from $F$ in that density, capped at one.
+
+Fix $Q\ge1$ and $p\le\beta<\infty$. Write $\zeta=Q-\beta$. Assume for every $x\in X$ and $r\ge1$ that
+\begin{equation}\label{eq:data}
+ V_x(r)\asymp r^Q,\qquad
+ \capu_{p,X}(B(x,r),X\setminus B(x,2r))\le C r^\zeta .
+\end{equation}
+The second bound follows from the first by a distance cutoff when $\beta=p$. Conversely a shortest path from $x$ to distance $\lfloor2r\rfloor+1$ gives a lower bound $c r^{1-p}$, so \eqref{eq:data} forces $\beta\le Q+p-1$. By the Poincar\'e inequality of order $\beta$ we mean
+\begin{equation}\label{eq:PI}
+ \sum_{v\in B(x,r)} |f(v)-f_{B(x,r)}|^p
+       \le C r^\beta\cE_p(f;B(x,\lambda r)),
+\end{equation}
+for all $x$, $r\ge1$ and $f:X\to\R$, with fixed $C,\lambda\ge1$. Here $f_B$ denotes the arithmetic mean over $B$.
+
+For $D=d(x,y)$ take the two balls of radius $\frac{D}{A}$ about $x,y$, where $A\ge4$. Consider the following test. For each $A$ there exist $c_A>0$ and $T_A\ge A$ such that
+\begin{equation}\label{eq:test}
+ \capu_{p,X}(B(x,D/A),B(y,D/A))\ge c_A D^\zeta
+                      \qquad(D\ge T_A).
+\end{equation}
+
+We allow any function $L:\N\to[1,\infty)$ with $L(n)\ge2n$ to specify the radius of a test region. Its values need only be finite.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:data}, the Poincar\'e inequality \eqref{eq:PI} implies \eqref{eq:test}. The converse holds for $Q\le\beta$, and in this range it suffices to assume \eqref{eq:test} for one sufficiently large fixed $A$.
+
+For any $Q>\beta\ge p\ge1$ and any prescribed $L$, there is a one-ended graph satisfying \eqref{eq:data} with
+\[
+ \capu_{p,X}(B(x,r),B(y,r))\asymp r^\zeta
+                     \qquad(1\le r\le d(x,y)/4)
+\]
+uniformly in the two balls, having both of the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At a fixed vertex $o$, \eqref{eq:PI} fails even when the energy is taken in $B(o,L(r))$ for integer $r$.
+\item At every integer distance $D\ge5$ there are centres $x,y$ with $d(x,y)=D$ such that
+\begin{equation}\label{eq:bounded}
+ \capu_{p,B(x,L(D))}(B(x,r),B(y,r))\le 1
+ \qquad(1\le r\le D/4).
+\end{equation}
+\end{enumerate}
+In particular a single example gives failure for every fixed dilation.
+\end{theorem}
+
+The size of $c_A$ is relevant. We will see that for graphs satisfying \eqref{eq:PI}, the optimal order in \eqref{eq:test} is
+\begin{equation}\label{eq:profile}
+ \begin{cases}
+  1,& Q<\beta,\\
+  (1+\log A)^{1-p},& Q=\beta,\\
+  A^{\beta-Q},& Q>\beta .
+ \end{cases}
+\end{equation}
+The upper bounds use only \eqref{eq:data}. Thus for $Q>\beta$ even the largest possible order of the global lower bound cannot force a local estimate. The function $L$ is prescribed before constructing the graph.
+
+The dyadic calculation in Section~\ref{sec:series} gives the dependence on $A$ and also the capacity against infinity. For $Q\le\beta$ we use the local criterion \paperref{modulus}{thm:endpoint}. For $Q>\beta$ we connect two copies of a graph along a sparse sequence of bridges. Finite global energy forces the two limits at infinity to agree. The local test may see a single bridge even when its radius grows much faster than the distance between the centres.

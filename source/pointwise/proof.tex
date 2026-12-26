@@ -1,0 +1,41 @@
+\section{The degree bound and equality}\label{sec:even}
+
+For $r=1$ it is useful to separate the shorter time interval. By time reversal suppose $k\le l$.
+
+\begin{lemma}\label{lem:neighbor}
+For a neighbor $x$ of $o$ and any $n$ with $p_n>0$,
+\[
+ \PP_n(X_k=x)\le\frac{m_n}{p_n}
+ \begin{cases}
+ D^{-1/2}, & k=1,\\
+ (2-1/D)^{-1/2}, & 2\le k\le n/2 .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The moment inequality $m_n^{\frac{k}{n}}\ge\sqrt{p_{2k}}$ follows from $2k\le n$. Use \eqref{eq:each} on the longer interval and $h_l(r)\le1$. It remains to estimate $\frac{P^k(o,x)}{\sqrt{p_{2k}}}$. For $k=1$ this is $D^{-\frac{1}{2}}$. For $k\ge2$, Cauchy--Schwarz gives
+\[
+ P^k(o,x)\le\|P^{k-1}\delta_o\|_2\|P\delta_x\|_2
+ =\sqrt{p_{2k-2}/D}.
+\]
+Even returns are log-convex by Cauchy--Schwarz applied to consecutive even powers in the spectral integral. Also $p_4\ge\frac{2D^2-D}{D^4}$ by counting the two families of four-step closed walks that return at time two or retrace the first two steps, with $D$ walks in both. Consequently
+\[
+ \frac{p_{2k-2}}{D p_{2k}}\le\frac{p_2}{D p_4}\le\frac1{2-1/D}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaussian} for even lengths]
+Here $m_n=p_n$. At $r=0$ use the probability bound one. For $r\ge2$, substitute Lemma~\ref{lem:line} into \eqref{eq:line}. At $r=1$ and $k\le l$ the exponent of two in the denominator satisfies
+\[
+ \frac1{2n}\left(\frac lk+\frac kl\right)
+ =\frac1{2k}-\frac{l-k}{2ln}\le\frac1{2k}.
+\]
+For $k\ge2$ Lemma~\ref{lem:neighbor} gives $\sqrt{\frac{2}{3}}<2^{-\frac{1}{4}}$. For $k=1<l$ it gives $\frac{1}{\sqrt2}$ and the exponent is strictly less than $\frac{1}{2}$. If $k=l=1$ the actual probability is $\frac{1}{D}$. This proves the first inequality of \eqref{eq:gaussian}. The second follows from $\frac{l}{k}+\frac{k}{l}\ge2$.
+
+At positive distance equality requires $j=r=2$ for both $j=k,l$ by Lemma~\ref{lem:line}. Write $b=P^2(o,x)\le p_2$ by Cauchy--Schwarz. Then
+\[
+ \PP_4(X_2=x)=\frac{b^2}{p_4}
+ \le\frac{b^2}{p_2^2+b^2}\le\frac12.
+\]
+Equality requires that all two-step paths from $o$ end at $o$ or $x$. Each neighbor of $o$ must then have exactly these two neighbors since $D\ge2$. Thus $D=2$ and connectedness gives the four-cycle. The two-step law on this cycle assigns mass $\frac{1}{2}$ to both endpoints, so equality holds.
+\end{proof}

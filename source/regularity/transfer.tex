@@ -1,0 +1,41 @@
+\section{Transfer under quasi-isometries}\label{sec:transfer}
+
+The dilation in \eqref{eq:PI} can be reduced before or after changing graphs. We give the details since the image of a geodesic can wander outside the ball used for the original inequality.
+
+\begin{lemma}\label{lem:dilation}
+If \eqref{eq:VD} and \eqref{eq:PI} hold, then \eqref{eq:PI} holds with any prescribed dilation $\lambda'>1$, with constants also depending on $\lambda'$.
+\end{lemma}
+\begin{proof}
+Choose $s=\epsilon r$, where $0<\epsilon<1$ and $\lambda\epsilon<\lambda'-1$. Assume $s\ge4$. Choose a maximal set in $B=B(x,r)$ separated by more than $\frac{s}{4}$. Its cardinality is bounded in terms of $\epsilon$ by \eqref{eq:center}. Its $\frac{s}{4}$-balls cover $B$, so the centers can be joined in chains with steps at most $\frac{s}{2}+1$ by covering paths via $x$. Each of the $s$-balls $B_i$ at these centers satisfies $\lambda B_i\subset\lambda' B$. Consecutive balls have intersection of size comparable to $|B|$, by \eqref{eq:center} applied at a path midpoint. Thus
+\[
+ |f_{B_i}-f_{B_j}|^p\le
+   \frac{C_\epsilon\Psi(s)}{|B|}\cE_p(f;\lambda' B)
+\]
+first for successive balls and then for all pairs in the bounded family. Sum the estimates \eqref{eq:PI} on $B_i$ about a common mean, use $\Psi(s)\le\Psi(r)$ and pass to $f_B$ by Jensen's inequality. If $s<4$, use bounded length paths in $B$ and $\Psi(r)\ge1$.
+\end{proof}
+
+\begin{corollary}\label{cor:transfer}
+Let $X,Y$ be quasi-isometric graphs as in Section~\ref{sec:setup}. Assume \eqref{eq:VD}, \eqref{eq:PI} and \eqref{eq:Cap} on $X$, together with \eqref{eq:powers} if $X$ is finite. Then the same three bounds hold on $Y$ with the same $\Psi$ and any prescribed dilation greater than one in \eqref{eq:PI}. Constants are uniform given the initial data, the dilation, the quasi-isometry bounds and the degree and conductance bounds in both graphs.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:autoscale}, \eqref{eq:powers} is available also for infinite $X$. We use maps $F:X\to Y$ and $J:Y\to X$ sending neighboring points to points at distance at most $A$ and whose compositions move points by at most $A$. Such maps are obtained from a quasi-isometry by choosing approximate preimages. Their fibers have bounded size by the degree bound.
+
+For $r\ge1$ the $J$-image of $B_Y(y,r)$ lies in $B_X(Jy,Ar)$. For $r\ge2A$ the $F$-image of $B_X(Jy,\frac{r}{2A})$ lies in $B_Y(y,r)$. Thus
+\[
+ |B_Y(y,r)|\asymp |B_X(Jy,r)|
+\]
+by doubling in $X$, with bounded radii absorbed by the degree bounds. This gives doubling in $Y$. Send each edge of $X$ to a shortest path between its image endpoints. A given edge of $Y$ can occur only for initial vertices mapped to its $A$-neighborhood. The number of such vertices and their degrees are bounded. The same comparison holds in reverse.
+
+For $f$ on $Y$, compare $f(z)$ to $f(FJz)$ on paths of length at most $A$ for $z\in B_Y(y,r)$. These paths also have bounded overlap, so H\"older's inequality bounds the sum of the $p$th powers of the errors by $C\cE_p(f;B_Y(y,C'r))$. Put $U=B_X(Jy,Ar)$ and $a=(f\circ F)_U$. By bounded fibers, \eqref{eq:PI} on $X$ and the edge comparison,
+\[
+ \begin{aligned}
+ \sum_{z\in B_Y(y,r)}|f(FJz)-a|^p
+ &\le C\sum_{w\in U}|f(Fw)-a|^p\\
+ &\le C\Psi(Ar)\cE_p(f\circ F;\lambda U)
+ \le C'\Psi(r)\cE_p(f;B_Y(y,C''r)).
+ \end{aligned}
+\]
+Jensen's inequality and Lemma~\ref{lem:dilation} now give the assertion about \eqref{eq:PI}.
+
+For \eqref{eq:Cap}, compose a cutoff for $U$ with $J$. By the reverse edge comparison its energy is at most $\frac{C|B_Y(y,r)|}{\Psi(r)}$. It equals one on $B_Y(y,r)$ and vanishes off $B_Y(y,C'r)$ by the bound on $FJ$. Restore the outer factor two by covering $B_Y(y,r)$ with boundedly many balls of radius $\frac{r}{3C'}$ centered there and taking the maximum of their cutoffs. Use \eqref{eq:powers} at this fixed fraction and indicators at bounded radii.
+\end{proof}

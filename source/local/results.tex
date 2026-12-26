@@ -1,0 +1,91 @@
+\section{Three lower bounds for the energy between balls}\label{sec:results}
+
+Consider functions that take the values one and zero on two balls of radius $\frac{r}{A}$ whose centers are distance $r$ apart. A Poincar\'e inequality of order $\beta$ bounds their energy from below by a constant times the volume at radius $r$ divided by $r^\beta$. In the converse direction two choices affect the result. The first is the region on which the energy is measured. The second is the allowed dependence on $A$ as the balls shrink. We give separate statements for these choices.
+
+\subsection{Assumptions}
+
+Let $(X,d,\mu)$ be a complete metric space with at least two points and a Radon measure of full support, positive and finite on balls. Use open balls, with $aB=B(x,ar)$ for $B=B(x,r)$ and $a>0$. Assume doubling in the form
+\begin{equation}\label{eq:vd}
+ \frac{\mu(B(x,t))}{\mu(B(x,s))}
+ \le C_V(t/s)^\alpha,\qquad x\in X,\quad 0<s\le t,
+\end{equation}
+where $\alpha>0$. We will vary the admissible upper exponent in this estimate.
+
+Let $1<p<\infty$ and use a regular local $p$-Dirichlet structure $(\cE,\F,\Gamma)$ as in \cite[Definition~2.1]{EB}. Here are the properties we use.
+\begin{itemize}
+\item The space $\F\subset L^p(X,\mu)$ has norm $\|f\|_{\F}=(\|f\|_p^p+\cE(f))^{\frac{1}{p}}$. Its core $\F\cap C_c(X)$ is dense in this norm and uniformly dense in $C_c(X)$.
+\item Each $\energy f$ is a finite positive measure with $\energy f(X)=\cE(f)$. For every Borel set $U$ the map $f\mapsto\energy f(U)^{\frac{1}{p}}$ is a seminorm.
+\item A Lipschitz map $g:\R\to\R$ with $g(0)=0$ gives $g(f)\in\F$ and $\energy{g(f)}\le\Lip(g)^p\energy f$. If $f$ is constant almost everywhere on an open set $U$, then $\energy f(U)=0$.
+\end{itemize}
+For some results we assume additionally
+\begin{equation*}\label{eq:core}
+ \{f\in\F:f\text{ is H\"older continuous on every compact subset of }X\}
+ \ \text{is dense in }\F .
+ \tag{H}
+\end{equation*}
+The exponent can depend both on the function and on the compact set.
+
+Fix $\beta>0$ and write $H(x,r)=\mu(B(x,r))r^{-\beta}$. Given distinct $x,y$ at distance $r$, the test functions $u\in\F$ at aperture $A\ge3$ satisfy
+\[
+ u=1\text{ on }B(x,r/A),\qquad u=0\text{ on }B(y,r/A)
+\]
+almost everywhere. The local lower bound requires, for each $A\ge3$, some $c_A>0$ and $L_A\ge2$ such that for every such pair and test function,
+\begin{equation*}\label{eq:local}
+ \energy u(B(x,L_A r))\ge c_A H(x,r).
+ \tag{L}
+\end{equation*}
+The global condition replaces the left side by the total energy,
+\begin{equation*}\label{eq:global}
+ \cE(u)\ge c_A H(x,r).
+ \tag{G}
+\end{equation*}
+In the uniform global condition the same positive constant works for every $A$. We compare these conditions with the existence of $C,\Lambda\ge1$ such that for every $B=B(o,R)$ and $f\in\F$,
+\begin{equation*}\label{eq:pi}
+ \int_B |f-f_B|^p\dd\mu\le C R^\beta\energy f(\Lambda B),
+ \qquad f_B=\frac{1}{\mu(B)}\int_B f\dd\mu .
+ \tag{PI}
+\end{equation*}
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:vd} and \eqref{eq:core} with $\alpha-\beta<1$, the conditions \eqref{eq:local} and \eqref{eq:pi} are equivalent. To deduce \eqref{eq:pi} it suffices to test \eqref{eq:local} on continuous members of $\F$. The constants in \eqref{eq:pi} depend only on $p,\alpha,\beta,C_V$ and the constants of \eqref{eq:local} at one sufficiently large aperture chosen in terms of $p,\alpha,\beta,C_V$.
+\end{theorem}
+
+The proof constructs a connected compact set on which the function varies little. A recursive choice of endpoints reduces the remaining errors to differences at small scales. A second aperture, allowed to depend on the function, makes their sum tend to zero. Section~\ref{sec:continuity} gives two variants, one using a single aperture throughout and one using a logarithmic modulus of continuity.
+
+For the global implications assume an upper bound on annular capacity. For each ball $B=B(x,r)$ with $r\le2\diam X$ require a continuous function $\psi\in\F$ satisfying
+\begin{equation*}\label{eq:cut}
+ 0\le\psi\le1,\qquad \psi=1\text{ on }B,\qquad
+ \psi=0\text{ off }2B,\qquad \cE(\psi)\le C_{\rm cut} H(x,r).
+ \tag{C}
+\end{equation*}
+
+If needed, $(2\psi-1)_+$ has energy at most $2^p\cE(\psi)$ and vanishes in a neighborhood of $X\setminus 2B$. Thus in \eqref{eq:cut} we may also require $\energy\psi(2B)=\cE(\psi)$ as in \cite[p.~3]{EB}.
+
+\begin{theorem}\label{thm:localnegative}
+For every $\alpha\ge\beta+1$ with $\beta\ge p$ there is an unbounded example with least exponent $\alpha$ in \eqref{eq:vd} and a dense Lipschitz core, satisfying \eqref{eq:local} and \eqref{eq:cut} but failing \eqref{eq:pi}. It is geodesic when $\beta=p$.
+\end{theorem}
+
+\begin{theorem}\label{thm:global}
+Under \eqref{eq:vd}, \eqref{eq:core} and \eqref{eq:cut}, if $\alpha\le\beta$, then \eqref{eq:global} is equivalent to \eqref{eq:pi}. For every $\alpha>\beta\ge p$ there is a compact example on a circle with least exponent $\alpha$ in \eqref{eq:vd} and a dense Lipschitz core, satisfying \eqref{eq:cut} and \eqref{eq:global} but failing \eqref{eq:pi}. It is geodesic when $\beta=p$. For integral $\alpha>\beta=p$ there is also a compact geodesic Ahlfors $\alpha$-regular example.
+\end{theorem}
+
+\begin{theorem}\label{thm:uniform}
+Assume \eqref{eq:vd} and \eqref{eq:cut}. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Condition \eqref{eq:global} holds with one positive constant independent of $A$.
+\item Condition \eqref{eq:pi} holds and \eqref{eq:vd} holds for some exponent strictly smaller than $\beta$.
+\end{enumerate}
+Under either condition, for every continuous $f\in\F$ and every ball $B=B(o,R)$,
+\begin{equation}\label{eq:uniformosc}
+ (\osc_B f)^p \le C\frac{R^\beta}{\mu(B)}\,\energy f(\Lambda B).
+\end{equation}
+The equivalence and \eqref{eq:uniformosc} require only the regularity of the original core.
+\end{theorem}
+
+Section~\ref{sec:uniform} also treats decay with the aperture. With \eqref{eq:core} and \eqref{eq:cut}, the divergence of $\sum_{j\ge3}c_{4^j}^{\frac{1}{p-1}}$ in \eqref{eq:global} suffices for \eqref{eq:pi} for any doubling measure. An unbounded gain over the scale $(\log A)^{1-p}$ forces strict volume growth as in Theorem~\ref{thm:uniform}(ii).
+
+\subsection{Earlier estimates}
+
+On a complete metric measure space, Bonk and Kleiner \cite[Proposition~3.1]{BK} deduce the $Q$-Loewner property from a positive lower bound on the $Q$-modulus of short curves between equal balls at each fixed relative separation. Heinonen and Koskela \cite[Theorem~5.12]{HK} obtain a weak $(1,Q)$-Poincar\'e inequality on locally compact $Q$-regular Loewner spaces. On graphs, Murugan and Shimizu \cite[Definition~3.1, Theorems~3.2 and 4.2]{MS} use the combinatorial modulus of paths of bounded diameter between balls. For relative upper volume exponent $\alpha$, their lower bound of order $r^\zeta$ with $1-p\le\zeta<1$ gives a Poincar\'e inequality of order $\alpha-\zeta$.
+
+Our local argument uses oscillations of functions on compact connected sets directly, so it applies to general energy measures without identifying capacity with a curve modulus. The total energy conditions come from Eriksson-Bique \cite[Question~1.5, pp.~5--6]{EB}. The multiplier $C_A>1$ in the displayed lower bound there implies the uniform condition in Theorem~\ref{thm:uniform}. Allowing arbitrary $c_A>0$ gives \eqref{eq:global} as treated by Theorem~\ref{thm:global}.

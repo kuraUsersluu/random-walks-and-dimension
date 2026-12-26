@@ -1,0 +1,86 @@
+\section{The two remaining degrees}
+
+\subsection{Degree four}
+
+All terminating decimals in this section stand for exact rational numbers. We verify \eqref{eq:sufficient}. Write $v_0=\sqrt z$. Since $U\ge\frac{7}{4}$ and $d\le1.35$, we have $\gamma\ge1-0.33v_0$. At $U=\frac{5}{2}$ the stronger bound $\gamma\ge1-0.225v_0$ holds. The right side of \eqref{eq:sufficient} is bounded below by the smaller of
+\[
+                   4-1.32v_0,\qquad 3.79-0.90v_0 .
+\]
+Indeed, for $\frac{7}{4}\le U\le\frac{5}{2}$ put $w=\sqrt{\frac{4}{U}-1}$. Then $4\gamma=4-w\sqrt{dz}$ and $2\theta^2=\frac{1+w^{-2}}{2}$. The right side of \eqref{eq:sufficient} is concave in $w$, so we can use its endpoint values. At $U=\frac{7}{4}$ the positive part vanishes and at $U=\frac{5}{2}$ it is at most $\frac{5}{24}$. For $U\ge\frac{5}{2}$ the right side increases with $U$.
+
+For $\frac{1}{2}\le x\le\frac{13}{20}$ the left side is at most $3.2(1-\frac{v_0^2}{4})$, below both lower bounds by completing the square. For $x\ge\frac{13}{20}$, the second term taken at $\frac{13}{20}$ is at most $2.64+0.51t$ after inserting $d=1+\frac{t}{4}$, $m=1+\frac{t}{8}$. By \eqref{eq:parameters},
+\[
+       (0.875-0.33v_0)t\le1-1.25v_0^2-tz/32<1-1.25v_0^2 .
+\]
+For each of the pairs $(a,b')=(1.36,1.32),(1.15,0.90)$, the quadratic
+\[
+ (a-b'v_0)(0.875-0.33v_0)-0.51(1-1.25v_0^2)
+\]
+has positive leading coefficient and negative discriminant. This proves the required bounds.
+
+\subsection{Degree three}
+
+Here $\frac{2}{5}\le x<1$ and $\theta^2=\frac{2}{3}$. We retain the last two terms in \eqref{eq:price}. In terms of $J$ from \eqref{eq:envelopes} we have
+\[
+ 1-T=\frac{\xi(1-v)}B\ge\frac{(1+x)J}{x^2},\qquad
+ \frac{\xi(1-vx^2)}{B}=1-T+(1+x)J .
+\]
+In the inequality use $v\le x^2$. The right side of \eqref{eq:pointwise} is
+$3\gamma+3(1-\gamma)(1-T)-sT+\frac{sT}{6x^2}$.
+Since $BT=1-\xi\ge1-x^2$, the coefficient of $\frac{s}{B}$ after cancellation and moving the last positive term to the left is at most
+$1+\frac{1}{x}-\frac{\frac{1}{x^2}-1}{6}$. Also $R\ge L$ and $\psi\ge \frac{L}{m}$ by \eqref{eq:parameters}. Thus \eqref{eq:price} and \eqref{eq:envelopes} reduce the proof to
+\begin{align}
+ &\left(1+\frac1x-\frac{1/x^2-1}6\right)
+     \min\left\{\frac{m+d(1+J)}2,\ C\left(1+\frac{J}{1-x}\right)\right\}
+ \nonumber\\
+  &\hspace{10mm}<
+ 3\gamma + L\frac{1+x}{x^2}
+                \left(1+\frac{1+x}{m}\right)J .
+ \label{eq:cubic}
+\end{align}
+Indeed the two discarded negative terms in \eqref{eq:price} pay at least the displayed multiple of $J$, using $\frac{1}{x}+x\ge1+x$.
+
+We give a finite verification of \eqref{eq:cubic} using rational arithmetic. Partition $0\le z\le1$, $0\le t\le\frac{7}{5}$, $\frac{2}{5}\le x\le1$ into closed intervals of length $\frac{1}{60}$. In the code $z,t,x$ denote the left endpoints, and $y$ the right endpoint for $x$. Use upper bounds for $C,d,m$ called $\mathtt{c,d,m}$, respectively. Since $U\ge\frac{5}{3}$, the expression $Az$ is at most $\mathtt{v}$, using the upper endpoints for $z,t$. The integer square root of the integer part of $(10N)^2\mathtt{v}$, increased by one, strictly exceeds $10N\sqrt{\mathtt{v}}$. Thus $0<\mathtt G<\gamma$. Since the actual $t$ is positive, $\mathtt{z}+\mathtt G\mathtt{t}$ is strictly less than the actual $z+\gamma t$. The test before the innermost loop therefore discards only boxes excluded by \eqref{eq:parameters}.
+
+In each remaining box, $\mathtt L$ is an upper bound on the positive prefactor on the left of \eqref{eq:cubic}, and $\mathtt B$ a lower bound on the coefficient of $J$ on the right. For the latter use that $\frac{1+x}{x^2}$ and $\frac{(1+x)^2}{x^2}$ are decreasing. Also $\mathtt H=J_0(y)$ bounds $J$ from above, since $J_0$ is increasing. We compare the minimum of two affine upper bounds to an affine lower bound on $[0,\mathtt H]$. Only the endpoints and a possible intersection are needed. When $y=1$ we use the first upper bound alone. This checks every box, including the endpoints shared by adjacent boxes. The following Python~3 code prints \texttt{ok} with all assertions satisfied.
+\newpage
+{\small
+\begin{verbatim}
+from fractions import Fraction as F
+from math import isqrt
+
+N = 60
+def f(i):
+    return F(i, N)
+
+for i in range(N):
+    z = f(i)
+    c = 1-z/3
+    for j in range(7*N//5):
+        t = f(j)
+        d = 1+f(j+1)/3
+        m = (1+d)/2
+        v = F(4,15)*d*f(i+1)
+        G = 1-F(1+isqrt(v*(10*N)**2//1),20*N)
+        if z+G*t >= m*c:
+            continue
+        for k in range(2*N//5, N):
+            x, y = f(k), f(k+1)
+            L = 1+1/x-(1/y**2-1)/6
+            B = (z+G*t)*(1+y)/y**2*(1+(1+y)/m)
+            H = y**4/(1+y+y*y+y**3)
+            a, b = (m+d)/2, d/2
+            test = [F(0), H]
+            if y < 1:
+                cross = (a-c)/(c/(1-y)-b)
+                if 0 <= cross <= H:
+                    test.append(cross)
+            for J in test:
+                Z = a+b*J
+                if y < 1:
+                    Z = min(Z,c*(1+J/(1-y)))
+                assert L*Z < 3*G+B*J
+print("ok")
+\end{verbatim}
+}
+This proves \eqref{eq:cubic} and hence \eqref{eq:pointwise} in the last case. Equations~\eqref{eq:moments} and \eqref{eq:identity} now contradict \eqref{eq:parameters}, completing the proof.

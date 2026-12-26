@@ -1,0 +1,75 @@
+\section{The optimal information moments without restrictions on the law}\label{sec:arbitrary}
+
+For an information threshold $2^j$, the best bound available for $\frac{u(n)}{n}$ using times with $u(n)\le 2^j$ will control the tail. Put
+\begin{equation}\label{eq:tails}
+ s_j=\min\left(1,\inf_{\substack{n\ {\rm dyadic}\\ u(n)\le 2^j}}
+                          \frac{u(n)}n\right)
+                     \qquad(j\ge0),
+\end{equation}
+with $\inf\varnothing=+\infty$. In particular $s_j$ is nonincreasing. Write $I_N=-\log p_N(X_N)$.
+
+\begin{theorem}\label{thm:arbitrary}
+Suppose $a_n\le A u(n)$ at dyadic times, with $A\ge1$. For every $p>0$ and $N\ge1$,
+\begin{equation}\label{eq:all}
+             \EE I_N^p\lesssim_{A,p}
+                    1+\sum_{j\ge0}2^{pj}\min(1,Ns_j).
+\end{equation}
+For each $u$ there is a single symmetric law on a countable abelian group with $a_n\lesssim u(n)$ for all $n$ and the reverse inequality up to a constant depending only on $p$, simultaneously for all $p,N$. Infinite values are allowed.
+\end{theorem}
+\begin{proof}
+For integers $q,N\ge1$ and $v\ge0$,
+\begin{equation}\label{eq:blocks}
+           e^{-a_{qN}}\le\PP(I_N\le v)^q+q e^{-v}.
+\end{equation}
+Indeed split the walk into $q$ independent blocks of length $N$. If one block has information exceeding $v$, condition on all the other blocks. A prescribed endpoint determines the product in this block, whose mass must be less than $e^{-v}$. Sum over the possible blocks. The same argument applies with a remaining independent segment after the blocks.
+
+Fix a dyadic $n$ with $u(n)\le2^j$ and suppose $n\ge N$. Take
+\[
+  q=\min(\lfloor n/N\rfloor,\lfloor e^{2^j}\rfloor),
+  \qquad v=(A+2)2^j .
+\]
+Then $a_{qN}\le a_n\le A u(n)$ and $q e^{-v}\le \frac{e^{-A u(n)}}{2}$. Taking logarithms in~\eqref{eq:blocks} gives
+\[
+      \PP(I_N>v)\le\frac{A u(n)+\log 2}{q}
+                \lesssim_A N\frac{u(n)}n+2^j e^{-2^j}.
+\]
+The same bound is immediate when $n<N$. Taking the infimum and using the trivial probability bound gives
+\[
+       \PP(I_N>(A+2)2^j)
+            \lesssim_A \min(1,Ns_j)+2^j e^{-2^j}.
+\]
+Splitting the moment into the corresponding dyadic ranges proves~\eqref{eq:all}.
+
+\subsection*{An example with nested finite subgroups}
+Let $L$ be a nonnegative integer with $\PP(L>j)=\frac{s_j}{2}$ if $s_j\to0$. If $\lim s_j>0$ use $\PP(L>j)=\frac{\min(s_j,\frac{1}{j+1})}{2}$ instead. In this latter case the series in~\eqref{eq:all} diverges for every $p,N$, also with $\PP(L>j)$ in place of $s_j$.
+
+Given $L$, take the step uniform on the first $2^L$ binary coordinates in $\bigoplus_{i\ge1}\mathbb F_2$, zero elsewhere. Conditional on the $N$ independent levels, the endpoint is uniform on the first $2^M$ coordinates, where $M$ is their maximum. In particular for any $j$,
+\[
+        p_n(e)\ge 2^{-2^j}(1-\PP(L>j))^n,
+        \qquad a_n\le(\log 2)2^j+n s_j .
+\]
+Taking $2^j$ the least power of two at least $u(n)$ gives the required estimate for dyadic $n$. For other $n$, take the largest dyadic $m\le n$ and use $u(m)$ to choose $j$, so $ns_j\le2u(m)$.
+
+Conditional on $M$, at most $2^{\frac{2^M}{2}}$ points have unconditional mass greater than $2^{-\frac{2^M}{2}}$. Thus $I_N\ge\frac{(\log 2)2^M}{2}$ with conditional probability at least $1-2^{-\frac{1}{2}}$. Since $\PP(M>j)\asymp\min(1,N\PP(L>j))$, we obtain
+\[
+        \EE I_N^p\gtrsim_p\EE 2^{pM}
+                =1+(2^p-1)\sum_{j\ge0}2^{pj}\PP(M>j).
+\]
+This proves sharpness, including the case where $s_j$ vanishes from some index onwards.
+\end{proof}
+
+\begin{corollary}\label{cor:growth}
+Suppose $a_n\lesssim u(n)$ at dyadic times and~\eqref{eq:growth} holds for some $0<\beta<\frac{1}{2}$. Then for any $1<p<\frac{1}{\beta}-1$,
+\[
+       \EE I_m^p\lesssim u(n)^p
+       \qquad (1\le m\le\max(1,t_n),\ n\text{ dyadic}).
+\]
+\end{corollary}
+\begin{proof}
+For $2^j\ge C u(n)$ choose a dyadic $l\ge n$ comparable to $n(\frac{2^j}{C u(n)})^{\frac{1}{\beta}}$, rounding down. For $C$ the comparison constant in~\eqref{eq:growth}, $u(l)\le2^j$. Consequently
+\[
+          t_n s_j\le t_n\frac{2^j}{l}
+                       \lesssim (2^j/u(n))^{1-1/\beta}.
+\]
+For $m\le t_n$ sum~\eqref{eq:all} geometrically on either side of $C u(n)$, using $p+1-\frac{1}{\beta}<0$ above this threshold. The same bound for $s_j$ using $n=1$ gives $\EE I_1^p<\infty$ since $t_1>0$, covering $t_n<1$ as well.
+\end{proof}

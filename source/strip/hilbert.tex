@@ -1,0 +1,34 @@
+\section{The product in the quadratic norm}\label{sec:quadratic}
+
+\begin{proposition}\label{prop:quadratic}
+For the weight $(1+x^2)^{-\frac{1}{2}}$ one has the exact identity
+\[
+ \inf_{P\in\mathcal P_\Lambda}\left\|\frac{x^s-P(x)}{\sqrt{1+x^2}}\right\|_{L^2(dx/x)}
+ =\left(\frac{\pi}{2\sin\pi s}\right)^{1/2}|B(s)|.
+\]
+\end{proposition}
+\begin{proof}
+For $0<u,v<1$ the inner product is
+\[
+ \int_0^\infty\frac{x^{u+v}}{1+x^2}\frac{\dd x}{x}
+ =\frac{\pi}{2\sin(\pi(u+v)/2)}
+ =\frac{\pi}{2}\frac{\sqrt{1+t_u^2}\sqrt{1+t_v^2}}{t_u+t_v},
+ \qquad t_u=\tan(\pi u/2).
+\]
+The first equality is the beta integral, by substitution of $x^2$. For distinct exponents the square of the distance is the ratio of the Gram determinants with and without $s$. In this ratio the row and column factors for the prescribed exponents cancel. The Cauchy determinant
+\[
+ \det\left(\frac1{t_i+t_j}\right)_{i,j=1}^m
+ =\frac{\prod_{i<j}(t_j-t_i)^2}{\prod_{i,j}(t_i+t_j)}
+\]
+follows by clearing denominators, factoring the two Vandermonde products in the row and column variables, and comparing the residue at a pole in one row by induction. The ratio therefore gives
+\[
+ \frac{\pi(1+t_s^2)}{4t_s}
+ \prod_{\lambda\in\Lambda}
+      \left(\frac{t_s-t_\lambda}{t_s+t_\lambda}\right)^2
+ =\frac{\pi B(s)^2}{2\sin\pi s}.
+\]
+
+For a repeated exponent, replace the nearby distinct powers by their successive divided differences. This leaves their span unchanged and the divided differences converge to $\frac{x^\lambda(\log x)^j}{j!}$ in the weighted norm. Indeed on a compact subinterval of $(0,1)$ all the required exponent derivatives are bounded by integrable majorants after squaring and inserting the weight. The limiting vectors are linearly independent for distinct exponent and degree pairs, as seen by ordering the exponentials times polynomials in $y=\log x$ by growth at $+\infty$. The limit of the Gram determinant ratio in this basis proves the formula with multiplicities.
+\end{proof}
+
+Since $\sqrt{1+x^2}\le1+x\le\sqrt{2(1+x^2)}$, this already gives Theorem~\ref{thm:approx} at $p=2$. The other norms require information on the boundary values of $B$.

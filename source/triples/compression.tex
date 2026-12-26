@@ -1,0 +1,62 @@
+\section{Hilbert compression with the three exponents fixed}\label{sec:compression}
+
+For $\gamma<1$ put
+\[
+               w=\frac{2\gamma}{1-\gamma},\qquad
+               d_*=\min\left(2\beta,\frac{2w}{1+w}\right).
+\]
+We use $m(\alpha)$ of~\eqref{eq:m}. In particular $m(\alpha)\ge2\alpha$ throughout $[\frac{1}{2},1]$. It is useful to give the interval in terms of reciprocal compression, since these reciprocals take their maximum under products.
+
+\begin{theorem}\label{thm:compression}
+Under the assumptions of Theorem~\ref{thm:open}, the common Hilbert compression exponent $\chi$ can be specified as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\beta<1$, every value satisfying
+\begin{equation}\label{eq:interval}
+   \max\left\{m(\alpha),\
+            w-\frac{2(w-d_*)(d_*-1)}{d_*^2}\right\}
+       \le\frac1\chi\le \max\{m(\alpha),w\}
+\end{equation}
+is possible.
+\item If $\beta=1$, every value in
+\[
+                    \frac{1-\gamma}{2\gamma}\le\chi\le\frac12
+\]
+is possible, including zero when $\gamma=1$.
+\end{enumerate}
+The walks can again be chosen simple, nonbipartite and of a common degree, with return exponents at all large times.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $\beta<1$. Use the speed factor of Lemma~\ref{lem:speed} and the walk of \paperref{recursive}{thm:main} at parameters $\beta,\frac{\beta}{1+\beta}$. Their product has exponents $(\alpha,\beta,\frac{\beta}{1+\beta})$. The second factor has reciprocal compression $2\beta$ by \paperref{reccompression}{thm:main}, so the reciprocal compression of the product is $m(\alpha)$.
+
+It remains to increase the return exponent to $\gamma$ without exceeding $\beta$ for speed or entropy in the additional factor. For every
+\[
+                      \max(1,2\gamma)\le d\le 2\beta
+\]
+take the walk of \paperref{recursive}{thm:main} with speed and entropy exponents $\frac{d}{2}$ and return exponent $\gamma$. Indeed $\gamma\le \frac{d}{2}$ and $\frac{d}{2+d}\le\frac{\beta}{1+\beta}\le\gamma$. By \paperref{reccompression}{thm:main} its reciprocal compression is
+\begin{align}
+      F(d)&=d+\frac{(w-d)(1-d/2)}{d}
+                 \left(\frac1{1-d/2}-\frac{2(d-1)}{d}\right)\notag\\
+          &= w-\frac{2(w-d)(d-1)}{d^2}.\label{eq:curve}
+\end{align}
+Here $w\ge2\beta$ by the lower bound on $\gamma$. The derivative $F'(d)=\frac{2((w+1)d-2w)}{d^3}$ gives the minimum at $d_*$, since $\frac{2w}{w+1}\ge\max(1,2\gamma)$. At the left endpoint $F$ equals $w$ when $\gamma\le\frac{1}{2}$ and $\frac{1}{1-\gamma}$ when $\gamma>\frac{1}{2}$.
+
+For $\gamma>\frac{1}{2}$, \paperref{iterations}{thm:main} supplies every remaining reciprocal between $\frac{1}{1-\gamma}$ and $w$. Both its speed and entropy exponents are $\gamma\le\beta$. Thus the additional factor can cover the entire interval $[F(d_*),w]$. Taking the maximum with $m(\alpha)$ gives exactly the interval asserted in~\eqref{eq:interval}. Use Lemma~\ref{lem:product} for the three factors.
+
+For $\beta=1$ start with the walk of Lemma~\ref{lem:equal}. It already has the required three exponents and compression $\frac{1}{2}$. For $0<\chi<\frac{1}{2}$ adjoin the walk of \paperref{speeds}{thm:powers} with return exponent
+\[
+                            \gamma'=\frac1{1+2\chi}.
+\]
+This is at most $\gamma$ by hypothesis, and \paperref{speeds}{thm:compression} gives it compression $\chi$. When $\chi=0$ we have $\gamma=1$. Use the same cycle construction with $m_i=k_i^i$ in \paperref{speeds}{thm:compression}. Its compression is zero. Its expected length, entropy and logarithmic even return cost are all $O(n)$, the last by retracing a fixed step. The product therefore retains exponents $(1,1,1)$. In this last use of Lemma~\ref{lem:product} only the upper bounds for the extra factor are needed, and these also hold after lazification. The uniformity of the degree follows from the same finite list of switch laws.
+\end{proof}
+
+\begin{corollary}\label{cor:tuples}
+For every quadruple in Theorem~\ref{thm:compression}, the tuple
+\[
+                           (\chi,\alpha,\gamma,\beta,1)
+\]
+is realized in the order of Amir's Question~6 \cite[p.~11]{Amir}. These tuples contain an open set in the four coordinates with volume exponent one.
+\end{corollary}
+\begin{proof}
+Exponential growth gives volume of the word ball $\exp(n^{1+o(1)})$. At $\alpha=\frac{4}{5}$, $\beta=\frac{2}{3}$ and $\gamma=\frac{1}{2}$ we have $w=2$, $d_*=\frac{4}{3}$ and $F(d_*)=\frac{7}{4}$. Since $m(\alpha)=\frac{8}{5}$, the whole interval $\frac{1}{2}\le\chi\le\frac{4}{7}$ occurs. Both inequalities in each of the two pairs in~\eqref{eq:region} are strict there. The endpoints of~\eqref{eq:interval} are continuous, so every interior value of this compression interval belongs to an open set of realizable quadruples.
+\end{proof}

@@ -1,0 +1,33 @@
+\input{../common.tex}
+\title[Return probabilities on transitive graphs]{An upper bound at the spectral radius for return probabilities on transitive graphs}
+\subjclass[2020]{Primary 60J10. Secondary 60B15, 05C81, 47B15}
+\keywords{Return probability, spectral radius, transitive graph, reversible Markov chain}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+For simple random walk on every transient vertex-transitive graph, we prove that the return probability at time $n$ is at most $C\rho^n n^{-\frac{3}{2}}$, where $\rho$ is the spectral radius. This proves the conjecture recorded by Tang. When $\rho<1$ the result holds for every symmetric transitive walk, including walks with infinite support. For simple random walk the estimate also holds on transient graphs with finitely many vertex orbits. We use positive eigenvectors of finite compressions to construct stationary reversible chains. Time reversal bounds the probability that the logarithm of an eigenvector stays below its starting value by a prescribed amount. After a first downward step, this gives a bound for the time needed to reach a higher value. Splitting the sum of return probabilities at that time gives a contraction for its tail.
+\end{abstract}
+\maketitle
+\input{statement}
+\input{maximum}
+\input{compression}
+\input{tail}
+\input{quasi}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{FHSZ}
+M.~Fr\k{a}czyk, B.~Hayes, M.~Sudan and Y.~Zhao,
+\emph{Spectral non-concentration near the top for unimodular random graphs},
+\href{https://arxiv.org/abs/2401.07165v1}{arXiv:2401.07165v1} (2024).
+\bibitem{Tang}
+P.~Tang,
+\href{https://doi.org/10.1214/22-EJP859}{\emph{Return probabilities on nonunimodular transitive graphs}},
+Electron.\ J.\ Probab.\ \textbf{27} (2022), 1--27.
+Page and statement references are to \href{https://arxiv.org/abs/2106.03174v2}{arXiv:2106.03174v2}.
+\bibitem{TT}
+R.~Tessera and M.~C.~H.~Tointon,
+\href{https://arxiv.org/abs/1908.06044v3}{\emph{A finitary structure theorem for vertex-transitive graphs of polynomial growth}},
+arXiv:1908.06044v3 (2021).
+\companionrefs
+\end{thebibliography}
+\end{document}

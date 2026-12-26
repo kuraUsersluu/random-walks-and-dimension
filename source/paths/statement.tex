@@ -1,0 +1,45 @@
+\section{A comparison on a finite path}\label{sec:main}
+
+Let $P$ be a Markov kernel on a countable set, reversible for a measure $\pi$ with strictly positive finite weights. Join distinct states if their transition probability is positive and use graph distance. Write $p_n(x)=P^n(x,x)$. At an even length $n$ the bridge probability of being at $x$ at time $k$ is
+\[
+ \PP_o(X_k=x\mid X_n=o)=
+ \frac{P^k(o,x)P^{n-k}(x,o)}{p_n(o)} .
+\]
+The comparison below uses a chain on $0,1,\ldots,r$ moving at every step to a neighbor, with positive probability in both directions along every edge. Reflection invariance means $Q(i,j)=Q(r-i,r-j)$ for its transition matrix $Q$.
+
+\begin{theorem}\label{thm:walk}
+Let $n$ be even and $1\le r=d(o,x)\le \frac{n}{2}$. There is a reflection invariant chain $Y$ on $0,\ldots,r$ as above for which, simultaneously at all $0<k<n$ with $k\equiv r\bmod 2$,
+\begin{equation}\label{eq:walk}
+ \PP_o(X_k=x\mid X_n=o)
+ \le \sqrt{\frac{p_n(x)}{p_n(o)}}\,
+          \PP_0(Y_k=r\mid Y_n=0).
+\end{equation}
+At the times of the other parity one can use a second path of length $r+1$ if $r+1\le \frac{n}{2}$. Otherwise those probabilities vanish.
+\end{theorem}
+
+The diagonal ratio is one for a reversible transitive walk. If every transition switches the two parts of a bipartition, the first path suffices at every time. The transition probabilities of the path can depend on the pair of vertices and the length $n$. The same choice works for all the indicated observation times. This reduces a family of upper bounds to an extremal problem on paths. We pass to entries of powers before conditioning.
+
+Two classical constructions are relevant. For positive measures with specified moments, principal representations give common optimizers for classes of additional functions forming Chebyshev systems \cite[Lemma~2.1]{DS}. Reflection symmetric Jacobi matrices have alternating spectral signs at their endpoints \cite[Lemmas~3.1--3.2]{GTVZ}. Montanaro and Shao \cite[Theorem~1.12 and (3.10)--(3.14)]{MS} use duality for best uniform approximation of a single function on $[-1,1]$ and tridiagonal matrices. Here we allow complex spectral measures, bound two moments of their total variation and seek one path that dominates all the indicated times. The two constraints arise from normalizing the entries by their diagonal moments.
+
+\subsection{The operator statement}
+
+For unit vectors $f,g$ in a real or complex Hilbert space and a bounded self-adjoint operator $M$, use the normalization
+\[
+ m_n=\sqrt{\langle f,|M|^n f\rangle\langle g,|M|^n g\rangle}.
+\]
+We take inner products linear in the second variable. The $n$th diagonal moments fix the scale of $M$.
+
+\begin{theorem}\label{thm:path}
+Let $1\le r<n$ be integers, with $m_n>0$. Suppose
+\[
+ \langle f,M^j g\rangle=0\qquad(0\le j<r,\ j\equiv r\bmod2).
+\]
+There is a real symmetric tridiagonal matrix $J$ on $0,\ldots,r$ with zero diagonal, strictly positive adjacent entries and $J_{ij}=J_{r-i,r-j}$ such that
+\[
+ (|J|^n)_{00}=(|J|^n)_{rr}=1,\qquad
+ \frac{|\langle f,M^j g\rangle|}{m_n^{j/n}}
+       \le (J^j)_{0r}\qquad(0<j<n,\ j\equiv r\bmod2).
+\]
+\end{theorem}
+
+The restriction to one parity is natural for a matrix with zero diagonal on a path. It also allows zeros at arbitrary real powers after pushing the spectral measure onto the positive half-line. Theorem~\ref{thm:measure} below treats this more general problem. We first give the reduction from walks to that theorem so that the role of its two moment constraints is explicit.

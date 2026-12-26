@@ -1,0 +1,63 @@
+\section{Return at a fixed time and return at any time}\label{sec:results}
+
+Let $X_0=0$ and $X_n=\xi_1+\cdots+\xi_n$ for independent integer steps of the same symmetric law $\mu$. Write
+\[
+         p_n=\PP(X_n=0),\qquad T=\inf\{n\ge1:X_n=0\},
+         \qquad q=\PP(T<\infty).
+\]
+A zero first step counts as a return. The spectral dimension, when the limit exists, is
+\begin{equation}\label{eq:dimension}
+                    d_s=\lim_{n\to\infty}\frac{-2\log p_{2n}}{\log n}.
+\end{equation}
+Using even times allows for period two. All logarithms are natural.
+
+\begin{theorem}\label{thm:power}
+For every real $d\ge2$ there is a symmetric generating law on $\Z$ such that
+\[
+                    p_n=(1+n)^{-d/2}\qquad(n\ge0).
+\]
+It has $d_s=d$ and
+\[
+                  q=
+                  \begin{cases}
+                     1,& d=2,\\
+                     1-1/\zeta(d/2),&d>2 .
+                  \end{cases}
+\]
+For $d>2$ this law gives positive probability to every integer.
+\end{theorem}
+
+The condition on $p_n$ fixes the whole sequence, including its values at small times. The dimension alone does not determine even $p_1$.
+
+\begin{theorem}\label{thm:range}
+For symmetric walks of full support on $\Z$, at fixed spectral dimension $d\ge2$, the set of possible values of $q$ is
+\[
+                (0,1]\quad(d=2),\qquad (0,1)\quad(d>2).
+\]
+\end{theorem}
+
+At dimensions strictly below two recurrence follows directly from~\eqref{eq:dimension}. In fact at any state of any discrete-time Markov chain the number of visits including time zero has expectation
+\begin{equation}\label{eq:green}
+                    G=\sum_{n\ge0}p_n=\sum_{k\ge0}q^k,\qquad
+                    q=1-\frac1G .
+\end{equation}
+After each return the probability of at least one further visit is again $q$, by the strong Markov property. This proves the identity with $\frac{1}{\infty}=0$. For $d_s<2$ choose $\frac{d_s}{2}<a<1$. Eventually $p_{2n}\ge n^{-a}$, so $G=\infty$. For $d_s>2$ one obtains the opposite inequality with $1<a<\frac{d_s}{2}$. For symmetric walks the odd terms are controlled by
+\[
+            p_{2n+1}=\sum_x\PP(X_n=x)\PP(X_{n+1}=x)
+                          \le\sqrt{p_{2n}p_{2n+2}},
+\]
+so $G<\infty$. The same argument in the reversible measure works on any countable reversible chain with finite positive mass at the starting state. In particular, to prove Theorem~\ref{thm:power} it suffices to construct the step law.
+
+\subsection*{A class of exact sequences}
+
+A Hausdorff moment sequence of a probability measure on $[0,1]$ has the form $m_n=\EE U^n$, $0\le U\le1$, $m_0=1$.
+
+\begin{theorem}\label{thm:moments}
+There exists a symmetric walk on $\Z$ satisfying
+\begin{equation}\label{eq:class}
+                  p_n=\frac{\EE U^n}{n+1}\qquad(n\ge0)
+\end{equation}
+if and only if $\operatorname{ess\,sup}U=1$. One may choose its Fourier transform nonnegative, even and convex on $[0,\pi]$, with $\mu(1)>0$.
+\end{theorem}
+
+The return problem for a general birth and death chain has a classical solution. For probability measures of infinite support on $[0,1]$, Whitehurst \cite[eq.~(1.4), Theorem~1.6 and Corollary~1.7, pp.~206--207]{Wh} realizes each such measure as the spectral measure at zero of such a chain, so its moments are the returns. Our requirement is a single translation invariant symmetric law on the integers. The factor $\frac{1}{n+1}$ permits a direct construction from a mixture of uniform distributions and the convexity criterion for Fourier coefficients.

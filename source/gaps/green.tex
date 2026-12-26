@@ -1,0 +1,82 @@
+\section{Two Green eigenvalues at variable survival probability}\label{sec:green}
+
+For a large integer $j$ put $b=x_{j+2}$, a layer index. Let $P_b$ be the compression of $J$ to $0,\ldots,b-1$. We keep the weight $q$ at every intermediate return by using $D_q P_b D_q$ as in Section~\ref{sec:interpolation}. Its spectral radius is less than one. Indeed each state has a path to $b$, and killing or adding the survival weights can only reduce the total weight of paths. Write
+\[
+  \mathcal G_q=(I-D_qP_bD_q)^{-1},\qquad
+  H(x)=q+(1-q)R(x),\qquad H_i=q+(1-q)r_i .
+\]
+Here $H_i=H(x_i)$. We use the kernel convention $\mathcal G_q v(x)=\sum_y\mathcal G_q(x,y)m_y v(y)$. For $1\le x\le y<b$ we have
+\begin{equation}\label{eq:kernels}
+\begin{aligned}
+ \mathcal G_q(x,y)&=\frac{H(x)}{H(b)}(R(b)-R(y)),\\
+ \mathcal G_q(0,y)&=\frac{\sqrt q}{H(b)}(R(b)-R(y)),\qquad
+ \mathcal G_q(0,0)=\frac{R(b)}{H(b)} .
+\end{aligned}
+\end{equation}
+The kernel is symmetric. For $q=1$ each column has zero flux to the left of its pole and unit flux to the right, with value zero at $b$. For $q>0$, factor the inverse using
+\[
+ I-D_qP_bD_q
+  =D_q\big(I-P_b+(q^{-1}-1)\one_{\{0\}}\otimes\one_{\{0\}}\big)D_q .
+\]
+The inverse of the middle factor is obtained by subtracting
+$\frac{(1-q)\mathcal G_1(x,0)\mathcal G_1(0,y)}{H(b)}$ from $\mathcal G_1(x,y)$, as multiplication verifies. This gives \eqref{eq:kernels} and continuity gives the formula at zero.
+
+In this section and the next, $\varepsilon_j$ denotes an error bounded by $C_N w_j^{-N}$ for every fixed $N>0$, uniformly in $q$. Different occurrences can denote different errors.
+
+\begin{lemma}\label{lem:eigen}
+For $i=j+1,j$ in this order, the two largest eigenvalues of $\mathcal G_q$ are
+\[
+                      T_i\frac{H_i}{H_{i+1}}(1+\varepsilon_j).
+\]
+Every other eigenvalue is at most $\varepsilon_j T_j$ with a nonnegative error. Each of the two unit eigenvectors can be chosen at $\ell^2(m)$-distance $\varepsilon_j$ from the normalized indicator of the corresponding large block.
+\end{lemma}
+\begin{proof}
+Replace $R(x)$ by $r_i$ throughout each complete large block $i\le j+1$, and set all remaining rows and columns to zero. The operator norm error is at most
+\begin{equation}\label{eq:error}
+                   C b_j^C\sqrt{M_{j+1}}=\varepsilon_j T_j.
+\end{equation}
+To check this conjugate by the diagonal matrix with entries $\sqrt{m_x}$. There are $O(b_j^2)$ layers, since $A_i\to\infty$, each large depth is $O(b_j)$ and the number of short blocks is $O(r_{j+2})$. For $x,y>0$ the kernel in \eqref{eq:kernels} is Lipschitz with constant one in each resistance coordinate. Thus for two complete large blocks the conjugated error in each entry is at most $C\sqrt{M_{j+1}}$, by \eqref{eq:within}. Entries involving a short block or the root and no part of block $j+2$ are bounded by $C b_j\sqrt{M_{j+1}}$. At depth $r$ of the last partial block, $R(b)-R(y)\le C a^{-r}$. If $x$ precedes that block this gives a conjugated entry at most $C\sqrt{M_{j+1}}$. If both layers are in it, with depths $u\le r$, the bound is $C a^{\frac{u-r}{2}}$. This proves \eqref{eq:error} since $\frac{b_{j+1}}{2}-b_j\sim-\frac{b_j}{2}$ and $w_j=O(b_j)$.
+
+In the orthonormal basis of normalized block indicators the approximating matrix is
+\begin{equation}\label{eq:ranks}
+   \sum_{l=1}^{j+1}\ell_l\frac{H_l}{H_{l+1}}v_l v_l^*,
+       \qquad (v_l)_i=\sqrt{M_i}\frac{H_i}{H_l}\one_{\{i\le l\}} .
+\end{equation}
+It vanishes on the orthogonal complement. The identity follows by telescoping,
+\[
+          \sum_{l=k}^{j+1}\frac{\ell_l}{H_lH_{l+1}}
+              =\frac{R(b)-r_k}{H_kH(b)}.
+\]
+Since $\frac{H_i}{H_l}\le1$ for $i\le l$, the terms with $l<j$ have total norm $O(T_{j-1})=\varepsilon_j T_j$. Each remaining vector has squared norm $M_l+O(M_{l-1})$, and its unit direction differs by $\varepsilon_j$ from the $l$th coordinate vector. Also $\frac{H_{l+1}}{H_l}=1+O(\frac{\ell_l}{r_l})$.
+
+The norms of the two summands have very different orders, so it is useful to retain both directions until we have estimated the smaller eigenvalue. For two positive rank-one matrices of norms $U>V$ whose unit directions have inner product $\xi$, the largest eigenvalue of their sum belongs to $[U,U+V]$. The product of its two nonzero eigenvalues is $UV(1-|\xi|^2)$ by the two-dimensional determinant. Here $\frac{V}{U}=\varepsilon_j$ and $\xi=\varepsilon_j$. Projecting the top eigenvector equation off the larger direction bounds the orthogonal component by $\frac{V}{U}$. The other eigenvector lies in the same two-dimensional span and is orthogonal to the first. This proves the stated accuracy for the sum of the last two terms.
+
+Restoring the discarded terms and the kernel error shifts each eigenvalue by at most $\varepsilon_j T_j$ by the min-max principle. For either of the two leading unit eigenvectors the residual in the two-term equation has norm at most $\varepsilon_j T_j$. Expand that residual in the eigenbasis of the two-term matrix. The distance from the corresponding eigenvalue to every other eigenvalue is at least a constant times $T_j$, which gives the claimed eigenvector estimate after choosing the sign.
+\end{proof}
+
+\subsection{The coordinate next to the root}
+
+Write $\lambda_i(q)$ for the eigenvalue of $D_qP_bD_q$ associated to block $i=j,j+1$. Thus
+\begin{equation}\label{eq:eivals}
+              1-\lambda_i(q)=\frac{H_{i+1}}{T_i H_i}(1+\varepsilon_j).
+\end{equation}
+For a corresponding real unit eigenvector $u$, Lemma~\ref{lem:eigen} and $m_{x_i}\asymp M_i$ give $u(x_i)=\frac{1+\varepsilon_j}{\sqrt{M_i}}$. To recover the much smaller coordinate at layer one we use the equation along the layers.
+
+\begin{lemma}\label{lem:weights}
+For both $i=j,j+1$,
+\[
+                       u(1)^2=\frac{1+\varepsilon_j}{M_i(H_i)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Put $\lambda=\lambda_i(q)$. At zero the equation reads $\lambda u(0)=\sqrt q\,u(1)$. The left boundary value seen from one is therefore $\sqrt q\,u(0)=\frac{q u(1)}{\lambda}$. From layer one on, the flux $c_x(u(x+1)-u(x))$ changes by $-(1-\lambda)m_xu(x)$ from the preceding flux. Summing first the flux increments and then the potential differences gives
+\begin{equation}\label{eq:recur}
+ \begin{aligned}
+ u(x)&=u(1)\left[\frac q\lambda+\left(1-\frac q\lambda\right)R(x)\right]\\
+     &\quad -(1-\lambda)\sum_{1\le y<x}m_yu(y)(R(x)-R(y)).
+ \end{aligned}
+\end{equation}
+For $1\le x\le x_i$, the bracket differs from $H(x)$ by $O((1-\lambda)r_i)=\varepsilon_j$. By \eqref{eq:rows} the coefficient sum of the last term is $O(\frac{T_{i-1}}{T_i})=\varepsilon_j$. Taking maxima in \eqref{eq:recur} bounds $\max_{1\le x\le x_i}|u(x)|$ by $(1+\varepsilon_j)H_i|u(1)|$. Substitution at $x_i$ proves the lemma.
+\end{proof}
+
+For paths killed at $b$, the vector in the spectral representation of $B_v(q)$ is $D_qP_b\one_{\{0\}}=\frac{\one_{\{1\}}}{D}$. Its inner product with $u$ is $u(1)$ because $m_1=D$. Thus the contribution at time $v\ge2$ is exactly $u(1)^2\lambda_i(q)^{v-2}$, including at $q=0$.

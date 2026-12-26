@@ -1,0 +1,75 @@
+\section{Power series and slow variation}\label{sec:series}
+
+We record the coefficient estimates used in both directions of the proof. We include the arguments to keep track of the two parity contributions.
+
+\subsection{Uniform estimates}
+The convergence $\frac{L(tx)}{L(x)}\to1$ is uniform on every compact subinterval of $(0,\infty)$ in the variable $t$. Indeed let $x_j,y_j\to\infty$ with $\frac{1}{K}\le \frac{y_j}{x_j}\le K$. For fixed $0<\delta<1$, the set of $t\in[1,2]$ where
+\[
+                 |L(tx_j)/L(x_j)-1|>\delta
+\]
+has Lebesgue measure tending to zero by dominated convergence. The same holds with $y_j$ in place of $x_j$ on $[\frac{1}{K},2K]$. Pull the second exceptional set back by $t\mapsto \frac{tx_j}{y_j}$. Its measure still tends to zero. For large $j$, some $t\in[1,2]$ avoids both sets. Comparing $L(tx_j)$ to $L(x_j)$ and $L(y_j)$ and letting $\delta$ decrease proves the assertion.
+
+For each $\eta>0$ we therefore have, for sufficiently large $x,y$,
+\begin{equation}\label{eq:potter}
+      L(y)/L(x)\le C_\eta\max\big\{(x/y)^\eta,(y/x)^\eta\big\}.
+\end{equation}
+In fact we may keep ratios over a factor between one and two in $[2^{-\eta},2^\eta]$ and iterate along dyadic scales. In particular $\log L(x)=o(\log x)$. These facts apply to each positive measurable slowly varying function below.
+
+For $0<\gamma<1$, summation gives
+\begin{equation}\label{eq:partial}
+           \sum_{k=1}^n k^{-\gamma}L(k)
+                \sim \frac{n^{1-\gamma}L(n)}{1-\gamma}.
+\end{equation}
+For $\gamma>1$, the sum over $k>n$ is asymptotic to $\frac{n^{1-\gamma}L(n)}{\gamma-1}$. To see both estimates, divide by $n^{1-\gamma}L(n)$ and use Riemann sums on compact intervals in $\frac{k}{n}$. The part approaching zero in the first estimate and the part approaching infinity in the second are controlled by \eqref{eq:potter} with $\eta<|1-\gamma|$, after discarding any fixed initial segment.
+
+When $\gamma=1$, comparison on $[k,k+1]$ gives the same convergence test for $\sum \frac{L(k)}{k}$ and $\int^\infty \frac{L(t)\dd t}{t}$. In the divergent case write
+\begin{equation}\label{eq:g}
+                g(x)=1+\int_{x_0}^x L(t)\frac{\dd t}{t}
+\end{equation}
+with $x_0$ sufficiently large for local boundedness in \eqref{eq:potter}. Then $\sum_{k=1}^n \frac{L(k)}{k}\sim g(n)$. Integration over $[\frac{x}{K},x]$ gives $g(x)\ge(1+o(1))L(x)\log K$ for every fixed $K>1$. Hence $L(x)=o(g(x))$. Also $g(tx)-g(x)=O_t(L(x))$ for fixed $t>0$, so $g$ is slowly varying. We will use the identity
+\begin{equation}\label{eq:int}
+                   \int_x^\infty\frac{L(t)}{g(t)^2}\frac{\dd t}{t}
+                                    =\frac1{g(x)} .
+\end{equation}
+
+\subsection{Exponential weights}
+For real $N\to\infty$ put $r=\exp(-\frac{1}{N})$. If $h_k\sim k^{\lambda-1}L(k)$ with $\lambda>0$, then
+\begin{equation}\label{eq:abel}
+           \sum_{k\ge1}h_k r^k\sim
+                     \Gamma(\lambda) N^\lambda L(N).
+\end{equation}
+As in \eqref{eq:partial} use Riemann sums, now for $x^{\lambda-1}e^{-x}$, with $\eta<\lambda$ at zero and the exponential controlling the other tail. Consequently if $\sum_{k=0}^n h_k\sim H(n)$ for a positive slowly varying $H$, then $\sum_{k\ge0}h_k r^k\sim H(N)$ by multiplying the generating function of the partial sums by $1-r$.
+
+We need a converse for decreasing sequences, including one with a zero limiting coefficient.
+\begin{lemma}\label{lem:tauber}
+Let $d_k\ge0$ be nonincreasing for $k\ge k_0\ge1$. For $\lambda>0$ and $A\ge0$, suppose
+\[
+       \frac{\sum_{k\ge k_0} k d_k e^{-k/N}}{N^\lambda L(N)}
+                    \longrightarrow A .
+\]
+Then
+\[
+            \frac{d_n}{n^{\lambda-2} L(n)}
+                      \longrightarrow \frac{A}{\Gamma(\lambda)} .
+\]
+\end{lemma}
+\begin{proof}
+Give the point $e^{-\frac{k}{N}}$ of $[0,1]$ mass $\frac{k d_k e^{-\frac{k}{N}}}{N^\lambda L(N)}$. For every integer $j\ge0$ the $j$th moment tends to $\frac{A}{(j+1)^\lambda}$ by using the hypothesis at $\frac{N}{j+1}$. These are the moments of the image of
+\[
+          \frac{A}{\Gamma(\lambda)} t^{\lambda-1}e^{-t}\dd t
+                     \quad(t>0)
+\]
+under $t\mapsto e^{-t}$. Polynomial approximation and bounded total mass give convergence on continuous functions. The limit has no atoms, so approximation from both sides also gives convergence on $\frac{\one_{[e^{-1},1]}(x)}{x}$, extended by zero below $e^{-1}$. Thus
+\[
+          \frac{\sum_{k_0\le k\le N} k d_k}{N^\lambda L(N)}
+                       \longrightarrow \frac{A}{\lambda\Gamma(\lambda)} .
+\]
+For $0<t<1$ use the intervals $n<k\le(1+t)n$ and $(1-t)n<k\le n$. On the first, $\sum k d_k\le d_n\sum k$, and on the second the reverse inequality holds. The resulting lower and upper bounds for the limit inferior and superior of $\frac{d_n}{n^{\lambda-2}L(n)}$ are
+\[
+  \frac{A}{\lambda\Gamma(\lambda)}
+       \frac{(1+t)^\lambda-1}{t+t^2/2},\qquad
+  \frac{A}{\lambda\Gamma(\lambda)}
+       \frac{1-(1-t)^\lambda}{t-t^2/2},
+\]
+respectively. Let $t$ decrease to zero.
+\end{proof}

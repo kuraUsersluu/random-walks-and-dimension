@@ -1,0 +1,119 @@
+\section{Comparison with another walk}\label{sec:scope}
+
+Let $P$ now be any symmetric transitive Markov kernel of norm one on counting $\ell^2$. Denote its absolute spectral cost by
+\[
+           b^P_s=-\log\langle\delta_o,|P|^s\delta_o\rangle .
+\]
+Use the same binary walk $Y$ as in \paperref{spectral}{thm:model}. To recall its definition let $F(t)$ be the diagonal of the spectral projection of $|P|$ onto $[e^{-t},1]$, and take an exponential variable $T$ of mean one. Choose the level
+\[
+                            M=\left\lceil-\frac{\log F(T)}{c}\right\rceil .
+\]
+For each $s>0$, replacing $T$ by $\frac{T}{s}$ gives a level with distribution function $F_m^s$. Indeed the event of a level at most $m$ is a threshold event on $\frac{T}{s}$. Since $\EE F(\frac{T}{s})=e^{-b^P_s}$ by integration at each spectral value, rounding gives
+\begin{equation}\label{eq:round}
+                         0\le b_s-b^P_s\le c.
+\end{equation}
+Thus the same law gives
+\[
+              H_q(Y_n)=b^P_{q'n}+O_q\big(\log(2+b^P_{q'n})\big)
+                               \qquad(1<q<\infty)
+\]
+by Theorems~\ref{thm:binary} and~\ref{thm:precision}. When $b^P_s\to\infty$ this attains the bounds of \paperref{renyi}{thm:bounds} to first order, with no regular variation assumption. When $P$ itself is a binary mixture, the spectral description in Section~\ref{sec:results} shows that rounding reproduces its level law. Indeed for $t>0$ we have $F(t)=2^{-\min\{m:F_m\ge e^{-t}\}}$. Thus the examples also apply to the comparison construction.
+
+For the bridge,~\eqref{eq:bridge} uses the derivative of $b_s$ for the binary walk. A bounded difference as in~\eqref{eq:round} alone gives no bounded error for $s(b'_s-(b^P_s)')$. For leading terms, if $b^P_s$ is regularly varying with index $\alpha\in(0,1)$, both functions have the same equivalent and concavity yields $s b'_s\sim\alpha b_s$. Indeed use secants to $(1\pm t)s$, first letting $s$ increase and then $t$ decrease to zero. The bridge entropy of $Y$ at each fixed interior fraction of the length is therefore equivalent to $(1-\alpha)b^P_N$.
+
+Full support of the examples permits very long jumps. For $b_s\sim Cs^\alpha$ the one-step entropy of a binary mixture is infinite if $\alpha\ge\frac{1}{2}$. To see this, for $t$ small the spectral inversion in \paperref{spectral}{lem:tauber} gives $-\log F(t)\asymp t^{-\frac{\alpha}{1-\alpha}}$ for the walk's own spectral function. Its level then has infinite mean and $H(Y_1)\ge H(Y_1\mid M)=c\EE M$. With a finite step entropy requirement the independent coordinate construction of \paperref{renyi}{thm:bounds} still attains the leading constants. In that setting the law at a fixed maximum level is no longer uniform on a single nested subgroup, which is the input in both proofs of Theorem~\ref{thm:binary}.
+
+
+\subsection{The derivative after rounding}\label{sec:rounding}
+
+The loss under rounding can reach order $s^{\frac{\alpha}{2}}$ in $s b'_s$ even
+when $b_s^P=Cs^\alpha+O(1)$ for prescribed $C>0$, $0<\alpha<1$.
+This is the largest possible order. Indeed any differentiable concave
+function $b_s=Cs^\alpha+O(1)$ satisfies
+\[
+                   s b'_s=\alpha Cs^\alpha+O(s^{\alpha/2})
+\]
+by taking secants at $(1\pm s^{-\frac{\alpha}{2}})s$. Both spectral costs
+are concave by H\"older's inequality, so this also bounds the
+difference of their derivatives after multiplication by $s$.
+
+To attain this order let $D$ be a large positive integer and take
+nested finite groups of orders
+\[
+        N_j=2^{D j^2}3^j,\qquad
+        x_j=\log N_j,\qquad j\ge0 .
+\]
+For instance take the first $j$ factors in the direct sum of cyclic
+groups of orders $\frac{N_i}{N_{i-1}}$, $i\ge1$. Choose a uniform point in
+a random subgroup, using level distribution
+$\PP(M\le j)=e^{-\tau_j}$ with $\tau_j=d x_j^{-\beta}$ for $j\ge1$,
+$\beta=\frac{1-\alpha}{\alpha}$ and $\tau_0>\tau_1$ finite.
+Choose $d>0$ such that $\phi_s(x)=x+sdx^{-\beta}$ has minimum
+$Cs^\alpha$. As for the binary groups, subtracting successive
+averaging projections gives
+\[
+      e^{-b_s^P}=\sum_{j\ge0}(N_j^{-1}-N_{j+1}^{-1})e^{-s\tau_j}.
+\]
+The binary rounding replaces $N_j^{-1}$ by $r_j N_j^{-1}$, where
+\[
+     r_j=N_j2^{-\lceil\log_2 N_j\rceil}\in(1/2,1],\qquad
+     \frac{r_{j+1}}{r_j}\in\{3/4,3/2\}.
+\]
+This follows by taking the rounded level $\lceil\log_2 N_j\rceil$
+when the decreasing cumulative spectral mass is $\frac{1}{N_j}$.
+The Gaussian comparison for the square indices in
+Section~\ref{sec:examples} gives $b_s^P=Cs^\alpha+O(1)$.
+Indeed around the minimum $x_*$ with $\frac{x_*}{2}\le x_i\le 2x_*$ the
+excess is comparable to $\frac{(x_i-x_*)^2}{x_*}$, hence to $(i-t)^2$
+where $D(\log2)t^2+(\log3)t=x_*$. The nearest integer contributes
+a fixed positive multiple of the maximal possible summand.
+The remaining indices outside that interval have total contribution
+exponentially smaller in $x_*$. Constants here may depend on $D$.
+
+Take $s_j=\frac{x_{j+1}-x_j}{\tau_j-\tau_{j+1}}$ so that
+$\phi_{s_j}(x_j)=\phi_{s_j}(x_{j+1})$. Denote $\Delta_j=x_{j+1}-x_j$.
+For each fixed integer $l$ we have
+\begin{align*}
+  \phi_{s_j}(x_{j+l})-\phi_{s_j}(x_j)
+       &\longrightarrow 2(\beta+1)D(\log2)\,l(l-1),\\
+  \frac{s_j(\tau_{j+l}-\tau_j)}{\Delta_j}&\longrightarrow-l.
+\end{align*}
+For the first line use Taylor expansion at $x_j$. The second derivative
+there is asymptotic to $\frac{\beta+1}{x_j}$, the third derivative is
+$O(x_j^{-2})$ nearby and $\frac{\Delta_j^2}{x_j}\to 4D\log2$.
+Equality at the two successive indices determines the linear term.
+The second line follows by subtracting $x_{j+l}-x_j$ and dividing by
+$\Delta_j$.
+
+Both limits may be used when computing the averages of the second
+line with weights proportional to $e^{-\phi_{s_j}(x_{j+l})}$.
+Indeed $x_*$ lies between $x_j$ and $x_{j+1}$. In the central
+interval the terms after division by the weight at $j$ are bounded
+by $C_D(1+|l|)e^{-c_D l^2}$, using the Gaussian comparison and the
+bounded first derivative of $s_j d x^{-\beta}$ there. Outside that
+interval the relative totals tend to zero even after multiplication
+by $s_j\tau_0=O(x_j^{\beta+1})$. The same bounds allow the additional
+factors $1-\frac{N_i}{N_{i+1}}$ or $r_i-\frac{r_{i+1}N_i}{N_{i+1}}$ for $i=j+l$.
+
+The logarithmic derivatives are the weighted averages of the rates.
+Along any subsequence on which all the bounded $r_{j+l}$ converge,
+the limiting difference
+\[
+      \frac{s_j}{\Delta_j}\big((b_{s_j}^P)'-b'_{s_j}\big)
+\]
+is therefore the difference of two averages of $-l$ with weights
+$2^{-2(\beta+1)D l(l-1)}$ and these same weights multiplied by
+$\lim_j r_{j+l}$. In each average removing $l\ne0,1$ incurs an
+error tending to zero with $D$, uniformly over the limiting factors.
+For the two terms alone the absolute difference is at least $\frac{1}{14}$
+since the ratio of the factors is $\frac{3}{4}$ or $\frac{3}{2}$.
+Choose $D$ large enough to retain a positive lower bound.
+Every subsequence admits a further subsequence of the indicated kind,
+so the bound holds for all large $j$.
+Finally $\Delta_j\asymp\sqrt{x_j}\asymp s_j^{\frac{\alpha}{2}}$.
+For the nearest even length $s_j+\epsilon_j$, $|\epsilon_j|\le1$,
+the weight at $j+l$ relative to that at $j$ acquires the factor
+$e^{-\epsilon_j(\tau_{j+l}-\tau_j)}$. It is uniformly bounded and
+tends to one for every fixed $l$. The two limits and their summable
+bounds therefore persist. This gives the same order of difference
+between the leading bridge expressions at even lengths.

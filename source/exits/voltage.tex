@@ -1,0 +1,105 @@
+\section{The voltage seen by one group}\label{sec:voltage}
+
+Fix a group $(s,j)$, which we call the current group. Its reference position on the paths is $B=jS$, and its chambers have size $M=M_j=B_s2^{j-b-1}$. For $j<N$ let $M^+=M_{j+1}$. For $j=N$ put $M^+=B_{s+1}$, so the last budget interval includes the size of the connecting chamber as a possible threshold. Consider any finite $A$ containing $o$ with
+\begin{equation}\label{eq:budget}
+ M/2\le v<M^+/2,\qquad m(A)\le v.
+\end{equation}
+All later ordinary chambers have fewer than half their vertices in $A$. The same holds for $\mathcal C_r$ with $r>s$, and for $\mathcal C_s$ unless $j=N$ and $v\ge \frac{B_s^\prime}{2}$.
+
+We enlarge the domain for a voltage comparison. Choose $t>s+1$ so large that $A$ is contained strictly before stage $t$. Include the graph up to the final section of stage $t$. Ground that section. In every ordinary chamber later than the current group keep only its intersection with $A$ and ground the rest. Keep all earlier ordinary chambers, all chambers of the current group and every connecting chamber before stage $t$ in full. Write $D$ for the ungrounded vertices. It contains all parallel paths and all leads through stage $t$ except for the specified grounded endpoints.
+
+Write $u(x)=\sum_{n\ge0}\frac{P_D^n(o,x)}{m(x)}$ on $D$ and put $u=0$ elsewhere. Write $\cE(u)=\sum_{\{x,y\}\in E}(u(x)-u(y))^2$. Reversibility gives
+\begin{equation}\label{eq:green}
+ \sum_{y\sim x}(u(x)-u(y))=\one_{\{o\}}(x)\quad (x\in D),\qquad
+ \cE(u)=u(o),\qquad 0\le u\le u(o).
+\end{equation}
+Thus $u$ is the voltage for a unit current from $o$ to ground. For any smaller domain the corresponding voltage is bounded by $u$, by counting visits before exit.
+
+\subsection{The current into a chamber}
+
+Let $U(x)$ denote the average of $u$ on the $W$ vertices at a section $x$ of a stage, with stage index suppressed. At a chamber attached to this section, write $w$ for the vector of these $W$ voltages, $z$ for the chamber voltages extended by zero on grounded vertices, $z_E$ for the vector at the $W$ lead endpoints, and $d$ for the lead length. In the following equations $\cE_{\rm ch}$ counts only internal edges of the chamber. The leads have linear voltages. Multiplying the chamber equations by $z$ and summing gives
+\begin{equation}\label{eq:ch}
+ d\,\cE_{\rm ch}(z)+\|z_E\|_2^2=\langle w,z_E\rangle .
+\end{equation}
+
+If at most half the chamber is ungrounded, then \eqref{eq:gap} gives $\|z\|_2^2\le2C_*\cE_{\rm ch}(z)$. Hence $\|z\|_2\le \frac{2C_*\|w\|_2}{d}$. By \eqref{eq:parameters} and \eqref{eq:attachment}, $d\ge4C_*\sqrt W$ in all stages. Consequently
+\[
+ \sum_E z\le\sqrt W\|z\|_2\le \tfrac12\|w\|_1 .
+\]
+The total current $J$ entering this chamber satisfies
+\begin{equation}\label{eq:drain}
+ J=\frac{\sum w-\sum_E z}{d}
+ \ge\frac{W}{2d}U(x)\ge\frac{\gamma_k}{4\rho a_k^2} U(x) .
+\end{equation}
+
+If the chamber is kept in full, summing the chamber equations gives $J=0$ and $\sum_E z=W U(x)$. Let $\bar z$ be the mean of $z$ over all chamber vertices. Since $\sum(w-z_E)=0$, equation \eqref{eq:ch} yields
+\[
+ d\,\cE_{\rm ch}(z)=
+ \langle w-U(x),z_E-\bar z\rangle-\|z_E-U(x)\|_2^2
+ \le \|w\|_2\|z-\bar z\|_2 .
+\]
+Then $\|z-\bar z\|_2\le \frac{C_*\|w\|_2}{d}$ by \eqref{eq:gap}. In particular
+\begin{equation}\label{eq:chmean}
+ |\bar z-U(x)|\le W^{-1/2}\|z-\bar z\|_2
+ \le C_*\sqrt W\, U(x)/d,\qquad \bar z\le 2 U(x).
+\end{equation}
+For vectors, subtraction of a scalar means subtraction at every coordinate. The estimates only use averages along the parallel paths.
+
+\subsection{Voltage drop along the parallel paths}
+
+For $0\le x<Z$ let $I(x)$ be the total forward current across the parallel edges immediately to the right of the section at $x$. Extend $I$ by constancy on each interval $[x,x+\frac{1}{H})$ between consecutive sections. Summing the vertex equations over each section and using \eqref{eq:drain} shows that $I$ is nonincreasing. The incoming current at the first stage is one. The current stays nonnegative since the final section is grounded and the total forward current is conserved through each connecting chamber and its forest. The drop of $I$ at a chamber is $J$. Thus for sections $x<y$,
+\begin{equation}\label{eq:drop}
+ U(x)-U(y)=\rho\int_x^y I(r)\,dr .
+\end{equation}
+Between successive stages the total current is conserved since $\mathcal C_r$ is kept in full. For any real function $f$, write $\bar f_r(x)$ for its mean on a section of stage $r$. The means at the two ends of the connection satisfy
+\begin{equation}\label{eq:join}
+ |\bar f_r(Z_r)-\bar f_{r+1}(0)|^2
+ \le \frac C{W_r}\cE_{\rm join}(f).
+\end{equation}
+Here the energy counts the edges of $\mathcal C_r$, its input and output edges, and the outgoing forest. Moving from a section to the inputs, or from the outputs to the forest roots, costs $\frac{1}{W_r}$ as a factor on the respective energy by Cauchy--Schwarz. Comparing the input or output mean with the mean of the chamber costs $\frac{C_*}{W_r}$ by \eqref{eq:gap}. In the forest the flow splitting uniformly from the $W_r$ roots to the $W_{r+1}$ leaves has energy at most $\sum_{l\ge1}\frac{1}{2^lW_r}=\frac{1}{W_r}$. Pairing this flow with the differences of $f$ proves the remaining comparison. This argument also bounds the squared difference between the mean on $\mathcal C_r$ and the first mean of the next stage by the right side of \eqref{eq:join}.
+
+Every ordinary chamber in a stage after $s$ satisfies \eqref{eq:drain}. At the first group of such a stage, the chamber with $k=1$ attaches at $x=a_L+S-a_1$. With $I_{\rm in}$ the entering current, \eqref{eq:drain} and \eqref{eq:drop} give
+\begin{equation}\label{eq:start}
+ U(0)\le \rho\left(a_L+S+4a_1^2/\gamma_1\right) I_{\rm in}.
+\end{equation}
+The coefficient on the right is at most $C L^{12}4^{-17L}$ by \eqref{eq:parameters} and $\gamma_1^{-1}\le a_1$. We need a related estimate for every $f$ vanishing off $D$. Move from the first section of such a stage to this attachment and down the $W$ leads. The squared differences of means are bounded by the respective edge energies times $\rho(a_L+S)$ and $\frac{d_1}{W}$. At least half the chamber is grounded, so the squared mean at the lead endpoints is at most $\frac{2C_*\cE_{\rm ch}(f)}{W}$. Thus
+\begin{equation}\label{eq:nextstart}
+ |\bar f_r(0)|^2\le C L_r^{12}4^{-17L_r}\cE_r(f)
+ \qquad (s<r\le t),
+\end{equation}
+where $\cE_r$ counts only the edges just used in stage $r$.
+
+Compare $f(o)$ to zero by the initial tree, the parallel paths and connections in stages $1,\ldots,s$, then \eqref{eq:nextstart} at $s+1$. The initial tree has uniform splitting energy at most one. The cost for the paths of stage $r$ is $\frac{H_rZ_r}{W_r}=R_r$. The comparisons use disjoint edge sets. By Cauchy--Schwarz,
+\[
+ |f(o)|^2\le C\left(1+\sum_{r=1}^s(R_r+1/W_r)\right)\cE(f)
+ \le C'(s+1)\cE(f).
+\]
+Apply this to $u$ and use \eqref{eq:green}. In stage $s$, \eqref{eq:join} and \eqref{eq:start} in stage $s+1$ now yield
+\begin{equation}\label{eq:start2}
+ \begin{aligned}
+  u(o)&\le C(s+1),\\
+  U(Z)&\le C\sqrt{(s+1)/W_s}+C L_{s+1}^{12}4^{-17L_{s+1}}\le\rho_s .
+ \end{aligned}
+\end{equation}
+The last inequality holds for $s_0$ large since $W_s=Z_s^4$, $\rho_s=\frac{R_s}{Z_s}\ge \frac{2^{-s}4^{-20L_s}}{L_s}$ and $L_{s+1}=2L_s$.
+
+\begin{lemma}\label{lem:atten}
+For $j\le N-b$ in the current stage,
+\begin{equation}\label{eq:good}
+ U(B)\le\rho,\qquad U(x_{i,k})\le \rho(1+a_k+(j-i)S)
+ \quad(b<i\le j,\ 1\le k\le L).
+\end{equation}
+For $j>N-b$ we have $U(x_{i,k})\le \rho(1+2a_L+(j-i)S)$.
+\end{lemma}
+\begin{proof}
+Fix $j\le N-b$ and recall $B=jS$. For every $k$ put $a=a_k$. When $k\in\mathcal K$, the interval $[B-\frac{3a}{4},B-\frac{a}{2}]$ contains at least $\frac{a}{4S}$ attachment sections of type $k$ belonging to later groups in this stage. Indeed take $x_{j+q,k}$ with $q=\frac{a}{4S},\ldots,\frac{a}{2S}-1$. All are available since $j+q\le N$. At each of them, \eqref{eq:drop} gives $U(x)\ge \frac{\rho a I(B-\frac{a}{4})}{4}$. Summing the currents of \eqref{eq:drain} at these sections yields
+\[
+ I(B-a)\ge\left(1+\frac{\gamma_k}{64S}\right) I(B-a/4).
+\]
+For skipped $k$ use $I(B-a_k)\ge I(B-\frac{a_k}{4})$. The intervals $[B-a_k,B-\frac{a_k}{4}]$ have matching endpoints, so by \eqref{eq:attencond}
+\[
+ I(B-a_1/4)\le \prod_{\substack{k\le L\\ k\in\mathcal K}} (1+\gamma_k/(64S))^{-1}
+ \le \exp\left(-\frac{1}{128S}\sum_{\substack{k\le L\\ k\in\mathcal K}}\gamma_k\right)\le S^{-16}.
+\]
+A later chamber of type 1, that of group $j+\frac{a_1}{S}$, attaches at $B$ itself. Its current is at most $I(B-\frac{a_1}{4})$. Therefore $U(B)\le\frac{4\rho a_1^2 S^{-16}}{\gamma_1}\le\rho$. Now \eqref{eq:drop} implies \eqref{eq:good}. For $j>N-b$ use $Z-B\le a_L$ and \eqref{eq:start2} directly.
+\end{proof}

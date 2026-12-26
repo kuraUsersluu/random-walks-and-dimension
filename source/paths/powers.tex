@@ -1,0 +1,48 @@
+\section{Signs of linear combinations of powers}\label{sec:powers}
+
+For the next two sections the exponents in $\Lambda=\{\lambda_1<\cdots<\lambda_d\}$ are distinct. They lie in $[0,n)$. We write $\mathcal P_\Lambda$ for the real span of the functions $t^{\lambda_i}$ and set
+\[
+ \epsilon(s)=\operatorname{sgn}\prod_{i=1}^d(s-\lambda_i)
+ \qquad(0<s<n,\ s\notin\Lambda).
+\]
+Empty lists are permitted, with product one and span $\{0\}$.
+
+\begin{lemma}\label{lem:signs}
+The number of positive zeros of a nonzero sum $\sum_i c_i t^{u_i}$, counted with multiplicity, is at most the number of sign changes in its nonzero coefficients in increasing order of the real exponents. In particular, for $0<t_1<\cdots<t_m$ and $u_1<\cdots<u_m$ one has
+\begin{equation}\label{eq:det}
+                 \det(t_i^{u_j})_{i,j=1}^m>0 .
+\end{equation}
+This determinant is also positive when $t_1=0$, $u_1=0$ and the other nodes and exponents are strictly positive.
+\end{lemma}
+\begin{proof}
+Delete zero coefficients and divide by the lowest power. The derivative has the signs of the remaining coefficients after the first. Rolle's theorem loses at most one zero including multiplicities. If the first two coefficients have the same sign and there is a first positive zero, the derivative has an additional zero before it, since near zero the function initially moves away from zero. Induction proves the assertion, starting with a single power. The zero count makes the determinant nonzero. Continuously deforming the exponents while maintaining their order to $0,1,\ldots,m-1$ gives its sign from the usual Vandermonde determinant. When the first node and first exponent are zero, expand along the first row.
+\end{proof}
+
+\begin{lemma}\label{lem:atomic}
+On any $d+1$ distinct positive nodes, or on $d+1$ nonnegative nodes if $0\in\Lambda$, the weights of a real signed measure annihilating $\mathcal P_\Lambda$ form a one-dimensional space. All weights of a nonzero such measure alternate in sign. They can be oriented so that $\epsilon(s)H_\sigma(s)>0$ for all $0<s<n$ outside $\Lambda$.
+\end{lemma}
+\begin{proof}
+Take the cofactors of the last column of the determinant with exponents $\lambda_1,\ldots,\lambda_d,s$ in this order. Their signs alternate by \eqref{eq:det}. Expansion of the determinant gives $H_\sigma(s)$. Moving $s$ to its ordered position accounts for exactly the sign $\epsilon(s)$. Full rank of the first $d$ columns proves uniqueness up to scale.
+\end{proof}
+
+\begin{lemma}\label{lem:interpolation}
+At any $d$ distinct positive points $c_1,\ldots,c_d$, let $P_s\in\mathcal P_\Lambda$ interpolate $t^s$. Then all the functions
+\[
+       \epsilon(s)(t^s-P_s(t)),\qquad 0<s<n,\ s\notin\Lambda ,
+\]
+have the same sign at each fixed $t>0$ away from the interpolation points.
+\end{lemma}
+\begin{proof}
+Order the $c_i$. Subtract the interpolating column in the determinant with rows $c_1,\ldots,c_d,t$ and columns $\lambda_1,\ldots,\lambda_d,s$. The last column is now zero except at its last entry $t^s-P_s(t)$. The sign of the determinant is $\epsilon(s)$ times the sign of $\prod_i(t-c_i)$ by \eqref{eq:det}. This also covers $d=0$.
+\end{proof}
+
+There is a useful consequence for sums with nonnegative coefficients. Let $S$ be a finite nonempty subset of $(0,n)\setminus\Lambda$, let $\alpha_s\ge0$ with at least one positive coefficient, and put
+\begin{equation}\label{eq:target}
+        A(t)=\sum_{s\in S}\alpha_s\epsilon(s)t^s.
+\end{equation}
+If $P\in\mathcal P_\Lambda$ interpolates $A$ at $d$ positive points, then $P=\sum_s\alpha_s\epsilon(s)P_s$ by uniqueness. Consequently
+\begin{equation}\label{eq:alignment}
+          |A(t)-P(t)|=\sum_{s\in S}\alpha_s|t^s-P_s(t)|
+          \qquad(t\ge0)
+\end{equation}
+by Lemma~\ref{lem:interpolation} and continuity. This equality will let us bound the absolute values of complex moments with a single real approximation problem.

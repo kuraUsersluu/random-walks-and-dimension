@@ -1,0 +1,101 @@
+\section{Three observations of an exit law}\label{sec:results}
+
+For a discrete-time walk started at $o$, let $\tau_A=\inf\{n\ge0:X_n\notin A\}$. We consider the statistic
+\[
+ \cT(\tau_A)=\sum_{n\ge0}\Phi\big(\PP_o(\tau_A>n)\big),
+\]
+where $\Phi:[0,1]\to[0,\infty)$ is finite and $\Phi(0)=0$. Unless otherwise stated $\Phi$ is nondecreasing. For $\Phi(u)=u$ this is the mean exit time. For $\Phi(u)=u^2$ it is the mean of the earlier of two independent exit times from $A$.
+
+Let $P$ be the transition matrix of a countable chain reversible for a measure $m$ with $0<m(x)<\infty$ for all $x$. Write $m(A)=\sum_{x\in A}m(x)$ and
+\[
+ g_D(x,y)=\frac1{m(y)}\sum_{n\ge0}P_D^n(x,y),
+\]
+where $P_D$ is killed on leaving $D$. The subscript is omitted for the whole space. Recurrence at $o$ means an almost sure return at some positive time, equivalently $g(o,o)=\infty$.
+
+\subsection{Prescribed balls}
+
+For simple random walk on an infinite connected locally finite simple graph, take $m(x)=\deg(x)$. Write $B(x,r)=\{y:\dist(x,y)<r\}$ for the open ball and $\tau_r=\tau_{B(o,r)}$. Fix a real $d>2$. We say the graph has uniform volume growth of degree $d$ if
+\begin{equation}\label{eq:vol}
+ c r^d\le m(B(x,r))\le C r^d\qquad(x\in G,\ r\ge1).
+\end{equation}
+Define the dyadic sum
+\begin{equation}\label{eq:S}
+ \cS_\Phi(o)=\sum_{k\ge0}2^{-kd}\cT(\tau_{2^k}).
+\end{equation}
+
+\begin{theorem}\label{thm:balls}
+For every real $d>2$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $\Phi(u)=O(u^2)$ as $u\downarrow0$.
+ \item $\cS_\Phi(o)<\infty$ at every vertex of every transient graph satisfying \eqref{eq:vol}.
+ \item The assertion in \textup{(ii)} holds on the one-ended graphs in that class.
+\end{enumerate}
+If \textup{(i)} fails, a single transient one-ended graph satisfying \eqref{eq:vol} has infinite sum at every vertex. There is also a recurrent one-ended graph satisfying \eqref{eq:vol} with $\cS_{u\mapsto u^q}(o)<\infty$ at every vertex for every $q>1$.
+\end{theorem}
+
+A graph is one-ended if deleting any finite vertex set leaves exactly one infinite component. The examples have degree and volume constants depending only on $d$. Taking $\Phi(u)=u^2\log(\frac{e}{u})$ in the transient example gives divergence simultaneously for every power $u^q$ with $0<q<2$, since $\Phi(u)\lesssim_q u^q$. Hence no nondecreasing transform in \eqref{eq:S} gives a characterization of recurrence by divergence on the whole one-ended class.
+
+For $d\le2$ the volume upper bound alone implies recurrence. Indeed, if $C_j$ counts the edges from distance $j$ to distance $j+1$, then
+\[
+ \sum_{j=2^k}^{2^{k+1}-1}1/C_j
+ \ge 2^{2k}/m(B(o,2^{k+1})).
+\]
+These cuts are disjoint, so the Nash--Williams bound \cite[(2.14)]{LP} gives infinite resistance to infinity.
+
+\subsection{A volume budget}
+
+For a general reversible chain let
+\begin{equation}\label{eq:budget-test}
+ F_\Phi(o,v)=\sup_{\substack{o\in A,\ A\text{ finite}\\m(A)\le v}}\cT(\tau_A),
+ \qquad I_\Phi(o)=\int_0^\infty F_\Phi(o,v)\,\frac{dv}{v^2}.
+\end{equation}
+An empty supremum is zero. For prescribed balls we determined when transience forces finiteness. This implication for the quadratic transform survives optimization, since $I_{u\mapsto u^2}(o)\le4g(o,o)$ by Proposition~\ref{prop:hardy}. For the optimized statistic we now study the reverse implication, from recurrence to divergence.
+
+\begin{theorem}\label{thm:optimized}
+Let $\ell:[1,\infty)\to[1,\infty)$ be nondecreasing and put $\Phi(u)=u^2\ell(\frac{1}{u})$ for $0<u\le1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\int_1^\infty \frac{dt}{t\ell(t)}<\infty$, then for every countable reversible chain as above
+\begin{equation}\label{eq:positive}
+ I_\Phi(o)\ge\left(5+8\int_1^\infty\frac{dt}{t\ell(t)}\right)^{-1}g(o,o).
+\end{equation}
+This assertion also holds without monotonicity of $\Phi$.
+\item Suppose $\Phi$ is nondecreasing and for some $\epsilon>0$
+\begin{equation}\label{eq:log}
+ \int_0^1 \Phi(u)\big(1+\log(1/u)\big)^\epsilon\,\frac{du}{u}<\infty .
+\end{equation}
+If $\int_1^\infty \frac{dt}{t\ell(t)}=\infty$, there is an infinite recurrent one-ended connected simple $3$-regular graph on which $I_\Phi(o)<\infty$ at every vertex.
+\end{enumerate}
+\end{theorem}
+
+The counterexample actually holds under a weaker condition. For a nondecreasing $\Phi$ put
+\[
+  \Theta(t)=\int_0^{e^{-t}}\Phi(u)\,\frac{du}{u}\qquad(t\ge0).
+\]
+We prove the conclusion of \textup{(ii)} whenever, for some $\delta>0$,
+\begin{equation}\label{eq:tailcondition}
+  \int_1^\infty\frac{dt}{t\big(\ell(t^4)+t^\delta\Theta(t)\big)}=\infty .
+\end{equation}
+In particular this condition implies $\Theta(0)<\infty$. Under \eqref{eq:log}, $t^\epsilon\Theta(t)$ is bounded, so the divergence of $\int_1^\infty \frac{dt}{t\ell(t)}$ implies \eqref{eq:tailcondition} with $\delta=\epsilon$ by the change of variables $t\mapsto t^4$. Section~\ref{sec:scope} gives an example satisfying \eqref{eq:tailcondition} for which \eqref{eq:log} fails for every $\epsilon>0$.
+
+Condition \eqref{eq:log} holds for any upper bound $O(u^\alpha)$ with $\alpha>0$. For instance, if $\ell(t)=(b+\log t)^\alpha$ with $\alpha\ge0$ and $b\ge1+\alpha$, the threshold in Theorem~\ref{thm:optimized} is $\alpha=1$, with a counterexample at equality.
+
+\subsection{A set chosen separately at each discount}
+
+For $0\le z<1$ let
+\[
+ M_z(v)=\sup_{\substack{o\in A,\ A\text{ finite}\\m(A)\le v}}
+        \EE_o\sum_{n<\tau_A}z^n ,
+ \qquad
+ J(o)=\int_0^\infty\int_0^1 M_z(v)^2\,dz\,\frac{dv}{v^2}.
+\]
+In \eqref{eq:budget-test} a single set must serve at every time once the volume is fixed. In $J$ we may choose a new set at every $z$ for the same volume.
+
+\begin{theorem}\label{thm:resolvent}
+For every countable reversible chain as above,
+\begin{equation}\label{eq:J}
+ g(o,o)\le J(o)\le4g(o,o).
+\end{equation}
+The lower constant one is best possible even on infinite regular trees.
+\end{theorem}
+
+Section~\ref{sec:green} proves the estimates valid on general chains. For the ball examples, Sections~\ref{sec:blocks}--\ref{sec:converse} construct finite pieces of controlled volume and join them in two ways to vary the chance of entering a large part of a ball. The counterexample for optimized sets in Sections~\ref{sec:stages}--\ref{sec:budget} requires control over every set within a given budget. There we use groups of finite graphs of increasing sizes, connected to the main paths at carefully chosen distances. A voltage estimate controls the probability of reaching each graph. An estimate for all moments controls the sum of the times spent in them.

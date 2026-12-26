@@ -1,0 +1,60 @@
+\section{Relative accuracy for increasing visit counts}\label{sec:relative}
+
+The error in \eqref{eq:local} is uniform in $k$. To distinguish a small relative error from an exponentially small probability, put
+\[
+                q_n=1-\frac1{G_n},\qquad
+                \alpha_n=\frac{k L(n)}{q_n G_n^2}.
+\]
+Here $q_n$ is bounded away from zero for large $n$. The parameter $\alpha_n$ comes from raising $F(z)$ to the $k$th power. On the part of the contour with $|1-z|\asymp \frac{1}{n}$, the change from $G_n$ to $P(z)$ is $O(L(n))$. Since $F=1-\frac{1}{P}$, the resulting relative change from $q_n$ to $F(z)$ is $O(\frac{L(n)}{q_nG_n^2})$. The exponent $k$ multiplies this error in the logarithm.
+
+\begin{theorem}\label{thm:relative}
+For every fixed $A>0$ and all $k\ge1$ with $\alpha_n\le A$, the error in \eqref{eq:local} is bounded by
+\begin{equation}\label{eq:relative}
+      C_{m,A}\frac{k q_n^{k-1}}{G_n^2}
+                \left(\frac{L(n)}{G_n}+\alpha_n\right)^m .
+\end{equation}
+In particular the first term is a relative asymptotic if $\alpha_n\to0$. If also $u_n\sim\frac{2L(n)}{n}$, then uniformly for $0<\alpha_n\le A$,
+\begin{equation}\label{eq:crossover}
+       \frac{\PP(N_n=k+1)}{k q_n^{k-1}/G_n^2}
+              =\frac{e^{-\gamma\alpha_n}}{\Gamma(1+\alpha_n)}+o(1).
+\end{equation}
+\end{theorem}
+The factor on the right of \eqref{eq:crossover} is strictly smaller than one at each positive argument by strict convexity of $\log\Gamma$ and $(\log\Gamma)'(1)=-\gamma$.
+
+\begin{proof}
+Use the same contour as before. Write $W=1+|w|$ on the local pieces. A smaller exponent in \eqref{eq:potter} gives
+\[
+       |P(z)-G_n|\le C L(n) W^{1/4},\qquad
+                   G_n/G_l\le C W^{1/8}
+\]
+at the positive end. In fact $\sum_{l<i\le n}p_i\le C L(n)(\frac{n}{l})^{\frac{1}{8}}$ by summation. On the whole segment from $G_n$ to $P(z)$,
+\[
+  \left|1-\frac1\xi\right|
+       \le q_n\exp\left(C\frac{L(n)}{G_n^2}W^{3/8}\right)
+\]
+by subtracting $q_n$. Each term of the $j$th derivative of $\phi_k$ is a constant times
+\[
+     k(k-1)\cdots(k-d+1)\,\xi^{-j-d}
+                    (1-1/\xi)^{k-d},\quad 1\le d\le\min(j,k),
+\]
+by induction. Thus the Taylor remainder of order $m$ at this end is bounded by
+\[
+ C_{m,A}\frac{k q_n^{k-1}}{G_n^{m+2}}
+       (1+k/G_n)^m L(n)^{m+1} W^{C_m}\exp(C_A W^{3/8}).
+\]
+The contour factor $e^{-b_2|w|}$ makes the last two factors in $W$ integrable.
+
+If there are odd returns then $|F(-1)|<F(1)=\lim q_n$ by opposite parities. On the rest of the unit circle except $\pm1$, $|F|<F(1)$ by $f_2 f_4>0$. This strict inequality persists where the local rays meet the compact pieces. Near $1$ in the sector, $P(z)=G_l+O(L(l))$ gives
+\[
+             |F(z)|\le 1-\frac1{G_l}+O\left(\frac{L(l)}{G_l^2}\right).
+\]
+If $G_\infty=\infty$, this is strictly below one for all sufficiently large $l$. If $G_\infty<\infty$, then $\frac{G_\infty-G_l}{L(l)}\to\infty$ by summation over arbitrarily many fixed successive dyadic intervals beyond $l$. The bound is again strictly below $F(1)$. Thus we can choose the compact pieces with $|F|\le q_n$ there for large $n$. At the negative end use the same strict bound in the presence of odd returns, and symmetry with the positive end otherwise. Since $k\le \frac{A G_n^2}{L(n)}=n^{o(1)}$ and $q_n$ is bounded below, the Taylor terms at the negative end and on the compact pieces have bounds $q_n^k n^{o(1)}$. The factor $1+z$ then gives a total error $q_n^k n^{-2+o(1)}$ in the coefficient, using also the integrable exponential in $W$ in the even case. Dividing by $u_n$ proves \eqref{eq:relative}.
+
+It remains to prove \eqref{eq:crossover} along an arbitrary subsequence with $\alpha_n\to\alpha>0$. At the positive end \eqref{eq:limit} implies
+\[
+ \left(\frac{F(1-w/n)}{q_n}\right)^k
+     =\left(1+\frac{P(1-w/n)-G_n}{q_n G_n P(1-w/n)}\right)^k
+       \longrightarrow e^{-\gamma\alpha} w^{-\alpha}.
+\]
+Compare this power on the contour with $e^{-\gamma\alpha}n^{-\alpha}(1-z)^{-\alpha}$. By the same domination and the factor $1+z$, the coefficient difference at $n+1$ is $o(\frac{1}{n})$. The model coefficient after multiplication by $1+z$ is asymptotic to $\frac{2 e^{-\gamma\alpha}}{n\Gamma(\alpha)}$. Multiplying by $\frac{q_n^k}{u_n}$ and using $u_n\sim\frac{2L(n)}{n}$ gives \eqref{eq:crossover}. The case $\alpha_n\to0$ was proved by \eqref{eq:relative}. Compactness now gives uniformity.
+\end{proof}

@@ -1,0 +1,113 @@
+\section{A lower bound for avoiding thick points}\label{sec:weighted}
+
+We now estimate the probability that no site is visited $r$ or more times. Starting with a class of paths of known probability, we delete short loops until all local times are below $r$. We then restore the duration by inserting loops at sites with fewer visits. The main cost in this comparison comes from the number of ways to recover the deleted loops.
+
+Use $A=\frac{P}{\rho}$ for bridges and $A=P$ for the unconditioned walk, with $u_d,v_d,q,\ell$ as in Section~\ref{sec:windows}. Write $\PP$ for the corresponding law. Count visits before the terminal time, and put
+\[
+ B_2=\#\{0\le j\le n-2:X_{j+2}=X_j\}.
+\]
+Let $l$ be the smallest positive odd return time if one exists and zero otherwise. Put $b=\max(2,l)$.
+
+Fix an integer $S$, the upper bound on the lengths of loops to be deleted. Let $K_x$ be the largest $k$ for which visits to $x$ occur at times $t_0<\cdots<t_k<n$ with $t_i-t_{i-1}>S$ for $1\le i\le k$. Set $K_x=0$ at an unvisited site. Other visits between the listed times are allowed. Thus inserting loops cannot decrease $K_x$. For a visited site put
+\begin{equation}\label{eq:site}
+          W_C(x)=\sum_{k=0}^{\min(K_x,r-1)}\binom{r-1}k C^k .
+\end{equation}
+The binomial coefficient counts possible places for long loops among the first $r-1$ returns to $x$.
+
+\begin{proposition}\label{prop:restore}
+Suppose $0<q<1$, $r\asymp\log n$, and $S\to\infty$ grows at most as a fixed power of $\log n$. For $z=z_n\ge0$ tending to zero assume
+\begin{equation}\label{eq:tilt}
+ q(z):=\sum_{1\le d\le S} v_d e^{dz}\longrightarrow q,\qquad
+       r\sum_{1\le d\le S} d v_d e^{dz}=O(S).
+\end{equation}
+Let a class of paths of probability $\eta=\eta_n$ satisfy, with deterministic errors uniform over the class,
+\begin{equation}\label{eq:typical}
+ \begin{aligned}
+ B_2/n&\le u_2 e^{2z}+o(1/S),\\
+ r^2 S^2 H_{r-b}&=o(n),\\
+ \sum_{x:L_x>0}W_C(x)&\le(\ell+o(1))n
+ \end{aligned}
+\end{equation}
+for a sufficiently large fixed $C$ depending only on $q$ and a positive lower bound for $\frac{r}{\log n}$. Then for a constant $c>0$,
+\begin{equation}\label{eq:restore}
+       \PP(M_n<r)\ge c\eta\exp\big(-(1+o(1))n\ell q(z)^{r-1}\big).
+\end{equation}
+Here symmetry, irreducibility and transitivity suffice for the walk, with no support restriction or further return estimates.
+\end{proposition}
+
+The factor $e^{2z}$ in the first bound measures the cost of restoring two steps. Restoring a deleted loop of length $d$ will therefore cost a factor close to $e^{dz}$. This gives the truncated sum $q(z)$ in \eqref{eq:tilt}. We first apply the proposition at $z=0$, then prove it in the next two sections.
+
+\subsection{Paths of probability tending to one}
+
+We prove Theorem~\ref{thm:downward} with the more general assumption \eqref{eq:alternative} in place of \eqref{eq:slow}. The latter implies the former by the proof of Corollary~\ref{cor:lamps}. Use $S$ from \eqref{eq:window}, or the shorter window in Proposition~\ref{prop:moment} under \eqref{eq:alternative}. There exists $\epsilon_n=o(\frac{1}{\log n})$ such that
+\begin{equation}\label{eq:shortcost}
+ \begin{aligned}
+ \sum_{i\ge1}\min(1,i/S) u_i&\le\epsilon_n,\\
+ \sum_{i\le h/2}\min(1,i/S)\frac{u_i u_{h-i}}{u_h}
+          &\le\epsilon_n
+       &&\text{for bridges, admissible }h\ge\sqrt n .
+ \end{aligned}
+\end{equation}
+For the original window both sums are $O(S^{-\frac{1}{2}})$ by \eqref{eq:ordinary} and \eqref{eq:visit}. For the shorter window use $u_i\le C' v_i$ at all sufficiently large admissible times by \eqref{eq:return}, and the two truncated moment bounds in the proof of Proposition~\ref{prop:moment}. The finitely many smaller times cost $O(\frac{1}{S})$ by the bounded shift ratios. Thus both sums are $O(\frac{1}{S})$ in that case. Enlarge $\epsilon_n$ if necessary so that $\epsilon_n\ge S^{-1}$.
+
+\begin{lemma}\label{lem:many}
+For every fixed $C>0$, the last bound in \eqref{eq:typical} holds with probability tending to one.
+\end{lemma}
+\begin{proof}
+For $1\le k\le r-1$ count increasing tuples of $k+1$ times giving the same position and separated by gaps greater than $S$. Their expected number for the unconditioned walk is at most $n\epsilon_n^k$, by multiplying ordinary return probabilities for the successive gaps. For a bridge this expectation is
+\[
+   \sum_{\substack{i_1,\ldots,i_k>S,\ j\ge1\\
+                     i_1+\cdots+i_k+j=n}}
+           j\,\frac{u_j u_{i_1}\cdots u_{i_k}}{u_n}.
+\]
+Indeed there are $j$ choices of the initial time. Reserve one largest gap, including $j$ as a candidate. As in the proof of \eqref{eq:convolution}, remove other gaps from a remaining length $h\ge \frac{n}{k+1}\ge\sqrt n$. For each unreserved $i_l$ the sum of weights is at most $\epsilon_n$ by \eqref{eq:shortcost}, since $i_l\le \frac{h}{2}$. If $j$ is reserved use $j\le n$. If $j$ is unreserved, remove it using
+\[
+                  \sum_{j\le h/2}j\frac{u_j u_{h-j}}{u_h}
+                        \lesssim\sqrt n
+\]
+by \eqref{eq:visit}. The last factor for the reserved gap is one. Thus for both laws
+\[
+          \EE\#\{x:K_x\ge k\}
+           \le n\epsilon_n^k+C' k\sqrt n\,\epsilon_n^{k-1}
+           \le 2n\epsilon_n^k
+\]
+for all large $n$, since $\frac{k}{\epsilon_n}\le kS$ grows at most as a power of $\log n$. Consequently
+\[
+ \EE\sum_{x:L_x>0}\big(W_C(x)-1\big)
+ \le 2n\big((1+C\epsilon_n)^{r-1}-1\big)=o(n).
+\]
+The range is at most $(\ell+o(1))n$ with probability tending to one. For bridges use Corollary~\ref{cor:profile}. For the unconditioned walk count times whose position does not recur in the next $m$ steps and add at most $m$ terminal times. These indicators have mean $1-\sum_{i\le m}v_i$ and disjoint windows give covariance zero by the Markov property. First let $n$ increase and then $m$. Together with Markov's inequality this proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:twostep}
+With either choice of window under the assumptions just stated,
+\[
+                        S(B_2/n-u_2)\to0
+                        \quad\text{in probability}.
+\]
+\end{lemma}
+\begin{proof}
+For an unconditioned walk the indicators for disjoint step pairs have covariance zero, since their conditional success probability at the beginning of each pair is $u_2$. This gives variance $O(\frac{1}{n})$ after division by $n$. For bridges two disjoint step pairs contribute
+\[
+ u_2^2\frac{u_{n-4}-2u_{n-2}+u_n}{u_n}
+        =\frac{u_2^2}{u_n}\int x^{n-4}(1-x^2)^2\dd\sigma(x)
+\]
+to the expectation of the product of their indicators centered at $u_2$. Put $d=\frac{4(1-\log u_n)}{n}+n^{-\frac{1}{4}}$. On $|x|\ge e^{-d}$ the factor $(1-x^2)^2$ is $O(d^2)$ and the integral of $|x|^{n-4}$ there is at most $u_{n-4}+O(e^{-cn})$ by parity and the negative spectral gap in period one. The contribution of the remaining spectrum after division by $u_n$ is at most $\frac{e^{-d(n-4)}}{u_n}=O(e^{-c n^{\frac{3}{4}}})$. There are $O(n)$ overlapping or identical pairs, so
+\[
+              \EE_n(B_2/n-u_2)^2=O(d^2+1/n).
+\]
+Now use \eqref{eq:window}, with the shorter choice of $S$ when appropriate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:downward} using Proposition~\ref{prop:restore}]
+Under \eqref{eq:alternative} the conclusions of Theorem~\ref{thm:poisson} follow from Proposition~\ref{prop:moment}. In all cases \eqref{eq:mean} at level $r-b$ gives
+\[
+ r^2 S^2\EE H_{r-b}\lesssim n r^2 S^2 q^{r-b-1}=o(n).
+\]
+By Markov's inequality and Lemmas~\ref{lem:many} and~\ref{lem:twostep}, the three bounds in \eqref{eq:typical} hold on a class of probability tending to one at $z=0$, with deterministic errors. Since $v_i\le u_i$, \eqref{eq:shortcost} gives
+\[
+ 0\le q-q(0)\le\epsilon_n=o(1/r),\qquad
+ r\sum_{i\le S}i v_i\le r S\epsilon_n=o(S).
+\]
+Thus $n\ell q(0)^{r-1}\sim\mu_n$. When $\mu_n\to\infty$, \eqref{eq:restore} and the upper bound in \eqref{eq:low} give \eqref{eq:sharp}.
+\end{proof}

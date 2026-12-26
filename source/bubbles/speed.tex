@@ -1,0 +1,92 @@
+\section{Speed and entropy for arbitrary generating walks}\label{sec:speed}
+
+In this section put $\theta=\frac{d}{2}$. For binary lamps we prove that $L(n)$ and $H(n)$ have order $n^\theta$. For either infinite lamp group the distance has order $n^{\frac{1+\theta}{2}}$. The entropy has this larger order for $B$ and order $n^\theta\log n$ for $\Z$.
+
+\subsection{The total length of the lamps}
+
+Write $X_i=(\lambda_i,Y_i)$ with $Y_i=(f_i,z_i)$. Replace every step by a fixed word in our generators of length at most $K$. During these words the absolute cursor position is at most
+\[
+                      m=1+K+\max_{0\le i\le n}|z_i|.
+\]
+By symmetry $z_i$ is a martingale with bounded increments. The maximal inequality in $L^2$ gives $\EE m^2\lesssim n$, so $\EE |D_m|\lesssim n^\theta$. Lemma~\ref{lem:cover} gives $L(n)\lesssim n^\theta$ for binary lamps. For integer lamps it also follows that
+\[
+                  H(n)\lesssim n^\theta\log n .
+\]
+Indeed, encoding $m$ takes $O(\log n)$ bits, the base needs $O(m)$ further bits, and every lamp in $D_m$ has absolute value at most $Kn$.
+
+For $B$ lamps we must control excursions of each inner cursor. Let $v(g)(x)$ be the integer value at $x$ for $\Z$ lamps, or the cursor at $x$ for $B$ lamps. This is a cocycle in $\ell^2(S)$,
+\[
+         v(gg')=v(g)+\pi(g)v(g'),\qquad
+         \pi(\lambda,y)h(x)=h(y^{-1}x).
+\]
+
+\begin{lemma}\label{lem:max}
+For either choice of infinite lamps,
+\[
+               \EE\sum_{x\in S}\max_{0\le i\le n}|v(X_i)(x)|^2\lesssim n.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $u=\EE v(X_1)$ and define
+\[
+        M_i=v(X_i)-\sum_{j=0}^{i-1}\pi(X_j)u.
+\]
+This Hilbert space martingale has bounded increments. Form the same martingale $\widehat M_i$ on the reversed path $\widehat X_i=X_n^{-1}X_{n-i}$, which has the same law by symmetry. Subtraction gives
+\[
+  2v(X_i)= M_i-\pi(X_n)(\widehat M_n-\widehat M_{n-i})+u-\pi(X_i)u .
+\]
+Indeed the two drift sums after applying $\pi(X_n)$ to the second are indexed by $0,\ldots,i-1$ and $1,\ldots,i$. The sum over coordinates of squared maxima for $M$ has expectation at most $4\EE\|M_n\|^2=O(n)$, and likewise for $\widehat M$. The permutation $\pi(X_n)$ is the same for all $i$. Finally the sum of the squared coordinate maxima for $\pi(X_i)u$ is at most $(n+1)\|u\|^2$.
+\end{proof}
+
+A lamp in $B$ can be written by visiting the interval of its inner cursor, setting the desired bits and returning to its final position. Between two observation times the cursor moves at most $K$ in the chosen words. Thus in both infinite cases,
+\[
+  |\lambda_n(x)|_\Lambda\lesssim 1+\max_{i\le n}|v(X_i)(x)|\qquad(x\in D_m).
+\]
+Cauchy--Schwarz over coordinates and then over paths, with Lemmas~\ref{lem:cover} and~\ref{lem:max}, gives
+\[
+      L(n)\lesssim \EE |D_m|+(\EE |D_m|)^{1/2}\sqrt n
+                 \lesssim n^{(1+\theta)/2}.
+\]
+In any fixed finitely generated group $H(n)\lesssim 1+L(n)$, by comparison with the probability proportional to $\exp(-c|g|)$ for sufficiently large $c$. This gives the other two entropy upper bounds.
+
+\subsection{Independent switches inside an arbitrary walk}
+
+To obtain lower bounds, first replace $\mu$ by the lazy law $\nu=\frac{\delta_e+\mu}{2}$. For some fixed integer $q$, the law $\nu^{*q}$ is a mixture with positive weight $p$ on a random switch at $o$ with trivial base component. We use the following choices.
+\begin{itemize}
+\item In $C_2$ use a uniform bit.
+\item In $\Z$ use an independent fair sign.
+\item In $B$ write a uniform bit at the current inner cursor, adding modulo two, then move that cursor by an independent fair sign.
+\end{itemize}
+Indeed every member of this finite list of required elements has positive mass for sufficiently large $q$ since waiting is allowed. The complementary law in the mixture need not be symmetric.
+
+Run $N$ independent blocks and reveal which blocks are these switches and the full increments of the other blocks. This determines every base position. Let $M_x$ be the number of selected blocks at $x$, where the index of block $i$ is the image of $o$ under the product of the first $i-1$ base increments. Two indices $i<j$ coincide exactly when the product of base increments from $i$ through $j-1$ fixes $o$. The reversed order has the same law by independence, so the coincidence probability is $P^{j-i}(o,o)$ for the walk induced by the base projection of $\nu^{*q}$. This law is symmetric and generating. Dropping any restrictions on the two blocks, Lemma~\ref{lem:green} gives
+\[
+    \EE\sum_x M_x=pN,\qquad
+    \EE\sum_x M_x^2\le 2N\sum_{i=0}^N P^i(o,o)\lesssim N^{2-\theta}.
+\]
+The expected number of indices $x$ with $M_x>0$ is $O(N^\theta)$ by the same box bound as above. Consequently, for suitable fixed $0<c<C$,
+\begin{equation}\label{eq:middle}
+  \EE\#\{x:cN^{1-\theta}\le M_x\le CN^{1-\theta}\}\gtrsim N^\theta .
+\end{equation}
+In fact the expected sum of $M_x$ below this interval is $O(cN)$ and above it is $O(\frac{N}{C})$. Divide the remaining expected sum by $CN^{1-\theta}$.
+
+\subsection{The contribution of a single lamp}
+
+Conditionally on the revealed information, the remaining randomness is independent between lamps. The entropy of the endpoint is at least its expected conditional entropy.
+
+A binary lamp with $M_x>0$ is conditionally uniform. For integers, a lamp with $M_x=t$ is a fixed translate of a sum of $t$ fair signs. Its largest atom is $O(t^{-\frac{1}{2}})$ by the central binomial coefficient bound. Thus its entropy is at least $\frac12\log t-O(1)$, and its expected absolute value is at least $c'\sqrt t$ for all large $t$, uniformly in the translate. In our word metric the total absolute value is a lower bound for distance.
+
+For a lamp in $B$, let $w_i$ be the inner position just before its $i$th selected switch, $1\le i\le t$. For $i<j$ the difference $w_j-w_i$ is a sum of $j-i$ independent signs plus a fixed translation. The other increments only add fixed bit patterns translated by the current inner cursor and move that cursor by fixed amounts. Given the signs as well, every distinct selected position has an independent uniform final bit. The conditional expectation over the signs satisfies
+\[
+  \EE\sum_{i,j\le t}\one_{\{w_i=w_j\}}
+      \lesssim t+\sum_{h=1}^{t-1}(t-h)h^{-1/2}\lesssim t^{3/2}.
+\]
+Cauchy--Schwarz bounds the expected number of distinct positions below by $t^2$ divided by this last expectation. Thus this lamp contributes at least a constant times $\sqrt t$ to entropy.
+
+Summing on the sites in~\eqref{eq:middle} gives all the stated lower bounds at lazy time $qN$, using $H\lesssim 1+L$ for the two cases of equal orders. To return to $\mu$, choose $qN$ within $q$ of $2n$ and let $J$ be binomial with parameters $qN,\frac{1}{2}$. The lazy endpoint has the law of $X_J$ for an independent $J$. Since $\EE|J-n|=O(\sqrt n)$,
+\[
+   \EE|X_J|\le L(n)+O(\sqrt n),\qquad
+   \mathsf H(X_J)\le \mathsf H(J)+\sum_j\PP(J=j)H(j).
+\]
+Here $\mathsf H$ denotes Shannon entropy of a random variable. The sum is at most $H(n)+O(\sqrt n)$, since convolution does not decrease entropy and each extra step adds at most $H(1)$. Also $\mathsf H(J)=O(\log n)$ for the binomial variable. These errors are smaller than all the lower bounds since $\theta>\frac{1}{2}$.

@@ -1,0 +1,57 @@
+\section{A walk on binary coordinates}\label{sec:model}
+
+Let $V_m$ be the subgroup of vectors supported on the first $m$ coordinates, with $V_0=\{0\}$. Conditional on all $n$ sampled levels, the endpoint of the walk in Section~\ref{sec:results} is uniform on $V_m$ for their maximum $m$. This follows by conditioning on all steps except one attaining the maximum. In particular
+\[
+         \PP(Y_n=0)=\EE 2^{-M_n},\qquad
+             \tfrac12 e^{-R_n}\le 2^{-M_n}\le e^{-R_n}.
+\]
+The spectral theorem and $\int_{-\log s}^\infty n e^{-nt}\dd t=s^n$ for $0<s\le1$ give
+\begin{equation}\label{eq:laplace}
+         \EE e^{-R_n}=\int_0^\infty n e^{-nt}F(t)\dd t
+                     =\langle\delta_o,|P|^n\delta_o\rangle .
+\end{equation}
+Spectral mass at zero contributes nothing. This proves~\eqref{eq:return} and~\eqref{eq:second}.
+
+\subsection{Coupling the endpoint probabilities}
+
+Enumerate the binary vectors starting at $1$ so that the first $2^m$ vectors form $V_m$. Spread each probability over its unit interval as for $Z$. The resulting density $\widetilde f$ is nonincreasing, since the endpoint is a mixture of uniform laws on these initial segments. A random variable $\widetilde Z$ of this density can be sampled uniformly on $(0,2^{M_n})$ conditionally on $M_n$. We have $\widetilde B_n=-\log\widetilde f(\widetilde Z)$.
+
+As $e^{R_n}\le2^{M_n}$, Lemma~\ref{lem:rank} gives
+\[
+             Z e^{-W}\le_{\rm st} L\le_{\rm st}\widetilde Z .
+\]
+We may realize $Z e^{-W}\le\widetilde Z$ while keeping $Z$ and $W$ independent. Indeed evaluate the continuous distribution function of $Z e^{-W}$ at that variable and take the quantile of $\widetilde Z$ at the resulting uniform random number. The endpoints are recovered from the two ranks.
+
+On $B_n>\widetilde B_n+x$ we have
+\[
+           f(Z)<e^{-x}\widetilde f(\widetilde Z)
+                             \le e^{-x}\widetilde f(Z e^{-W}) .
+\]
+Given $W=w$, integrating $f$ over the set on which this last inequality holds gives at most
+\[
+       \min\left(1,e^{-x}\int_0^\infty\widetilde f(s e^{-w})\dd s\right)
+                        =\min(1,e^{w-x}) .
+\]
+Averaging gives $\EE\min(1,e^{W-x})=e^{-\frac{x}{2}}$ for $x\ge0$, proving~\eqref{eq:coupling}. In Section~\ref{sec:orders} we use the density of $Ze^{-W}$ to obtain the sharper estimate on the mean.
+
+\subsection{The information in the abelian walk}
+
+\begin{lemma}\label{lem:model}
+For each $n$, with $R_n$ and $Y_n$ coupled by the uniform choice of a vector in $V_{M_n}$,
+\begin{equation}\label{eq:shift}
+       R_n-E\le\widetilde B_n
+           \le R_n+\log2-\log\PP(M_n=m)\big|_{m=M_n},
+           \qquad \PP(E>x)\le e^{-x}\quad(x\ge0)
+\end{equation}
+for a nonnegative random variable $E$.
+\end{lemma}
+\begin{proof}
+The upper bound uses the part of the mixture with the realized level. Conditional on $M_n=m$, fewer than or equal to $2^m e^{-x}$ points have unconditional mass at least $e^x2^{-m}$. The conditional probability of sampling such a point is at most $e^{-x}$. Take $E=(M_n\log2-\widetilde B_n)_+$.
+\end{proof}
+
+We will also use the bound
+\begin{equation}\label{eq:bits}
+  \widetilde B_n\le R_n+C+2\log(2+R_n)+E',
+                    \qquad \PP(E'>x)\le e^{-x}\quad(x\ge0).
+\end{equation}
+Indeed compare the law of $M_n$ with the probability proportional to $(1+m)^{-2}$. The event that the actual mass at $M_n$ is below $e^{-x}$ times this reference probability has mass at most $e^{-x}$. Use~\eqref{eq:shift} and $M_n\le1+\frac{R_n}{\log2}$.

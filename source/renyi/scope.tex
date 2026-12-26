@@ -1,0 +1,14 @@
+\section{Information retained by the spectrum}\label{sec:scope}
+
+For every symmetric transitive kernel the largest mass satisfies
+\[
+                         b_n\le H_\infty(p_n)\le b_{2n}.
+\]
+The second inequality follows from $\sum_x p_n(x)^2\le\max_x p_n(x)$. For group walks the upper bound improves at odd times $n\ge3$ to $b_{n-1}+O(1)$, by appending any fixed increment of positive probability to a return. At even times $H_\infty(p_n)=b_n$ by Cauchy--Schwarz. In the examples of Section~\ref{sec:isospectral} the spectrum is nonnegative, so the largest mass is the return probability at every time. Thus both orders two and infinity agree exactly. The placement of three Fourier coefficients changes all the other finite orders above $\alpha$.
+
+For orders $q\le\alpha$ the coordinate series of the example is infinite at every positive time. In fact each individual mass away from the origin is comparable to $t$ near zero, as follows from $c_0'(0)>0$, where the derivative is in the time parameter. The coordinate entropy for $0<q<1$ is then comparable to $t^q$. One can reduce the threshold for the bridge. Squaring the coordinate masses gives finite midpoint entropies for all finite $r>\frac{\alpha}{2}$. Applying~\eqref{eq:difference} to $s^{2r}$ shows that their constants also oscillate, except at $r=\frac{1}{2}$ where $H_{\frac{1}{2}}(\pi_n)=b_{2n}$. For $r=1$ the separate third derivative computation was needed. At infinity $H_\infty(\pi_n)=2b_n-b_{2n}$ is common to the three walks.
+
+The walks giving the sharp constants and the walks with identical returns illustrate two different constraints. For a prescribed regularly varying $b_t$ the comparison~\eqref{eq:hy} bounds every fixed order above one on one side. Even the exact sequence of returns leaves room for the oscillations of Theorem~\ref{thm:oscillations}. In the example attaining all bounds simultaneously, $\frac{H_1(p_n)}{b_n}\to\infty$, since its lower limit is at least $(q')^\alpha$ for each $q>1$. Thus a bound for Shannon entropy on this scale cannot follow by sending $q$ to one. For norm one, \paperref{spectral}{thm:model} gives a different comparison, bounding Shannon entropy up to an additive constant by that of a walk built from the spectral distribution. That construction uses the mass of spectral intervals across all scales.
+
+
+For the correction to~\eqref{eq:hy} and~\eqref{eq:entropy} from the ordered spectrum, see \paperref{lorentz}{cor:orders} and \paperref{lorentz}{thm:strict}. This correction is sharp up to a bounded error for the walks on nested binary groups of \paperref{levels}{thm:binary}. For symmetric group walks at a positive exponential rate of return decay, \paperref{renyirate}{thm:derivative} gives the derivative of the limiting entropy per step at two.

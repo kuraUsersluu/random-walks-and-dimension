@@ -1,0 +1,58 @@
+\section{Disjoint paths near a prescribed walk}\label{sec:paths}
+The next estimate keeps the paths inside a specified neighborhood. This matters when the energy is computed with reflection at the boundary.
+
+\begin{lemma}\label{lem:corridor}
+Fix $A\ge1$ and $0<\epsilon<1$. Suppose $\gamma$ is a walk of length at most $Ar$ between $x$ and $y$. For all sufficiently large $r$ there are at least $c(A,\epsilon)r^{Q-1}$ vertex-disjoint paths with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Their initial and final vertices lie in $B(x,\epsilon r)$ and $B(y,\epsilon r)$.
+\item They have length at most $C(A,\epsilon)r$ and lie within distance $\epsilon r$ of $\gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $m$ so that $b^m\le \delta r<b^{m+1}$, where $\delta>0$ will be chosen below. Mark the endpoints of $\gamma$ and enough intermediate vertices that consecutive marks are at most $\lfloor \frac{b^m}{2}\rfloor$ steps apart. We can do this with at most $2+\frac{4Ar}{b^m}$ marks.
+
+Only $\frac{Ab}{\delta}+2$ positions of levels $>m$ can occur along the entire walk, since their positions are multiples of $b^m$. Let $q>m$ be the first level for which no switch of that level is used. Then $s_{q-1}$ is constant along $\gamma$ and
+\[
+ |s_m-s_{q-1}|\le K(q-1-m)\le K(Ab/\delta+2).
+\]
+Choose an integer $L>K(\frac{Ab}{\delta}+2)$, let $l=m-L$, and take $r$ large enough to have $l\ge1$. At every mark retain the position, $s_m$ and the higher data. Fill the next $L$ steps so as to attain the same height $s_l=s_{q-1}$ at all the marks. This uses only increments $0,1,-1$, allowed at every height. Finish with the same arbitrary sequence of colors $a_l,\ldots,a_1$ at every mark. By Lemma~\ref{lem:diam} each modified mark is at distance at most $C_0 b^m$ from the original.
+
+We claim that consecutive modified marks can be joined in at most $C_1 b^m$ steps with the suffix \eqref{eq:suffix} fixed. The constant $C_1$ is independent of $\delta,L$ and $m$. The original short segment meets at most one position of level $>m$.
+\begin{enumerate}[leftmargin=1.5em]
+\item If no higher switch was used, all data from $s_m$ upwards agree. Apply Lemma~\ref{lem:diam} in an interval of length $b^m$ containing the two positions.
+\item If the higher level is $j\ge m+2$, both $s_j$ and $s_{j-2}$ are constant along the segment and unchanged at the modified marks. At that switch position change $s_{j-1},a_j,a_{j-1}$ directly to the final values, omitting the change if unnecessary. Use the lemma to finish below $s_m$.
+\item If the higher level is $m+1$, the heights at $m$ can differ. At the available switch position use the proof of Lemma~\ref{lem:diam} with top level $m+1$ and prescribed bottom \eqref{eq:suffix}. Here the top switch is already available in the short interval. At most $2K+1$ subproblems have size $m$, so the cost is at most a constant times $b^m$.
+\end{enumerate}
+All horizontal moves to the switch position are included in this bound.
+
+Choose $\delta$ with $(C_0+C_1+2)\delta<\epsilon$. This determines $L$ and then the lower threshold on $r$. Concatenation gives a walk with (a) and (b) for each of the $P_l$ suffixes. Different suffixes cannot meet at a vertex. Erase loops. If a walk reduces to one point, append a horizontal edge to the right within the spare margin. This preserves its suffix and disjointness. Finally
+\[
+ P_l\asymp b^{(m-L)(Q-1)}\gtrsim_{A,\epsilon} r^{Q-1}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii) and the modulus assertion]
+Apply Lemma~\ref{lem:corridor} to a shortest path with $\epsilon=\frac{1}{2}$. Bounded $r$ can be handled by a single shortest path, or by an incident edge when the centers agree. For coinciding centers and $r=1$ use a two-edge walk from the common center to a neighbor and back. Its vertex set has size two and the path convention permits a repeated endpoint.
+If $\dist(B_1,B_2)\le\kappa r$, the center distance is at most $(2+\kappa)r$. Every admissible $\rho$ therefore satisfies
+\[
+ \sum_{v\in V}\rho(v)^p
+ \ge\sum_{\theta}\sum_{v\in\theta}\rho(v)^p
+ \ge\sum_{\theta}|\theta|^{1-p}
+ \gtrsim_\kappa r^{Q-1}r^{1-p}=r^{Q-p}.
+\]
+Here $\theta$ ranges over the disjoint paths and $|\theta|$ counts their vertices. For $p=1$ the contribution is at least one directly by admissibility.
+\end{proof}
+
+\begin{corollary}\label{cor:db}
+Let $D=B(z,R)$, $x,y\in B(z,\frac{R}{2})$, and $d(x,y)\ge \frac{R}{3}$. Set $U=B(x,\frac{R}{8})$ and $W=B(y,\frac{R}{8})$. For $R\ge1$,
+\begin{equation}\label{eq:db}
+ \inf\{\cE_{p,D}(f): f|_U=1,\ f|_W=0\}\asymp R^{Q-p}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take a shortest path from $x$ to $z$ followed by one from $z$ to $y$. It lies in $B(z,\frac{R}{2})$. Use Lemma~\ref{lem:corridor} with $\epsilon=\frac{1}{16}$. On every path, telescoping and H\"older's inequality give energy at least $(CR)^{1-p}$. All the paths lie in $D$. For bounded radii, use the path through $z$ and reduce the constant. For the upper bound use
+\[
+ f(v)=\max\{0,1-12\,\dist(v,U)/R\}.
+\]
+It vanishes on $W$, is $\frac{12}{R}$-Lipschitz, and $D$ has $O(R^Q)$ incident edges.
+\end{proof}

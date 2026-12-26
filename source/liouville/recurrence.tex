@@ -1,0 +1,77 @@
+\section{Recurrence from several scales}\label{sec:recurrence}
+
+Let $G$ act transitively on $S$. For finitely supported real functions on $S$ use the Dirichlet form
+\[
+   \cE_S(f,h)=\tfrac12\sum_g\mu(g)\sum_{x\in S}
+                (f(gx)-f(x))(h(gx)-h(x)).
+\]
+This corresponds to the walk with independent left actions of law $\mu$, equivalently with independent inverse actions by symmetry. Put
+\[
+          r_j=1+R(2^j),\qquad \lambda_j=r_j/2^j,\qquad
+          c_j=1/(r_j\lambda_j).
+\]
+
+\begin{lemma}\label{lem:scales}
+Suppose~\eqref{eq:series} holds. Assume $0\le f_j\le1$ are functions on $S$ with
+\begin{equation}\label{eq:cutoff}
+         |\supp f_j|\lesssim r_j,\qquad
+         \sum_g\mu(g)\sup_{x\in S}|f_j(gx)-f_j(x)|^2\lesssim\lambda_j .
+\end{equation}
+If for some $o\in S$ one has $f_j(o)\ge\frac{1}{2}$ for all large $j$, the walk on $S$ is recurrent.
+\end{lemma}
+\begin{proof}
+For $i\le j$ and each $g$, the difference involving $f_i$ vanishes outside at most $2|\supp f_i|$ points. Hence Cauchy--Schwarz in $g$ gives
+\[
+             |\cE_S(f_i,f_j)|\lesssim r_i\sqrt{\lambda_i\lambda_j}.
+\]
+After multiplication by $c_i c_j$, the right side equals
+\[
+          c_j\sqrt{\lambda_j/\lambda_i}
+                =\sqrt{c_i c_j}\sqrt{r_i/r_j}.
+\]
+If $\frac{r_j}{r_i}\le 2^{\frac{j-i}{2}}$ the first expression is at most $2^{-\frac{j-i}{4}}c_j$. Otherwise the second is at most $\frac{2^{-\frac{j-i}{4}}(c_i+c_j)}{2}$. Summing this geometric bound shows that the function
+\[
+                  F_m=\frac{\sum_{j=1}^m c_j f_j}{\sum_{j=1}^m c_j}
+\]
+has $\cE_S(F_m,F_m)\lesssim\frac{1}{\sum_{j=1}^m c_j}\to0$, while $\liminf_m F_m(o)\ge\frac{1}{2}$.
+
+Indeed, if the walk with transition operator $P_S$ were transient, then for $0<q<1$ and any finitely supported $F$,
+\[
+ F(o)^2\le
+ \Big(\sum_{n\ge0}q^n P_S^n(o,o)\Big)
+                       \langle F,(I-qP_S)F\rangle
+\]
+by Cauchy--Schwarz with $I-qP_S$. Let $q\uparrow1$ and then take $F=F_m$ to get a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+Take $S$ to be the conjugacy class of $a$, acted on by conjugation. Choose $v_j$ from Lemma~\ref{lem:test} at time $2^j$. Define
+\[
+             d_j(x)=\|T_x v_j-v_j\|_2,\qquad f_j(x)=(1-2d_j(x))_+ .
+\]
+The support estimate in~\eqref{eq:cutoff} follows by applying the hypothesis of the theorem and Lemma~\ref{lem:cube} to any finite subset of $\supp f_j$. Indeed $H(|v_j|^2)\le\log|\supp v_j|\lesssim r_j$. For the other estimate, conjugation and the triangle inequality give
+\[
+           |d_j(gxg^{-1})-d_j(x)|\le 2\|T_gv_j-v_j\|_2 .
+\]
+Since $R(n)$ is subadditive by returning at an intermediate time, $\frac{R(2^j)}{2^j}$ is nonincreasing. Its limit must be zero by~\eqref{eq:series}. Hence $\lambda_j\to0$ and $d_j(a)\to0$ by the fixed word bound preceding Lemma~\ref{lem:test}. Lemma~\ref{lem:scales} gives recurrence.
+
+We recall the martingale argument for the implication in \cite[Lemma~4.1]{G}. For a bounded harmonic function $f$, $f(yX_n)$ and $f(yaX_n)$ are bounded martingales. Also
+\[
+                 f(yX_n a)-f(yX_n)\longrightarrow 0
+                      \quad\text{almost surely}.
+\]
+To see this, take $k$ with $\mu^{*k}(a)>0$. The sum over $n$ of the expected squared $k$-step differences of $f(yX_n)$ is finite, since each one-step martingale difference contributes its variance at most $k$ times. By independence of the next $k$ steps this sum dominates
+\[
+           \mu^{*k}(a)\sum_n \EE |f(yX_n a)-f(yX_n)|^2.
+\]
+At every return of $X_n^{-1}aX_n$ to $a$ one has $yaX_n=yX_n a$. Thus the two martingales have the same limit. Taking expectations proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of the recurrence assertion in Theorem~\ref{thm:wreath}]
+For the action through $B$ on $S$ replace the previous $d_j$ by
+\[
+             d_j(x)=\inf_{w\in\Lambda\setminus\{e\}}
+                         \|T_{\delta_x(w)}v_j-v_j\|_2 .
+\]
+For each finite set of points where $d_j<\frac{1}{2}$, choose one switch at each point realizing the strict inequality. They commute and are cube independent. Conjugation by $g=(f,b)$ sends the whole set of nonidentity switches at $x$ bijectively onto that at $bx$, with lamp value conjugated by $f(bx)$. Consequently $|d_j(bx)-d_j(x)|\le2\|T_gv_j-v_j\|_2$. Any fixed nonidentity switch at $o$ gives $d_j(o)\to0$. The same two estimates~\eqref{eq:cutoff} therefore prove recurrence.
+\end{proof}

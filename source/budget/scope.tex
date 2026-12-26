@@ -1,0 +1,94 @@
+\section{The role of step information and a consequence for distance}\label{sec:scope}
+
+\subsection{Finite entropy without a power moment}
+
+By Theorem~\ref{thm:arbitrary} at $N=p=1$, the bound $a_n\lesssim u(n)$ on dyadic times forces finite step entropy for every law precisely when the quantities in~\eqref{eq:tails} satisfy
+\begin{equation}\label{eq:finite}
+                         \sum_{j\ge0}2^j s_j<\infty.
+\end{equation} When this series diverges, even imposing finite entropy permits arbitrarily slow decay of the entropy per step.
+
+\begin{proposition}\label{prop:slow}
+If~\eqref{eq:finite} fails, then for every sequence $\delta_N\downarrow0$ there exists a symmetric law on a countable abelian group with $a_n\lesssim u(n)$ for all $n$, finite step entropy and
+\[
+                 H(N)/N\longrightarrow0,\qquad
+                 H(N)/N\ge\delta_N\quad\text{for all large }N.
+\]
+\end{proposition}
+\begin{proof}
+Choose increasing integers $N_l$ with $\delta_{N_l}\le 4^{-l}$, $l\ge1$. For each $l$ choose a finite interval of indices $j$ with $2^j\ge N_{l+1}$, after the previous interval, and weights $0\le w_j\le \frac{s_j}{2}$ there with $\sum_j2^j w_j=2^{-l}$ on this interval. Divergence makes this possible. Set $w_j=0$ elsewhere and let $\PP(L>j)=\sup_{i\ge j}w_i$. This tail is bounded by $\frac{s_j}{2}$ and
+\[
+         \sum_{j\ge0}2^j\PP(L>j)
+            \le\sum_{i\ge0}w_i\sum_{j=0}^i2^j<\infty.
+\]
+Use the nested subgroups of Theorem~\ref{thm:arbitrary}. Its proof gives $a_n\lesssim u(n)$. For $N_l\le N\le N_{l+1}$ we have $Nw_j\le1$ on interval $l$, so the entropy lower bound from the maximum of the levels gives $\frac{H(N)}{N}\gtrsim 2^{-l}$. This dominates $4^{-l}$ eventually.
+
+For the upper bound the endpoint given the maximum $M$ is uniform on $2^{2^M}$ points. The entropy of $M$ is at most $(1+\EE M)\log 2$ by comparison with the probabilities $2^{-i-1}$ for $i\ge0$. Thus
+\[
+           H(N)\lesssim \EE 2^M
+                 \le 1+\sum_{j\ge0}2^j\min(1,N\PP(L>j)).
+\]
+This is finite, and after division by $N$ dominated convergence applies.
+\end{proof}
+
+Even when~\eqref{eq:finite} holds, the bound~\eqref{eq:main} can fail without control of the step information. Take $u(n)=\frac{\sqrt n}{(\log n)^\gamma}$ for large $n$, with $\gamma>\frac{1}{2}$. Then $s_j\asymp 2^{-j}j^{-2\gamma}$ for large $j$, since the last admissible dyadic time in~\eqref{eq:tails} has order $4^j j^{2\gamma}$ and $\frac{u(n)}{n}$ is eventually decreasing. The example of Theorem~\ref{thm:arbitrary} satisfies
+\[
+                         H(N)\asymp N(\log N)^{1-2\gamma}.
+\]
+Indeed summing over $j\ge\log_2 N$ gives the lower bound. For the upper bound use $O(\sqrt N)$ for $j\le\frac{\log_2 N}{2}$ and sum $N j^{-2\gamma}$ thereafter. But $k(N)\gtrsim(\log N)^{2\gamma}\log\log N$ by the dyadic times in $[N,N^{\frac{3}{2}}]$ in~\eqref{eq:k}. A rare step can supply all the coordinates at a new level, and the contributions from every sufficiently high level add in the entropy estimate.
+
+\subsection{The role of the number of times}
+
+For $u(n)=n^\gamma$, $0<\gamma<\frac{1}{2}$, the sum in~\eqref{eq:k} runs through the dyadic times up to $N^{\frac{1}{1-\gamma}}$. The $b_n$ decrease geometrically, so the last term forces $k(N)\gtrsim N^{\frac{1-2\gamma}{1-\gamma}}$ and summing backwards gives the reverse bound. In contrast, if $u(n)=\sqrt n(\log\log n)^\gamma$ for large $n$, $0\le\gamma\le\frac{1}{2}$, then
+\[
+                    k(N)\asymp(\log\log N)^{1-2\gamma}.
+\]
+Indeed on the dyadic times in $[N,N^2]$ there are order $\log N$ terms with $b_n\asymp(\log\log N)^{2\gamma}$. For the upper bound use the cutoff $N^2$ from Section~\ref{sec:scales}. For dyadic $n\le N^2$ sufficiently large,
+\[
+    (\log\log N)^{1-2\gamma} b_n\gtrsim \log\log n.
+\]
+A sufficiently large constant multiplier makes the sum at most $\frac{1}{2}$, including the finitely many earlier terms.
+
+\begin{corollary}\label{cor:info}
+For a walk of finite step entropy, the mutual information of the first step and the endpoint is
+\[
+                  I(\xi_1;X_N)=H(N)-H(N-1)\le H(N)/N .
+\]
+If $u(n)\ge\sqrt n$ and $H(N)\asymp \frac{N}{k(N)}$, then $I(\xi_1;X_N)\asymp\frac{1}{k(N)}$.
+\end{corollary}
+\begin{proof}
+The upper bound follows from the decreasing entropy increments used in Lemma~\ref{lem:small}. For an integer $A\ge2$,
+\[
+                      k(AN)\le k(N)+C\log(2+\log A).
+\]
+Indeed, new terms must have $n>N^2$, and those with $n\le A^2 N^2$ number $O(1+\log A)$. All $b_n\ge1$, so the stated increase with a large constant makes their sum at most $\frac{1}{8}$ and reduces the old sum to at most $\frac{1}{4}$. For $n>A^2 N^2$ use $b_n\ge \frac{n}{(AN)^2}$ on the new range, giving a remaining sum at most $\frac{1}{8}$. Increase the constant to cover integer rounding. Thus for some sufficiently large fixed $A$ the two entropy estimates give
+\[
+         (A-1)N\, I(\xi_1;X_N)
+             \ge H(AN)-H(N)\gtrsim N/k(N).
+\]
+\end{proof}
+
+For every nondecreasing $u(n)\ge\sqrt n$, \paperref{offsets}{thm:rates} constructs a finitely generated solvable group on which every symmetric finitely supported generating law has $R(n)\lesssim u(n)$ and $H(N)\asymp \frac{N}{k(N)}$, where $R(n)=-\log p_{2n}(e)$. Thus both upper bounds are attained for the whole range of times on one group for each prescribed $u$. The entropy bound is also attained for all nondecreasing $u(n)\ge n^{\frac{1}{3}}$ by the simple symmetric walks of \paperref{shears}{thm:entropy}, on groups with a locally finite normal subgroup and quotient $\Z$. For leading constants under critical estimates on many scales, see \paperref{constants}{thm:rate}. The tail criterion of \paperref{peres}{thm:tail} requires no step entropy assumption.
+
+\subsection{A consequence for distance}
+
+\begin{corollary}\label{cor:max}
+Suppose $\mu$ is symmetric and finitely supported and $a_n\lesssim u(n)$ for dyadic $n$. Take a word length $|\cdot|$ on the group generated by the support. Then for every fixed $1\le q<\infty$,
+\[
+               \left\|\max_{0\le i\le N}|X_i|\right\|_{L^q}
+                                  \lesssim_q \frac{N}{\sqrt{k(N)}} .
+\]
+\end{corollary}
+\begin{proof}
+For maximum step length $L>0$, symmetry gives
+\[
+                  p_i(g)\le 2\exp(-|g|^2/(2iL^2)).
+\]
+Indeed if $Z_i$ is simple random walk on $\Z$, the identity $t^i=\EE T_{|Z_i|}(t)$ with $T_j(\cos x)=\cos(jx)$ holds on $[-1,1]$ by taking characteristic functions. The degree $j$ polynomial of the self-adjoint walk operator has norm at most one and its entry from $e$ to $g$ vanishes when $Lj<|g|$. This bounds $p_i(g)$ by $\PP(|Z_i|\ge \frac{|g|}{L})$, giving the estimate by $\cosh t\le e^{\frac{t^2}{2}}$. For $L=0$ the conclusion is immediate.
+
+Averaging the negative logarithm yields
+$\EE |X_i|^2\le2iL^2(H(i)+\log 2)$. As $H(i)\le H(N)$ for $i\le N$ and $k(N)\lesssim N$ by Lemma~\ref{lem:stable}, these second moments are $O(\frac{N^2}{k(N)})$. Choose $r=\frac{C N}{\sqrt{k(N)}}\ge L$ large enough that $\PP(|X_i|>\frac{r}{2})\le\frac{1}{8}$ for each $i\le N$. If the walk first exceeds $r$ by time $N$, the remaining displacement is at most $\frac{r}{2}$ with conditional probability at least $\frac{7}{8}$. Hence the probability of ever exceeding $r$ by time $N$ is at most $\frac{1}{7}$. Restart at each such exit, measuring displacement from the new starting point. The number of exits has a geometric tail and each segment contributes at most $r+L$. Taking moments proves the result.
+\end{proof}
+
+The distance estimate uses the entropy bound through a square root. In the examples of \paperref{offsets}{thm:rates} the mean distance has the smaller order $\frac{N}{k(N)}$ when $k(N)$ tends to infinity. The entropy estimate alone therefore leaves room for different rates of escape.
+
+For symmetric walks of spectral radius one, the full sequence of even returns permits a finer comparison than upper bounds on the largest atoms at selected times. In \paperref{spectral}{thm:model} a single walk on a direct sum of groups of order two has even returns within a factor of two of the given values. At every time its Shannon entropy, increased by one, bounds the original Shannon entropy from above.

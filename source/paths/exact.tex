@@ -1,0 +1,64 @@
+\section{An exact extremal formula}\label{sec:exact}
+
+Let $1\le r\le k\le l$ be integers of the same parity and $n=k+l$. Take
+$\Lambda=\{j:0\le j<r,\ j\equiv r\bmod2\}$.
+Write $\mathcal R(k,l,r)$ for the largest value of
+\[
+              \frac{|\langle f,M^k g\rangle\langle g,M^l f\rangle|}
+                   {\sqrt{\langle f,M^n f\rangle\langle g,M^n g\rangle}}
+\]
+under the hypotheses of Theorem~\ref{thm:path}. In particular this is an upper bound for the bridge probability with equal diagonal returns.
+
+\begin{theorem}\label{thm:exact}
+One has
+\begin{equation}\label{eq:exact}
+ \mathcal R(k,l,r)=
+ \left(\min_{a>0}\inf_{P\in\mathcal P_\Lambda}
+     \sup_{t\ge0}\frac{|a t^k+a^{-1}t^l-P(t)|}{1+t^n}\right)^2 .
+\end{equation}
+A reflection invariant chain on the path of length $r$ attains this value as its probability of visiting the opposite endpoint at time $k$ in a bridge of length $n$.
+\end{theorem}
+
+\begin{proof}
+Denote the inner distance by $D(a)$. By the reduction in Section~\ref{sec:reduction}, the absolute values of the two entries after replacing $M$ by $m_n^{-\frac{1}{n}}M$ are $|H_\mu(k)|$ and $|H_\mu(l)|$ for a measure satisfying \eqref{eq:budgets} and the prescribed zeros. A best approximant for $D(a)$ gives the same interpolation as in Proposition~\ref{prop:contact} with $\gamma=\frac{1}{2}$. By \eqref{eq:alignment},
+\[
+ 2\sqrt{|H_\mu(k)H_\mu(l)|}
+ \le a|H_\mu(k)|+a^{-1}|H_\mu(l)|
+ \le D(a)\int(1+t^n)\dd|\mu|\le2D(a).
+\]
+
+By Proposition~\ref{prop:contact} there is a unique oriented maximizing measure $\tau_a$ with the zeros and $\int(1+t^n)\dd|\tau_a|=1$, giving
+\[
+                 D(a)=a H_{\tau_a}(k)+a^{-1}H_{\tau_a}(l).
+\]
+Both moments are positive. A fixed oriented measure on $d+1$ positive nodes shows that $D$ tends to infinity at both ends of $(0,\infty)$. Use the feasible ball $\int(1+t^n)\dd|\tau|\le1$ after weighting by $1+t^n$ and adjoining infinity. It is independent of $a$ and weak star compact. Every maximizer uses the full bound and has no mass at infinity by the contact conditions. Uniqueness hence gives continuity of both maximizing moments in $a$ by taking convergent subsequences. Testing $D(a+h)$ at $\tau_a$ and $D(a)$ at $\tau_{a+h}$ bounds the difference quotient between the two corresponding differences of the objective divided by $h$. Consequently
+\[
+        D'(a)=H_{\tau_a}(k)-a^{-2}H_{\tau_a}(l).
+\]
+At the minimum we have $D(a)=2\sqrt{H_{\tau_a}(k)H_{\tau_a}(l)}$.
+
+Write $A_0,A_n$ for the two variation integrals of this measure. They are positive and sum to one. Use the construction in Section~\ref{sec:reduction} with $\frac{\tau_a}{A_0}$ in place of $\sigma$. This normalizes the split masses to a probability and gives diagonal moments $\frac{A_n}{A_0}$ at both ends. The resulting normalized product is
+\[
+        \frac{H_{\tau_a}(k)H_{\tau_a}(l)}{A_0 A_n}
+        \ge 4H_{\tau_a}(k)H_{\tau_a}(l)=D(a)^2.
+\]
+The upper bound forces equality. The transformation from $J$ to $Q$ preserves this ratio as the stated bridge probability.
+\end{proof}
+
+\begin{corollary}\label{cor:rate}
+Uniformly in the stated integers, with $s=\frac{k}{n}$,
+\begin{equation}\label{eq:order}
+ \mathcal R(k,l,r)\asymp
+ \frac{1}{\sqrt{(1+r^2/k)(1+s^4r^2/k)}}
+ \prod_{\substack{1\le j<r\\j\equiv r\bmod2}}
+ \frac{\tan(\pi(k-j)/(2n))}{\tan(\pi(k+j)/(2n))}.
+\end{equation}
+In particular if $\frac{r}{\sqrt{k}}\to\infty$ and $\frac{r}{k}\to0$,
+\[
+             -\log\mathcal R(k,l,r)
+             \sim\frac{\pi r^2}{2n\sin(\pi k/n)} .
+\]
+\end{corollary}
+\begin{proof}
+The operator supremum equals the supremum of $|H_\mu(k)H_\mu(l)|$ under \eqref{eq:budgets} and the given zero constraints. One inequality follows by the spectral reduction in Section~\ref{sec:reduction}. In the other direction, Theorem~\ref{thm:measure} dominates both moments by a single signed measure with equality in both constraints. The same section realizes its moments at the ends of a reflection symmetric path. Now \paperref{strip}{cor:stripsharp} gives precisely the stated comparison and asymptotic for this signed measure problem, with $n=k+l$ and the positive zeros rescaled by $n$.
+\end{proof}

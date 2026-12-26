@@ -1,0 +1,49 @@
+\section{The minimum beyond a prescribed ball}\label{sec:ball}
+
+Prescribe a finite connected simple ball $B$ of radius $r_0$ about $o$. Its degrees are at most $D$ and equal to $D$ at distances less than $r_0$. Write
+\[
+ b_v=D-\deg_B v,\qquad s=\sum_{v\in B} b_v>0 .
+\]
+Attach a separate infinite rooted $a$-ary tree by an edge for each missing neighbor, giving the completion $B^\infty$. The return probability $q_*=q(B^\infty,o)$ is minimal by the covering argument below. The value $q_*$ is computable on $B$ by adding a conductance $\frac{b_v(a-1)}{a}$ from each $v$ to ground. Each branch including its first edge has resistance $\sum_{j\ge0}a^{-j}=\frac{a}{a-1}$, and the resistance $R_*$ to ground from $o$ satisfies $D R_*=\frac{1}{1-q_*}$ by \paperref{tuning}{lem:network}.
+
+Count layers starting just outside $B$, so that layer $j$ is at distance $r_0+j$ from $o$. Let $T_j$ be the induced ball of this radius in $B^\infty$. Mark $B$ throughout. In the first problem let $h\ge1$ be the least index where the induced ball differs from $T_h$. In the second let $k\ge1$ be the least index where the layer has fewer than $sa^{k-1}$ vertices. Thus $h$ and $k$ count layers beyond $B$, and the observed radii are $r_0+h$ and $r_0+k$.
+
+Use the following list of graphs. In each case complete every remaining degree deficit by independent regular branches. Put $L=2h+1$ for the first problem and $L=2k$ for the second.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For two distinct vertices $v,w$ of $B$ with $b_v,b_w>0$, connect $v,w$ by an extra path of length $L$ with interior outside $B$.
+\item For a vertex $v$ with $b_v\ge2$, attach a cycle of length $L$ at $v$. Require $L\ge3$.
+\item For a vertex $v$ with $b_v=1$, use a single edge out of $v$ and attach a cycle of length $L-2$ at its new endpoint. Require $L-2\ge3$.
+\end{enumerate}
+In (a) the path has length at least two. Thus even $k=1$ presents no issue of parallel edges. The number of entries in the list is bounded independently of the layer.
+
+\begin{theorem}\label{thm:first}
+An observation is feasible exactly when its list is nonempty. When the list is nonempty, write $\mu_L$ for the least return probability on it. This is the minimum over all realizations of the observation, and only minimizing graphs on the list attain it. In each transient quasi-isometry class of bounded degree graphs, all values in $(\mu_L,1)$ occur. The value $\mu_L$ occurs precisely in the class of the regular tree. Recurrent classes give just the value one. On every compact interval in $(\mu_L,1)$ in a fixed transient class, the realizations can have the same labeled vertices and the same ball counts at all centers and radii.
+\end{theorem}
+\begin{proof}
+We use the following comparison. A rooted covering $\pi:M\to G$ respecting $B$ maps simple random walk on $M$ to simple random walk on $G$, by the local bijection of incident edges. Therefore
+\begin{equation}\label{eq:cover}
+ \mathcal G_G(o,o)=\sum_{z\in\pi^{-1}(o)}\mathcal G_M(o,z)\ge\mathcal G_M(o,o).
+\end{equation}
+If $M$ is transient and the covering is noninjective, the inequality is strict. Indeed the lifts of a fixed path give bijections between fibers by reversal, and each term in the sum is positive. In particular, $B^\infty$ covers every realization. Match the edges inside $B$ identically, the remaining edges at its boundary bijectively, and at each successive vertex the child edges to the incident edges other than the one just used.
+
+Suppose first that all induced balls up to $T_{h-1}$ agree. Each edge leaving this prefix ends in layer $h$. The first difference requires a common child of two different parents or an edge within the layer. Retain just one of these features. In $T_h$ identify two leaves with distinct parents in the first case, or join two leaves by an edge in the second. Complete by regular branches. These finite modifications have the stated layers. Each edge changes the layer by at most one and each vertex has a path of the required length from $o$.
+
+This graph covers $G$. To see this, match the outgoing slots at each parent to the outward edges in $G$. For an identification choose the two slots leading to the common child. For a same-layer edge use one incoming slot at each endpoint. Map the other leaves to their assigned children, allowing repeated images. The resulting map is injective on edges incident to each individual vertex of the finite piece. In particular the two incoming edges at a merged child have distinct images. Complete the map recursively by the same rule as for $B^\infty$, using the remaining incident edges separately at each preimage. By \eqref{eq:cover} the selected graph has no larger return probability, with strict inequality unless the covering is an isomorphism. It is transient because there are still branches to infinity.
+
+For the observation about counts, let $n_j$ count vertices in layer $j$, $e_j$ count edges within it, and $f_j$ count edges into it from the preceding layer. Then
+\[
+ f_1=s,\qquad n_j\le f_j,\qquad
+ f_{j+1}=Dn_j-f_j-2e_j\le a n_j .
+\]
+Thus the first shortage at $k$ comes either from a common child in layer $k$ after a full induced prefix, or from a same-layer edge at $k-1$ after a full prefix with no loss of vertices at $k-1$. In the former case retain one identification. In the latter retain one such edge. The covering comparison still applies.
+
+We compare the resulting models by \eqref{eq:countformula}. A walk counted there cannot enter a pendant tree. With different attachment vertices it must traverse the extra path in full on each excursion outside $B$. With a common attachment $v$, the two paths from $v$ share $m$ initial edges and then form a cycle. For external length parameter $L'$ the cycle has length $L'-2m$. Each maximal consecutive string of edges outside $E(B)$ consists of the stem, $j\ge1$ turns in one direction and the reversed stem. Its length is
+\begin{equation}\label{eq:stem}
+ 2m+j(L'-2m)=jL'-2m(j-1).
+\end{equation}
+This description includes $m=0$. On returning to $v$ after a turn, continuing on the cycle without immediate reversal forces another turn in the same direction. We read the walk from time zero and impose no extra condition between the last and first edges. Between successive external strings the walk uses at least one edge of $B$.
+
+For the induced observation, replacing an identification by a same-layer edge increases $L'$ from $2h$ to $2h+1$. For the counting observation, subdividing the same-layer edge in layer $k-1$ once and filling the new deficit increases $L'$ from $2k-1$ to $2k$ and gives a common child at level $k$. In both comparisons the coding of the walks is unchanged. The lengths of all walks using the extra connection increase, and such walks exist by connectedness of $B$. Therefore the return probability strictly decreases. For a common attachment, reducing $m$ to the least feasible value has the same effect by \eqref{eq:stem}, with strict improvement already for two turns. This least value is zero for $b_v\ge2$ and one for $b_v=1$. The cycle must have length at least three. This gives exactly the list, and each listed model realizes the required observation.
+
+For a minimizing graph prescribe its entire induced ball through the observed layer. Its tree completion is precisely that graph. Every such completion is quasi-isometric to the regular tree by contracting its finite core. Now apply \paperref{tuning}{thm:classification} and \paperref{tuning}{thm:same} to this larger ball. The first result gives the exact interval for its degree and quasi-isometry class. The second keeps all ball counts fixed on compact subintervals. These results preserve the induced ball, hence the observation. This also finishes Theorem~\ref{thm:firstcycle} since with $B=\{o\}$ only (b) occurs and the geometric sum above is exact with exponent $L$.
+\end{proof}

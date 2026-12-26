@@ -1,0 +1,152 @@
+\section{A strict improvement by a Fourier estimate on the line}\label{sec:strict}
+
+The constant four arises from a pair of integral inequalities. A small improvement is possible by retaining a consequence of the entry bound and the $L^2$ bound simultaneously. The argument treats the difference of two logarithms as the
+variable in a one-dimensional Fourier transform. In the limiting
+comparison on the line, equality at four would require a negative
+point mass in a region where the density has an absolute bound.
+
+\begin{theorem}\label{thm:strict}
+For the midpoint laws in Theorem~\ref{thm:mid} one has
+\[
+         H(\pi_n)\ge b_{2n}-2nb'_{2n}+2h(L_{2n})-3.9997 .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $g(u)=e^{\frac{b_{2n}}{2}}\lambda(u)^n$,
+$G(u)=\int_0^u g(v)\dd v$ and $\xi=e^{\frac{b_{2n}}{2}}P^n\delta_o$.
+Both $g$ and $\xi$ have norm one in their respective $L^2$ spaces,
+and $\xi\in\ell^1$.
+There is a contraction $T:L^2(0,1)\to\ell^2$ with real kernel
+$K(x,u)$ satisfying $|K|\le1$ and $Tg=\xi$.
+Indeed, first project onto the functions of $g$ by conditional
+expectation. Map $a(g)$ to the column at $o$ of
+$(\operatorname{sgn}P)^n a(e^{\frac{b_{2n}}{2}}|P|^n)$, taking the sign at
+zero to be one. For bounded $a$ this map preserves the $L^2$ norm
+by spectral calculus. Each coordinate is bounded in modulus by
+$\int_0^1 |a(g)|$ by splitting the absolute multiplier into square
+roots and using the constant diagonal. Thus each coordinate extends
+to a functional of norm at most one on $L^1(0,1)$, proving the claim.
+In particular $T^*\xi=g$.
+
+Let $M$ be the real signed measure on the line given by the image of
+\[
+     \xi(x)K(x,u)g(u)\dd u
+      \quad\text{under}\quad s=\log\frac{2\xi(x)}{G(u)},
+\]
+summing over $x$ with $\xi(x)>0$. Its total variation is finite
+since $\xi\in\ell^1$. As $\dd G=g\dd u$, the contribution to its
+density at $s$ from the $x$th summand is bounded in modulus by
+$2e^{-s}\xi(x)^2$. With the convention
+$\widehat M(t)=\int e^{its}\dd M(s)$ this gives
+\[
+     \left|\frac{\dd M}{\dd s}\right|\le2e^{-s},\qquad
+     \widehat M(0)=1,\qquad |\widehat M(t)|\le1 .
+\]
+The last inequality follows by applying the contraction to
+$gG^{-it}$ and pairing with the unit vector of entries
+$\xi(x)(2\xi(x))^{it}$ in a bilinear sum.
+
+For a Lipschitz function, integration against
+$M$ below is understood by integrating first in $u$, then summing
+in $x$. With this convention
+\[
+  \int s\dd M(s)
+       =\sum_x\xi(x)^2\log(2\xi(x))-\int_0^1g^2\log G .
+\]
+Indeed subtracting the value of the function at $\log(2\xi(x))$
+leaves an absolutely integrable remainder bounded by a constant times
+$|\log G(u)|$, whereas the subtracted terms are summed with weights
+$\xi(x)^2$. This also justifies passage to pointwise limits whenever
+the Lipschitz constants and values at zero are uniformly bounded.
+Here $\int g|\log G|<\infty$ by substitution, and
+$\sum\xi^2|\log\xi|<\infty$ because $\xi\in\ell^1$.
+
+Half of the additive loss under study is
+\[
+   \sum_x\xi(x)^2\log\xi(x)-\int_0^1g^2\log(ug)
+    =\int s\dd M(s)+\int_0^1g^2\log\frac{G}{2ug}
+    \le\int s\dd M(s).
+\]
+For the last step use Jensen and $\int_0^1\frac{gG}{u}\le2$.
+Indeed integration by parts gives
+$\int_0^1(\frac{G}{u})^2\le2\int_0^1\frac{gG}{u}$, and Cauchy--Schwarz completes the estimate.
+
+\subsection*{The comparison measure}
+
+Put $w(s)=s e^{-s}\one_{\{s>0\}}$ and
+$\dd M_0(s)=2e^{-s}\one_{\{s>0\}}\dd s-\dd\delta_0(s)$.
+Then
+\[
+     \widehat M_0(t)=\frac{1+it}{1-it},\quad
+     \widehat w(t)=\frac{\widehat M_0(t)}{1+t^2},\quad
+     \psi(s)=2\int(s-v)_+w(v)\dd v
+            =2\big(s-2+(s+2)e^{-s}\big)\one_{\{s>0\}} .
+\]
+Here $\widehat w$ denotes the transform of $w(s)\dd s$. The function $\psi(s)-s+2$ equals $\int|s-v|w(v)\dd v$. Hence
+\begin{align*}
+ D&=\int(\psi(s)-s+2)\dd(M-M_0)(s)\\
+  &=\frac1\pi\int_{\R}
+       \frac{1-\operatorname{Re}(\widehat M(t)
+                         \overline{\widehat M_0(t)})}{t^2(1+t^2)}\dd t
+     \ \ge\ \frac1{2\pi}\int_\R
+                      \frac{|\widehat M-\widehat M_0|^2}{t^2(1+t^2)}\dd t .
+\end{align*}
+For the equality apply
+$|x|=\pi^{-1}\int_\R(1-\cos(tx))t^{-2}\dd t$
+first with $|t|>\epsilon$. The cutoff functions of $x$ have a
+uniform Lipschitz bound since the integrals of $\frac{\sin t}{t}$ over
+intervals are uniformly bounded. The identity for $|x|$ also follows
+by Plancherel on an interval of length $|x|$. Thus passage to the limit
+is justified by the preceding integration convention and monotone
+convergence on the frequency side. The inequality uses $|\widehat M|\le1$.
+
+For any real compactly supported continuously differentiable $\zeta$
+with piecewise continuous second derivative, Fourier inversion,
+Cauchy--Schwarz and Plancherel give
+\[
+       \int\zeta\dd(M-M_0)
+            \le \sqrt D\left(\int_\R(\zeta'^2+\zeta''^2)\right)^{1/2}
+            \le D+\tfrac14\int_\R(\zeta'^2+\zeta''^2).
+\]
+Since $\int s\dd M_0=2$, the definition of $D$ now gives
+\begin{align*}
+ \int s\dd M-2
+  &\le \int(\psi-\zeta)\dd(M-M_0)
+                      +\tfrac14\int_\R(\zeta'^2+\zeta''^2)\\
+  &\le -\zeta(0)+2\int_{-\infty}^0 e^{-s}|\zeta(s)|\dd s
+      +4\int_0^\infty e^{-s}(\zeta(s)-\psi(s))_+\dd s
+      +\tfrac14\int_\R(\zeta'^2+\zeta''^2).
+\end{align*}
+The second line uses $|\frac{\dd M}{\dd s}|\le2e^{-s}$ on the negative
+half-line and $-4e^{-s}\le\frac{\dd(M-M_0)}{\dd s}\le0$ on the positive
+half-line. The atom of $M_0$ supplies the strict gain $-\zeta(0)$.
+
+\subsection*{An explicit test function}
+
+Take $\zeta(s)=\frac{3}{4000}(1-t)_+^2(1+2t)$, with
+$t=-\frac{10s}{3}$ for $s<0$ and $t=\frac{5s}{3}$ for $s\ge0$.
+The three positive terms are at most
+$250\cdot10^{-6}$, $273\cdot10^{-6}$ and $72\cdot10^{-6}$, respectively.
+For the first term use $e^{-s}\le1-1.2s$ on $[-0.3,0]$ and integrate
+the polynomial, giving $0.0002493$. The derivative term is
+$\frac{2277}{32000000}$ by direct integration.
+
+For the middle term use $e^{-v}\ge1-v$ in the defining integral of
+$\psi$. On $0\le s\le0.6$ this gives
+\[
+    \zeta(s)-\psi(s)
+       \le P(s)=\frac3{4000}-\frac{s^2}{160}+\frac{s^3}{144}
+                                   -\frac{s^3}3(1-s/2).
+\]
+The polynomial decreases there, with $0<P(0.128)<8\cdot10^{-6}$
+and $P(0.129)<0$. Since $e^{-s}\le1-0.8s$ on $[0,0.129]$,
+the middle term is at most
+\[
+   4\int_0^{0.128}(1-0.8s)P(s)\dd s+4\cdot0.001\cdot8\cdot10^{-6}
+                                           <273\cdot10^{-6}.
+\]
+Both exponential upper bounds follow by convexity and the endpoint
+values. Thus $\int s\dd M\le2-155\cdot10^{-6}$. Doubling proves
+the claimed strict estimate.
+\end{proof}

@@ -1,0 +1,40 @@
+\section{The midpoint comparison}
+
+Let $X$ be simple random walk from $o$ on a connected locally finite vertex-transitive simple graph of degree $D\ge1$. Write $P$ for the transition matrix and $p_j=P^j(o,o)$. The set
+\[
+ B_1(o)=\{o\}\cup\{x:x\sim o\}
+\]
+is the closed ball of radius one. We consider the distance comparison in Open Problem~4 of Benjamini, Izkovsky and Kesten \cite[p.~8]{BIK} at the midpoint of an even bridge.
+
+\begin{theorem}\label{thm:odd}
+For every odd $k\ge1$,
+\begin{equation}\label{eq:comparison}
+ \PP_o(X_k\in B_1(o)\mid X_{2k}=o)
+ \ge \PP_o(X_k\in B_1(o)).
+\end{equation}
+For $k\ge3$ equality holds exactly on $K_{D+1}$ and $K_{D,D}$.
+\end{theorem}
+
+At $k=1$ the assertion is immediate. For odd $k\ge3$ put
+\[
+ a=p_k,\qquad b=p_{k+1},\qquad c=p_{2k}.
+\]
+The even return probabilities decrease since $P$ is a self-adjoint contraction on counting $\ell^2$. Thus $b\ge c>0$. Symmetry and the one-step transition rule give
+\[
+ \PP_o(X_k=x\mid X_{2k}=o)=\frac{P^k(o,x)^2}{c},
+ \qquad \sum_{x\sim o}P^k(o,x)=Db .
+\]
+The neighbors therefore contribute at least $\frac{Db^2}{c}\ge Db$ to the conditional probability by Cauchy--Schwarz. At the origin, however, the contribution $\frac{a^2}{c}$ can be smaller than $a$. To compensate for that loss it suffices to prove
+\begin{equation}\label{eq:scalar}
+ a^2+Db^2\ge c(a+Db).
+\end{equation}
+
+\begin{proposition}\label{prop:scalar}
+For every odd $k\ge3$, \eqref{eq:scalar} holds, with strict inequality unless the graph is $K_{D+1}$ or $K_{D,D}$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd} given Proposition~\ref{prop:scalar}]
+The preceding calculation gives \eqref{eq:comparison} and strictness outside the two indicated families. On the complete graph the ball is the whole graph. On $K_{D,D}$ the walk is at a neighbor at every odd time. In particular the equality cases in degree two are the triangle and the four-cycle.
+\end{proof}
+
+We prove the proposition in three steps. A count of common neighbors bounds the ratio of two successive differences of even returns. Logarithmic convexity transfers this estimate to all later even times. Finally we estimate the contribution of negative spectral values by comparing the positions of the walk at two consecutive times.

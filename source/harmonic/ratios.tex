@@ -1,0 +1,40 @@
+\section{Products of successive ratios}\label{sec:ratios}
+
+Consider a stationary Markov chain $(Y_j)_{j\ge0}$. At each step draw the next state $Y_j$ and a positive number $m_j$ jointly by a kernel depending only on the current state $Y_{j-1}$. The reversibility assumption includes inversion of the mark,
+\begin{equation}\label{eq:reversal}
+        (Y_0,Y_1,m_1)\ \stackrel{\rm law}{=}\ (Y_1,Y_0,1/m_1).
+\end{equation}
+The state spaces used below are standard Borel spaces. Let
+\[
+              \Pi_0=1,\qquad \Pi_n=m_1\cdots m_n .
+\]
+In our application $\Pi_n$ is the value of a positive harmonic function at time $n$, normalized by its initial value.
+
+\begin{lemma}\label{lem:ratios}
+Under \eqref{eq:reversal}, $\limsup_{n\to\infty}\Pi_n\ge1$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Applying \eqref{eq:reversal} successively to the transitions of a finite path reverses the order of the states and replaces the numbers by their reciprocals in reverse order. In particular
+\begin{equation}\label{eq:reverseproduct}
+        (Y_0,Y_n,\Pi_n)\ \stackrel{\rm law}{=}\ (Y_n,Y_0,1/\Pi_n).
+\end{equation}
+
+Let $E=\{\Pi_n\to0\}$. Dropping a finite prefix divides the subsequent products by a fixed positive number and preserves $E$. Thus the conditional probability of $E$ given $Y_0,m_1,Y_1,\ldots,m_n,Y_n$ is $b(Y_n)$ for a single function $b$, by the Markov property. These conditional probabilities form a bounded martingale converging to $\one_E$. They all have the same second moment by stationarity. The martingale increments therefore vanish in $L^2$, so
+\[
+                        b(Y_0)=b(Y_n)=\one_E
+                  \qquad\text{almost surely}.
+\]
+Using \eqref{eq:reverseproduct} now gives
+\[
+ \EE\left[\one_E\frac{\Pi_n}{1+\Pi_n}\right]
+     =\EE\left[\one_E\frac{1}{1+\Pi_n}\right].
+\]
+The limits are zero and $\PP(E)$ respectively. Hence $\PP(E)=0$.
+
+Put $W=\limsup_n \Pi_n$. The corresponding upper limit after dropping $n$ steps is $\frac{W}{\Pi_n}$ and has the same distribution as $W$. On $0<W<\infty$ we have $\liminf_n \frac{W}{\Pi_n}=1$. On $W=\infty$ all these ratios are infinite. Thus for $0<a<1$,
+\[
+ \PP(0<W\le a)=\PP(0<W/\Pi_n\le a)\longrightarrow0.
+\]
+Since $\{W=0\}=E$, the conclusion follows.
+\end{proof}

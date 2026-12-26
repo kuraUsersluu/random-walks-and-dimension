@@ -1,0 +1,62 @@
+\section{The range of spectral dimensions}\label{sec:range}
+
+The preceding finite-time estimates apply without any regular variation assumption. We give a proof of the necessary bounds in \paperref{dimensions}{thm:range} using the same occupation densities. The examples attaining these bounds are given there.
+
+\begin{theorem}\label{thm:range}
+Suppose $\gamma=\lim_{v\to\infty}\frac{\log T(v)}{\log v}$ exists in $[0,\infty]$. Write
+\[
+ a=\liminf_{n\to\infty}\frac{-\log h(n)}{\log n},\qquad
+ b=\limsup_{n\to\infty}\frac{-\log h(n)}{\log n}.
+\]
+Thus $2a,2b$ are the lower and upper spectral dimensions. Then
+\[
+\begin{array}{c|l}
+ \gamma=0 & 2\le a\le b\le\infty\\[2pt]
+ 0<\gamma<1 & 2-\gamma\le a\le1/\gamma,\quad
+             a\le b\le a(1-\gamma)/(\gamma(a-1))\\[2pt]
+ 1\le\gamma<\infty & a=b=1/\gamma\\[2pt]
+ \gamma=\infty & a=b=0.
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+For $1\le\gamma<\infty$, formula \eqref{eq:U} gives $U(v)=v^{\gamma-1+o(1)}$ by bounding $T(y)$ above by $y^{\gamma+\epsilon}$ for large $y$ and using $U(v)\ge \frac{T(v)}{v}$ below. Thus
+\[
+ n h(n)\le S_{2n}\le U(n^{1/\gamma})+2n^{1-1/\gamma}
+            \le n^{1-1/\gamma+o(1)} .
+\]
+For the reverse estimate take $v=n^x$ with $x>\frac{1}{\gamma}$. Then $T(v)\ge4n$ eventually and \eqref{eq:direct} gives $h(n)\ge n^{-x+o(1)}$. Let $x\downarrow\frac{1}{\gamma}$. For $\gamma=\infty$ use the same argument with any $x>0$ and $U(v)\le T(v)$ to obtain $h(n)\ge\frac{1}{4n^{2x}}$.
+
+Now suppose $0\le\gamma<1$. By \eqref{eq:U}, $U(v)$ tends to $G=2\int_0^\infty \frac{T(y)\dd y}{y^2}<\infty$ and $G-U(n)\le n^{\gamma-1+o(1)}$. In \eqref{eq:window} take $w=n$ and let $v\to\infty$. This gives $h(n)\le n^{\gamma-2+o(1)}$. When $\gamma>0$, take $v=n^x$, $x>\frac{1}{\gamma}$, in \eqref{eq:direct}. We obtain $h(n)\gtrsim n^{x(\gamma-2)+o(1)}$, so $a,b$ are finite.
+
+This settles $\gamma=0$. For $0<\gamma<1$, to relate $a$ to $b$ use the single test function
+\[
+ g=2v(u_{2v}-u_v),\qquad (I-P)g=2v(\eta_v-\eta_{2v}).
+\]
+By \eqref{eq:U}, $g(o)\ge T(2v)$. Since $g\ge0$ and $(I-P)g\le2$,
+\[
+ T(2v)\le2n+\ip{P^nf}{g}.
+\]
+On the support of $g$, $\eta_{2v}=\frac{1}{2v}$, so $(I-P)g\le1$ there. Hence
+\[
+ \cE(g)\le\|g\|_{1,m}=2v(T(2v)-T(v)).
+\]
+For any positive integer $k$, the inequality $(1-\lambda^k)^2\le2k(1-\lambda)$ on $[-1,1]$ gives
+\[
+ \ip{P^kf}{g}-\ip{P^{2k}f}{g}
+ \le\sqrt{h(k)}\,\|(I-P^k)g\|_2
+ \le 2\sqrt{vT(2v)}\sqrt{k h(k)} .
+\]
+As $h(k)\to0$, summation over $k=2^j n$ yields
+\begin{equation}\label{eq:blocks}
+ T(2v)\le 2n+2\sqrt{vT(2v)}
+    \sum_{j\ge0}\sqrt{2^j n\,h(2^j n)}.
+\end{equation}
+
+Fix $1<r<a$ and $0<\theta<1-\frac{1}{r}$. For all sufficiently large $n$ and every $k\ge n$,
+\[
+ h(k)\le\min\{h(n),k^{-r}\}\le h(n)^\theta k^{-r(1-\theta)}.
+\]
+The sum in \eqref{eq:blocks} is at most $C_{r,\theta}h(n)^{\frac{\theta}{2}}$ by geometric summation. Taking $2v=n^x$ with $x>\frac{1}{\gamma}$ gives $T(2v)\ge4n$ eventually, so $n\lesssim v h(n)^\theta$. Consequently $b\le\frac{x-1}{\theta}$. Let $x\downarrow\frac{1}{\gamma}$, $\theta\uparrow1-\frac{1}{r}$, then $r\uparrow a$. This gives $b\le \frac{a(1-\gamma)}{\gamma(a-1)}$. Since $a\le b$, also $a\le\frac{1}{\gamma}$.
+\end{proof}

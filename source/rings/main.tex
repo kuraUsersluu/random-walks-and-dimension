@@ -1,0 +1,28 @@
+\input{../common.tex}
+\title[Effective resistance across consecutive annuli]{Effective resistance across consecutive annuli}
+\subjclass[2020]{Primary 60J45. Secondary 60J10, 05C81, 31C20}
+\keywords{Electrical network, effective resistance, random walk, annulus, hitting distribution, recurrence}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\ip}[2]{\left\langle #1, #2 \right\rangle}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+Wiring each interface between consecutive annuli lowers the resistance by an amount that can be estimated from pairs of adjacent annuli. If the cosine of the angle between the two boundary charge spaces of each annulus is at most $\rho<1$, the optimal comparison factors are $\frac{1}{1+\rho}$ and $\frac{1}{1-\rho}$. We characterize a uniform angle bound by a boundary variance inequality. We also determine the best relative error obtainable from finitely many moments of the interface operator. Without an angle bound we obtain an exact series of nonnegative terms. For any real $d>2$ and any prescribed sequence of finite lengths, a recurrent one-ended graph of uniform volume growth $r^d$ can have resistance of order $2^{-(d-2)k}$ across the prescribed number of dyadic annuli starting at radius $2^k$. A separate weighted example gives the exact return probability in a family with fixed volume, walk and spectral dimensions.
+\end{abstract}
+\maketitle
+\input{results}
+\input{comparison}
+\input{hits}
+\input{trace}
+\input{windows}
+\input{series}
+\input{estimate}
+\input{green}
+\input{dimension}
+\input{scope}
+\input{references}
+\end{document}

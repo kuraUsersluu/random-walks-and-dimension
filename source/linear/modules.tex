@@ -1,0 +1,35 @@
+\section{The module detected by a change of entropy}\label{sec:modules}
+
+Keep the extension in Section~\ref{sec:extension}. Regard $M$ as a module over $\Z[D]$. A subquotient here means $M_1/M_0$ for two submodules $M_0\subseteq M_1$ of $M$. Each is normal in $\Gamma$.
+
+\begin{proposition}\label{prop:cubic}
+Let $\Gamma$ be finitely generated and let $\mu$ be a symmetric generating law of finite second moment. If $h(\mu)>h(\mu_Q)$ then some subquotient of $M$ contains an element $b$ with the following property. For all sufficiently large $m$ one can find at least $c m^3$ elements $d$ of $D$ of length at most $m$ such that all binary sums of the $d\cdot b$ are distinct.
+\end{proposition}
+\begin{proof}
+We first reduce to a finitely generated module. With $k,\epsilon$ and the finite list from the proof of Proposition~\ref{prop:extension}, let $M'$ be generated over $\Z[D]$ by the finite set $E$ of errors. The $k$-step record determines the product in $\Gamma/M'$. Hence
+\[
+     h(\mu_{\Gamma/M'})\le k^{-1}H(X_k\bmod M')
+                                \le h(\mu_Q)+2\epsilon .
+\]
+Take $2\epsilon<h(\mu)-h(\mu_Q)$.
+
+Since $D$ is finitely generated abelian, $\Z[D]$ is a quotient of a polynomial ring in finitely many variables over $\Z$ and is Noetherian. The module $M'$ has a finite filtration whose successive factors are $\Z[D]/\mathfrak p$ for prime ideals $\mathfrak p$. To construct it, in the remaining quotient choose a nonzero element with maximal annihilator among annihilators of nonzero elements. This annihilator is prime, since if $ab$ kills the element and $b$ does not, multiplication by $b$ gives a nonzero element with annihilator containing $a$. Add the cyclic submodule and repeat. The ascending chain condition gives termination.
+
+Along this filtration some step from $\Gamma/M_0$ to $\Gamma/M_1$ strictly decreases the entropy rate, where $M_1/M_0\simeq\Z[D]/\mathfrak p$. Both laws are still symmetric and generating with finite second moment. Let $K$ be the fraction field of $\Z[D]/\mathfrak p$, let $t$ be its transcendence degree over the prime field and let $r$ be the rank of the image of $D$ in $K^\times$.
+
+The module count in \paperref{metabelian}{prop:count} for this cyclic module gives, for every fixed finite set $E$ and $m,n\ge1$,
+\[
+   \log V_E(m,n)\lesssim
+   \begin{cases}
+      (1+m)^t &\operatorname{char}K>0,\\
+      (1+m)^t(m+\log(2+n)) &\operatorname{char}K=0 .
+   \end{cases}
+\]
+The sole associated prime is $\mathfrak p$ since the quotient is a domain. For positive characteristic and $t\le2$, or for characteristic zero and $t\le1$, substitution of $m=\delta\sqrt n$ gives condition \textup{(i)} of Proposition~\ref{prop:extension}. For $r\le2$ the same proposition applies by \textup{(ii)}. Thus
+\[
+       r\ge3,\qquad t\ge3\ \text{in positive characteristic},
+        \qquad t\ge2\ \text{in characteristic zero}.
+\]
+
+Now apply \paperref{metabelian}{prop:digits} with $b=1\bmod\mathfrak p$. For $t\ge3$ one can simply take monomials in three algebraically independent images of elements of $D$. For $t=2$ in characteristic zero it uses two algebraically independent images and a third multiplicatively independent of them. Their unique irreducible relation up to units cannot divide a difference of distinct monomials. Thus the fixed powers supplied by \paperref{spaced}{cor:spaced} admit independent binary sums. In both cases one obtains at least $c m^3$ choices of translates at length $m$.
+\end{proof}

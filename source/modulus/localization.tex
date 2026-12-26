@@ -1,0 +1,67 @@
+\section{Locating the energy of a path}\label{sec:localcharge}
+
+We will add lower bounds from many pairs of centres. To count each part of the energy only once, we need to place the energy of each median change close to its path and away from every potential centre of a later pair.
+
+For a finite measure $\xi$ on the vertices define
+\[
+ b_\xi(z)=\sup_{t\ge h}\frac{\xi(B(z,t))}{t}.
+\]
+For the measures $\omega$ just constructed, the upper bound in \eqref{eq:frost} and disjoint selection of balls as in \eqref{eq:max} give
+\begin{equation}\label{eq:weakline}
+ \omega\{z\in Z:b_\xi(z)>\tau\}\le C\frac{\xi(V)}{\tau}.
+\end{equation}
+We also have, for $s\ge h$ and $\alpha>1$,
+\begin{equation}\label{eq:weightedline}
+ \int w_{z,s}\,d\xi
+ \le C\sum_{k\ge0}2^{-k\alpha}\xi(B(z,2^ks))
+ \le Cs b_\xi(z).
+\end{equation}
+
+\subsection{Excluding all good endpoint centres}
+
+For any of the paths of Section~\ref{sec:sparse} clip the sequence of dyadic medians at each $z\in Z$ to $[\frac{1}{8},\frac{3}{8}]$. Call a step relevant if the clipped values differ. At the critical exponent we stop at $s_N$ in \eqref{eq:good}, and above it we continue to a singleton. For a relevant step of larger radius $s=s_k$ we claim
+\begin{equation}\label{eq:exclude}
+ d(z,w)\ge c s^{\zeta/Q}\qquad(w\in X_0\cup X_1).
+\end{equation}
+One of the two original medians differs from $f(w)$ by at least $\frac{1}{8}$, whether $f(w)$ is $0$ or $1$. This statement applies also after reflection. Set $t=\max\{s,d(z,w)\}$. If $t$ is bounded below, \eqref{eq:exclude} holds for sufficiently small $R$ since $s\le16R$. Otherwise for $\frac{s}{2}\le u\le 2t$ with $u\ge h$,
+\[
+ \int(w_{z,u}+u^\alpha)\,d\nu\le Ct^Q .
+\]
+Indeed the mass of $B(z,4t)$ is bounded by $\nu(B(w,5t))\le Ct^Q$ and the integral on the remaining annuli is bounded by a geometric sum using $\M_\mu\nu(w)\le C$ and $\alpha>Q$. The same estimate holds with centre $w$ and radii up to $4t$.
+
+Double the radius from the discrepant median ball until it reaches $[t,2t]$. If it is already a singleton of radius smaller than $h$, its first doubling compares it to the ball of radius $s\ge h$. Compare the resulting ball at scale $t$ to $B(w,4t)$ by inclusion and then to $f(w)$ by \eqref{eq:point}. Each comparison uses \eqref{eq:local} with a radius no smaller than $\frac{s}{2}$ and with successive radii doubling up to the last step. Since $\zeta>0$, this gives
+\[
+ \tfrac18\le C t^{Q/p}s^{-\zeta/p}+C t^{\beta/p} .
+\]
+Thus $t\ge cs^{\frac{\zeta}{Q}}$. Since $\zeta<Q$ and $s$ is small this forces $t=d(z,w)$, proving \eqref{eq:exclude}. Taking the relevant endpoint centre for $w$ also yields
+\begin{equation}\label{eq:tiny}
+ s\le C R^{Q/\zeta}.
+\end{equation}
+
+Fix $\gamma_0=\frac{1+\frac{\zeta}{Q}}{2}$ and put
+\begin{equation}\label{eq:charge}
+ U=\bigcup_{z\in Z}\ \bigcup_{s\text{ relevant at }z}
+       B(z,s^{\gamma_0}).
+\end{equation}
+By \eqref{eq:tiny}, $U$ is contained in the ball of radius $10R$ about the relevant endpoint centre for small $R$. By \eqref{eq:exclude} all the individual radii in \eqref{eq:charge} are at most half the distance from their centres to $X_0\cup X_1$.
+
+If $I$ lies between consecutive medians at a relevant step, \eqref{eq:local} and \eqref{eq:weightedline} give
+\begin{equation}\label{eq:restricted}
+ |I|^p\le C s^{1-\zeta} b_{\nu_I|_U}(z)
+         + C s^{\alpha(1-\gamma_0)-\zeta}.
+\end{equation}
+Outside the ball in \eqref{eq:charge} the kernel is at most $s^{\alpha(1-\gamma_0)}$ and $\nu_I(V)\le2$. For reflected paths use $\nu_{1-I}$ instead. For the choice of weight, take $K=1$ if $\zeta>1$, and take $K>\frac{Q-1}{p-1}$ if $\zeta=1$ and $p>1$. In either case fix
+\[
+ \alpha>Q+1,\qquad \alpha(1-\gamma_0)-\zeta>pK+1
+\]
+depending only on $p,Q,\beta$.
+
+\subsection{The amount of energy in \texorpdfstring{$U$}{U}}
+
+Here we take $\zeta=1$ and restrict attention to $N\le R^{-K}$. Divide $[\frac{1}{8},\frac{3}{8}]$ into $4N$ equal closed intervals $I$ with disjoint interiors. At each $z\in Z$, at most $N-1$ of the interiors contain an intermediate median. Every remaining interval lies between two consecutive medians, because the first median reaching or exceeding its upper endpoint has a predecessor at or below its lower endpoint. Thus each $z$ qualifies for at least $3N$ intervals. Integrating over $Z$, at least $2N$ intervals qualify on a set of $\omega$-measure at least $\frac{\omega(Z)}{2}$ each.
+
+For each such interval, $|I|=\frac{1}{16N}$, and the last term in \eqref{eq:restricted} is at most $\frac{|I|^p}{2}$ for small $R$ by the choice of $\alpha$. Hence $b_{\nu_I|_U}(z)\ge cN^{-p}$ on a set of $\omega$-measure at least $cR$. Apply \eqref{eq:weakline} and sum using \eqref{eq:split}. This gives
+\[
+ \nu(U)\ge\sum_I\nu_I(U)\ge cR N^{1-p}.
+\]
+The disjoint intervals in the range save one power of $N$ in the lower bound.

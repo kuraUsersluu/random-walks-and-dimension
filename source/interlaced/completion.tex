@@ -1,0 +1,68 @@
+\section{The rank at the end of a stage}\label{sec:completion}
+
+The target $x_r$ decreases by a small amount at each stage. The errors from the previous stage will usually be smaller than this decrease times the interval length. The averaging needed here takes place inside the new interval.
+
+\subsection{Averages over the intervals}
+
+Write $\EE_j$ for expectation on a level $j$ interval $I$ beginning at zero, conditional on a level $j$ cut immediately to its left. Its length is geometric with parameter $s_j$ on the positive integers. For any nonnegative marks $Y(t)$ determined by the interval of $t$, its internal data and the position of $t$ in the interval, using the same rule after any translation,
+\begin{equation}\label{eq:marks}
+                    \EE Y(0)=s_j\EE_j\sum_{t\in I}Y(t).
+\end{equation}
+Indeed decompose according to the starting point $-t$ of the interval of zero. Translation by $t$ gives $s_j\EE_j[\one_{\{|I|>t\}}Y(t)]$ for this term.
+
+When $i<j$, under $\EE_j$ the number $Q$ of level $i$ intervals in $I$ is geometric with parameter $\frac{s_j}{s_i}$. Conditional on $Q$, the level $i$ intervals with their internal data are independent with the law used in $\EE_i$. To see this, first expose the cuts at level $i$ and the steps between cuts. The levels on the cut edges are independent with the conditional law of the step level given that it exceeds $i$. Each such edge to the right independently ends the level $j$ interval with probability $\frac{s_j}{s_i}$.
+
+\subsection{Propagation of the errors}
+
+
+Put $\Delta_r=x_r-x_{r+1}$. By~\eqref{eq:target}, for $i=j_r$ and $j=j_{r+1}$,
+\begin{equation}\label{eq:decrease}
+        \Delta_r\gtrsim\frac1{r(\log r)^3},
+         \qquad \frac{\Delta_r}{x_r}=O\left(\frac1{r\log r}\right)=o(\tau).
+\end{equation}
+The decrease in $(\log r)^{-\frac{3}{4}}$ alone gives the lower bound since $(\log i)^{2\gamma-1}\gtrsim \frac{1}{\log r}$. For the upper bound use $\log j-\log i=O(\frac{1}{r})$. We take $r_0$ large enough that $x_r<1$ throughout.
+
+\begin{lemma}\label{lem:initial}
+For each $i=j_r$ and each level $i$ interval $I'$ there is an error $0\le E(I')\le x_r|I'|$ such that for all subsets $S'$ of the $p$ original coordinates,
+\[
+            r_{I'}(S')\ge (x_r|I'|-E(I'))\frac{|S'|}p,
+\]
+and
+\begin{equation}\label{eq:error}
+                       s_i\EE_i E(I')\le\Delta_r .
+\end{equation}
+Each error depends only on its interval and internal data, and is invariant under translation.
+\end{lemma}
+\begin{proof}
+At the first level there is just one coordinate. Take $E(I')=x_r|I'|$ on long or defective intervals and zero otherwise. On the latter intervals Lemma~\ref{lem:projection} gives
+\[
+            r_{I'}(\text{all})\ge \min((1-\eta)D_i,|I'|)\ge x_r|I'|
+\]
+by~\eqref{eq:localx}. By~\eqref{eq:marks} the left side of~\eqref{eq:error} is at most $O((\log i)i^{-\frac{1}{2}-\rho}+i^{-4})=o(\Delta_r)$, by the estimates of Section~\ref{sec:estimates}.
+
+Suppose~\eqref{eq:error} holds at $i$ and take a level $j$ interval $I$. The sum $E_{\mathrm{in}}$ of the initial errors satisfies
+\begin{equation}\label{eq:excess}
+            s_j\EE_j(E_{\mathrm{in}}-\Delta_r|I|)_+
+                                      \le\sqrt{2s_j/s_i}.
+\end{equation}
+In fact, conditional on $Q$, the difference is a sum of $Q$ independent copies of $E(I')-\Delta_r|I'|$. Each has mean at most zero by~\eqref{eq:error} and second moment at most $\EE_i |I'|^2\le \frac{2}{s_i^2}$. The conditional expectation of the positive part is at most the conditional standard deviation, at most $\frac{\sqrt{2Q}}{s_i}$. Use $\EE_j Q=\frac{s_i}{s_j}$ and Cauchy--Schwarz.
+
+For the next stage set
+\begin{align*}
+  E(I)=\min\Big\{x_{r+1}|I|,\ &
+       (E_{\mathrm{in}}-\Delta_r |I|)_+ + 2Mx_r |I\cap\mathcal E_r|\\
+         &+x_{r+1}|I|\one_{\{E_{\mathrm{in}}>\tau x_r |I|/4\}}\Big\}.
+\end{align*}
+Proposition~\ref{prop:stage} and nonnegativity of ranks give, for every $S$,
+\[
+          r_I(S)\ge\big(x_{r+1}|I|-E(I)\big)\frac{|S|}{pM}.
+\]
+Indeed $x_{r+1}=x_r-\Delta_r$, and when the indicator is one the right side vanishes. By~\eqref{eq:decrease}, $\Delta_r\le\frac{\tau x_r}{8}$, so the term with the indicator is bounded by $(\frac{8}{\tau})(E_{\mathrm{in}}-\Delta_r |I|)_+$. Applying~\eqref{eq:excess} and~\eqref{eq:marks} yields
+\[
+      s_j\EE_j E(I)
+         \le (1+8/\tau)\sqrt{2s_j/s_i}
+                 +2Mx_r\PP(0\in\mathcal E_r)=o(\Delta_{r+1}).
+\]
+Here $\frac{s_j}{s_i}\lesssim \frac{2^{-r}}{M}$ by~\eqref{eq:tails} and $\frac{D_j}{D_i}=2^r M$. Also $\frac{1}{\tau}=M\sqrt{\log r}$, so~\eqref{eq:exception} and~\eqref{eq:decrease} suffice. The estimates are uniform in large $r_0$. This proves the induction.
+
+\end{proof}

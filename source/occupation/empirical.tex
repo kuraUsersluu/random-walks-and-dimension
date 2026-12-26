@@ -1,0 +1,81 @@
+\section{The visits seen from a typical time}\label{sec:empirical}
+
+Read the path cyclically, taking time indices modulo $n$. For each $i$ form the pair of increasing lists
+\[
+ W_i=\Big((j:1\le j\le n/2,\ X_{i+j}=X_i),\
+          (j:1\le j<n/2,\ X_{i-j}=X_i)\Big).
+\]
+The strict inequality assigns a possible opposite time to the first list alone. For a pair $w$ of finite increasing lists of positive integers write $|w|$ for the total number of entries. Thus $1+|W_i|=L_{X_i}$. Define its empirical law by
+\[
+             \nu_n(w)=\frac1n\#\{0\le i<n: W_i=w\}.
+\]
+For the limiting law $\nu$, construct two independent lists. In each, start at zero, stop with probability $\ell$, and otherwise add a gap of size $j$ with conditional probability $\frac{v_j}{q}$. Record the successive sums and repeat independently until stopping.
+
+\begin{theorem}\label{thm:lists}
+For every $t<\lambda$,
+\begin{equation}\label{eq:empirical}
+     \EE_n\sum_w e^{t|w|}|\nu_n(w)-\nu(w)|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+The law $\nu$ occurs in Tang's conjecture for the two ends of the bridge \cite[Conjecture~6.11, p.~23]{Tang}. The limit for the ends alone follows from \eqref{eq:return} and \paperref{transitive}{thm:range}. The empirical assertion requires concentration over $n$ choices of the observation time on the same path.
+
+\begin{lemma}\label{lem:cyclic}
+Under the bridge law, $W_i$ has the same distribution as $W_0$ for each $i$. In particular, for $r\ge1$,
+\begin{equation}\label{eq:identity}
+     \frac r n\EE_n N_r=\PP_n(L_o=r)=\frac{v^{*r}_n}{u_n},
+\end{equation}
+where $v^{*r}$ is the $r$-fold convolution over positive integers.
+\end{lemma}
+\begin{proof}
+For any nonempty set of times, let $j_1,\ldots,j_k$ be the gaps between them in cyclic order, summing to $n$. The bridge probability that the positions at all these times agree is
+\[
+                       \frac{u_{j_1}\cdots u_{j_k}}{u_n}.
+\]
+Indeed the gaps between successive times in linear order give ordinary return factors by transitivity. Summing over the common position combines the two outer segments into the remaining factor by the Markov property. This probability is unchanged under cyclic translation of the times. Including the time $i$ and using inclusion-exclusion for absent visits proves the first assertion. Count the $rN_r$ times with $|W_i|=r-1$ and split at all returns to $o$ to obtain \eqref{eq:identity}. The identity for $N_r$ is also proved by binomial moments in \paperref{expansion}{thm:profile}, which gives higher order expansions for the means under rapid decay of the midpoint probabilities.
+\end{proof}
+
+\begin{lemma}\label{lem:exp}
+For each $s\in(q,1)$ there exists $C_s<\infty$ such that
+\[
+                       v^{*r}_n\le C_s s^r u_n\qquad(r,n\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Let $A_r=\sup_{n:p_n>0}\frac{v^{*r}_n}{u_n}\le1$. Fix $q<s'<s$. By \eqref{eq:visit} and \eqref{eq:return}, choose $m$ and then $n_0>2m$ so that for all admissible $n\ge n_0$,
+\[
+ \sum_{i=1}^{n-m-1}\frac{v_i u_{n-i}}{u_n}\le s',\qquad
+ u_{n-j}\le2u_n\quad(0\le j\le m,\ p_j>0).
+\]
+For the first bound keep $i\le m$, whose limiting sum is at most $q$, and bound the rest by $O(m^{-\frac{1}{2}})$ using \eqref{eq:visit} from both ends. Split the convolution for $v^{*(r+1)}_n$ at $i=n-m$. For smaller $i$ use $v^{*r}_{n-i}\le A_r u_{n-i}$. For $i=n-j$ with $j\le m$ and $v^{*r}_j>0$ use $v_i\le u_{n-j}\le2u_n$. Thus
+\[
+          A_{r+1}\le s'A_r+2q^r\qquad(r\ge n_0),
+\]
+since lengths below $n_0$ then give zero. Iteration gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lists}]
+The law of $W_0$ converges in total variation to $\nu$ by \paperref{transitive}{thm:range}. The duplicated midpoint in that statement has probability $O(n^{-\frac{3}{2}})$ by \eqref{eq:visit}.
+
+Fix $m$ and retain only entries at most $m$ in each list. The frequency of each truncated pair converges in mean to its probability under the truncated law of $\nu$. To see concentration, ignore the at most $2m$ centers whose windows cross the end of the linear path. By inclusion-exclusion each event is a fixed linear combination of requirements that the positions at specified times of its window, including the center, coincide. For a requirement with span $a$ and successive gaps $j_1,\ldots,j_k$ in linear order its probability equals
+\[
+                \left(\prod_l u_{j_l}\right)\frac{u_{n-a}}{u_n}.
+\]
+The empty product is one. For requirements in disjoint windows multiply the two products and replace $a$ by the sum of the two spans. This follows by deleting the specified return loops in both windows. By \eqref{eq:return} the covariances tend uniformly to zero for disjoint windows. The remaining $O(mn)$ pairs of centers have negligible contribution to the variance of the frequency.
+
+For a fixed $w$ with entries at most $m$, the truncated frequency dominates $\nu_n(w)$. By Lemma~\ref{lem:cyclic} the mean difference tends to the probability that a sample from $\nu$ truncates to $w$ but differs from $w$. This tends to zero as $m$ increases. Hence $\nu_n(w)\to\nu(w)$ in mean for each $w$. Since both laws have mass one, retaining a finite set of arbitrarily large limiting mass proves \eqref{eq:empirical} at $t=0$.
+
+To include positive $t<\lambda$ take $q<s<e^{-t}$. By the two lemmas the mean mass of $|w|=r-1$ is at most $C_s s^r$ uniformly in $n$. The weighted tails are summable. On bounded list lengths use the unweighted convergence just proved.
+\end{proof}
+
+\begin{corollary}\label{cor:profile}
+For every $t<\lambda$,
+\[
+     \EE_n\sum_{r\ge1}r e^{tr}\left|\frac{N_r}n-\ell^2q^{r-1}\right|
+       \longrightarrow0 .
+\]
+For $t\ge\lambda$, the sum $\sum_{r\ge1}\frac{e^{tr}N_r}{n}$ diverges in bridge probability as $n\to\infty$.
+\end{corollary}
+\begin{proof}
+Group \eqref{eq:empirical} according to $1+|w|=r$. The empirical mass is $\frac{rN_r}{n}$ and the limiting mass is $r\ell^2q^{r-1}$ by the two independent geometric counts. At and above the threshold the partial sums of the limiting exponential series are unbounded. Use convergence in probability on each finite set of levels.
+\end{proof}

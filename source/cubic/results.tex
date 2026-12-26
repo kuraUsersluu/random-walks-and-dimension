@@ -1,0 +1,38 @@
+\section{A reduction to three generators}\label{sec:results}
+
+Let $G$ be an infinite finitely generated group. For a walk $X_n$ from the identity $e$ with independent right increments of law $\mu$, write
+\[
+ L_\mu(n)=\EE|X_n|,\quad
+ H_\mu(n)=-\sum_{x\in G}\mu^{*n}(x)\log\mu^{*n}(x),\quad
+ R_\mu(n)=-\log\mu^{*2n}(e).
+\]
+Here $|\cdot|$ is word length in a finite symmetric generating set. We use natural logarithms, with $0\log0=0$. Write $\lesssim$ for a bound up to a constant and $\asymp$ for a bound in both directions. In comparisons of functions of time, the bounds hold at the same time $n$ for all sufficiently large $n$. Constants may depend on the groups, walks and girth.
+
+\begin{theorem}\label{thm:transfer}
+Let $\mu_1,\ldots,\mu_s$ be symmetric finitely supported generating laws on $G$ with rational probabilities. Fix an integer $m\ge3$. There is an infinite group $\Gamma$ with an element $a$ of order $m$ and involutions $b_1,\ldots,b_s$ which are conjugate in $\Gamma$, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each set $\{a,a^{-1},b_i\}$ generates $\Gamma$. Its Cayley graph is simple, cubic and nonbipartite, of girth $m$.
+\item For the uniform law $\nu_i$ on this set,
+\begin{align}
+ L_{\nu_i}(n)&\asymp L_{\mu_i}(n),&
+ H_{\nu_i}(n)&\asymp H_{\mu_i}(n),\label{eq:LH}\\
+ -\log \nu_i^{*n}(e)&\asymp R_{\nu_i}(n)\asymp R_{\mu_i}(n).\label{eq:cost}
+\end{align}
+\item The groups have the same Hilbert compression exponents, both unrestricted and equivariant. The group $\Gamma$ is amenable if and only if $G$ is amenable. It has exponential growth if and only if $G$ has exponential growth. It is finitely presented if and only if $G$ is finitely presented.
+\end{enumerate}
+For even $m$ we may additionally require that every odd cycle have length greater than a prescribed integer.
+\end{theorem}
+
+Thus the comparison of escape rates on different Cayley graphs of one group, posed in \cite[p.~4]{Hutchcroft}, reduces to changing a single generator to a conjugate. The same reduction applies to entropy. Section~\ref{sec:scope} gives the equivalence and distinguishes rational from general generating laws.
+
+The girth condition lets one prescribe a ball about every vertex. For $m>2r+1$ it is the ball of radius $r$ in the cubic tree. Degree three is the smallest possible degree for an infinite connected regular graph of exponential growth. In particular, the entire exponent region of \paperref{triples}{thm:open} occurs at this degree, as does the interval of Hilbert compression exponents in \paperref{triples}{thm:compression}. We give the parameters in Section~\ref{sec:scope}.
+
+\subsection*{The construction}
+
+Consider finitely many positions, each carrying an element of $G$, initially $e$. One move $a$ permutes the positions in cycles of length $m$. A second move $b$ permutes them in pairs, with some fixed points. On certain pairs it also multiplies the transported elements by prescribed letters. A crossing in the opposite direction uses the inverse letter. We choose the permutations once for all $s$ laws. Only the letters in $b$ change.
+
+Follow one element under simple random walk on $a,a^{-1},b$. We choose the positions so that after each crossing which reads a letter, the next such crossing either reverses the preceding one or starts at a fresh uniform position among the available choices. After cancellation, the product at suitable stopping times is therefore an ordinary walk with holding. We use the entropy of this product in both directions of~\eqref{eq:LH}. Different positions can be strongly dependent throughout.
+
+The proof has two separate requirements. The probabilities of the next crossing are determined by the electrical response of a finite network. To control the word length we must also generate enough elements that affect only a few positions. A small graph attached at a single vertex achieves this without changing any of the crossing probabilities.
+
+Sections~\ref{sec:comparison} and~\ref{sec:crossings} give the probabilistic estimates. Sections~\ref{sec:network}--\ref{sec:triangles} construct the network and the permutations. We identify the generated group and its metric in Sections~\ref{sec:group} and~\ref{sec:metric}. The joint return estimate and the girth adjustment complete the proof.

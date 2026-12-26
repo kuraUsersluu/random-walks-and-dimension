@@ -1,0 +1,32 @@
+\section{The maximizing weights}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the jumps in Lemma~\ref{lem:flow}, put
+\begin{equation}\label{eq:weights}
+ w_e=\frac{m_e}{(H\phi(\ell_e))^{p-1}} .
+\end{equation}
+At a free vertex $x$ all jumps have the same orientation relative to $x$. Hence
+\[
+ H^{p-1}\sum_{\substack{e\in F\\e\ni x}}w_e\phi(\ell_e)^{p-1}
+ =\sum_{\substack{e\in F\\e\ni x}}m_e
+ \le\sum_{\substack{e\in E\\e\ni x}}j_e
+ \le (H\phi(1))^{p-1}\mu(x).
+\]
+This proves \eqref{eq:vertex}. At $\theta<1$, the path sum in Proposition~\ref{prop:localwork} is exactly
+\[
+ \sum_{\substack{e\in E\\e\subset B(v,r)}} c_e|\Delta_e u|^p+
+ H^p\sum_{\substack{e\in F\\e\subset B(v,r)}}w_e\phi(\ell_e)^p.
+\]
+The two terms give \eqref{eq:physical} and \eqref{eq:local}. Thus $(F,w)\in\cF$.
+
+Each jump contributes $m_e$ to the outward current at its first endpoint and $-m_e$ at its second, since $w_e(\Delta_e u)^{p-1}=m_e$ by tightness. These are precisely the partial derivatives of the added energy divided by $p$, for either absolute or positive differences. Original flows give a subgradient of the original energy divided by $p$, including zero-drop edges at $p=1$. Conservation makes the total subgradient zero in the free coordinates. Convexity therefore gives
+\[
+ C(F,w)=\cE(u)+J,\qquad m(w)=J/H^p .
+\]
+For fixed $H=H_0$ these identities give equality in \eqref{eq:fixed}. In the joint problem, \eqref{eq:slack} gives $m(w)\le M$, with equality if $H>H_0$. Consequently
+\begin{align*}
+ MH_0^p+C(F,w)-H_0^p m(w)
+ &=I_H+MH^p-(H^p-H_0^p)(M-m(w))\\
+ &=I_H+MH^p .
+\end{align*}
+Together with \eqref{eq:easy} this proves \eqref{eq:penalty}.
+\end{proof}

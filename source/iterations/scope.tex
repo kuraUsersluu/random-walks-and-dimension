@@ -1,0 +1,29 @@
+\section{Return bounds and the cost of one lamp}\label{sec:scope}
+
+Brieussel and Zheng \cite[Problem~9.4, p.~74]{BZ} ask for the sharp lower bound on equivariant Hilbert compression under the assumption $R(n)\le C n^\gamma$. For $\frac{1}{3}\le\gamma<1$ the infimum under this assumption satisfies
+\[
+     \frac{1-\gamma}{1+\gamma}
+         \ \le\ \inf \alpha_2^\#
+         \ \le\ \frac{1-\gamma}{2\gamma}.
+\]
+The first inequality is Gournay's theorem \cite[Theorem~1.1]{G} for the half-lazy walk, whose return probability must be at least $c\exp(-Cn^\gamma)$ at all times. Indeed, conditional on the number of nonholding steps being even, monotonicity at even times gives this bound and that event has probability $\frac{1}{2}$ for positive times. The numerical upper bound already occurs in the examples of Brieussel and Zheng \cite[Theorem~1.1 and p.~74]{BZ}. For clarity, take $f(x)=x^\theta$ there with $\theta=\frac{3\gamma-1}{2\gamma}\in[0,1)$. Then $f$ and $\frac{x}{f(x)}$ are nondecreasing and
+\[
+             \int_1^t (s/f(s))^2\dd s\asymp t^{3-2\theta}=t^{1/\gamma}.
+\]
+Their walk has return cost of order $n^\gamma$ and the group has equivariant Hilbert compression $1-\theta=\frac{1-\gamma}{2\gamma}$. Its speed and entropy exponents in Theorem~1.1 are $\frac{1+\theta}{2}$. The comparison of return costs in \paperref{cubic}{lem:order} passes the upper bound on return cost to simple walk on the same group.
+
+Here the second inequality follows for simple walk from Theorem~\ref{thm:main} at $d=1$. For the bound on the infimum alone one may also take $W(x)=x^{\frac{2\gamma}{1-\gamma}}$ in \paperref{speeds}{thm:powers} and \paperref{speeds}{thm:compression}. The chains here give the example with compression $\frac{1-\gamma}{2\gamma}$ while prescribing both speed and entropy exponents at $\max(\frac{1}{2},\gamma)$. For $\gamma>\frac{1}{2}$ the same argument as in \cite[p.~74]{BZ} also precludes the off-diagonal estimate
+\[
+               P^n(e,g)\le C P^n(e,e)\exp(-c|g|^2/n)
+\]
+for half-lazy simple walk in any Cayley graph of the group. In fact \cite[Theorem~1.4]{G} would then give compression at least $1-\gamma$, strictly larger than $\frac{1-\gamma}{2\gamma}$. In this display $P$ denotes the half-lazy walk for that graph.
+
+In terms of $w$, the two bounds on the infimum are $\frac{1}{1+w}$ and $\frac{1}{w}$. The construction at $d=1$ pays for $A$ copies of a group of logarithmic order comparable to $M$. A single long element of that group requires order $M$ letters. At each preceding level it is placed at one lamp, multiplying the length by order $K_j$. This gives length of order $MA$ up to subpower factors, the same power of $k$ as the logarithmic size. To see the limit of increasing the depth in this argument, each level at $d=1$ multiplies the logarithmic size and the lower bound for distance by the same power. The coset cocycle and the word bound already give compression $\frac{1}{w}$ there. Reaching $\frac{1}{1+w}$ with a Hilbert displacement bound of order $k^{1+o(1)}$ would require elements of length $k^{1+w+o(1)}$. This extra factor is absent in these chains. The general sharp lower bound remains open in this comparison.
+
+For the tuple of Amir \cite[Question~6, p.~11]{A}, the examples give
+\[
+                             (\chi,\sigma,\gamma,\sigma,1)
+\]
+in the order compression, speed, return, entropy and volume growth. Here one can again take the half-lazy walk so that the return exponent holds through all large times. The binomial number of nonholding steps is between $\frac{n}{4}$ and $\frac{3n}{4}$ except with exponentially small probability. Conditioning on it changes entropy by at most $\log(n+1)$, and the tails contribute negligibly to expected distance and to return probability. Thus for $\gamma>\frac{1}{2}$ the same speed, entropy, return and volume exponents occur with a full interval of compression exponents.
+
+There is a second way to remove the restriction to even times. The simple walks here are symmetric and have finite support with rational probabilities. Hence \paperref{cubic}{thm:transfer} gives nonbipartite cubic Cayley graphs of each prescribed girth, with the same exponents, both compressions unchanged and the return cost bounded above by $Cn^\gamma$ at all sufficiently large times.

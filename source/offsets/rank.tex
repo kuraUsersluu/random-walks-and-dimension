@@ -1,0 +1,37 @@
+\section{Choosing the coefficients}\label{sec:rank}
+
+The coefficients must be fixed before the law of the walk is chosen. First we estimate the probability of a failure for given words. This estimate will allow a simultaneous choice for a whole family of laws.
+
+\subsection{A test at the specified visit}
+
+Use relative coefficients in any finite interval of visits to $x$. Set the coefficient at the first visit equal to one and take successive ratios from~\eqref{eq:coeff}, using the changes of $f$ over the intervening words. On a subinterval this differs from starting the calculation anew by a common nonzero factor. This convention also defines the coefficients for intervals extending into negative times.
+
+For a dyadic integer $k$, mark every $k$th visit to $x$, beginning in both directions at the specified visit $t$. These marks refer only to visit indices, independently of the two types of steps. In $I_j$ the sets of visits so selected are nested as $k$ increases. Take the largest such set of size at most $\frac{D_j}{2}$. It exists since, for large enough $k$, just the specified visit remains.
+
+Split $I_j$ into its level $j-1$ intervals. In each part take the span of the selected coefficients, with all coefficients relative to the \emph{same} first visit of $I_j$. Test whether these spans form a direct sum. Passing the test also gives a direct sum for every sparser selection through the specified visit and for every subset of it. In particular we may restrict the selected visits to a finite time window and to those with additive marks.
+
+\begin{lemma}\label{lem:choice}
+One can fix the coefficients so that~\eqref{eq:degree} holds and for every law of marked words as in Section~\ref{sec:visits},
+\begin{equation}\label{eq:bad}
+       \sum_{j\text{ sufficiently large}}
+         \PP(\text{the test fails at level }j)<\infty .
+\end{equation}
+The probabilities are independent of the specified time.
+\end{lemma}
+\begin{proof}
+Fix all earlier coefficients. Sample the level $j$ coefficients independently and uniformly from $K_j^\times$. Fix the words in the window of Lemma~\ref{lem:visits}, assuming its two conclusions hold. It suffices to use words in this window since both boundary excursions are present. The normalized coefficients within each part depend only on earlier levels. Over the separating excursions the contributions from level $j$ are the products
+\[
+            \prod_{0\le v<j^4}a_{j,v}^{m_{iv}}
+\]
+with $m_{iv}$ the matrix entries of Lemma~\ref{lem:visits}. These products are independent and uniform in $K_j^\times$. Indeed on taking exponents in this cyclic group the matrix maps onto the product of one copy of $\Z/(2^{D_j}-1)\Z$ per row. Modulo each prime divisor a square minor of full row size is invertible. The same minor works for the corresponding prime power. Combine the solutions by the Chinese remainder theorem.
+
+The multipliers taking the first coefficient of the whole interval to the initial coefficients of the successive parts are therefore independent uniform elements, apart from the first, which is one. This follows successively since each new multiplier equals the preceding one times a fixed factor and a fresh uniform element. The sum of the dimensions before multiplying is at most $\frac{D_j}{2}$. Consequently the chance of failure is at most $2^{1-\frac{D_j}{2}}$ by \paperref{fields}{lem:sum}. Indeed for each nonzero list of summands one can solve the vanishing relation for the last multiplier with nonzero summand, unless only the first is nonzero, in which case the sum cannot vanish.
+
+\subsection*{A common choice for all word laws}
+
+At level $j$ consider all integer bounds $1\le B_0\le\lfloor \frac{j}{10}\rfloor$. For each bound take the alphabet of words of length at most $B_0$ in the five generators together with the labeled alternatives for the two marks. For any list of these letters in the window one can compute whether the two conclusions of Lemma~\ref{lem:visits} hold. If the required boundary excursions are absent, declare that they do not hold. The event we estimate is that both hold and the test fails. This event makes sense for any law on the finite alphabet, even without symmetry. Its probability, averaged over the new coefficients, is bounded above by $2^{1-\frac{D_j}{2}}$ for every such law.
+
+Use a net of mesh $2^{-16j}$ in total variation on each probability simplex. With $d$ letters it suffices to round to multiples of $\frac{1}{\lceil d 2^{16j}\rceil}$ and distribute the remainder, giving at most $(2+d2^{16j})^d$ choices. Here $d\lesssim 5^{\frac{j}{10}}$. The logarithm of the total number of choices over all $B_0$ is $o(2^j)$. Since $D_j\ge2^j$, Markov's inequality and the union bound show that with probability tending to one over the new coefficients the event has probability at most $2^{-j}$ at every net point. Coupling the letters in the window costs at most $(2^{12j+1}+1)2^{-16j}$ for any other law. The bounds used for this selection are independent of all earlier choices.
+
+The product in~\eqref{eq:degree} is uniform in $K_j^\times$ before selection. All proper subfields lie in the subfield of size $2^{\frac{D_j}{2}}$ since $D_j$ is a power of two. Moreover at most $\sum_{m\le 2^{\frac{D_j}{3}}}m$ elements can have multiplicative order at most $2^{\frac{D_j}{3}}$, by counting roots of $X^m-1$. Thus we may impose~\eqref{eq:degree} and require multiplicative order larger than $2^{\frac{D_j}{3}}$ for all sufficiently large $j$. At finitely many initial levels impose just~\eqref{eq:degree}. With these choices, fix any one marked word law. Its word length bound occurs in all sufficiently late nets, and the exceptions in Lemma~\ref{lem:visits} are summable for this law. This proves~\eqref{eq:bad}. Translation of the independent sequence of steps and of the cursor origin leaves the calculation unchanged.
+\end{proof}

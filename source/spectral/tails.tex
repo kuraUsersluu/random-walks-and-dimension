@@ -1,0 +1,44 @@
+\section{The probability of small information}\label{sec:tails}
+
+A small lower tail needs a different use of the spectral projection. An additive error in probability could hide almost the entire event. In the next theorem we compare its negative logarithm.
+
+\begin{theorem}\label{thm:small}
+Assume~\eqref{eq:regular}. Let $s\to\infty$ and let $k=k(s)\ge1$ be an integer with $k=o(s)$. For any thresholds $v\sim x(1-\alpha)b(s)$ with $x>0$,
+\begin{equation}\label{eq:smallinfo}
+       \limsup\frac{-\log\PP(B_k\le v)}{\alpha k b(s)/s}
+                        \le x^{-\kappa}.
+\end{equation}
+For the abelian walk in Theorem~\ref{thm:model} the ratio tends to $x^{-\kappa}$.
+\end{theorem}
+\begin{proof}
+Fix $c>x^{-\kappa}$ and take $t=\frac{c\alpha b(s)}{s}$. By Lemma~\ref{lem:tauber} there is a constant $\delta>0$ with $-\log F(t)\le v-2\delta b(s)$ for all sufficiently large $s$. Thus~\eqref{eq:small} gives
+\[
+                \PP(B_k\le v)\ge e^{-kt}-e^{-\delta b(s)}.
+\]
+Here $kt=o(b(s))$ and $\log s=o(b(s))$, so taking negative logarithms costs $kt+o(\frac{b(s)}{s})$, even when $kt$ tends to zero. Decreasing $c$ gives~\eqref{eq:smallinfo}.
+
+For $Y$ this upper bound on the cost follows either from~\eqref{eq:return} and~\eqref{eq:regular} for $Y$, or directly from~\eqref{eq:bits}. For the converse fix $0<c<x^{-\kappa}$ and take $t$ as above. Now $-\log F(t)>v+2\delta b(s)$ for some $\delta>0$. Under~\eqref{eq:R}, on $T\le kt$ we have $R_k>v+2\delta b(s)$. By~\eqref{eq:shift},
+\[
+                  \PP(\widetilde B_k\le v)\le e^{-kt}+e^{-2\delta b(s)} .
+\]
+Let $c$ increase to $x^{-\kappa}$. This proves the limit.
+\end{proof}
+
+\begin{corollary}\label{cor:critical}
+Suppose $\gamma$ is real, $h>0$ and $b(s)\sim2\sqrt{hs}\,(\log\log s)^\gamma$. For every $d>0$,
+\begin{equation}\label{eq:critical}
+  \limsup_{k\to\infty}
+   \frac{-\log\PP(B_k\le d k(\log\log k)^{2\gamma-1})}{\log\log k}
+                                      \le \frac hd .
+\end{equation}
+There is equality with a limit for $Y$ for every $d>0$.
+\end{corollary}
+\begin{proof}
+Use $\alpha=\frac{1}{2}$ and
+\[
+                  s=\frac{d^2}{h}k^2(\log\log k)^{2\gamma-2}.
+\]
+Then $k=o(s)$, $\log\log s\sim\log\log k$, $\frac{b(s)}{2}\sim d k(\log\log k)^{2\gamma-1}$ and $\frac{k b(s)}{2s}\sim(\frac{h}{d})\log\log k$. Apply Theorem~\ref{thm:small} at $x=1$.
+\end{proof}
+
+For a symmetric walk $-\log\max_x p_{2n}(x)=b(2n)$ by Cauchy--Schwarz and transitivity. Thus an equivalent on the largest atom gives the hypothesis of Corollary~\ref{cor:critical}. For $0\le\gamma\le\frac{1}{2}$, \paperref{interlaced}{thm:optimal} attains the exponent $\frac{h}{d}$ for $0<d\le h$ with finite second moment of the step information and $H(X_k)\sim hk(\log\log k)^{2\gamma-1}$. For $d>h$ and this entropy equivalent, Markov's inequality forces exponent zero. The unrestricted abelian comparison can have infinite step entropy.

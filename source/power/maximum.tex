@@ -1,0 +1,44 @@
+\section{The running maximum under reversibility}\label{sec:maximum}
+
+\begin{lemma}\label{lem:maximum}
+Let $(X_i)$ be a stationary reversible Markov chain on a finite set, and let $h$ be a real function on this set. Write
+\[
+              S_j=h(X_j)-h(X_0),\qquad
+              \sigma^2=\EE S_1^2 .
+\]
+For $b>0$ and $n\ge1$,
+\begin{equation}\label{eq:maximum}
+           \PP\left(\max_{1\le j\le n} S_j\le-b\right)
+                         \le \frac{5\sigma}{b\sqrt n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $M_k=\max_{0\le j\le k} S_j$. Reverse the first $k$ steps. Then
+\[
+ \EE(M_k-M_{k-1})
+ =\EE\left(S_k-\max_{0\le j<k} S_j\right)_+
+ =\EE\left(-\max_{1\le j\le k} S_j\right)_+ .
+\]
+Each term for $1\le k\le n$ is at least $b$ times the probability in \eqref{eq:maximum}. It suffices to show $\EE M_n\le5\sigma\sqrt n$.
+
+Put $\xi_i=h(X_i)-h(X_{i-1})$ and $d(x)=\EE(\xi_1\mid X_0=x)$. In the forward and reverse orders the two processes
+\[
+  A_k=\sum_{i=1}^k\big(\xi_i-d(X_{i-1})\big),\qquad
+  B_k=\sum_{i=n-k+1}^n\big(-\xi_i-d(X_i)\big)
+           \qquad(0\le k\le n)
+\]
+are martingales. Each has second moment at time $n$ at most $n\sigma^2$ by orthogonality of its differences. Subtraction cancels all the interior drift terms,
+\[
+           A_k-(B_n-B_{n-k})=2S_k+d(X_k)-d(X_0).
+\]
+The expected maximum of the absolute value of each martingale is at most $2\sigma\sqrt n$ by the $L^2$ maximal inequality. Also
+\[
+ \EE\max_{0\le k\le n}|d(X_k)|
+      \le \left(\sum_{k=0}^n\EE d(X_k)^2\right)^{1/2}
+      \le \sigma\sqrt{n+1}.
+\]
+Thus $\EE M_n\le 3\sigma\sqrt n+\sigma\sqrt{n+1}\le5\sigma\sqrt n$.
+\end{proof}
+
+The strict decrease in \eqref{eq:maximum} matters. A constant function cannot satisfy a corresponding estimate for staying at or below its initial value. To use the lemma with a positive threshold, we will first force a decrease by $2b$ with probability bounded below.

@@ -1,0 +1,107 @@
+\section{A graph of integer paths}\label{sec:words}
+
+\subsection{Heights and colors}
+For any $Q>1$ choose integers $K\ge2$ and $b>2K+1$. Let $M_-$ and $M_+$ be the odd integers immediately below and above $b^{Q-1}$, taking both equal to $b^{Q-1}$ if it is odd. We will take $b$ large enough that $M_->2K+1$. Further lower bounds on $b$ will depend only on $Q,K$ and the prescribed $\sigma$ when applicable. Choose $M_i\in\{M_-,M_+\}$, $i\ge1$, so that
+\begin{equation}\label{eq:product}
+ P_m:=\prod_{i=1}^m M_i\asymp b^{m(Q-1)},\qquad P_0=1 .
+\end{equation}
+Indeed, choose $\alpha\in[0,1]$ with $M_-^{1-\alpha}M_+^\alpha=b^{Q-1}$ and take $M_i=M_+$ when $\lfloor i\alpha\rfloor-\lfloor(i-1)\alpha\rfloor=1$, and $M_-$ otherwise.
+
+A label consists of heights $s_i\in\Z$ for $i\ge0$ and colors $a_i\in\{1,\ldots,M_i\}$ for $i\ge1$. All sufficiently high levels have height zero. At step $i$, the starting height $s_i=s$ and the color $a_i$ determine $s_{i-1}$ by the following rule. The possible successors are
+\begin{equation}\label{eq:T}
+ T(s)=
+ \begin{cases}
+ [s-1,s+K]\cap\Z & s>0,\\
+ [-K,K]\cap\Z & s=0,\\
+ [s-K,s+1]\cap\Z & s<0 .
+ \end{cases}
+\end{equation}
+Assign one color to each successor. At positive $s$ assign every remaining color to $s+K$, and at negative $s$ assign them to $s-K$. At zero split the remaining colors equally between $K$ and $-K$. Use a common numbering by increment at all positive starting heights of a fixed level. Pair colors at $s$ and $-s$ so that reflection of the heights acts bijectively on labels. The unique color for $0\to 0$ is its own partner.
+
+A label is uniquely determined by the colors since we start at height zero sufficiently far up. Conversely any string that eventually uses the colors $0\to0$ yields a label by this procedure. In particular, with the data above level $m$ fixed there are $P_m$ completions, regardless of the height $s_m$.
+
+\subsection{Edges}
+The vertices are $(t,w)$, with $t\in\Z_{\ge0}$ and $w$ a label. Join $(t,w)$ to $(t+1,w)$. At each position
+\begin{equation}\label{eq:positions}
+ t\in D_i=\{(1+bk)b^{i-1}:k\in\Z_{\ge0}\}
+\end{equation}
+join distinct labels at that position whenever they agree except possibly in
+\[
+ \begin{cases}
+ s_{i-1},a_i,a_{i-1}, & i\ge2,\\
+ s_0,a_1, & i=1 .
+ \end{cases}
+\]
+Both labels must be legal. A change in color alone is permitted. We call these edges switches of level $i$. The sets $D_i$ are pairwise disjoint, so every degree is at most $2+M_+^2$. All edges have conductance one. Write $o=(0,w^0)$ for the vertex with all heights zero.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\draw[navy!40,thick] (0,0)--(5.4,0);
+\foreach \x in {0,...,12} {\draw[navy!60] (.45*\x,-.06)--(.45*\x,.06);}
+\foreach \x in {1,6,11} {\fill[lake] (.45*\x,0) circle (3pt);}
+\fill[ember] (2.25,0) circle (3pt);
+\foreach \x in {0,1,5,6,11} \node[below=3pt] at (.45*\x,0) {\scriptsize $\x$};
+\draw[lake] (.45,.09)--(.45,.62)--(4.95,.62)--(4.95,.09) (2.7,.1)--(2.7,.62);
+\node[lake,above=1pt] at (2.7,.62) {$D_1$};
+\draw[ember] (2.25,-.53)--(2.25,-.80);
+\node[ember,below=0pt] at (2.25,-.80) {$D_2$};
+\node[navy] at (2.7,1.54) {Positions for $b=5$};
+\begin{scope}[shift={(7.0,0)}]
+\draw[gray!55,thin] (0,0)--(5.1,0);
+\draw[navy, line width=.9pt] (0,0)--(1.25,.42) (3.75,.42)--(5,0);
+\draw[lake, line width=1.3pt] (1.25,.42)--(2.5,1.08)--(3.75,.42);
+\draw[ember, line width=1.3pt] (1.25,.42)--(2.5,-.45)--(3.75,.42);
+\foreach \x/\y in {0/0,1.25/.42,3.75/.42,5/0} \fill[navy] (\x,\y) circle (2.2pt);
+\fill[lake] (2.5,1.08) circle (2.5pt);
+\fill[ember] (2.5,-.45) circle (2.5pt);
+\node[above] at (1.05,.51) {$s_i$};
+\node[above] at (4.02,.51) {$s_{i-2}$};
+\node[above,lake] at (2.5,1.08) {$s_{i-1}$};
+\node[below,ember] at (2.5,-.45) {$s'_{i-1}$};
+\node[navy] at (2.5,-1.27) {One switch at level $i$};
+\end{scope}
+\end{tikzpicture}
+\caption{The left diagram illustrates the arithmetic rule for positions alone. At the right, the two outer heights are fixed and the two step colors can change.}
+\label{fig:positions}
+\end{figure}
+
+\subsection{Short paths with prescribed fine data}
+At level $m$ we fix the colors at all $i>m$, which fixes all heights $s_i$ for $i\ge m$. We can either leave all lower levels free or prescribe a suffix
+\begin{equation}\label{eq:suffix}
+ s_l,\ a_l,\ldots,a_1,\qquad 0\le l<m .
+\end{equation}
+When $l=0$ this just fixes $s_0$.
+
+\begin{lemma}\label{lem:diam}
+Take two vertices satisfying the same prescribed data and with positions in an integer interval of length $b^m$, $m\ge1$. They can be joined within that interval, with the prescribed data fixed, using only horizontal edges and switches of levels at most $m$. The length is at most $C_0 b^m$, uniformly in $l,m$ and the prescribed values.
+\end{lemma}
+\begin{proof}
+Both endpoints of the integer interval $T(s)$ are nondecreasing in $s$, and $T(s)$ meets $T(s+1)$. For any integer interval $J$, the set of $s$ with $T(s)\cap J\ne\varnothing$ is an integer interval, possibly empty. Iteration starting from $\{s_l\}$ shows that at each higher level the heights from which the prescribed bottom is attainable form an interval. In the free case use $\Z$ at every level.
+
+Choose a position $\tau\in D_m$ in the given interval. Move the two vertices horizontally to $\tau$. If there is only one step below $s_m$, or the suffix starts at $s_{m-1}$, a single switch suffices, retaining any prescribed bottom. Otherwise the feasible heights at $m-1$ form an interval inside $T(s_m)$. Move between the two required heights one integer at a time. For successive feasible heights $u,u+1$, the three intervals
+\[
+ T(u),\quad T(u+1),\quad
+ \{v:\text{the bottom condition is attainable from }s_{m-2}=v\}
+\]
+meet pairwise. Hence they have a common integer. Fill in the lower steps from that integer to the bottom. With the current height at $m-1$ fixed, first change the lower part to this filling, starting and ending at $\tau$. This is the induction step in a subinterval of length $b^{m-1}$ containing $\tau$. A switch at $\tau$ can now change the height at $m-1$ and both adjacent colors. It preserves the common lower filling. After the last change, match the lower part to the target by one more application of the induction hypothesis. If needed, match the color at $m$ by a switch that leaves heights unchanged.
+
+There are at most $2K$ successive height changes. The resulting length bounds satisfy
+\[
+ D_m^{*}\le(2K+1)D_{m-1}^{*}+2b^m+2K+1.
+\]
+The one-step case costs at most $2b^m+1$. Since $b>2K+1$, this proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:volume}
+The graph is connected, has one end and satisfies $|B(x,r)|\asymp r^Q$ for all $r\ge1$.
+\end{proposition}
+\begin{proof}
+Any two labels agree above some level. We may increase this level so that the interval in Lemma~\ref{lem:diam} contains both positions. The argument works as well on $t\ge T$ for any integer $T$. Given a finite deleted set, take $T$ larger than all its positions. A vertex below $T$ can reach this connected tail horizontally unless its label occurs in the deleted set. The exceptional vertices below $T$ are finite in number.
+
+Take $b^m\le r<b^{m+1}$. The projection of a ball onto the positions lies in an interval of length $2r$. All switches above level $m$ occur at multiples of $b^m$. There are at most $2b+2$ such positions in the interval, so at most $4b+4$ colors above level $m$ can vary. This gives
+\[
+ |B(x,r)|\le(2r+1)M_+^{4b+4}P_m\lesssim r^Q .
+\]
+In the other direction, choose the largest $j\ge1$ with $C_0 b^j<r$. By Lemma~\ref{lem:diam} we may use the full interval of length $b^j$ to the right of the center and all $P_j$ completions. This gives at least $b^jP_j\gtrsim r^Q$ vertices. Bounded radii for which no such $j$ exists are covered by the center alone after reducing the constant.
+\end{proof}

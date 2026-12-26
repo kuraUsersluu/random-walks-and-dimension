@@ -1,0 +1,67 @@
+\section{Two independent endpoints and the levels crossed by a path}\label{sec:levels}
+
+\begin{lemma}\label{lem:close}
+Let $U,V$ be independent points of a countable metric space, and let $U',V'$ be independent copies, independent of $U,V$. For every $r\ge0$,
+\[
+ \PP(d(U,V)\le r)^2
+    \le \PP(d(U,U')\le 2r)\,\PP(d(V,V')\le 2r).
+\]
+\end{lemma}
+\begin{proof}
+Write $A=\{d(U,V)\le r\}$, $u(x)=\PP(d(x,V)\le r)$ and $v(y)=\PP(d(U,y)\le r)$. On $A$, both $u(U)$ and $v(V)$ are positive almost surely. Cauchy--Schwarz gives
+\[
+  \PP(A)^2\le
+      \EE\left[\one_A\frac{u(U)}{v(V)}\right]
+      \EE\left[\one_A\frac{v(V)}{u(U)}\right],
+\]
+where the integrands vanish off $A$. For fixed $V=y$, on $A$ the ball of radius $r$ about $U$ lies in the ball of radius $2r$ about $y$. Thus
+\[
+  \EE\left[\left.\one_A\frac{u(U)}{v(V)}\right| V=y\right]
+           \le \PP(d(y,V')\le2r)
+\]
+since $\PP(A\mid V=y)=v(y)$. Average in $y$ and interchange $U,V$ for the other factor.
+\end{proof}
+
+\begin{lemma}\label{lem:even}
+Under the symmetry and invariance assumptions of Theorem~\ref{thm:small}, for every $2j\le n$ and $r\ge0$,
+\[
+                           p_n(r)\le p_{2j}(2r).
+\]
+\end{lemma}
+\begin{proof}
+On a group write the endpoint in distribution as $Y^{-1}WZ$, where $Y,Z$ are independent endpoints at time $j$ from the identity and $W$ is an independent endpoint at time $n-2j$. Symmetry gives $Y^{-1}$ the same law as $Y$. Conditional on $W$, we have to bound the probability that $Y$ and $WZ$ are within distance $r$. Both probabilities on the right of Lemma~\ref{lem:close} equal $p_{2j}(2r)$ by left invariance and symmetry.
+
+On a transitive space split the path at time $j$ and transport the starting point to the splitting point. More precisely, apply the mass transport identity to
+\[
+             f(x,y)=P^j(x,y)\sum_z P^{n-j}(y,z)\one_{\{d(x,z)\le r\}} .
+\]
+The row sum at $o$ is $p_n(r)$. Symmetry and the expansion of $P^{n-j}$ give the column sum
+\[
+      p_n(r)=\sum_w P^{n-2j}(o,w)
+                 \sum_{x,z} P^j(o,x)P^j(w,z)\one_{\{d(x,z)\le r\}} .
+\]
+In particular, applying this identity at time $2j$ gives the distance law of two independent time-$j$ endpoints from the same point. By transitivity the starting point can be chosen arbitrarily. Thus for each $w$, Lemma~\ref{lem:close} bounds the inner sum by $p_{2j}(2r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Fix $s>0$ and let $T$ be the first time $D_T\ge s$. On $\{T\le n\}$ choose $N=n$ if $n-T$ is even and $N=n+1$ otherwise. The remaining time $N-T$ is even and at most $n$ since $T\ge1$. By the strong Markov property and Lemma~\ref{lem:even},
+\[
+   \PP(T\le n,\ d(X_T,X_N)\le2r)
+               \ge \PP(M_n\ge s)\,p_n(r).
+\]
+At the first crossing, $s\le D_T\le s+J_n$. On the event on the left we therefore have $D_N-2r-J_n\le s\le D_N+2r$. Regardless of which endpoint was chosen, the level $s$ lies in
+\[
+        [\,\min(D_n,D_{n+1})-2r-J_n,\ \max(D_n,D_{n+1})+2r\,].
+\]
+This interval is the same for all $s$ on a fixed path. Its length is at most $4r+J_n+d(X_n,X_{n+1})$. Integrating over $s>0$ and taking expectations gives
+\[
+        p_n(r)\,\EE M_n\le4r+\EE J_n+\EE D_1\le 4r+2\EE J_n .
+\]
+\end{proof}
+
+In fact the integration gives a tail estimate. Restrict the levels to $s\ge u>0$ and suppose $J_{n+1}\le b$ almost surely. Since a crossing counted above requires $D_n\ge u-2r-b$, we obtain
+\[
+      p_n(r)\,\EE(M_n-u)_+
+           \le (4r+2b)\,\PP(D_n\ge u-2r-b).
+\]
+This form retains information about the endpoint away from the starting point.

@@ -1,0 +1,158 @@
+\section{An estimate with a volume factor}\label{sec:extended}
+
+Assume the hypotheses of Theorem~\ref{thm:kernel}\textup{(ii)}. We prove \eqref{eq:volume}. Three observations guide the proof.
+
+First, a column of a power of $Q$ has large inner product with its translates over a ball of radius comparable to $\frac{1}{\sqrt{d_n+\frac{1}{n}}}$. We average several powers to use the same column at a succession of larger radii. Second, either a segment of moderate length gives a substantial decrease of this column, or the inner product bound propagates to a much larger ball. Propagation must stop because there is a bound on the sum of the squared inner products. Third, at the radius where it stops, many endpoints give sufficiently large kernel entries on average over a time interval. In Lemma~\ref{lem:prefix} we can then use a probability measure spread over those endpoints. This reduces the contribution from the times following a late crossing.
+
+\subsection{The record indices for the volume estimate}
+
+Fix $0<\delta<1$. Choose a small radius constant $\xi>0$ and write
+\[
+       r_i^*=\frac{\xi}{\sqrt{d_i+1/i}},\qquad
+       \log V_i=\frac1{r_i^*}\int_{r_i^*}^{2r_i^*}\log W(t)\dd t\quad(i\ge1).
+\]
+Averaging protects the comparison of successive volumes from jumps in $W$. In particular $W(r_i^*)\le V_i\le W(2r_i^*)$. To bound the derivative of this average, first note that $W(R)\le C e^{2R}$. Indeed $e^{-\frac{2}{\sqrt t}}\le e^{-2}t$ on $0<t\le1$. Thus the sum of $e^{-2\,\mathrm{length}}$ over all paths starting at $o$ with no holding steps is bounded by $\sum_{k\ge0}e^{-2k}$. Count one shortest path per vertex. The increasing function
+\[
+               L(R)=\frac1R\int_R^{2R}\log W(t)\dd t
+\]
+is locally absolutely continuous on $(0,\infty)$ with bounded derivative almost everywhere. This follows from $RL'(R)=2\log W(2R)-\log W(R)-L(R)$, the exponential estimate and $W(t)=1$ for $t<1$.
+
+We first bound the volume that can occur at a record index. Let $\mu$ be the spectral probability measure of $Q$ at $o$. The projection estimate of Section~\ref{sec:reduction} applies with the weighted distance. Indeed, if $E$ is the spectral projection on $[1-t,1]$ with diagonal $M$, the change in its column across a positive edge $xy$ is at most $\sqrt{2tM}\, Q(x,y)^{-\frac{1}{2}}$ in norm. Summing along shortest paths gives $E(o,y)\ge \frac{M}{2}$ throughout the corresponding weighted ball of radius $\frac{c_*}{\sqrt t}$. Summing squares gives
+\begin{equation}\label{eq:project}
+       \mu([1-t,1])\le4/W(c_*/\sqrt t)\qquad(0<t<1)
+\end{equation}
+for a fixed $c_*>0$. Under $\dd\nu_i(t)=\frac{t^i\dd\mu(t)}{a_i}$ the mean of $1-t$ is $1-e^{-d_i}\le d_i$. Jensen's inequality gives
+\[
+   \int\log\frac{\dd\nu_i}{\dd\mu}\dd\nu_i
+       =i\int\log t\dd\nu_i-\log a_i
+       \le i\log(a_{i+1}/a_i)-\log a_i=-\log c_i .
+\]
+Put $g=1-\delta$ and let $A_i$ be the set $1-t\le \frac{2(d_i+\frac{1}{i})}{g}$. Then $\nu_i(A_i)\ge 1-\frac{g}{2}$ and $\mu(A_i)\le\frac{4}{V_i}$ for large $i$ if $2\xi\le c_*\sqrt{\frac{g}{2}}$. Applying Jensen to the density times its logarithm separately on $A_i$ and its complement gives
+\[
+      -\log c_i\ge \nu_i(A_i)\log(1/\mu(A_i))-\log 2,
+      \qquad c_i\lesssim V_i^{-1+g/2}.
+\]
+Here we used $p\log p+(1-p)\log(1-p)\ge-\log 2$.
+
+Suppose $n^{\frac{3}{2}}c_n V_n^\delta$ is unbounded. Work along its successive strict record indices $n$. For large such indices,
+\begin{equation}\label{eq:volrecord}
+ V_n\lesssim n^{3/g},\qquad c_n\gtrsim n^{-3/2-3\delta/g},\qquad
+             r_n^*=n^{o(1)},\qquad \epsilon:=d_n=n^{-o(1)} .
+\end{equation}
+The last two relations follow by superpolynomial growth and $d_n+\frac{1}{n}=\frac{\xi^2}{(r_n^*)^2}$. We have $\epsilon>0$ and $\epsilon\to0$.
+
+For $1\le i\le n$ the derivative bound on $L$ and the mean value theorem give
+\begin{align}
+ \log(V_n/V_i)
+    &\le C(1+r_n^*-r_i^*)\nonumber\\
+    &\le C+C_\xi(r_n^*)^3(d_i-d_n+1/i).
+                                      \label{eq:volrel}
+\end{align}
+Here the term $(r_n^*)^3$ comes from differentiating $s\mapsto\frac{\xi}{\sqrt{s}}$. At a record the analogue of \eqref{eq:flat} is
+\begin{equation}\label{eq:volflat}
+ i(d_i-d_n)\le\log(c_i/c_n)
+       \le\tfrac32\log(n/i)+\delta\log(V_n/V_i).
+\end{equation}
+Thus for $i\ge\sqrt n$,
+\begin{equation}\label{eq:volslope}
+               i(d_i-d_n)\le C(1+\log(n/i)).
+\end{equation}
+In fact $\frac{C_\xi(r_n^*)^3}{i}=o(1)$, so the term involving $d_i-d_n$ on the right is absorbed. The resulting constant is independent of $\xi$, once $n$ is sufficiently large for that fixed $\xi$.
+
+\subsection{One average for all radii}
+
+Take $j=2\lfloor \frac{n}{6}\rfloor$, $l=\lfloor \frac{n}{40}\rfloor$ and $D=e^{d_j}Q$ as in \eqref{eq:D}. We have
+\begin{equation}\label{eq:comparabled}
+ c_n\le b_j=c_j\lesssim c_n,\qquad b_i\asymp b_j
+                \quad(j/2\le i\le n).
+\end{equation}
+Indeed \eqref{eq:volrel}--\eqref{eq:volslope} bound $\frac{c_j}{c_n}$, and $|\log(\frac{b_{i+1}}{b_i})|=|d_j-d_i|\le \frac{C}{n}$ on the indicated interval.
+
+Write $e_x=\one_{\{x\}}$. Define the operator $A$, its column $F$ at $o$ and the inner products of its columns by
+\begin{equation}\label{eq:average}
+\begin{aligned}
+ w_u&=\exp\left(-\frac1{1-|u|/l}\right)\quad(|u|<l),&
+ A&=\frac1{l\sqrt{b_j}}\sum_{|u|<l} w_u D^{j/2+u},\\
+ F&=Ae_o,& \phi(x,y)&=\langle Ae_x,Ae_y\rangle .
+\end{aligned}
+\end{equation}
+The coefficients $\frac{w_u}{l}$ sum to a quantity bounded above and below by positive constants. Expanding the inner products and using \eqref{eq:comparabled} gives
+\begin{equation}\label{eq:column}
+ \|D^t F\|_2\asymp1\quad(0\le t\le n/20),\qquad
+ \|(D-I)F\|_2\le C/n,\qquad
+ \sum_y\phi(o,y)^2=A^4(o,o)\lesssim1/c_n .
+\end{equation}
+For the middle bound use the total variation of the unimodal sequence $\frac{w_u}{l}$, extended by zero. For the last, all exponents in the expansion of $A^4$ lie between $2j-4l$ and $2j+4l$, within $[\frac{j}{2},n]$.
+
+As $A$ commutes with $Q$ and has common squared column norm,
+\[
+ \sum_y Q(x,y)\|Ae_x-Ae_y\|_2^2=2\langle F,(I-Q)F\rangle
+                  \lesssim\epsilon .
+\]
+The estimate follows from \eqref{eq:column} and $d_j=\epsilon+O(\frac{1}{n})$. Hence $\|Ae_x-Ae_y\|_2\lesssim\sqrt\epsilon\, Q(x,y)^{-\frac{1}{2}}$ on every positive edge. Summing along shortest paths shows that in the weighted distance $\dist_Q$,
+\begin{equation}\label{eq:startphi}
+     \phi(x,y)\ge c>0
+       \quad\text{for }\dist_Q(x,y)\le6r_0,\qquad
+     r_0=\lfloor c_0/\sqrt\epsilon\rfloor ,
+\end{equation}
+with a fixed $c_0>0$. These constants are independent of $\xi$. We can therefore choose $\xi$ before selecting the record indices. We require
+\[
+ \xi\le\min\{1,c_0/16,(c_*/2)\sqrt{g/2},(c_*/2)\sqrt{\beta/3}\},
+                   \qquad \beta=g/20.
+\]
+The last condition will be used in the estimate for short times.
+
+For this record $n$, keep all edges of length at most $\frac{r_0}{4}$, so their threshold is $w_n=\frac{16}{r_0^2}$. Put the unused probability on the diagonal, obtaining $B_n$. For the rest of the proof of \eqref{eq:volume}, $\dist_n$ denotes the weighted distance using only these edges and $V^{(n)}$ its ball volume. The graph and its lengths stay fixed as we increase the radii. All the original edges of weight at least $w$ are present for large $n$, so $V^{(n)}(R)\ge V(\sqrt w\,R)$. Since $2r_n^*\le \frac{r_0}{4}$ eventually, every path of length at most $2r_n^*$ uses only the retained edges. In particular $V^{(n)}(\frac{r_0}{2})\ge W(2r_n^*)\ge V_n$.
+
+\subsection{The radii and the sizes of the endpoint sets}
+
+We give explicit powers to keep track of the losses in the argument. Put
+\begin{equation}\label{eq:scales}
+ a=\frac{g}{10^9},\qquad H_0=V_n^a,\qquad
+ H_{s+1}=H_s^{10^6},\qquad r_{s+1}=\lfloor H_s\rfloor .
+\end{equation}
+The scalar $a$ in this display is independent of the return sequence $a_i$. Stop at the first $s$ with
+\[
+                 V^{(n)}(\lfloor H_s\rfloor)\ge n^{4+3/g}.
+\]
+At any scale write $H=H_s$, $r=r_s$. By \eqref{eq:volrecord}, $H_0\lesssim n^{\frac{3}{10^9}}$. If there is a later scale, the radius first attaining the displayed volume is $n^{o(1)}$ by superpolynomial growth. Even its $10^6$-th power is $n^{o(1)}$. Uniformly over all scales,
+\begin{equation}\label{eq:sizes}
+         H\ge H_0\to\infty,\qquad H^{2000}=o(n),\qquad r\le H,\qquad w_n^{-1}\le H^{10^{-8}} .
+\end{equation}
+The last two estimates at the first scale follow from $r_0=V_n^{o(1)}$ by superpolynomial growth at $r_n^*\asymp r_0$.
+
+At each scale set
+\begin{equation}\label{eq:counts}
+ M=\lceil H^{(1-\beta)/a}\rceil,\quad
+ M'=\lceil H^{(1-\beta)/a+1000}\rceil,\quad
+ h=10^{-4}\log H,\qquad m=\lfloor H^{100}\rfloor .
+\end{equation}
+The separation of these powers serves three estimates. Smoothing over $m$ steps gives an energy bound of order $H^{-100}$. Summing a $t^{-\frac{3}{2}}$ bound after time $H^{1000}$ leaves a factor $H^{-500}$. The relation $H_{s+1}=H_s^{10^6}$ turns the bound $H_s^{-1}$ at the end of one scale into $H_{s+1}^{-10^{-6}}$ at the next.
+
+The initial segment in Lemma~\ref{lem:prefix} will have length $m$. We first seek $M'$ possible endpoints, then select $M$ of them after a comparison of kernels. There is room for both sets since
+\begin{equation}\label{eq:room}
+                   V^{(n)}(r/2)\ge H^{1000}M'.
+\end{equation}
+At the first scale $V^{(n)}(\frac{r_0}{2})\ge V_n$ and $\frac{\beta}{a}=5\cdot10^7$. At all subsequent scales $r=\lfloor H^{\frac{1}{10^6}}\rfloor$ and the estimate follows from superpolynomial growth. In particular these comparisons are uniform as the number of scales increases.
+
+\subsection{The path weights at a given radius}
+
+Let
+\[
+       b=1000\log H,\qquad T=\left\lfloor\frac{l}{10^4 b^2}\right\rfloor,
+           \qquad \kappa=\frac1{16T}.
+\]
+Here $b$ is used only for truncating the average and setting the length $T$. Retain in $F$ just the terms of \eqref{eq:average} with $|u|\le l(1-\frac{1}{b})$ to form $J$. For $0\le i\le2T$, $J_i=D^iJ$ satisfies
+\[
+                0\le J_i\le2F,\qquad \|J_{i+1}-J_i\|_2\le C/n .
+\]
+Indeed on each interval from a retained $u$ to $u+i$ the absolute logarithmic derivative of the weight, on either side of zero, is at most $\frac{4b^2}{l}$. The norm estimate uses the total variation of the truncated coefficients. Every term of $F$ with $|u|\le l(1-\frac{2}{b})$ appears in each $J_i$ with at least $0.99$ of its weight. The remaining part of $F$ has norm $O(e^{-\frac{b}{2}})$.
+
+In the rest of the proof use the good vertices of Section~\ref{sec:departure} with the additional requirement $DF(x)\le2F(x)$. Write $\mathrm{bad}$ for their complement. We have
+\begin{equation}\label{eq:goodmass}
+  \|\one_{\mathrm{bad}}F\|_2+\|\one_{\mathrm{bad}} DF\|_2
+      +T\|(DF-e^\kappa F)_+\|_2\lesssim H^{-490}.
+\end{equation}
+If some $J_i<\frac{F}{2}$, the omitted part of $F$ bounds $F$ there up to a constant. If $DF>2F$, use $\|DF-F\|_2=O(\frac{1}{n})$. For the positive part in \eqref{eq:goodmass}, a coefficient in the retained interval increases under a shift by one by at most $e^\kappa$. On the two exterior intervals the sum of the positive coefficient differences, including the new rightmost term, is at most $\frac{2e^{-b}}{l}$ by monotonicity on each side. This proves the estimate after multiplication by $T$.
+
+Conditions \eqref{eq:J}--\eqref{eq:F} now hold with $G=2F$, $\omega=O(H^{-490})$ and $\sigma\le C$, since $uv\log^2(\frac{u}{v})\le C(u^2+v^2)$ for $u,v>0$ and $D$ has bounded row sum. The weight $J$ changes with $H$. The column $F$ and the function $\phi$ stay fixed.

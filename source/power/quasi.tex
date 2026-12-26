@@ -1,0 +1,85 @@
+\section{Finitely many vertex orbits}\label{sec:quasi}
+
+Let $P$ now be an irreducible transition matrix on a countably infinite set, reversible for weights $\pi(x)\in(0,\infty)$. Suppose a group preserving $P$ has finitely many vertex orbits. The weights themselves need not be invariant. Set
+\[
+ S(x,y)=\sqrt{P(x,y)P(y,x)}
+       =\sqrt{\pi(x)/\pi(y)}\,P(x,y),\qquad
+ \rho=\|S\|_{2\to2}.
+\]
+Thus $S$ is unitarily equivalent to $P$ on $\ell^2(\pi)$. Assume that $S$ has finite row sums. For orbits $I,J$ put
+\[
+                 C(I,J)=\sum_{y\in J} S(x,y)\qquad(x\in I).
+\]
+The sum is independent of $x$ in $I$ and the finite matrix $C$ is irreducible. Lift a positive Perron vector to a function $w$ on the vertices, so $Sw=\eta w$, where $\eta$ is the Perron eigenvalue of $C$. We have $\rho\le\eta$ by the Schur bound, since $S$ is symmetric. The function $w$ is bounded above and below by positive constants.
+
+\begin{theorem}\label{thm:quasi}
+Let $P,S,\rho,\eta$ be as above.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\rho<\eta$, then $P^n(x,x)\le C_1\rho^n n^{-\frac{3}{2}}$ uniformly in $x$ and $n\ge1$.
+\item If every row of $P$ has finite support, the same conclusion holds precisely when
+\[
+                 \sum_{n\ge0}\rho^{-n}P^n(o,o)<\infty
+\]
+at some vertex $o$.
+\end{enumerate}
+\end{theorem}
+
+For simple random walk on a connected locally finite graph with finitely many vertex orbits, $w(x)=\sqrt{\deg(x)}$ gives $\eta=1$. Thus ordinary transience suffices for \eqref{eq:main} throughout this class. Indeed part \textup{(i)} applies when $\rho<1$, and for $\rho=1$ the series in part \textup{(ii)} is the ordinary Green function.
+
+\begin{proof}
+Take $Q=\frac{S^2}{\rho^2}$. Write $a_i=\sup_x Q^i(x,x)$, so that $Q^i(x,x)=\rho^{-2i}P^{2i}(x,x)$. There is a constant $c>0$ such that
+\begin{equation}\label{eq:compare}
+                    c a_i\le Q^i(x,x)\le a_i\quad(i\ge0).
+\end{equation}
+Indeed fix a path of positive weight between each pair of orbit representatives. If it joins $x$ to $y$ in $r$ steps, then by monotonicity and positivity,
+\[
+        Q^i(x,x)\ge Q^{i+r}(x,x)
+                 \ge \rho^{-2r} S^r(x,y)^2 Q^i(y,y).
+\]
+Finitely many comparisons suffice. The even-time upper estimate implies the odd-time one by Cauchy--Schwarz as before.
+
+\smallskip
+\noindent\emph{The case $\rho<\eta$.}
+We give the changes to Sections~\ref{sec:compression}--\ref{sec:tail}. Since $Qw=(\frac{\eta}{\rho})^2w$, for some $s,b>0$ the sum of $\frac{Q(x,y)w(y)}{w(x)}$ over $y$ with $Q(x,y)\ge s$ is at least $e^{2b}$, uniformly by the finite number of orbits. Use
+\[
+             h(x)=\log(f(x)/w(x)),\qquad W=\sup w/\inf w
+\]
+on each finite compression. As before the increments have bounded second moment, since $\EE e^{-\xi_1}\le\frac{(\frac{\eta}{\rho})^2}{\lambda}$ by summing over the second endpoint. At any vertex with all the indicated neighbors in $D$ the eigenvalue equation gives one such neighbor with $h(y)-h(x)\le-2b$, and the probability of the step is at least $s^2$.
+
+Choose an integer $m$ with $W e^{-mb}<\frac{c}{\sqrt2}$. Let $E$ now require this decrease by at least $2b$ at each of the first $m$ steps. Its probability stays bounded below as $\lambda\to1$. Indeed at each stationary time the probability of a missing neighbor of weight at least $s$ is at most $\frac{1-\lambda^2}{s^2}$ as before. If $E_i$ denotes success through step $i$, then
+\[
+          \PP(E_{i+1})\ge s^2\PP(E_i)-(1-\lambda^2).
+\]
+It follows that $\liminf\PP(E)\ge s^{2m}$. From $Z=X_m$ take $\tau$ to be the waiting time for an increase of $mb$. On $E\cap\{\tau>j\}$ the values through step $m+j$, starting at step one, stay below $h(X_0)-b$. Thus \eqref{eq:survival} holds with a new constant.
+
+In \eqref{eq:loss} put $Q^i(X_m,X_m)$ in place of $a_i$ and $X_m$ in place of $X_1$. By \eqref{eq:compare} the lower limit of the expected return count after conditioning on $E$ is at least $cT_{n,N}$. On a crossing by time $j=\lfloor \frac{n}{2}\rfloor$ the factor in \eqref{eq:similarity} is at most $W e^{-mb}$. Since \eqref{eq:entry} continues to hold, the proof of \eqref{eq:tail} gives
+\[
+       c T_{n,N}\le C_2 U_N/\sqrt n+W e^{-mb}T_{\lceil n/2\rceil,N}.
+\]
+The maximum argument now has coefficient $\frac{\sqrt2 W e^{-mb}}{c}<1$ and gives \eqref{eq:power}.
+
+\smallskip
+\noindent\emph{The case $\rho=\eta$ with finite support.}
+Suppose the displayed series in \textup{(ii)} is finite. By \eqref{eq:compare} we have $\sum_i a_i<\infty$. The kernel $\frac{Q(x,y)w(y)}{w(x)}$ is stochastic and reversible for weights $w^2$. On each connected component of $Q$ the graph has finitely many vertex orbits under the subgroup preserving the component. It is infinite, since the kernel on a finite component would have nonsummable returns.
+
+We justify the extension of the growth argument in \paperref{amenable}{sec:growth}. In a component, choose one orbit $O$. Every point is within a fixed distance $R$ of $O$ because there are finitely many orbits. Join distinct points of $O$ whose original distances are at most $2R+1$. The new graph is locally finite, connected and vertex-transitive. Its distances between points of $O$ lie between the original distances divided by $2R+1$ and the original distances, by projecting each point of a shortest path to a nearest point of $O$. The fibers of such a projection have bounded size. By Tessera and Tointon \cite[Corollary~1.4, pp.~3--4]{TT}, either the volume in the new graph is comparable to a power of integral degree or it grows faster than every power. Indeed, if the volume bound by $n^d$ times the size of a unit ball holds for some $d>0$ at arbitrarily large $n$, the cited result gives comparability to a piecewise monomial with finitely many pieces of integral degree on multiples of one such $n$. Use the last piece and monotonicity. The distance and fiber bounds give the same alternatives in the component, uniformly over centers.
+
+For $0<t<1$ let $E_t$ be the spectral projection of $Q$ on the component onto $[1-t,1]$ and put
+\[
+              v_x=E_t\delta_x/w(x),\qquad m_x=\|v_x\|_2^2 .
+\]
+These squared lengths can vary with the orbit. Writing $L(x,y)=\frac{Q(x,y)w(y)}{w(x)}$, we have
+\[
+ \sum_y L(x,y)\|v_x-v_y\|_2^2
+       \le \sum_y L(x,y)m_y-m_x+2t m_x
+\]
+by expanding and using $(QE_t)(x,x)\ge(1-t)E_t(x,x)$. Average over the finitely many orbits with the positive stationary probability of the induced kernel $L$ on them. The first two terms on the right cancel. Each edge increment is therefore at most $C_3\sqrt{t\max_x m_x}$, since the positive entries are bounded below. At a vertex $x$ maximizing $m_x$, the inner products $\langle v_x,v_y\rangle$ are at least $\frac{m_x}{2}$ throughout a ball of radius $\frac{c_1}{\sqrt t}$ for small fixed $c_1>0$. Since $\sum_y w(y)^2|\langle v_x,v_y\rangle|^2=m_x$, a volume lower bound of order $R^d$ implies $\max_x m_x\le C_4 t^{\frac{d}{2}}$. Integration as in \paperref{amenable}{lem:growth} gives $a_i\le C_5 i^{-\frac{d}{2}}$ by \eqref{eq:compare}.
+
+In the polynomial case of growth degree $d$, the lower bound of the same lemma applies to $Q$ with test function $w(y)(1-\frac{\dist(x,y)}{R})_+$. Its energy for $I-Q$ is the sum of squared differences of the cutoff with weights $\frac{Q(y,z)w(y)w(z)}{2}$. Its Rayleigh quotient for $I-Q$ is therefore $O(R^{-2})$ by bounded weights and volume doubling. Normalize the test function to a unit vector $u$ on the ball of radius $R$. Jensen's inequality and the trace of the compression of $Q^i$ to that ball give
+\[
+ (1-C_6/R^2)^i\le\langle u,Q^i u\rangle
+                \le \sum_{\dist(x,y)\le R}Q^i(y,y)
+                \le C_7 R^d a_i .
+\]
+Taking $R$ a large multiple of $\sqrt i$ gives $a_i\ge c_2 i^{-\frac{d}{2}}$. Thus $d>2$ by summability. The growth degrees are integers, so the desired estimate holds in either alternative. Necessity in \textup{(ii)} follows by summing the bound.
+\end{proof}

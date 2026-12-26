@@ -1,0 +1,43 @@
+\section{Lower bounds on the size of the support}\label{sec:lower}
+
+Let $\nu$ be a finitely supported probability on $G$. We claim that for any fixed $C_0\ge1$ large enough to cover the word bounds in Section~\ref{sec:digits},
+\begin{equation}\label{eq:TV}
+    \max_{|g|_S\le C_0m}\|g\nu-\nu\|_{\rm TV}\le \tfrac14
+              \quad\Longrightarrow\quad
+                   \log|\supp\nu|\gtrsim W(m).
+\end{equation}
+Here $g\nu$ is the left translate and total variation is half the $\ell^1$ distance.
+
+First $\log|\supp\nu|\gtrsim\log m$. If $F=\supp\nu$, then $F$ meets $gF$ for each element in the indicated ball, so $FF^{-1}$ contains the ball. Its size is at least $\lfloor m\rfloor+1$ since $G$ is infinite. For an associated prime choose the $d_i,q,e$ of Section~\ref{sec:digits}. Let $Z$ have law $\nu$ and sample independent uniform digits $a_i\in\{0,\ldots,q-1\}$ independently of $Z$. Form
+\[
+                Y=\left(\sum_i a_i(d_i\cdot e)\right) Z .
+\]
+The sum is a group element in $M$ and the product is in $G$. Given $Y,Z$ the digits are known.
+
+Fix $i$ and condition on the other digits. Removing their known left translation, the law of $Y$ for each value of $a_i$ is within $\frac{1}{4}$ in total variation of $\nu$. Couple the translated observation with a variable of law $\nu$ independent of $a_i$, using the common part of the two laws for each value of $a_i$. The chance of disagreement is at most $\frac{1}{4}$. Consequently
+\[
+         H(a_i\mid Y,(a_k)_{k\ne i})\ge
+                    \log q-\log2-\tfrac14\log q .
+\]
+Indeed, condition on the independent observation and then specify agreement or disagreement. On agreement the actual observation is known, and on disagreement the remaining entropy is at most $\log q$. For $q$ large this gives at least $\frac{\log q}{2}$. For the binary case the two conditional laws have a common part of mass at least $\frac{3}{4}$, since one is $\nu$. On that part the digit remains fair, giving at least $(\frac{3}{4})\log2$. These cases exhaust the choices for large $m$. The entropy chain rule gives
+\[
+       \log |F|\ge H(Z)\ge H((a_i)_i\mid Y)
+          \ge\sum_i H(a_i\mid Y,(a_k)_{k\ne i})
+          \gtrsim j\log q\gtrsim W_{\mathfrak p}(m).
+\]
+This proves~\eqref{eq:TV}.
+
+If $F$ satisfies the F\o lner condition at scale $r$, telescoping gives
+$\|g\nu-\nu\|_{\rm TV}\le \frac{|g|_S}{2r}$ for the uniform probability on $F$. For a unit vector $v$ and $\nu=|v|^2$, Cauchy--Schwarz and telescoping instead give
+\[
+       \|g\nu-\nu\|_{\rm TV}\le\|T_gv-v\|_2
+                      \lesssim |g|_S\sqrt{\cE_\mu(v)} .
+\]
+Indeed each generator is a fixed word in $\supp\mu$ by symmetry and generation. Taking $m=c r$ for a small fixed $c>0$ in~\eqref{eq:TV} gives both lower bounds at scale $r$ since $W(c r)\asymp W(r)$.
+
+Finally \paperref{liouville}{lem:test} supplies a finite unit vector $v$ with
+\[
+      \log|\supp v|\lesssim1+R_\mu(n),\qquad
+         \cE_\mu(v)\lesssim (1+R_\mu(n))/n
+\]
+for any symmetric generating law. If $n\asymp m^2 W(m)$, either the energy is at most $m^{-2}$ and the support bound gives $1+R_\mu(n)\gtrsim W(m)$, or the energy is larger and $1+R_\mu(n)\gtrsim \frac{n}{m^2}$. As $W(m)\to\infty$ this proves the lower bound on $R_\mu$.

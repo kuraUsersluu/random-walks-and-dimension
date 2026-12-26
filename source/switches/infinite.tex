@@ -1,0 +1,63 @@
+\section{One infinite graph and one centre}\label{sec:infinite}
+
+We now construct an infinite graph containing the finite examples, with bridge sets large enough to preserve the modulus estimates. The spacing of the attachments will allow us to test regular cutoffs at the same centre for all radii in the sequence.
+
+\subsection{The graph and its metric}
+
+Use the same sets $A_i^0$ in all the finite graphs, choosing them to include all the prescribed lower symbols at every index. Thin the sequence so that $m_{j+1}\ge 2N_j+2$, with the graph index now indicated on $k,m,N$. Use an infinite graph $G_0$ with nonnegative columns, eventually zero raw strings and a single test $A_i^0$ at each digit. More precisely use the two edge rules in Section~\ref{sec:graph}, with no records, no restrictions on changes of the switching digit, and the sole requirement that every inspected digit belongs to $A_i^0$. The tile proof applies by clearing the lower digits before each switch. The volume proof gives $\#B(z,r)\asymp r^Q$ for all $r\ge1$.
+
+The graph $G_0$ has property (ii). Choose $h$ with $b^h\asymp r$ and $Cb^h<\frac{r}{4}$ for large $r$. Replace the digits at indices $1,\ldots,h$ along a shortest connecting path by any fixed string in $\prod_{i\le h}A_i^0$. All remaining tests pass, and changes at indices at most $h$ disappear. Each endpoint moves within its $h$-tile and different strings give disjoint paths. A singleton can be extended horizontally within its cell. This argument also allows a prescribed allowed suffix on a path from a prescribed starting vertex, provided the starting vertex already has that suffix.
+
+For each $j\ge1$ let $X_j=b^{m_j}$. Attach $G_j$ to $G_0$ as follows. At column zero of $G_j$ take every label with all $N_j$ digits in $A_i^0$ and all $k_j$ primary values zero. Join it by one edge to the vertex at column $X_j$ of $G_0$ with the same raw digits and zeros above $N_j$. Call these edges bridges. The correspondence of the two sets of endpoints is bijective because the raw string at a fixed column determines its records. The degrees remain bounded. In the full graph the column function is
+\[
+ \mathcal X=x\quad\text{on }G_0,\qquad
+ \mathcal X=X_j+x\quad\text{on }G_j .
+\]
+It is $1$-Lipschitz. The intervals $[X_j,X_j+b^{N_j})$ are disjoint.
+
+For distinct bridge labels at a fixed attachment, let $i$ be the highest differing raw index. Their distance in either of the two original graphs is between $\frac{b^i}{4}$ and $C b^i$. The upper estimate follows from the tile bound. A change of digit $i$ must visit $S_i$. Column zero has distance $\frac{b^i}{2}$ from that set. In $G_0$, if $i\le m_j$ the column $X_j$ is a multiple of $b^i$, and for $i>m_j$ it lies at most $\frac{b^i}{b}$ from zero. This proves the lower estimate. In particular the bridge correspondence is uniformly bi-Lipschitz.
+
+Write $d_j$ for intrinsic distance in $G_j$, including $j=0$, and $d$ for distance after gluing. We have
+\begin{equation}\label{eq:metrics}
+ d\le d_j\le C_2 d\qquad\text{on every }G_j .
+\end{equation}
+For endpoints in $G_0$ replace each excursion into a finite graph by a path in $G_0$ using the preceding comparison. For endpoints in $G_j$, $j>0$, first replace all excursions into other attached graphs, then replace each excursion through $G_0$ between the bridges of $G_j$ by a path in $G_j$. This gives a uniform product of two constants.
+
+The graph has one end. The part of $G_0$ with $x\ge b^n$ is connected. Clear digits in increasing order, using the midpoint of each cell and the already cleared lower digits. For levels at most $n$ the entire cell is to the right of the cut. For larger levels the midpoint is at least $b^n$. Return to the original column after each change. For $x<b^n$ a label with a nonzero digit above $n$ can clear the first $n$ digits while retaining that nonzero higher prefix, then travel to $b^n$. Given a finite deleted set, choose $n$ beyond its core positions and nonzero indices, and with $X_j<b^n$ for every attached graph meeting that set. All but finitely many core vertices thus belong to the same component. Every sufficiently late finite graph is attached to it and intact.
+
+\subsection{Volumes and cutoffs}
+
+For the upper volume bound the intersection of a ball of radius $r$ with each original graph has intrinsic diameter at most $2C_2r$ by \eqref{eq:metrics}. The window of $\mathcal X$ has length at most $2r$ and meets a bounded number of attached intervals of lengths $b^{N_j}>r$, since they are disjoint. All smaller graphs together have volume at most $C\sum_{b^{N_j}\le r} b^{Q N_j}\lesssim r^Q$. For the lower bound a centre in $G_0$ suffices immediately. In $G_j$ use the intrinsic lower bound up to radius $\diam G_j$. Up to radius $4(\diam G_j+1)$ the ball of half the intrinsic diameter still suffices, with a smaller constant. Above this range there is a core vertex at distance less than $\frac{r}{2}$.
+
+To prove the capacity upper bound use the window $|\mathcal X-\mathcal X(z)|\le5R+1$, $R\ge b$, and its component at $z$. Use \eqref{eq:project} on each attached graph with the projections shifted by $X_j$, and with $f$ centred at $\mathcal X(z)$. In the core use just the projection for test zero. In the core put $n=\lfloor\log_b R\rfloor$ and on $G_j$ use $\min(n,N_j)$ for this projection construction. The two values at a bridge are both $f(X_j)$, because the digits pass test zero and $F_1=0$ on the attached side. Values off the component are zero.
+
+We justify the uniform bound on the size of the support in the full metric. Call an attached graph large for this window if $b^{N_j}>R$. Only $O(1)$ large graphs meet the window. Pad every finite raw string by zeros above its highest available level. Along the component, a raw digit at index $i>n$ can change only at a switch position of that level in the core or in a large attached graph. Bridges preserve all padded raw digits. The number of such positions in each of these parts of the window is $O_b(1)$, by their spacing $b^n$. Thus there are boundedly many possible raw prefixes above $n$ throughout the component. In each part a raw prefix determines the recorded prefix on each $n$-cell. Consequently the component meets only boundedly many $n$-tiles in the core and large graphs. Each has diameter $O(R)$. The remaining graphs have total diameter $O(\sum_{b^{N_j}\le R} b^{N_j})=O(R)$. The union of all these tiles and whole smaller graphs meeting the component is connected, with total diameter plus the number of connecting edges needed along a simple chain bounded by $O(R)$. This yields the required support bound.
+
+The energy estimates \eqref{eq:horizontal} and \eqref{eq:switch} apply on the core and the boundedly many large graphs. For $b^{N_j}\le R$ use all columns of $G_j$. The horizontal and switch terms there are at most
+\[
+ C R^{-p} b^{(1+s)N_j}
+ \quad\text{and}\quad C b^{N_j} M_+^{N_j-k_j} e_{k_j}
+ \le C b^{\zeta N_j},
+\]
+respectively. Both sum to $O(R^\zeta)$, by $s+1=p+\zeta$ and geometric summation. The covering argument of Section~\ref{sec:energy} gives the upper bound for any fixed $K>1$.
+
+\subsection{Paths across a bridge}\label{sec:across}
+
+Consider two centres at distance at most $Ar$. If a centre lies in $G_j$, $j>0$, with $\diam G_j+1<\frac{r}{4}$, replace that centre by a core endpoint of one of its bridges. This costs less than $\frac{r}{4}$ in the full metric. It suffices to reach the balls of radius $\frac{r}{2}$ about the resulting centres, which are at distance at most $(A+1)r$ from one another. When both are in $G_0$, use \eqref{eq:metrics} and its intrinsic path property. If both are still in the same finite graph, use its intrinsic path property at radius $\min(\frac{r}{2},\diam G_j)$, which is comparable to $r$ for large $r$.
+
+For all sufficiently large $r$ depending on $A$, the two remaining centres cannot belong to distinct finite graphs. Indeed if their indices are $i<j$, then $r\le4(\diam G_i+1)\lesssim b^{N_i}$, whereas the column gap between the graphs is at least $b^{2N_i+2}-2b^{N_i}$. This excludes all sufficiently large $i$, and bounded $i$ would force bounded $r$. Bounded $r$ is handled by one path.
+
+It remains to connect a centre $v$ in $G_j$ to a centre $w$ in $G_0$. Take a shortest path and stop at the first bridge, whose endpoints are $y\in G_j$ and $y'\in G_0$. There is a walk in $G_j$ from $v$ to $y$ of length at most $(A+1)r$ and $d_0(y',w)\le C_2(A+1)r$. In this paragraph suppress the index $j$ on $N,m,k$. Choose $n$ as in Section~\ref{sec:paths} with $A+1$ in place of $A$. Choose $h\le n-1$ maximal with $C_3 b^h<\frac{r}{4}$, where $C_3$ exceeds twice the tile constants in both graphs. Since $r\lesssim b^N$ we still have $b^h\asymp r$, $n-h=O_A(1)$. If $n<N$, the walk on the finite side stays in its first $n$-cell and encounters no high move. In particular the digits above $n$ agree at $v$ and $y$.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $n<k$, all prefixes through $n+1$ are fixed on this walk, and $F_{n+1}=0$ by the bridge condition at $y$. Use Section~\ref{sec:lift} with target $F_{n+1}$ and the largest selected level at most $h$. No move can demand a colour inside this cell. At the lifted endpoint over $y$, the central interpolation has starting and target values zero. The inserted digits are allowed and all primary values are zero, so the endpoint still has a bridge.
+\item If $n\ge k$, use the construction of Section~\ref{sec:large} on the walk to $y$ with $c=0$. There is no high move and every digit above $n$ at $y$ belongs to $A_i^0$. After adjusting the lower $n$ digits at $v$, travel to column zero using the common prepared string. It passes test zero at every level and all primary values are zero, so the new endpoint there has a bridge. No reverse adjustment at $y$ is needed.
+\end{enumerate}
+
+In both cases the finite-side paths start within $\frac{r}{4}$ of $v$, have lengths $O_A(r)$ and retain distinct allowed raw suffixes at indices $1,\ldots,h'$ with $h'\le h$ and $h-h'=O_A(1)$. They number at least $c_A r^s$. For the lifts this uses that the raw choices in \eqref{eq:allowed} have distinct recorded strings and are distinguished already by their raw digits. For the constant strings at $h\ge k$ it follows from their original construction.
+
+Cross the new bridges. Each new core endpoint differs from $y'$ only at indices at most $n$, so its intrinsic distance to $y'$ is at most $C b^n=O_A(r)$ by the core tile estimate. For each new endpoint take an intrinsic core path from it to $w$ of length $O_A(r)$. Replace the digits through $h'$ on that path by the suffix already at this endpoint. This preserves all remaining tests, keeps the bridge endpoint fixed and moves $w$ by at most $Cb^{h'}<\frac{r}{4}$. Different paths still have different suffixes. Erasing loops completes the proof of (ii). The capacity lower bound follows as before.
+
+\subsection{A fixed centre}
+
+Suppose $s<Q-1$. Take $o$ in $G_0$ at column zero with all digits zero. Its distance to the all-zero vertex at column zero of $G_j$ is at most $X_j+1$ by the zero-string bridge. We have $X_j=o(R_j)$ by \eqref{eq:scales}. Hence the initial vertices of the samples in Proposition~\ref{prop:trade} lie in $B(o,R_j)$ for all large $j$. Their last vertices lie outside $B(o,KR_j)$ by the $1$-Lipschitz function $\mathcal X$. The jump distances can only decrease under gluing. Applying the argument of that proposition entirely within $G_j$ gives \eqref{eq:trade} for cutoffs about $o$ in the full graph. This proves Theorem~\ref{thm:main}(iv) for the infinite graph.

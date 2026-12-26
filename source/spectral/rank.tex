@@ -1,0 +1,76 @@
+\section{The rank of an endpoint}\label{sec:rank}
+
+List the positive entries of $p_n$ in nonincreasing order, using a fixed rule for ties, and complete a finite list by zeros. Write $J$ for the position of $X_n$ in this list. Spread rank $j$ uniformly over the interval $(j-1,j)$ to obtain a random variable $Z$. Its density $f$ is precisely the decreasing list of probabilities, each occupying a unit interval. In particular
+\[
+                B_n=-\log f(Z),\qquad
+                \int_0^\infty f(s)^q\dd s=\sum_x p_n(x)^q .
+\]
+For comparison let $L$ be uniform on $(0,e^{R_n})$ conditionally on $R_n$. Its decreasing density is
+\begin{equation}\label{eq:g}
+              g(s)=\EE\big[F(T/n)\one_{\{s F(T/n)<1\}}\big]
+                        \qquad(s>0).
+\end{equation}
+
+\begin{lemma}\label{lem:rank}
+Independently of $Z$ let $W\ge0$ have mass $\frac{1}{2}$ at zero and
+$\PP(W>w)=\tfrac12 e^{-\frac{w}{2}}$ for $w\ge0$. Then
+\begin{equation}\label{eq:rank}
+                      Z e^{-W}\ \le_{\rm st}\ L .
+\end{equation}
+That is, for every $v>0$,
+\[
+           \PP(Z e^{-W}\le v)\ge\PP(L\le v)=\EE\min(1,v F(T/n)).
+\]
+\end{lemma}
+
+\begin{proof}
+In the polar decomposition $P^*=U|P|$ let $U$ vanish on the kernel. Normality gives the displayed modulus and ensures that $U$ commutes with the spectral projections. The endpoint vector is $(P^*)^n\delta_o=U^n|P|^n\delta_o$.
+
+Fix $v>0$. Retain the highest spectral values of $|P|$ up to diagonal mass $\frac{1}{v}$, using a fraction of the last projection if needed. More precisely, choose a positive contraction $D$ by spectral calculus with
+\begin{equation}\label{eq:cut}
+        \langle\delta_o,D E_t\delta_o\rangle=\min(F(t),1/v)
+                                 \qquad(t\ge0).
+\end{equation}
+If $F(t)$ reaches $\frac{1}{v}$, let $t_0$ be the first such time, which exists by right continuity. Take the projection on $(e^{-t_0},1]$ plus a multiple between zero and one of the projection at $e^{-t_0}$, giving total diagonal mass $\frac{1}{v}$. Otherwise take the projection on $(0,1]$. Both choices give~\eqref{eq:cut} even when zero has positive spectral mass.
+
+The test vector $a=v U^n D\delta_o$ satisfies
+\begin{equation}\label{eq:test}
+        \|a\|_\infty\le 1,\qquad \|a\|_2\le\sqrt v,\qquad
+        \langle a,(P^*)^n\delta_o\rangle=\EE\min(1,v F(T/n)).
+\end{equation}
+Indeed the diagonal of $D$ is constant by transitivity and at most $\frac{1}{v}$. Split $D$ into two square roots and use Cauchy--Schwarz to get
+\[
+       |\langle\delta_x,U^nD\delta_o\rangle|
+                 \le\|D^{1/2}\delta_x\|_2\|D^{1/2}\delta_o\|_2\le1/v .
+\]
+The squared norm bound follows from $D^2\le D$. For the scalar product use that $U$ is unitary on the support of $D$ and
+\begin{equation}\label{eq:layer}
+         |P|^n=\int_0^\infty E_t\,n e^{-nt}\dd t=\EE E_{T/n},
+\end{equation}
+which follows by integration at each spectral value. This proves~\eqref{eq:test}.
+
+Let $a^*$ be the nonincreasing list of the moduli of the entries of $a$, again on unit intervals. By the two norm bounds,
+\[
+       \int_0^s a^*(u)\dd u\le\min(s,\sqrt{sv})
+                    =\int_0^s\PP(u e^{-W}\le v)\dd u .
+\]
+The equality explains the law of $W$. The derivative on the right is one up to $v$ and $\tfrac12\sqrt{\frac{v}{u}}$ afterwards. Since $f$ decreases, integration against $f$ preserves the inequality. Indeed $f$ is an integral of indicators of initial intervals over its positive levels. For the same reason the pairing with the endpoint vector is bounded in absolute value by $\int_0^\infty f a^*$, since any set of a given size takes at most the corresponding initial sum of $a^*$. Hence
+\[
+        \EE\min(1,v F(T/n))\le\int_0^\infty f(u)\PP(u e^{-W}\le v)\dd u
+                                =\PP(Z e^{-W}\le v) .
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:small}
+At any $t\ge0$ with $F(t)>0$ and any real $b$,
+\begin{equation}\label{eq:small}
+                \PP(B_n\le b)\ge e^{-nt}-e^{-b/2}F(t)^{-1/2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $v=\frac{1}{F(t)}$ in~\eqref{eq:test}. The scalar product is at least $\PP(T\ge nt)=e^{-nt}$. The contribution from points with $p_n(x)\ge e^{-b}$ is bounded by their mass in absolute value. The rest contributes at most
+\[
+         \|a\|_2\left(\sum_{p_n(x)<e^{-b}}p_n(x)^2\right)^{1/2}
+                               \le e^{-b/2} F(t)^{-1/2} .
+\]
+\end{proof}

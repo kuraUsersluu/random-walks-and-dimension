@@ -1,0 +1,47 @@
+\section{The logarithmic scale}\label{sec:log}
+
+A sequence of quick returns supplies a thick point. In a bridge, the trials in disjoint time intervals need not be independent. We compute their generating function by deleting the returns.
+
+\begin{proof}[Proof of Theorem~\ref{thm:maximum}]
+For $q<s<1$, \eqref{eq:identity} and Lemma~\ref{lem:exp} give
+\begin{equation}\label{eq:union}
+       \PP_n(M_n\ge r)\le\EE_n H_r\le C_s n s^r .
+\end{equation}
+This proves the required upper bounds by Markov's inequality and $s\downarrow q$.
+
+Let $\frac{r}{\log n}\to a>0$. Fix $m$ with $q_m=\sum_{j=1}^m v_j>0$. Choose $K=\lfloor \frac{n}{2mr}\rfloor$ consecutive intervals of $mr$ steps. Call a trial successful if the position at the start of its interval is revisited $r-1$ times with each successive gap at most $m$. Let $Y$ count the successes. Put $A=\frac{P}{\rho}$ and let $\sigma$ be its spectral probability measure at $o$, so $u_n=\int x^n\dd\sigma(x)$. For $0\le z\le1$,
+\begin{equation}\label{eq:trial}
+ \EE_n z^Y=\frac1{u_n}\int x^n
+ \left[1-(1-z)\left(\sum_{j=1}^m v_j x^{-j}\right)^{r-1}\right]^K
+                   \dd\sigma(x).
+\end{equation}
+Indeed each chosen successful interval replaces $A^{mr}$ by
+\[
+       \sum_{j_1,\ldots,j_{r-1}=1}^m
+         v_{j_1}\cdots v_{j_{r-1}} A^{mr-j_1-\cdots-j_{r-1}} .
+\]
+Each deleted first-return loop has the same weight at every possible starting site. Expanding $z^Y$ as a product with one factor $1-(1-z)\one_{\{\text{success}\}}$ per trial now proves \eqref{eq:trial}. Its integrand is a polynomial after multiplication by $x^n$, with value zero at $x=0$.
+
+In period one the negative spectrum is bounded away from $-1$, by \paperref{transitive}{sec:criterion}. In period two both $n$ and all contributing $j$ are even. Choose $\theta<1$ sufficiently close to one so that on the support of $\sigma$ with $|x|>\theta$,
+\[
+      x^n\ge0,\qquad q_m\le \sum_{j=1}^m v_j x^{-j}<1 .
+\]
+On $|x|\le\theta$ the integrand has absolute value at most
+$\theta^{\frac{n}{2}}2^K$, by expanding and using $Kmr\le \frac{n}{2}$. Here $K=o(n)$ and $u_n^{\frac{1}{n}}\to1$ by the spectral radius and parity statements in \paperref{transitive}{sec:criterion}. Applying the same bound to the omitted part of $\int x^n\dd\sigma$ gives
+\begin{equation}\label{eq:trialbound}
+      \EE_n z^Y\le \exp\big(-(1-z)Kq_m^{r-1}\big)+O(e^{-c_m n}).
+\end{equation}
+
+If $a>\frac{1}{\lambda}$, the quantity $Kq_m^{r-1}=n^{1+a\log q_m+o(1)}$ tends to zero. Take $z=0$ to obtain
+\[
+ \PP_n(M_n\ge r)\ge\PP_n(Y>0)\ge(1-o(1))Kq_m^{r-1}.
+\]
+Let $m\to\infty$. If $a<\frac{1}{\lambda}$, take $m$ so large that $1+a\log q_m>0$. Applying Markov's inequality to $2^{-Y}$ in \eqref{eq:trialbound} gives $Y\ge \frac{Kq_m^{r-1}}{4}$ with probability tending to one. A site can be the initial position of at most $M_n$ successful intervals. Thus $H_r\ge \frac{Y}{M_n}$, and $M_n=O(\log n)$ with probability tending to one by \eqref{eq:union}. Letting $m$ increase proves the claimed exponent, including the lower bound for the maximum. Finally \eqref{eq:union} gives exponentially decreasing tails for $\frac{M_n}{\log n}$ uniformly for all $n\ge2$ beyond a fixed threshold. This upgrades convergence in probability to every stated moment.
+\end{proof}
+
+Together with Corollary~\ref{cor:profile}, the maximum determines the power of $n$ in the exponential sum. For every fixed $t\ge\lambda$, in bridge probability,
+\[
+  \frac{1}{\log n}\log\left(\frac1n\sum_{r\ge1} e^{tr}N_r\right)
+                  \longrightarrow \frac t\lambda-1 .
+\]
+Indeed the sum divided by $n$ is at least $\frac{e^{tM_n}}{n}$. For $0<s<\lambda$ it is at most $e^{(t-s)M_n}$ times the corresponding sum at $s$, which converges in mean to a finite positive limit. Let $s$ increase to $\lambda$. At $t=\lambda$ the power is zero. We determine the logarithmic factor under the additional hypotheses of the next sections.

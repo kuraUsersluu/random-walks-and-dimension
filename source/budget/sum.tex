@@ -1,0 +1,71 @@
+\section{Summing over dyadic times}\label{sec:sum}
+
+Set $A_m=\frac{I_m}{m}=-m^{-1}\log p_m(X_m)$. We give the moment estimate that will be used on each group of times with comparable $b_n$. It is the power version of the block variance argument in \paperref{peres}{lem:truncate}.
+
+\begin{lemma}\label{lem:small}
+Suppose $0<H(1)<\infty$. Let $p>1$, let $m_0\le N$ be a dyadic positive integer, and put $\delta=\frac{H(N)}{N}$. Then
+\[
+   \sum_{\substack{m=2^j\\m_0\le m\le N}}\PP(A_m\le\delta/4)
+                    \lesssim_p \delta^{-p}\EE A_{m_0}^p.
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\EE A_{m_0}^p<\infty$. For the next independent block let $A'_m$ be its normalized information. Since the two products determine the full product, $A_{2m}\le\frac{A_m+A'_m}{2}$. Also $\EE A_m\ge\delta$ for $m\le N$. Indeed $H(i)-H(i-1)$ equals the mutual information of $\xi_1$ and $X_i$ by conditioning on $\xi_1$. This is nonincreasing by the data processing inequality for the Markov chain $\xi_1,X_i,X_{i+1}$.
+
+For $0\le x\le \frac{y}{2}$,
+\[
+           \tfrac12(x^p+y^p)-((x+y)/2)^p\ge c_p y^p
+\]
+by strict convexity on scaling to $y=1$. Apply this on $A_m\le\frac{\delta}{4}$, $A'_m\ge\frac{\delta}{2}$, using nonnegativity of the difference elsewhere. Independence gives
+\begin{align*}
+       \EE A_m^p-\EE A_{2m}^p
+         &\ge c_p\PP(A_m\le\delta/4)
+                      \EE[(A'_m)^p\one_{\{A'_m\ge\delta/2\}}]\\
+         &\ge c_p\PP(A_m\le\delta/4)(\delta/2)^p .
+\end{align*}
+The last step uses Jensen's inequality and $\EE[A'_m\one_{\{A'_m\ge\frac{\delta}{2}\}}]\ge\frac{\delta}{2}$. Sum over the indicated powers of two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+Fix $N$ with $\delta=\frac{H(N)}{N}>0$. For each dyadic $n$ with $t_n\le N$, let $m_0(n)$ be the time in Lemma~\ref{lem:moment}. It is at most $N$, so
+\begin{equation}\label{eq:start}
+              \delta\le\EE A_{m_0(n)}
+                \le\|A_{m_0(n)}\|_{L^p}\lesssim b_n
+\end{equation}
+by $\frac{u(n)}{t_n}=b_n$. Divide the times into groups
+\[
+                          2^i\delta\le b_n<2^{i+1}\delta .
+\]
+By~\eqref{eq:start} the integer $i$ has a fixed lower bound. In any nonempty group take $m_0$ to be the least $m_0(n)$ for that group. Lemma~\ref{lem:small} gives
+\begin{equation}\label{eq:group}
+     \sum_{\substack{m=2^j\\m_0\le m\le N}}
+                 \PP(A_m\le\delta/4)\lesssim 2^{pi}.
+\end{equation}
+
+For each $n$ in the group choose $m$ to be the least power of two at least $\frac{C_1 u(n)}{\delta}$ for a large fixed $C_1$. We have $m\ge m_0(n)$ by~\eqref{eq:start}, enlarging $C_1$ to exceed $H(1)$ as well. First suppose $m\le\min(n,N)$ and put $q=\lfloor \frac{n}{m}\rfloor$. With $Q_m=\PP(A_m\le\frac{\delta}{4})$, apply~\eqref{eq:blocks} with the possible remainder as in \paperref{peres}{thm:information} to obtain
+\begin{equation}\label{eq:block}
+                       e^{-a_n}\le Q_m^q+q e^{-m\delta/4}.
+\end{equation}
+Since $q\le \frac{u(n)\delta}{C_1 b_n}\lesssim \frac{u(n)}{C_1}$ and $a_n\le A u(n)$, we may take $C_1$ large enough that the last term in~\eqref{eq:block} is at most $\frac{e^{-a_n}}{2}$. Hence
+\[
+        Q_m\ge\exp\left(-\frac{a_n+\log2}{q}\right)
+             \ge \exp(-C_2 b_n/\delta)
+\]
+by $q\ge \frac{n}{2m}$ and $m<\frac{2 C_1 u(n)}{\delta}$. For a fixed $m$ in one group, there are only a bounded number of possible dyadic $n$, since $u(n)\asymp m\delta$ and $n=\frac{u(n)^2}{b_n}$. Thus~\eqref{eq:group} bounds the sum of these exponentials by $C 2^{pi}$.
+
+It remains to count the terms omitted by the two restrictions on $m$. When $m>n$ we have
+\[
+                     1/b_n\le t_n<2C_1/\delta .
+\]
+When $m>N$ we have
+\[
+                     N\delta/(2 C_1 b_n)<t_n\le N.
+\]
+Each range gives only $O(1+\max(i,0))$ dyadic times in this group, by $n=b_n t_n^2$. We have therefore proved
+\[
+ \sum_{\substack{n\ \mathrm{dyadic},\ t_n\le N\\2^i\delta\le b_n<2^{i+1}\delta}}
+                 e^{-C_2 b_n/\delta}
+        \lesssim 2^{pi}+1+\max(i,0).
+\]
+Increasing $C_2$ by $A'$ multiplies this bound by at most $e^{-A'2^i}$. As $i$ is bounded below, a fixed $A'$ makes the total at most $\frac{1}{2}$. Thus $k(N)\le\lceil\frac{C_2+A'}{\delta}\rceil\lesssim\frac{1}{\delta}$, using $\delta\le H(1)$. This proves~\eqref{eq:main}.
+\end{proof}

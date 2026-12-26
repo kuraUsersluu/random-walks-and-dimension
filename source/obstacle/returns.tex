@@ -1,0 +1,77 @@
+\section{The two extreme return estimates}\label{sec:returns}
+
+At each scale we stop the walk on first reaching a specified main label $l$. If there is a second ray we also stop it on reaching distance $H=\lceil t^{\frac{1}{4}}\rceil$ on that ray. Write $\sigma$ for this first boundary time. All leaves encountered before the boundary are included in the domain. The separation of the scales ensures that the leaves from later scales lie beyond the boundary on their respective rays.
+
+Let $G(x,y)$ be the expected number of visits to $y$ from $x$ before $\sigma$, divided by $m(y)$. When some leaves are additionally killed, we indicate the change explicitly. The voltage $G(o,\cdot)$ is that of a unit current from $o$ to the boundary. Indeed, the equation for the Green function, multiplied by the masses, is the current balance equation. With no killing at leaves they carry no current. Hence the voltage at a main vertex $j<l$ is the main current times $\sum_{j\le i<l}r_i$, with sums over retained labels. The main current is one if there is no second ray. Otherwise it is $\frac{H}{H+\sum_{i<l}r_i}$, bounded below by a positive constant since in this case $\delta<-1$.
+
+We use the following elementary estimates. Write $R_x$ for the sum of the resistances along the unique path from $x$ to the main boundary $l$. Then
+\begin{equation}\label{eq:path}
+ G(x,x)\le R_x,\qquad G(y,x)\le G(x,x),\qquad
+ \EE_o\sigma\le\sum_x m(x)R_x.
+\end{equation}
+For the first inequality, if $g$ vanishes on the boundary, Cauchy--Schwarz on this path gives $|g(x)|^2\le R_x\cE(g)$. Apply this to $G(x,\cdot)$, whose energy is $G(x,x)$. The second follows by first hitting $x$, and the third by summation.
+
+\subsection{Large returns}
+
+At a scale in \ref{item:peaks} set $n=\lfloor t r_N\rfloor$ and $l=N-d$ for a fixed large integer $d<\frac{R_0}{2}$. We claim that $\EE_o\sigma\le \frac{n}{2}$. For this estimate use the actual voltage in
+\[
+ \EE_o\sigma=\sum_x m(x)G(o,x).
+\]
+The main vertices contribute at most $C2^{N-d}r_N$, by the same summation as in \eqref{eq:mainupper}. On the second ray the voltage is at most a constant, so its contribution is $O(H)$. The leaves of all previous scales have total mass at most $2^{o(N)}$, and the maximum voltage is at most $M_N$. The present leaves have the voltages of their parents. For a leaf at $j=N-R$ this voltage is comparable to $Rr_N$, since $R-d\ge \frac{R}{2}$ and $r_i\asymp r_N$ on $[\frac{N}{2},N]$. Thus all the present leaves together contribute at most
+\[
+ C\sum_R\frac{t}{R^2}Rr_N\le C't r_N/R_0.
+\]
+Take $d$ large, then $R_0$ large, and finally the first $N$ large. This proves the claim.
+
+For each such parent $j$, the normalized expected visits after time $n-1$ and before $\sigma$ are at most $\PP_o(\sigma>n)G(j,j)$. In fact $G(j,j)\le \sum_{j\le i<l}r_i$ by \eqref{eq:path}, and $G(o,j)$ is this sum times the main current. That current tends to one. Since $\PP_o(\sigma>n)\le\frac{1}{2}$, the visits before time $n$ satisfy
+\[
+ \sum_{k<n}\frac{\PP_o(X_k=j,\,k<\sigma)}{m(j)}\gtrsim Rr_N.
+\]
+After a step from $j$ to its leaf $z_R$, the probability of staying there for the next $n$ steps is bounded below by a constant, by \eqref{eq:peak}. The possible last entrances before or at time $n$ are disjoint. Hence
+\[
+ P^n(o,z_R)\gtrsim c_R Rr_N=1/R.
+\]
+By reversibility the contributions of the different leaves add in
+\[
+ h(n)=\sum_x\frac{P^n(o,x)^2}{m(x)}
+ \gtrsim\sum_R\frac{R^{-2}}{t/R^2}
+ \asymp \frac{\log N}{t}
+ \asymp\frac{L(n)\log\log n}{n}.
+\]
+
+\subsection{Small returns}
+
+At a scale in \ref{item:dips} set $l=K$, and take
+\[
+ n=\lceil A t r_N\log N\rceil
+\]
+with $A$ a large constant. We bound the return probabilities averaged over times $2k$ with $\lceil \frac{n}{2}\rceil\le k\le n$. Since $h$ decreases, this bounds $h(n)$ from above. The target order is
+\begin{equation}\label{eq:target}
+ \frac1{t F_N}\asymp \frac{L(n)^2\log\log n}{n M(n)}.
+\end{equation}
+
+Paths that visit $K$ by the return time contribute at most $\frac{1}{m(K)}$ to the density at each time. Indeed after first hitting $K$ the remaining return density is $\frac{P^j(K,o)}{m(o)}=\frac{P^j(o,K)}{m(K)}\le\frac{1}{m(K)}$. This is $O(\frac{1}{tN^b})$.
+
+If the second ray is present, the contribution of paths that visit distance $H$ there while avoiding $K$, summed over all return times, is at most $\frac{C}{H}$. To see this, compare the Green function at $o$ with killing only at $K$ and with killing at both boundaries. With $R=\sum_{i<K}r_i$, the latter is $\frac{RH}{R+H}$ by current balance. Sending $H$ to infinity gives $R$ by monotone convergence. The difference is $\frac{R^2}{R+H}\le \frac{C}{H}$ since $\delta<-1$. Averaging gives $O(\frac{1}{nH})$.
+
+Consider next paths before $\sigma$ that visit a present leaf of mass $m_V$ at parent $y$. For a fixed total time, sum over the lengths of the prefix up to $y$ and the suffix starting at $y$ after a visit to this leaf. The intervening stay has fixed length once these two lengths are chosen. The two crossing probabilities are $\frac{c_V}{m(y)}$ and $\frac{c_V}{m_V}$, with a factor at most one for the stay. Reversibility and summation over the prefix and suffix give an upper bound on the return density of
+\[
+ G(o,y)^2\frac{c_V^2}{m_V}
+ \lesssim M_N^2\frac{r_N^2}{M_N^4}\frac{F_N}{V}
+ =\frac1{V F_N}.
+\]
+The upper bound $G(o,y)\lesssim M_N$ follows from the voltage at the root, including when $y$ lies on the second ray. Summing over $V$ gives $O(\frac{1}{t F_N})$.
+
+It remains to consider the finite matrix $Q$ killed on the boundary and at all present leaves. For every $g$ supported in its domain, the path estimate gives
+\[
+ \|g\|_{2,m}^2\le\cE(g)\sum_x m(x)R_x\lesssim t r_N\cE(g).
+\]
+Here the sum is over the domain of $Q$. On the main ray the sum is bounded by $C\sum_{i=0}^N2^i r_i\lesssim t r_N$. On the second ray the bound is $O(H^2)$ since $R_x$ is at most the distance to $o$ plus a constant. For earlier leaves, their total mass and the largest resistance of any of their attachment edges are each at most $2^{o(N)}$. Their distances in resistance to $K$ are at most this largest resistance plus $M_N+H$. All these estimates follow from \eqref{eq:peak}, \eqref{eq:dip} and the separation of the scales.
+
+Holding probabilities at least $\frac{1}{2}$ imply that $Q$ has nonnegative spectrum, since $2P-I$ is a reversible Markov contraction. The preceding energy inequality bounds the top eigenvalue by $1-\frac{c}{t r_N}$ for some $c>0$. Therefore
+\[
+ \sum_{j\ge n}\frac{Q^j(o,o)}{m(o)}
+ \le e^{-c n/(t r_N)}\sum_{j\ge0}\frac{Q^j(o,o)}{m(o)}
+ \lesssim N^{-cA} M_N .
+\]
+After division by $n$ this is $O(\frac{1}{tF_N})$ for large fixed $A$, since $F_N=o(N^b)$. This completes the upper estimate at the times in \eqref{eq:target} and proves Theorem~\ref{thm:tree}.

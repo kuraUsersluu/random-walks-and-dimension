@@ -1,0 +1,38 @@
+\section{Visit counts on a reversible random walk bridge}\label{sec:walk}
+
+Consider the normalized returns of \paperref{correction}{thm:local}. Thus $\rho$ is the spectral radius of an irreducible reversible chain, $p_i=\rho^{-i}\PP_o(X_i=o)$, $w_i=\rho^{-i}\PP_o(T=i)$ for the first return time $T$, and $G_n=\sum_{i=0}^n p_i$. Suppose
+\[
+                 p_i+p_{i+1}\sim\frac{2L(i)}i
+\]
+for a positive slowly varying $L$. Here $p_{2i}\asymp \frac{L(i)}{i}$ by Cauchy--Schwarz and monotonicity. By \paperref{correction}{thm:correction} and the renewal identity,
+\[
+       w_i+w_{i+1}\sim\frac{2L(i)}{iG_i^2},\qquad
+       W_n\to1-\frac1{G_\infty}>0 .
+\]
+For a bridge whose length is $n$ or $n+1$ with probabilities proportional to $p_n,p_{n+1}$, the conditional joint law of the gap list given $k$ excursions is exactly the product law of Section~\ref{sec:results}. Indeed the factor $\rho^{-m}$ at total $m$ splits into the corresponding factors at the $k$ gaps. The transition scale is therefore
+\[
+           a(n)\sim \left(1-\frac1{G_\infty}\right)
+                                 \frac{G_n^2}{L(n)}.
+\]
+The number of visits includes the starting vertex and the final visit, so it equals $k+1$.
+
+The geometric approximation in \paperref{correction}{thm:relative} uses $q_n=1-\frac{1}{G_n}$ in place of $W_n$. To compare their powers, take $\varphi(n)=\frac{L(n)}{G_n^2}$. Summing the renewal identity gives
+\[
+ G_n(W_n-q_n)=\sum_{i=1}^n w_i(G_n-G_{n-i})
+                 \sim \zeta(2)\varphi(n)L(n).
+\]
+Indeed on $\delta n\le i\le(1-\delta)n$ the increment divided by $L(n)$ is $-\log(1-\frac{i}{n})+o(1)$ uniformly, by grouping pairs. Pairing the weights $w_i$ then gives, after division by $\varphi(n)L(n)$, the integral of $-\frac{\log(1-x)}{x}$ over $[\delta,1-\delta]$. For $i<\delta n$ use $G_n-G_{n-i}\lesssim \frac{iL(n)}{n}$ and $\sum_{i<\delta n}i w_i\lesssim\sqrt\delta\,n\varphi(n)$ by \eqref{eq:potter}. For $i>(1-\delta)n$ use $w_i\lesssim\frac{\varphi(n)}{n}$ and
+\[
+ \sum_{0\le j<\delta n}(G_n-G_j)
+    =\sum_{r=1}^n\min(r,\lceil\delta n\rceil)p_r
+    \lesssim\sqrt\delta\,nL(n)
+\]
+by the same bound for $L$. Letting $\delta\downarrow0$ gives the integral over $(0,1)$, equal to $\zeta(2)$ by the logarithmic series. Since $L(n)=o(G_n)$, we have $(\frac{W_n}{q_n})^k\to1$ for $k=O(a(n))$. Thus dividing \eqref{eq:uniform} by $p_n+p_{n+1}$ gives the same relative correction to $\frac{kq_n^{k-1}}{G_n^2}$ as in \paperref{correction}{thm:relative}.
+
+\begin{example}\label{ex:planar}
+For simple random walk on $\Z^2$ the return probabilities satisfy $p_{2j}\sim\frac{1}{\pi j}$ by the central binomial coefficient formula. The walk has period two, so $L(i)\sim\frac{1}{\pi}$ and $G_{2n}\sim\frac{\log n}{\pi}$. Thus $\varphi(i)\sim\frac{\pi}{(\log i)^2}$ and $W_\infty=1$. Consequently the transition for a bridge of length $2n$ is at
+\[
+                     a(2n)\sim\frac{(\log n)^2}{\pi}.
+\]
+At counts $k\sim\frac{\alpha(\log n)^2}{\pi}$ the decreasing excursion proportions have limit $\operatorname{PD}(0,\alpha)$. In contrast, with the count unrestricted, the number of excursions divided by $\frac{\log n}{\pi}$ converges to a gamma law of shape two and rate one, as in \cite[Corollary~3.9]{BKS} after rotation of the walk. Hence the two behaviors refer to distinct ranges of the count.
+\end{example}

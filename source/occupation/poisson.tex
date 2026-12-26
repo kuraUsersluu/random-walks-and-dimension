@@ -1,0 +1,93 @@
+\section{The distribution near the maximum}\label{sec:poisson}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poisson}]
+By \eqref{eq:transfer} we may count the successful times for the convergence in law, the upper tail and the convergence in mean. For a fixed integer $k\ge2$ write $(Z)_k=Z(Z-1)\cdots(Z-k+1)$. The ordered tuples of $k$ times with disjoint step windows number $(1+o(1))n^k$. By \eqref{eq:separated} they contribute $(1+o(1))\mu_n^k$ to $\EE (Z)_k$.
+
+Order the times of any other tuple chronologically and start a new group whenever the gap exceeds $2S$. Suppose there are $b<k$ groups. There are at most $C_k n^b (1+S)^k$ such tuples, including permutations. In one group containing at least two times retain the first pair and use Lemma~\ref{lem:near}. In each remaining group retain one success, dropping its requirement of no later return in the next $S$ steps. The latter event of $r-1$ preceding returns has a matrix polynomial with nonnegative coefficients summing to at most $q^{r-1}$ by \eqref{eq:poly}. All retained intervals from distinct groups are disjoint. After multiplication the total shift is at most $(k+3)S$ and preserves the period. For the bridge apply Lemma~\ref{lem:shift}, and for the unconditioned walk evaluate at one. The contribution for this $b$ is bounded by
+\[
+     C_k(1+S+r)^{C_k} n^b \theta^{2r} q^{(b-1)(r-1)}
+             =o(\mu_n^b),
+\]
+because $\theta^2<q$ and $r\asymp\log n$.
+
+When $\mu_n\to\mu\in(0,\infty)$, all factorial moments of $Z$ therefore tend to those of the Poisson law with mean $\mu$. This gives convergence in law by moment determinacy of the Poisson distribution. When $\mu_n\to0$, the estimate gives $\EE(Z)_2=o(\mu_n)$, so $\PP(Z>0)\sim\mu_n$ by the first two inclusion-exclusion bounds. When $\mu_n\to\infty$, the same computation gives $\Var(Z)=o(\mu_n^2)$, hence $\frac{Z}{\mu_n}\to1$ in mean. In each case \eqref{eq:transfer} yields the stated conclusion for $H_r$.
+
+\subsection*{Avoiding every thick point}
+
+For \eqref{eq:low} a bound on the mean error in \eqref{eq:transfer} would be too large. Instead, $M_n<r$ rules out every success. Divide the first $n$ steps into $K=\lfloor \frac{n}{B}\rfloor$ blocks of $B=\lceil(\log n)^5\rceil$ steps and a remainder. Within each block starting at time $s$ test only the $J=B-2S$ centers
+\[
+                      s+S\le j<s+B-S .
+\]
+Let $R$ be the matrix over one block restricted to no such success. For every pair of block endpoints, the first two inclusion-exclusion bounds give
+\begin{equation}\label{eq:avoid}
+      0\le R\le B_0(A),\qquad
+      B_0(x)=x^B\left(1-JD(x)+E(x)\right).
+\end{equation}
+Here $x^B E(x)$ bounds the sum of the matrices of pair intersections. For centers more than $2S$ apart discard the no-return requirements and use the product of the two preceding-return polynomials. For closer pairs use Lemma~\ref{lem:near}. In particular $E(x)$ is a polynomial in $x^{-1}$ of degree at most $3S$, with nonnegative coefficients, even shifts in period two, and
+\[
+        E(1)\le B^2 q^{2(r-1)}+C B^2(1+S+r)^C\theta^{2r}
+                         =o(Bq^{r-1}).
+\]
+The matrix $B_0(A)$ is entrywise nonnegative by \eqref{eq:avoid}, even though the polynomial has signed coefficients. We may therefore replace the $K$ copies of $R$ by $B_0(A)$ in order, leaving the final $n-KB$ steps unrestricted.
+
+At $x=1$, \eqref{eq:short} gives
+\[
+                 1-JD(1)+E(1)=1-(1+o(1))B\ell q^{r-1}.
+\]
+Raising this to the $K$th power gives the bound in \eqref{eq:low} for the unconditioned walk. For bridges the bound is
+\begin{equation}\label{eq:integral}
+    \PP_n(M_n<r)\le\frac1{u_n}\int x^n
+               \big(1-JD(x)+E(x)\big)^K\dd\sigma(x).
+\end{equation}
+On $|x|\ge e^{-\frac{1}{S}}$ within the spectral support, the relevant powers have the same sign as at $|x|$ for large $n$. This uses the negative spectral gap in period one and even powers in period two. Here $E(x)\le e^3 E(1)$, and
+\[
+      \sum_{i\le S}v_i |x|^{-i}
+        \le q+\frac{e}{S}\sum_{i\le S}i v_i=q+O(S^{-1/2}).
+\]
+The first factor of $D(x)$ in \eqref{eq:poly} lies between $(1-o(1))q^{r-1}$ and $e q^{r-1}$. Thus the bracket in \eqref{eq:integral} is positive and at most $1-(1-o(1))B\ell q^{r-1}$.
+
+On the remaining spectrum expand the polynomial. The lowest exponent of $x$ is at least $n-3SK\ge \frac{n}{2}$, and the sum of the absolute coefficients is at most $(1+2J q^{r-1}+E(1))^K$. After division by $u_n$ the contribution is bounded in absolute value by
+\[
+              \exp\big(-n/(2S)+O(\mu_n)-\log u_n\big)
+                     \le \exp(-n/(3S)).
+\]
+Indeed $\mu_n=o(\frac{n}{S})$ and \eqref{eq:window} controls $-\log u_n$. The mass of $\frac{x^n\dd\sigma(x)}{u_n}$ on the retained part is $1+O(e^{-\frac{n}{3S}})$ by the same estimate with bracket one. Since $\mu_n\to\infty$, \eqref{eq:integral} gives \eqref{eq:low}.
+\end{proof}
+
+\subsection{The occupation counts at the critical weight}
+
+\begin{corollary}\label{cor:critical}
+Under the hypotheses of Theorem~\ref{thm:poisson}, for either law with its corresponding $q,\ell$ and $\lambda=-\log q$, we have weak convergence of finite measures in probability,
+\[
+  \frac1{n\log n}\sum_{r\ge1}q^{1-r}N_r\,\delta_{r/\log n}
+       \longrightarrow \ell^2\one_{[0,1/\lambda]}(a)\,\dd a .
+\]
+Here $\delta_x$ is unit mass at $x$. The expected total mass tends to infinity.
+\end{corollary}
+\begin{proof}
+Fix $0<c<C<\infty$. On $c\log n\le r\le C\log n$, \eqref{eq:mean} at the two successive levels gives
+\[
+       \frac{q^{1-r}}n\EE N_r
+         =\frac{q^{1-r}}n\EE(H_r-H_{r+1})=\ell^2+o(1)
+\]
+uniformly, since the estimate holds along every sequence in this range. For $C<\frac{1}{\lambda}$, \eqref{eq:low} likewise gives
+\[
+         \sup_{c\log n\le r\le C\log n}
+          \EE\left|\frac{q^{1-r}}n N_r-\ell^2\right|\longrightarrow0 .
+\]
+Thus the integrals of bounded continuous functions restricted to $[c,C]$ converge in mean by Riemann summation. The first display holds for arbitrarily large $C$, giving the divergence of the expected total mass.
+
+To pass to the whole half-line, we need a bound at small levels as well. Uniformly for $1\le r\le C\log n$ we have $\EE N_r\lesssim_C n q^{r-1}$. For the unconditioned walk count first visits. For bridges reserve a largest gap as in \eqref{eq:convolution} and use \eqref{eq:half} for each other gap. By \eqref{eq:identity},
+\[
+       \frac{\EE_n N_r}{n}=\frac{v^{*r}_n}{r u_n}
+           \le (q+C'/\sqrt S)^{r-1}\lesssim_C q^{r-1}.
+\]
+The $r$ possible choices for the reserved gap cancel the denominator $r$. Hence the expected mass in $[0,c]$ and $[\frac{1}{\lambda}-c,\frac{1}{\lambda}+c]$ is $O(c)+o(1)$ for small fixed $c>0$. Beyond $\frac{1}{\lambda}+c$ the mass vanishes with probability tending to one by \eqref{eq:mean} at the first such level. Let $c$ decrease to zero.
+\end{proof}
+
+For example, at $t=\lambda+\frac{s}{\log n}$ with fixed $s\in\R$, we obtain in probability
+\[
+          \frac1{n\log n}\sum_{r\ge1}e^{tr}N_r
+              \longrightarrow \frac{\ell^2}q\int_0^{1/\lambda}e^{sa}\dd a .
+\]
+The test function may be truncated beyond $\frac{1}{\lambda}+1$ since the maximum exceeds this rescaled level with vanishing probability.

@@ -1,0 +1,49 @@
+\section{Return at a prescribed rate}\label{sec:return}
+
+\subsection{Finite volumes and confinement}
+
+For each fixed outer scale the number of elements in the $j$th group satisfies
+\begin{equation}\label{eq:volume}
+             \log |H_j|\lesssim C^{h-j} M (A/A_j)^d
+                          \qquad(1\le j\le h).
+\end{equation}
+Indeed this holds at $h$ by Lemma~\ref{lem:last}, and in each preceding group the logarithmic contribution of the cursor and two fields is $O(K_j)$ while the $O(K_j^d)$ lamps each cost at most $\log |H_{j+1}|$. In particular $k^d\log|H_1|\lesssim k^w$ by \eqref{eq:vol}.
+
+Let $Q$ denote the simple walk of \eqref{eq:walk}. Confining its cursor to $[-u,u]$ for $n$ steps, $u\ge2$, has probability at least $\exp(-\frac{Cn}{u^2})$. Indeed the positive cosine on this interval with zeros at $\pm(u+1)$, normalized to one at zero, has eigenvalue $\cos(\frac{\pi}{2u+2})$ for the killed walk. By \paperref{recursive}{lem:box} the two fields, cursor and all scales $k>C_d u$ together have at most $\exp(C u^d)$ possible values under this confinement, with $C_d$ sufficiently large. The assertion uses only the source separation and the involutions. At each pulse the relevant bits are those read from the visited interval, with all others zero, and each lamp at a large scale can see just one letter. Thus recording the pulse parities at $O(u)$ positions with $O(u^{d-1})$ possible labels suffices, independently of the lamp groups.
+
+The remaining scales together cost at most $C\sum_{k\le C_d u}k^w\lesssim u^w$ in the logarithm by \eqref{eq:volume}. Since $w\ge d$, Cauchy--Schwarz on the possible endpoints gives
+\[
+                    R(n)\lesssim n/u^2+u^w .
+\]
+Taking $u\asymp n^{\frac{1}{w+2}}$ proves the stated uniform bound $R(n)\lesssim n^\gamma$.
+
+\subsection{The cost of returning along a chain}
+
+For the auxiliary law \eqref{eq:P} denote the negative logarithm of the return probability at time $n$ by $F_j(n)$ on $H_j$ and $F_0(n)$ on $G$. Positivity of the operator and translation invariance show that return is the largest atom and that these functions are nondecreasing. We use the estimate
+\begin{equation}\label{eq:rec}
+  F_j(n)\ge c\min\big\{n/K_j^2,\
+                K_j^d F_{j+1}(\lfloor c n/K_j^2\rfloor)\big\}
+                  \qquad(0\le j<h)
+\end{equation}
+whenever $\frac{n}{K_j^2}$ exceeds a fixed constant. At $j=0$ the inequality uses just the chosen scale $k$ of the infinite group.
+
+For clarity we detail the dependence on the lamp groups in this application of \paperref{recursive}{prop:recursion}. At a scale $K_j$ each of its $|S_{K_j}|\asymp K_j^d$ lamps has, with probability bounded below in a block of $O(K_j^2)$ steps, a contiguous list of pulse opportunities containing a run of each of the four letters in some order. This is \paperref{recursive}{lem:four}, using only the dihedral cursor and $f$, with the same list of offsets and arbitrary initial field. With probability at least $1-2\exp(-\frac{c n}{K_j^2})$ at least half the lamps have $\frac{c n}{K_j^2}$ successful disjoint blocks. Indeed the conditional success probability is uniform given the past, so the lower tail for each site is exponential by the exponential moment of the negative count. Apply Markov's inequality to the fraction of bad sites. Conditional on the cursor and $b$ coins, one can choose $\gtrsim K_j^d$ of the successful sites with pairwise disjoint sources, since each source belongs to at most four lamps.
+
+The pulse coins at those sites are independent. The trace inequality of \paperref{recursive}{lem:trace} bounds every atom in a finite child group with $l$ of the indicated runs of all four letters by $\exp(-c F_{j+1}(\lfloor c l\rfloor))$. It uses just the four involutions and the positive operator \eqref{eq:P}. In fact the complete lists give products $V$ of the four averaging projections in any order, and $I-VV^*\ge c(I-P)$ by telescoping. Each occurrence is contiguous, so the intervening factors in the trace estimate are contractions. The elementary estimates $\log2\le F_{j+1}(n)\le5n\log2$ for $n\ge1$ used there follow from the first fair pulse and the possibility of omitting all five letters. This applies also to $H_h$. Multiplying the atom bounds and adding the exceptional probability proves \eqref{eq:rec}, with constants independent of the depth.
+
+Fix $\delta>0$ and $n\ge k^{w+2+\delta}$. Let $n_0=n$ and $n_{j+1}=\lfloor \frac{c n_j}{K_j^2}\rfloor$, decreasing $c$ if necessary. Then for $0\le j<h$,
+\begin{equation}\label{eq:time}
+        \frac{n_j}{K_j^2}\ge (c/2)^j\frac{n}{A_{j+1}^2}
+                        \ge \frac{k^{w+\delta/2}}{A_j^d}
+\end{equation}
+for large $k$, by \eqref{eq:steps} and $h=O(\log\log k)$. These inequalities hold successively since $A_j^d\le A^d\le k^w$, making every rounding loss harmless. In particular $n_h\gtrsim \frac{k^{w+\frac{\delta}{2}}}{A^d}\gtrsim M$. By \eqref{eq:mix} this gives $F_h(n_h)\gtrsim M$, also for bounded $M$ using $F_h\ge\log 2$. Each first term in the minimum in \eqref{eq:rec} is at least $M(\frac{A}{A_j})^d$ by \eqref{eq:time}. Iteration gives
+\[
+                     F_0(n)\ge c_1^{h+1}M A^d=k^{w+o(1)}
+\]
+for some $c_1\in(0,1)$. The largest outer scale at most $n^{\frac{1}{w+2+\delta}}$ equals $n^{\frac{1}{w+2+\delta}+o(1)}$. Letting $\delta$ tend to zero proves $\liminf\frac{\log F_0(n)}{\log n}\ge\gamma$.
+
+On $G$ the operator $U=P_bP_p$ averages over $C_0$. We have
+\[
+                   P=(U+Q)/2,\qquad UQ=QU=Q,\qquad U^2=U.
+\]
+Thus $P^{2n}$ is the binomial mixture of $Q^J$ for $J$ with parameters $2n,\frac{1}{2}$, with $Q^0$ replaced by $U$. The event that $J$ is even and positive has probability at least $\frac{1}{4}$. Monotonicity of the even return probabilities gives $Q^{2n}(e,e)\le4\exp(-F_0(2n))$. Together with confinement this proves $R(n)=n^{\gamma+o(1)}$.

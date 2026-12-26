@@ -1,0 +1,107 @@
+\section{The pointwise estimate}
+
+\begin{lemma}\label{lem:scalar}
+Under \eqref{eq:assumption} we have
+\[
+ F_+(t)^2< t^{-2}+D^2-L^2
+\]
+at every spectral value $0<|t|<1$.
+\end{lemma}
+\begin{proof}
+We first treat the short case $D=k=3$ directly, showing that \eqref{eq:assumption} is impossible. Here $a>0$ forces a triangle. Each vertex lies in exactly one triangle. Indeed, three would give $K_4$. Two would give an induced $K_4$ minus an edge. Its two vertices of degree three have all their neighbors in this subgraph, so either vertex of degree two in it lies in just one triangle, contrary to transitivity.
+
+Thus $a=\frac{2}{27}$. Put $M=81b=\sum_z R(o,z)^2$ as in the common-neighbor count. The origin contributes nine and the two neighbors in the triangle contribute one each. Each of the four remaining two-step walks has endpoint multiplicity at most two. Indeed, vertices with identical neighbor sets would form classes of size dividing both three and one. Hence $M\le19$ and $r=\frac{6}{M}$. For the neighbors $i,j$ of $o$ in the triangle we have $R(i,j)=1$, and for any other distinct neighbors $R(i,j)\le2$. As $\sum_{i\sim o}R_i=(3P)^3 e_o$, the sum of squared pairwise differences is
+\[
+ 729(b-p_6)
+ =\sum_{\{i,j\}\subset N(o)}\|R_i-R_j\|_2^2
+ \ge 2(4+1+1)=12 ,
+\]
+where $N(o)$ is the neighbor set and the lower bound uses coordinates $i,j$ in each term. This gives
+\[
+ \delta\ge\frac{12}{9M}>\frac{2(M-6)}{M(M+2)}
+ =\frac{r(1-r)}{3+r},
+\]
+since $M<22$. This contradicts \eqref{eq:assumption}.
+
+\smallskip
+\noindent\emph{The two spectral signs.}
+For $0<x<1$ put
+\[
+ T=\frac{x^{k-2}(1-x^2)}{1-x^{k-1}},
+ \qquad \frac{1-x^{k+1}}{1-x^{k-1}}=1+xT .
+\]
+Then $T\le x$ and for $k\ge5$ we have $T\le \frac{x^3}{1+x^2}$, by summing the geometric progression in $x^2$. On the positive side \eqref{eq:F} gives
+\[
+ F(x)\le 1/x+T
+\]
+since the coefficient of $s$ is negative. On the negative side the two terms in $s$ combine to give
+\[
+ F(-x)=s\frac{1+1/x}{1-x^{k-1}}-1-(1-r)(1/x+T-1).
+\]
+Using $s\le1$ gives the bound
+\begin{equation}\label{eq:smallx}
+ F(-x)\le \frac1x+\frac{(1+1/x)x^{k-1}}{1-x^{k-1}} .
+\end{equation}
+Using instead the overlap estimate \eqref{eq:overlap} gives
+\begin{equation}\label{eq:largex}
+ F(-x)\le \frac1x+T(1+x/2)
+ +\frac h2(1+1/x)(1+xT)-(1-r)(1/x+T-1).
+\end{equation}
+Indeed $2-x^k-x^{k+1}=2(1-x^{k-1})+x^{k-1}(1-x)(2+x)$. The right side of \eqref{eq:largex} increases with $T$ since its slope is $r+\frac{x}{2}+\frac{h(1+x)}{2}$.
+
+For $x\ge\frac{1}{2}$, the coefficient of $h$ is at most $\frac{(1+\frac{1}{x})(1+x^2)}{2}\le2$ by convexity and the endpoint values. In what follows we use
+\begin{equation}\label{eq:h}
+ h=(L-\tfrac12)\delta\le\frac{(L-\tfrac12)r(1-r)}{D+r}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Degree at least four.}
+Here $D^2-L^2=\frac{D^2}{3}\ge\frac{16}{3}$. On the positive side the square of $\frac{1}{x}+x$ exceeds $x^{-2}$ by at most three. For $x\le\frac{1}{2}$, \eqref{eq:smallx} gives $F(-x)\le\frac{1}{x}+\frac{x}{1-x}$, whose square exceeds $x^{-2}$ by at most five.
+
+For $x\ge\frac{1}{2}$, insert $T=x$ in \eqref{eq:largex}. Since $\frac{1}{x}+x-1\ge1$ this gives
+\[
+ F(-x)\le G(x)+2h-(1-r),\qquad G(x)=1/x+x+x^2/2 .
+\]
+The convex function $G$ is at most $\frac{21}{8}$ here and
+$G(x)^2-x^{-2}=2+x+x^2+x^3+\frac{x^4}{4}\le\frac{21}{4}$.
+For $D=4$, \eqref{eq:h} and $L\le\frac{5D}{6}$ give
+\[
+ 2h-(1-r)\le\frac{(14r/3-4)(1-r)}{4+r}
+ \le\frac1{168},
+\]
+where the last inequality follows by maximizing the numerator and using $4+r\ge4$ when the numerator is positive. Thus
+\[
+ F_+(-x)^2-x^{-2}\le\frac{21}4+\frac1{168}
+                        \left(\frac{21}4+\frac1{168}\right)<\frac{16}3 .
+\]
+For $D\ge5$, \eqref{eq:h} gives $2h-(1-r)\le(\frac{5r}{3}-1)(1-r)\le\frac{1}{15}$. The same calculation with $\frac{1}{15}$ gives a bound less than $\frac{25}{3}$.
+
+\smallskip
+\noindent\emph{Degrees two and three with $k\ge5$.}
+For $t=x>0$ the bound $\frac{1}{x}+T$ has square at most $x^{-2}+\frac{5}{4}$ since $\frac{T}{x}\le\frac{1}{2}$. For $x\le\frac{1}{2}$, \eqref{eq:smallx} gives $F(-x)\le\frac{1}{x}+2x^3$, whose squared excess over $x^{-2}$ is $4x^2+4x^6\le\frac{17}{16}$.
+
+For $x\ge\frac{1}{2}$, replace $T$ in \eqref{eq:largex} by $U=\frac{x^3}{1+x^2}$. Then
+\[
+ 1/x+U-1\ge\tfrac12
+\]
+since multiplication of the difference by $x(1+x^2)$ gives $(1-x)^2(1+\frac{x}{2}+x^2)$. It follows that
+\[
+ F(-x)\le J(x)+2h-\tfrac12(1-r),\qquad
+ J(x)=1/x+U(1+x/2).
+\]
+Here $J(x)\le\frac{11}{4}$, and since $\frac{U}{x}\le\frac{1}{2}$,
+\[
+ J(x)^2-x^{-2}\le \tfrac32+\tfrac9{16}=\tfrac{33}{16}.
+\]
+For $D=3$, $L\le\frac{5}{2}$ and \eqref{eq:h} give
+\[
+ 2h-\tfrac12(1-r)\le(4r/3-1/2)(1-r)\le\tfrac{25}{192}<\tfrac17 .
+\]
+Hence $F_+(-x)^2-x^{-2}\le\frac{33}{16}+\frac{\frac{11}{2}+\frac{1}{7}}{7}<3=D^2-L^2$.
+
+For $D=2$ use $L=\sqrt{\frac{8}{5}}<\frac{13}{10}$. By \eqref{eq:h},
+\[
+ 2h-\tfrac12(1-r)\le(4r/5-1/2)(1-r)\le\tfrac9{320}<\tfrac1{32}.
+\]
+This gives $F_+(-x)^2-x^{-2}\le\frac{33}{16}+\frac{\frac{11}{2}+\frac{1}{32}}{32}<\frac{12}{5}=D^2-L^2$.
+\end{proof}

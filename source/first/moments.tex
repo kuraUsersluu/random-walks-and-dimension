@@ -1,0 +1,91 @@
+\section{Spectral monotonicity and the possible limits}
+
+Return to $b=2$ and assume \eqref{eq:rootradius}. Use the Hilbert space of a reversible measure, with $e$ the unit vector at $o$. Let $Q$ denote the compression of $P$ off $o$ and $w$ the restriction of $Pe$ to that complement. With finite positive spectral measures $\mu,\nu$ supported on $[-1,1]$,
+\begin{equation}\label{eq:moments}
+ p_n=\langle e,P^ne\rangle=\int x^n\,d\mu(x),\qquad
+ f_n=\langle w,Q^{n-2}w\rangle=\int x^{n-2}\,d\nu(x)\quad(n\ge2).
+\end{equation}
+The second equality for $f_n$ follows by requiring all intermediate vertices to differ from $o$. Both $p_{2n}$ and $f_{2n}$ are nonincreasing for $n\ge1$. The same is true of $u_{2n}$ and $v_{2n}$ by the factor $1+x$ in their integrals. Moreover,
+\begin{equation}\label{eq:paircompare}
+ p_{2n}\le u_{2n}\le 2p_{2n},\qquad
+ u_{2n}-u_{2n+1}=p_{2n}-p_{2n+2},
+\end{equation}
+with the same relations for $f,v$ when $n\ge1$. The upper bound uses Cauchy--Schwarz.
+
+For an even moment sequence with root limit one, the ratio of consecutive even moments tends to one by log-convexity. It follows that $\frac{u_{n+1}}{u_n}\to1$ and
+\begin{equation}\label{eq:almost}
+     u_i\ge(1-o(1))u_j \qquad (j\ge i\to\infty)
+\end{equation}
+uniformly. The same conclusions hold for $v$ if $G_n=o(n)$.
+Indeed, if $f_n$ has an exponential moment and $q<1$, the renewal identity
+\eqref{eq:generating}
+gives an exponential moment for $p$ by taking $z>1$ close to one, contrary to \eqref{eq:rootradius}. If $q=1$ and the mean return time is finite, summing the last-visit identity gives $n+1\le G_n\sum_{j\le n}s_j=O(G_n)$. In the remaining cases the even $f$ moments have root limit one by \eqref{eq:moments} and the odd upper bound in \eqref{eq:paircompare}.
+
+\subsection{Indices above zero}
+
+Paired monotonicity gives $p_n=O(\frac{G_n}{n})$ as $n\to\infty$, by counting the even terms between $\frac{n}{2}$ and $n$. In particular $\frac{G_{n+1}}{G_n}\to1$. Under $G\in{\rm RV}_\alpha$ with $\alpha>0$, averaging $u_{2j}$ over consecutive pairs wholly within $[(1-\epsilon)n,n]$ and $[n,(1+\epsilon)n]$ gives
+\[
+                 u_n\sim 2\alpha G_n/n .
+\]
+Indeed the two normalized differences of $G$ have slopes
+$\frac{1-(1-\epsilon)^\alpha}{\epsilon}$ and $\frac{(1+\epsilon)^\alpha-1}{\epsilon}$, and \eqref{eq:paircompare} removes the parity restriction.
+
+For $0<\alpha<1$, Proposition~\ref{prop:inverseprop} gives $s_n\sim \frac{H(\alpha)}{G_n}$. Applying the same bounds to consecutive pairs of first returns, using the differences $s_m-s_l$ for $m<l$, gives
+\[
+                v_n\sim 2\alpha s_n/n,\qquad R_n\to H(\alpha).
+\]
+For $\alpha=1$, $s_n=o(\frac{1}{G_n})$ by the same proposition. Monotonicity of the even pairs gives $v_n\le \frac{C s_{\lfloor \frac{n}{2}\rfloor}}{n}=o(\frac{1}{nG_n})$, as required.
+
+Conversely, if $G$ diverges, \eqref{eq:telescope} shows that any limit of $R_n$ is also the limit of $G_ns_n$. Thus Proposition~\ref{prop:inverseprop} gives the converse for these indices. If $G$ is bounded, the next argument gives $\limsup R_n=1$.
+
+\subsection{Upper limits when the renewal function is bounded}
+
+\begin{lemma}\label{lem:trans}
+For any fixed width $b$, suppose $G_\infty=A<\infty$, $u_n>0$ eventually and $\sum_n p_n z^n=\infty$ for every $z>1$. Then $\limsup R_n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that $v_n\le c u_n$ eventually, where $0<c<A^{-2}$. Choose $c<c'<A^{-2}$ and $z_0>1$ with $c z_0^{b-1}\le c'$. For $1\le z\le z_0$ every sufficiently late complete block satisfies
+\[
+     \sum_{r=0}^{b-1} f_{n+r} z^{n+r}
+        \le z^{n+b-1}v_n
+        \le c'\sum_{r=0}^{b-1}p_{n+r} z^{n+r}.
+\]
+Let $F_N,U_N$ be the partial sums of $F,U$ through index $N$. For a sufficiently large multiple $m$ of $b$, and $N\ge m$ ending a complete block,
+\[
+ F_N(z)\le F_{m-1}(z)-c'U_{m-1}(z)+c'U_N(z).
+\]
+If $F_N(z)<1$, then $U_N(z)\le\frac{1}{1-F_N(z)}$ since the first $N+1$ coefficients on the right are the $p_j$. Thus
+\[
+     \phi(F_N(z))\le F_{m-1}(z)-c'U_{m-1}(z),
+     \qquad \phi(y)=y-\frac{c'}{1-y}.
+\]
+At $q=1-\frac{1}{A}$ we have $\phi'(q)>0$. Choose $q<y<1$ with $\phi(y)>\phi(q)$. The right side at $z=1$ tends to $\phi(q)$ as $m$ increases. Fix $m$ sufficiently large and then $1<z_1\le z_0$ so the right side is strictly less than $\phi(y)$ for $1\le z\le z_1$. Since $F_N(1)\le q$, continuity prevents $F_N$ from reaching $y$ on this interval. Hence $F(z_1)\le y$ and $U(z_1)<\infty$, a contradiction.
+\end{proof}
+
+\subsection{The interval at index zero}
+
+Suppose $G$ varies slowly. We have $G_ns_n\to1$ by Proposition~\ref{prop:inverseprop} and $\limsup R_n\le1$ by \eqref{eq:upper}. If $G$ diverges, a strictly smaller upper limit contradicts \eqref{eq:telescope} and $G_ns_n\to1$. If $G$ is bounded, use Lemma~\ref{lem:trans}. The ratios of neighboring $u_n$ and $v_n$ tend to one, so $\frac{R_{n+1}}{R_n}\to1$. Boundedness now implies $R_{n+1}-R_n\to0$, and every value between the lower and upper limits occurs as a subsequential limit.
+
+It remains to prove the sufficient condition in Theorem~\ref{thm:classification}(iii), since the equivalence follows from Theorem~\ref{thm:criterion}. Suppose also that $p_{2n}\le C p_{4n}$ eventually. For $\frac{n}{2}-1\le j\le n$,
+\[
+ |u_j-u_{j+1}|=\left|\int x^j(1-x^2)\dd\mu(x)\right|
+       \le C p_{2\lfloor n/8\rfloor}/n\le C' u_n/n .
+\]
+Indeed $|x|^{j-2\lfloor \frac{n}{8}\rfloor}(1-x^2)\le \frac{C}{n}$ on $[-1,1]$ and a bounded number of doublings suffices. Hence $|u_{n-i}-u_n|\le \frac{C' i u_n}{n}$ for $i\le\frac{n+1}{2}$. In \eqref{eq:ends} the indices beyond $\epsilon n$ have $p_i$-mass $o(G_n)$ up to $\frac{n+1}{2}$. The other indices give a relative error at most $C'\epsilon$. Letting $\epsilon$ decrease to zero proves \eqref{eq:convcriterion}.
+
+\subsection{The convergence parameter}\label{sec:exptilt}
+
+\begin{corollary}\label{cor:tilt}
+Let $r=(\lim p_{2n}^{\frac{1}{2n}})^{-1}$. Theorems~\ref{thm:criterion}, \ref{thm:classification} and \ref{thm:sign} apply with $b=2$ to
+\[
+ \widehat p_n=r^n p_n,\qquad \widehat f_n=r^n f_n,\qquad
+ \widehat s_n=1-\sum_{i=1}^n\widehat f_i,\qquad
+ \widehat G_n=\sum_{i=0}^n\widehat p_i,
+\]
+using the corresponding hatted quantities throughout. The spectral lower bound in Theorem~\ref{thm:sign} is then imposed on $rP$.
+\end{corollary}
+
+\begin{proof}
+Existence and finiteness of $r$ follow from the even moments of the reversible chain. For $0\le z<r$ we have $U(z)<\infty$ by the even root limit and the odd moment bound. Hence $F(z)<1$ and $F(r)\le1$. This defines the new gap law, with any defect assigned to infinity. By its even moments the ordinary spectral measure is supported on $[-\frac{1}{r},\frac{1}{r}]$. The killed measure satisfies the same bound since $f_{2n}\le p_{2n}$. Scaling both spectral variables by $r$ and multiplying the killed measure by $r^2$ gives \eqref{eq:moments} for the hatted sequences. All the preceding arguments and the spectral argument below therefore apply. On a bridge the weighting multiplies each path of length $k$ by $r^k$, so it preserves the conditional law at a fixed length and weights the two candidate lengths in proportion to $1,r$ before conditioning.
+\end{proof}

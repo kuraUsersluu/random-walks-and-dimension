@@ -1,0 +1,81 @@
+\section{Consequences and sharpness}\label{sec:scope}
+
+\subsection{Iteration and the two uses of recurrence}
+
+\begin{corollary}\label{cor:second}
+Start with a finitely generated group of subexponential growth. Form a finite sequence of permutational wreath products with arbitrary finitely generated lamps, using an infinite transitive action of the preceding group at each step. Every symmetric generating law of finite first moment on the final group satisfying~\eqref{eq:series} is Liouville.
+\end{corollary}
+\begin{proof}
+Projection preserves finite first moment and~\eqref{eq:series}. Removing trivial lamps and applying Theorem~\ref{thm:wreath} at each step leaves the entropy rate of the initial group. On a group of subexponential growth, for every $c>0$ one has $\sum_g e^{-c|g|}<\infty$, so comparison with this normalized distribution gives
+\[
+              H(X_n)\le c n\,\EE |g_1|+\log\sum_g e^{-c|g|}.
+\]
+Thus the entropy rate is zero.
+
+For completeness, if $H(X_n)=o(n)$ choose a subsequence on which $H(X_{n+1})-H(X_n)\to0$. This difference is the mutual information of the first step and the endpoint after $n+1$ steps. It equals the $\mu(s)$-weighted sum of the relative entropies of $\delta_s*\mu^{*n}$ with respect to $\mu^{*(n+1)}$. Each relative entropy dominates the squared $\ell^2$ distance of the square roots, by $\log t\le t-1$. Hence along this subsequence the two probabilities have total variation distance tending to zero for each $s$ in the support. A bounded harmonic function averaged against their left translates by $y$ gives respectively $f(ys)$ and $f(y)$, which therefore agree.
+\end{proof}
+
+The infinite orbit enters only in the final sum of the coordinate entropies. On a single point the product is $\Lambda\times B$, so the lamp law can retain the full boundary of an independent walk on $\Lambda$. Theorem~\ref{thm:class} uses a different mechanism. Recurrence of the conjugacy class makes an initial switch reappear as a fixed right multiplication along the walk. For virtually nilpotent lamps one can apply this argument in successive quotients even for finite orbits and without controlling the sizes of the increments.
+
+Bartholdi and Erschler \cite[Propositions~3.3 and~5.1]{BE} prove nontriviality of the boundary for nondegenerate finite entropy walks with transient action, and triviality under sublinear expected inverted orbit growth for finitely supported walks with both lamp and base of subexponential growth. Our return series implies recurrence of the action. The extra entropy estimate in Theorem~\ref{thm:wreath} addresses the case of general lamp groups. Saloff-Coste and Zheng \cite[Proposition~3.10]{SCZ} give a spectral profile bound for the wreath product in terms of the profile of a lamp walk and the volume of a ball in the action. Here the entropy gap itself supplies a distribution of large entropy from the original, possibly dependent, lamp changes. The symmetric operator $U^{\frac{1}{2}} K U^{\frac{1}{2}}$ is used to transfer its approximate invariance to many coordinates.
+
+\subsection{Changing the law}
+
+In the setting of Theorem~\ref{thm:wreath}, let $\sigma$ be any other symmetric generating law on $G$, and put $R_\sigma(n)=-\log\sigma^{*2n}(e)$. If the $\mu_B$-walk on $S$ is recurrent and $h(\mu)>h(\mu_B)$, then under the integrability and generation hypotheses in the second part of the theorem, \eqref{eq:lampseries} and~\eqref{eq:lamppower} hold in their respective moment ranges with $R_\sigma$ in place of $R$. Indeed, in Section~\ref{sec:gap} the estimates on $v$ use only the displacement under finitely many fixed generators. We may bound those displacements by $C_\sigma\sqrt{\cE_\sigma(v)}$ and take the test vectors for $\sigma$. The changes of the lamp are still sampled using $\mu$.
+
+\begin{corollary}\label{cor:change}
+On the groups of Corollary~\ref{cor:second}, if one symmetric generating law $\sigma$ satisfies~\eqref{eq:series}, every symmetric generating law $\mu$ of finite second moment is Liouville.
+\end{corollary}
+\begin{proof}
+At each stage project both laws. On the action at that stage
+\[
+        \cE_{S,\mu}(F,F)
+         \lesssim \left(\sum_g\mu(g)|g|^2\right)\cE_{S,\sigma}(F,F)
+\]
+by the triangle inequality along a shortest word, since each generator is a fixed product of elements of $\supp\sigma$. Thus the functions $F_m$ from the recurrence proof for $\sigma$ have energy tending to zero for $\mu$ as well. The Green function argument of Lemma~\ref{lem:scales} gives recurrence for $\mu$. A positive entropy gap would now force $R_\sigma(n)\gtrsim n^{\frac{3}{5}}$ on that quotient, contradicting the projected series. Conclude as in Corollary~\ref{cor:second}.
+\end{proof}
+
+The second moment in Corollary~\ref{cor:change} cannot be replaced by any fixed moment $1\le p<2$. On $(\Z/2\Z)\wr\Z^2$ let $\sigma$ make a simple step on $\Z^2$ with probability $\frac{1}{2}$ and otherwise resample the lamp at the cursor by a fair bit. The probability of staying in $[-m,m]^2$ and returning to the origin at time $2n$ is at least
+\[
+              c m^{-2}(1-Cm^{-2})^{2n}
+\]
+for large $m$. Indeed the product of the two factors $\cos(\frac{\pi z_i}{2m+2})$ is an eigenfunction of the killed lazy walk of eigenvalue $\frac{1+\cos(\frac{\pi}{2m+2})}{2}$ and squared norm $O(m^2)$. Conditional on such a path all lamps are off at time $2n$ with probability at least $2^{-(2m+1)^2}$. Taking $m$ of order $n^{\frac{1}{4}}$ gives $R_\sigma(n)\lesssim\sqrt n$.
+
+Fix $p<\alpha<2$. For $\mu$ replace the simple step by a jump of length $2^j$ in a uniform signed coordinate direction, with $j\ge0$ of law proportional to $2^{-\alpha j}$. This symmetric generating law has finite $p$-th moment. Its base characteristic function $\phi$ takes values in $[0,1]$ and satisfies
+\[
+               1-\phi(t)\gtrsim |t|^\alpha
+\]
+near zero, by taking $j$ with $1\le2^j\max_i|t_i|<2$. The only point with $\phi=1$ on the torus is zero. Thus Fourier inversion gives a finite Green function at the origin, namely $(2\pi)^{-2}\int_{[-\pi,\pi]^2}(1-\phi(t))^{-1}\,\dd t$. The lamp at zero stabilizes almost surely. Starting from the identity, the expected sign $(-1)^{\eta_\infty(0)}$ is the probability of never resampling this lamp, which is positive since the base can leave zero and never return. Starting with that lamp on reverses the expectation. This expected sign as a function of the starting point is bounded, nonconstant and $\mu$-harmonic by conditioning on the first step.
+
+\subsection{The two critical powers}
+
+For every nondecreasing $A:[1,\infty)\to[1,\infty)$ with $A(2t)\lesssim A(t)$, \paperref{bubbles}{thm:critical} gives a permutational wreath product with binary lamps over a lamplighter group. Every symmetric finitely supported generating law there has
+\[
+        R(n)\asymp\sqrt{n A(\lfloor\log_2 n\rfloor)}
+\]
+and is Liouville exactly when $\sum_j\frac{1}{A(j)}=\infty$. Thus~\eqref{eq:series} is an equivalence for these examples. In particular $A(t)=t(\log(e t))^p$, $p\ge0$, puts the transition at $p=1$.
+
+For an arbitrary nondecreasing function $u\ge1$ with $\sum_{j\ge1}\frac{2^j}{u(2^j)^2}<\infty$, \paperref{envelopes}{thm:criterion} constructs an iterated wreath product with binary lamps on which all symmetric finitely supported generating walks have $R(n)\lesssim u(n)$ and positive speed. Thus the obstruction in Corollary~\ref{cor:iterate} is sharp for general nondecreasing upper bounds as well.
+
+The power $\frac{3}{5}$ in the recurrent case with a positive entropy gap cannot be increased. To see this, take for $\Lambda$ the preceding group with $A(t)=t^2$, and let $\sigma$ be a symmetric finitely supported generating law there. The entropy estimate of \paperref{bubbles}{thm:critical} gives $h(\sigma)>0$. On $\Lambda\wr\Z$ take a switch with distribution $\sigma$ at the cursor with probability $\frac{1}{2}$, otherwise a simple step on $\Z$. The action is recurrent. Given the schedule of switches and the base steps, the final lamps are independent, with laws $\sigma^{*k_x}$ for the switch counts $k_x$. As $H(\sigma^{*k_x})\ge k_x h(\sigma)$, this gives $h(\mu)\ge \frac{h(\sigma)}{2}$ whereas $h(\mu_B)=0$.
+
+For this example apply Lemma~\ref{lem:test} to $\sigma$ at time $\lceil m^4(\log m)^2\rceil$. Since $R_\sigma(n)\lesssim\sqrt n\log n$, this gives a lamp vector of energy $O(m^{-2})$ supported on at most $\exp(Cm^2(\log m)^2)$ points. Invert the argument of this vector to use right translations. Multiply one copy at each site of $[-m,m]$ by the cursor factor $(1-\frac{|z|}{m})_+$ and require trivial lamps elsewhere. The product vector has logarithmic support size $O(m^3(\log m)^2)$ and, after normalization, energy $O(m^{-2})$ for the right walk. Indeed a switch affects just the factor at $z$, and the squared differences of the cursor factor sum to $O(\frac{1}{m})$ while its squared norm has order $m$.
+
+For a unit vector $v$ of this form and right walk operator $P$, convexity and the triangle inequality give
+\[
+  (1-Cm^{-2})^{2n}\le\langle v,P^{2n}v\rangle
+              \le\mu^{*2n}(e)\|v\|_1^2
+              \le\mu^{*2n}(e)|\supp v|
+\]
+for large $m$. Taking $m$ of order $(\frac{n}{(\log n)^2})^{\frac{1}{5}}$ gives
+\[
+                     n^{3/5}\lesssim R(n)
+                      \lesssim n^{3/5}(\log n)^{4/5}.
+\]
+
+For general groups the return estimates in Lemma~\ref{lem:test} still give vectors at every scale. To obtain~\eqref{eq:cutoff} on a conjugacy class we also used a bound on the number of near-invariant conjugates in terms of the entropy of the vector. Distinct conjugates alone need not contribute independent bits. Extending the argument to other groups requires a replacement for that bound and a way to remove the resulting elements through quotients. An argument using endpoint information in \paperref{peres}{thm:tail} avoids both steps. It yields the Liouville property for all countable groups when
+\[
+          \sum_{j\ge1}\exp\big(-C R(2^j)^2/2^j\big)=\infty
+                                \qquad\text{for every }C>0.
+\]
+Indeed the largest atom at each even time equals the return probability by symmetry. This condition is stronger than~\eqref{eq:series}, as seen by taking $A(t)=\log(e t)$ above. At exactly this order $R(n)\asymp\sqrt{n\log\log n}$, the solvable examples of \paperref{offsets}{cor:log} have positive speed and nonconstant bounded harmonic functions. Thus~\eqref{eq:series} alone fails to imply the Liouville property even among solvable groups of derived length at most three.

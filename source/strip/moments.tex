@@ -1,0 +1,35 @@
+\section{Vanishing moments for a self-adjoint operator}\label{sec:moments}
+
+Let $M$ be bounded and self-adjoint on a Hilbert space, with spectral resolution $E$. Take unit vectors $f,g$ and define
+\[
+ \nu(A)=\langle f,E(A)g\rangle,\qquad
+ m_n=\sqrt{\langle f,|M|^n f\rangle\langle g,|M|^n g\rangle}\qquad(n>0).
+\]
+The total variation of $\nu$ is at most one and $\int |u|^n\dd|\nu|(u)\le m_n$. Indeed for a nonnegative simple weight these bounds follow by Cauchy--Schwarz on each spectral projection and on the resulting sum. Approximation on the bounded spectrum gives the moment bound. If $m_n=0$ all the positive powers used below give zero matrix elements.
+
+\begin{theorem}\label{thm:strip}
+Suppose $m_n>0$ and fix $\epsilon\in\{0,1\}$. For $\operatorname{Re}z>0$ put
+\[
+ F(z)=m_n^{-z}\int_{u\ne0}(\operatorname{sgn}u)^\epsilon |u|^{nz}\dd\nu(u).
+\]
+If $F$ vanishes at the exponents in a finite multiset $\Lambda\subset(0,1)$ with at least the indicated multiplicities, then, for every $0<s<1$,
+\begin{equation}\label{eq:spectral}
+ |F(s)|\le |B(s)|,\qquad
+ |F(s)|\le C\,\frac{|B(s)|}{\sqrt{1+V(s)}}.
+\end{equation}
+In particular, if $j$ is a positive integer less than $n$ and of parity $\epsilon$, then $F(\frac{j}{n})=\frac{\langle f,M^j g\rangle}{m_n^{\frac{j}{n}}}$.
+\end{theorem}
+\begin{proof}
+The transform is analytic by domination on compact subsets, since any positive power controls logarithms near zero. H\"older's inequality gives $|F(z)|\le1$ on the open strip. Map the strip to the upper half-plane by $z\mapsto e^{\pi i z}$. Dividing successively by the factors of $B$ preserves the unit bound by the Schwarz lemma. Indeed the factor belonging to $\lambda$ has modulus
+\[
+ \left|\frac{e^{\pi iz}-e^{\pi i\lambda}}{e^{\pi iz}-e^{-\pi i\lambda}}\right|,
+\]
+the modulus of a half-plane map to the disk taking $e^{\pi i\lambda}$ to zero. This proves the first estimate with constant one.
+
+For the second, push forward $(\operatorname{sgn}u)^\epsilon\dd\nu(u)$ off zero by $x=\frac{|u|^n}{m_n}$. The resulting measure $\omega$ has $\int(1+x)\dd|\omega|\le2$, and $F(z)=\int x^z\dd\omega(x)$. It annihilates $\mathcal P_\Lambda$ by the multiplicity assumption. Thus
+\[
+ |F(s)|=\left|\int (x^s-P(x))\dd\omega(x)\right|\le
+ 2\left\|\frac{x^s-P(x)}{1+x}\right\|_\infty .
+\]
+Apply Theorem~\ref{thm:approx} at $p=\infty$.
+\end{proof}

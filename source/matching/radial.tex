@@ -1,0 +1,38 @@
+\section{The radial Markov chain}\label{sec:radial}
+
+We turn to networks with $m(x)=1$ everywhere. Write $N_n=|S_n|$, so $N_0=1$ and $V(n)=\sum_{j<n} N_j$. Suppose that on each sphere the probability of moving to the next sphere and the probability of moving to the previous sphere are constant. We call this the radial assumption. It allows horizontal edges. Write $C_n$ for the total conductance between $S_{n-1}$ and $S_n$.
+
+\begin{proposition}\label{prop:inverse}
+    Under the radial assumption,
+    \[
+        C_n = \frac{V(n)}{T(n)-T(n-1)}, \qquad
+        \PP_o(X_t=o\text{ for some }t\geq 1)
+        = 1-\left(\sum_{n \geq 1}\frac{T(n)-T(n-1)}{V(n)}\right)^{-1},
+    \]
+    with the reciprocal of infinity taken to be zero.
+\end{proposition}
+
+\begin{proof}
+    The inward and outward conductances at a point of $S_n$, $n \geq 1$, are $\frac{C_n}{N_n}$ and $\frac{C_{n+1}}{N_n}$. Put $F(0)=0$ and $a_n=F(n)-F(n-1)=\frac{V(n)}{C_n}$. Then for $x\in S_n$ with $n\geq 1$,
+    \begin{equation}\label{eq:drift}
+        (P-I)(F\circ r)(x)
+        = \frac{C_{n+1}a_{n+1}-C_na_n}{N_n}
+        = \frac{V(n+1)-V(n)}{N_n} = 1.
+    \end{equation}
+    At $o$ the same holds because $a_1=1$. Summing the conditional increments up to $\tau_R$ gives $F(R)=T(R)$. Also $g_R(x)=\sum_{j=r(x)+1}^R \frac{1}{C_j}$ satisfies \eqref{eq:potential}. Starting at $o$, the mean total number of visits to $o$, including the initial visit, is the reciprocal of the probability of never returning. Taking $R\to\infty$ proves the formula.
+\end{proof}
+
+\subsection{Realizing a given radial drift}
+
+For the critical case we use the converse construction. Fix a strictly increasing function $F$ on the nonnegative integers with $F(0)=0$ and $F(1)=1$. With $a_n=F(n)-F(n-1)$ set
+\begin{equation}\label{eq:prescribe}
+    C_n = \frac{V(n)}{a_n}.
+\end{equation}
+Suppose $N_n \geq 4$ for $n\geq 1$, the ratios of consecutive sphere sizes and their reciprocals are bounded, and
+\begin{equation}\label{eq:budget}
+    C_n+C_{n+1}<N_n \qquad(n\geq 1).
+\end{equation}
+
+To distribute a total conductance $C$ between two successive layers of sizes $A$ and $B$, partition $[0,1]$ into $A$ equal intervals and also into $B$ equal intervals. Use the order in each layer to label its intervals. Join points whose intervals have intersection of positive length, with conductance $C$ times that length. The sums at the vertices in the two layers are $\frac{C}{A}$ and $\frac{C}{B}$. Each interval meets at most $2+\max\{\frac{A}{B},\frac{B}{A}\}$ intervals of the other partition in positive length. The order of the edges allows a drawing without crossings in the strip between the layers, or in an annulus cut along a radius. We will also apply this construction within a sector of an annulus.
+
+Take $C=C_n$ between $S_{n-1}$ and $S_n$. Join every nonzero layer into a cycle with each horizontal edge of conductance $\frac{1}{2}(1-\frac{C_n+C_{n+1}}{N_n})$. The root has total conductance $C_1=1$. Every other vertex has total conductance one by construction. The graph is simple, planar and one-ended, and has bounded degree. The level number is the graph distance, since every point has an inward neighbor and each edge changes the level by at most one. By \eqref{eq:drift}, this network has $T=F$. By Proposition~\ref{prop:inverse}, it is recurrent exactly when $\sum_n \frac{a_n}{V(n)}=\infty$.

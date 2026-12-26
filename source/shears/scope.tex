@@ -1,0 +1,21 @@
+\section{The lower threshold and the information supplied by returns}\label{sec:scope}
+
+\subsection{Exponential growth}
+
+The lower threshold in Theorem~\ref{thm:entropy} is forced within the class of groups of exponential growth. For every symmetric finitely supported generating walk on such a group, $R(n)\gtrsim n^{\frac{1}{3}}$. We recall the argument from \paperref{triples}{sec:scope}. The subgroup of even words has index at most two, and has exponential growth for the two-step generating set. For a finite set of size at most $\exp(cr)$ some translate by a word of length at most $r$ in this generating set overlaps it in at most half its size. Indeed average the overlap over a ball at least twice as large as the set. Telescoping gives relative boundary at least $\frac{c'}{r}$ for the two-step law. Integrate the boundary inequality over level sets of squares and use Cauchy--Schwarz to get a lower bound $\frac{c''}{r^2}$ on the energy of unit vectors supported on at most $\exp(cr)$ even words. Subtract $\exp(-cr)$ from the transition probabilities and take the positive part, as in \paperref{offsets}{prop:return}. The loss in squared norm of the removed part is at most $\exp(-cr)$. Contraction then gives
+\[
+                   R(n)\gtrsim\min\{r,n/r^2\}-O(1).
+\]
+Take $r$ of order $n^{\frac{1}{3}}$. Thus a bound $u(n)=o(n^{\frac{1}{3}})$ requires a different growth class. With infinite step support on a locally finite group, \paperref{fields}{thm:entropy} attains the order $\frac{N}{k(N)}$ even for bounds growing as arbitrarily small positive powers.
+
+\subsection{The dependence on future scales}
+
+The use of separate cycles is significant for bounds that are almost constant on long intervals. Take integers $m_1\ge2$, $m_{i+1}=m_i^4$ and set
+\[
+            u(n)=m_i\qquad(m_{i-1}^3<n\le m_i^3),\qquad m_0=0 .
+\]
+This bound satisfies the lower threshold. At $n=m_i^3$ one has $\sqrt{t_n}=m_i$ and $\frac{u(n)}{\sqrt{t_n}}=1$, using~\eqref{eq:cost} also at these integer times. A single nondecreasing field dimension limited by a constant times $\frac{u(n)}{\sqrt{t_n}}$ at every such radius would stay bounded. By contrast at $N=m_{i-1}^3$ the entropy target is much larger than $\sqrt N$. Indeed for dyadic times on plateaux through $i-1$, $b_n\ge\frac{1}{m_{i-1}}$, and within each plateau the successive $b_n$ decrease geometrically. Thus their total contribution at $k=Cm_{i-1}$ is at most $C_1\sum_{l<i}\exp(-\frac{C m_{i-1}}{m_l})$, arbitrarily small for large $C$. For later plateaux, terms with $t_n\le N$ have $b_n\ge \frac{m_l}{N}$ on plateau $l$, and the same geometric summation applies. We get $k(N)\lesssim m_{i-1}$ and $\frac{N}{k(N)}\gtrsim m_{i-1}^2$. The earlier cycles permit this entropy while their total cost at later radii stays bounded by~\eqref{eq:sum}.
+
+\subsection{Upper bounds and prescribed orders}
+
+The orders in Theorem~\ref{thm:entropy} can also be attained on a nonbipartite cubic Cayley graph of each prescribed girth $m\ge3$, by \paperref{cubic}{cor:budget}. The return requirement in both statements is an upper bound on $R$. In the preceding example $\frac{u(n+1)}{u(n)}$ is unbounded, whereas $R(n+1)\le R(2n)\le2R(n)$ by monotonicity and concatenation. Matching $R(n)$ to $u(n)$ from both sides would already be impossible. For $u(n)\ge\sqrt n$ the different construction of \paperref{offsets}{thm:rates} gives mean word length of the same order as the entropy for every symmetric finitely supported generating walk on its group. The counting argument here uses only the number of affine maps in a finite region. It gives no comparable bound on the word length of a prescribed array of those maps. The latter requires an efficient way of reaching many sites at once, as in \paperref{offsets}{lem:write}.

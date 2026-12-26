@@ -1,0 +1,38 @@
+\begin{proposition}\label{prop:circle}
+For every $\alpha>\beta\ge p$ the circle in Theorem~\ref{thm:global} can be chosen so the largest possible $c_A$ in \eqref{eq:global} is comparable to $A^{\beta-\alpha}$.
+\end{proposition}
+
+\begin{proof}
+We first take $\beta=p$. Give the circle $X=[0,1]/(0\sim1)$ of circumference one its arc distance, write $o$ for the common endpoint and set
+\[
+ \rho(t)=d(t,o)=\min(t,1-t),\qquad
+ w(t)=\rho(t)^{\alpha-1},\qquad \dd\mu=w(t)\dd t.
+\]
+At every $0<r\le\frac{1}{2}$,
+\begin{equation}\label{eq:circle}
+ \mu(B(x,r))\asymp r\big(\rho(x)+r\big)^{\alpha-1}.
+\end{equation}
+The upper bound follows by the triangle inequality. If $\rho(x)\ge2r$, the whole ball has $\rho\ge\frac{\rho(x)}{2}$. Otherwise the portion with $\rho\ge \frac{r}{2}$ has length at least $r$. These bounds give \eqref{eq:vd}, also for larger radii by saturation. Balls at $o$ show optimality of $\alpha$.
+
+Take $\F$ to be the $L^p(\mu)$ classes locally absolutely continuous on $(0,1)$ with
+\[
+ \energy f=|f'|^p\dd\mu,\qquad \cE(f)=\int_0^1 |f'|^p w\dd t<\infty.
+\]
+The measure formula uses the locally absolutely continuous representative. On closed intervals inside $(0,1)$ the weight is bounded above and below by positive constants. Hence the derivative has closed graph in $L^p(\mu)\times L^p(\mu)$ by testing on these intervals, giving completeness. With strong convergence in $L^p(\mu)$ and bounded total energies the derivatives converge weakly along a subsequence to the derivative of the limit. Taking a subsequence realizing the lower limit on each given Borel set proves the required lower semicontinuity by restriction. The seminorm, contraction and locality properties follow directly from the derivative.
+
+To see density in $\F$, first truncate $f$ in value, using dominated convergence for the function and its derivative. Multiply a bounded truncation by a cutoff vanishing for $\rho\le\delta$, equal to one for $\rho\ge2\delta$, with slope bounded by $\frac{1}{\delta}$. The term arising from differentiating the cutoff has $p$-th power integral $O_f(\delta^{\alpha-p})$ for fixed truncation. The remaining errors tend to zero by absolute continuity of the integrals. Interior mollification now gives Lipschitz approximants. Lipschitz functions on the circle belong to $\F$ and are uniformly dense in $C(X)$. Distance cutoffs with slope $\frac{1}{r}$ give \eqref{eq:cut} by doubling.
+
+Take two centers at distance $r$ and an admissible $u$. When $\rho(x)\ge2r$, a shortest arc from $x$ to $y$ stays in $\{\rho\ge\frac{\rho(x)}{2}\}$. The continuous representative on this arc takes the two prescribed values at the centers. H\"older's inequality gives
+\[
+ \cE(u)\ge c\,r^{1-p}\rho(x)^{\alpha-1}\ge c' H(x,r).
+\]
+When $\rho(x)<2r$, each prescribed ball contains an interior point with $\rho\ge \frac{r}{2A}$ at which $u$ takes its prescribed value. Join these points along the interval $[\frac{r}{2A},1-\frac{r}{2A}]$. Then
+\[
+ 1\le \cE(u)^{1/p}
+ \left(2\int_{r/(2A)}^{1/2}t^{-(\alpha-1)/(p-1)}\dd t\right)^{1-1/p}
+ \le C\cE(u)^{1/p}(r/A)^{(p-\alpha)/p}.
+\]
+Since $H(x,r)\asymp r^{\alpha-p}$ in this case, \eqref{eq:global} holds with $c_A=c A^{p-\alpha}$. For $x=o$, a cutoff at $\frac{r}{A}$ has energy at most $C(\frac{r}{A})^{\alpha-p}$ and vanishes on $B(y,\frac{r}{A})$, proving sharpness. A smooth function on the interval equal to zero near zero and one near one belongs to $\F$. Its energy vanishes on a neighborhood of $o$ while the function has both values on sets of positive measure in every ball about $o$. Thus \eqref{eq:pi} fails.
+
+For $\beta>p$ begin with the preceding construction at volume exponent $\frac{p\alpha}{\beta}>p$ and replace the arc distance by its power $\frac{p}{\beta}$. A new ball of radius $r$ is the old ball of radius $r^{\frac{\beta}{p}}$. Accordingly the minimal volume exponent becomes $\alpha$, and the factor in $H$ becomes $(r^{\frac{\beta}{p}})^{-p}=r^{-\beta}$. The old cutoff at $r^{\frac{\beta}{p}}$ vanishes off the new double ball because $2^{\frac{\beta}{p}}\ge2$. The old aperture $A^{\frac{\beta}{p}}$ gives the new sharp constant of order $A^{\beta-\alpha}$. The same Lipschitz core and failure of \eqref{eq:pi} persist.
+\end{proof}

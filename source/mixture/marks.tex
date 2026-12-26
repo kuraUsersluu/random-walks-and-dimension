@@ -1,0 +1,100 @@
+\section{The complete visit times at the most visited sites}\label{sec:marks}
+
+We can keep the times of all the visits that contribute to $H_r$. For each site with $k=L_x\ge r$, write $t_1<\cdots<t_k<n$ for its visit times. Record
+\[
+                  (t_k,\ k,\ t_2-t_1,\ldots,t_k-t_{k-1}).
+\]
+The collection of these records, without the site names, is a finite point measure $\mathcal N_n$ on a countable set. The times retain their original integer values.
+
+Here is a random point measure for comparison. First choose $z$ with law $\nu_n$. Conditional on $z$, choose a Poisson number of records of mean $\mu(z)$. Choose the records independently as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The last time is uniform on $\{0,\ldots,n-1\}$.
+\item Independently, choose $k\ge r$ with probability $(1-q_n(z))q_n(z)^{k-r}$.
+\item Given $k$, choose $k-1$ independent gaps, each with probabilities
+\begin{equation}\label{eq:markgap}
+                       \frac{v_i e^{iz}}{q_n(z)}\qquad(1\le i\le S).
+\end{equation}
+\end{enumerate}
+Write $\mathcal P_n$ for this point measure. Records with negative implied starting times or repeated last times are allowed in this construction. Their probability will tend to zero in the regime below.
+
+The value of the random intensity can also be estimated from the path. Choose $\widehat z$ in $[0,b]$ to minimize $|p(z)-\frac{B_2}{n}|$, where $p(z)=u_2 e^{2z}$. Put $\widehat\mu=\mu(\widehat z)$.
+
+\begin{theorem}\label{thm:records}
+Under the hypotheses of Theorem~\ref{thm:main}, suppose the laws of $\mu(z)$ under $\nu_n$ are tight on $[0,\infty)$. Then
+\begin{equation}\label{eq:tv}
+          d_{\rm TV}\big(\mathcal L_n(\mathcal N_n),
+                         \mathcal L(\mathcal P_n)\big)\longrightarrow0 .
+\end{equation}
+In fact for every continuous function $g$ on $[0,\infty]$,
+\begin{equation}\label{eq:joint}
+ \sup_{|f|\le1}
+   \left|\EE_n[g(\widehat\mu) f(\mathcal N_n)]-
+             \EE[g(\mu(z)) f(\mathcal P_n)]\right|\longrightarrow0 ,
+\end{equation}
+where the supremum is over all functions of the finite point measure. The total variation error in \eqref{eq:tv} is $o(\nu_n(\mu))$, even when this mean tends to zero. This relative estimate holds without the tightness hypothesis.
+\end{theorem}
+
+For instance, if $\mu(z)$ converges in law to a finite random variable $I$, the last times divided by $n$, with their excess counts $k-r$, converge to a Poisson process conditional on $I$, with intensity
+\[
+                   I\dd t\,\sum_{j\ge0}\ell q^j\delta_j
+                         \qquad (0\le t\le1).
+\]
+Indeed for a bounded number of points this follows from the uniform convergence of $q_n(z)$ and convergence of the uniform grid laws. Tightness allows restriction to a bounded number of points. The full list in \eqref{eq:tv} can have order $\log n$ entries per site, which is why \eqref{eq:markgap} retains the dependence on $z$.
+
+\begin{proof}
+We first compare the measures with the weight $W$ used in Section~\ref{sec:distribution} for a fixed cutoff $R>1$. Thus $W=1$ if $\mu(b)\le R$, and otherwise it selects $\mu(z)\le R$ by \eqref{eq:cutweight}. By tightness we can take $R$ sufficiently large to have $\mu(0)\le R$ eventually. Use $w$ on the spectral side. For fixed $j\ge1$ we then have
+\begin{equation}\label{eq:markmoment}
+                 \nu_n(w\mu^j)\le (2R)^j D_n+O_j(e^{-c n\delta^2}).
+\end{equation}
+
+\subsection*{Lists in a single window}
+
+Retain only records with last time $S\le t<n-S$, with $r\le k<2r$, and with sum of gaps $h\le \frac{S}{2}$. On the walk, construct a local record at $t$ when the list in $[t-S,t]$ at $X_t$ meets these conditions and there is no visit to it in the following $S$ steps. The expected number of changes from $\mathcal N_n$ to these local records, with weight $W$, is $o_R(D_n)$. Indeed in Proposition~\ref{prop:counts} the estimate for the sum of the unreserved gaps exceeding $S$ applies at $\frac{S}{2}$ with the same order, and the omitted end intervals have the same bound. If the other gaps total at most $\frac{S}{2}$ and the last time is in the retained interval, the entire list lies in that window in linear order. For $k<2r$ two local records at the same site are impossible. For $k\ge2r$ the bound by the number of visits to these sites is $o_R(D_n)$ by \eqref{eq:duplicate} and its proof. For $\mathcal P_n$ the mean weighted number of omitted points is also $o_R(D_n)$ by the geometric tail, $\frac{2S}{n}=o(1)$ and the truncated mean estimate before \eqref{eq:single}.
+
+For a prescribed local record with gap lengths $i_1,\ldots,i_{k-1}$ summing to $h$, the factor in the polynomial at $|x|=e^{-z}$ is
+\begin{equation}\label{eq:onepattern}
+        \left(1-\sum_{i\le S-h}v_i e^{iz}\right)
+        \left(\prod_{l=1}^{k-1}v_{i_l} e^{i_l z}\right)
+        (1-q_n(z)).
+\end{equation}
+Both sums of gap weights here and below start at one. Indeed we delete the prescribed loops. The first factor excludes a preceding return in the remaining $S-h$ steps by subtracting the possible last first-return loop ending at the earliest listed time. The last factor excludes a later return. Since $S-h\ge \frac{S}{2}$, the first factor is $\ell+o(1)$ uniformly by \eqref{eq:tilted}. Replacing it by $\ell$ gives exactly the intensity of this one record in $\mathcal P_n$ at parameter $z$, including the probability $\frac{1}{n}$ of the specified last time.
+
+\subsection*{Ordered tuples of records}
+
+The factorial measure of order $j$ is the expected counting measure of ordered selections of $j$ distinct points, counting multiplicities by their separate occurrences. We allow a weight inside the expectation. For every fixed $j\ge1$ the factorial measures of the two retained processes, weighted respectively by $W$ and $w$, differ in total variation norm by $o_R(D_n)$.
+
+To verify this, first consider tuples with disjoint windows. Their joint polynomial has the product of the factors \eqref{eq:onepattern}. Dropping the marks meeting these windows and restoring them in the binomial average as in Lemma~\ref{lem:marks} costs a uniform relative $1+o(1)$. The resulting product, with the first factors replaced by $\ell$, integrates against $w\dd\nu_n$ to the factorial measure of the conditional Poisson process. The total relative errors sum to $o_R(D_n)$ by \eqref{eq:markmoment}. The discarded spectral integrals remain negligible after summation. There are at most $(2n r S^{2r})^j$ choices, each polynomial has shifts at most $2j S$ and the sum of its absolute coefficients is at most $4^j$. Apply \eqref{eq:far} and \eqref{eq:farprobes}.
+
+For tuples with overlapping windows, on the walk use the overlap bound in the proof of \eqref{eq:factor}, since every local record is a success. On the comparison side the expected weighted number of such tuples is at most $C_j(\frac{S}{n})\nu_n(w\mu^j)$ by independence of their last times. Both bounds are $o_R(D_n)$.
+
+\subsection*{Recovering the point measure}
+
+For completeness, fix a number $k$ of points. For any symmetric test of $k$ points with values in $[0,1]$, sum the test over ordered selections of $k$ points and divide by $k!$. To restrict to exactly $k$ points, multiply each summand by the indicator that no point remains. Inclusion-exclusion through order $l$ expresses this integral using the factorial measures of orders $k,\ldots,k+l$ with coefficients $\frac{(-1)^i}{k!i!}$ at order $k+i$. Its error is at most the total mass of the factorial measure of order $k+l+1$ divided by $k!(l+1)!$. For $k=0$ use \eqref{eq:marks} for the constant term. By \eqref{eq:markmoment} and the comparison already proved, after division by $D_n$ the upper limit of the error is at most
+\[
+                       \frac{(2R)^{k+l+1}}{k!(l+1)!}.
+\]
+Let $l$ increase for fixed $k$. The first moment bounds the weighted mass of counts larger than $K$ by $\frac{C_R D_n}{K}$ for both point measures. Letting $K$ increase gives total variation error $o_R(D_n)$ under these weights, including the earlier removal errors. When $\mu(b)$ is bounded we can take $W=1$ throughout.
+
+\subsection*{The observed intensity}
+
+For \eqref{eq:joint} first estimate $z$ from $\frac{B}{m}$ in place of $\frac{B_2}{n}$ by the same minimization and denote the result by $z'$. Take $g$ positive and bounded away from zero, Lipschitz in the coordinate $\frac{t}{1+t}$. In the factorial measure comparison multiply $W(B)$ by $g(\mu(z'))$. Changing $B$ by one now adds $O(\frac{rS}{m})$ to the bound on the logarithmic change of the weight by \eqref{eq:lip} and $p'\ge2u_2$. This is $o(n^{-\epsilon})$, so \eqref{eq:weight} still holds for this choice of $W$. For the earlier removal errors one can simply bound $g$ by its supremum.
+
+The binomial average of this modified weight is
+\[
+                        w(z)\big(g(\mu(z))+o(1)\big)
+\]
+uniformly. Indeed the probability of $|\frac{B_z}{m}-p(z)|>n^{-\frac{\epsilon}{4}}$ is at most $2e^{-c n^{1-\frac{\epsilon}{2}}}$, which is $o(w(z))$ since $w\ge e^{-m\delta}$. On its complement \eqref{eq:lip} gives a change $O(rS n^{-\frac{\epsilon}{4}})=o(1)$ in the logarithm of the intensity. The factorial comparison and inclusion-exclusion therefore give \eqref{eq:joint} with $W,w$ present and $z'$ used on the walk. Only an absolute $o_R(1)$ error is needed here. By \eqref{eq:twostep}, the two observed frequencies differ by at most $n^{-\frac{\epsilon}{4}}$ with $\PP_W$-probability tending to one, so $\widehat z$ gives the same result. Differences of positive functions and uniform approximation in the compact coordinate extend the assertion to continuous $g$.
+
+Finally the cost of removing $W,w$ is at most a constant times
+$\nu_n\{\mu>R\}+o(1)$ by \eqref{eq:selector} and \eqref{eq:marks}. Tightness allows $R\to\infty$, proving \eqref{eq:joint}. For \eqref{eq:tv} the removal cost is $O(\nu_n\{\mu>R\})+O(e^{-c n\delta^2})$ by the same estimates. Use $\nu_n\{\mu>R\}\le \frac{\nu_n(\mu)}{R}$ and $D_n\le\nu_n(\mu)$ before letting $R$ increase. This gives the stated relative error under tightness. To remove that hypothesis from the relative estimate, pass to a subsequence on which $\nu_n(\mu)$ has a limit in $[0,\infty]$. A finite limit gives tightness by Markov's inequality. For an infinite limit use the bound one on total variation distance.
+\end{proof}
+
+\begin{corollary}\label{cor:one}
+Suppose $\mu(b)\to0$ under the hypotheses of Theorem~\ref{thm:main}. Conditional on $M_n\ge r$, with probability tending to one there is exactly one site with at least $r$ visits. The conditional law of $\mathcal N_n$ is within $o(1)$ in total variation of a single record chosen by rules \textup{(i)--(iii)} above, with parameter law
+\[
+                       \frac{\mu(z)}{\nu_n(\mu)}\dd\nu_n(z).
+\]
+\end{corollary}
+\begin{proof}
+The probability of exactly one record given $z$ in the comparison process is $\mu(z)e^{-\mu(z)}=(1+o(1))\mu(z)$ uniformly. The probability of two or more is at most $\frac{\mu(z)^2}{2}$. Its integral is $o(\nu_n(\mu))$ since $\mu(z)\le\mu(b)$. The relative bound of Theorem~\ref{thm:records} therefore gives $\PP_n(M_n\ge r)\sim\nu_n(\mu)$ and permits division of the comparison by this probability. Conditional on exactly one record and $z$, its law is given by the three rules. Replacing $e^{-\mu(z)}$ by one in the parameter weights costs $o(1)$ after normalization.
+\end{proof}

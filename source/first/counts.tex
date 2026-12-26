@@ -1,0 +1,95 @@
+\section{The law of the number of visits}\label{sec:counts}
+
+For integers $k\ge1$ let
+\[
+ S_k(n)=\sum_{r=0}^{b-1}(p^{*k})_{n+r},
+ \qquad S_1(n)=u_n,\qquad S_2(n)=D_n .
+\]
+Take $p_j=0$ for $j<0$. Choosing $k$ visits in nondecreasing order, with repetitions, cuts the path into $k+1$ parts. Each part starts and ends at a renewal, and a part of length zero has weight one. Hence
+\begin{equation}\label{eq:factorial}
+ \frac{S_{k+1}(n)}{u_n}
+       =\EE\binom{N_n+k-1}{k},\qquad k\ge0 .
+\end{equation}
+We first address a possible loss of the mean in a distributional limit.
+
+\begin{proposition}\label{prop:tight}
+For any renewal process as above, let $A_n>0$ be nondecreasing and take the lengths $n$ with $u_n>0$. The following conditions on this family of bridges are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\frac{N_n}{A_n}$ is tight.
+\item $\sup_n\EE[\frac{N_n}{A_n}]<\infty$.
+\item $\sup_n\EE\exp(\frac{\delta N_n}{A_n})<\infty$ for some $\delta>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $B_n=\frac{D_n}{A_n u_n}$ when $u_n>0$ and $B_n=0$ otherwise. If $u_n=0$, all $S_k(n)$ vanish by concatenation. Suppose the means $B_n$ are unbounded. Take a sequence of record indices with $B_n=\max_{j\le n}B_j\to\infty$. Of three indices summing to a length in $[n,n+b-1]$, one is at most $\frac{n+b-1}{3}$. Thus, for these large $n$,
+\[
+ S_3(n)\le 3\sum_{i\le (n+b-1)/3}p_i D_{n-i}
+ \le 3 B_n A_n D_n .
+\]
+By \eqref{eq:factorial}, $\EE N_n^2\le 6(\EE N_n)^2$ at the record indices. Cauchy--Schwarz applied above half the mean gives
+$\PP(N_n\ge \frac{\EE N_n}{2})\ge\frac{1}{24}$, contradicting tightness.
+
+Now let $B=\sup_n B_n<\infty$. For $n\ge b$ and $k\ge1$ at least one of the first two indices in a convolution of order $k+1$ is at most $\frac{n+b-1}{2}$. This yields
+\[
+ S_{k+1}(n)\le2\sum_{i\le(n+b-1)/2}p_i S_k(n-i).
+\]
+Induction gives $S_{k+1}(n)\le(C A_n)^k u_n$ if $C\ge 2B$ is large enough. Indeed the sum after using the inductive estimate is at most $2(C A_n)^{k-1}D_n$. For $n<b$, use \eqref{eq:factorial} and $N_n\le2b$ to choose a common $C$ for all $k$. Since $\frac{N_n^k}{k!}\le\binom{N_n+k-1}k$, the exponential moment is uniformly bounded for $\delta<\frac{1}{C}$. The remaining implication is immediate.
+\end{proof}
+
+\subsection{Higher convolutions under the mean criterion}
+
+Assume (ii) of Theorem~\ref{thm:criterion}. We prove that for each $k\ge0$
+\begin{equation}\label{eq:higher}
+ \frac{S_{k+1}(n)}{G_n^k u_n}\longrightarrow k+1,\qquad
+ \frac{S_{k+1}(n)}{G_n^k u_n}\le C_\epsilon(1+\epsilon)^k
+ \quad (\epsilon>0,\ u_n>0),
+\end{equation}
+where the second bound holds simultaneously for all $k,n$.
+Take $a$ from Lemma~\ref{lem:window}. For fixed $k\ge1$, choose $k$ indices at most $\lfloor \frac{a}{k}\rfloor$ and use the remaining one for the balance of the length. Any one of the $k+1$ positions can hold this unique large index. Since $G_{\lfloor \frac{a}{k}\rfloor}\sim G_n$, the resulting lower bound is
+$(k+1)(1-o(1))G_n^k u_n$.
+
+For the upper bound split the first index $i$ at $n-a$. If $i>n-a$, the sum $j$ of the other $k$ indices is less than $a+b$. Their contribution is at most
+\[
+ \sum_{j<a+b}(p^{*k})_j u_{n-j}
+        \le(1+o(1))G_{a+b}^k u_n .
+\]
+For $i\le n-a$, the relevant part of the twofold convolution satisfies
+\begin{equation}\label{eq:short}
+ \sum_{i\le n-a}p_i u_{n-i}
+ \le D_n-\sum_{j<a}p_j u_{n-j}\le(1+o(1))G_n u_n.
+\end{equation}
+Here the subtracted terms all have $i>n-a$. If the first assertion in \eqref{eq:higher} holds at order $k$, then $S_k(n-i)\le(k+o(1))G_n^{k-1}u_{n-i}$ uniformly for $i\le n-a$. This and \eqref{eq:short} prove the induction step for order $k+1$.
+
+To obtain a uniform bound let $M_k=\sup_{n:u_n>0} \frac{S_{k+1}(n)}{G_n^k u_n}$. In both preceding estimates take $n$ sufficiently large that the factors $1+o(1)$ are at most $1+\frac{\epsilon}{2}$, and $a+b\le n$. For smaller $n$, \eqref{eq:factorial} is bounded by a fixed polynomial in $k$ since $N_n\le n+b$. Hence for some polynomial $P$ with nonnegative coefficients,
+\[
+            M_k\le (1+\epsilon/2)(M_{k-1}+1)+P(k),\qquad M_0=1 .
+\]
+Iteration proves the second assertion of \eqref{eq:higher}.
+
+The binomial series and \eqref{eq:factorial} now give \eqref{eq:transform}. At $z=1$ the partial sums of the limiting series are unbounded, and all terms are nonnegative. If $G_n\to\infty$, substitute $z=G_n(1-e^{-\frac{t}{G_n}})$ for real $t$ near zero. The moment generating functions of $\frac{N_n}{G_n}$ converge to $(1-t)^{-2}$, giving the gamma law. If $G_n\to A<\infty$, substitute $z=G_n(1-e^{-t})$. The limit
+\[
+ \frac1{(1-A(1-e^{-t}))^2}
+   =\left(\frac{A^{-1}e^t}{1-(1-A^{-1})e^t}\right)^2
+\]
+gives the indicated sum of geometric variables. In either case (iii) in turn implies (ii) by Proposition~\ref{prop:tight} with $A_n=G_n$, since the scaled variables are uniformly integrable. To obtain the full half-planes, use the same substitutions for every positive real $t$ below the indicated threshold. The substituted arguments converge to points of $(0,1)$. On any compact subset of the half-plane take a larger real part still below threshold and positive. The resulting exponential moment bound makes the tails uniformly small, and on a bounded interval weak convergence gives uniform convergence of the transforms by a finite net in $z$. At and above threshold, truncation from below gives divergence since the limit law has infinite exponential moment there. This finishes Theorem~\ref{thm:criterion}.
+
+\subsection{The two lists of gaps}
+
+There is also convergence in total variation for the gaps themselves. Given $a$, sample successive independent gaps of law $f$, including the possible value $\infty$, and stop just before the first gap exceeding $a$. Keep the ordered list of gaps sampled before stopping.
+
+\begin{corollary}\label{cor:lists}
+Under the hypotheses and equivalent conditions of Theorem~\ref{thm:criterion}, remove the longest gap of the bridge, breaking ties by the earliest occurrence. Read the remaining gaps from the two endpoints toward the removed gap. The joint law of the resulting lists differs in total variation by $o(1)$ from two independent lists stopped as above, for $a=a(n)$ as in Lemma~\ref{lem:window}. With probability tending to one, the removed gap has length at least $n-2a$.
+\end{corollary}
+
+\begin{proof}
+We have $s_aG_a\to1$ by \eqref{eq:telescope} if $G$ diverges, and by $s_\infty=\frac{1}{G_\infty}$ otherwise. A stopped list of total length at most $a$ has probability $s_a$ times the product of its gap weights. The probability of all such lists is $s_aG_a\to1$.
+
+For two fixed lists of respective lengths $i,j\le a$ (sums of the gaps), insert one gap to complete the bridge. It is uniquely the longest. The probability of this pair under the bridge law is the product of all its gap weights times $\frac{v_{n-i-j}}{u_n}$. Uniformly on this set of pairs,
+\begin{equation}\label{eq:listweight}
+       \frac{v_{n-i-j}}{u_n}
+       \sim\frac{u_{n-i-j}}{G_{n-i-j}^2u_n}
+       \sim\frac1{G_a^2}\sim s_a^2 .
+\end{equation}
+Both laws therefore have mass tending to one on the set, and their distance there tends to zero.
+\end{proof}

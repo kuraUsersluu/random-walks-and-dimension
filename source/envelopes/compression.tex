@@ -1,0 +1,75 @@
+\section{Compression for arbitrary sets of offsets}\label{sec:compression}
+
+We construct a cocycle with compression exponent at least $\frac{1}{2}$. The number of available positions at a fixed radius can be exponential. To control the length of an individual element we only need the positions actually used by its lamps. At each horizontal coordinate we group its nonzero lamps by the bits beyond a specified offset.
+
+\subsection{Distance to the farthest position}
+
+Let $U_r$ be the subgroup represented by words with final cursor zero and cursor confined to $[-r,r]$. Concatenation and reversal prove the subgroup assertion. This group is finite, since the binary fields are confined to $[-r,r]$ and $D_{2r}$, respectively. Let $a$ denote the shift by one. In $\ell^2(U_r\backslash G_E)$ with right translation $T_g v(U_r y)=v(U_r yg)$ let $\psi_r$ be the unit vector proportional to
+\[
+             \sum_{|i|\le r}(1-|i|/r)\one_{\{U_r a^i\}} .
+\]
+The cosets shown are distinct by the cursor. The toggles fix them since their conjugates by $a^i$ are confined words. The two shifts change the normalized vector by at most $\frac{C}{r}$ in norm. As in \paperref{bubbles}{sec:compression}, for $0<\epsilon<\frac{1}{2}$ this gives a Lipschitz cocycle
+\[
+                 V(g)=\bigoplus_{r=2^j,\ j\ge0}
+                               r^{1-\epsilon}(T_g\psi_r-\psi_r)
+\]
+since $\sum_j2^{-2\epsilon j}<\infty$.
+
+Let $r$ be the smallest dyadic radius at which the supports of $\psi_r$ and $T_g\psi_r$ overlap. There is such a radius since a fixed word is confined to a finite interval and its final shift can be removed by retracing the cursor to zero. The preceding radius, if present, gives
+\begin{equation}\label{eq:far}
+                        r^{1-\epsilon}\lesssim 1+\|V(g)\|.
+\end{equation}
+At radius $r$, overlap means $g=a^{-i}u a^j$ with $u\in U_r$ and $|i|,|j|\le r$. Hence $g=(\lambda,(f,z))$ admits a word with cursor in $[-2r,2r]$. In particular $|z|\le2r$, $\supp f\subseteq[-2r,2r]$ and $\supp\lambda\subseteq D_{4r}$.
+
+\subsection{The bits beyond a given offset}
+
+For a positive integer $t$ split a string into the two sets of indices $l\le t$ and $l>t$. For $x\in\Z$ and a finitely supported tail $\eta$ on the latter indices, let $\lambda_{x,\eta}$ be the entire binary lamp configuration at $x$ with this tail. Thus $\lambda_{x,\eta}$ is a function on the $M(t)$ possible initial strings. Put
+\[
+       N_t(x)=\#\{\eta:\lambda_{x,\eta}\ne0\},\qquad
+       \xi_{>t}(x,f)=(f(x-l))_{l\in E,\,l>t}.
+\]
+Use unit vectors $e_\sigma$ indexed by the binary configurations $\sigma$ on the initial strings. For $g=(\lambda,(f,z))$ form the array
+\begin{equation}\label{eq:array}
+  A_t(g)_{x,\eta}=
+     \left(1-\left(1-\frac{|z-x|}{t}\right)_+
+             \one_{\{\eta=\xi_{>t}(x,f)\}}\right)e_{\lambda_{x,\eta}} .
+\end{equation}
+The subtraction removes the coordinate available for a switch at the cursor. It affects only one tail at each nearby $x$.
+
+The difference $A_t(g)-A_t(e)$ has finite support and is a cocycle in the Hilbert sum over $(x,\eta)$. Indeed left multiplication by a fixed element permutes the indices $(x,\eta)$ via its base action on horizontal positions and tails. At each new index it also permutes the initial strings and adds a fixed binary configuration, hence permutes the unit vectors $e_\sigma$. The coefficient in~\eqref{eq:array} is unchanged at the corresponding index by the formula for the base action. These permutations compose by the group law. In particular the same permutation representation sends the array for $h$ to the array for $gh$ even though the arrays themselves need not be square summable.
+
+The switch at the cursor has zero effect because the coefficient vanishes there. Changing $f(z)$ can only change a tail at $x$ if $x-z>t$, when the coefficient is already one. Each shift changes at most $2t+2$ entries by at most $\frac{1}{t}$. Consequently
+\[
+           W(g)=\bigoplus_{t=2^j,\ j\ge0}
+                    \frac{\sqrt t}{1+j}\big(A_t(g)-A_t(e)\big)
+\]
+is a Lipschitz cocycle. For a fixed $x$ at most one of the $N_t(x)$ nonzero configurations has coefficient smaller than one at $g$. Every other one contributes at least one to the squared norm of the difference since its unit vector is orthogonal to $e_0$. We obtain
+\begin{equation}\label{eq:tails}
+             \sum_{t=2^j,\ j\ge0}\frac{t}{(1+j)^2}
+                       \sum_x(N_t(x)-1)_+\le\|W(g)\|^2.
+\end{equation}
+
+\subsection{Writing the occupied strings}
+
+We claim that, for $r$ from~\eqref{eq:far},
+\begin{equation}\label{eq:length}
+       |g|\lesssim r^2+
+                 \sum_{\substack{t\le4r\\t\text{ dyadic}}}
+                          t\sum_x(N_t(x)-1)_+ .
+\end{equation}
+At $x$ list the strings with nonzero lamps. Starting at $x$ with the base field zero, visit the leaves of the tree of these strings, reading offsets in decreasing order, returning along each edge after visiting its descendants. For an edge which sets bit $l$ to one, go to $x-l$, toggle the field there and return to $x$. Reverse this operation on the way back up the tree. A zero edge requires no operation. At a leaf switch the requested lamp. Thus each string is reached with exactly its prescribed bits, and the base field is again zero at the end.
+
+The cost can be estimated without paying for all the offsets separately at every leaf. Group the offsets $t<l\le2t$ into one level for each dyadic $t$. From one tail at level $2t$ to any of its children at level $t$, set all needed bits by a single trip from $x$ to $x-2t$ and back. The return in the tree undoes the same changes. There are $N_t(x)$ such children in total. The last possible offset $1$ and the switches at the leaves cost $O(N_1(x))$, since there are at most two leaves per tail there. This grouped traversal costs $O(\sum_{t\le4r}t N_t(x))$ with dyadic summation. Visit every required $x$ on one sweep, then supply the final base element in $O(r)$ steps. The contribution of one tail per $x$ costs at most $O(r^2)$ since $|x|\le2r$. This proves~\eqref{eq:length}.
+
+It follows from~\eqref{eq:far}--\eqref{eq:length} that
+\[
+                   |g|\lesssim r^2+\log^2(2+r)\|W(g)\|^2 .
+\]
+Adjoin the bounded cocycle of the regular representation to distinguish the finitely many short words. For $V\oplus W$ with this addition, every exponent less than $\frac{1-\epsilon}{2}$ follows from the last inequality. Letting $\epsilon$ decrease to zero proves the lower bound for compression.
+
+For the upper bound when the walk has positive speed, the sets $\bigcup_{|i|\le r}U_r a^i$ have equal-sized cosets and only the two ends can lose points under a generator. They are therefore a right F\o lner sequence. For any $1$-Lipschitz Hilbert map $F$, reflect attempted exits from one of these finite sets into holding and start uniformly there. For this stationary chain $Z_j$, diagonalizing its symmetric transition matrix gives
+\[
+       \EE\|F(Z_n)-F(Z_0)\|^2
+       \le n\EE\|F(Z_1)-F(Z_0)\|^2\lesssim n
+\]
+by $1-s^n\le n(1-s)$ on $[-1,1]$. At fixed $n$ the fraction of starting points at which reflection can occur tends to zero. Thus a compression exponent $a>\frac{1}{2}$ attained by $F$ would imply $(\EE|X_n|)^{2a}\le\EE |X_n|^{2a}\lesssim n$. This contradicts positive speed and completes Theorem~\ref{thm:example}.

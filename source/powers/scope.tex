@@ -1,0 +1,22 @@
+\section{Dimension, geometry and the exact sequence}\label{sec:scope}
+
+\subsection{The information in the exponent}
+
+When $2<d<3$, the law~\eqref{eq:gamma} gives the particular value $1-\frac{1}{\zeta(\frac{d}{2})}$. The exponent determines convergence of the Green series, and its sum depends on every term. The mixture in Section~\ref{sec:probability} alters that sum in both directions while preserving the exponent. At dimension two even convergence depends on a smaller term, which is why the logarithm in~\eqref{eq:log} changes the answer. For symmetric walks an exact criterion at that dimension, with no regularity assumption, is
+\[
+                   q=1\quad\Longleftrightarrow\quad
+                   \sum_{j\ge0}2^j p_{2\cdot2^j}=\infty .
+\]
+Indeed $p_{2n}$ is nonincreasing by spectral integration, the odd terms satisfy the bound in Section~\ref{sec:results}, and comparison on $[2^j,2^{j+1})$ gives the criterion. The first-return probabilities themselves are obtained recursively from
+\[
+              \PP(T=n)=p_n-\sum_{k=1}^{n-1}\PP(T=k)p_{n-k}.
+\]
+This is the decomposition at the first visit after time zero. For asymptotic ratios and conditioning on a bridge see \paperref{first}{thm:criterion}.
+
+\subsection{The metric and the allowed steps}
+
+The ordinary word metric on $\Z$ has linear ball growth. The examples vary the step law on this same group and allow unbounded steps. With finite second moment, $1-\widehat\mu(t)\le \frac{t^2\EE\xi_1^2}{2}$ by $1-\cos x\le \frac{x^2}{2}$. Integrating the even powers on $|t|\le \frac{c}{\sqrt n}$ yields $p_{2n}\gtrsim n^{-\frac{1}{2}}$, forcing recurrence. For a finer moment criterion on the line see \paperref{moments}{thm:line}. For changes of the law on finitely many integers, \paperref{perturbation}{thm:lattice} gives the exact limiting ratio at even times. In particular this ratio is one for two generating laws of infinite variance and equal period that coincide off a finite set. For simple walks with uniform ball growth and Gaussian bounds, \paperref{gaussian}{thm:real} treats exact return probabilities under a geometric restriction. The construction of \paperref{spheres}{thm:main} produces both behaviors at spectral dimension two with the same ball sizes at every center.
+
+\subsection{The restriction on the spectral measure}
+
+In Theorem~\ref{thm:moments} the spectral variable is uniform on a random interval starting at zero. It has a decreasing density away from a possible atom at zero. This forces $p_n\le\frac{1}{n+1}$ and explains the lower endpoint $d=2$ for~\eqref{eq:gamma} within this construction. For $0<d<2$ the derivative of the function in~\eqref{eq:gamma} is $-\Gamma(\frac{d}{2})x^{1-\frac{d}{2}}$ at $u=G_{\frac{d}{2}}(x)$, strictly decreasing. In fact the cosine coefficient at $k=2$ is then negative by the paired integral in Lemma~\ref{lem:circle}. Thus this particular arrangement of the spectral values fails. Testing another arrangement requires controlling the signs of its Fourier coefficients. For exact stretched exponential return sequences the positivity of the ordered transform and the restrictions on other arrangements are studied in \papercite{stable} and \papercite{threshold}.

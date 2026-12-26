@@ -1,0 +1,27 @@
+\section{Preserving all distances from the old vertices}\label{sec:common}
+
+We record a useful interpolation principle. It allows the same finite list of replacements to work on graphs of arbitrarily large resistance. The number of protected edges must be bounded.
+
+\begin{lemma}\label{lem:interp}
+Let a transient graph of maximum degree $D$ have a protected set $F$ of at most $f$ edges. Give the unprotected edges initial resistances $r_e\ge1$, bounded above, and the protected edges their own fixed resistances at least one. For an integer $K\ge1$ and a real $0<\ell\le\ell_0$, allow a choice $r_e+j_e\ell$ at each unprotected edge, $0\le j_e\le K$ integral. There is $N_0\le C(D,\ell_0)(1+f)$ such that, for any integer $0\le m\le K-N_0$, every resistance between the constant settings $j_e=0$ and $j_e=m$ is attained.
+\end{lemma}
+\begin{proof}
+Use Proposition~\ref{prop:tuning} with $B_0=1$, taking the maximum of its bounds for $|F|\le f$. Any minimizing unit current has magnitude at most one on every edge. On finite wired sets this follows by summing the net current across an intermediate voltage level between the endpoints of the edge. All currents there have the same sign. Pass to the limiting minimizing current using the proof of Lemma~\ref{lem:network} and uniqueness.
+
+List the unprotected edges and, in that order, raise each edge by $m$ steps of size $\ell$, one step at a time. The resistances to infinity converge monotonically to the upper setting. Each step increases the resistance to infinity by at most $\ell$, by \eqref{eq:step}. If the desired value is strictly below the upper setting, stop just before the first step exceeding it. The remaining difference is at most $\ell$. Proposition~\ref{prop:tuning} fills it with at most $N_0$ additional steps on each edge, within the allowed range. The upper setting itself is available.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:same}}
+
+Let $J=[q_0,q_1]\subset(q_*,1)$ and put $A_i=\frac{1}{D(1-q_i)}$ for $i=0,1$. Choose $H$ in Section~\ref{sec:prefix} so large that the bound in \eqref{eq:initial} with $M=M_D$ is strictly below $A_0$. Include the desired extra tree levels, and require $H>2M+2$ for the specified radius $M$. Fix the resulting $G_H$ and keep $F_H$ protected. If $b$ counts edges from the finite prefix $P_H$ to its complement, every unit flow has net current one across these $b$ edges. Thus setting all unprotected resistances to a common $r$ gives effective resistance at least $\frac{r}{b}$.
+
+Take $N_0$ in Lemma~\ref{lem:interp} with $f=|F_H|$ and $\ell_0=1$. Use Lemma~\ref{lem:grid} with $K\ge 2N_0+4$, $\eta=1$, $g\ge 2M+3$, and $K\ell>4bA_1+4$. This is a single choice of the finite pieces for the entire target interval. With $r(0)$ on all unprotected edges the resistance is below $A_0$. With $r(\lfloor \frac{K}{2}\rfloor)$ it is above $A_1$ by the cut bound. Lemma~\ref{lem:interp} realizes every desired resistance by selecting an index at each unprotected edge. Inserting the corresponding networks preserves regularity and gives the required $q$ by \eqref{eq:escape}.
+
+Use the old vertices as $V_0$. The distances between them are the shortest path distances on the old graph with lengths given by the common terminal distances and length one on protected edges. For $x\in V_0$ and an internal vertex $y$ of the replacement on an edge $\{v,w\}$,
+\[
+ d(x,y)=\min\{d(x,v)+d_{\rm int}(v,y),\
+               d(x,w)+d_{\rm int}(w,y)\}.
+\]
+Here $d_{\rm int}$ measures distance within the replacement. The formula follows by using the last entry into the replacement along a shortest path. Both terms are independent of the target, proving (ii) of Theorem~\ref{thm:same}. All replacements have a common finite diameter bound, proving (i). For (iii) use the target permutation of Lemma~\ref{lem:grid} in the source's own replacement, extended by the identity elsewhere. The exterior comparison in Section~\ref{sec:grids} shows that it preserves distances to all of $V_0$ and matches the distances from the source. To see the bi-Lipschitz bound, let $C$ be a common covering radius of $V_0$. For an edge $yz$ in one graph, take $x\in V_0$ with $d(x,y)\le C$. In any other graph $d'(y,z)\le d'(x,y)+d'(x,z)\le 2C+1$. Interchanging the graphs and summing along shortest paths proves (iv) for the identity. The original inclusion of $G_H$ gives common rooted quasi-isometry bounds. All varying edges lie beyond distance $M$ from the old vertices, so their labeled induced balls of radius $M$ agree.
+
+Any cycle of length at most $2M+1$ lies entirely in $P_H$ by (iii) of Lemma~\ref{lem:grid}, hence in $B$. A ball of integral radius $\lfloor M\rfloor$ which is not a tree has a cycle of length at most $2\lfloor M\rfloor+1$, by taking a breadth-first tree and one extra edge. Thus every center more than $M$ from $B$ sees a regular tree ball. The remaining centers and their balls lie within the common prefix, which contains the entire $2M$-neighborhood of $B$. This gives the last assertion.

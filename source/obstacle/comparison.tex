@@ -1,0 +1,106 @@
+\section{Occupation before stopping and finite return sums}\label{sec:comparison}
+
+Use the real inner product in $\ell^2(m)$. Let $f=\frac{\one_{\{o\}}}{m(o)}$, so $p_j=\ip{P^jf}{f}$ and $h(n)=\|P^nf\|_2^2$. Reversibility and contraction show that $h$ decreases.
+
+For each $v>0$, let $u_v$ be the density of the expected numbers of departures before the optimal stop that fills the allowance $\frac{m(x)}{v}$ at each site as early as possible. By \paperref{dimensions}{lem:cost}, the countable reversible chain and the lower bound on $m$ give a nonnegative finitely supported $u_v$ with
+\begin{equation}\label{eq:obstacle}
+ \|u_v\|_{1,m}=T(v),\qquad \eta_v=f-(I-P)u_v,\qquad
+ 0\le\eta_v\le1/v,\qquad \eta_v=1/v\ \text{on }\{u_v>0\}.
+\end{equation}
+Here $\eta_v$ is the terminal density and integrates to one. Iterating $u\mapsto (f+Pu-\frac{1}{v})_+$ from zero gives $u_v$ in the limit, so $u_v$ increases with $v$. Its maximum is $U(v)=u_v(o)$, since at any other point with $u_v(x)>0$ one has $u_v(x)=Pu_v(x)-\frac{1}{v}$.
+
+The energy $\cE(g)=\ip{g}{(I-P)g}$ satisfies
+\[
+ \cE(u_v)=U(v)-T(v)/v
+ =\max_{g\ge0,\,g\in\ell^1(m)}
+    \{2g(o)-2\|g\|_{1,m}/v-\cE(g)\}.
+\]
+Indeed the expression in braces is at most $2\ip{g}{(I-P)u_v}-\cE(g)=\cE(u_v)-\cE(g-u_v)$, with equality at $u_v$. Comparing the two optimizers for $w<v$ gives
+\[
+ 2(1/w-1/v)T(w)\le\cE(u_v)-\cE(u_w)\le2(1/w-1/v)T(v).
+\]
+Sum on partitions in the variable $\frac{1}{v}$, starting where $v\le m(o)$ and the cost is zero. Since $T$ is monotone, these sums yield
+\begin{equation}\label{eq:U}
+ U(v)=2\int_0^v T(y)\frac{\dd y}{y^2}+\frac{T(v)}{v},
+ \qquad
+ \frac{T(v)}{v}\le U(v)-U(v/2)\le\frac{3T(v)}{v}.
+\end{equation}
+
+\begin{proposition}\label{prop:finite}
+For $n\ge1$ and $v>0$,
+\begin{equation}\label{eq:finite}
+ U(v)-\sqrt{h(n)U(v)T(v)}\le S_n\le U(v)+n/v .
+\end{equation}
+For $n\ge2$ and all $v,w>0$,
+\begin{align}
+ n h(n)&\le 6\big(U(v)-U(w)+2n/v\big)+9U(w)T(w)/n,\label{eq:window}\\
+ T(v)&\le4v^2U(v)h(n)\qquad\text{if }T(v)\ge4n.\label{eq:direct}
+\end{align}
+\end{proposition}
+\begin{proof}
+Pair the equation for $\eta_v$ in \eqref{eq:obstacle} with $P^jf$ and sum to obtain
+\[
+ S_n=U(v)-\ip{P^nf}{u_v}+\sum_{j<n}\ip{P^jf}{\eta_v}.
+\]
+The last sum lies in $[0,\frac{n}{v}]$. For the middle term use $\|u_v\|_2^2\le U(v)T(v)$ and Cauchy--Schwarz. This proves \eqref{eq:finite}. There are at least $\frac{n}{3}$ even times between $n$ and $2n-1$ for $n\ge2$, so
+\[
+ n h(n)\le3(S_{2n}-S_n)
+ \le3\big(U(v)-U(w)+2n/v\big)+3\sqrt{h(n)U(w)T(w)}.
+\]
+Twice the last term is at most $n h(n)+\frac{9U(w)T(w)}{n}$, giving \eqref{eq:window}. For the lower bound apply \eqref{eq:finite} twice at time $n$. By \eqref{eq:U},
+\[
+ \frac{T(v)}v\le U(v)-U(v/2)\le \sqrt{h(n)U(v)T(v)}+2n/v.
+\]
+If $T(v)\ge4n$, move $\frac{2n}{v}$ to the left and square.
+\end{proof}
+
+\subsection{Exit times and a lower bound at longer times}
+
+Fix $v$ with $T(v)>0$. Kill the chain on leaving $D=\{u_v>0\}$ and write $P_D$ for its transition matrix on $D$, $G_D=(I-P_D)^{-1}$ and $\one_D$ for the constant one there. Irreducibility and finiteness of $D$ give a positive probability of exit in a bounded number of steps uniformly on $D$, so $G_D=\sum_{j\ge0}P_D^j$. In particular $G_D\one_D$ is the mean time to exit.
+
+\begin{lemma}\label{lem:exit}
+For $B>1$,
+\begin{equation}\label{eq:exit}
+ \ip{\one_D}{G_D\one_D}\ge\frac{v(T(v)-T(v/B))}{B-1},
+ \qquad \|G_D\one_D\|_\infty\le2v U(2v).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:killed}
+ h(n)\ge v^{-2}\ip{\one_D}{P_D^{2n}\one_D}\qquad(n\ge1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $D$, $(I-P_D)u_v=f-\frac{\one_D}{v}$. Restriction of a nonnegative function to $D$ can only increase its value under $I-P$ at points of $D$, when $P$ is replaced by $P_D$. Hence
+\[
+ (I-P_D)u_{v/B}\ge f-B\one_D/v,\qquad
+ (I-P_D)u_{2v}\ge f-\one_D/(2v).
+\]
+Apply $G_D$ and subtract the corresponding identity at $v$. The first comparison gives $T(\frac{v}{B})\ge T(v)-\frac{(B-1)\ip{\one_D}{G_D\one_D}}{v}$. The second gives $G_D\one_D\le2v(u_{2v}-u_v)$ on $D$.
+
+For \eqref{eq:killed}, $P^n f\ge P_D^nf$ on $D$. Expand the squared norm of $P_D^nf$ using $f=\frac{\one_D}{v}+(I-P_D)u_v$. The cross term equals
+\[
+ \frac2v\ip{P_D^{2n}(I-P_D)\one_D}{u_v}\ge0
+\]
+because $(I-P_D)\one_D\ge0$. Keeping the squared norm of the first summand gives \eqref{eq:killed}.
+\end{proof}
+
+\begin{proposition}\label{prop:twocaps}
+Let $0<w<v$ with $T(v)>0$, $0<q<1$ and $n\ge1$. Then either
+\begin{equation}\label{eq:either}
+ v h(n)\ge q^n
+ \quad\text{or}\quad
+ T(v)-T(w)\le\frac{2v}{w(1-q)}+v^2h(n)U(v).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $X_j=\ip{\one_D}{P_D^j\one_D}$ for the mass still in $D$ at time $j$ when the initial distribution is $m$ restricted to $D$, without normalization. Thus $X_0\le v$ and $X_j$ decreases. Put $\Delta=u_v-u_w$ on $D$. As in the proof of Lemma~\ref{lem:exit},
+\[
+ (I-P_D)\Delta\le (1/w-1/v)\one_D\le\one_D/w.
+\]
+Pair this inequality with $P_D^j\one_D$ and sum over $0\le j<2n$. Both departure densities vanish off $D$ and $\Delta\le U(v)$, so
+\begin{equation}\label{eq:survival}
+ T(v)-T(w)\le\frac1w\sum_{j<2n}X_j+U(v)X_{2n}
+ \le\frac2w\sum_{i<n}X_{2i}+U(v)X_{2n}.
+\end{equation}
+If $v h(n)<q^n$, then \eqref{eq:killed} gives $X_{2n}<vq^n$. For $0\le i\le n$ we also have $X_{2i}\le vq^i$. Indeed Cauchy--Schwarz gives $X_{2i}^2\le X_{2i-2}X_{2i+2}$ for $i\ge1$ by pairing $P_D^{i-1}\one_D$ and $P_D^{i+1}\one_D$. A first crossing of the geometric bound would give $X_{2i}>qX_{2i-2}$ and propagate this strict inequality to time $2n$. Summing the geometric bound in \eqref{eq:survival} and using $X_{2n}\le v^2h(n)$ proves \eqref{eq:either}.
+\end{proof}

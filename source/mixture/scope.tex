@@ -1,0 +1,46 @@
+\section{A second contribution at the limiting exponent}\label{sec:scope}
+
+The condition $u_i=o(i^{-1-\frac{1}{\gamma}})$ in Corollary~\ref{cor:rapid} separates two effects. The first-order change of the intensity only involves the mean length of a returning excursion. At the limiting power, much longer excursions can contribute a further constant even though this mean is finite. We compute it for the construction of Section~\ref{sec:threshold}.
+
+\begin{proposition}\label{prop:extra}
+Take $\alpha=1+\frac{1}{\gamma}$ in \eqref{eq:blocktimes}. Under $\nu_{n_j}$, $z\log n_j\to1$ in probability. Nevertheless, along any subsequence with $\theta_{n_j}\to\theta\in(0,\infty)$ the limiting law of $H_r$ is Poisson with mean
+\begin{equation}\label{eq:extra}
+       \theta\exp\left(
+           \frac1{\lambda q}\left(\sum_{i\ge1}i v_i+
+                   \frac{\ell^2}{2(1-2^{-\gamma/(1+\gamma)})}\right)
+                         \right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $n=n_j$. Now $s_j\log n\to1$ and $s_j T_j=T_j^{1-\gamma}\to\infty$. The index $K=\lceil(1+\gamma)\log_2 n\rceil$ lies in the $j$th block and gives
+\[
+                     u_n\gtrsim n^{-1-\gamma} e^{-n s_j}.
+\]
+It follows that under the weighting by $x^n$ the mass of $z>s_j+\frac{(\log n)^2}{n}$ tends to zero. The mass of $z<s_j$ is at most $\frac{2^{-k_{j+1}}}{u_n}=o(1)$. The same statements hold for $\nu_n$ by Lemma~\ref{lem:bulk}. Thus $z\log n\to1$ and in evaluating the intensity we can replace $z$ by $s_j$ with relative error $o(1)$ by \eqref{eq:lip} on this event of probability tending to one.
+
+We first compute the error of linear approximation using the ordinary returns. In
+\begin{equation}\label{eq:remainder}
+          (\log n)\sum_{i\le S} u_i(e^{i s_j}-1-i s_j)
+\end{equation}
+the earlier blocks contribute at most $C(\log n)s_j^2 s_{j-1}^{-3}=o(1)$, since $\frac{s_j}{s_{j-1}^3}\to0$ by \eqref{eq:blocktimes}. Indeed their $u_i$ contribution is bounded by $e^{-i s_{j-1}}$, and $e^t-1-t\le t^2e^t$ for $t\ge0$. The later blocks cost at most $(\log n)S e^{S s_j}2^{-k_{j+1}}=o(1)$.
+
+In the current block write $k=k_j+l$ and $a_l=2^{-\frac{l}{1+\gamma}}$. By \eqref{eq:blocks} the contribution of this block to \eqref{eq:remainder} is
+\[
+   \frac{(\log n)m_j T_j}{2}
+      \sum_{0\le l<k_{j+1}-k_j}2^{-l}\,
+        \frac1{T_j}\sum_{i=1}^{S} e^{-a_l i/T_j}
+                            \big(1-(1+i s_j)e^{-i s_j}\big).
+\]
+For fixed $l$ the normalized inner sum tends to $\frac{1}{a_l}$. Indeed $\frac{S}{T_j}\to\infty$, so the sum without the subtracted terms has this limit by a geometric series. The subtracted terms cost $O(\frac{1}{s_j T_j})$. The normalized sum is at most $\frac{1}{a_l}$, and $\sum_l\frac{2^{-l}}{a_l}$ converges. Since $(\log n)m_jT_j\to1$, expression \eqref{eq:remainder} tends to $\frac{1}{2(1-2^{-\frac{\gamma}{1+\gamma}})}$.
+
+For each fixed $i$ the summand of \eqref{eq:remainder} tends to zero, including its factor $\log n$. Replacing $u_i$ by $v_i$ therefore multiplies the limit by $\ell^2$, since $\frac{v_i}{u_i}\to\ell^2$ and the summands are nonnegative. Finally $\sum_{i>S} v_i=o(\frac{1}{\log n})$ and $\sum_{i>S} i v_i=o(1)$ by \eqref{eq:blockbounds} at $\alpha>2$. We obtain
+\[
+       (\log n)(q_n(s_j)-q)\longrightarrow
+                      \sum_{i\ge1}i v_i+\frac{\ell^2}{2(1-2^{-\gamma/(1+\gamma)})}.
+\]
+Use $\frac{r}{\log n}\to\frac{1}{\lambda}$ and Theorem~\ref{thm:main} to conclude.
+\end{proof}
+
+The extra term comes from gaps of order $T_j$, larger than $\log n_j$. The unweighted first moment controls shorter gaps. On the longer ones the exponential factor cancels the common decay $e^{-i s_j}$ of the block, leaving the full series of smaller spectral scales. Keeping the truncated sum in \eqref{eq:intensity} accounts for both contributions. A reduction to the first moment requires an estimate on that remaining part of the spectrum, as in \eqref{eq:taylor}.
+
+The power gain in \eqref{eq:mid} is used in another place as well. In Lemma~\ref{lem:separate} the inverse procedure for deleting loops requires the gain in the sum over a long gap to outweigh the $O(\log n)$ possible positions of that gap. The proof also needs the number of steps whose weights are changed by the local tests to be small. A bound on the tail of the midpoint probabilities at a suitable window could replace the power bound in these comparisons, provided the two-site estimate and the spectral truncation remain uniform at that window. Mere summability gives no such rate at a prescribed power of $\log n$. For the first-return ratio alone the criterion of \paperref{transitive}{thm:criterion} uses an iterated limit and imposes no prescribed relation between the two lengths.

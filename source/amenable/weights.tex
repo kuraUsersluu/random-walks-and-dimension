@@ -1,0 +1,57 @@
+\section{Energy after a change of weights}\label{sec:weights}
+
+The ratio $g=\frac{f}{M}$ compares the vector $f$ with the norms of the columns. The two estimates below show that this ratio varies little across edges while $F=f\sqrt g$ has energy of order at least $\epsilon A$ when $L$ is large enough.
+
+\begin{lemma}\label{lem:weights}
+Under the hypotheses of Lemma~\ref{lem:columns}, for every integer $l\ge1$,
+\begin{align}
+ \frac12\sum_{z,y} Q^l(z,y)M_zM_y(g_z-g_y)^2
+ &\le C l^2 A/L , \label{eq:change}\\
+ \langle F,(I-Q)F\rangle&\ge\epsilon A-\sigma/L . \label{eq:lower}
+\end{align}
+Moreover, if $0\le B(z,y)\le Q^l(z,y)$ entrywise, then
+\begin{equation}\label{eq:B}
+ \langle fg,Bf\rangle\le\bigl(\|B\|_{2\to2}+C l/L\bigr) A .
+\end{equation}
+\end{lemma}
+\begin{proof}
+All expansions of nonnegative sums below are justified by Tonelli. The functions $f,M,F,fg$ are square summable by \eqref{eq:norm}, and the kernels $Q^l$ are nonnegative contractions, so the pairings are absolutely convergent. In particular, expanding the square in \eqref{eq:change} gives
+\[
+ \frac12\sum_{z,y} Q^l(z,y)M_zM_y(g_z-g_y)^2
+ =\langle fg,Q^lM\rangle-\langle f,Q^lf\rangle.
+\]
+The last inner product is at least $\lambda^l$ by Jensen's inequality for the spectral measure of $f$. In the first term expand
+\[
+ Q^lM=\lambda^l M+\sum_{i=0}^{l-1}\lambda^{l-1-i}Q^i J .
+\]
+Since $\langle fg,M\rangle=1$, the leading terms cancel in the upper bound. For each remaining term use $fg\le \frac{f}{L}$ and positivity to get
+\[
+ \begin{aligned}
+ \langle fg,Q^iJ\rangle
+ &\le L^{-1}\langle Q^if,J_+\rangle\\
+ &\le L^{-1}\bigl(\langle f,J_+\rangle+2i\sigma\|M\|_2\bigr)
+ \le C(i+1)A/L .
+ \end{aligned}
+\]
+Here $\|Q^if-\lambda^i f\|_2\le i\sigma$ by telescoping, $\|J_+\|_2\le2\|M\|_2$, and the last step uses Lemma~\ref{lem:columns}. This proves \eqref{eq:change}.
+
+For \eqref{eq:lower} expand
+\[
+ \langle F,(I-Q)F\rangle-\langle fg,(I-Q)f\rangle
+ =\tfrac12\sum_{z,y}Q(z,y)f_z f_y(\sqrt{g_z}-\sqrt{g_y})^2\ge0 .
+\]
+As $\langle fg,f\rangle=A$ and $\|fg\|_2\le\frac{1}{L}$, the second inner product on the left is at least $\epsilon A-\frac{\sigma}{L}$.
+
+Finally $g_z^2g_y-(g_zg_y)^{\frac{3}{2}}\le g_z g_y|g_z-g_y|$. Consequently
+\[
+ \begin{aligned}
+ \langle fg,Bf\rangle
+ &\le\langle F,BF\rangle+
+     \sum_{z,y}Q^l(z,y)M_zM_y g_zg_y|g_z-g_y|\\
+ &\le \|B\|_{2\to2}A+
+ \left(\sum_{z,y}Q^l(z,y)M_zM_y(g_z-g_y)^2\right)^{1/2}
+ \langle fg,Q^l(fg)\rangle^{1/2}.
+ \end{aligned}
+\]
+Use \eqref{eq:change} and $\|fg\|_2^2\le \frac{A}{L}$ to obtain \eqref{eq:B}. Domination by $Q^l$ ensures boundedness of $B$ on counting $\ell^2$, without a symmetry assumption.
+\end{proof}

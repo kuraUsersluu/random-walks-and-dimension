@@ -1,0 +1,69 @@
+\section{Localization of total energy}\label{sec:global}
+
+\begin{lemma}\label{lem:localize}
+Assume \eqref{eq:vd} and \eqref{eq:cut} with $\alpha\le\beta$. At each fixed $A\ge3$, condition \eqref{eq:global} implies \eqref{eq:local}. The constants in \eqref{eq:local} depend only on $p,C_V,C_{\rm cut}$ and the lower bound constant in \eqref{eq:global}. The implication also holds if both tests are restricted to continuous functions.
+\end{lemma}
+
+\begin{proof}
+Fix $A\ge3$ and $x,y,r,u$ as in \eqref{eq:local}. By contraction we can assume $0\le u\le1$. Average $N$ cutoffs $\psi_i$ from \eqref{eq:cut} centered at $x$ with radii $t_i=2\cdot4^i r$, $0\le i<N$. When $t_i>2\diam X$, use the constant one supplied by \eqref{eq:cut} for a ball of radius $2\diam X$. The energy measures of the cutoffs are supported on the disjoint closed annuli $t_i\le d(x,\cdot)\le 2t_i$. Thus for $\eta=N^{-1}\sum_i\psi_i$,
+\[
+ \cE(\eta)=N^{-p}\sum_i\cE(\psi_i)
+ \le C_V C_{\rm cut} N^{1-p} H(x,r),
+\]
+where we used $H(x,t_i)\le C_V H(x,r)$ since $\alpha\le\beta$. The function $v=\min\{u,\eta\}$ has the same prescribed values and vanishes outside the closed ball of radius $4^N r$ about $x$. By the formula for the minimum and locality,
+\[
+ c_A^{1/p}H(x,r)^{1/p}\le \cE(v)^{1/p}
+ \le \energy u(B(x,2\cdot4^N r))^{1/p}+\cE(\eta)^{1/p}.
+\]
+Choose $N=N(A)$ so the last term is at most half the left side. This gives \eqref{eq:local}.
+\end{proof}
+
+With \eqref{eq:core}, the lemma and Theorem~\ref{thm:main} prove the first assertion of Theorem~\ref{thm:global}, since \eqref{eq:local} always implies \eqref{eq:global}.
+
+We give two examples with $\alpha>\beta$. Both use the zero-capacity obstruction to local Poincar\'e inequalities in the spirit of the bow-tie criterion of Bj\"orn, Bj\"orn and Christensen \cite[Theorem~1.1]{BBC}. In our examples both sides of the identified point remain connected to each other away from that point. The long route joining them retains a lower bound for total energy.
+
+\input{circle}
+
+The second construction gives Ahlfors regular measures.
+
+\begin{proposition}\label{prop:pinch}
+For each integer $d\ge2$ and $1<p<d$ there exists a compact geodesic Ahlfors $d$-regular space carrying a regular local $p$-Dirichlet structure with a dense Lipschitz core and satisfying \eqref{eq:cut} for $\beta=p$. For any two distinct centers at distance $r$ and every $A\ge3$, the infimum of the total energy over the tests in \eqref{eq:global} is comparable to $(\frac{r}{A})^{d-p}$. The space fails \eqref{eq:pi}.
+\end{proposition}
+
+\begin{proof}
+Let $Y=[0,1]^d$ with Euclidean distance and volume measure. Identify two distinct interior points $a,b$ to a point $o$ and let $\pi:Y\to X$ be the quotient. Give $X$ the pushforward measure and the distance
+\[
+ d_X(\pi z,\pi w)=\min\{|z-w|,\,|z-a|+|b-w|,\,|z-b|+|a-w|\}.
+\]
+The shortest of the three paths projects to a minimizing path, so $X$ is geodesic. The preimage of a ball about $\pi z$ contains the relative ball of the same radius at $z$ and is covered by three such balls at $z,a,b$. This proves Ahlfors regularity.
+
+Since the identification is null, pullback identifies the $L^p$ spaces isometrically. Set
+\[
+ \F=\{u:u\circ\pi\in W^{1,p}(Y)\},\qquad
+ \energy u=\pi_*(|\nabla(u\circ\pi)|^p\,dz),\qquad
+ \cE(u)=\energy u(X).
+\]
+The Sobolev norm gives completeness, and gradient locality, contraction and the seminorm inequality give the corresponding energy properties. For lower semicontinuity on a Borel set, pass along a subsequence realizing the lower limit to weak convergence of gradients in $L^p(Y)$, using the uniform total energy bound and strong $L^p$ convergence of functions. Restriction to the preimage of the set preserves weak convergence.
+
+Smooth functions on a neighborhood of $Y$ are dense in $W^{1,p}(Y)$ by reflection across the sides and mollification. For each smooth function multiply by cutoffs that vanish within distance $\delta$ of $a,b$ and are one outside distance $2\delta$, with Lipschitz constants at most $\frac{2}{\delta}$. The $p$-th power of the gradient error is $O(\delta^d+\delta^{d-p})$ in integral. These approximants descend to Lipschitz functions on $X$ by the distance formula. Lipschitz functions are also uniformly dense in $C(X)$, for instance by infimal convolution with $n d_X$. This verifies regularity and \eqref{eq:core}. Cutoffs linear in distance between radii $r$ and $2r$ give \eqref{eq:cut}.
+
+We verify \eqref{eq:global} directly. Write $v=u\circ\pi$ and let $v_D$ denote the volume average over $D\subset Y$. For $z\in Y$ and $0<s<\diam Y$,
+\begin{equation}\label{eq:avg}
+ |v_{Y\cap B_{\R^d}(z,s)}-v_Y|
+     \le C_{d,p} s^{1-d/p}\|\nabla v\|_{L^p(Y)} .
+\end{equation}
+Indeed, every relative ball $D$ is convex and
+\[
+ \int_D|v-v_D|\,dz\le 2^d\diam(D)\int_D|\nabla v|\,dz .
+\]
+For smooth $v$ integrate the gradient along each segment between two points of $D$ and average. On the first half of the segment change the first endpoint to the running point, and on the second half change the second endpoint. Both inverse Jacobians are at most $2^d$. Density gives the inequality for $v\in W^{1,p}$. Hence the averages on consecutive relative balls of radii $t,2t$ differ by at most $C t^{1-\frac{d}{p}}\|\nabla v\|_p$, by the volume lower bound for the smaller ball. Summing from $s$ until the ball covers $Y$ gives \eqref{eq:avg} because $p<d$.
+
+If the prescribed values hold on both quotient balls of radius $\frac{r}{A}$, they hold on the relative balls at any two lifts. The two averages differ by one, so \eqref{eq:avg} gives
+\[
+ \cE(u)\ge c_{d,p}(r/A)^{d-p}\ge c'_{d,p} A^{p-d}H(x,r).
+\]
+For the reverse estimate use the distance cutoff at radius $\frac{r}{A}$ about $x$. The open ball about $y$ is disjoint from $B(x,\frac{2r}{A})$, and the cutoff has energy at most $C_{d,p}(\frac{r}{A})^{d-p}$.
+
+Finally, take $v$ smooth, equal to one near $a$ and zero near $b$. Its $L^p$ class defines a member $u\in\F$. For each fixed $\Lambda$ and all sufficiently small $R$, $\energy u(B(o,\Lambda R))=0$, while $u$ takes both values on subsets of positive measure in $B(o,R)$. This precludes \eqref{eq:pi} and proves the last assertion of Theorem~\ref{thm:global}. The same failure follows by approximating this $u$ in $\F$ by the Lipschitz functions constructed above.
+\end{proof}
+

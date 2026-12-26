@@ -1,0 +1,56 @@
+\section{The cost of a smaller maximum}\label{sec:deviations}
+
+Assume $\Int_n\to\infty$. By \eqref{eq:upper} with $s=0$, since $H_r=0$ implies $Z=0$,
+\[
+       \PP_n(M_n<r)\le\nu_n(e^{-(1-o(1))\mu})+O(e^{-cna})
+                      \le e^{-(1-o(1))\Int_n}+O(e^{-cna}).
+\]
+The second inequality uses concavity of $x^{1-\eta}$ on $[0,1]$ for small $\eta>0$. The last error is negligible since $\Int_n\le\mu(b)\le n^{1-10\epsilon}$.
+
+For the lower bound, the cost of selecting a small spectral parameter and the cost of removing frequent visits can be kept separate. Put
+\[
+        J(z)=-\log\nu_n([0,z]),\qquad
+        F_n=\inf_{0\le z\le b}\big(J(z)+\mu(z)\big),
+\]
+using $-\log0=\infty$. Then
+\begin{equation}\label{eq:variational}
+                 F_n-\log(1+F_n)\le\Int_n\le F_n.
+\end{equation}
+Indeed the contribution of $[0,z]$ to the integral of $e^{-\mu}$ is at least $e^{-J(z)-\mu(z)}$. In the other direction $\nu_n\{\mu\le t\}\le\min(1,e^{t-F_n})$ since $\mu$ is continuous and nondecreasing. Integration against $e^{-t}\dd t$ gives \eqref{eq:variational}. Choose $z_0$ with $J(z_0)+\mu(z_0)\le F_n+1$. In particular
+\[
+              J(z_0)\le1+\mu(b),\qquad
+              J(z_0)+\mu(z_0)\sim\Int_n .
+\]
+
+\subsection{A class of paths for deletion of loops}
+
+Take $W$ from \eqref{eq:cutweight}. By \eqref{eq:marks} and \eqref{eq:selector},
+\[
+             \EE_n W(B)\ge(1-o(1)) e^{-J(z_0)} .
+\]
+Under $\PP_W$ the probability that $\frac{B}{m}>p(z_0)+2\delta$ tends to zero. Indeed the weight on this event is at most $e^{-m\delta^2}$, and $J(z_0)=o(m\delta^2)$. From \eqref{eq:twostep} and Chebyshev's inequality we conclude that with probability tending to one under this law,
+\[
+            B_2/n\le u_2 e^{2z_0}+o(1/S).
+\]
+For example take the deterministic error $2\delta+n^{-\frac{\epsilon}{4}}$.
+
+Let $d$ be the larger of two and the smallest positive odd return length, using $d=2$ if no such length exists. Proposition~\ref{prop:counts} applied to $r-d$ gives
+\[
+             \EE_W H_{r-d}\lesssim \mu(b)\le n^{1-10\epsilon}
+\]
+since $q_n$ is uniformly bounded below. We may take the lower and upper multiples of $\log n$ used in fixing $\epsilon$ to cover this level as well. Hence $r^2 S^2 H_{r-d}=o(n)$ with probability tending to one. Combine these bounds with \eqref{eq:range} for a sufficiently large fixed $C_0$. The resulting class has $\PP_n$-probability at least $(1-o(1))e^{-J(z_0)}$, since $W\le1$.
+
+\subsection{Restoration at the selected parameter}
+
+We use \paperref{occupation}{prop:restore}. Its conclusion for a class of probability $\eta$ satisfying the three bounds just proved is
+\begin{equation}\label{eq:delete}
+      \PP_n(M_n<r)\ge c\eta\exp\big(-(1+o(1))n\ell q_n(z_0)^{r-1}\big),
+\end{equation}
+provided $z_0\to0$, $q_n(z_0)\to q$ and $r\sum_{i\le S} i v_i e^{i z_0}=O(S)$. The first two properties follow from Lemma~\ref{lem:bulk}, and the last sum with its factor $r$ is $O(r S^{1-\gamma})=o(S)$ by \eqref{eq:tilted}. In that comparison the upper bound on $B_2$ controls the number of possible reversals when inserting loops to restore the duration. A loop of length $i$ costs the factor $e^{i z_0}$ to leading order. This is the same factor as in the spectral calculation for a deleted loop.
+
+Using the class just constructed, \eqref{eq:delete} gives
+\[
+        -\log\PP_n(M_n<r)\le J(z_0)+(1+o(1))\mu(z_0)+O(1)
+                              \sim\Int_n.
+\]
+Together with the upper probability estimate and Section~\ref{sec:distribution} this proves \eqref{eq:tails} in all regimes, completing Theorem~\ref{thm:main}.

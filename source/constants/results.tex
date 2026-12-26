@@ -1,0 +1,73 @@
+\section{The coefficient and its optimality}\label{sec:results}
+
+Let $X_n=\xi_1\cdots\xi_n$ be a walk on a countable group from $X_0=e$ with independent increments of a common law $\mu$. Write
+\[
+              p_n=\mu^{*n},\qquad a_n=-\log\|p_n\|_\infty .
+\]
+The sequence $a_n$ is nondecreasing. For symmetric $\mu$, Cauchy--Schwarz gives $a_{2n}=-\log p_{2n}(e)$. All logarithms are natural unless a base is specified. Use $H$ for Shannon entropy. When $H(\mu)<\infty$ write $h=\lim_n \frac{H(X_n)}{n}$, which exists by subadditivity.
+
+For a walk of arbitrary step entropy we use the tail $\mathcal T=\bigcap_{n\ge1}\sigma(X_n,X_{n+1},\ldots)$. Define the mutual information
+\[
+       I(\xi_1;\mathcal T)=
+          \sup_{Y=f(\xi_1)}\big(H(Y)-H(Y\mid\mathcal T)\big)
+\]
+over all finite-valued observations of the first increment. Conditional entropy is the mean entropy of the conditional law. This quantity agrees with $h$ when $H(\mu)<\infty$, as recalled in Section~\ref{sec:information}.
+
+\begin{theorem}\label{thm:series}
+For every $0<d<I(\xi_1;\mathcal T)$,
+\begin{equation}\label{eq:series}
+         \sum_{n\ge1}\frac1n
+                     \exp\left(-\frac{a_n^2}{4dn}\right)<\infty .
+\end{equation}
+In fact the dyadic maxima satisfy
+\begin{equation}\label{eq:dyadic}
+         \sum_{j\ge0}\ \max_{2^j\le n<2^{j+1}}
+                     \exp\left(-\frac{a_n^2}{4dn}\right)<\infty .
+\end{equation}
+\end{theorem}
+
+Zhao \cite[Theorem~1]{Z} proves that a bounded subsequence of $\frac{a_n}{\sqrt n}$ implies triviality of the tail, even without symmetry. The information bound in \paperref{peres}{thm:information} implies convergence of a dyadic series for some positive coefficient in the exponent when the tail retains information. We determine a coefficient in terms of the amount of information, by distinguishing the longest among certain blocks of small endpoint probability.
+
+The corresponding finite-time estimate gives an entropy bound from a return estimate on many scales. We formulate it with a sum over logarithmic intervals. An upper bound for all large $n$ is sufficient for the hypothesis.
+
+\begin{theorem}\label{thm:rate}
+Suppose $0\le\gamma\le\frac{1}{2}$ and $K\ge0$. Assume that for each $K'>K$,
+\begin{equation}\label{eq:many}
+      \sum_{\substack{N^{3/4}\le n\le N^{7/8}\\
+                    a_n\le K'\sqrt n(\log\log n)^\gamma}}
+                           \frac1n=(\log N)^{1+o(1)} .
+\end{equation}
+Then every fixed finite-valued $Y=f(\xi_1)$ satisfies
+\begin{equation}\label{eq:info}
+        \limsup_{N\to\infty}\frac{(\log\log N)^{1-2\gamma}}N
+                \sum_{i=1}^N I(Y;X_i)\le K^2/4 ,
+\end{equation}
+where $I(Y;X_i)=H(Y)-H(Y\mid X_i)$. If $H(\mu)<\infty$, then with $B=-\log\mu(\xi_1)$,
+\begin{equation}\label{eq:rate}
+       \frac{H(X_N)}N
+          \le (K^2/4+o(1))(\log\log N)^{2\gamma-1}
+                                      +\EE[B\one_{\{B>N^{1/4}\}}].
+\end{equation}
+In particular, $\EE[B(\log\log(e^e+B))^{1-2\gamma}]<\infty$ implies
+\[
+           \limsup_{N\to\infty}(\log\log N)^{1-2\gamma}
+                            \frac{H(X_N)}N\le K^2/4 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+For each $0\le\gamma\le\frac{1}{2}$ and $0<c<1$, there is a symmetric walk of full support on the affine group over $\bigcup_{j\ge0}\mathbb F_{2^{2^j}}$ with the following properties. It has $\EE B^2<\infty$, satisfies~\eqref{eq:many} with $K=2\sqrt{c\log2}$ and has
+\begin{equation}\label{eq:exact}
+          H(X_n)\sim(c\log 2)\, n(\log\log n)^{2\gamma-1}.
+\end{equation}
+\end{theorem}
+
+In particular the coefficient $\frac{1}{4}$ in the entropy conclusion of Theorem~\ref{thm:rate} is optimal. When $\gamma=\frac{1}{2}$ these examples have $h=c\log2$, and~\eqref{eq:series} diverges for every $d>h$. Indeed choose $K'>K$ with $(K')^2<4d$. On the indicated intervals the sum in~\eqref{eq:series} is bounded below by $(\log N)^{1-\frac{(K')^2}{4d}+o(1)}$. Hence $h$ is exactly the supremum of the $d$ for which the series converges.
+
+\subsection*{The two terms in the coefficient}
+
+Fix a threshold $d$ per step. A block of length $m$ whose product has probability below $e^{-dm}$ can be used to reach a prescribed endpoint at cost at least $dm$ on the logarithmic scale, since all other increments determine its product. If we choose a longest such block among a list of lengths, then at the next length $m'$ every tested block must have product of probability at least $e^{-dm'}$. Denote the chance of this last event by $q_{m'}$. Disjoint blocks outside the chosen one give an additional cost of about $-(\frac{n}{m'})\log q_{m'}$. The two terms together explain the factor four, since
+\[
+                      dm+(n/m)\log(1/q)\ge2\sqrt{dn\log(1/q)}.
+\]
+The proof selects a list with $m'$ close to $m$ on the relevant scale. The converse uses the nested fields of \papercite{fields}. We keep track of the dimension retained by a random interval at each level, truncating this dimension at a decreasing proportion of the interval length.

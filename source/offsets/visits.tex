@@ -1,0 +1,65 @@
+\section{Visits to one position}\label{sec:visits}
+
+We give a way of sampling the steps that leaves some switches unrevealed. Replace the original law by its half-lazy version and take a fixed convolution power. Its support can then be made to contain the identity and the five basic generators. Write the new step as a random word, with the following two marked choices, each of positive probability.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item With a fair coin, do nothing or make the additive switch.
+\item With a fair coin, increase or decrease the integer field at the cursor by one.
+\end{enumerate}
+Subtract a small positive multiple of each of these symmetric laws and use fixed words for the residual steps. Keep positive probability of each unit shift. In particular the cursor is a symmetric walk on $\Z$ with bounded steps, with positive mass on each of $1,-1$. Let $B_0\ge1$ be an integer bounding the lengths of all step words. We call the two types additive and integer marks.
+
+Write $(f_t,Z_t)$ for the base element just before the word at time $t$, starting at time zero. Conditional on the types and on all words except the coins of the additive marks, the entire base path is fixed. The endpoint over $N$ words then has entropy
+\begin{equation}\label{eq:rank}
+     (\log2)\sum_{x\in\Z}\dim_{\mathbb F_2}
+        \operatorname{span}\{c_x(f_t):0\le t<N,\ Z_t=x,\
+                                 t\text{ has an additive mark}\}.
+\end{equation}
+Indeed the unobserved bits are independent and fair. Their contribution is a linear map into $K^{(\Z)}$, uniform on its image, translated by the already specified contributions. Conditioning therefore gives an entropy lower bound by the expectation of~\eqref{eq:rank}.
+
+\subsection{Excursions and changes of coefficients}
+
+Take independent words indexed by all integers, placing the cursor at zero at time zero. Fix a time $t$ and set $x=Z_t$. Count all visits to $x$ in chronological order, including consecutive visits. We index these visits by the integers with visit zero at $t$. By recurrence they extend infinitely in both directions. The portions between consecutive visits are called excursions, including the one-step holds.
+
+For large $j$ put $r=2^j$. Cut the list of visits across an excursion if its largest cursor position at word boundaries is at least $x+r-B_0$. A cut at level $j+1$ is also a cut at level $j$. Let $I_j$ be the interval of visits containing $t$ after the cuts at level $j+1$. Thus the successive intervals of level $j-1$ within $I_j$ are separated by the excursions reaching $x+r-B_0$ but staying below $x+2r-B_0$.
+
+Within $I_j$ no word can change the integer field at any of the offsets in~\eqref{eq:coeff} above level $j$. Inside a level $j-1$ interval it cannot change that field at level $j$ either. For each separating excursion record the changes of the integer field at
+\[
+                          x+r+v,\qquad 0\le v<j^4,
+\]
+as a row of a matrix of integers. These rows are in chronological order. If there are no separating excursions the matrix has zero rows.
+
+\begin{lemma}\label{lem:visits}
+Uniformly in $t$, for $l\ge1$ and all sufficiently large $j$,
+\begin{equation}\label{eq:length}
+            \PP(|I_j|>l)\le C e^{-c l/2^j}.
+\end{equation}
+Except on an event of probability summable in $j$, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The interval has at most $2^{2j}$ visits and both boundary excursions are contained in the time window $[t-2^{12j},t+2^{12j}]$.
+\item The matrix has at most $j^2$ rows. It has full row rank modulo each prime dividing $2^{D_j}-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Relative to the position at the specified time, the two half paths are independent walks, each with the same cursor law. On each side the excursions in order away from $t$ are independent and identically distributed. We record the elementary estimates for this law, translating $x$ to zero.
+
+The probability of reaching $[h,\infty)$ in an excursion is comparable to $\frac{1}{h}$ for $h\ge1$. One proof uses the energy
+\[
+    \cE(v)=\tfrac12\sum_{y,z}P(y,z)(v(z)-v(y))^2
+\]
+of the cursor transition matrix $P$. The probability in question is the infimum of $\cE(v)$ for $v(0)=0$, $v=1$ on $[h,\infty)$. On a finite interval this follows by taking the hitting probability, which is harmonic at every free point, and summing by parts. For the infinite interval, also put boundary value one to the left of $-M$. Let $M$ tend to infinity. Recurrence follows, for example, from $\PP_0(Z_{2l}=0)\gtrsim l^{-\frac{1}{2}}$ by symmetry and Cauchy--Schwarz on $[-C\sqrt l,C\sqrt l]$, which contains mass at least $\frac{1}{2}$ at time $l$ by the variance bound. The additional boundary thus disappears from the hitting probability. The energy upper bound $\frac{C}{h}+\frac{C}{M}$ follows by linear interpolation on the two sides of zero. The lower bound $\frac{c}{h}$ follows by summing differences along the nearest-neighbor edges. These arguments also prove the infimum statement by Fatou's lemma for the limiting potential and by truncating any $[0,1]$-valued competitor on the far left with a linear cutoff of energy $O(\frac{1}{M})$.
+
+The lengths on the two sides of $t$ in $I_j$ consequently have geometric tails on scale $r$. This proves~\eqref{eq:length}. Among excursions reaching $r-B_0$, the conditional chance of reaching $2r-B_0$ is bounded below by a positive constant, so the number of separating excursions has an exponential tail independent of $j$. The duration $\tau$ of an individual excursion satisfies
+\[
+         1\ge\PP(\tau>l)\sum_{i=0}^l\PP_0(Z_i=0)
+                         \gtrsim\PP(\tau>l)\sqrt l
+\]
+by decomposition at the last visit. Except with summable probability the first $2^{2j}+2$ excursions on each side have durations at most $2^{8j}$. This gives part \textup{(i)}.
+
+\subsection*{A supply of independent signs}
+
+Condition on reaching $r-B_0$ before returning to zero, and start at the first such crossing. The position $z$ there is within $B_0$ of $r$. For any $y=r+v$, $0\le v<j^4$, the chance of reaching zero before $y$ is $O(\sqrt{\frac{j^4+B_0}{r}})$. Indeed the hitting probability of zero before $y$ has energy $O(\frac{1}{r})$ by the same argument with the singleton $y$ in place of the half-line. Its value at $y$ is zero. Sum differences along the unit edges from $y$ to $z$ and apply Cauchy--Schwarz. Starting at $y$, the chance of hitting zero before a positive return to $y$ is $O(\frac{1}{r})$ by the singleton energy estimate again. At every visit to $y$ there is a fixed positive probability of an integer mark. The chance of reaching zero before the first such mark is therefore $O(\frac{1}{r})$ by the geometric series.
+
+This bound applies on either side of the specified visit. Reading backwards, a marked holding step still occurs at the same position, and its inverse uses the opposite sign. The expected number of excursions reaching $r-B_0$ up to and including the first reaching $2r-B_0$ is bounded on each side. Before one inspects such an excursion, its law is conditioned only on reaching $r-B_0$. Thus summing the preceding bounds over the positions and over those excursions gives a summable failure probability. With the remaining probability every row contains an independent marked sign at every indicated position.
+
+Choose one such mark per entry, using only the cursor path and the types. Condition on the other words and on the types of all marks. The signs just chosen are independent. Modulo any odd prime each entry is a fixed element plus a fair sign. For a row to lie in a given subspace of dimension at most $j^2$ requires, after at most $j^2$ free coordinates, prescribed values in the remaining coordinates. Its conditional probability is at most $2^{j^2-j^4}$. Expose the rows in turn and take a union bound over at most $j^2$ rows and at most $D_j$ prime divisors. Since $D_j\le2^{j+1}\log(e+j)$, the resulting probabilities are summable.
+\end{proof}

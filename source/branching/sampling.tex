@@ -1,0 +1,113 @@
+\section{The empirical rate in each direction}\label{sec:sampling}
+
+Fix $0\le\alpha<1$, $T=1-\alpha$ and $c=\log b$. For each direction define
+\[
+               E_\pm=c+\frac1T\min_{0\le t\le T}
+                                      \{\Lambda_\pm(t)-ct\}.
+\]
+\begin{proposition}\label{prop:rate}
+Assume $\max\{E_+,E_-\}>0$. Suppose for each sign there is a minimizer $t_\pm$ in this definition with $\Lambda_\pm(t_\pm)\ge t_\pm\log M$. Then in both sampling schemes, almost surely,
+\[
+                  \lim_{n\to\infty}\frac{H_\alpha(\widehat p_n)}n
+                                  =\max\{E_+,E_-\}.
+\]
+\end{proposition}
+
+\subsection{Sample size and normalization}
+
+We first record two elementary facts for the branching scheme. On survival the generation sizes $Z_n$ tend to infinity. Indeed if the offspring probability at zero is positive then at each visit to $\{1,\ldots,K\}$ the conditional chance of extinction in the next step is bounded below by a positive constant depending on $K$. If there are no childless vertices, the sizes are nondecreasing and at each step have a uniformly positive chance to increase.
+
+Any property of the independent descendant tree and its edge labels with positive probability therefore holds in some subtree rooted at a depth in any prescribed residue class modulo a fixed integer, almost surely on survival. At depth $d$ the conditional probability of failure in every subtree, given the first $d$ levels, is $(1-\eta)^{Z_d}$ if the probability of the property is $\eta>0$. Restrict to $Z_d\ge K$ and let $d\to\infty$ in the residue class, then $K\to\infty$.
+
+Moreover $n^{-1}\log Z_n\to c$ on survival. The upper bound follows from $\EE Z_n=b^n$ and Markov's inequality with Borel--Cantelli. For the lower bound truncate each offspring number at a fixed integer so the truncated mean $\widetilde b$ is greater than one. For any Galton--Watson process of mean $a>1$ and finite offspring variance $v$, the population at time $j$ divided by $a^j$ is a mean one martingale whose $j$th difference has second moment $v a^{-j-1}$, $j\ge1$. It converges almost surely and in $L^2$, with a positive limit on an event of positive probability. Use this event for the truncated tree in some subtree of the original one. This gives a lower rate at least $\log\widetilde b$. Increasing the truncation level proves the assertion.
+
+Consequently in both schemes we may divide the counts by $b^n$ throughout the proof. Relative to division by sample size, the logarithm of the power sum changes by $o(n)$ almost surely.
+
+\subsection{Upper bound}
+
+Let $\widehat p_n^\pm$ denote the counts divided by $b^n$ using the split in Lemma~\ref{lem:split}. For independent endpoints one can sample the entire independent paths to define the split. In either sampling scheme $\EE\widehat p_n^\pm(x)\le p_n^\pm(x)$, with unconditional expectation in the tree case. For $0\le t\le T$ each positive empirical mass is at least $b^{-n}$, so
+\[
+    \EE\sum_x\widehat p_n^\pm(x)^\alpha
+       \le b^{n(T-t)}\EE\sum_x\widehat p_n^\pm(x)^{1-t}
+       \le b^{n(T-t)}\sum_x p_n^\pm(x)^{1-t}.
+\]
+The last inequality uses concavity and includes support size at $t=1$. At $t=t_\pm$ Lemma~\ref{lem:split} bounds this by $(2n+1)^5\exp(nT E_\pm)$. Adding the two bounds, then using Markov's inequality and Borel--Cantelli with any fixed positive exponential slack, proves the almost sure upper bound.
+
+\subsection{Choosing a finite family of paths}
+
+The lower bound uses only concatenations of crossings in one direction. First we choose a family whose lamps have equal masses. We state the choice with its two costs. The first cost comes from sampling a family of small total probability. The second concerns the number of its distinct endpoints.
+
+\begin{lemma}\label{lem:choice}
+For either sign and any $\epsilon>0$, one can restrict paths of a fixed length $L$ to crossings of a fixed interval in that direction, with $K$ different lamp configurations each of mass $w>0$, so that
+\begin{equation}\label{eq:two}
+        \min\left\{Tc+\frac{\log(Kw)}L,\,
+                         \frac{\log(Kw^\alpha)}L\right\}
+                      \ge TE_\pm-\epsilon .
+\end{equation}
+Here masses include the probability of the restriction.
+\end{lemma}
+\begin{proof}
+Take the functions $f(t)=l^{-1}\log\sum_x\nu^\pm_{l,k}(x)^{1-t}$ on $[0,T]$ in~\eqref{eq:directions}. Their supremum is continuous. By compactness, a maximum of finitely many of them approximates $\Lambda_\pm$ uniformly from below within $\frac{\epsilon}{3}$.
+
+There is a convex combination of these finitely many functions whose minimum after subtracting $ct$ equals that of their maximum after subtracting $ct$. Indeed at an interior minimum of the latter, the least and greatest derivatives among the active functions bracket $c$. Choose weights making the combined derivative equal to $c$. At the left endpoint use an active function of derivative at least $c$, and at the right one of derivative at most $c$. Convexity proves the assertion in all cases.
+
+Concatenate repeated copies of the selected families in the same direction, with proportions of total length approximating the chosen weights. Since the lamps lie on disjoint intervals, their masses multiply. Take the proportions close enough that the resulting family of length $l$ with masses $\nu(x)$ satisfies
+\[
+  \min_{0\le t\le T}\left\{(T-t)c+\frac1l\log\sum_x\nu(x)^{1-t}\right\}
+                          \ge TE_\pm-2\epsilon/3 .
+\]
+At a minimizer $t_*$ take the probability $r(x)$ proportional to $\nu(x)^{1-t_*}$ on the support. Put $B=-\sum_x r(x)\log\nu(x)$. The affine function
+\[
+                    (T-t)c+\frac{H_1(r)-(1-t)B}{l}
+\]
+agrees with the minimized expression in value and derivative at $t_*$. Its minimum is therefore the same, also when $t_*$ is an endpoint.
+
+Repeat this last family $j$ times and require the frequencies of its configurations to equal fixed rational approximations to $r(x)$ with denominator $j$, converging to $r(x)$ as $j\to\infty$. Each ordered list of this type gives a different configuration on the full interval. All have the same probability $w$. By the multinomial formula and Stirling's estimate their number $K$ satisfies
+\[
+                        \frac{\log K}j\longrightarrow H_1(r),
+                    \qquad \frac{\log w}j\longrightarrow -B .
+\]
+With $L=jl$, the two terms in~\eqref{eq:two} converge to the values of the affine function at $0,T$, respectively. This proves the lemma.
+\end{proof}
+
+\subsection{Counting coincident samples}
+
+Choose the direction giving the larger $E_\pm$ and use Lemma~\ref{lem:choice} with $\epsilon$ small enough that both terms in~\eqref{eq:two} are positive. In particular $b^L K w>1$. For the tree use a fixed truncation of the offspring numbers with mean $\widetilde b$ so near $b$ that $a=\widetilde b^L K w>1$. In the independent case set $\widetilde b=b$. Use $j$ successive copies of this family. At time $jL$ let $N_j(x)$ count the paths satisfying all $j$ restrictions and ending at $x$. Write $N_j=\sum_x N_j(x)$. Each successful endpoint determines the ordered list of $j$ configurations.
+
+In the independent case $N_j$ is binomial of mean asymptotic to $a^j$, hence $N_j\ge \frac{a^j}{2}$ eventually almost surely by Chebyshev and Borel--Cantelli. For the truncated tree the retained counts form a Galton--Watson process with mean offspring $a$ and bounded offspring. Thus $\frac{N_j}{a^j}$ converges to a positive limit on an event of positive probability.
+
+In both cases we claim
+\begin{equation}\label{eq:collision}
+                 \EE\sum_x N_j(x)^2
+                      \le C(j+1)\max\{a,a^2/K\}^j .
+\end{equation}
+For independent samples the diagonal contributes at most $a^j$. A pair of distinct samples must give the same one of $K^j$ lists of probability $w^j$ each, giving a total at most $(\frac{a^2}{K})^j$. On the tree suppose that the common path ends after $i$ whole blocks and before the end of the next, $0\le i<j$. There are in expectation $a^i$ admissible ancestors at that level. For each ancestor bound the number of ordered pairs of distinct descendants one block later by $B^{2L}$, where $B$ is the truncation level, discarding the restrictions in that block. The remaining $j-i-1$ blocks are in independent trees and must give matching lists. Thus the expected contribution is at most
+\[
+                        a^i B^{2L}(a^2/K)^{j-i-1}.
+\]
+Add these bounds and the diagonal to obtain~\eqref{eq:collision}.
+
+By Markov's inequality and Borel--Cantelli the exponential rate of the sum of squares is at most $\log\max\{a,\frac{a^2}{K}\}$ almost surely. H\"older's inequality gives
+\[
+               \sum_x N_j(x)^\alpha
+                   \ge \frac{N_j^{2-\alpha}}{(\sum_x N_j(x)^2)^{1-\alpha}}
+\]
+when $N_j>0$. On the event of positive limiting normalized population, or almost surely for independent sampling, divide these counts by $b^{jL}$ and take logarithms. The result is
+\[
+      \liminf_{j\to\infty}\frac1{jL}\log\sum_x
+                \left(\frac{N_j(x)}{b^{jL}}\right)^\alpha
+           \ge \frac{(2-\alpha)\log a-(1-\alpha)\log\max\{a,a^2/K\}}L
+                         -\alpha c .
+\]
+
+For each truncation and each residue modulo $L$ use the subtree argument above to find, almost surely on survival, a finite depth $d$ in that residue and a subtree giving this lower bound. The initial product translates every endpoint by the same group element. Unrestricted counts at level $jL+d$ dominate the translated counts, and changing the normalizing factor from $b^{-jL}$ to $b^{-jL-d}$ has no effect on the rate. For independent sampling at time $jL+d$, $0\le d<L$, take the first $\lfloor b^{jL}\rfloor$ samples and require a prescribed initial path of length $d$ with positive probability. This multiplies the mean by a constant and preserves the upper bound on collisions. The same estimates apply in each residue.
+
+Thus the bound holds for the full sample through all times. For the tree take the truncation level to infinity. In both cases we conclude
+\begin{align*}
+ \liminf_{n\to\infty}\frac{T H_\alpha(\widehat p_n)}n
+    &\ge \left.\frac{(2-\alpha)\log a-(1-\alpha)\log\max\{a,a^2/K\}}L
+                                                  \right|_{a=b^LKw}-\alpha c\\
+    &=\min\left\{Tc+\frac{\log(Kw)}L,\,
+                                  \frac{\log(Kw^\alpha)}L\right\}.
+\end{align*}
+Applying~\eqref{eq:two} and letting $\epsilon$ tend to zero along a sequence proves Proposition~\ref{prop:rate}.

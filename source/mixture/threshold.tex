@@ -1,0 +1,104 @@
+\section{A sharp condition in terms of two decay exponents}\label{sec:threshold}
+
+The estimate $u_i=O(i^{-1-\gamma})$ follows from the midpoint bound. An independent estimate for $u_i$ can be stronger. The following theorem gives the effect of this additional information on the centering of the maximum.
+
+\begin{theorem}\label{thm:threshold}
+Let $0<\gamma<1$, $\alpha\ge1+\gamma$. In addition to \eqref{eq:mid}, assume
+\[
+                      u_i\lesssim (1+i)^{-\alpha}.
+\]
+Put
+\[
+                 \kappa=\min\left(1,\frac{\alpha\gamma}{1+\gamma}\right).
+\]
+The conclusions of Theorem~\ref{thm:center}\textup{(ii)} hold if
+\begin{equation}\label{eq:threshold}
+                    -\log u_n=o\big(n/(\log n)^{1/\kappa}\big).
+\end{equation}
+For each pair $(\gamma,\alpha)$ there is a walk satisfying the two power bounds and
+$-\log u_n=O(\frac{n}{(\log n)^{\frac{1}{\kappa}}})$ for which even Theorem~\ref{thm:center}\textup{(iii)} fails. If $\alpha\ge1+\frac{1}{\gamma}$, condition \eqref{eq:threshold} is necessary for \textup{(iii)} for each individual walk.
+\end{theorem}
+
+In particular, at the midpoint power $\frac{3}{2}$, an ordinary power bound of order $i^{-3}$ suffices for the equivalence with \eqref{eq:rapid}. For every $2<\alpha<3$ the counterexample has $\sum i v_i<\infty$ and satisfies \eqref{eq:rapid}. A finite mean of the gaps alone therefore does not justify the linear approximation in \eqref{eq:taylor}.
+
+\begin{proof}[Proof of sufficiency]
+Write $d=d_n$ and take $n$ large. For $i\le \frac{1}{d}$ the sum in \eqref{eq:test} without the logarithmic factor is bounded by
+\[
+              C d\sum_{i\le1/d} i^{1-\alpha}\lesssim d^\kappa.
+\]
+For $\alpha<2$ this uses $\alpha-1\ge\frac{\alpha\gamma}{1+\gamma}$, and at $\alpha=2$ it uses $\kappa<1$. For $\frac{1}{d}<i\le S$, comparison with the even index $2\lfloor\frac{1}{2d}\rfloor$ by monotonicity of the tilted even moments, together with \eqref{eq:tilted}, gives
+\[
+                      u_i e^{id}\lesssim\min(d^\alpha,i^{-1-\gamma}).
+\]
+If the interval is nonempty the comparison index is at most $S$. For odd $i$ use the preceding even moment. Summing the minimum by splitting at $d^{-\frac{\alpha}{1+\gamma}}$ gives $O(d^{\frac{\alpha\gamma}{1+\gamma}})$. Thus the left side of \eqref{eq:test} is $O((\log n)d_n^\kappa)=o(1)$ by \eqref{eq:threshold} at $2n$. When $\kappa=1$ necessity follows from any positive term of \eqref{eq:test} and the even-slope comparison in Corollary~\ref{cor:rapid}.
+\end{proof}
+
+\subsection{Examples at equality of orders}
+
+For $\kappa=1$ take any walk in \paperref{intensity}{thm:constant} with $c>0$ and lattice dimension at least four. Its construction uses Corollary~\ref{cor:rapid} and gives \eqref{eq:mid} for every $\gamma<1$ and all the ordinary power bounds, but fails \eqref{eq:rapid}. We give a different construction for $1+\gamma\le\alpha\le1+\frac{1}{\gamma}$, including the common endpoint for use in Section~\ref{sec:scope}. It will have the ordinary power bound only up to a finite exponent.
+
+On the direct sum of countably many copies of $\Z/2\Z$, let $B_k$ average over the subgroup supported in the first $k$ coordinates, with $B_0=I$. For an increasing sequence $0<t_k<1$ tending to one, put $t_{-1}=0$ and
+\[
+              P=\sum_{k\ge0}(t_k-t_{k-1})B_k .
+\]
+This is an irreducible symmetric translation-invariant walk with positive semidefinite operator of norm one. Indeed the $B_k$ are projections with $B_i B_j=B_{\max(i,j)}$. Taking the largest index among the first $h$ choices gives
+\begin{equation}\label{eq:blocks}
+        u_h=P^h(o,o)=\frac12\sum_{k\ge0}2^{-k}t_k^h ,
+\end{equation}
+by summation by parts, and the $h$th root tends to one. This is the subgroup construction in \paperref{harmonic}{eq:mixture}.
+
+Choose a large integer $k_1$. With $m_j=2^{-k_j}$ define recursively
+\begin{equation}\label{eq:blocktimes}
+   s_j=m_j^{1/\alpha},\quad
+   T_j=m_j^{-1/(1+\gamma)},\quad
+   n_j=\left\lfloor\exp(T_j^\gamma)\right\rfloor,\quad
+   k_{j+1}=\left\lceil100 n_j s_j\right\rceil .
+\end{equation}
+In particular $s_j T_j\ge1$ and $s_j\asymp(\log n_j)^{-\frac{1}{\kappa}}$. Put $s(k)=s_j$ on $k_j\le k< k_{j+1}$ and $s(k)=1$ on $k<k_1$. Take
+\[
+                  t_k=\exp\left(-s(k)-2^{-k/(1+\gamma)}\right).
+\]
+The term $s(k)$ gives a common exponential factor within each block. The second term controls the midpoint estimate at all times within the block.
+
+\begin{lemma}\label{lem:blockbounds}
+The walk just defined satisfies
+\begin{equation}\label{eq:blockbounds}
+      u_h\lesssim h^{-\alpha},\qquad
+      u_h^2/u_{2h}\lesssim h^{-1-\gamma},\qquad
+      -\log u_h\lesssim h/(\log h)^{1/\kappa}\quad(h\ge2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $s(k)\ge2^{-\frac{k}{\alpha}}$. The $k_j$ term alone gives $u_{\lfloor\frac{1}{s_j}\rfloor}\gtrsim m_j=s_j^\alpha$, so no larger ordinary exponent holds uniformly. The first upper bound follows by splitting the series $\sum_{k\ge0}2^{-k}\exp(-h 2^{-\frac{k}{\alpha}})$ at $\lceil\alpha\log_2 h\rceil$. The tail is geometric, and the terms $l$ places before the split are bounded by $C h^{-\alpha}2^l e^{-c2^{\frac{l}{\alpha}}}$.
+
+For the midpoint let $K=\lceil(1+\gamma)\log_2 h\rceil$. By Cauchy--Schwarz the square of the contribution to $u_h$ from $k\ge K$ is at most $2^{-K}u_{2h}$. For $k<K$ we have $s(k)\ge s(K)$, so the same summation with exponent $1+\gamma$ gives a contribution at most
+$C e^{-h s(K)}h^{-1-\gamma}$. At the same time the single term $K$ in $u_{2h}$ gives
+\[
+                 u_{2h}\gtrsim h^{-1-\gamma} e^{-2h s(K)} .
+\]
+Combining the two parts proves the second bound.
+
+For $n_{j-1}\le h\le n_j$, $j\ge2$, the single term $k_j$ in \eqref{eq:blocks} gives
+\[
+             -\log u_h\le (k_j+1)\log2+2h s_j
+                          \lesssim h/(\log h)^{1/\kappa}.
+\]
+Here $k_j=O(\frac{n_{j-1}}{(\log n_{j-1})^{\frac{1}{\kappa}}})$ and $\frac{t}{(\log t)^{\frac{1}{\kappa}}}$ is eventually increasing. Bounded initial lengths are absorbed in the constant.
+\end{proof}
+
+\begin{proof}[Completion of the counterexample]
+At time $2n_j$ the contribution from $k\ge k_{j+1}$ is at most $2^{-k_{j+1}}$, whereas the $k_j$ term is at least $\frac{m_j e^{-4n_j s_j}}{2}$. Thus the fraction from the later blocks is at most $\exp(-c n_j s_j)$. All the other $t_k$ are at most $e^{-s_j}$. Applying this observation to the weighted mean $\frac{u_{2n_j+2}}{u_{2n_j}}$ gives
+\[
+                         d_{n_j}\ge s_j-C e^{-c n_j s_j}.
+\]
+For $T_j\le i\le2T_j$ it follows that
+\[
+              u_i e^{i d_{n_j}}\gtrsim m_j,\qquad
+              1-e^{-i d_{n_j}}\gtrsim1
+\]
+by the $k_j$ term and $s_j T_j\ge1$. By \eqref{eq:blockbounds} the midpoint probabilities are summable. Hence $\frac{v_i}{u_i}\to\ell^2>0$ by \paperref{transitive}{thm:criterion}. Since $2T_j\le S(n_j)$ for large $j$, the left side of \eqref{eq:test} at $n_j$ is at least
+\[
+             c(\log n_j) T_j m_j\asymp T_j^{1+\gamma}m_j=1 .
+\]
+The test fails. This completes the proof of Theorem~\ref{thm:threshold}.
+\end{proof}

@@ -1,0 +1,80 @@
+\section{Covariance on the edges}
+
+For the remainder take $D\ge3$ and assume the graph is nonbipartite and noncomplete. Let $\mu$ be the spectral measure of $P$ at $o$, a probability on $[-1,1]$. Set $m_i=\int|\lambda|^i\dd\mu(\lambda)$ and abbreviate
+\[
+             d_0=p_{l+1},\qquad d_-=p_{l-1},\qquad r=(k-l)/2.
+\]
+
+\begin{lemma}\label{lem:cov}
+On every such graph,
+\begin{equation}\label{eq:cov}
+ \EE(qu)\ge b d_0-\tfrac12(d_0-b)\sqrt{(d_--d_0)(b-c)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the spectral resolution of $P$. For each neighbor $x$, the real measure $\langle\delta_o,E(\cdot)\delta_x\rangle$ is dominated in absolute value by $\mu$, by Cauchy--Schwarz and transitivity. Multiply its density by $\operatorname{sgn}\lambda$ and denote the resulting function of $x$ by $\xi_\lambda$. Then $|\xi_\lambda|\le1$ and $\EE\xi_\lambda=|\lambda|$ almost everywhere, since the average of the original measures is $\lambda\dd\mu(\lambda)$. Thus
+\[
+      u=\int|\lambda|^l\xi_\lambda\dd\mu(\lambda),\qquad
+      q=\int|\lambda|^k\xi_\lambda\dd\mu(\lambda).
+\]
+For $y=|\lambda|$, $z=|\nu|$ the covariance of $\xi_\lambda,\xi_\nu$ is at least $-(1-y)(1-z)$ by nonnegativity of the two functions $1-\xi_\lambda,1-\xi_\nu$.
+
+Write
+\[
+               I_j=\int y^{l-1+j}(1-y)\dd\mu(\lambda).
+\]
+In the double integral for the covariance of $q,u$, symmetrize the coefficient and use
+\[
+ \frac{y^k z^l+z^k y^l}2
+    =(yz)^{l+r}+\tfrac12(yz)^l(y^r-z^r)^2 .
+\]
+The first term integrates against the covariance kernel to the variance of $\int|\lambda|^{l+r}\xi_\lambda\dd\mu(\lambda)$ under the uniform choice of a neighbor. Applying the preceding lower bound to the second term yields
+\begin{equation}\label{eq:detcost}
+             \EE(qu)-b d_0\ge -I_1 I_{2r+1}+I_{r+1}^2 .
+\end{equation}
+
+For $r\ge2$ we have
+\[
+ I_1^2\le (d_--d_0)(d_0-b),\qquad
+ I_{2r+1}^2\le \tfrac14(d_0-b)(b-c).
+\]
+These are Cauchy--Schwarz inequalities for the moments of $y$. For the first, $(1-y)^2\le(1-y^2)(1-y^{2r})$. For the second, use
+\[
+ \frac{y^{2k}(1-y)^2}
+      {y^{l+1}(1-y^{2r})y^{k+1}(1-y^{l-1})}
+ \le\frac{y^{2r-2}}{(1+y)^2}\le \frac14
+ \qquad(0<y<1).
+\]
+The inequalities after clearing denominators hold at the endpoints as well. This proves \eqref{eq:cov} in this case.
+
+When $r=1$ the subtracted square in the cost is useful. In $L^2(y^{l-1}(1-y)\dd\mu)$ normalize $1,y,y^2$ to unit vectors $e,f,g$. Then
+\[
+     4\langle e,f\rangle\langle f,g\rangle
+     \le\langle e+g,f\rangle^2\le 2+2\langle e,g\rangle .
+\]
+Consequently $I_1 I_3-I_2^2\le \frac{I_2(\sqrt{I_0 I_4}-I_2)}{2}$.
+The three moments $I_0,I_2,I_4$ are bounded by $d_--d_0,d_0-b,b-c$, respectively. This proves the lemma.
+\end{proof}
+
+\subsection{Two return ratios for nonbipartite graphs}
+
+Put $U=D^2p_4$. We will use
+\begin{equation}\label{eq:ratios}
+ 2-1/D\le U<D,\qquad
+ \frac{d_-}{d_0}\le\frac D U,\qquad
+ \frac{d_--p_{k-1}}{d_0-b}\le D^2\theta^2,\qquad
+ \theta^2=\min\left\{\frac23,\frac1{D-U}\right\}.
+\end{equation}
+The lower bound on $U$ counts the two families of closed walks of length four that return at time two or retrace their first two steps. The $D$ walks alternating on a single edge belong to both. The strict upper bound follows from $p_4<p_2$, since equality would force complete bipartiteness as in \paperref{oddmid}{lem:counts}. The second bound follows by log-convexity of the even moments and $\frac{p_2}{p_4}=\frac{D}{U}$.
+
+For the last ratio we use the estimate
+$p_4-p_6\ge \frac{3(p_2-p_4)}{2D^2}$ of \paperref{oddmid}{lem:counts}, valid for the nonbipartite noncomplete graphs now under consideration. A complementary estimate follows from the same count. Write $W=D^2P^2$ and $w_z=W(o,z)$. Then
+\[
+ \begin{aligned}
+ D^6(p_4-p_6)&=\tfrac12\sum_z w_z\|W\delta_o-W\delta_z\|_2^2
+             \ge \sum_z w_z(D-w_z)^2,\\
+ D^4(p_2-p_4)&=\sum_z w_z(D-w_z).
+ \end{aligned}
+\]
+The first line uses equal diagonal entries of $W^2$ and the two coordinates $o,z$. Under the probabilities $\frac{w_z}{D^2}$ the mean of $D-w_z$ is $D-U$. Thus $D^2(p_4-p_6)\ge(D-U)(p_2-p_4)$. Finally $p_{2j}-p_{2j+2}$ is a moment of $(1-\lambda^2)\dd\mu(\lambda)$ in the variable $\lambda^2$. These differences are positive and log-convex. Comparing successive differences and summing from $2j=l-1$ through $k-3$ proves \eqref{eq:ratios}.

@@ -1,0 +1,33 @@
+\section{The linear maps between visits}\label{sec:visits}
+
+For the entropy lower bound insert an additional holding probability $\frac{1}{2}$ in simple walk on $G$. A step can then be sampled as follows. Use probability $\frac{1}{8}$ for each shift. With probability $\frac{1}{4}$ mark the step for translation and use a fair coin to decide whether to make the translation. With probability $\frac{1}{4}$ mark it for a linear switch and use a separate fair coin in the same way. With the remaining probability $\frac{1}{4}$ hold.
+
+Fix a position $x$ of the cursor on the line. Conditional on the steps apart from the coins at the translation marks, the translation vector at a given site is a sum of known vectors with random binary coefficients. Each such vector is the linear part there just before a marked translation, applied to $(1,0)^{\mathsf T}$. We work first on the line and check the passage to a cycle in Section~\ref{sec:entropy}.
+
+\subsection{The intervals of visits}
+
+Take a two-sided sequence of independent steps. At a specified time $t$, put $x$ equal to the position just before taking that step. List all visits to $x$ in chronological order, using index zero for the specified visit. Excursions include holds. Given $i\ge i_0$, put $r=r_i$. Cut this list across every excursion reaching $x+2r$. Denote by $I_i$ the interval of visits containing the specified visit. Its parts at level $i-1$ are separated by excursions reaching $x+r$ but staying below $x+2r$. We use this same rule for $I_{i_0-1}$ even though the first switch level is $i_0$.
+
+At position $x$ the switches of level $i$ occur at cursor positions $x+r+v$, $0\le v<i^4$. They all lie in the separating excursions. In each such excursion take the maximal portions strictly above $x+\frac{3r}{4}$ that reach $x+r$. In one such portion only level $i$ can act at $x$. Each portion therefore contributes one shear~\eqref{eq:shear}. If $m_v\in\mathbb F_2$ is the parity of the number of actual linear switches there at $x+r+v$, its parameter is
+\begin{equation}\label{eq:row}
+                         \sum_{0\le v<i^4} m_v b_{i,d,v},
+               \qquad d=D_i^{(s)} .
+\end{equation}
+Form a matrix over $\mathbb F_2$ with one row $(m_v)_v$ for each such portion, in chronological order.
+
+\begin{lemma}\label{lem:visits}
+There are absolute $c,C>0$ with
+\begin{equation}\label{eq:length}
+               \PP(|I_i|>l)\le C e^{-c l/r_i}\qquad(l\ge1).
+\end{equation}
+The probability that the matrix in~\eqref{eq:row} fails to have full row rank is at most $\epsilon_i$ for a sequence with $\sum_i\epsilon_i<\infty$, independently of the specified time.
+\end{lemma}
+\begin{proof}
+Translate $x$ to zero. On each side of the specified visit the excursions away from zero are independent with the same law. A positive excursion reaches $h\ge1$ with probability $\frac{1}{h}$ conditional on the first step being $+1$, by the gambler's ruin calculation. This proves~\eqref{eq:length} by two geometric tails.
+
+Read the path on each side up to its first visit to $2r$. After reaching $r$, the chance of hitting $2r$ before dropping to $\frac{3r}{4}$ is $\frac{1}{5}$. Thus the number of portions on either side has a geometric upper tail. This count can include the final attempt that reaches $2r$, even though it belongs to an excursion across which we cut. Describing the portions as components above $\frac{3r}{4}$ makes the count valid in either time direction.
+
+After reaching $r$ the probability of dropping to $\frac{3r}{4}$ before reaching $r+v$ is at most $\frac{4v}{r}$. From $r+v$ the probability of reaching $\frac{3r}{4}$ before a positive return to $r+v$ is at most $\frac{4}{r}$. At every visit a linear mark has probability $\frac{1}{4}$. Summing over returns, the probability of missing a mark at this position before dropping is $O(\frac{1}{r})$ once the position has been reached. These estimates also hold for the reversed path since a marked step is a hold of the cursor. Consequently the probability that any of the first $i^2$ portions on either side lacks a linear mark at some required position is $O(\frac{i^{10}}{r})$. This bound uses the estimates at the first hitting time of $r$ in each attempt, before conditioning on its outcome.
+
+Except with summable probability there are at most $i^2$ rows in total and each entry has at least one linear mark. Conditional on the cursor and the marks the entries are then independent fair bits, since disjoint nonempty lists of independent coins produce them. The chance that some nonzero combination of rows vanishes is at most $2^{i^2-i^4}$. This proves the lemma.
+\end{proof}

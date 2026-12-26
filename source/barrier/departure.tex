@@ -1,0 +1,47 @@
+\section{A decrease and a later crossing}\label{sec:departure}
+
+Call $x$ good if $F(x)>0$ and $J_i(x)\ge \frac{F(x)}{2}$ for $0\le i\le 2T$. Fix an integer $1\le m\le \frac{T}{3}$. On a set $A$ of initial paths of length $m$, choose a positive function $h$ of this initial segment such that
+\begin{equation}\label{eq:good}
+      X_0,X_m\text{ good},\qquad F_m\le\exp(-2h)F_0 .
+\end{equation}
+Put $h=0$ outside $A$. Starting at time $m$, we measure the time to rise by $h$ on the logarithmic scale. Write
+\[
+   \tau=\inf\{i\ge1:F_{m+i}\ge \exp(h)F_m\},\qquad
+   C_k=A\cap\{\tau>k\}.
+\]
+Events determined through time $m+k$ are used on paths of any length at least $m+k$. In particular $C_k$ requires every value from time $m$ through time $m+k$ to be at most $\exp(-h)F_0$.
+
+\begin{lemma}\label{lem:prefix}
+Let $1\le s\le \frac{T}{3}$. For every weight $0\le u\le1$ depending only on the initial segment of length $m$ and vanishing off $A$,
+\begin{equation}\label{eq:early}
+    \sum_{k=1}^s \exp(-\kappa k) W_{m+k}[u\one_{\{\tau=k\}}]
+                          \le W_m[u]+C\omega .
+\end{equation}
+Let $H_k$, $s\le k\le T$, be disjoint events determined through time $m+k$. Suppose $H_k\subset C_s$ and that on $H_k$,
+\[
+             (D^uJ)(X_{m+k})\ge z F_m\qquad(0\le u\le2T)
+\]
+for some $z>0$. With the terminal weight evaluated at the vertex of time $m$, we have
+\begin{equation}\label{eq:late}
+ \sum_{k=s}^T \ \sum_{(x_0,\ldots,x_{m+k})\in H_k}
+        h F(x_0)\left(\prod_{i=1}^{m+k}D(x_{i-1},x_i)\right)F(x_m)
+              \le\frac{C\sigma m^{3/2}}{z\sqrt s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Extending a path by one step replaces $F$ at its endpoint by $DF$. Thus
+\begin{align*}
+ &W_{m+k}[u\one_{C_{k-1}}]-\exp(\kappa)W_{m+k-1}[u\one_{C_{k-1}}]\\
+ &\hspace{24mm}\le\langle D^{m+k-1} F,(DF-\exp(\kappa)F)_+\rangle\le C\omega/T
+\end{align*}
+by \eqref{eq:F}. Since $C_{k-1}$ partitions into $C_k$ and $\{A,\tau=k\}$, multiplying by $\exp(-k\kappa)$ and summing over $k$ gives \eqref{eq:early}.
+
+For \eqref{eq:late} place each path in the sum at time $t\in\{0,\ldots,s-1\}$ on a path of length $2T$. This is possible since $s+m+T\le2T$. Sum over all extensions to the left and right with end weights $J$. This gives the two weights $D^t J(x_0)$ and $D^{2T-t-m-k}J(x_{m+k})$. They are at least $\frac{F(x_0)}{2}$ and $z F(x_m)$ by goodness and the hypothesis on $H_k$. For each $t$ the extended events for different $k$ are disjoint and all imply $C_s$ starting at $t$.
+
+Write $h_t$ for the height determined by the segment from $t$ to $t+m$. Among the positions $t<s$ where $C_s$ starts, group positions by their residue modulo $m$. For successive positions $t<t'$ in a class, $m\le t'-t\le m+s$, so $\log F_{t'}\le\log F_t-h_t$. For the last such position in each class use $t'=s+m-1$ in the same inequality. Thus almost everywhere for $W^*$,
+\[
+     \sum_{\substack{0\le t<s\\ C_s\ \mathrm{starts\ at}\ t}}h_t
+             \le 2m\max_{0\le i\le s+m}|\log F_i-\log F_0|.
+\]
+The integral of this sum is at least $\frac{sz}{2}$ times the left side of \eqref{eq:late}. Apply Lemma~\ref{lem:maximum} and use $\frac{\sqrt{s+m}}{s}\le\sqrt{\frac{2m}{s}}$.
+\end{proof}

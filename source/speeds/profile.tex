@@ -1,0 +1,63 @@
+\section{The prescribed scales}\label{sec:profile}
+
+For the proof of Theorem~\ref{thm:functions} take
+\[
+    k_i=32^i,\qquad m_i=\left\lceil W(k_i)/k_i\right\rceil
+              \qquad(i\ge1).
+\]
+Since $W(x)\ge x$, \eqref{eq:size} and \eqref{eq:growth} imply
+\begin{equation}\label{eq:cost}
+                L_i\asymp W(k_i),\qquad
+                \sum_{s\le i}L_s\lesssim W(k_i).
+\end{equation}
+If $x$ is large, for any fixed $b_0>0$ we may take $\frac{b_0x}{32}<k_i\le b_0 x$. Then $W(k_i)\asymp W(x)$ with constants depending on $b_0$. We make the choices of $b_0$ explicit when they affect a probability estimate.
+
+\subsection{The unconditioned walk}
+
+Given $t$, take $x$ with $t=x W(x)$, so $v(t)=W(x)$. At $k=k_i\asymp x$,
+\[
+           k+t/k+W(k)\lesssim W(x).
+\]
+Use \eqref{eq:word} and Lemma~\ref{lem:count} for $\EE_o M_t\lesssim v(t)$. Choosing $k$ also at most $\frac{x}{\sqrt{C_0}}$ ensures $t\ge C_0 k^2$. Hence \eqref{eq:entropy} and \eqref{eq:entropyupper} give \eqref{eq:ordinary} for large $t$. At each positive time a prescribed sequence of shifts has positive probability and the law is nonconstant, so fixed smaller times are covered by changing the constants.
+
+For later use we have, when $a>1$,
+\begin{equation}\label{eq:fast}
+                   \PP_o(M_t>C v(t))\le C e^{-c v(t)^2/t}.
+\end{equation}
+Indeed with $k\asymp x$, \eqref{eq:many} makes $k N_k(t)\lesssim \frac{t}{k}\asymp v(t)$ outside an event of the stated probability, since $\frac{t}{k^2}\asymp \frac{v(t)^2}{t}$.
+
+\subsection{Return cost and the upper bound for the whole bridge}
+
+Take $x$ with $n=x^2 W(x)$, so $F(n)=W(x)$. First take $\frac{x}{32}<k=k_i\le x$. The estimate \eqref{eq:confine} with $r=k$ gives
+\[
+        f(n)\le C\big(W(k)+k+n/k^2\big)\le C_1 F(n).
+\]
+Conversely \eqref{eq:small} with $E=\{o\}$ gives $p_n\le C\exp(-c F(n))$, since $\frac{n}{k^2}\asymp F(n)$ and $L_i\asymp F(n)$. Thus \eqref{eq:return} holds.
+
+Choose a fixed $D>0$ so large that $cD>C_1+1$ for the constant $c$ in \eqref{eq:manyreturn}. Now use a larger cycle, with $k_i\asymp x$ and $L_i\ge D F(n)$. Such a choice with $\sum_{s\le i}L_s\lesssim_D F(n)$ follows by \eqref{eq:cost} and the two bounds in \eqref{eq:growth}. By \eqref{eq:manyreturn},
+\[
+     \PP_n\big(k_iN_{k_i}(n)\ge D F(n)\big)
+            \le \exp(C_1 F(n)-cD F(n))\le e^{-F(n)}.
+\]
+As $k_i\lesssim_D x\lesssim_D F(n)$, \eqref{eq:word} proves the upper estimate in \eqref{eq:central} for the whole path.
+
+\subsection{Distances in the middle}
+
+Linearly interpolate $f$ between even times. The function is nondecreasing and concave because the even returns are moments of the squared transition operator. For even $j$ with $\frac{\delta n}{2}\le j\le \frac{n}{2}$,
+\[
+  \sup_y \PP_n(X_j=y)
+      \le p_j p_{n-j}/p_n
+      =\exp\big(-f(j)-f(n-j)+f(n)\big).
+\]
+The bound uses Cauchy--Schwarz at the halfway point of each even segment.
+
+Taking ratios in \eqref{eq:clocks} shows that the powers in \eqref{eq:growth} for $F$ are $\frac{a}{2+a}$ and $\frac{b}{2+b}$. In particular, for fixed $0<\epsilon<\frac{\delta}{2}$,
+\[
+ f(\epsilon n)\ge c \epsilon^{b/(2+b)} F(n)
+\]
+for large $n$, with $c$ independent of $\epsilon$, by rounding down to an even time at least $\frac{\epsilon n}{2}$. By concavity $f(t)+f(n-t)$ is nondecreasing up to $\frac{n}{2}$. Thus
+\[
+ f(j)+f(n-j)-f(n)
+      \ge f(\epsilon n)-\epsilon f(n)\ge c_\delta F(n),
+\]
+by taking $\epsilon$ sufficiently small. The ball of radius $c'F(n)$ has at most $\exp(C c' F(n))$ points for large $n$, by bounded degree. Choose $c'$ sufficiently small. Summation over all even times under consideration costs a factor at most $n$, absorbed into the exponential since $F(n)\ge n^{\frac{1}{3}}$. The distance changes by at most one in a single step. Reversal completes the proof of \eqref{eq:central} with $F(n)$ in place of $n^\gamma$.

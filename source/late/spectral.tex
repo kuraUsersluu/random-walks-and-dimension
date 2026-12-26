@@ -1,0 +1,66 @@
+\section{Testing the negative spectrum}
+
+Write $s=\frac{p_{n+1}}{b}$, so $0\le s\le C$. We first give a second upper bound at any negative point $-x$ of the support of $\mu$, $0<x<1$.
+\begin{equation}\label{eq:sign}
+         2s\le d(1-x^k)+m(1-x^{l+1}).
+\end{equation}
+To prove it take the column at $o$ of the spectral projection on a shrinking interval about $-x$, divided by its value at $o$. This gives a real function $f$ with $|f|\le1$ by Cauchy--Schwarz and transitivity. Moreover $P^i f(o)$ tends to $(-x)^i$ as it is the conditional spectral average of $\lambda^i$. In the identity
+\[
+ 2p_{n+1}=\sum_y P^k(o,y)P^{l+1}(o,y)
+                    \big[(1+f(y))+(1-f(y))\big],
+\]
+bound $P^{l+1}(o,y)$ in the first term by $d_0$ and $P^k(o,y)$ in the second by $m_k\le b m$. These bounds follow from the spectral variation estimate used in Lemma~\ref{lem:cov}. Passing to the limit proves \eqref{eq:sign}.
+
+To estimate the right side of \eqref{eq:failurecov} define
+\[
+ \dd\sigma(\lambda)=
+ \frac{\lambda^{l+1}(1-\lambda^{k-1})}{b}\dd\mu(\lambda),
+ \qquad T(x)=\frac{1-x^{k-l}}{1-x^{k-1}}
+ \qquad(0<x<1).
+\]
+In integrals $x=|\lambda|$. The measure $\sigma$ gives no mass to zero or to the endpoints. The three integrals we use are
+\begin{equation}\label{eq:moments}
+ \int T\dd\sigma=\frac tD,\qquad
+ \int(1-T)\dd\sigma=\frac zD,\qquad
+ \int\frac{T}{x^2}\dd\sigma
+    =\frac{d_--p_{k-1}}b\le D^2\theta^2\frac tD
+\end{equation}
+by \eqref{eq:ratios}. To express $R(\psi-\frac{z}{D})$ through the same measure, write
+\[
+ R(\psi-z/D)=\psi(R-s)+s\psi-Rz/D.
+\]
+The differences $R-s=\frac{p_k-p_{n+1}}{b}$ and $\psi=\frac{p_{k+1}-p_l}{b}$ have integrands vanishing at one. For the second difference we insert $p_{n+1}$ once more, so that $s\psi=s(1-s)-s(1-\psi-s)$. This choice lets us combine the two terms in $s$ on the negative spectrum. Dividing the four integrands by the density of $\sigma$ gives
+\begin{equation}\label{eq:F}
+ \begin{aligned}
+ F(\lambda)=\frac1{1-\lambda^{k-1}}\Big[
+   &s\lambda^{k-l}(1-\lambda^l)
+   +\psi\lambda^{k-l-1}(1-\lambda^{l+1})\\
+   &-s(1-\lambda^{k+1})/\lambda
+   -R\lambda^{k-l}(1-\lambda^{l-1})\Big].
+ \end{aligned}
+\end{equation}
+The four terms integrate to
+\begin{equation}\label{eq:identity}
+ \int F\dd\sigma=s(1-s)+\psi(R-s)-s(1-\psi-s)-Rz/D
+               =R(\psi-z/D).
+\end{equation}
+Here $-1$ carries no mass under $\mu$. Indeed a $-1$ eigenfunction would alternate on every edge by the sum of squares expression for $I+P$, which is impossible on a connected nonbipartite graph. At $1$ all four numerators vanish.
+
+We shall prove that on the support with $0<x<1$,
+\begin{equation}\label{eq:pointwise}
+ F(\lambda)< D(1-T)+
+       \left(D\gamma-\frac{sD\theta^2}2+\frac{s}{2D x^2}\right)T .
+\end{equation}
+Since $\sigma$ has mass $\frac{t+z}{D}>0$, integrating this inequality by \eqref{eq:moments} gives $R(\psi-\frac{z}{D})<z+\gamma t$, contradicting \eqref{eq:parameters}. This will finish Theorem~\ref{thm:main}.
+
+For positive $\lambda=x$, the coefficient of $s$ in \eqref{eq:F} is nonpositive and the coefficient of $\psi$ is at most one since $k-l\ge2$. Thus $F(x)\le1$. The right side of \eqref{eq:pointwise} exceeds one. Indeed if $D\ge4$, use $\gamma\ge1-\frac{1}{\sqrt8}$, $\theta^2\le\frac{2}{3}$. If $D=3$, then $A\le(\frac{4}{15})(1+\frac{7}{15})<\frac{2}{5}$ and $\gamma>\frac{2}{3}$.
+
+For $\lambda=-x$ write
+\[
+     \xi=x^{k-l},\qquad v=x^{l-1},\qquad B=1-\xi v.
+\]
+Both $\xi$ and $v$ are at most $x^2$, and $T=\frac{1-\xi}{B}$. Since the two terms in $s$ combine, our formula becomes
+\begin{equation}\label{eq:negative}
+ F(-x)=\frac{s(\xi+1/x)-\psi \xi(1-vx^2)/x}{B}-R(1-T).
+\end{equation}
+The rest of the proof is an estimate of this expression.

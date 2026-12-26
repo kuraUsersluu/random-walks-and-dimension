@@ -1,0 +1,60 @@
+\section{A contraction for the sum of late returns}\label{sec:tail}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+For $1\le n\le N$ put
+\[
+       T_{n,N}=\sum_{i=n}^N a_i,\qquad U_N=\sum_{i=0}^N a_i .
+\]
+We keep $N$ finite so the argument will also prove summability. Write $\beta=e^{-b}$ and set $j=\lfloor(1-\beta)n\rfloor$. We will prove
+\begin{equation}\label{eq:tail}
+   T_{n,N}\le \frac{C_0}{\sqrt n}U_N+\beta T_{\lceil\beta n\rceil,N},
+       \qquad C_0=\frac{20\sqrt B}{s^2 b\sqrt{1-\beta}} .
+\end{equation}
+
+In the stationary chain of Section~\ref{sec:compression} condition on $E$ and count visits back to $Z=X_1$,
+\[
+                       V=\sum_{i=n}^N \one_{\{X_{1+i}=Z\}}.
+\]
+The event $E$ depends only on the first step. By the Markov property and \eqref{eq:similarity},
+\[
+             \EE(V\mid E)=\sum_{i=n}^N
+                    \lambda^{-i}\EE\big[Q_D^i(Z,Z)\mid E\big]
+                       \longrightarrow T_{n,N}
+\]
+as $\lambda\to1$ with $n,N$ fixed, by \eqref{eq:loss} and $\PP(E)\ge \frac{s^2}{2}$.
+
+On $\{\tau>j\}$, condition on the path through time $1+j$. From the first subsequent visit to $Z$ onward, the expected number of visits through time $1+N$, including this first visit, is at most
+\[
+           \sum_{i=0}^N K^i(Z,Z)\le\lambda^{-N} U_N
+\]
+by the strong Markov property and \eqref{eq:entry}. This bounds the conditional expectation of $V$ since $j<n$. The contribution of this event to $\EE(V\mid E)$ is at most $\frac{C_0\lambda^{-N} U_N}{\sqrt n}$ by \eqref{eq:survival}.
+
+On $\{\tau\le j\}$ condition instead on the path through time $1+\tau$. Now the conditional expectation of $V$ is
+\[
+ \sum_{i=n}^N K^{i-\tau}(X_{1+\tau},Z)
+       \le \beta\lambda^{-N}\sum_{i=n}^N a_{i-\tau}
+       \le \beta\lambda^{-N}T_{\lceil\beta n\rceil,N}.
+\]
+Here \eqref{eq:similarity} gives the factor $\beta$, and $n-\tau\ge n-j=\lceil\beta n\rceil$. Taking the two contributions together and letting $\lambda\to1$ proves \eqref{eq:tail}.
+
+Take $M_N=\max_{1\le n\le N}\frac{\sqrt n\,T_{n,N}}{U_N}$. Multiplying \eqref{eq:tail} by $\frac{\sqrt n}{U_N}$ and maximizing gives
+\[
+                    M_N\le C_0+\sqrt\beta\,M_N .
+\]
+Thus $T_{n,N}\le \frac{C_1 U_N}{\sqrt n}$ with $C_1=\frac{C_0}{1-\sqrt\beta}$. Fix an integer $n_0>4C_1^2$. Then $U_N\le2U_{n_0-1}\le2n_0$ for $N\ge n_0$, since each $a_i\le1$. Let $N\to\infty$ to obtain the tail bound in \eqref{eq:power}. The $a_i$ are nonincreasing by the spectral theorem, so
+\[
+                  \tfrac n2 a_n\le\sum_{i=\lceil n/2\rceil}^n a_i
+                              \le C n^{-1/2}.
+\]
+This proves the pointwise bound.
+\end{proof}
+
+\begin{corollary}\label{cor:edge}
+Under the hypotheses of Theorem~\ref{thm:main}, the spectral probability $\mu$ of $P$ at $o$ satisfies
+\[
+              \mu\{t:|t|\ge(1-u)\rho\}\le C u^{3/2}\qquad(0<u<1).
+\]
+\end{corollary}
+\begin{proof}
+For $u\le\frac{1}{2}$ take $n=\lfloor \frac{1}{u}\rfloor$. On this set $(\frac{t}{\rho})^{2n}\ge(1-u)^{2n}\ge \frac{1}{16}$. Integrate and apply \eqref{eq:main} at time $2n$. For $u>\frac{1}{2}$ increase the constant.
+\end{proof}

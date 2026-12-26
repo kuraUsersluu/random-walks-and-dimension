@@ -1,0 +1,104 @@
+\section{Digits, switches and volume}
+
+\subsection{Two values at each level}
+
+For $M_i$ and $L_i$ use the adjacent even integers on the two sides of $M=b^{Q-1}$ and $b^\sigma$, respectively. Choose the sequences so that
+\begin{equation}\label{eq:products}
+ P_n:=\prod_{i=1}^n M_i\asymp M^n,\qquad
+ U_n:=\prod_{i=1}^n L_i\asymp b^{n\sigma},\qquad P_0=U_0=1.
+\end{equation}
+Use constant sequences at even integer targets, interpreting both rounding choices as that target. Otherwise, writing $M_-,M_+$ for the two choices, choose $\alpha\in[0,1]$ with $M_-^{1-\alpha}M_+^\alpha=M$ and use $M_+$ at the jumps of $\lfloor i\alpha\rfloor$. Apply the same rule to $b^\sigma$, writing $L_-$ for the smaller choice. The comparison constants can be taken absolute. Since $\sigma\le Q-1$, we have $L_i\le M_i$ for $b$ sufficiently large, with identical sequences when $\beta=p$.
+
+Each label is a string of digits $w_i\in\{0,\ldots,M_i-1\}$, $i\ge1$, all but finitely many zero. A prefix through level $m$ means all digits of indices at least $m$. Call the first $L_i$ digits of the $i$th alphabet open, and the others closed. Reserve the following distinct open symbols at every level, all different from $0,1,2,3$, which are also open.
+\[
+ \Ch,\quad\Hold,\quad\Tip_{a,e}\ (a\in\{0,1\},\ 0\le e<D),\quad\ReadPrevious,\quad\ReadSecondary .
+\]
+Call the remaining open digits other than $2,3$ free digits. In particular $0,1$ are free. Since $\sigma>p\ge1$, take $b$ large enough to have a common set of $Z>\max(b,b^{p-1})$ free digits at all levels, including zero.
+
+Read the digits in decreasing order of their indices. A prefix through $i$ determines two values $F_i,G_i$ in $\{0,1\}$. The primary value $F_1$ will give the test function of low energy. Under a switch at $j>i$, the rules will sometimes allow $F_i$ to change. Whenever such a change is allowed we store the unchanged value $F_{j+1}$ in $G_i$, so that a later digit can still read a common value on both sides of the switch.
+
+Both values start at zero at sufficiently high levels. The default is $F_i=F_{i+1}$. The following are the only exceptions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $w_i=3$, $w_{i+1}=2$, and all digits of index $>i+1$ are zero, set $F_i=1$.
+\item If $w_i=\ReadPrevious$ set $F_i=F_{i+2}$. If $w_i=\ReadSecondary$ set $F_i=G_{i+1}$.
+\item Suppose the digits from $m-1$ down to $i=m-t$ form the block
+\begin{equation}\label{eq:block}
+ \Ch\,\Hold^{t-2}\,\Tip_{a,e},\qquad t\ge2.
+\end{equation}
+Here the power denotes a repetition. If some $k\ge1$ satisfies
+\begin{equation}\label{eq:target}
+ T(k)\le t\le T(k+1)+1,\qquad m+k\equiv e\pmod D ,
+\end{equation}
+set $F_i=F_{m+k}$ for $a=0$ or $F_i=G_{m+k}$ for $a=1$. The symbol $\Tip_{a,e}$ is called the terminal digit. The $\Ch$ preceding the run of $\Hold$ determines $m$ uniquely. Then \eqref{eq:decode} gives uniqueness of $k$.
+\end{enumerate}
+Mark the prefix through $i$ with $j>i$ if
+\begin{equation}\label{eq:mark}
+ w_{j-1}=\Ch,\qquad w_{j-2}=\cdots=w_i=\Hold ,
+\end{equation}
+where the list of $\Hold$ digits may be empty. There is at most one such mark. On a marked prefix $F_i=F_j$ and we set $G_i=F_{j+1}$. Otherwise set $G_i=F_i$. The construction depends only on higher digits and the digit being read.
+
+\subsection{Edges}
+
+Vertices are $(x,w)$ with $x\in\Z_{\ge0}$ and $w$ a label. For each $i\ge0$ the cells of level $i$ are the integer intervals
+\[
+ I_i(t)=[tb^i,(t+1)b^i)\cap\Z,\qquad t\in\Z_{\ge0}.
+\]
+Join $(x,w)$ to $(x+1,w)$ if for every $i\ge1$ such that $b^i$ divides $x+1$, digit $w_i$ is open. Thus horizontal motion anywhere inside an $i$-cell is possible whenever the digits below $i$ are all open.
+
+At the midpoints
+\[
+ x\in S_j=\{tb^j+b^j/2:t\in\Z_{\ge0}\},\qquad j\ge1,
+\]
+join distinct labels agreeing outside index $j$ if the following conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At each $i<j$, the two $F_i$ agree unless the prefixes through $i$ are marked with $j$.
+\item For $j>1$, the two $F_1$ agree in all cases.
+\item All digits of index below $j$ are open.
+\end{enumerate}
+We call this a switch at level $j$. The digit at $j$ itself can be closed. Having mark $j$ at $i$ depends only on the digits of indices $j-1,\ldots,i$, which are unchanged. At a fixed switch position, permitted changes together with equality form an equivalence relation. The $S_j$ are disjoint since $b$ is even, so each degree is at most $M_++1$. All edges have conductance one.
+
+\begin{lemma}\label{lem:diam}
+Two vertices in one $h$-cell with labels agreeing above $h$ can be joined by a walk of length at most $10 b^h$ staying in that cell and retaining all digits above $h$.
+\end{lemma}
+\begin{proof}
+First take two vertices at the same position. For $h=0$ there is nothing to do. For $h\ge1$ use induction to set all digits below $h$ to zero and return to the original position. Now go to the midpoint of the $h$-cell. By induction there, set $\ReadPrevious$ at $h-1$ and zeros below, omitting this preparation for $h=1$. For $h\ge2$, with these open digits both choices at $h$ have $F_{h-1}=F_{h+1}$ after the next step and identical primary values thereafter. Thus a single switch suffices, with no lower condition for $h=1$. Return horizontally to the original position, still with all lower digits open. Set the desired suffix there by induction. The length satisfies
+\[
+ H_0=0,\qquad H_h\le 3H_{h-1}+2b^h+1,
+\]
+so $H_h\le 4b^h$. For different positions use this result to clear the digits at indices $1,\ldots,h$ at the first, move horizontally within the cell, and set the desired digits at the second.
+\end{proof}
+
+\begin{proposition}\label{prop:volume}
+The graph is connected, one-ended and satisfies $\#B(v,r)\asymp r^Q$ for all $r\ge1$.
+\end{proposition}
+\begin{proof}
+Two labels agree above some level, and any two positions lie in a common cell of every sufficiently high level. Lemma~\ref{lem:diam} gives connectedness.
+
+For $b^h\le r<b^{h+1}$ all switch positions of levels above $h+1$ lie on the grid $b^{h+1}\Z$. The horizontal projection of a radius-$r$ ball has length at most $2r$, so at most three such positions occur in it. Therefore the ball has at most $(2r+1)P_{h+1}M_+^3\lesssim r^Q$ vertices. Conversely use the largest $j\ge1$ with $10b^j\le r$. The whole $j$-cell with all $P_j$ completions of the higher prefix lies in the ball by Lemma~\ref{lem:diam}. This gives at least $b^jP_j\gtrsim r^Q$ vertices. For bounded radii admitting no such $j$, use the centre alone.
+
+The part in columns $x\ge b^n$ is connected for each $n$. Clear the digits in increasing order, returning to the given column after each change. With all lower digits zero, travel inside the $i$-cell to its midpoint to clear digit $i$, using the preparation in Lemma~\ref{lem:diam} and then clearing the lower digits again. For $i\le n$ the cell is entirely in the given tail. For $i>n$ the midpoint is at least $b^n$, and the preparations at that midpoint take place in the $(i-1)$-cell beginning there, since $b$ is even. Thus the walk stays in the tail. Once all digits are zero, horizontal motion is unrestricted.
+
+For a finite deletion choose $n$ with all deleted vertices below column $b^n$ and all their digits above $n$ equal to zero. Any vertex below that column having a nonzero higher digit can clear its lowest $n$ digits by Lemma~\ref{lem:diam} while retaining that higher digit, then move to column $b^n$ within the first $(n+1)$-cell. This avoids the deletion. Only finitely many vertices are left unaccounted for.
+\end{proof}
+
+\begin{proposition}\label{prop:transience}
+Simple random walk on the graph is transient.
+\end{proposition}
+\begin{proof}
+Restrict to the common set of $Z>b$ free digits. All primary values are zero there, so every horizontal step and every switch within the set is permitted. Send one unit of current to the right from the all-zero label at position zero. At the first midpoint $\frac{b^i}{2}$ of level $i$ split the current in each incoming label equally among the $Z$ choices of digit $i$, using one switch for each choice other than zero. Prior to that split the labels all have digit zero at $i$, so the outgoing labels from distinct incoming ones are disjoint. This gives a flow with divergence one at the source and zero elsewhere.
+
+After the $i$th split there are $Z^i$ lines of current $Z^{-i}$ each. The squared currents on the switches for that split sum to at most $Z^{-i}$, and the horizontal edges up to the next split contribute at most $b^{i+1}Z^{-i}$. Thus the sum of squared currents over all edges is finite. Summation by parts and Cauchy--Schwarz now give a positive lower bound on $E_{2,V}(g)$ for every finitely supported $g$ equal to one at the source $o$. In particular take $g$ to be the probability of hitting $o$ before leaving a finite ball about $o$, with $g(o)=1$ and $g=0$ outside the ball. By harmonicity away from $o$, its energy equals $\deg(o)$ times the probability from $o$ of leaving the ball before a positive-time return to $o$. Letting the radii increase shows that the latter return has probability less than one.
+\end{proof}
+
+\subsection{A common suffix}
+
+\begin{lemma}\label{lem:tail}
+For each $l\ge3$ there is a set of at least $cP_{l-1}$ strings of digits at indices $l-1,\ldots,1$ such that appending any of them to any prefix through $l$ gives $F_i=G_i=F_l$ for every $i<l$. If all these digits must be open we obtain at least $c U_{l-1}$ such strings.
+\end{lemma}
+\begin{proof}
+Fix $w_{l-1}=w_{l-2}=1$. Among the remaining strings exclude every occurrence of \eqref{eq:block} starting at $m-1\le l-3$ and satisfying \eqref{eq:target} with $m+k\ge l$. For a fixed $m$ this requires a $\Ch$ followed by at least $T(l-m)-2$ copies of $\Hold$. The fraction excluded under independent uniform choices below $l-2$, from either full or open alphabets, is at most
+\[
+ \sum_{j\ge2} L_-^{1-T(j)}<1/2
+\]
+by \eqref{eq:growth} and sufficiently large $T(1)$. In the remaining strings initialization is impossible. Each later mark $j$ has $j+1\le l$, and any successful return in \eqref{eq:target} reads a value strictly below level $l$. The two initial digits ensure that each later $\ReadPrevious$ or $\ReadSecondary$ step reads an index strictly below $l$. Induction gives the asserted equalities and the counts follow.
+\end{proof}

@@ -1,0 +1,77 @@
+\section{Powers near a selected time}\label{sec:columns}
+
+Suppose \eqref{eq:main} fails. Take successive strict records $n$ of
+$\frac{n^{1+g} c_n}{\log^\lambda(2+n)}$, tending to infinity in value. Put $L=\log n$. Along these records we can choose $B_n\to\infty$ with $1\le B_n\le\log L$ such that
+\begin{equation}\label{eq:record}
+  c_n\ge B_n n^{-1-g}L^\lambda,\qquad
+  i(d_i-d_n)\le\log(c_i/c_n)\le(1+g)\log(n/i)\qquad(1\le i\le n)
+\end{equation}
+for all sufficiently large $n$. The first inequality involving $d_i$ uses
+$\log(\frac{a_i}{a_n})=\sum_{k=i}^{n-1}d_k\ge(n-i)d_n$.
+
+We use several even indices $j$ at the same record $n$. Throughout the next sections let
+\begin{equation}\label{eq:range}
+ n^{4/5}\le j\le n/2,\qquad
+ H=e^{d_j}Q,\quad b_t=H^t(o,o),\quad
+ T=\left\lfloor\frac{j}{10^6 L}\right\rfloor .
+\end{equation}
+Constants will be uniform in $j$. The sequence $b_t$ decreases through time $j$ and
+\begin{equation}\label{eq:diag}
+  c_n\le b_j=c_j\le b_t\le c_t\le1 \quad(0\le t\le j),\qquad
+  0\le H^t(x,y)\le b_t\quad(t\ge0).
+\end{equation}
+The last inequality uses positive semidefiniteness and transitivity.
+
+\subsection{The column and the weights at the ends of a path}
+
+Write $e_x=\one_{\{x\}}$. We use two averages of the same powers. Symmetry of the coefficients lets the polynomial for the first dominate the central power on the spectrum, as used in Lemma~\ref{lem:angle}. Cutting a further $2T$ terms from either end gives the second average, whose first $2T$ shifts stay under a constant multiple of the first at every vertex. With $M=\lfloor \frac{j}{8}\rfloor$ and $\kappa=\frac{1}{16T}$ put
+\begin{align}
+ Z&=\sum_{|u|\le M+2T}e^{-\kappa |u|},\qquad
+ \mathcal A=\frac{1}{Z\sqrt{b_j}}\sum_{|u|\le M+2T}e^{-\kappa |u|}H^{j/2+u},
+                      \label{eq:average}\\
+ F&=\mathcal A e_o,\qquad J=\frac{1}{Z\sqrt{b_j}}\sum_{|u|\le M}e^{-\kappa |u|}H^{j/2+u}e_o,
+          \qquad J_i=H^i J .\nonumber
+\end{align}
+For $x$ to be good we require
+\begin{equation}\label{eq:good}
+       F(x)>0,\qquad HF(x)\le2F(x),\qquad J_i(x)\ge F(x)/2
+                                  \quad(0\le i\le2T).
+\end{equation}
+Write $\mathrm{bad}$ for the complement of the good vertices.
+
+\begin{lemma}\label{lem:average}
+We have
+\begin{align}
+  1\le \|F\|_2&\le C,\qquad
+   \max_{0\le i\le T}\|H^i F\|_2\le C,\qquad
+   \|HF-F\|_2\le C/T,\label{eq:norm}\\
+  0\le J_i&\le2F\quad(0\le i\le2T),\qquad
+   \|J_{i+1}-J_i\|_2\le C/T\quad(0\le i<2T),\label{eq:J}\\
+  T\|(HF-e^\kappa F)_+\|_2
+   &+\|\one_{\mathrm{bad}}F\|_2+\|\one_{\mathrm{bad}}HF\|_2
+       \le n^{-200} .\label{eq:bad}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $f_u=\frac{H^{\frac{j}{2}+u}e_o}{\sqrt{b_j}}$ and $|u|\le M+4T+1$ we have
+\[
+  1\le\langle f_0,f_u\rangle=b_{j+u}/b_j,\qquad
+  \|f_u\|_2^2=b_{j+2u}/b_j\le\exp(12 |u| L/j).
+\]
+Indeed $b_t$ attains a minimum at $j$ and
+$|\log(\frac{b_{i+1}}{b_i})|=|d_i-d_j|\le\frac{6L}{j}$ throughout $[\frac{j}{2},\frac{3j}{2}]$ by \eqref{eq:record}. Since $Z\asymp T$ and $\kappa\ge \frac{10^4 L}{j}$, summing the norm bound against the shifted weights proves the first two estimates in \eqref{eq:norm}. The terms with $|u|\ge M-2T$ in any such average have total norm at most $n^{-500}$, since $\kappa M\ge 6000 L$ for large $n$.
+
+Multiplication by $H$ shifts the indices one place. On the common interval the coefficients change by at most $\frac{C}{T}$ times their old values. The two boundary terms have exponentially small weights as above. This gives the difference bounds in \eqref{eq:norm} and \eqref{eq:J}. Shifting the shorter sum by $i\le2T$ multiplies coefficients on the overlap by factors between $e^{-\frac{1}{8}}$ and $e^{\frac{1}{8}}$, proving $J_i\le2F$. Every term of $F$ with $|u|\le M-2T$ occurs in each $J_i$ with at least $e^{-\frac{1}{8}}$ of its coefficient. On the set where one lower bound in \eqref{eq:good} fails, $F$ is therefore bounded by three times the same omitted tail. Finally in $HF-e^\kappa F$ only the new rightmost coefficient can be positive. This controls $F$ and $HF$ on $HF>2F$, and controls $HF$ on the other bad vertices by $HF\le2F$ there. This proves \eqref{eq:bad}.
+\end{proof}
+
+Give a path $(x_0,\ldots,x_m)$ the mass
+\begin{equation}\label{eq:path}
+                F(x_0)H(x_0,x_1)\cdots H(x_{m-1},x_m)F(x_m).
+\end{equation}
+Write $W_m$ for the resulting measure and $F_i=F(X_i)$ on paths. We denote integration by $W_m[\,\cdot\,]$. Its mass is $\langle F,H^m F\rangle\lesssim1$ through $m=T$. For $m=1$ define
+\begin{equation}\label{eq:sigma}
+     \sigma^2=4\sum_{x,y}H(x,y)F(x)F(y)
+                            |\log F(y)-\log F(x)|^2 ,
+\end{equation}
+with zero summands if $F(x)F(y)=0$. This is bounded since $uv\log^2(\frac{u}{v})\le(u-v)^2$ for $u,v>0$ and $H$ has bounded row sums. Lemma~\ref{lem:average} verifies the path hypotheses of \paperref{barrier}{lem:maximum} and \paperref{barrier}{lem:prefix} with $D$ there equal to $H$, $G=2F$ and $\omega\le n^{-200}$. Requiring also $HF\le2F$ only restricts the sets on which those estimates are used.

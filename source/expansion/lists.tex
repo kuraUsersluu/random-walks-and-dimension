@@ -1,0 +1,91 @@
+\section{Expansion of the joint law}\label{sec:lists}
+
+We first give the Taylor estimate for a single shift. Use the usual notation $[z^k]$ for extraction of a formal coefficient.
+
+\begin{lemma}\label{lem:taylor}
+For $0\le r\le \frac{n}{4}$ and admissible $n$, suppose $r$ is even if the walk has period two. For every fixed $K\ge0$ there is a $c>0$ such that
+\begin{equation}\label{eq:taylor}
+ \begin{aligned}
+ u_{n-r}
+ &=\sum_{k=0}^K\Delta^k u_n\,[z^k](1-z)^{-r/2}\\
+ &\quad+O_K\left((1+r)^{K+1}\Delta^{K+1} u_{2\lfloor(n-r)/2\rfloor}
+                       + e^{-cn}\right).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In period two replace $x$ by $|x|$ in the spectral integrals, since both exponents $n,n-r$ are even. Otherwise negative $x$ contribute exponentially little by the spectral bound preceding \eqref{eq:pair}. For $\frac{1}{2}\le x\le1$, use Taylor's formula at zero for $(1-z)^{-\frac{r}{2}}$ with $z=1-x^2$, and multiply by $x^n$. The absolute remainder is bounded by
+\[
+ C_K(1+r)^{K+1}x^{n-r-2K-2}(1-x^2)^{K+1}
+ \lesssim (1+r)^{K+1}x^{2\lfloor(n-r)/2\rfloor}(1-x^2)^{K+1}.
+\]
+Integrate and use \eqref{eq:spectral}. On $[0,\frac{1}{2})$ both $x^{n-r}$ and the integrated Taylor terms are exponentially small, since the coefficients grow at most polynomially in $n$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:lists}]
+For each $s\ge0$ the list mass with $S=s$ is given by
+\begin{equation}\label{eq:Smass}
+ \frac1{\ell^2}\sum_{S(w)=s}\nu(w)
+     =\sum_{t=0}^s u_tu_{s-t}
+     \lesssim (1+s)a_{\lfloor s/2\rfloor}.
+\end{equation}
+Indeed renewal sums the products of $v_i$ over all lists ending at $t$ to $u_t$. For the inequality use $u_t\le a_{\lfloor \frac{t}{2}\rfloor}$ and
+\[
+ a_i a_j\le a_{i+j}
+\]
+by log-convexity and $a_0=1$. Integer parts cost at most a bounded factor since $\frac{a_{j+1}}{a_j}\to1$.
+
+Put $m=\lfloor \frac{n}{16}\rfloor$. We will bound the total weighted error from each step by $O(d_{n,K+1})$. Consider first the pairs with $S>m$. A bridge giving such a pair must visit $o$ at some time $t$ in $[\frac{m}{2},n-\frac{m}{2}]$. As $S\le n$ under $\nu_n$, its weighted contribution is bounded by
+\[
+ (1+n)^q\sum_{m/2\le t\le n-m/2}\frac{u_t u_{n-t}}{u_n}
+   =O(d_{n,K+1})
+\]
+by \eqref{eq:middle} with $k=K+1$ and sufficiently large $M$. The coefficients of $C(z)^2(1-z)^{-\frac{S}{2}}$ through degree $K$ grow at most as $(1+S)^K$, and all $d_{n,k}$ in the sum are bounded. Thus \eqref{eq:Smass} and \eqref{eq:outside} give the same estimate for the proposed expansion on $S>m$.
+
+For $s=S(w)\le m$ the lists leave a single excursion of length $n-s$ between their final visits. This follows since together the two halves see every intermediate time. Multiplication of the excursion probabilities gives the exact identity
+\begin{equation}\label{eq:excursion}
+ \nu_n(w)=\frac{\nu(w)}{\ell^2}\frac{v_{n-s}}{u_n}.
+\end{equation}
+For a length $N=n-s$, first exclude visits to $o$ only at times $1,\ldots,m$ and $N-m,\ldots,N-1$. Inclusion and exclusion with the first and last return gaps gives
+\begin{equation}\label{eq:cut}
+ 0\le \sum_{i,j=0}^m c_i c_j u_{N-i-j}-v_N
+    \le \sum_{m<t<N-m}u_t u_{N-t},\quad
+ c_0=1,\quad c_i=-v_i\ (i\ge1).
+\end{equation}
+Indeed a first return at $i\le m$ and a last gap of length $j\le m$ specify disjoint excursions. Any return left after the two exclusions is counted at least once in the upper bound.
+
+After multiplication by the factors in \eqref{eq:excursion} and the weight $(1+s)^q$, the error summed over lists is at most a constant times
+\[
+ \frac1{u_n}\sum_{s\le m}(1+s)^{q+1}a_{\lfloor s/2\rfloor}
+        \sum_{m<t<n-s-m}u_t u_{n-s-t} .
+\]
+The product $a_{\lfloor \frac{s}{2}\rfloor}u_t$ is at most a constant times $a_{\lfloor\frac{s+t}{2}\rfloor}$. Both $s+t$ and $n-s-t$ are at least $m$, so \eqref{eq:middle} again gives $O(d_{n,K+1})$.
+
+We now apply \eqref{eq:taylor} with $r=s+i+j\le 3m$. In period two this shift is even whenever the product of the list and gap masses is nonzero. Grouping terms with a given $r$, we have
+\[
+ \sum_{\substack{w,i,j\\S(w)+i+j=r}}
+      (1+S(w))^q\,\frac{\nu(w)}{\ell^2}|c_i c_j|
+      \lesssim (1+r)^{q+3}a_{\lfloor r/2\rfloor}.
+\]
+This follows from \eqref{eq:Smass}, $|c_i|\le u_i$ and the same log-convexity inequality. The total Taylor error, before division by $u_n$, is consequently bounded by a constant times
+\[
+ \sum_{r\le3m}(1+r)^{q+K+4}a_{\lfloor r/2\rfloor}
+          \Delta^{K+1} u_{2\lfloor(n-r)/2\rfloor}+O(e^{-cn})
+   = O(\Delta^{K+1} u_n).
+\]
+For this last step use Lemma~\ref{lem:short} with $j=\lfloor \frac{n}{2}\rfloor$, $i=\lfloor \frac{r}{2}\rfloor$, and $M>q+K+6$. Here $j\ge3i$, the possible one-step change in $j-i$ costs a bounded factor, and \eqref{eq:pair} applies. Exponential errors are negligible by the root limit of the even differences.
+
+The coefficient left at order $k$ for a pair with $S=s$ is
+\[
+ \frac{\nu(w)}{\ell^2}[z^k](1-z)^{-s/2}
+          \left(\sum_{i=0}^m c_i(1-z)^{-i/2}\right)^2 .
+\]
+Extending both sums to infinity costs $O(d_{n,K+1})$ in the weighted norm. Indeed for $k\le K$ the coefficient for indices $s,i,j$ is bounded in absolute value, apart from the masses, by a constant times $(1+s+i+j)^K$. Sum with the weight using \eqref{eq:Smass}, the finiteness of all moments of $|c_i|$, and \eqref{eq:outside} on each tail $i>m$ or $j>m$. The extended series in parentheses is $C(z)$, proving \eqref{eq:lists}.
+
+Finally apply the estimate just proved at order $K+1$. The left side of \eqref{eq:lists} divided by $d_{n,K+1}$ tends to
+\[
+ \ell^{-2}\EE_\nu\left[(1+S)^q\left|
+ [z^{K+1}]\big(C(z)^2(1-z)^{-S/2}\big)\right|\right].
+\]
+Indeed the new remainder is $O(d_{n,K+2})=o(d_{n,K+1})$. The polynomial inside the absolute value has degree $K+1$ and nonzero leading coefficient since $C(0)=\ell>0$. The support of $S$ is unbounded by repetition of any gap of positive mass, so the limit is strictly positive.
+\end{proof}

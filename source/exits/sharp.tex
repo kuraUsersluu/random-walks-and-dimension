@@ -1,0 +1,137 @@
+\section{The transient examples}\label{sec:sharp}
+
+We first give two estimates for connected subgraphs. All networks used in this section have unit conductances on actual edges. Throughout this subsection $H$ is a finite connected graph with at least one edge, and $m_H$ counts internal degrees. In particular $m_H(y)>0$ at each vertex and $m_H(H)>0$. For a vertex $z$ let $T_z$ be the first hitting time of $z$, allowing time zero.
+
+\subsection{Crossing probabilities for outgoing paths}
+
+Suppose the only way to leave $H$ is along path connections attached at vertices $y$. A path of length $l$ is counted as crossed when the walk arrives at the other endpoint. We may count a crossing as a failure even if that endpoint is in $H$. At a vertex $y$ write $\kappa(y)$ for the sum of the reciprocals of the lengths of the paths under consideration. Here we count both incidences of a path with both endpoints in $H$.
+
+Starting at $y$, ignore attempts on a path that return to $y$ without crossing. The probability of a crossing before the next internal step equals
+\[
+    \frac{\kappa(y)}{m_H(y)+\kappa(y)}.
+\]
+Indeed, after a step onto a path of length $l$, the chance to reach its other endpoint before returning is $\frac{1}{l}$ by gambler's ruin. The attached finite blocks do not change this probability. Conditional on no crossing, the next internal step is uniform among the neighbors in $H$. If we stop on hitting a specified vertex, arbitrary extra edges there can be ignored. We can therefore sample the walk in $H$ first, and test for a crossing before each step.
+
+\begin{lemma}\label{lem:leaks}
+    For $x,a\in H$, the probability starting at $x$ of a crossing before hitting $a$ is at most
+    \begin{equation}\label{eq:danger}
+        \sum_{y\in H}\kappa(y)\Reff^H(y,a).
+    \end{equation}
+    If $H$ has resistance diameter at most $C_0$, then for any starting point the probability of a crossing before making $n$ internal steps is at most
+    \begin{equation}\label{eq:dwell}
+        \left(\frac{n}{m_H(H)}+C_0\right)\sum_{y\in H}\kappa(y).
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    Before $T_a$ the expected number of visits to $y$ in the internal walk is at most $m_H(y)\Reff^H(y,a)$, by the killed Green identity. The union bound gives \eqref{eq:danger}. For the next claim, fix $y$ and let $f(z)=\EE_z^H T_y$. If $P_H$ denotes the internal kernel, then
+    \[
+        (I-P_H)f=1-\frac{m_H(H)}{m_H(y)}\one_{\{y\}}.
+    \]
+    This is the first step identity off $y$, and stationarity determines the value at $y$. Summing against the first $n$ distributions of the internal walk gives
+    \[
+        \frac1{m_H(y)}\sum_{t=0}^{n-1} P_H^t(x,y)
+        =\frac{n+\EE_x^H f(X_n)-f(x)}{m_H(H)}
+        \le\frac n{m_H(H)}+C_0.
+    \]
+    We used $\EE_z^H T_y\le m_H(H)\Reff^H(z,y)$, which follows by summing the Green density killed at $y$. The union bound proves \eqref{eq:dwell}.
+\end{proof}
+
+\subsection{The choice of full connections}
+
+The following rules specify one graph for each choice of the parameters below. Row $1_m$ runs through all slabs, with full longitudinal connections inside each slab and between successive such rows. It starts next to $o$. Sending a uniform flow to infinity along these rows costs bounded energy by Lemma~\ref{lem:block} and \eqref{eq:strong}. In particular, the graph is transient and $\Reff(o,\infty)\le C$.
+
+Row $0_m$ will be used to reach the traps. Its internal longitudinal connections are full. Between successive such rows the connection is full except at one place per group, specified below. Call the transitions $m\to m+1$ for which $h_{m+1}=h_m+1$ the splitting levels. There are infinitely many. A row that continues at a splitting level normally appends the digit zero. At the other levels it keeps its coarse word.
+
+Fix three parameters for each group $i\ge1$. They are an integer $N_i\ge1$, an entrance length $l_i$ and a separating length $b'_i$, both powers of two. The same entrance length is used $N_i$ times. We proceed as follows, using disjoint consecutive ranges of levels for successive groups.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+    \item Start group $i$ at a sufficiently late level $s_i$. At each of the next $N_i$ splitting levels, start one additional row from the right end of $0_m$, by appending the digit one to $0_m$. Use a path connection of length $l_i$ for this entrance. Continue the new row through subsequent slabs by full longitudinal connections. Each new row has its one in a different position, so the rows are distinct.
+    \item At the next splitting level connect $0_m$ to $0_{m+1}$ by a path of length $b'_i$. The $N_i$ additional rows continue as before.
+    \item At each of the following $N_i$ splitting levels terminate one additional row. Connect its right face to its child with appended digit one by a full connection. In the new slab, say slab $m'$, take \emph{all} rows with last digit one, and make all connections internal to this part full. This part is the terminal chamber of the row. Its outgoing connections are long. Rows still in use append zero, so there is no conflict. Begin the next group only after the last chamber of the current group.
+\end{enumerate}
+All unmentioned connections are long. Thus these additional rows communicate outside their specified entrances and terminal chambers only through long connections. The level $s_i$ may be increased arbitrarily before starting the group. We require $L_{s_i}\ge\max(l_i,b'_i)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,thick]
+    \draw[navy,line width=1.5pt] (0,0)--(4.7,0) (5.85,0)--(12.2,0);
+    \draw[ember,densely dashed,line width=1.1pt] (4.7,0)--(5.85,0) node[midway,below] {$b'_i$};
+    \node[navy,anchor=north west] at (0,-.06) {row $0_m$};
+    \foreach \x/\y/\z in {1/2.5/7.2,2.4/1.62/9.2,3.8/.74/11.2}{
+        \fill[navy] (\x,0) circle (1.8pt);
+        \draw[ember,dashed] (\x,0)--(\x,\y) node[midway,left] {$l_i$};
+        \draw[lake,line width=1.3pt] (\x,\y)--(\z,\y);
+        \filldraw[draw=lake,fill=lake!12] (\z,\y-.26) rectangle ++(.78,.52);
+    }
+    \node[navy,anchor=south] at (9.4,2.38) {chambers};
+    \draw[gray,dotted] (4.6,-.45)--(4.6,2.9) (6,-.45)--(6,2.9);
+\end{tikzpicture}
+\caption{One group with three entrances. The horizontal order records increasing slab indices. Dashed segments denote paths. The diagram omits the long connections that maintain the volume bounds.}
+\label{fig:diagram}
+\end{figure}
+
+\subsection{Reaching an entrance}
+
+Choose the separating lengths first. Write $A_i=1+\sum_{k<i} b'_k$. The part of row zero up to the $i$th separating path, including $o$ and all earlier separating paths, forms a finite connected subgraph $F_i$. The current separating path is excluded. For a vertex $y$ in a row between the preceding and the $k$th separating path, $k\le i$, we have
+\begin{equation}\label{eq:resfeeder}
+    \Reff^{F_i}(o,y)\le C_1 A_k .
+\end{equation}
+Indeed each uninterrupted sequence of rows has bounded resistance diameter by Lemma~\ref{lem:resistance}. Consecutive sequences are joined by single paths and their energies add. The number of sequences up to the $k$th path is at most $A_k$.
+
+Let $x$ be the row zero endpoint of one of the $N_i$ entrances. We bound the probability of leaving $F_i$ before reaching $o$, counting only completed path crossings. We stop at $o$, so its edge to row $1_{m_0}$ is irrelevant. By \eqref{eq:danger}, the $i$th separating path costs at most $\frac{C_1 A_i}{b'_i}$. The entrances through group $i$ cost at most $C_1\sum_{k\le i} \frac{A_k N_k}{l_k}$.
+
+For clarity, call the slabs in row zero after the $(k-1)$st separating path and up to the $k$th separating path the $k$th interval. The first interval starts at $m_0$. Write $a_k$ for the first slab of this interval. By \eqref{eq:weak}, the total reciprocal length of long connections incident to this interval is at most $C_2 2^{-\epsilon a_k}$, allowing for connections from the preceding slab. Thus the total crossing probability is bounded by
+\begin{equation}\label{eq:entrances}
+    C_1\frac{A_i}{b'_i}
+    +C_1\sum_{k\le i} A_k\frac{N_k}{l_k}
+    +C_1 C_2\sum_{k\le i} A_k\,2^{-\epsilon a_k}.
+\end{equation}
+
+Choose $b'_i$ inductively so that the first term is at most $\frac{1}{8}$. Choose numbers $\lambda_k>0$ so that $C_1\sum_k A_k\lambda_k\le\frac{1}{8}$, and require $\frac{N_k}{l_k}\le\lambda_k$. Finally choose $m_0$ and then each $s_i$ sufficiently large to make the third term at most $\frac{1}{8}$ for all $i$. This can be done in the stated order since $a_{i+1}>s_i$ and the $A_i$ have already been fixed. We will also take
+\begin{equation}\label{eq:tail-small}
+    C_3 2^{-\epsilon s_i}\le\frac1{l_i},
+\end{equation}
+where $C_3$ bounds the total in \eqref{eq:weak} summed from $s_i$ onward, including both incidences. The initial $m_0$ depends only on $d$.
+
+For the entrance at $x$, let $m'$ be its terminal slab index. Take a fixed integer $a_*$ large enough that $B=B(o,2^{m'+a_*})$ contains the slabs through $m'$ and their outgoing connections, as in Lemma~\ref{lem:regular}. Before a crossing from $F_i$ or a visit to $o$, the walk from $x$ remains in $B$. Consequently
+\begin{equation}\label{eq:reach-1}
+    \PP_x(T_o<\tau_B)\ge\frac12 .
+\end{equation}
+
+\subsection{Remaining inside a large ball}
+
+Let $H$ consist of the additional row from its first block through its terminal chamber. Include all full connections used along it and in the chamber. Let $z$ be the endpoint of the entrance in $H$. The only other attachments are long connections. Their total reciprocal length, with incidences counted, is at most $\frac{1}{l_i}$ by \eqref{eq:tail-small}. By Lemmas~\ref{lem:regular} and~\ref{lem:resistance},
+\begin{equation}\label{eq:trap}
+    m_H(H)\asymp 2^{d m'},\qquad
+    \sup_{v,w\in H}\Reff^H(v,w)\le C_0.
+\end{equation}
+Indeed the chamber contains the fraction $\frac{1}{b_{h_{m'}}}$ of the block vertices of its slab.
+
+Add the entrance to $H$, including the vertex $x$, and stop at $x$. Every vertex of $H$ has resistance to $x$ at most $l_i+C_0$ in this network. By \eqref{eq:danger} the probability of a completed long crossing before $T_x$ is at most $(l_i+C_0) C_3 2^{-\epsilon s_i}$. Increase $s_i$ in \eqref{eq:tail-small} further to make this at most $\frac{1}{4}$. By \eqref{eq:reach-1} and the strong Markov property, $\PP_z(T_o<\tau_B)\ge\frac{3}{8}$.
+
+Reversibility and the killed Green identity now give
+\begin{equation}\label{eq:reach-2}
+    \PP_o(T_z<\tau_B)
+    =\frac{g_B(o,o)}{g_B(z,z)}\PP_z(T_o<\tau_B)
+    \ge\frac{c_1}{l_i}.
+\end{equation}
+For the last bound, $g_B(o,o)\ge\frac{1}{m(o)}$, and $g_B(z,z)$ is the resistance from $z$ to the complement of $B$. Send one unit along the entrance to $x$, then through $F_i$ to $o$ and out along row one, stopping the flow at the complement of $B$. Its energy is at most $l_i+C_1 A_i+C$ by \eqref{eq:resfeeder} and \eqref{eq:strong}. We have imposed $l_i\ge A_i$, which is possible by increasing $l_i$ before choosing $s_i$.
+
+Return to $H$ alone. Count the entrance as an outgoing path. The total reciprocal length is at most $\frac{2}{l_i}$. By \eqref{eq:dwell} with $n=\lfloor \frac{l_i m_H(H)}{16}\rfloor$, the chance of a completed crossing before $n$ internal steps is at most $\frac{1}{2}$ for all sufficiently large $l_i$. A walk without such a crossing stays in $B$ for at least $n$ steps. Applying the strong Markov property at $T_z$ in \eqref{eq:reach-2}, we obtain
+\begin{equation}\label{eq:survive}
+    \PP_o\big(\tau_{2^{m'+a_*}}>t\big)\ge c_2/l_i
+    \qquad(0\le t<c_3 l_i 2^{d m'}).
+\end{equation}
+The constants are independent of the group and of its size.
+
+\subsection{Choosing the lengths}
+
+Suppose $\frac{\Phi(s)}{s^2}$ is unbounded near zero. Then $l^2\Phi(\frac{2^{-i}c_2}{l})$ is, for each fixed $i$, unbounded along arbitrarily large powers of two. Indeed for each sufficiently small $s>0$ take $\frac{2^{-i}c_2}{2s}<l\le \frac{2^{-i}c_2}{s}$ and use monotonicity. Choose $l_i$ large enough to meet the earlier lower bounds and to satisfy
+\[
+    \lambda_i l_i\ge 2,\qquad
+    \lambda_i l_i^2\Phi(2^{-i}c_2/l_i)\ge1.
+\]
+Set $N_i=\lfloor\lambda_i l_i\rfloor$ and then choose the slab indices as above. Each of the $N_i$ terminal chambers has a different index $m'$. By \eqref{eq:survive}, the total contribution of this group to \eqref{eq:S} is at least
+\[
+    c N_i l_i\,\Phi(c_2/l_i)\ge c'\lambda_i l_i^2\Phi(2^{-i}c_2/l_i)\ge c'.
+\]
+For any other starting vertex $y$, fix a finite path to $o$. For all large $i$ its traversal has probability at least $2^{-i}$, and the path and $B(o,2^{m'+a_*})$ lie inside $B(y,2^{m'+a_*+1})$. The same lower estimate, with $c_2$ replaced by $2^{-i}c_2$ and an extra factor $2^{-d}$ in the contributions, gives divergence at $y$. Summation proves (iii) $\Rightarrow$ (i) of Theorem~\ref{thm:balls}.

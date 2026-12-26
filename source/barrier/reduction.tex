@@ -1,0 +1,100 @@
+\section{A time interval with controlled endpoint weights}\label{sec:reduction}
+
+\subsection{Selecting a time by the value of the proposed bound}
+
+For part~\textup{(i)} take $\nu=\frac{3}{2}$. As a preliminary estimate in part~\textup{(ii)} take any $1<\nu<\frac{3}{2}$. In both cases consider the bound $n^\nu c_n=O(1)$. If the assertion fails, there are arbitrarily large $n$ at which the expression on the left is larger than at every earlier positive index. We work along these indices. In particular,
+\begin{equation}\label{eq:lower}
+                         c_n\ge c n^{-\nu}.
+\end{equation}
+
+At every $1\le k\le n$ the decreasing increments of $-\log a_i$ give
+\begin{equation}\label{eq:flat}
+ k(d_k-d_n)\le\log(c_k/c_n)
+       \le \nu\log(n/k).
+\end{equation}
+For $k\ge \frac{n}{10}$ the right side is at most $C$. Thus $d_k-d_n\le \frac{C'}{n}$ throughout this interval.
+
+Choose an even $j$ with $\frac{n}{5}\le j\le \frac{n}{2}$. We now use the kernel and vector
+\begin{equation}\label{eq:D}
+       D=\exp(d_j)Q,\qquad b_i=D^i(o,o),\qquad
+       f=\frac{Q^{j/2}\one_{\{o\}}}{\sqrt{a_j}} .
+\end{equation}
+Thus $\|f\|_2=1$. The numbers $b_i$ decrease through $i=j+1$, and
+\begin{equation}\label{eq:fundamental}
+  c_n\le b_i\quad(0\le i\le j),\qquad
+  0\le D^i(x,y)\le b_i\quad(i\ge0).
+\end{equation}
+For the first inequality use $c_n\le c_j=b_j$ and for the second use positivity and the common diagonal of $D^i$.
+
+For $0\le u\le \frac{n}{10}$ we have $\langle f,D^u f\rangle\ge1$ and
+\[
+ \|D^u f\|_2^2=\frac{a_{j+2u}}{a_j}\exp(2u d_j)
+                   \le\exp(2u(d_j-d_n)).
+\]
+Consequently
+\begin{equation}\label{eq:near}
+                      \|D^u f-f\|_2\le C\sqrt{u/n}.
+\end{equation}
+The operator norm of $D^u$ itself need not satisfy a useful bound on this time interval.
+
+\subsection{The contribution from a fixed set of transitions}
+
+The next calculation is for part~\textup{(ii)}. Keep the edges of weight at least $w$ used in Theorem~\ref{thm:kernel}, and put all the remaining probability on the diagonal. Denote the resulting symmetric Markov kernel by $B$. For a symmetric Markov kernel $K$ put
+\[
+ \cE_K(v)=\langle v,(I-K)v\rangle
+         =\tfrac12\sum_{x,y}K(x,y)|v(x)-v(y)|^2 .
+\]
+The energy $\cE_B(f)$ controls the size and frequency of a decrease across these edges.
+
+
+\begin{lemma}\label{lem:energy}
+Suppose $Q$ is stochastic. Then
+\begin{equation}\label{eq:diag}
+    \cE_B(f)=\sum_y B(o,y)\left(1-\frac{Q^j(o,y)}{a_j}\right).
+\end{equation}
+If the component of $o$ in the graph of $B$ has superpolynomial growth, then along the chosen indices $\cE_B(f)\to0$ and $\cE_B(f)^{-1}=n^{o(1)}$.
+\end{lemma}
+\begin{proof}
+For any bounded operator $A$ invariant under the same transitive group, the diagonals of $Q^m A$ and $A Q^m$ agree. Indeed choose nonnegative unit vectors $u$ with $\cE_Q(u)\to0$, possible because $Q$ has norm one and nonnegative entries. Average the two constant diagonals with weights $u(x)^2$. Interchanging $x,y$ in the second sum bounds the difference by
+\[
+ \|A\|\sum_{x,y}Q^m(x,y)|u(x)^2-u(y)^2|
+    \le \|A\|\sqrt{8\cE_{Q^m}(u)}
+    \le\|A\|\sqrt{8m\cE_Q(u)} .
+\]
+Use $m=\frac{j}{2}$ and $A=(I-B)Q^{\frac{j}{2}}$ to obtain \eqref{eq:diag}.
+
+Write $v_x=\frac{Q^{\frac{j}{2}}\one_{\{x\}}}{\sqrt{a_j}}$. These are unit vectors with
+\[
+                 \|v_x-v_y\|_2^2=2(1-Q^j(x,y)/a_j).
+\]
+Assume now that the component has superpolynomial growth. Put $e=\cE_B(f)$. We have $e\le\cE_Q(f)=1-\exp(-d_j)\to0$. By \eqref{eq:diag} and transitivity, adjacent vectors in the graph of $B$ are at distance at most $\sqrt{\frac{2e}{w}}$. Thus $Q^j(o,y)\ge \frac{a_j}{2}$ throughout the component if $e=0$, contradicting square summability. For $e>0$ the estimate holds when $\dist(o,y)\le \frac{c}{\sqrt e}$. Summing its squares on this ball gives
+\[
+          V(c/\sqrt e)\le4a_{2j}/a_j^2
+                         \le4/c_{2j}\le4/c_n .
+\]
+Here $\frac{a_{2j}}{a_j}\le\exp(-j d_{2j})$ gives $\frac{a_j^2}{a_{2j}}\ge c_{2j}$. By \eqref{eq:lower} and superpolynomial growth, $e^{-1}=n^{o(1)}$, as required.
+
+\end{proof}
+
+We will use that under superpolynomial growth $a_i$ decays faster than every negative power. The spectral projection argument of \paperref{amenable}{lem:growth} uses only the edges of $B$ for its upper bound. Indeed for $E=\one_{[1-t,1]}(Q)$ with diagonal $M$, we have $\sum_yQ(x,y)\|E(\one_{\{x\}}-\one_{\{y\}})\|_2^2\le2tM$. Along the edges of $B$ this gives $E(o,y)\ge \frac{M}{2}$ in a ball of radius $\frac{c}{\sqrt t}$, hence $M\le\frac{4}{V(\frac{c}{\sqrt t})}$. Integration against $i(1-t)^{i-1}\dd t$ gives the assertion.
+
+
+\subsection{The estimate needed on the interval}
+
+The next proposition will be proved in Section~\ref{sec:smooth}. It also applies when the graph of $B$ has polynomial growth. We state it separately for use in \paperref{core}{thm:core}.
+
+\begin{proposition}\label{prop:smooth}
+Suppose $j$ is even, $\frac{n}{5}\le j\le \frac{n}{2}$, and $d_{\frac{j}{2}}-d_n\le \frac{C_0}{n}$. No assumption on earlier values of $c_i$ is made. If $Q$ is stochastic, let $B$ retain any invariant symmetric set of off-diagonal entries of $Q$ of weight at least $w>0$, with the remaining mass on the diagonal, and set
+\[
+               \epsilon=\cE_B(f)>0,\qquad
+               f=Q^{j/2}\one_{\{o\}}/\sqrt{a_j}.
+\]
+If $Q$ has finite row sum greater than one, put $\epsilon=1$. Then
+\begin{equation}\label{eq:smooth}
+ c_n\le C n^{-3/2}(\log(2/\epsilon))^{5/2}\epsilon^{-1/2}
+        \min\left\{\sum_{i=0}^n c_i,\ \epsilon^{-1}\log^2(2/\epsilon)\right\}.
+\end{equation}
+The constant depends only on $Q$, $w$ where applicable, and $C_0$.
+\end{proposition}
+
+In the stochastic case $\epsilon\le\cE_Q(f)=1-\exp(-d_j)\le1$. The power $\epsilon^{-\frac{1}{2}}$ comes from comparing the squared size of a downward step with the second moment of a logarithmic increment. The logarithm also enters the choice of the length of a weighted average of powers of $D$. We give the path estimates first, so the requirements on this average are explicit.

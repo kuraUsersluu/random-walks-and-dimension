@@ -1,0 +1,38 @@
+\section{The unit current to infinity}\label{sec:flows}
+
+Fix one orientation of each edge. We evaluate a real edge function in the opposite orientation by changing its sign. Write $\operatorname{div} I(v)=\sum_{w\sim v}I(v,w)$. A unit flow from $o$ has divergence $\one_{\{o\}}$. For resistances $r_e$ bounded above and below by positive constants let
+\begin{equation}\label{eq:min}
+ R(r)=\inf_{\operatorname{div} I=\one_{\{o\}}}\|I\|_r^2,\qquad
+ \|I\|_r^2=\sum_e r_e I(e)^2 .
+\end{equation}
+Edges in energy sums are counted once. When the infimum is finite the unit flows of finite energy form a nonempty closed affine subspace of a Hilbert space. Its unique element of least norm is denoted $I_r$. In particular every other such flow $J$ satisfies
+\begin{equation}\label{eq:orth}
+ \|J\|_r^2=R(r)+\|J-I_r\|_r^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:network}
+The quantity $R(r)$ is the limit of the resistances from $o$ to the complement of increasing finite sets exhausting the graph. In a simple unweighted graph,
+\begin{equation}\label{eq:escape}
+ \frac1{1-q(G,o)}=\deg(o) R(\mathbf 1).
+\end{equation}
+In the finite-resistance case, orienting edges of nonzero current in the positive direction gives no directed cycle.
+\end{lemma}
+\begin{proof}
+Wire the complement of a finite set containing $o$ into one sink. The voltage $V$ with unit input at $o$ and ground at the sink gives the flow $I(u,v)=\frac{V(u)-V(v)}{r_{\{u,v\}}}$. For any flow $J$, summation by parts gives
+\[
+ \sum_e r_e I(e)J(e)=\sum_{v\text{ inside}} V(v)\operatorname{div}J(v).
+\]
+Thus $I$ is orthogonal to all flows of zero divergence on the interior, and its energy is $V(o)$. This proves the finite minimum formula. These minima increase and are bounded above by the energy of every infinite unit flow, by restriction. If their limit is finite, extend the finite minimizing currents by zero on untested edges. A pointwise convergent subsequence exists by a diagonal argument. The limit has the required divergence by local finiteness and energy at most the limiting minimum by Fatou. This proves the first assertion, including when both sides are infinite.
+
+In the unweighted case the voltage divided by its value at $o$ gives the probability of hitting $o$ before the sink, with value one at $o$. By the unit input, the probability at $o$ of hitting the sink before a positive return equals the reciprocal of the degree times the reciprocal of the finite resistance. A walk almost surely exits every fixed finite set. The events of exiting before a return decrease, up to a null set, to the event of no return. This proves \eqref{eq:escape}. A directed cycle of strict positive current would permit a small subtraction of circulation decreasing the energy, contrary to minimality.
+\end{proof}
+
+\subsection{Comparison of graphs}
+
+If $F:X\to Y$ is a rooted quasi-isometry of bounded degree graphs, a unit flow on $X$ gives one on $Y$ of energy at most $C'(1+\|I\|_2^2)$ for unit resistances. Send each current along a fixed shortest path between the images of the endpoints, and correct the root by a path of bounded length. Each path has length at most $L+C$ before the root correction. Each target edge is used by boundedly many such paths since the original endpoints have images in a ball of bounded radius and their preimages have uniformly bounded diameter. Cauchy--Schwarz and cancellation of divergence give the estimate. A map in the opposite direction is obtained by choosing approximate preimages. Indeed the lower distance bound gives bounded diameter of each preimage of a ball of fixed radius. Bounded degrees then bound its cardinality. Each of the two estimates is uniform given both degree bounds and the rooted quasi-isometry constants. This proves invariance and gives a uniform upper bound on $R$ in a uniformly rooted class when $X$ is transient.
+
+We record two forms of reduction used below.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A finite network inserted in place of an edge, with no outside connections except its terminals, contributes its two-terminal resistance to the reduced problem \eqref{eq:min}. This works for simultaneous replacements on infinitely many edges. Indeed at fixed net current $i$ its least energy is its resistance times $i^2$. Restrict flows to the original vertices in one direction and use these minimizers in each piece in the other. Nonnegative sums give the assertion.
+\item If $r^{(n)}\uparrow r$ pointwise with common positive bounds, then $R(r^{(n)})\uparrow R(r)$. To see this, every finite wired minimum is continuous by a finite-dimensional linear system and is bounded by the infinite minimum. Use Lemma~\ref{lem:network} and take the supremum over finite wired restrictions.
+\end{enumerate}

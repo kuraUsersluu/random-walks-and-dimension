@@ -1,0 +1,73 @@
+\section{The coefficient estimates}\label{sec:contour}
+
+We use a contour with a small indentation at each end of the real diameter. At $1$ we expand the return series about its partial sum $G_n$. The factor $1+z$ removes one order of magnitude from the contribution at $-1$.
+
+\subsection{Analytic continuation and local size}
+
+Let $S$ be the transition operator divided by $\rho$, let $e$ be the unit vector at $o$ and let $K$ be the compression of $S$ to $e^\perp$. Denote by $v$ the projection of $Se$ onto $e^\perp$. A first return at time $i\ge2$ has normalized probability $\langle v,K^{i-2}v\rangle$, by inserting the projection at every intermediate time. The spectral theorem gives finite positive measures $\mu,\nu$ on $[-1,1]$ such that
+\begin{equation}\label{eq:spectral}
+ P(z)=\int\frac{\dd\mu(t)}{1-zt},\qquad
+ F(z)=\sum_{i\ge1}f_i z^i=f_1 z+z^2\int\frac{\dd\nu(t)}{1-zt}.
+\end{equation}
+The renewal identity $P(1-F)=1$ continues from the unit disk to the plane cut along $(-\infty,-1]$ and $[1,\infty)$. In particular $\sum f_i=1-\frac{1}{G_\infty}\le1$, where $G_\infty=\lim G_n$.
+
+We use uniform convergence of $\frac{L(tx)}{L(x)}$ on compact subsets of $0<t<\infty$ and, for every $\eta>0$, the estimate
+\begin{equation}\label{eq:potter}
+       L(y)/L(x)\le C_\eta\max((y/x)^\eta,(x/y)^\eta)
+\end{equation}
+for sufficiently large $x,y$. Proofs appear in \paperref{parity}{sec:series}. By Cauchy--Schwarz $0\le p_{2i+1}\le\sqrt{p_{2i}p_{2i+2}}$, so $u_n\asymp \frac{L(n)}{n}$. Summing on each of any fixed number of preceding dyadic intervals gives $\frac{G_n}{L(n)}\to\infty$. Also $G_{\lfloor tn\rfloor}-G_n=O_t(L(n))$ for fixed $t>0$, hence $G_n$ is slowly varying. We can use \eqref{eq:potter} for $G$ by constant interpolation. Both $G_n$ and $L(n)$, and their reciprocals, are $n^{o(1)}$.
+
+Fix $0<\theta<\frac{\pi}{2}$. Near $1$ write $z=1-s$ with $0<|s|\le s_0$ and $|\arg s|\le\pi-\theta$. For $l=\lfloor\frac{1}{|s|}\rfloor$ we have
+\begin{equation}\label{eq:sector}
+           P(1-s)=G_l+O(L(l)),\qquad |P(-1+s)|\lesssim G_l .
+\end{equation}
+Indeed $(1-|s|)^i$ in the series for $P(1-|s|)$ can be replaced by $\one_{\{i\le l\}}$ at cost $O(L(l))$. Up to $l$ sum $|s| i p_i$ and beyond $l$ use the exponential bound and \eqref{eq:potter}. The same estimates give $\sum_{i\ge1} i p_i(1-|s|)^{i-1}\lesssim l L(l)$. For $t\ge0$ the two denominators $1-t+ts$ and $1-t+t|s|$ are comparable in modulus. The difference of the positive spectral integrals is at most
+\[
+       C|s|\int_{[0,1]}\frac{t\dd\mu(t)}{(1-t+t|s|)^2}
+          \le C|s|\big(P'(1-|s|)+1\big)=O(L(l)).
+\]
+On $t<0$ the difference is $O(|s|)$. This proves the first estimate in \eqref{eq:sector}. For the other one bound the absolute value by a constant times the integral with denominator $1-|t|(1-|s|)$. Pairing consecutive powers of $|t|$ bounds it by twice $P(1-|s|)$ up to this constant.
+
+We will need the following distinction at the negative endpoint. If no odd return is possible then $P$ and $F$ are even. Otherwise $|F(-1)|<1$. Indeed at least one $f_i$ with odd index is positive and $f_2>0$. Moreover $F(-1+s)\to F(-1)$ in the sector, by dominated convergence in \eqref{eq:spectral}, since
+\[
+           \int\frac{\dd\nu(t)}{1-t^2}=\sum_{j\ge1} f_{2j}\le1.
+\]
+Thus in this case $|F(-1+s)|\le1-b_0$ for some $b_0>0$ and sufficiently small $s_0$.
+
+\subsection{A contour uniform in the number of visits}
+
+Use the rays $s=r e^{\pm i(\pi-\theta)}$, $\frac{1}{n}\le r\le s_0$, joined by the arc $|s|=\frac{1}{n}$ in the sector, at each of $z=1-s$ and $z=-1+s$. Complete the contour outside the unit disk, within the cut plane. On its remaining compact parts we may arrange $|z|\ge1+b_1$ and $|F(z)|\le1-b_1$ for some $b_1>0$. To see this, on the unit circle away from $\pm1$, $|F(z)|<1$ by the positive coefficients $f_2,f_4$ and $\sum f_i\le1$. Here $f_4=\|Kv\|^2>0$. Otherwise all $f_i$ beyond two vanish, making $P=\frac{1}{1-f_1z-f_2z^2}$, whose even coefficients are either exponentially small or bounded below, contrary to \eqref{eq:order}. On small sectors at the ends the strict inequality follows from \eqref{eq:sector} and the preceding paragraph. Thus one can shorten the rays and join them along a circle of radius sufficiently close to one. This gives a deformation of the coefficient circle, traversed positively about zero.
+
+Write $w=ns$ on the local pieces. The factor $|z|^{-n-2}$ is bounded by $C e^{-b_2|w|}$ there for some $b_2>0$. By \eqref{eq:potter} and \eqref{eq:sector}, near the positive endpoint
+\begin{equation}\label{eq:change}
+       |P(z)-G_n|\le C L(n)(1+|w|)^2,\qquad
+       G_n/G_l\le C(1+|w|).
+\end{equation}
+For the first estimate sum $p_i$ from $l+1$ to $n$ using \eqref{eq:potter}, then add the error $O(L(l))$. Near the negative endpoint $|P(z)|\lesssim G_n$.
+
+Cauchy's formula for $(1+z)(P-G_n)^j$ therefore gives an absolute coefficient bound of order $\frac{L(n)^j}{n}$ at the positive end and $\frac{G_n^j}{n^2}$ at the negative end. The factor $1+z$ contributes the extra $\frac{|w|}{n}$ in the latter estimate. The compact parts contribute exponentially little. Dividing by $u_n$ proves the bound for $A_{j,n}$ in Theorem~\ref{thm:local}.
+
+\begin{proof}[Proof of \eqref{eq:local}]
+Marking the $k$ successive excursions gives
+\[
+             \PP(N_n=k+1)=\frac{[z^{n+1}](1+z) F(z)^k}{u_n}.
+\]
+Here $F(z)^k=\phi_k(P(z))$. The coefficients of the Taylor polynomial of $\phi_k$ at $G_n$ give exactly the sum in \eqref{eq:local}, since the constant term makes no contribution for $n\ge1$.
+
+For $z$ in the positive sector and $\xi$ on the segment from $G_n$ to $P(z)$, \eqref{eq:sector} gives
+\[
+   c_0G_l\le|\xi|\le C G_n,\qquad
+             2\operatorname{Re}\xi-1\ge c_0|\xi|
+\]
+after decreasing $s_0$. In fact $P(z)=G_l(1+o(1))$ uniformly as $|s|\to0$, and $G_n\ge G_l\ge1$. Thus $|1-\frac{1}{\xi}|\le \exp(-\frac{b_3}{|\xi|})$ for some $b_3>0$. For $j\ge1$, Cauchy's derivative estimate for $\phi_k'(\xi)=k\xi^{-2}(1-\frac{1}{\xi})^{k-1}$ on a circle of small fixed relative radius gives
+\[
+       |\phi_k^{(j)}(\xi)|\le C_j k G_n^{-j-1}
+                         (1+|w|)^{j+1}e^{-b_4 k/G_n}.
+\]
+Indeed the same strict inequalities with smaller constants hold on this circle. Integrating the Taylor remainder of order $m$ using \eqref{eq:change} gives a coefficient error at this end bounded by
+\[
+          C_m \frac{k L(n)^{m+1}}{nG_n^{m+2}}e^{-b_4 k/G_n}.
+\]
+
+At the negative end $|F(z)|^k\le C e^{-\frac{b_5 k}{G_n}}$ in both parity cases. Each Taylor term obeys the same bound after decreasing $b_5$, by the derivative bound at $G_n$ and $|P(z)-G_n|\le C G_n$. The extra factor $1+z$ makes the coefficient error $O_m(n^{-2}e^{-\frac{b_5 k}{G_n}})$. On the compact parts the same estimate holds with $n^{-2}$ replaced by an exponentially small factor. These errors are absorbed by the preceding bound since $G_n,L(n)=n^{o(1)}$. Division by $u_n\asymp \frac{L(n)}{n}$ proves \eqref{eq:local}.
+\end{proof}

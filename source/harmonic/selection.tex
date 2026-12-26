@@ -1,0 +1,51 @@
+\section{A positive excess in the weighted Green function}\label{sec:selection}
+
+Suppose, contrary to Theorem~\ref{thm:tilt}, that \eqref{eq:tilt} fails. We first state the estimates from the companion article on spectral radius one that we need. The estimates themselves depend only on the operator norm of $Q$, positivity in the two senses of Theorem~\ref{thm:tilt}, transitivity and summability of the diagonal powers. They apply here before any assumption on the row sum is made.
+
+\subsection{The kernel and a vector}
+
+The spectral measure of $Q$ at a vertex reaches one, since any nonzero spectral projection has constant positive diagonal. Hence $a_i>0$ and $a_i^{\frac{1}{i}}\to1$. By \paperref{amenable}{lem:selection} there are integers $m\to\infty$, numbers $\lambda\to1$ with $0<\lambda<1$, and nonnegative unit vectors $f$ in counting $\ell^2$ such that, along this sequence,
+\begin{align}
+ q&=\sum_{i=0}^m \lambda^{-i}Q^i,\qquad
+       U+\gamma\le q(o,o)\le(1+1/m)(U+\gamma),\qquad
+       (q^2)(o,o)\le C m, \label{eq:q}\\
+ \langle f,Qf\rangle&=\lambda,\qquad
+       \sigma=\|Qf-\lambda f\|_2=O(1/m) . \label{eq:f}
+\end{align}
+Here $\gamma>0$ is fixed, and $a_i\lambda^{-i}$ is nonincreasing through $2m$. In the selection lemma, $\lambda=\frac{a_{j+1}}{a_j}$ at an even $j\ge2m$ and $f=\frac{Q^{\frac{j}{2}}\one_{\{o\}}}{\sqrt{a_j}}$. Log-convexity gives the stated monotonicity.
+
+After passing to a subsequence,
+\begin{equation}\label{eq:limitq}
+ q(o,z)\longrightarrow G(o,z)+\gamma\phi(z),
+ \qquad 0\le\phi\le1,\quad \phi(o)=1 .
+\end{equation}
+Indeed $q-\sum_{i=0}^m Q^i$ has nonnegative entries and is positive semidefinite, with common diagonal tending to $\gamma$ by \eqref{eq:q} and summability of $a_i$. Its entries are bounded by its diagonal by Cauchy--Schwarz. Take coordinatewise limits and divide the limiting excess by $\gamma$. To check harmonicity we will use
+\[
+        Qq=\lambda(q-I)+\lambda^{-m}Q^{m+1},\qquad QG=G-I.
+\]
+The entries of the last term in the first identity are at most $a_{m+1}\lambda^{-m}\le \frac{q(o,o)}{m+1}$. For a finite row sum the entries of $Qq$ therefore pass to the limit by dominated convergence. We give a single argument for both finite and infinite row sums in Section~\ref{sec:limit}.
+
+\subsection{A probability on the vertices}
+
+The second harmonic function will come from observing the vector $f$ near a random vertex. The weights for choosing this vertex are determined by the following vectors, one for each $z$. Take $L=m^{\frac{1}{4}}$, so $L\to\infty$ and $\sigma L^2=O(1)$. In $\R\oplus\ell^2$ put
+\begin{equation}\label{eq:columns}
+ u_z=\big(L f_z,(f_x q(x,z))_x\big),\qquad M_z=\|u_z\|_2,\qquad v_z=u_z/M_z ,
+\end{equation}
+where $f_x=f(x)$. Use
+\[
+        g_z=\frac{f_z}{M_z},\qquad F_z=f_z\sqrt{g_z},
+        \qquad A=\sum_z F_z^2,
+\]
+setting $v_z=g_z=0$ when $M_z=0$. In particular $0\le g_z\le\frac{1}{L}$.
+
+By \paperref{amenable}{lem:columns} and \paperref{amenable}{lem:weights},
+\begin{align}
+ &A\|M\|_2\ge1,\qquad \sigma\|M\|_2^2\le C, \label{eq:bound}\\
+ &\sum_{z,y} f_z Q(z,y)M_y(1-\langle v_z,v_y\rangle)\le C A, \label{eq:defect}\\
+ &\sum_z f_z ((QM)_z-\lambda M_z)_+\le CA,\label{eq:upperM}\\
+ &\sum_{z,y} Q^i(z,y) M_z M_y (g_z-g_y)^2
+                            \le C i^2 A/L\qquad (i\ge1). \label{eq:weights}
+\end{align}
+For the second bound in \eqref{eq:bound} use $\|M\|_2^2=L^2+(q^2)(o,o)$ and \eqref{eq:q}--\eqref{eq:f}. The estimate \eqref{eq:defect} controls variation in the directions of the vectors in \eqref{eq:columns}. In \eqref{eq:weights} the factor $\frac{1}{L}$ will allow the norms and $f$ to have the same ratios near a typical vertex.
+
+Choose a vertex $x$ with probability $\frac{F_x^2}{A}$. We next show that the three functions $f,F,M$, each divided by its own value at $x$, have the same local limit around this vertex.

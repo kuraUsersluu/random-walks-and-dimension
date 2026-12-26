@@ -1,0 +1,66 @@
+\section{Modulus at small relative radii}
+Two graphs can have the same volume and capacity exponents and satisfy the same lower bound on the modulus between balls, yet require very different energies for cutoffs with prescribed continuity. We study this distinction in the range $Q-\beta>1$, where $\beta$ is the order in the Poincar\'e inequality under consideration. Both examples below admit many paths between large balls, and in both a binary function separates two large sets at much smaller cost.
+
+On a simple connected graph $(V,E)$ with unit conductances use graph distance $d$, closed balls and counting measure. For $x\ne y$, $r=d(x,y)$ and $A\ge3$, let $\mathcal P_A(x,y)$ be the paths in $B(x,2r)$ from $B(x,\frac{r}{A})$ to $B(y,\frac{r}{A})$. The edge $p$-modulus of a path family $\mathcal P$ is
+\[
+ \Mod_p(\mathcal P)=
+ \inf\bigg\{\sum_{e\in E}\rho(e)^p:
+     \rho\ge0,\quad\sum_{e\in\gamma}\rho(e)\ge1
+     \ \text{for each }\gamma\in\mathcal P\bigg\}.
+\]
+Count each traversal of an edge in the path sum. For $q\ge1$ write $\PI_q(\beta)$ for the existence of constants $C,\lambda\ge1$ such that
+\begin{equation}\label{eq:pi}
+ \sum_{v\in B}|f(v)-f_B|^q\le C t^\beta E_{q,\lambda B}(f),\qquad
+ E_{q,U}(f)=\sum_{\{v,w\}\in E,\ v,w\in U}|f(v)-f(w)|^q
+\end{equation}
+for every $B=B(z,t)$ with $t\ge1$ and $f:V\to\R$, where $f_B$ denotes the arithmetic mean. For $K>1$ let $\operatorname{cap}_p(z,t,K)$ denote the infimum of $E_{p,V}(f)$ subject to $f=1$ on $B(z,t)$ and $f=0$ outside $B(z,Kt)$.
+
+\begin{theorem}\label{thm:main}
+Let $1\le p\le\beta<\infty$, $\zeta=Q-\beta>1$ and put
+\[
+ d_0=\zeta-1,\qquad \sigma=p+\zeta-1,\qquad S_*=Q+\frac{p\beta}{d_0}.
+\]
+Let $\Phi:[3,\infty)\to(0,1]$ be nonincreasing and satisfy
+\begin{equation}\label{eq:series}
+ \sum_{j\ge2}\left(2^{jS_*}\Phi(2^j)\right)^{d_0/\sigma}<\infty .
+\end{equation}
+There exists an infinite connected one-ended simple graph of bounded degree, with all conductances one, satisfying the following conclusions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\#B(z,t)\asymp t^Q$ uniformly in $z\in V$ and $t\ge1$. Simple random walk is transient.
+\item For each $K>1$, uniformly in $z\in V$ and $t\ge1$,
+\[
+ \operatorname{cap}_p(z,t,K)\asymp_K t^\zeta .
+\]
+The upper bound is attained up to a constant by $\frac{C_K}{t}$-Lipschitz cutoffs.
+\item For every $A\ge3$, $x\ne y$ and $r=d(x,y)$,
+\begin{equation}\label{eq:mod}
+ \Mod_p(\mathcal P_A(x,y))\ge c\Phi(A)r^\zeta.
+\end{equation}
+The constant $c>0$ is independent of $x,y,A$. This estimate also holds if only simple paths of length at most $C r$ are used, for a fixed $C$.
+\item $\PI_q(\beta)$ fails for every $1\le q<\infty$. For $1<q\le p$ the elliptic Harnack inequality for $q$-harmonic functions also fails.
+\end{enumerate}
+\end{theorem}
+
+For example, \eqref{eq:series} allows $\Phi(A)=A^{-S}$ for every $S>S_*$. At $S=S_*$ it allows
+\[
+ \Phi(A)=A^{-S_*}(\log A)^{-u},\qquad u>\sigma/d_0 .
+\]
+The enlargement and the length bound in Theorem~\ref{thm:main} are independent of $A$. For each fixed relative radius the paths can even be chosen in a neighbourhood of a given walk, as shown in Corollary~\ref{cor:corridor}.
+
+The first construction admits Lipschitz cutoffs even if $\beta>p$. We give a second construction in Theorem~\ref{thm:alternative} in which any common modulus of continuity requires an energy loss. This concerns the cutoff implication in \cite[Theorem~5.9 and Problem~12.1]{MS}, where the volume, modulus and annular capacity hypotheses with $Q-\beta<1$ give cutoffs of optimal energy and uniform H\"older regularity after rescaling.
+
+\subsection*{Outline}
+
+A vertex is a horizontal coordinate and a string of digits. The scale ratio is $b$. At each level there are about $b^{Q-1}$ possible digits. Of these, about $b^\sigma$ are designated open. Only open digits allow passage across the corresponding cell boundaries. Since $\sigma+1-p=\zeta$, this gives the desired capacity scale.
+
+Reading the string from high indices to low produces binary values. A specified block of length $T(k)$ allows one to return to the value seen $k$ places before the start of the block. The last digit of the block makes this return. The $k$ intervening places can have about $b^{k(Q-1)}$ fillings. We discount the cost of a change of value by $b^{-d_0}$ per level. Since $Q-1-d_0=\beta$, the weighted cost of these returns is controlled by
+\[
+ \sum_{k\ge1} b^{\beta k-d_0 T(k)} .
+\]
+Its smallness will imply that the binary function violates \eqref{eq:pi}.
+
+For a lower bound on modulus we use many paths simultaneously. When $r$ is sufficiently large at fixed $A$, the paths near each endpoint use blocks of length $T(k)$ with $k=\log_b A+O(1)$. As the scale increases by a factor $b$, we move the start of the block back one step and reduce $k$ by one, so the target stays fixed. Moving the last digit back releases additional independent choices of open digits. Their number offsets the increasing path lengths. The normalized modulus is bounded below by a constant times
+\[
+ b^{-k\zeta-\sigma T(k)}.
+\]
+Balancing this against the weighted cost gives \eqref{eq:series}.

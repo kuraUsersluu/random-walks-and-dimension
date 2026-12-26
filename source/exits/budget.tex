@@ -1,0 +1,96 @@
+\section{Control uniform over the volume budget}\label{sec:budget}
+
+We bound the remaining occupation times by \eqref{eq:tools}. Throughout this section the current group is $(s,j)$, the volume lies in \eqref{eq:budget}, and $D$ is the comparison domain of Section~\ref{sec:voltage}.
+
+\subsection{Vertices outside chambers}
+
+\begin{lemma}\label{lem:outside}
+The time before $\tau_A$ spent outside all chambers has $\|\cdot\|_*$ bounded by a finite number depending only on $s$ and the stage parameters, independently of all chamber sizes.
+\end{lemma}
+\begin{proof}
+Let $E_r$ consist of the vertices of stage $r$ outside chambers, including the outgoing forest up to but excluding its leaves. For $r=1$ also include the initial tree. These sets have sizes independent of the sizes of all chambers. We first bound the time spent in $E_r$ after reaching it. Then we bound the probability of reaching $E_r$ by using the separation $D_{r-1}$ in the preceding connecting chamber.
+
+Write $N=N_r$ and similarly for the other parameters in stage $r$. We have $|E_r|\le CN^9$. Indeed the number of vertices, apart from the initial tree, is at most
+\[
+ W(HZ+1)+WNL\max_k d_k+2W_{r+1}.
+\]
+Use $Z\le NL$, $W=Z^4$, $H\le Z^3$, $d_k\le2H a_L^3$, $a_L\le L^4N^{\frac{1}{20}}$ and $W_{r+1}\le(2LN^2)^4$. All fixed powers of $L$ are absorbed by the remaining powers of $N=4^{20L}$.
+
+For $x\in E_r$ and $f$ vanishing off $A$,
+\begin{equation}\label{eq:point}
+ |f(x)-f(o)|^2\le C N^5\cE(f).
+\end{equation}
+To see this, go from the root to $x$ along the main paths, trees and, if needed, a final lead. Cross each intervening connecting chamber once from an input to an output. Outside chambers the length is at most $C N^5$, since a stage uses $HZ\le (NL)^4$ steps, each forest has depth $O(L)$ and the lead length is at most $C N^4$. The preceding lengths sum within this bound. Inside any crossed chamber compare the values at the two chosen vertices directly. The square of their difference is at most $2C_*$ times the internal energy by \eqref{eq:gap}. Cauchy--Schwarz over these comparisons and the individual edges gives \eqref{eq:point}.
+
+We also have $|f(o)|^2\le C(s+1)\cE(f)$ by Section~\ref{sec:voltage}. Taking $f=g_A(x,\cdot)$ for $x\in E_r\cap A$ and using the Green equation with pole $x$ gives
+\[
+ g_A(x,x)\le C(N^5+s+1).
+\]
+By first hitting $x$, $g_A(y,x)\le g_A(x,x)$ for every $y\in A$. For the occupation $Y_r$ of $E_r$ before leaving $A$, we obtain
+\[
+ \sup_{y\in A}\EE_yY_r\le C N^9(N^5+s+1)=:T_r,\qquad
+ \EE_o Y_r^p\le p!\,T_r^p\PP_o(Y_r>0).
+\]
+The second estimate follows by ordering the $p$ visit times and bounding each sum over the next visit by the first-moment bound. Start this estimate at the first hit of $E_r$. For $r\le s+1$ the finite sum of the $T_r$ suffices by \eqref{eq:small}.
+
+Let $r\ge s+2$. To reach $E_r$, the walk must first reach an output of $\mathcal C_{r-1}$. Before this first success, every entry to $\mathcal C_{r-1}$ uses an input edge. The expected number of traversals of these edges into the chamber before exit from $A$ is at most $C(s+1)W_{r-1}$ by \eqref{eq:start2}, since the expected number along one oriented edge is at most $u(o)$. On any one attempt the walk must stay in $A\cap \mathcal C_{r-1}$ for at least $D_{r-1}$ steps to reach an output. This set includes at most half the chamber.
+
+The transition matrix killed on leaving $A\cap \mathcal C_{r-1}$ has norm at most $1-c$ on the degree-weighted space for some absolute $c>0$. Indeed \eqref{eq:gap} gives $\|f\|_{2,m}^2\le6C_*\cE(f)$ there, and taking absolute values of $f$ bounds the absolute quadratic form of the nonnegative matrix by the quadratic form on $|f|$. Thus, starting at any input, the probability of a visit to an output at step $l$ before leaving this set is at most $\sqrt{3W_{r-1}}(1-c)^l$ by Cauchy--Schwarz. Sum in $l\ge D_{r-1}$ and use the Markov property at each entry to obtain
+\[
+ \PP_o(Y_r>0)\le C(s+1)W_{r-1}^{3/2}e^{-cD_{r-1}} .
+\]
+By \eqref{eq:small}, choose $D_{r-1}$ so large that the last bound is at most $e^{-\frac{cD_{r-1}}{2}}$ and $\eta(\frac{cD_{r-1}}{2})\le N_r^{-20}$. This single choice works for all $s\le r-2$ and uses no chamber sizes. We may choose $D_1$ arbitrarily. Since $T_r\le C N_r^{14}$ in this range, we have $\|Y_r\|_*\le C N_r^{-6}$. The sum converges, proving the lemma by the triangle inequality.
+\end{proof}
+
+\subsection{Chambers outside the current estimate}
+
+All chambers strictly before stage $s$, including $\mathcal C_{s-1}$ when present, form a finite set fixed once their sizes and graphs have been chosen. Comparing each vertex to the root on a fixed path and using the bound on $|f(o)|^2$ gives a finite diagonal Green bound on this set as in \eqref{eq:point}. The same ordered visit argument bounds the norm of its occupation. Let $K_s$ bound this norm plus the bound of Lemma~\ref{lem:outside}.
+
+Suppose that $A$ contains more than half the vertices of $\mathcal C_s$. Then $v\ge \frac{B_s^\prime}{2}$. The mean of $u$ on $\mathcal C_s$ is at most $C\rho_s$ by \eqref{eq:join}, \eqref{eq:start} and \eqref{eq:start2}. Therefore
+\[
+ \|u\|_{2,\mathcal C_s,m}\le C\big(\sqrt{B_s^\prime}\rho_s+\sqrt{s+1}\big)
+ \le C'\sqrt{B_s^\prime}\rho_s
+\]
+by \eqref{eq:gap} and $\cE(u)=u(o)$. The last inequality uses $B_s^\prime\ge W_s$ and $\sqrt{W_s}\rho_s=R_s Z_s$. For every $f$ vanishing off $D$, compare its mean on $\mathcal C_s$ with zero by \eqref{eq:join} and \eqref{eq:nextstart} in stage $s+1$. Its square is at most $C\rho_s\cE(f)$, since $\frac{1}{W_s}+L_{s+1}^{12}4^{-17L_{s+1}}\le C\rho_s$. By \eqref{eq:gap} we obtain \eqref{eq:test} with $T=C B_s^\prime\rho_s$. Lemma~\ref{lem:moments} now bounds the norm of the occupation of $\mathcal C_s$ by $C B_s^\prime\rho_s$.
+
+In every chamber still unaccounted for, at most half the vertices lie in $A$. Let $E$ be their union. Work now with killing on leaving $A$ itself. For every function $f$ vanishing off $A$, \eqref{eq:gap} on each of these chambers gives
+\[
+ \sum_{x\in E}m(x)f(x)^2\le6C_*\cE(f).
+\]
+Indeed vanishing on at least half the chamber means that the sum of squares is at most twice the sum of squared deviations from its mean. In particular the killed density $u_A=g_A(o,\cdot)$ has squared norm on $E$ bounded by $6C_*\cE(u_A)=6C_*u_A(o)\le C(s+1)$. Since $m(E\cap A)\le v$, Lemma~\ref{lem:moments} bounds the $p$th moment of the occupation of $E$ by $p!\,C^p\sqrt{(s+1)v}$. Its $\|\cdot\|_*$ is therefore at most $C'\sqrt{(s+1)v}$. With $Y$ as in \eqref{eq:bulk} and \eqref{eq:end}, this proves
+\begin{equation}\label{eq:remainder}
+ \cT(\tau_A)\le C\left(\cT(Y)+K_s+\sqrt{(s+1)v}
+      +\rho_s B_s^\prime\one_{\{v\ge B_s^\prime/2\}}\right)
+\end{equation}
+by \eqref{eq:tools}.
+
+\subsection{Choosing chamber sizes and integrating}
+
+Choose the first chamber size $B_s$ of each stage recursively. Take a multiple of $65$, at least $65W_s$ and strictly larger than the last size of the preceding stage, such that
+\[
+ \frac{1+K_s}{B_s}+\sqrt{\frac{s+1}{B_s}}\le 2^{-s}.
+\]
+Then choose $B_s^\prime>M_N$ large enough for the required separation $D_s$ and construct $\mathcal C_s$ before passing to stage $s+1$. The bound $K_s$ uses only the stage parameters and the sizes and graphs strictly before stage $s$. For $\frac{B_s}{2}\le v<\frac{B_{s+1}}{2}$, the terms $K_s+\sqrt{(s+1)v}$ contribute at most $C2^{-s}$ after integration against $\frac{dv}{v^2}$. The term for $\mathcal C_s$ contributes at most $C\rho_s$. For $j\le N-b$ the budget range is $[\frac{M_j}{2},M_j)$, so \eqref{eq:bulk} contributes at most $C\rho$ per group. For the final $b$ groups, \eqref{eq:end} gives at most $C\rho L a_L^3$ per group, even if we integrate from $\frac{M_j}{2}$ to infinity. These estimates are uniform in $A$. Hence
+\[
+ \int_{B_s/2}^{B_{s+1}/2} F_\Phi(o,v)\,\frac{dv}{v^2}
+ \le C\left(2^{-s}+\rho N+\rho b L a_L^3\right)
+ \le C\left(2^{-s}+\frac{R_s}{S_s}+L^{15}4^{-16L}\right).
+\]
+Indeed $b=S^34^L$ and $\rho=\frac{R}{NS}$. The right side is summable by \eqref{eq:two}. On the bounded range below $\frac{B_1}{2}$, we can replace each candidate by its connected component at $o$ without changing its exit time. Only finitely many such connected sets are available, and each has an exponential exit tail, so $\Theta(0)<\infty$ gives a finite sum for each. Thus $I_\Phi(o)<\infty$.
+
+\subsection{Making every degree equal to three}
+
+For each missing unit of degree at a vertex $x$, take a fresh $K_4$ with one edge subdivided once and join the new degree-two vertex to $x$ by a single edge. The resulting graph is simple, $3$-regular and one-ended. Starting at an old vertex, observe the walk at successive traversals of old edges. Each excursion into an added finite graph returns to its attachment vertex almost surely. The observed chain is the old simple random walk, so recurrence is preserved.
+
+The number of actual steps required for one observed step has a uniformly bounded exponential moment, conditionally on the observed path. Indeed the number of excursions before a successful traversal is geometric in the number of failures, with success probability at least $\frac{1}{3}$. Each excursion has an exponential tail because all attachments are identical and finite. These waiting times are independent given the observed path, by the Markov property and the independence of the successful neighbor from the preceding excursions. Therefore for a fixed integer $K$ sufficiently large, the probability that the first $\lfloor \frac{n}{K}\rfloor$ observed steps require more than $n$ actual steps is at most $C e^{-cn}$, by the exponential Markov inequality.
+
+For a finite set $\widetilde A$ in the new graph containing $o$, take $A$ to be its old vertices. Then $m(A)\le\widetilde m(\widetilde A)$ and
+\[
+ \PP_o(\widetilde\tau_{\widetilde A}>n)
+ \le\PP_o(\tau_A>\lfloor n/K\rfloor)+C e^{-cn}.
+\]
+Using $\Phi(\min(1,2u))\le4\Phi(u)$ and $\sum_{n\ge0}\Phi(\min(1,C e^{-cn}))<\infty$ by $\Theta(0)<\infty$, we obtain
+$\widetilde F_\Phi(o,v)\le C F_\Phi(o,v)+C$ for $v\ge1$. Hence the new integral is finite.
+
+Finally let $y$ be any vertex of the new graph. Fix a finite path from $o$ to $y$ of walk probability $p>0$ and vertex volume $b'$. Adjoining this path to a set of volume at most $v$ containing $y$, and using $\Phi(pu)\ge p^2\Phi(u)$, gives
+$\widetilde F_\Phi(y,v)\le p^{-2}\widetilde F_\Phi(o,v+b')$. Integration for $v\ge b'$ and a separate bound on smaller volumes give finiteness at $y$. This completes the proof of Theorem~\ref{thm:optimized}.

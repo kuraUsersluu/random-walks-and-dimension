@@ -1,0 +1,81 @@
+\section{Radial kernels and long bridges}\label{sec:scope}
+
+\subsection{A sufficient condition for comparison}
+
+The law of the first $k$ steps under the bridge has density
+\[
+                  \frac{P^{n-k}(X_k,o)}{p_n}
+\]
+with respect to the unconditioned law. For each distance $s$ with positive mass at time $k$, let $w(s)$ be the conditional mean of $P^{n-k}(X_k,o)$ given $d(o,X_k)=s$. If $w$ is nonincreasing on these distances, \eqref{eq:order} holds for every $r$. In fact the difference between the right and left sides, multiplied by $p_n$, is the covariance of $w(d(o,X_k))$ and $\one_{\{d(o,X_k)\le r\}}$. This is nonnegative by taking an independent copy of the distance and averaging the product of the two differences.
+
+For example, on the infinite $D$-regular tree, $D\ge2$, write $u_j(s)=P^j(x,o)$ for $d(x,o)=s$. The differences $u_j(s)-u_j(s+2)$ are nonnegative for $j=0$. At the next step the difference at $s\ge1$ is the average of the preceding differences at $s-1$ and $s+1$, with weights $\frac{1}{D}$ and $\frac{D-1}{D}$. At zero it is $\frac{(D-1)(u_j(1)-u_j(3))}{D}$. Induction gives the stated monotonicity on the parity class of $k$. In Section~\ref{sec:construction}, by contrast, adding paths to selected points changes the distance to them while scarcely changing their transition probabilities at fixed times. Control of the averages on metric spheres is essential to this argument.
+
+\subsection{Fixed graphs and varying lengths}
+
+There is a sharp condition for the effect of a long bridge on every fixed initial segment to vanish. For even $n$ let $d_{n,k}$ denote the total variation distance between the two laws of $(X_0,\ldots,X_k)$. We use the convention that total variation is the supremum of the absolute differences on events.
+
+\begin{proposition}\label{prop:prefix}
+For even $n$ and $2\le k<n$,
+\begin{equation}\label{eq:prefix}
+ \frac1D\left(\frac{p_{n-2}}{p_n}-1\right)
+ \le d_{n,k}
+ \le 1-\frac{p_n}{
+   \sqrt{p_{2\lfloor(n-k)/2\rfloor}p_{2\lceil(n-k)/2\rceil}}}.
+\end{equation}
+For any fixed $k\ge2$, $d_{n,k}\to0$ along even $n$ if and only if $\|P\|_{2\to2}=1$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is the difference on the event $X_2=o$. Split $P^{n-k}$ into two powers with exponents differing by at most one. By Cauchy--Schwarz and transitivity its entries are bounded by the square root in \eqref{eq:prefix}. The density of the bridge on the initial segment is therefore bounded by this square root divided by $p_n$. A probability density bounded by $M$ has overlap at least $\frac{1}{M}$ with the reference probability, since $\min(1,f)\ge \frac{f}{M}$. This gives the upper bound. The ratio $\frac{p_{n+2}}{p_n}$ tends to $\|P\|^2$ by the argument for \eqref{eq:tree}. The two bounds give the equivalence.
+\end{proof}
+
+The upper bound also applies to growing $k$. For instance, if $p_{2n}\ge c p_n$ for all sufficiently large even $n$ and some $c>0$, then $d_{n,k}=O(\frac{k+1}{n})$ for $k\le \frac{n}{2}$. Indeed the increments $\log(\frac{p_j}{p_{j+2}})$ are nonnegative and nonincreasing for even $j$. With $m=2\lceil \frac{j}{4}\rceil$, their sum from $m$ through $2m-2$ is bounded by $\log(\frac{1}{c})$. At least $\frac{j-m}{2}$ of these increments are at least the one at $j$. Thus each increment is $O(\frac{1}{j})$. Summing over the last $k+1$ time units gives the claim.
+
+For every fixed generating set of $\Z^s$, the time-$t$ law has support of size $O((1+t)^s)$. Cauchy--Schwarz gives $p_{2t}\ge c(1+t)^{-s}$, so $\|P\|=1$. Hence Theorem~\ref{thm:main}\textup{(i)} needs the freedom to change generators with $n$ if we require the same fixed separation at arbitrarily large lengths. In part~\textup{(ii)} the ordinary-step kernel has norm at most $\rho^h$ by restriction from the direct product, and
+$\|P\|\le\lambda\rho^h+1-\lambda<1$.
+The estimate for a fixed graph thus distinguishes the two constructions.
+
+\subsection{Other observables}
+
+The other comparisons on page~8 of \cite{BIK} concern distinct events. A single vertex on an infinite transitive graph has bridge probability at most $3^{-\frac{d(o,x)^2}{n}}$ for even $n$ by \paperref{pointwise}{thm:three}. A metric sphere can contain many such vertices. On a fixed lamplighter graph over $\Z^3$, distances throughout any fixed central fraction of the bridge are of order $n^{\frac{3}{5}}$ with probability tending to one by \paperref{height}{thm:power}. For varying finite vertex-transitive Ramanujan graphs of fixed degree at least three and girth at least $c\log N$, Benjamini \cite[Theorem~1, p.~3]{Ben} proves a transition for the maximum distance from order $\sqrt{\log N}$ to order $\log N$ at even lengths comparable to $\log N$, where $N$ is the number of vertices. The normalized number of distinct vertices has a different criterion, in terms of first returns, in \paperref{transitive}{thm:range}.
+
+Time reversal exchanges $k$ and $n-k$ under the bridge law. The reference law in \eqref{eq:order} remains the ordinary time-$k$ law. The distinction is already visible on bipartite graphs at length eight. The unit-ball comparison holds on every such graph at time five by Theorem~\ref{thm:late}. At time three the ratio of the bridge probability to the ordinary probability can be arbitrarily small by Proposition~\ref{prop:small}.
+
+\subsection{The probability of a small ball}
+
+The sentence on p.~8 of \cite{BIK} about a subexponential lower bound displays
+$\PP_n(d(o,X_k)\le r)\le\exp(-\frac{Cr}{n})$. With $C>0$ the displayed direction fails already at $k=r=1$. Reversing the sign alone would also fail. On the line at $n=4m$, $k=2m$ and $r=1$ the probability is $\frac{p_{2m}^2}{p_{4m}}\asymp m^{-\frac{1}{2}}$ by the central binomial formula, whereas the proposed bound tends to one. The subexponential assertion itself holds on every fixed graph. The following estimates locate the smallest probability over time.
+
+\begin{proposition}\label{prop:near}
+For each sufficiently large admissible $n$ put $l=\lfloor \frac{n}{2}\rfloor$ and $s=\lfloor \frac{l}{2}\rfloor$. For all $0\le k\le n$ and integers $r\ge1$,
+\begin{equation}\label{eq:near}
+ c\frac{p_{2s}p_{2(l-s)}}{p_{2l}}
+ \ \le\ \PP_n(d(o,X_k)\le r).
+\end{equation}
+At $k=2s$ the same fraction multiplied by $C|B(o,r)|$ is an upper bound, where $B(o,r)$ is the closed ball. Both constants depend only on the graph. Consequently for every fixed $r\ge1$,
+\[
+   \min_{0\le k\le n}\PP_n(d(o,X_k)\le r)
+       \asymp_r\frac{p_{2s}p_{2(l-s)}}{p_{2l}}
+       =\exp(-o(n)).
+\]
+\end{proposition}
+\begin{proof}
+Put $a_i=p_{2i}$. The moments $a_i$ are log-convex and nonincreasing, so $a_1\le \frac{a_{i+1}}{a_i}\le1$. On a nonbipartite graph fix an odd $d$ with $p_d>0$. For $2i+1\ge d$,
+\[
+             p_d a_i\le p_d p_{2i+1-d}\le p_{2i+1}
+                     \le \sqrt{a_i a_{i+1}}\le a_i .
+\]
+The last upper bound also holds for every entry of $P^{2i+1}$ by splitting into $i$ and $i+1$ steps and applying Cauchy--Schwarz and transitivity. The even entry bound is $a_i$. In particular $p_n\asymp a_l$ for all large admissible lengths.
+
+By reversal we may take $k\le \frac{n}{2}$. Put $j=\lfloor \frac{k}{2}\rfloor$. A visit to $o$ at time $2j$ suffices for the event. Its conditional probability is
+\[
+              \frac{a_j p_{n-2j}}{p_n}\gtrsim
+              \frac{a_j a_{l-j}}{a_l}\ge \frac{a_s a_{l-s}}{a_l}.
+\]
+Here $n-2j\ge \frac{n}{2}$ and log-convexity puts the minimum of $a_j a_{l-j}$ at $j=s$. For the upper bound multiply the two entry bounds at times $2s,n-2s$ and sum over the ball. Lastly $a_i^{\frac{1}{2i}}\to\|P\|>0$ by the spectral theorem and transitivity. The linear terms in the logarithm of the fraction cancel.
+\end{proof}
+
+The radius one in \eqref{eq:near} allows both parities. At radius zero a bipartite graph has zero probability at every odd time. There is no common sublinear upper bound on the negative logarithm of this minimum, even at a fixed degree. For each $u(n)\ge1$ with $u(n)=o(n)$, \paperref{speeds}{thm:slow} gives a fixed infinite Cayley graph and even lengths $n_i\to\infty$ for which
+\[
+ \frac{-\log\PP_{n_i}(d(o,X_{n_i/2})\le1)}{u(n_i)}\longrightarrow\infty .
+\]

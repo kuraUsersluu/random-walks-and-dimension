@@ -1,0 +1,96 @@
+\section{Filling and energy}\label{sec:filling}
+
+The argument will also be needed for a chain observed on a general state space. Let $K$ be a sub-Markov kernel on a standard Borel space and $m$ a $\sigma$-finite measure with $mK\le m$. Start with a density $f\ge0$ of mass at most one and use the same cemetery convention. The constraint on the live terminal law is domination by $am$ as measures. Define the adjoint by
+\[
+ (K^*g)m=(gm)K,\qquad g\ge0,\quad g\in L^1(m).
+\]
+Absolute continuity follows from $mK\le m$. In the countable case $K^*(x,y)=\frac{m(y)K(y,x)}{m(x)}$. Inner products below are integrals with respect to $m$.
+
+\begin{lemma}\label{lem:filling}
+For $a>0$ put $u_{a,0}=0$ and iterate
+\begin{equation}\label{eq:iteration}
+ u_{a,n+1}=(f+K^*u_{a,n}-a)_+,\qquad
+ u_a=\lim_{n\to\infty}u_{a,n}.
+\end{equation}
+The iterates increase to $u_a$ and $t(a)=\int u_a\dd m$. One rule minimizes the expected departures from each measurable set up to every deterministic horizon. When this integral is finite the rule is admissible and attains the infimum.
+\end{lemma}
+
+\begin{proof}
+For any rule, let $w_n m$ be the expected occupation measure before $T\wedge n$, counting times $0,\ldots,(T\wedge n)-1$. Let $\eta_n m$ be the live mass stopped through time $n$. These measures have densities since the unrestricted live laws do. The arrivals through time $n$ have density $f+K^*w_n$. Each such arrival stops or makes one departure. Thus
+\[
+ w_{n+1}=f+K^*w_n-\eta_n\ \ge\ (f+K^*w_n-a)_+ .
+\]
+The inequality holds whenever the stopped masses respect the cap. It follows by induction that $w_n\ge u_{a,n}$.
+
+At each decision stop as much of the new arrival density as the unused allowance permits. At a site with new density $b>0$ and remaining allowance $c$, stop with probability $\min(1,\frac{c}{b})$. At zero density use probability one. Measurable versions of these densities and independent uniforms implement the rule. Induction now gives
+\[
+ \eta_n=\min\{a,f+K^*w_n\},\qquad w_{n+1}=u_{a,n+1}.
+\]
+This construction works through every finite horizon. Positivity of $K^*$ gives monotone iteration. The total mass of $w_n m$ equals $\EE_\sigma(T\wedge n)$ since a transition to the cemetery counts as a departure. On passing to the limit, finiteness of $\int u_a\dd m$ proves almost sure stopping and optimality. An infinite integral precludes any finite-mean competitor.
+\end{proof}
+
+In particular, when the filling rule stops almost surely it also minimizes the expected sum before stopping of any nonnegative running cost which is nonincreasing in time at each state. Sum by parts at each finite horizon using the domination of the cumulative occupation measures, then use monotone convergence.
+
+\begin{proposition}\label{prop:nested}
+For a countable collection of caps with finite optimum, one may use the same trajectory and the same independent random variables to realize optimal times which decrease almost surely as the cap increases.
+\end{proposition}
+
+\begin{proof}
+Both $u_{a,n}$ and $u_{a,n+1}-u_{a,n}$ increase as $a$ decreases. For the second assertion start at $(f-a)_+$ and use induction. With
+\[
+ s=f+K^*u_{a,n-1}-a,\qquad b=K^*(u_{a,n}-u_{a,n-1}),
+\]
+the increment is $(s+b)_+-s_+$, nondecreasing in both arguments when $b\ge0$. The new arrivals at step $n\ge1$ have density $b$ and the remaining allowance is $(-s)_+$. Thus the probability of stopping decreases as $a$ decreases. This holds with the convention at $b=0$ as well. At time zero the assertion follows directly from the initial density. Use one common uniform at each step, outside the union of the countably many null sets in these comparisons.
+\end{proof}
+
+\subsection{Integration of the minimum}
+
+\begin{lemma}\label{lem:envelope}
+For a symmetric sub-Markov kernel $K$ and a subprobability density $f\in L^2(m)$,
+\[
+ 2\int_0^\infty t(a)\dd a=\sum_{n\ge0}\ip f{K^n f}.
+\]
+\end{lemma}
+
+\begin{proof}
+First replace $K$ by $zK$, $0<z<1$, and write $L=I-zK$. We use $t_z$ and $u_a$ for this discounted problem. The iterates in \eqref{eq:iteration} are bounded by $u_0=L^{-1}f=\sum_{n\ge0}z^nK^n f$, which belongs to $L^1\cap L^2$ by contraction. The limit satisfies
+\[
+ u_a\ge0,\qquad Lu_a\ge f-a,\qquad Lu_a=f-a\text{ on }\{u_a>0\}.
+\]
+Consider the maximum
+\[
+ F(a)=\sup_{\substack{g\in L^1\cap L^2\\ g\ge0}}
+ \left\{\ip f g-a\int g\dd m-\tfrac12\ip g{Lg}\right\}.
+\]
+Subtract the value at $u_a$ from the value at $g$. The linear term in $g-u_a$ is
+$\int(f-a-Lu_a)(g-u_a)\dd m\le0$. The remaining term is at most $-\frac{(1-z)\|g-u_a\|_2^2}{2}$. Thus the maximum is attained at $u_a$ and $2F(a)=\ip{u_a}{Lu_a}$.
+
+For $0\le a<b$, use first $u_b$ and then $u_a$ as competitors at the other cap. Since the minimum mean is the integral of the maximizer, we obtain
+\begin{equation}\label{eq:sums}
+ (b-a)t_z(b)\le F(a)-F(b)\le (b-a)t_z(a).
+\end{equation}
+At zero use $t_z(0)=\int u_0\dd m<\infty$, the mean time to killing. The upper and lower sums on $[0,B]$ give $F(0)-F(B)=\int_0^B t_z(a)\dd a$. Moreover
+\[
+ 2F(0)=\ip f{L^{-1}f},\qquad
+ 0\le 2F(B)\le \frac{\|(f-B)_+\|_2^2}{1-z}\longrightarrow0 .
+\]
+The upper bound follows by optimizing $\|(f-B)_+\|_2\|g\|_2-\frac{(1-z)\|g\|_2^2}{2}$. Let $B\to\infty$, then $z\uparrow1$. The Green series increases term by term. On the stopping side every finite iteration increases to its undiscounted value, and the suprema over $z$ and the iteration index commute. Lemma~\ref{lem:filling} gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:form} and~\ref{thm:green}]
+On a countable space take finite sets $D_j\uparrow X$ and replace $f$ by $f\one_{D_j}$, sending the omitted initial mass directly to the cemetery. Each restricted density is square integrable. The iteration in Lemma~\ref{lem:filling} and the nonnegative terms of the Green series increase to their original values. Apply Lemma~\ref{lem:envelope} and monotone convergence. For a point source, $\ip f{P^n f}=\frac{P^n(o,o)}{m(o)}$. Attainment follows from Lemma~\ref{lem:filling}.
+\end{proof}
+\subsection{A spatially varying allowance}
+
+In the energy calculation, the multiplier of the cap is also the cost of continuing. This gives one further version of Theorem~\ref{thm:form} on countable spaces.
+
+\begin{proposition}\label{prop:cost}
+Let $K$ and $m$ satisfy the hypotheses of Theorem~\ref{thm:form} and let $c:X\to(0,\infty)$ be bounded below by a positive constant. For the same initial law, let $t_c(a)$ be the infimum of $\EE_\sigma\sum_{k<T}c(X_k)$ subject to $T\le\xi$ and live terminal law bounded by $acm$. Then
+\[
+ 2\int_0^\infty t_c(a)\dd a=\sum_{n\ge0}\ip f{K^nf}.
+\]
+For fixed $m,c$, if another nonnegative running cost gives this formula for all symmetric substochastic matrices and all point sources, it equals $c$.
+\end{proposition}
+\begin{proof}
+Replace $a$ in \eqref{eq:iteration} by $ac$. The same filling rule with that allowance minimizes departures, and its value is $\ip c{u_a}$. Finiteness of this cost implies almost sure stopping because $\inf c>0$. On a finite set with geometric killing the proof of Lemma~\ref{lem:envelope} applies with penalty $a\ip c g$. The bounds in \eqref{eq:sums} now involve precisely $\ip c{u_a}$. Increase the finite sets to $X$ and the discount to one, sending any omitted initial mass to the cemetery and using monotonicity of the iterations and of their weighted sums. Finally take $K=0$ and start at $x$. For running cost $b$ the optimum is $b(x)(1-a c(x)m(x))_+$. Twice its integral is $\frac{b(x)}{c(x)m(x)}$, which must equal $\frac{1}{m(x)}$.
+\end{proof}

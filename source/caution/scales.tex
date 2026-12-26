@@ -1,0 +1,50 @@
+\section{A diffusive subsequence without cautiousness}\label{sec:scales}
+
+We now specify the finite groups in Theorem~\ref{thm:cautious}. First we describe the two estimates needed for selecting the scales. Use the line component and one affine cycle of length $2k$ as in Section~\ref{sec:normal}, and choose $d$ and $n_0$ by Proposition~\ref{prop:fixed}.
+
+\subsection{Preserving the lower bound for a finite interval of times}
+
+For an integer $q\ge2$, reduce all translation parts in $\Gamma$ modulo $q$ and keep the linear parts. This gives a finite group, the image of $\Gamma$ under a homomorphism since the linear parts are signed permutations preserving the lattice. Use this image as the lamp group in the cycle. To retain the lower estimate up to any prescribed time $T$ take
+\begin{equation}\label{eq:modulus}
+                         q>4(T+1)\|w\|_\infty .
+\end{equation}
+Indeed in a word of length at most $T$ in $S$, at most $2T$ individual $B$-letters occur, and only these contribute to translations. Every coordinate in every lifted lamp therefore has absolute value at most $2T\|w\|_\infty$. Any two words of length at most $T$ giving the same reduced configuration have the same translation vectors before reduction.
+
+In particular, compare the actual walk word of length $n\le T$ with a shortest word in $S$ for its endpoint in the full group. Each $B$-letter contributes to just one lamp in the cycle and adds a vector of norm at most $\|w\|_2$. We obtain
+\[
+               2D_n\ge\sum_x\frac{\|v(g_x(n))\|_2}{\|w\|_2}.
+\]
+Here the right side is computed in the unreduced affine group. Thus for the entire interval $n_0\le n\le T$,
+\begin{equation}\label{eq:alltimes}
+                   \PP(D_n\le\sqrt n/8)\le 1/k.
+\end{equation}
+The estimate uses no assumption on the other layers.
+
+\subsection{An upper bound at one time}
+
+Consider the $i$th cycle with $k=k_i$ and any reduction modulus. Fix $n\ge n_0$ with $k_{i+1}>2n$. We first cancel the line projection. A separate estimate is needed here because a word of length $O(R_n+1)$ could add this many letters at a single lamp if chosen without care.
+
+Use the correction in Section~\ref{sec:cycles} with $R=R_n$, switching at most once per integer. In the $i$th cycle the word adds at most $1+\frac{R_n}{k}$ letters from $B$ at any one lamp, since their cursor positions belong to one residue class modulo $2k$. Each addition changes the translation in $\|\cdot\|_w$ by at most one. The corrected lamp words have trivial projection to $A\times B$. Lift these words to the infinite affine group using the actual letters. By Lemma~\ref{lem:word} and reduction, the maximum of $l_i$ on the corrected configuration is at most
+\[
+                2\max_x\|v(g_x(n))\|_w+2(1+R_n/k)+C_d.
+\]
+The corrected projection on the line is trivial and all higher cycles are trivial since the cursor stayed in $[-n,n]$. We may therefore apply~\eqref{eq:sweeps} to this cycle and then correct the earlier ones in descending order. Write $B_{i-1}$ for a finite bound on the total cost of the earlier corrections, depending only on the already fixed layers. For example~\eqref{eq:sweeps} permits
+\[
+         B_{i-1}=C\sum_{j<i}k_j
+                    \max\{l_j(g):g\in\Gamma_j,\ l_j(g)<\infty\}.
+\]
+Using~\eqref{eq:upper} and $\EE R_n\le2\sqrt n$, we have
+\begin{equation}\label{eq:onetime}
+          L(n)\le C\sqrt n+C k_i(1+C_d)+B_{i-1}
+\end{equation}
+with absolute $C$. In particular the additive terms do not depend on the modulus at layer $i$.
+
+\subsection{Choice of parameters}
+
+Start with $k_1\ge2$. For a given $k_i$ choose the dimension and a threshold $t_i$ by Proposition~\ref{prop:fixed}. Suppose all earlier layers, including their moduli, have already been fixed. Choose $n_i\ge t_i$ so large that $k_i(1+C_d)+B_{i-1}\le\sqrt{n_i}$. Next take
+\[
+                   k_{i+1}>\max\{2n_i,2k_i\}
+\]
+and choose the dimension and threshold $t_{i+1}>n_i$ for that cycle. Only now fix the modulus of layer $i$ by~\eqref{eq:modulus} with $T=t_{i+1}$. This completes the induction. The thresholds depend only on the individual unreduced cycles and may always be increased.
+
+By~\eqref{eq:onetime}, $L(n_i)\le C'\sqrt{n_i}$ with an absolute constant. The intervals $[t_i,t_{i+1}]$ cover every sufficiently large time and~\eqref{eq:alltimes} holds on each with $k=k_i\to\infty$. This proves~\eqref{eq:failure}. The generating set has size $2(8\cdot2)^2=512$.

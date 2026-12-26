@@ -1,0 +1,90 @@
+\section{The meaning of the return test}\label{sec:scope}
+
+\subsection{Direction of motion}
+
+Detailed balance in Theorem~\ref{thm:green} guarantees that the two exit integrals agree. For a deterministic shift to the right on $\Z$ with counting measure the return sum at zero is one. For integer $v=k$ the terminal law must assign at most $\frac{1}{k}$ to each site. Filling sites $0,\ldots,k-1$ in that order minimizes the mean position, which equals the mean stopping time. Thus $T_0(k)=\frac{k-1}{2}$, and the integral in \eqref{eq:return} diverges. Even the recurrence classification would change if the two directions in Theorem~\ref{thm:exits} were interchanged.
+
+The perturbation in Theorem~\ref{thm:current} uses the transition matrix itself. For a test with fixed initial laws, allow killing on leaving pairs of states. In this experiment the stopping curves alone determine the matrix.
+\begin{proposition}\label{prop:pair}
+Fix $0<z<1$ and a known invariant measure $m$ for $P$ with $0<m(x)<\infty$ for all $x$. For distinct $x,y$, the curve $t_{x,zP_D}$ with $D=\{x,y\}$ determines $P(x,x)$ and $P(x,y)$. Moreover, the identity \eqref{eq:form} holds for $K=zP_D$ on every two-element set $D$, starting at either vertex, if and only if $P$ is reversible with respect to $m$.
+\end{proposition}
+\begin{proof}
+Take $D=\{x,y\}$ and start at $x$. Write
+\[
+ I-K=\begin{pmatrix}\alpha&-p\\-q&\beta\end{pmatrix},
+ \qquad p^*=\frac{m(y)}{m(x)}q,\qquad q^*=\frac{m(x)}{m(y)}p .
+\]
+Here $p=zP(x,y)$ and $q=zP(y,x)$. For $a\ge\frac{1}{m(x)}$ one stops immediately. For $0<a<\frac{1}{m(x)}$ the filling equation is
+\[
+ \alpha u_a(x)=1/m(x)-a+p^*u_a(y),\qquad
+ \beta u_a(y)=(q^*u_a(x)-a)_+ .
+\]
+Since $\alpha\beta-pq>0$ and $p^*q^*=pq$, substitution gives
+\[
+ u_a(y)=\frac{(q^*/m(x)-a(\alpha+q^*))_+}{\alpha\beta-pq},\qquad
+ t_{x,zP_D}(a)=\frac{1-a m(x)}{\alpha}
+             +\left(m(y)+\frac{m(x)p^*}{\alpha}\right)u_a(y).
+\]
+The slope just below $\frac{1}{m(x)}$ determines $\alpha=1-zP(x,x)$. As $a$ decreases, the curve rises strictly above this line precisely for $0<a<A$, where
+\[
+ A=\frac{q^*}{m(x)(\alpha+q^*)},\qquad
+ zP(x,y)=\frac{\alpha m(y)A}{1-m(x)A}.
+\]
+If the curve stays on the line, take $A=0$. This proves recovery from one curve.
+
+The forward and reversed exit means agree when only $x$ is active. For $0<a<A$ both states are active, and the means are $\frac{\beta+p}{\alpha\beta-pq}$ and $\frac{\beta+p^*}{\alpha\beta-pq}$, respectively. Thus Theorem~\ref{thm:exits} gives
+\[
+ 2\int_0^\infty t_{x,zP_D}(a)\dd a
+ -\frac{(I-zP_D)^{-1}(x,x)}{m(x)}
+ =A\,\frac{p-p^*}{\alpha\beta-pq}.
+\]
+When $P(x,y)>0$ we have $A>0$, and equality in \eqref{eq:form} forces $p=p^*$. Use every ordered pair to obtain detailed balance. The converse is Theorem~\ref{thm:form}.
+\end{proof}
+
+\subsection{Small caps and long times}
+
+The bounded-density assumption in \eqref{eq:tail} cannot simply be dropped. On the positive integers let the process stay put until killed at rate $n^{-2}$ in state $n$. Take $m(n)=n^{-5}$ and $\sigma(n)=cn^{-4}$ with $c$ normalizing. Then $f_s(n)=cn e^{-\frac{s}{n^2}}$ lies in $L^2(m)$ for every $s>0$. Waiting for killing gives $S_\sigma(a)\le c\sum_n n^{-2}$ at every cap, whereas
+\[
+ \int_1^\infty H_\sigma(t)\dd t
+ =c^2\sum_{n\ge1}n^{-3}\int_1^\infty e^{-t/n^2}\dd t
+ =c^2\sum_{n\ge1}e^{-1/n^2}/n=\infty .
+\]
+
+\subsection{Return to a neighborhood and return to a point}
+
+The two ends of the integral can be distinguished explicitly at every positive real dimension. Let $R_t=\sqrt{Y_t}$, where
+\[
+ \dd Y_t=d\dd t+2\sqrt{Y_t}\dd B_t,\qquad Y_0=0,\qquad d>0 .
+\]
+Use the squared Bessel process, so $R$ is instantaneously reflecting at zero for $0<d<2$. Normalize the radial measure by $m(\dd r)=\omega r^{d-1}\dd r$ with $\omega>0$. See Lawler \cite[pp.~5--7 and Section~3]{Law} for the dimension parameter and the boundary convention.
+
+\begin{proposition}\label{prop:bessel}
+The minimum mean time to stop $R$ with law bounded by $\frac{m}{v}$ is
+\[
+ S_0(1/v)=\frac{1}{d+2}\left(\frac{d v}{\omega}\right)^{2/d}.
+\]
+The integral of $\frac{S_0(\frac{1}{v})\dd v}{v^2}$ diverges at infinity exactly when $d\le2$ and at zero exactly when $d\ge2$.
+\end{proposition}
+\begin{proof}
+For each finite-mean stop $T$, localize the martingale $Y_t-dt$ and apply Fatou's lemma to obtain $\EE R_T^2\le d\EE T$. Put $b=(\frac{d v}{\omega})^{\frac{1}{d}}$. The terminal constraint gives $\PP(R_T>r)\ge(1-(\frac{r}{b})^d)_+$. Integrating against $2r\dd r$ yields $\EE R_T^2\ge \frac{d b^2}{d+2}$.
+
+For equality draw an independent level with density $\frac{d r^{d-1}}{b^d}$ on $(0,b)$ and stop on first hitting it. The mean time from zero to a fixed level $r$ is $\frac{r^2}{d}$. Indeed, stopping the martingale at that first hit or time $t$, whichever comes first, bounds the expected truncated hitting time by $\frac{r^2}{d}$. Let $t\to\infty$ and use bounded convergence for the stopped square. Averaging over the chosen level proves equality. The two convergence tests now follow by integration.
+\end{proof}
+
+Starting at $x>r>0$, let $H_r$ be the first hit of $r$. Then
+\[
+ \PP_x(H_r<\infty)=
+ \begin{cases}
+  1,&d\le2,\\
+  (r/x)^{d-2},&d>2 .
+ \end{cases}
+\]
+Indeed, stop $R^{2-d}$ for $d\ne2$ or $\log R$ for $d=2$ at the first hit of $r$ or $M>x$. These functions are harmonic on $(r,M)$ by It\^o's formula. The stopping time has finite mean by the stopped square calculation. Solve for the two hitting probabilities and let $M\to\infty$, as in \cite[p.~7, (5)]{Law}. At fixed $M$ the exit times from $(r,M)$ increase as $r\downarrow0$ and have means at most $\frac{M^2-x^2}{d}$. Their limit is finite almost surely and by continuity is the first hit of $0$ or $M$. Thus
+\[
+ \PP_x(H_0<H_M)=\lim_{r\downarrow0}\PP_x(H_r<H_M)
+ =\begin{cases}
+   1-(x/M)^{2-d},&0<d<2,\\
+   0,&d\ge2.
+  \end{cases}
+\]
+For $d=2$ the quantity tending to zero is $\frac{\log(\frac{M}{x})}{\log(\frac{M}{r})}$. Letting $M\to\infty$ shows that the process reaches zero from $x$ almost surely exactly for $d<2$. At $d=2$ it reaches every positive inner radius almost surely while missing zero with probability one.

@@ -1,0 +1,64 @@
+\section{Probabilities of exceptional intervals}\label{sec:estimates}
+
+We prove~\eqref{eq:exception}. Throughout this section $i\le l\le j=j_{r+1}$, so $\frac{l}{i}\to1$ uniformly. Recall that $i\asymp r^2M$, $j-i=O(rM)$ and $\rho=\frac{1}{\sqrt{\log r}}$. The first set in the definition of $\mathcal E_r$ has probability $O((j-i)i^{-4})$ by Lemma~\ref{lem:projection}. For the second set, the length estimate following~\eqref{eq:long} gives a bound
+\[
+             C(MN+a')(\log i)i^{-1/2-\rho}
+                          \lesssim r^{-1}\exp(-c_0\sqrt{\log r})
+\]
+for some $c_0>0$, which we may decrease below. Indeed $i^{-\rho}=\exp(-(2+o(1))\sqrt{\log r})$ and $MN+a'=O((\log i)(\log\log i)^2)$. The probability that $|I_l(0)|>10W_l$ is $O((\log l)l^{-10})$ by the same geometric estimate. We may charge this event separately at each level.
+
+\subsection{Long intervals at earlier levels}
+
+For $i+MN\le u\le j$ let $Z_t$ indicate that $I_k(t)$ is long for some $i+MN\le k\le u$. The mean is bounded by
+\[
+                    C(j-i)(\log i)i^{-1/2-\rho}=o(\delta)
+\]
+by the preceding bounds and $\delta=\frac{1}{\log r}$. This event is determined by the edge levels within distance $\lceil W_u\rceil$ of $t$. Indeed, to test length greater than an integer $m$ it suffices to look at $m$ edges on either side. The thresholds in~\eqref{eq:long} are all at most $W_u$.
+
+For $\frac{\delta}{100}\le\delta'\le1$ and any deterministic interval of $L$ consecutive vertices with $L\ge \frac{C W_u}{\delta'}$, we have for large $i$
+\begin{equation}\label{eq:concentration}
+              \PP\left(\sum_t Z_t>\delta' L\right)
+                        \le 4\exp(-c_1\delta' L/W_u)
+\end{equation}
+where the sum is over this interval, $C$ is sufficiently large and $c_1>0$ is absolute. Divide it into full blocks of $\lceil W_u\rceil$ vertices and one remainder. The remainder contributes at most $\frac{\delta' L}{2}$. In each residue class of full blocks modulo four the block averages are independent random variables in $[0,1]$ with mean $o(\delta')$. For such a variable $Y$, $\EE e^Y\le1+(e-1)\EE Y=1+o(\delta')$. If the event on the left holds, some residue class has mean block average at least $\frac{\delta'}{2}$. Apply the exponential Markov inequality in each class, using that each has at least $\frac{L}{10 W_u}$ full blocks for large $i$.
+
+For the event in~\eqref{eq:far} with $0\in J=I_l(0)$, it suffices to bound the indicated count in the deterministic interval $[-10W_l,10W_l]$ after charging excessive length. If $u=l-a<i+MN$ the count is zero. Otherwise $\frac{W_l}{W_u}\ge(\log i)^5$ by~\eqref{eq:depth}, so~\eqref{eq:concentration} with $\delta'=\frac{\delta}{50}$ bounds the failure probability by $O(i^{-3})$.
+
+For~\eqref{eq:final}, the interval $I_j(0)$ may be much shorter than $W_j$. Its probability of having length below $\frac{W_j}{j}$ is $O(\frac{(\log j)^2}{j^2})$ since a cut is needed within this distance on each side. For lengths between $\frac{W_j}{j}$ and $10W_j$, divide the possibilities into $O(\log j)$ intervals $[L,2L]$, starting at $L=\frac{W_j}{j}$. In each case bound the count in $[-2L,2L]$ and require it to be at most $\delta L$. Use~\eqref{eq:concentration} with $\delta'=\frac{\delta}{50}$ and $u=j-a'$, for which $\frac{L}{W_u}\ge \frac{i^4}{j}$. Thus the total failure probability for these lengths is $O(i^{-3})$.
+
+\subsection{Several long intervals at nearby levels}
+
+We give the counting argument also for finite windows, used in Section~\ref{sec:local}.
+
+\begin{lemma}\label{lem:grid}
+Let $b$ be a large level, $a=O((\log\log b)^3)$ a positive integer and $\rho\asymp\frac{1}{\sqrt{\log b}}$. Fix $\sigma\ge1$. Consider a deterministic window of at most $30W_{b+a}$ consecutive times. A collection consists of at most $100\sigma a$ disjoint subintervals, each assigned a level $k$ in $[b,b+a]$ and having every internal edge of level at most $k$. The probability that some such collection has
+\[
+                 \sum_{\text{intervals}}\frac{\text{length}}{W_k}>\sigma(1+\rho)
+\]
+is $O(b^{-\sigma(1+\frac{\rho}{3})})$.
+\end{lemma}
+\begin{proof}
+Use an integer grid with spacing $g=\lfloor \frac{W_b}{(\log b)^3}\rfloor$ in the window. The spacing tends to infinity. Since $\frac{W_{b+a}}{W_b}\le\Lambda^a$, the number of grid points is at most $\exp(O((\log\log b)^3))$.
+
+Move each endpoint inwards to the grid, discarding intervals with no grid point. The loss is $O(\frac{ag}{W_b})=o(\rho)$, so a total contribution of at least $\sigma(1+\frac{2\rho}{3})$ remains. For a fixed collection on the grid with lengths $L_h$ and levels $k_h$ satisfying this last bound, the probability of the required edge conditions is
+\[
+     \prod_h(1-s_{k_h})^{L_h-1}
+        \le\exp\left(-\sum_h\frac{L_h-1}{W_{k_h}}\log k_h\right)
+        \le b^{-\sigma(1+\rho/2)}.
+\]
+This uses disjoint internal edges. There are at most $\exp(O((\log\log b)^6))=\exp(o(\rho\log b))$ collections including the assignments of levels. A union bound proves the assertion.
+\end{proof}
+
+Fix $i+MN\le l\le j-a'$ and consider a long $J=I_l(0)$ of length at most $10W_l$. We claim
+\begin{equation}\label{eq:probnear}
+  \PP\left(J\text{ as above and }\sum_{t\in J}1/W_{k(t)}>1+\rho\right)
+                                      \lesssim i^{-1-\rho/3}.
+\end{equation}
+Use Lemma~\ref{lem:grid} in $[-10W_l,10W_l]$ with $\sigma=1$, $b=\max(i+MN,l-a+1)$ and $a$ from~\eqref{eq:depth}. Consider all long intervals inside $J$ at the nearby levels. If three are disjoint, they already have contribution greater than $3(\frac{1}{2}+\rho)>1+\rho$. Otherwise each nearby level contains at most two such intervals, so there are at most $2a$ in total, including $J$. Divide $J$ at their left endpoints and immediately after their right endpoints. There are at most $4a+1$ pieces. The earliest level $k(t)$ is constant on each piece, and all edges internal to the piece have level at most this value. Their total contribution is exactly $\sum_{t\in J}\frac{1}{W_{k(t)}}$. This proves~\eqref{eq:probnear}.
+
+Summing~\eqref{eq:probnear} over the intermediate levels of this stage costs at most
+\[
+               C rM i^{-1-\rho/3}
+                           \lesssim r^{-1}\exp(-c_0\sqrt{\log r}).
+\]
+Combining the estimates proves~\eqref{eq:exception}.

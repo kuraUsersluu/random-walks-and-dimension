@@ -1,0 +1,67 @@
+\section{Entropy and the size of a Fourier frequency}\label{sec:results}
+
+Let $p_n(j)$ be the distribution at time $n$ of a symmetric random walk from zero on $\Z$. Suppose the characteristic function of a step equals $Q(\frac{|t|}{\pi})$ on $[-\pi,\pi]$, where $Q$ is nonnegative and nonincreasing. Then
+\[
+         p_n(j)=\int_0^1Q(u)^n\cos(\pi j u)\dd u,\qquad
+         b_s=-\log\int_0^1 Q(u)^s\dd u\quad(s>0).
+\]
+In particular $b_n=-\log p_n(0)$. Given a return at time $2n$, the midpoint has law $\pi_n(j)=e^{b_{2n}}p_n(j)^2$. We use natural logarithms. Write $H$ for discrete Shannon entropy and $h$ for differential entropy with respect to Lebesgue measure. For order $r>0$ different from one, $H_r$ and $h_r$ mean the logarithm of the sum or integral of the $r$th powers of the probabilities or density, divided by $1-r$. At one use $H_1=H$ and $h_1=h$.
+
+The spectral variable of interest is $L_s=-\log u$ when $u$ is sampled from the density $e^{b_s}Q(u)^s$ on $(0,1)$. Thus $L_s$ has density
+\begin{equation}\label{eq:density}
+                f_s(y)=e^{b_s-y}Q(e^{-y})^s,\qquad y>0.
+\end{equation}
+It is bounded by $\min(1,e^{b_s-y})$ since $Q$ decreases. In particular all the differential entropies here are finite.
+
+\begin{theorem}\label{thm:bridge}
+With an absolute error bound uniform in the law and $n\ge1$,
+\begin{equation}\label{eq:bridge}
+       H(\pi_n)=\EE L_{2n}+h(L_{2n})+O(1)
+                 =b_{2n}-2nb'_{2n}+2h(L_{2n})+O(1).
+\end{equation}
+If $J$ has distribution $\pi_n$, there is a coupling with
+\[
+                      \EE\left|\log(1+|J|)-L_{2n}\right|\le C_0
+\]
+for an absolute $C_0$.
+\end{theorem}
+
+The lower estimate in~\eqref{eq:bridge} holds for every symmetric transitive kernel by \paperref{lorentz}{thm:mid}. The identity of the two expressions follows by integrating $-\log f_s$ and differentiating $b_s$ under the integral, which is justified by boundedness of $x^s|\log x|$ locally uniformly in $s>0$ for $0<x\le1$. For the upper estimate we compare the masses on sets of frequencies and spectral intervals. The ordering of the multiplier locates the spectral mass near zero frequency. This extra information gives the bounded error.
+
+\subsection*{A fixed law with explicitly computable errors}
+
+Assume further that
+\begin{equation}\label{eq:exact}
+            p_n(0)=e^{-Cn^\alpha}\quad(n\ge1),
+                         \qquad 0<\alpha<1,\quad C>0 .
+\end{equation}
+The ordered law exists for every $C\ge\alpha^{\alpha-1}(1-\alpha)^{-\alpha}$ by the construction in \paperref{stable}{sec:convex}. For small $\alpha$ there is a more precise sufficient bound in \paperref{threshold}{prop:smallalpha}. The theorem below applies whenever the ordered law exists. We use Euler's constant $\gamma=-\Gamma'(1)$.
+
+\begin{theorem}\label{thm:exact}
+Under~\eqref{eq:exact}, $b_s=Cs^\alpha$ for every real $s>0$. As $n\to\infty$,
+\begin{equation}\label{eq:sharp}
+ H(\pi_n)=(1-\alpha)b_{2n}+
+       \log\big(2\pi e\,\alpha(1-\alpha)b_{2n}\big)
+          -\gamma-\frac{\pi}{2}-\log(2\pi)+o(1).
+\end{equation}
+For each fixed $1<q<\infty$, put $a=1-\frac{1}{q}$, $s=\frac{n}{a}$ and
+\[
+     A(a)=\pi^{a-1}\Gamma(1-a)\sin(\pi a/2).
+\]
+Then
+\begin{equation}\label{eq:orders}
+ \begin{aligned}
+ H_q(p_n)
+    &=b_s+\frac{q-2}{2(q-1)}
+               \log\big(2\pi\alpha(1-\alpha)b_s\big)\\
+    &\quad+\frac{\log(q-1)}{2(q-1)}
+               -\frac{\log(2A(a)^q)}{q-1}+o(1).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+In particular, the loss in the lower estimate for~\eqref{eq:bridge} satisfies
+\[
+       \EE L_{2n}+h(L_{2n})-H(\pi_n)
+           \longrightarrow \gamma+\frac{\pi}{2}+\log(2\pi).
+\] This is the same limit as in the length-two examples of \paperref{lorentz}{sec:loss}, here along a single walk with increasing time. Formula~\eqref{eq:orders} at $q=2$ agrees with the collision identity since $A(\frac{1}{2})=\frac{1}{\sqrt2}$. To obtain~\eqref{eq:sharp} we retain the first variation of this factor across the interval of frequencies carrying the bridge mass.

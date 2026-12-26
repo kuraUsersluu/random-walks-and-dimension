@@ -1,0 +1,71 @@
+\section{The moment condition and return probabilities}\label{sec:scope}
+
+\subsection{Slow entropy decay at the critical scale}
+
+The moment in Corollary~\ref{cor:rate} cannot in general be replaced by an asymptotically smaller weight on the information of one step. This already holds for symmetric walks on countable abelian groups. We use a group with infinitely many finite direct summands.
+
+\begin{proposition}\label{prop:slow}
+Fix $0\le\gamma<\frac{1}{2}$ and let $w:[0,\infty)\to[1,\infty)$ be any finite function with
+\[
+                      w(t)=o\big((\log\log t)^{1-2\gamma}\big)
+                                \qquad(t\to\infty).
+\]
+There is a symmetric generating law on a countable abelian group with $a_n\lesssim\sqrt n$ and $\EE[B w(B)]<\infty$, yet
+\[
+             \limsup_{n\to\infty}
+                 (\log\log n)^{1-2\gamma}\frac{H(X_n)}n=\infty .
+\]
+\end{proposition}
+\begin{proof}
+Put $L(t)=(\log\log t)^{1-2\gamma}$ for large $t$. Choose integers $n_i$ successively with $n_1\ge8$, $n_{i+1}\ge 2n_i$ and set
+\[
+                   h_i=\frac{i}{L(n_i)},\qquad
+                   M_i=\lceil\exp(n_i h_i)\rceil .
+\]
+Take the integers so large that $h_i\le i^{-2}$, $n_i h_i\ge2\log n_i$, and $w(t)\le \frac{L(t)}{i^4}$ for $t\ge \frac{n_i h_i}{2}$. This is possible since $\frac{n}{L(n)}\to\infty$ and $L(n)\to\infty$.
+
+Use the direct sum of cyclic groups of orders $M_i$. At each step select $i$ with probability $\frac{1}{n_i}$ and add a uniform nonzero element in summand $i$. With the remaining probability stay at zero. A nonzero step in summand $i$ has information
+\[
+                  B_i=\log n_i+\log(M_i-1)
+                            \in[n_i h_i/2,2n_i h_i].
+\]
+As $L(B_i)\lesssim L(n_i)$, we have
+\[
+             \sum_i\frac{B_i w(B_i)}{n_i}
+                         \lesssim\sum_i\frac{h_i L(n_i)}{i^4}<\infty .
+\]
+
+For time $n$ require that no summand with $n_i>\sqrt n$ be selected. The discarded one-step mass is at most $\frac{2}{\sqrt n}$, so this event has probability at least $\exp(-C\sqrt n)$ for large $n$. On it the logarithm of the number of possible endpoints is at most
+\[
+              \sum_{n_i\le\sqrt n}\log M_i
+                     \lesssim\sum_{n_i\le\sqrt n} n_i
+                     \lesssim\sqrt n.
+\]
+One atom therefore has probability at least $\exp(-C'\sqrt n)$. At time $n_i$ the probability of exactly one update in summand $i$ is bounded below by a fixed positive constant. Given this event that coordinate is uniform on $M_i-1$ values. Thus $H(X_{n_i})\gtrsim n_i h_i$ by conditioning, proving the limsup.
+\end{proof}
+
+\subsection{Comparison with criteria for particular groups}
+
+When $\mu$ is symmetric, $a_{2n}$ equals the return cost $R(n)=-\log p_{2n}(e)$. In this notation a bounded subsequence of $\frac{R(n)}{\sqrt n}$ implies~\eqref{eq:series} by monotonicity of $a_n$. The extra scales in Theorem~\ref{thm:information} also allow unbounded ratios. For example, fix $0\le\gamma\le\frac{1}{2}$. The function $A(t)=(\log(e t))^{2\gamma}$ is nondecreasing and doubling, so \paperref{bubbles}{thm:critical} gives symmetric finitely supported examples with
+\[
+         R(n)\asymp\sqrt n(\log\log n)^\gamma,\qquad
+         H(X_n)\asymp \frac{n(\log\log n)^{2\gamma}}{\log n}.
+\]
+Indeed $\sum_{j\le k}\frac{1}{A(j)}\asymp \frac{k}{A(k)}$, as seen by splitting at $\sqrt k$. For $0<\gamma<\frac{1}{2}$ these walks satisfy~\eqref{eq:series} with $\frac{R(n)}{\sqrt n}\to\infty$. The entropy is smaller than the scale in Corollary~\ref{cor:rate} by a factor of order $\frac{\log n}{\log\log n}$. For the same orders of $R(n)$, \paperref{offsets}{cor:log} gives other symmetric finitely supported examples with
+\[
+             H(X_n)\asymp n(\log\log n)^{2\gamma-1},\qquad
+             I(\xi_1;X_n)\asymp (\log\log n)^{2\gamma-1}.
+\]
+Thus both rates in Corollary~\ref{cor:rate} are attained up to constants. A precise entropy equivalent for a law of infinite support is given in \paperref{constants}{thm:sharp}.
+
+For free solvable groups and for iterated permutational wreath products with virtually nilpotent lamps over a virtually nilpotent base, \paperref{liouville}{cor:free} and \paperref{liouville}{cor:iterate} use the weaker assumption
+\[
+                     \sum_{j\ge1}\frac{2^j}{(1+R(2^j))^2}=\infty .
+\]
+Those arguments construct functions on conjugacy classes. In the present proof the loss in passing from $a_n$ to a single block is visible in~\eqref{eq:block}. For $m$ of order $\frac{a_n}{\delta}$, one takes a root of order $\frac{n}{m}$ of a probability of order $e^{-a_n}$. This gives a lower bound exponentially small in $\frac{a_n^2}{n\delta}$. Summing it gives~\eqref{eq:series}. The example of \paperref{offsets}{cor:log} at $\gamma=\frac{1}{2}$ has positive asymptotic entropy and still satisfies the last inverse power divergence condition, since $\frac{R(2^j)^2}{2^j}\asymp\log j$. Thus a general replacement of the exponential criterion by that condition is impossible.
+
+For every nondecreasing $u(n)\ge1$, suppose that for some $C>0$,
+\[
+                        \sum_{j\ge0}\exp\left(-C\frac{u(2^j)^2}{2^j}\right)<\infty .
+\]
+Then a non-Liouville law with $a_n\lesssim u(n)$ exists. One fixed locally finite group suffices by \paperref{fields}{thm:criterion}. The finitely supported version on solvable groups of derived length at most three follows from \paperref{offsets}{thm:criterion}.

@@ -1,0 +1,28 @@
+\section{A comparison for the unit ball}
+
+Let $X$ be simple random walk from $o$ on a connected, locally finite, vertex-transitive simple graph of degree $D\ge1$. Write $P$ for the transition matrix, $p_j=P^j(o,o)$ and $\PP_n$ for the law conditioned on $X_n=o$. Write $x\sim o$ for adjacency and $B_1(o)=\{o\}\cup\{x:x\sim o\}$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge l\ge1$ be odd and $n=k+l$. Then
+\begin{equation}\label{eq:ball}
+          \PP_n(X_k\in B_1(o))\ge\PP_o(X_k\in B_1(o)).
+\end{equation}
+For $k\ge3$ equality holds exactly on $K_{D+1}$ and $K_{D,D}$.
+\end{theorem}
+
+The comparison is a special case of the stochastic order proposed in Open Problem~4 of Benjamini, Izkovsky and Kesten \cite[p.~8]{BIK}. At the midpoint, \paperref{oddmid}{thm:odd} establishes \eqref{eq:ball} for all vertex-transitive graphs. The theorem here extends that comparison to every later odd time. The analogous comparison before the midpoint can fail even on bipartite Cayley graphs, as we discuss in Section~\ref{sec:scope}.
+
+For $k=l$ the midpoint theorem gives the comparison and the equality cases. On $K_{D+1}$ and $K_{D,D}$ both probabilities are one at every odd time.
+
+Suppose $k\ge3$ and $l=1$. The bridge is certainly at a neighbor. Equality requires every three-step walk from $o$ to end in $B_1(o)$, since one can append $\frac{k-3}{2}$ backtracks. By transitivity the same holds at each starting point. If a triangle is present, the endpoints of each of its edges have identical closed neighborhoods. Indeed, one can go from either endpoint through the third vertex to the other endpoint and then to any neighbor of the latter. Thus every neighbor of a triangle vertex lies in a triangle with it, and all vertices in its closed neighborhood have the same closed neighborhood. Connectedness gives $K_{D+1}$. If there is no triangle, every two-step endpoint has all its neighbors adjacent to $o$, hence the same neighbor set as $o$ by regularity. This gives $K_{D,D}$ by connectedness.
+
+From now on take odd $k>l\ge3$. Throughout, $\EE$ denotes averaging over a uniform neighbor $x$ of $o$. Put
+\[
+ q(x)=P^k(o,x),\qquad u(x)=P^l(o,x),\qquad
+ b=p_{k+1}=\EE q,\qquad c=p_n .
+\]
+By symmetry and the Markov property, \eqref{eq:ball} is equivalent to
+\begin{equation}\label{eq:goal}
+          D\big(\EE(qu)-bc\big)\ge p_k(c-p_l).
+\end{equation}
+Even returns are decreasing in the weak sense, by the contraction property of $P$ on counting $\ell^2$. Thus $b\ge c$. We first prove $\EE(qu)\ge b^2$. This suffices when $p_k=0$, in particular on a bipartite graph. In general we need to quantify how far $\EE(qu)$ can fall below $\EE q\,\EE u$. We do this by integrating the covariance of the spectral densities on the edges at $o$. The same spectral measure, now tested on the negative half-line, controls the possible loss $p_k(c-p_l)$ at the origin.

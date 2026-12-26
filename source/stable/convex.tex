@@ -1,0 +1,45 @@
+\section{The ordered Fourier multiplier}\label{sec:convex}
+
+Let $G_\alpha$ and $f_\alpha$ be the distribution function and density of $S_\alpha$. With $r=\frac{\alpha}{1-\alpha}$ put
+\[
+ k(\theta)=
+   \left(\frac{\sin(\alpha\theta)}{\sin\theta}\right)^r
+             \frac{\sin((1-\alpha)\theta)}{\sin\theta},\qquad
+                  k_0=(1-\alpha)\alpha^r .
+\]
+By Kanter's representation in Simon \cite[eqs.~(1)--(2)]{Simon}, for a uniform $\theta$ on $(0,\pi)$ we have
+\begin{equation}\label{eq:kanter}
+           G_\alpha(x)=\EE\exp(-k(\theta)x^{-r})
+                                 \qquad(x>0).
+\end{equation}
+In particular $S_\alpha$ has full support on the positive half-line. Concavity of the sine on $[0,\pi]$ gives $k(\theta)>k_0$ in the interior.
+
+\begin{proof}[Proof of the construction in Theorem~\ref{thm:stable}]
+Set $a=C^{\frac{1}{\alpha}}$ and $Q(u)=\exp(-aG_\alpha^{-1}(u))$ on $0<u<1$, with $Q(0)=1$ and $Q(1)=0$. This is the decreasing quantile of $X$. We prove strict convexity under~\eqref{eq:constant}. Differentiating~\eqref{eq:kanter} gives
+\[
+     f_\alpha(x)=r x^{-1-r}\EE[k(\theta)e^{-k(\theta)x^{-r}}].
+\]
+On every compact interval of $x>0$ the exponential factor absorbs each fixed power of $k$, so differentiation is justified. Writing $k=k(\theta)$,
+\begin{align*}
+ -\frac{f_\alpha'(x)}{f_\alpha(x)}
+   &=\frac{1+r}{x}
+      -\frac{r}{x^{1+r}}\frac{\EE[k^2e^{-kx^{-r}}]}{\EE[ke^{-kx^{-r}}]}\\
+   &<\frac{1+r}{x}-\frac{rk_0}{x^{1+r}}
+      \le\frac{r}{\alpha^{1/\alpha}}.
+\end{align*}
+The maximum of the last function is at $x^r=rk_0$. Since $a\ge \frac{r}{\alpha^{\frac{1}{\alpha}}}$, we obtain
+\[
+           Q''(G_\alpha(x))=\frac{ae^{-ax}}{f_\alpha(x)^2}
+                  \left(a+\frac{f_\alpha'(x)}{f_\alpha(x)}\right)>0.
+\]
+By \paperref{powers}{lem:circle} the coefficients
+\begin{equation}\label{eq:mu}
+                \mu(j)=\int_0^1 Q(u)\cos(\pi j u)\dd u,\qquad j\in\Z,
+\end{equation}
+are strictly positive and sum to one. The Fourier transform is $Q(\frac{|t|}{\pi})$ on $[-\pi,\pi]$. Therefore
+\[
+                 \mu^{*n}(0)=\int_0^1 Q(u)^n\dd u
+                      =\EE e^{-anS_\alpha}=\exp(-Cn^\alpha)
+\]
+for every $n\ge1$.
+\end{proof}

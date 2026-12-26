@@ -1,0 +1,35 @@
+\section{Tails on the line}\label{sec:line}
+
+\begin{lemma}\label{lem:line}
+For integers $j\ge1$ and $r\ge2$,
+\[
+ h_j(r)\le 2^{-r^2/(2j)}.
+\]
+Equality occurs only at $j=r=2$. For odd $j$ one has the stronger bound
+$h_j(r)\le\exp(-\frac{20}{27}\frac{r^2}{2j})$.
+\end{lemma}
+\begin{proof}
+We may raise $r$ to the next integer of parity $j$ without changing the tail. We may also assume $r\le j$. Write $b_m=\PP(S_j=m)$. For $0\le m\le j$ of the correct parity,
+\[
+ \frac{b_{m+2}}{b_m}
+ =\frac{j-m}{j+m+2}
+ \le\exp\left(-\frac{2(m+1)}{j+1}\right).
+\]
+Indeed $\frac{1-v}{1+v}\le e^{-2v}$ for $0\le v\le1$, with $v=\frac{m+1}{j+1}$. Summing over $m\ge s$ of this parity and using symmetry gives
+\[
+ h_j(s+2)\le h_j(s)\exp\left(-\frac{(s+2)^2-s^2}{2(j+1)}\right)
+ \quad(s\ge1,\ s\equiv j\bmod 2).
+\]
+
+For odd $j$, start at $h_j(1)=1$. This gives
+\[
+ h_j(r)\le\exp\left(-\frac{r^2-1}{2(j+1)}\right).
+\]
+For $j\ge5$ and $r\ge3$, $\frac{(1-\frac{1}{r^2})j}{j+1}\ge\frac{20}{27}>\log 2$. At $j=3$ use $h_3(3)=\frac{1}{4}$.
+
+For even $j\ge2$, the central binomial probability satisfies $b_0\ge\frac{1}{\sqrt{2j}}$. This holds at $j=2$ and follows by induction since the factor from $j$ to $j+2$ is $\frac{j+1}{j+2}\ge\sqrt{\frac{j}{j+2}}$. For $j\ge6$, $\frac{1}{\sqrt{2j}}\ge\frac{2}{j+1}$, whence $h_j(2)=1-b_0\le e^{-\frac{2}{j+1}}$. The last inequality also holds at $j=2,4$ by the values $\frac{1}{2},\frac{5}{8}$. Iteration yields
+\[
+ h_j(r)\le\exp\left(-\frac{r^2}{2(j+1)}\right).
+\]
+Now $\frac{j}{j+1}\ge\frac{4}{5}>\log 2$ for $j\ge4$. At $j=2$ the exact value gives equality.
+\end{proof}

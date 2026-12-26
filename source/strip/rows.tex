@@ -1,0 +1,80 @@
+\section{Approximation along varying lists}\label{sec:rows}
+
+For a sequence of finite multisets $\Lambda_m$ we distinguish density of the union from approximation along the full sequence. The first problem for varying lists on the unit interval was studied by Borwein \cite[Theorem~2, pp.~305--306]{Borwein}. For the second notion and the more general problem of identifying possible limit spaces in $L^2[0,1]$, see Agler and McCarthy \cite[Definition~1.1]{AM}.
+
+In the following table the measure in each open interval is $\frac{\dd x}{x}$. The approximating functions include the indicated logarithmic multiples for repeated powers.
+\[
+\begin{array}{c|c|c|c}
+ \text{interval}&\lambda\in\Lambda_m&\text{space of approximants }M_m&W_m\\ \hline
+ (0,1)&\lambda>0&\mathcal P_{\Lambda_m}&
+    \displaystyle\sum_{\lambda\in\Lambda_m}\frac{\lambda}{1+\lambda^2}\\[6pt]
+ (0,\infty)&0<\lambda<1&\displaystyle\frac{\mathcal P_{\Lambda_m}}{1+x}&
+    \displaystyle\sum_{\lambda\in\Lambda_m}\sin(\pi\lambda)
+\end{array}
+\]
+Take the real $L^p$ space for $1\le p<\infty$. At $p=\infty$ take the continuous functions on $[0,1]$ vanishing at zero in the first row, and $C_0(0,\infty)$ in the second.
+
+\begin{theorem}\label{thm:rows}
+In either setting the following criteria hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The union $\bigcup_m M_m$ is dense if and only if $\limsup_m W_m=\infty$.
+\item The statements $\dist(f,M_m)\to0$ for all $f$ in the ambient space and $W_m\to\infty$ are equivalent.
+\end{enumerate}
+In the first row, adjoining the constants to each $M_m$ gives the same criteria in $C[0,1]$. For $L^p((0,1),\dd x)$, $p<\infty$, with exponents greater than $-\frac{1}{p}$, use $\lambda+\frac{1}{p}$ in place of $\lambda$ in $W_m$.
+\end{theorem}
+
+A single real power may occur in infinitely many sparse lists. We use a fixed oscillating function whose distance from a list admits a lower bound in terms of $W_m$ alone.
+
+\begin{lemma}\label{lem:complex}
+In the strip setting take $\zeta=s+iv$, $0<s<1$, $|v|\le C_0\min(s,1-s)$. The distance from $\frac{x^\zeta}{1+x}$ to the complex span satisfies \eqref{eq:estimate} with $|B(\zeta)|$ in place of $|B(s)|$ and with $V(s)$ unchanged. If also $|v|\ge c_0\min(s,1-s)$, $c_0>0$, the same estimate holds for the distance of its real part to the real span. The constants may depend on $C_0,c_0$.
+
+On $(0,1)$ the analogous estimates hold with $|v|\le C_0s$ and with $|v|\ge c_0s$ for the real part, replacing the factors in \eqref{eq:interval} by $|\frac{\zeta-\lambda}{\zeta+\lambda}|$.
+\end{lemma}
+
+\begin{proof}
+By reflection take $s\le\frac{1}{2}$. If $B(\zeta)=0$ the assertion is immediate. In the upper bound of Section~\ref{sec:proof} use $\frac{s}{z-\zeta}$ instead of $\frac{s}{z-s}$. On $z=b+it$ with $b=0,1$ one has $|z-\zeta|\asymp_{C_0}|z-s|$, and $|\chi_s(\zeta)|\asymp_{C_0}1$. Thus the amplitude and derivative bounds \eqref{eq:amplitude} persist. The same residues give the complex estimate from above. Taking real parts gives the real upper bound.
+
+For the complex lower bound use \eqref{eq:transform} at $\zeta$, by analyticity in the open strip. For the real lower bound multiply $\chi_s(z)B(z)$ by
+\[
+                \frac{z-\overline\zeta}{z+\zeta}.
+\]
+This factor is analytic and bounded by one in modulus on the closed strip. At $\zeta$ its modulus is $\frac{|v|}{|\zeta|}$, bounded below under the additional assumption. On the two boundary lines its derivative has modulus at most $\frac{C(C_0)s}{(s+|t|)^2}$, by the same comparison of denominators. The bounds \eqref{eq:amplitude} on each dyadic interval are therefore unchanged up to constants. For the integral norm estimate the additional derivative term has $L^2$ norm at most $\frac{C(C_0)}{\sqrt{s}}$ by $\|K_b\|_2\le C\sqrt{s}$. Hence \eqref{eq:dual} holds with the new complex density. Its transform vanishes at $\overline\zeta$, so its pairing with the real part of the target is half the value at $\zeta$. H\"older's inequality gives the lower bound.
+
+For the interval, send the upper edge to infinity as in Theorem~\ref{thm:interval}, using the target $\frac{\zeta}{R}$ and the real scale $\frac{s}{R}$. The hypotheses on the imaginary part hold for all $R>2s$. The sine factors converge in modulus to the stated quotients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rows}]
+For a fixed real $s$ in the allowed interval, one minus the squared modulus of each product factor is
+\[
+ \frac{4s\lambda}{(s+\lambda)^2}
+ \quad\text{or}\quad
+ \frac{\sin(\pi s)\sin(\pi\lambda)}{\sin^2(\pi(s+\lambda)/2)},
+\]
+respectively. Each is comparable, with constants depending on $s$, to the corresponding summand of $W_m$. The sum in the correction factor is at most $C_s W_m$. Thus the distance of the corresponding single power to $M_m$ is bounded by $C_s(1+W_m)^{\frac{1}{2}}e^{-c_s W_m}$. Along any subsequence with $W_m\to\infty$ this gives convergence for every finite sum and hence for every function, by density of the full family of powers.
+
+For that density put $y=\log x$. A bounded linear functional annihilating all the powers is given by a finite measure in the continuous case or by a density in the conjugate space in the remaining cases. Denote either by $\nu$. On $(-\infty,0]$ its transform $\int e^{zy}\dd\nu$ is analytic for $\operatorname{Re}z>0$. On $\R$ the corresponding transform is $\int e^{zy}(1+e^y)^{-1}\dd\nu$ in the strip. In both cases the transform vanishes on the real interval and hence throughout its domain. On the line $\operatorname{Re}z=\frac{1}{2}$, Fourier uniqueness for finite measures gives $\nu=0$.
+
+Conversely, use the fixed functions
+\[
+        f(x)=x\cos(\log x),\qquad
+        f(x)=\frac{\sqrt{x}\cos(\log x)}{1+x},
+\]
+respectively. In Lemma~\ref{lem:complex} the targets are $1+i$ and $\frac{1}{2}+i$. All individual product factors are bounded below in modulus by a positive absolute constant. The two squared defects are now
+\[
+ \frac{4\lambda}{(1+\lambda)^2+1},
+ \qquad
+ \frac{\sin(\pi\lambda)}{|\sin(\pi(1/2+i+\lambda)/2)|^2}.
+\]
+Each is at most a constant times the summand of $W_m$. The logarithm of the absolute product is at least $-C W_m$, so
+\begin{equation}\label{eq:witness}
+               \dist(f,M_m)\ge c(1+W_m)^{-1/2}e^{-C W_m}.
+\end{equation}
+This excludes density for bounded $W_m$, and convergence for this $f$ along any subsequence with bounded $W_m$. The assertions for constants and Lebesgue measure follow by the same comparison at zero and the same shift as in Section~\ref{sec:interval}.
+\end{proof}
+
+\begin{corollary}\label{cor:dense}
+On $(0,\infty)$ the closed span of the divided powers and their indicated logarithmic multiples for a countable list in $(0,1)$ is the full ambient space precisely when $\sum_{\lambda\in\Lambda}\sin(\pi\lambda)=\infty$.
+\end{corollary}
+\begin{proof}
+Take an increasing exhaustion by finite sublists in Theorem~\ref{thm:rows}.
+\end{proof}

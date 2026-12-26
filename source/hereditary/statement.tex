@@ -1,0 +1,41 @@
+\section{Approximation by the powers in a series}
+
+Let $A\subset[0,1]$ be measurable with essential supremum one and let $w$ be integrable and positive almost everywhere on $A$. For a strictly increasing sequence $\Lambda$ of positive integers with $\sum_{\lambda\in\Lambda}\frac{1}{\lambda}<\infty$, write
+\[
+ M_p(\Lambda)=
+ \overline{\operatorname{span}}\{x^\lambda:\lambda\in\Lambda\}
+ \qquad\text{in } L^p(A,w\dd x),\qquad 1\le p<\infty .
+\]
+We use complex scalars. The monomials form a Markushevich basis of $M_p(\Lambda)$ by \cite[Theorem~3.3]{Z}. Indeed, distinct integer exponents satisfy the positive gap condition there. In particular each coefficient functional $\Phi_\lambda$ extends continuously from the finite sums, and
+\[
+ f(x)=\sum_{\lambda\in\Lambda}\Phi_\lambda(f)x^\lambda
+ \qquad\text{a.e.\ on } A\cap[0,1)
+\]
+for every $f\in M_p(\Lambda)$. The series converges uniformly on compact subsets of the open unit disk. In the integer case the convergence on the slit disk in \cite{Z} gives this assertion by ordinary power series theory. For an earlier representation of uniform limits on sets of positive measure, with a constant term included, see \cite[Theorem~3.1]{BE}.
+
+There are two converse problems. The first asks whether every such series whose restriction belongs to $L^p(A,w\dd x)$ is approximable by finite sums with exponents in $\Lambda$. The second concerns a function already known to belong to the closed span. Hereditary completeness means that for every $f\in M_p(\Lambda)$,
+\[
+ f\in M_p\bigl(\{\lambda\in\Lambda:\Phi_\lambda(f)\ne0\}\bigr),
+\]
+with the same definition of the closed span for finite sets. Zikkos \cite[Theorem~3.5]{Z} proves both assertions if $A$ contains $[a,1)$ for some $0<a<1$ and $w$ is bounded above and bounded away from zero. Question~3.1 and Remark~3.2 of \cite{Z} ask about removing these hypotheses.
+
+\begin{theorem}\label{thm:failure}
+There are a compact set $A\subset[0,1]$ of positive measure and essential supremum one, two sequences of positive integers $\Lambda\subset\Gamma$, and a function
+\[
+ g(z)=\sum_{\lambda\in\Lambda} a_\lambda z^\lambda,\qquad |z|<1,
+\]
+holomorphic on the disk, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All $a_\lambda$ are nonzero. There is one new exponent in each gap of $\Lambda$, and the ratios of consecutive members of $\Gamma$ tend to infinity.
+\item With $w=1$ the same function satisfies
+\[
+ g|_A\in M_p(\Gamma)\setminus M_p(\Lambda)
+ \qquad (1\le p<\infty).
+\]
+\item With $A$ replaced by $[0,1]$, the same conclusion holds for a single continuous weight, positive on $[0,1)$ and zero at one.
+\end{enumerate}
+\end{theorem}
+
+For $\Lambda$ this gives a negative answer to Question~3.1. For $\Gamma$, uniqueness of the analytic expansion on a set of positive measure gives $\Phi_\gamma(g)=0$ for every $\gamma\in\Gamma\setminus\Lambda$. Thus the Markushevich basis for $\Gamma$ fails to be hereditarily complete, giving a negative answer to the second problem. The value of $g$ at one is immaterial.
+
+We construct $A$ from short intervals approaching one. The widths are chosen so that the integral of each suitably normalized monomial is close to one on two consecutive intervals and small on all others. This gives two cancellations. A bounded density annihilates every monomial in $\Lambda$, while the mean of $g$ vanishes on every interval except the first. To approximate $g$, we use an intermediate exponent to cancel the last large value of a partial sum.

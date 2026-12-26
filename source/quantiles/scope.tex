@@ -1,0 +1,59 @@
+\section{Sharpness and the role of the hypotheses}\label{sec:scope}
+
+\subsection{The power of the radius}
+
+For simple walk on $\Z$, at even times $n$ and $1\le r\le\sqrt n$ one has $p_n(r)\asymp \frac{r}{\sqrt n}$. Indeed the central binomial mass is comparable to $n^{-\frac{1}{2}}$ by Stirling's formula, and moving at most $\sqrt n$ places of the allowed parity changes this mass by a bounded factor. The latter follows by multiplying the successive ratios $\frac{n-2j}{n+2j+2}$ for $0\le j\le\frac{\sqrt n}{2}$. Also $\EE M_n\asymp\sqrt n$ by the second moment of the endpoint, Theorem~\ref{thm:small} and the central binomial bound. Thus $p_n(r)\EE M_n$ can have order $r$ even when $r\to\infty$ and $p_n(r)\to0$. At $r=0$, a positive return probability at every even time requires the additive term in the uniform estimate.
+
+\subsection{A single law with rare large steps}
+
+A finite first moment alone does not ensure comparability of the mean and the median on an infinite group. We give a symmetric generating law on $\Z$ having every moment of order less than two. Let
+\[
+          a_j=2^{(j!)^2},\qquad w_j=a_j^{-2+1/j}
+                    \qquad(j\ge3).
+\]
+Give $\pm a_j$ total probability $w_j$, divided equally, and split the remaining probability equally between $\pm1$. The weights sum to less than one. For every $p<2$ the series $\sum_j w_ja_j^p$ converges by comparison of its tail with $\sum_j a_j^{-\frac{2-p}{2}}$.
+
+Set $n_j=\lfloor \frac{1}{8w_j}\rfloor$. Since $\frac{w_{j+1}}{w_j}\to0$, the probability of a step of size at least $a_j$ by time $n_j$ tends to $1-e^{-\frac{1}{8}}$. On that event, conditional on all magnitudes and all signs except the sign of the first such step, the expected absolute displacement is at least $a_j$. Hence $\EE D_{n_j}\gtrsim a_j$. On replacing all steps of length at least $a_j$ by zero, the variance of the sum is at most
+\[
+           n_j\left(1+\sum_{3\le i<j}a_i^{1/i}\right)=o(a_j^2)
+\]
+since $\frac{\log(a_j^{\frac{1}{j}})}{\log(a_{j-1}^{\frac{1}{j-1}})}=j(j-1)$. By Chebyshev's inequality the modified sum has absolute value at most $\epsilon a_j$ with probability tending to one for every $\epsilon>0$. With probability above $\frac{3}{4}$ for all large $j$, the sum is unchanged and satisfies this bound. Thus every median at time $n_j$ is $o(a_j)$. The largest step term in Theorem~\ref{thm:small} accounts for the difference.
+
+\subsection{Uniformity over transitive graphs}
+
+We construct simple random walks on infinite transitive graphs with median at most three and mean of order $m$ at time $m$. The graphs vary with $m$. Fix a large integer $m$, put $q=m^3$, $s=\lfloor \frac{q}{4m}\rfloor$ and $N=q^{2m}$. Take a tree in which each vertex has $q$ outgoing edges of the first type, $s$ outgoing edges of the second type and one incoming edge of each type. To construct it, start at one vertex and add successive layers, filling every unassigned incidence by a new vertex. The group preserving the orientations and types acts transitively. An isomorphism sending one chosen vertex to another extends recursively by matching the incidences of the same kind.
+
+Replace each tree vertex by a fiber of $N$ points indexed by $1,\ldots,N$. Over each tree edge join the two fibers by a complete bipartite graph. For every directed path of length $m$ consisting of edges of the first type, join equal indices in its two end fibers. All edges in the resulting graph are undirected. The tree action and simultaneous permutations of the indices are transitive, and the degree is
+\[
+                    N(q+s+2)+q^m+1.
+\]
+The graph is connected and simple. The two terms $q^m$ and $1$ count the long links to descendants and to the unique ancestor along the first type. The action violates the mass transport identity already on the directed edges of the first type.
+
+With probability tending to $e^{-\frac{1}{4}}>\frac{1}{2}$, the first $m$ steps all follow outgoing edges of the first type between adjacent fibers. Indeed this probability is $(\frac{Nq}{N(q+s+2)+q^m+1})^m$. On this event $D_m\le3$ since changing index within a fiber takes at most two steps. With probability bounded below independently of $m$, the walk instead takes exactly one outgoing step of the second type, in the middle third of the time interval, and all other steps follow outgoing edges of the first type. The ratio of this probability to the preceding one equals the number of allowed positions times $\frac{s}{q}$.
+
+Let the exceptional step be at time $j$. Deleting that tree edge separates the initial and final fibers, and no long link crosses this cut. Every path between the endpoints must first reach the fiber occupied at time $j-1$. Assign integer heights to the tree vertices, increasing by one along each directed edge. Modulo $m$, a long link preserves height and a short edge changes height by one in either direction. Reaching the specified fiber from the initial one therefore takes at least $\min(j-1,m-j+1)$ steps. This proves $\EE D_m\gtrsim m$ while the median stays bounded. The example separates a uniform finite-time comparison from the large-time assertion for each fixed graph in Theorem~\ref{thm:graph}.
+
+\subsection{Diffusive subsequences and cautious walks}
+
+\begin{corollary}\label{cor:cautious}
+In the setting of Theorem~\ref{thm:graph}, let $\mathcal N$ be any infinite set of positive integers. The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sup_{n\in\mathcal N}\frac{\EE D_n}{\sqrt n}<\infty$.
+\item For some $c>0$, $\inf_{n\in\mathcal N}\PP(D_n\le c\sqrt n)>0$.
+\item For some $c>0$, $\inf_{n\in\mathcal N}\PP(M_n\le c\sqrt n)>0$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:graph} the expected maximum has the same order as the mean endpoint distance. Thus (i) implies (iii) by Markov's inequality, enlarging $c$ for finitely many initial times. Clearly (iii) implies (ii). Under (ii) a fixed positive quantile is at most $c\sqrt n$ along $\mathcal N$, so Theorem~\ref{thm:graph} gives (i).
+\end{proof}
+
+Erschler and Zheng \cite[p.~3, (1.1)--(1.2)]{EZ} compare diffusivity along a subsequence with cautiousness. Their latter condition is
+\[
+              \limsup_{n\to\infty}\PP(M_n\le c\sqrt n)>0
+                        \qquad\text{for every }c>0 .
+\]
+Taking just one $c$ and a subsequence on which the probabilities stay positive proves the implication from (1.2) to (1.1) for symmetric generating walks with finite second moment on finitely generated groups with a word metric. The same implication holds with $D_n$ in place of $M_n$ in the hypothesis.
+
+For simple walks, applying Corollary~\ref{cor:cautious} at all large times gives the implication from condition~6 to condition~5 in \cite[p.~23 and Section~6.3, pp.~26--27]{EZlaw}, where cautiousness is stated in terms of the endpoint. It also gives the implication from total cautiousness in \cite[Definition~2.6, p.~5]{EM} to a diffusive first moment, one direction of the comparisons in \cite[Question~A, p.~9]{EM}. This implication needs only an eventual lower bound. Definition~2.6 requires the bound for every $n\ge1$. For a walk without holding that requirement fails at $n=1$ for $c<1$. With positive holding probability, finitely many initial times are covered by the event of staying at the identity. In the opposite direction the corollary supplies one value of $c$. Diffusivity along a subsequence does not give the lower bound for every $c>0$. The walk of \paperref{caution}{thm:cautious} has a diffusive subsequence and satisfies $p_n(c\sqrt n)\to0$ for some $c>0$.
+
+The comparison of escape statistics addresses the second issue in the paragraph on rates of escape in \cite[p.~4]{Hutchcroft}. The first issue there concerns changes of the generating set of a fixed group. The arguments here use one transition kernel throughout. They allow each of the comparable statistics to be used in that stability problem. For the comparison across kernels, \paperref{cubic}{cor:stability} reduces the universal question for simple walks on Cayley graphs to pairs of cubic graphs of any one prescribed girth, obtained by conjugating a single generator.

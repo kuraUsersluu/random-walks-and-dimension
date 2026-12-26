@@ -1,0 +1,114 @@
+\section{Quadratic energy, exit times and the diagonal}\label{sec:diagonal}
+
+For the forward implication of Theorem~\ref{thm:kernel}, assume \eqref{eq:VD}, \eqref{eq:PI} and \eqref{eq:Cap} with $p=2$ and use \eqref{eq:vol}. Write $p_n(x,y)=\frac{P^n(x,y)}{m(y)}$, symmetric in its arguments, and use norms for the measure $m$. This measure is comparable to counting measure, and $\langle f,(I-P)f\rangle_m=\cE_2(f)$. The operator $P$ is a self-adjoint contraction by symmetry and Jensen's inequality. The scales $r_n$ and $V_x(r_n)$ change by bounded factors upon multiplying $n$ by a fixed factor, by \eqref{eq:vol}.
+
+\subsection{A bound against rapid exit}
+
+There are $B_0<\infty$ and $\theta<1$ such that
+\begin{equation}\label{eq:rapid}
+             \EE_x\exp(-B_0\tau_{B(x,R)}/\Psi(R))\le\theta
+                     \qquad(R\ge1).
+\end{equation}
+For $R\ge2$ write $r=\frac{R}{2}$, $U=B(x,R)$ and take
+\[
+        v(z)=\EE_z(1+\lambda_0)^{-\tau_U},
+            \qquad \lambda_0=A_0/\Psi(r).
+\]
+Then $v=1$ outside $U$, $0\le v\le1$, and $Pv=(1+\lambda_0)v$ in $U$. Take a cutoff $\phi$ from \eqref{eq:Cap} for $B(x,r)$, supported in $U$. Testing the equation against $\phi^2 v$ and using the edge identity
+\[
+ (v_x-v_y)(\phi_x^2v_x-\phi_y^2v_y)
+     =(\phi_xv_x-\phi_yv_y)^2-v_xv_y(\phi_x-\phi_y)^2
+\]
+gives
+\[
+       \lambda_0 \sum_{B(x,r)}v^2 m
+          \le \cE_2(\phi)\le C |B(x,r)|/\Psi(r).
+\]
+This computation uses only finitely many edges. Choose $A_0$ large. The relative size of $\{v>\frac{1}{4}\}$ in $B(x,r)$ is then at most $\epsilon_0$. Since $v$ is subharmonic, Lemma~\ref{lem:small} gives $v(x)\le\frac{5}{8}$. Choose $B_0$ so $\frac{B_0}{\Psi(R)}\ge \frac{A_0}{\Psi(r)}\ge\log(1+\lambda_0)$ by \eqref{eq:powers}. This proves \eqref{eq:rapid}. For $1\le R<2$ use $\tau_U\ge1$ and increase $B_0$ if necessary.
+
+From \eqref{eq:rapid}, $\PP_x(\tau_{B(x,R)}\le n)\le\theta\exp(\frac{B_0 n}{\Psi(R)})$. In particular the mean exit time has the matching lower bound, by taking $n$ a sufficiently small multiple of $\Psi(R)$ and using $\tau_U\ge1$ at small scales.
+
+\subsection{A moment estimate and the local upper bound}
+
+We first record for every fixed $A,J>0$,
+\begin{equation}\label{eq:mom}
+ \EE_x(1+d(x,X_i)/r)^J\le C_{A,J}
+                 \qquad(r\ge1,\ 0\le i\le A\Psi(r)).
+\end{equation}
+Indeed let $S_0=0$ and $S_j$ be the time of the $j$th successive exit from a ball of radius $r$ centered at the position at $S_{j-1}$. By \eqref{eq:rapid} and the strong Markov property,
+\begin{equation}\label{eq:multi}
+ \PP_x(S_j\le i)\le \exp(B_0 i/\Psi(r))\theta^j .
+\end{equation}
+Each exit moves at most $r+1\le2r$, and the final incomplete portion contributes at most $r$. This gives an exponential tail at scale $r$ for $i\le A\Psi(r)$ and proves \eqref{eq:mom}. By binomial mixing the same moment bound holds for the lazy kernel $K=\frac{I+P}{2}$.
+
+Put $f_i=\frac{K^i\one_x}{m(x)}$ and $a_i=\|f_i\|_2^2$. We claim that for $i\le A\Psi(r)$,
+\begin{equation}\label{eq:nash}
+ a_i\le C_1\Psi(r)\cE_2(f_i)+C_A/V_x(r)
+\end{equation}
+with $C_1$ independent of $A$. This independence lets us choose a small radius after estimating the rate of decay of $a_i$. Cover the graph by balls of radius $r$ with bounded overlap of their $\lambda$-enlargements. Apply \eqref{eq:PI} on each ball. The mean terms are bounded by the sum of $C|B|^{-1}(\sum_B f_i)^2$. Since $f_i\ge0$ has mass one for $m$ and $m$ is comparable to counting measure, $\sum_B f_i$ is bounded. For $z\in B$, \eqref{eq:center} gives
+\[
+       |B|^{-1}\le C(1+d(x,z)/r)^{Q}/V_x(r).
+\]
+Thus the sum of mean terms is bounded by $\frac{C_A}{V_x(r)}$ by overlap and \eqref{eq:mom}, proving \eqref{eq:nash}.
+
+The spectrum of $K$ lies in $[0,1]$, so
+\[
+ a_i-a_{i+1}=\langle f_i,(I-K^2)f_i\rangle_m
+         \ge\langle f_i,(I-K)f_i\rangle_m
+         =\tfrac12\cE_2(f_i).
+\]
+Choose $r=\epsilon r_n\ge1$ for a fixed small $\epsilon$. By \eqref{eq:powers} we have $n\le A\Psi(r)$ for $A=C\epsilon^{-\beta_+}$. Use \eqref{eq:nash} between $\lfloor \frac{n}{2}\rfloor$ and $n$ to get
+\[
+ a_n\le \exp(-c n/\Psi(r))\,a_{\lfloor n/2\rfloor}
+                         + C_A/V_x(r).
+\]
+This follows by iterating the linear inequality for $a_i-\frac{C_A}{V_x(r)}$, increasing $C_1$ to at least one if necessary. For $n\ge2$ the ratio $\frac{V_x(r_n)}{V_x(r_{\lfloor \frac{n}{2}\rfloor})}$ is bounded by a fixed constant $C_3$. By \eqref{eq:vol} the exponent is at most $-\frac{c}{\epsilon^2}$, independently of $A$. Fix $\epsilon$ so $C_3\exp(-\frac{c}{\epsilon^2})<\frac{1}{2}$. Since $V_x(r)\asymp_\epsilon V_x(r_n)$, induction gives $a_n\le \frac{C}{V_x(r_n)}$. The bounded initial times with $\epsilon r_n<1$ are covered by the degree bound.
+
+In the binomial expansion of $K^{2n}$, half the mass is at even indices. The even diagonal entries of $P$ decrease by contraction. Since the entries are nonnegative,
+\[
+             p_{2n}(x,x)\le2 K^{2n}(x,x)/m(x)=2a_n .
+\]
+Splitting the kernel into two times differing by at most one and using Cauchy--Schwarz gives
+\begin{equation}\label{eq:global}
+             p_n(x,y)\le \frac{C}{\sqrt{V_x(r_n)V_y(r_n)}}.
+\end{equation}
+
+If $U=B(x,r)$ and $k=\lceil\Psi(A r)\rceil$ for $A\ge2$, then for all $z,y\in U$ both volumes at radius $r_k$ in \eqref{eq:global} are comparable to $V_x(r_k)$ by \eqref{eq:center}. Thus
+\[
+    \PP_z(\tau_U>k)\le\PP_z(X_k\in U)
+             \le C V_x(r)/V_x(Ar)\le1/2
+\]
+for fixed sufficiently large $A$, by \eqref{eq:rev}. Iterating by the Markov property gives
+\begin{equation}\label{eq:upperexit}
+                \sup_{z\in U}\EE_z\tau_U\le C\Psi(r).
+\end{equation}
+
+\subsection{The diagonal lower bound}
+
+In the probability estimate following \eqref{eq:rapid}, taking $R=A r_n$ with $A$ sufficiently large gives a fixed positive probability to be in this ball at time $n$. Hence
+\begin{equation}\label{eq:diagl}
+ p_{2n}(x,x)=\sum_y p_n(x,y)^2 m(y)
+       \ge \frac{\PP_x(X_n\in B(x,A r_n))^2}{m(B(x,A r_n))}
+       \ge \frac{c}{V_x(r_n)}.
+\end{equation}
+
+\subsection{Lower bound near the diagonal}
+
+Put $q_n(x,y)=\frac{(p_n(x,y)+p_{n+1}(x,y))}{2}$. By \eqref{eq:diagl} the diagonal is bounded below by $\frac{c}{V_x(r_n)}$ for every $n$. There is also the estimate
+\begin{equation}\label{eq:derivative}
+          |(I-P)q_n(x,\cdot)(y)|\le C/(n V_x(r_n))\qquad (d(x,y)\le r_n).
+\end{equation}
+Indeed, $\frac{(I-P)(P^n+P^{n+1})}{2}=\frac{(I-P^2)P^n}{2}$. For $n\ge4$, factor off $P^{\lfloor \frac{n}{4}\rfloor}$ on each side of the operator $\frac{(I-P^2)P^n}{2}$. The remaining operator has norm at most $\frac{C}{n}$ by maximizing $(1-t^2)|t|^{n-2\lfloor \frac{n}{4}\rfloor}$ over $[-1,1]$. The two outside vectors each have norm at most $C V_x(r_n)^{-\frac{1}{2}}$ by \eqref{eq:global}, symmetry and \eqref{eq:center} since $d(x,y)\le r_n$. This proves \eqref{eq:derivative}, with bounded times handled directly.
+
+Fix $x,n$ and take the harmonic extension $h$ in $U=B(x,\epsilon r_n)$ of the exterior values of $q_n(x,\cdot)$, given by $h(z)=\EE_z[q_n(x,X_{\tau_U})]$. Summing conditional increments until exit, \eqref{eq:derivative} and \eqref{eq:upperexit} give
+\[
+ \sup_U|h-q_n(x,\cdot)|
+       \le \frac{C\Psi(\epsilon r_n)}{nV_x(r_n)}
+       \le \frac{C\epsilon^2}{V_x(r_n)}
+\]
+when $\epsilon r_n\ge1$. The stopping step follows first for bounded times and then by finite mean exit and boundedness. Choose $\epsilon$ small so this error is less than a quarter of the diagonal lower bound. Also $0\le h\le \frac{C}{V_x(r_n)}$ by \eqref{eq:global} on the possible exit vertices, all within $2r_n$ of $x$, and \eqref{eq:center}. By Theorem~\ref{thm:elliptic}(i), reducing to a sufficiently small concentric fraction of the ball makes the oscillation of $h$ less than another quarter of the diagonal lower bound. Thus there are $\eta>0,c>0$ such that
+\begin{equation}\label{eq:near}
+                 q_n(x,y)\ge c/V_x(r_n)
+              \qquad\text{if } d(x,y)\le \eta r_n .
+\end{equation}
+Choose $\eta$ smaller for the remaining bounded times so that only $y=x$ is tested. We can assume $\eta<\frac{1}{4}$.

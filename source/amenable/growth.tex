@@ -1,0 +1,36 @@
+\section{Reduction by volume growth}\label{sec:growth}
+
+For a connected component of $Q=P^2$, with edges given by positive off-diagonal entries, write $V(R)$ for the size of a closed ball of radius $R$. We use Corollary~1.4 of Tessera and Tointon \cite[pp.~3--4]{TT}. For a connected locally finite vertex-transitive graph, if $V(n)\le n^dV(1)$ at some integer $n$ sufficiently large in terms of $d>0$, then $V(mn)$ is comparable to $V(n)$ times a function of $m$ with finitely many monomial pieces of nonnegative integer degrees, for all positive integers $m$. Fixing one such $n$ and using monotonicity between its multiples gives the following alternatives. Either $V(R)\asymp R^D$ for some positive integer $D$, or $\frac{V(R)}{R^d}\to\infty$ for every $d>0$. Our component satisfies all the hypotheses by Section~\ref{sec:results}.
+
+\begin{lemma}\label{lem:growth}
+If $V(R)\asymp R^D$, then $a_i\asymp i^{-\frac{D}{2}}$ for $i\ge1$. In the second alternative the decay of $a_i$ is superpolynomial.
+\end{lemma}
+\begin{proof}
+For $0<t<1$ let $E$ be the spectral projection of $Q$ onto $[1-t,1]$ and $M=E(o,o)$. The vectors $v_x=E\one_{\{x\}}$ have squared norm $M$ by transitivity. Since $E$ commutes with $Q$,
+\[
+ \sum_y Q(x,y)\|v_x-v_y\|_2^2
+ =2((I-Q)E)(x,x)\le2tM .
+\]
+There is a common positive lower bound on nonzero transitions. The triangle inequality along paths gives $E(o,x)=M-\tfrac12\|v_x-v_o\|_2^2\ge \frac{M}{2}$ for $\dist(o,x)\le \frac{c}{\sqrt t}$, with $c>0$ small. Thus
+\[
+ M=\sum_x E(o,x)^2\ge\tfrac14 V(c/\sqrt t)M^2 .
+\]
+Whenever $V(R)\gtrsim R^d$, this proves $M\lesssim_d t^{\frac{d}{2}}$. Integrating the spectral distribution gives $a_i\lesssim_d i^{-\frac{d}{2}}$, since
+\[
+ a_i=\int_0^1 i(1-t)^{i-1}
+       \bigl(\one_{[1-t,1]}(Q)\bigr)(o,o)\dd t .
+\]
+
+For the lower bound in the polynomial case put $u(x)=(1-\frac{\dist(o,x)}{R})_+$. Its squared norm is at least $\frac{V(\frac{R}{2})}{4}$, while
+$\langle u,(I-Q)u\rangle\le \frac{V(R+1)}{R^2}$. Hence $\frac{\langle u,Qu\rangle}{\|u\|_2^2}\ge1-\frac{C}{R^2}$. Jensen's inequality for the spectral measure and positivity of the compression of $Q^i$ to the ball give
+\[
+ (1-C/R^2)^i
+ \le\frac{\langle u,Q^i u\rangle}{\|u\|_2^2}
+ \le V(R)a_i
+\]
+for $R^2>C$, the last bound being the trace of the compression. Taking $R$ a sufficiently large constant times $\sqrt i$ proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:amenable} given Theorem~\ref{thm:tilt}]
+For $Q=P^2$, $\|Q\|=1$ and $a_i=p_{2i}$. In the polynomial case transience forces $D>2$ by Lemma~\ref{lem:growth}. In particular $\sum_i \frac{a_i^2}{a_{2i}}<\infty$. In the other case Theorem~\ref{thm:tilt} applies. For a symmetric irreducible transient transitive walk of finite range and spectral radius one, \paperref{transitive}{thm:criterion} gives \eqref{eq:middle} and \eqref{eq:ratio} under either of these conditions. This includes both periods. By \paperref{transitive}{thm:range} the ratio limit yields \eqref{eq:range} and the joint convergence of the return lists. At spectral radius one the gap probabilities in that theorem are precisely those of the original walk.
+\end{proof}

@@ -1,0 +1,60 @@
+\section{A function with a small set of changing edges}\label{sec:failure}
+
+For $Q>1$ and $K,b$ as above, put
+\begin{equation}\label{eq:eta}
+ \eta=\frac K{K+1}\log_b\frac{M_-}{2K}-\log_b2 .
+\end{equation}
+For fixed $K$ this tends to $\frac{K(Q-1)}{K+1}$ as $b$ increases. To prove Theorem~\ref{thm:main} take $Q>2$, choose $K$ so this limit exceeds $\sigma$ and choose $b$ sufficiently large to have $\eta>\sigma$ and to meet the later conditions for Theorem~\ref{thm:walk}.
+
+\begin{lemma}\label{lem:counts}
+Start at any integer height and read $j$ steps with the colors independent and uniform on their respective alphabets. For each fixed integer $h\ge0$,
+\[
+ \PP(|s_{\rm end}|\le h)\le C_h b^{-\eta j}.
+\]
+The estimate is uniform in the starting height and the starting level.
+\end{lemma}
+\begin{proof}
+At every step the conditional probability of failing to increase the absolute height by $K$ is at most $\theta=\frac{2K}{M_-}$. No step decreases it by more than one. With $k$ exceptions the terminal absolute height is at least $Kj-(K+1)k$. Thus at least $\frac{Kj-h}{K+1}$ exceptions are needed. At any specified $k$ positions the probability of exceptions at all those positions is at most $\theta^k$, by successive conditioning. Taking a union bound gives
+\[
+ \PP(|s_{\rm end}|\le h)
+ \le 2^j\theta^{(Kj-h)/(K+1)}
+ =\theta^{-h/(K+1)} b^{-\eta j}.
+\]
+\end{proof}
+
+Write $N=b^n$ and let $W_n$ be the $P_n$ labels with the colors above level $n$ fixed as in $w^0$. Their height $s_n$ is zero. The finite graph
+\[
+ D_n=\{0,\ldots,N\}\times W_n
+\]
+has no exit except through its last column. In fact the first position of any level $>n$ is $N$. Thus $B(o,N)$ is contained in its interior relative to that boundary.
+
+Consider $F(t,w)=\one_{\{s_0(w)>0\}}$. Only a level-one switch can change $F$. Such a switch can meet both values only when $s_1$ is 0 or 1. By Lemma~\ref{lem:counts} with $j=n-1$ and the degree bound,
+\begin{equation}\label{eq:sign}
+ \cE_{p,D_n}(F)\le C NP_n b^{-\eta n}
+ \quad (1\le p<\infty).
+\end{equation}
+On the other hand, for every fixed $a\in(0,1)$ we can choose an integer $J=J(a)$ with $C_0 b^{-J}<a$. Lemma~\ref{lem:diam} yields
+\begin{equation}\label{eq:inner}
+ \{0,\ldots,b^{n-J}\}\times W_{n-J}\subset B(o,aN)
+ \qquad(n>J).
+\end{equation}
+By reflection of the heights and Lemma~\ref{lem:counts}, both signs occur on at least a third of $W_{n-J}$ for large $n$. Since $J$ is fixed, $P_{n-J}\gtrsim_a P_n$.
+
+\begin{proof}[Failure of \eqref{eq:pi}]
+For any proposed dilation $\Lambda\ge1$, use $B=B(o,\frac{N}{2\Lambda})$. For all constants $u\in\R$ we have
+\[
+ \sum_{v\in B}|F(v)-u|^p\gtrsim_{p,\Lambda} NP_n,\qquad
+ N^\beta\cE_{p,\Lambda B}(F)\lesssim N^{\beta-\eta}NP_n.
+\]
+The ratio of the second quantity to the first tends to zero for $\beta\le\sigma$. If compact support is required, keep the values on $D_n$ and set the others to zero.
+\end{proof}
+
+\begin{proof}[Harnack failure]
+Let $H_n$ minimize the $p$-energy on $D_n$ with prescribed values $F$ on $\{N\}\times W_n$. Each vertex has a horizontal path to the boundary, so a minimizer exists and is unique by strict convexity in the edge differences. Truncation gives $0\le H_n\le1$. Extend by zero off $D_n$. It is $p$-harmonic in $B(o,N)$ since no edge there leaves $D_n$. Along each horizontal line $F$ is constant. Hence
+\begin{align*}
+ \sum_{w\in W_n}|H_n(0,w)-F(0,w)|^p
+ &\le N^{p-1}\cE_{p,D_n}(H_n)\\
+ &\le N^{p-1}\cE_{p,D_n}(F)\le C N^{p-\eta}P_n .
+\end{align*}
+For $1<p\le\sigma$ this is $o(P_n)$. At $t=0$ in \eqref{eq:inner} both values of $F$ occur at $\gtrsim_a P_n$ vertices. Consequently the supremum on $B(o,aN)$ tends to one and the infimum tends to zero, for every fixed $a$. This also disproves the inequality for strictly positive functions by adding constants tending to zero.
+\end{proof}

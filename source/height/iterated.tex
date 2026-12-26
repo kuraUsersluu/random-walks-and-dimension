@@ -1,0 +1,70 @@
+\section{Bridges on the iterated lamplighter group}\label{sec:iterated}
+
+We prove Theorem~\ref{thm:twice}. For fixed $a>0$ we estimate $Z_N(a)$ from Theorem~\ref{thm:variational} at large even $N$. Set
+\[
+ s_N=\log_h N-4\log_h\log_h N,\qquad v_N=N/(\log N)^3.
+\]
+Then $s_N\asymp\log N$ and $s_N h^{s_N}\asymp v_N$, so
+\begin{equation}\label{eq:len}
+ t(v_N)=s_N+O(1).
+\end{equation}
+Indeed the function $t\mapsto t+\log_h t$ increases at rate at least one. We first prove
+\begin{equation}\label{eq:pressure}
+ \left|-\log Z_N(a)-\frac{\pi^2 N}{2s_N^2}\right|\le C v_N.
+\end{equation}
+When $a=\log q$, the error in \eqref{eq:pressure} is precisely of the order allowed by \eqref{eq:second}, since a bounded shift of $s_N$ changes $\frac{N}{s_N^2}$ by $O(\frac{N}{s_N^3})$ and conversely an error of this size gives a bounded shift by taking the inverse square root.
+
+\subsection{Two bounds for the return cost}
+
+Take the set of $mh^m$ vertices in the proof of Proposition~\ref{prop:profile} with $m=\lfloor s_N\rfloor$. Its size is comparable to $v_N$. Using the proof of \eqref{eq:contain} with the weight $e^{-aR_N}$ and $-\log\cos z=\frac{z^2}{2}+O(z^4)$ at zero yields
+\[
+ -\log Z_N(a)\le a mh^m+\log(mh^m)-N\log\cos\frac{\pi}{m+1}
+ \le \frac{\pi^2N}{2s_N^2}+Cv_N .
+\]
+
+For the other direction take $\epsilon=\frac{a}{2}$ in Theorem~\ref{thm:variational}. By Proposition~\ref{prop:profile} and monotonicity in $\Lambda(v)$,
+\[
+ \frac{\Lambda(v)}{(1+C\sqrt{\Lambda(v)})^2}
+ \ge\frac{\pi^2}{2(t(v)+C')^2}.
+\]
+This holds also for $1\le v<h$ upon increasing $C^{\prime}$, since $\Lambda(h)>0$. As $t+\log_h t$ increases at rate at least one, \eqref{eq:len} gives
+\[
+ t(v)\le s_N+C+\max\{0,\log_h(v/v_N)\}.
+\]
+By the tangent line to $s^{-2}$ at $s=s_N$,
+\[
+ \frac{\pi^2 N}{2(t(v)+C')^2}
+ \ge\frac{\pi^2 N}{2s_N^2}
+       - C'' v_N\big(1+\max\{0,\log_h(v/v_N)\}\big).
+\]
+The last error is at most $\frac{av}{4}+C_a v_N$ because the logarithm grows sublinearly. Summing the remaining factors $e^{-\frac{av}{4}}$ in \eqref{eq:variational} and using $\log N=O(v_N)$ proves \eqref{eq:pressure}.
+
+Now set $a=\log q$. The direct bound $\frac{e^{-ar}}{p_N}$ from \eqref{eq:weight} becomes useful only at $r$ of order $\frac{N}{(\log N)^2}$. To save a factor $\log N$, keep half of the range weight inside the expectation. The leading terms of \eqref{eq:pressure} at $a$ and $\frac{a}{2}$ are identical. The range weight gives
+\[
+ \PP_N(R_N\ge r)
+ \le e^{-ar/2}\frac{Z_N(a/2)}{Z_N(a)}
+ \le \exp(C v_N-ar/2).
+\]
+This and \eqref{eq:traversal} give the required upper tail of $H_N$.
+
+\subsection{The difference of return costs}
+
+By \eqref{eq:second} there exists $C_0$ such that for all sufficiently large even $n$,
+\[
+ \frac{\pi^2}{2(s_n+C_0)^2}\le \frac{f(n)}n
+                    \le \frac{\pi^2}{2(s_n-C_0)^2}.
+\]
+Use $a$ again for the time fraction in \eqref{eq:twice}. Fix $0<a<\frac{1}{2}$ and take $\epsilon\in(0,\frac{a}{2})$ so small that $\log_h(\frac{1}{\epsilon})>2C_0+2$. With $u=2\lfloor\frac{\epsilon N}{2}\rfloor$ we have
+\[
+ s_u=s_N+\log_h\epsilon+o(1)\le s_N-2C_0-1 .
+\]
+By \eqref{eq:gainbetter}, for sufficiently large $N$,
+\[
+ \begin{aligned}
+ L_N(aN/2)&\ge u\left(\frac{f(u)}u-\frac{f(N)}N\right)\\
+ &\ge\frac{\pi^2u}{2}
+ \left(\frac1{(s_N-C_0-1)^2}-\frac1{(s_N-C_0)^2}\right)
+ \ge c_a v_N.
+ \end{aligned}
+\]
+Equation \eqref{eq:bulk} with $r$ a small multiple of $v_N$ proves the lower bound on all the central distances in \eqref{eq:twice}. This completes the proof of Theorem~\ref{thm:twice}.

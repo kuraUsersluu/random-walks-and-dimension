@@ -1,0 +1,131 @@
+\section{The renewal measure at two time scales}\label{sec:results}
+
+Let $r_i\ge0$, $i\ge1$, satisfy
+\begin{equation}\label{eq:weights}
+       r_i\sim\frac{\varphi(i)}i,\qquad
+       R_n=\sum_{i=1}^n r_i,\qquad a_n=\frac{R_n}{\varphi(n)},
+\end{equation}
+where $\varphi$ is positive, measurable and slowly varying at infinity. Thus $\frac{\varphi(tx)}{\varphi(x)}\to1$ as $x\to\infty$ for each $t>0$. We allow $R_\infty$ to be finite. For $N$ with $R_N>0$ take independent steps with law
+\[
+      \PP_N(T=i)=\frac{r_i}{R_N}\one_{\{1\le i\le N\}},
+         \qquad  \tau_k=T_1+\cdots+T_k .
+\]
+For $n\ge1$ and $\lambda>0$ write
+\[
+      Q_{N,k}(n)=\PP_N(\tau_k=n),\qquad
+      U_{N,\lambda}(n)=\sum_{k\ge1}\lambda^k Q_{N,k}(n).
+\]
+The sum ends at $k=n$. For $n\le N$ with $R_n>0$ the entire dependence on $N$ can be put into a single factor,
+\begin{equation}\label{eq:change}
+       Q_{N,k}(n)=\left(\frac{R_n}{R_N}\right)^k Q_{n,k}(n).
+\end{equation}
+The normalization at $N$ is useful for times of order $N$. At much smaller times we shall use the normalization at $n$.
+
+The Dickman subordinator $(Y_s)_{s\ge0}$ has Laplace transform
+\[
+         \EE e^{-uY_s}=
+          \exp\left(s\int_0^1(e^{-uv}-1)\frac{\dd v}{v}\right),
+                  \qquad u\ge0.
+\]
+Write $f_s(t)$ for its continuous density on $t>0$ when $s>0$, and set
+\begin{equation}\label{eq:potential}
+       G_\theta(t)=\int_0^\infty e^{\theta s} f_s(t)\dd s ,
+                   \qquad \theta\in\R.
+\end{equation}
+We will use the identities
+\begin{equation}\label{eq:density}
+ \begin{aligned}
+   t f_s(t)&=s\,\PP(t-1<Y_s<t) &&(t>0),\\
+     f_s(t)&=\frac{e^{-\gamma s}t^{s-1}}{\Gamma(s)}
+                                      &&(0<t\le1),
+ \end{aligned}
+\end{equation}
+where $\gamma$ is Euler's constant. We include a derivation in Section~\ref{sec:local}.
+
+\subsection{The extension to slowly varying weights}
+
+For $r_i\sim \frac{c}{i}$ with $c>0$, Caravenna, Sun and Zygouras \cite[Theorem~1.4]{CSZ} obtain the limit of the weighted renewal measure on compact intervals of positive rescaled times and a bound down to $n=1$. On page~5 of the cited preprint, in the paragraph beginning \textquotedblleft We point out that it is possible to generalize our assumption (1.10)\textquotedblright, they propose replacing $c$ by a slowly varying function with $R_\infty=\infty$. The following theorem gives the compact-interval limit in that generality. The scale $a_N$, asymptotic to $\log N$ for constant $\varphi$, is characterized by $a_N\PP_N(T>\frac{N}{e})\to1$.
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:weights}. Uniformly for $\frac{k}{a_N}$ and $\frac{n}{N}$ in compact subsets of $(0,\infty)$,
+\begin{equation}\label{eq:local}
+          N Q_{N,k}(n)= f_{k/a_N}(n/N)+o(1).
+\end{equation}
+If $a_N(\lambda_N-1)\to\theta\in\R$, then for every $0<\delta<T<\infty$,
+\begin{equation}\label{eq:renewal}
+           U_{N,\lambda_N}(n)
+               \sim \frac{a_N}{N}G_\theta(n/N)
+             \qquad(\delta N\le n\le T N)
+\end{equation}
+uniformly. Here and below a uniform equivalence means that the ratio tends to one uniformly.
+\end{theorem}
+
+We next allow the number of summands to be $o(a_n)$. For $n\le N$, the following formula includes both regimes.
+
+\begin{theorem}\label{thm:diagonal}
+For each fixed $K>0$, uniformly as $n\to\infty$ over $N\ge n$ and $1\le k\le K a_n$,
+\begin{equation}\label{eq:diagonal}
+   Q_{N,k}(n)\sim
+       \left(\frac{R_n}{R_N}\right)^k
+       \frac{k}{n a_n}\frac{e^{-\gamma k/a_n}}{\Gamma(1+k/a_n)} .
+\end{equation}
+For every $A>0$ and all $k\ge1$, $N\ge n$ with $n$ sufficiently large,
+\begin{equation}\label{eq:bound}
+    Q_{N,k}(n)\le
+       C_A\left(\frac{R_n}{R_N}\right)^k
+          \frac{k}{n a_n}\exp(-A k/a_n).
+\end{equation}
+\end{theorem}
+
+If $R_\infty=1$ and the increments have law $r_i$ without truncation, multiply \eqref{eq:diagonal} at $N=n$ by $R_n^k$. For $k\varphi(n)\to0$ the result is $k r_n R_n^k(1+o(1))$, the local estimate of Alexander and Berger \cite[Theorem~1.1]{AB}. For $k\varphi(n)\to s>0$ the additional factor is $\frac{e^{-\gamma s}}{\Gamma(1+s)}$.
+
+\begin{theorem}\label{thm:small}
+Suppose $\lambda_N>0$ and $a_N(\lambda_N-1)$ is bounded above. For $n\le N$ put $x=\frac{\lambda_N R_n}{R_N}$. Uniformly as $n\to\infty$ over $N\ge n$,
+\begin{equation}\label{eq:all}
+             U_{N,\lambda_N}(n)
+                  \sim\frac{a_n x}{n}G_{a_n(x-1)}(1).
+\end{equation}
+In particular if $\lambda_N=1+O(\frac{1}{a_N})$ then
+\begin{equation}\label{eq:twosided}
+          U_{N,\lambda_N}(n)\asymp
+          \frac{\varphi(n)R_N}{n(R_N-R_n+\varphi(n))^2}.
+\end{equation}
+The constants can depend on the weights and the bound on $a_N|\lambda_N-1|$.
+\end{theorem}
+
+When $n\to\infty$ and $\frac{n}{N}\to0$, the quantity $a_n(x-1)$ tends to $-\infty$ and the equivalent in \eqref{eq:all} becomes $\frac{x}{n a_n(1-x)^2}$. Keeping the factor $x$ matters even at $n=N$ if the weights $\lambda_N$ tend to zero. In that case the first summand alone has size $\frac{\lambda_N r_N}{R_N}\sim \frac{x}{N a_N}$, as predicted by \eqref{eq:all} and \eqref{eq:far}. We prove this statement and the match with \eqref{eq:renewal} in Section~\ref{sec:weighted}. In Sections~\ref{sec:deviations} and~\ref{sec:scope} we characterize the validity of two stronger bounds suggested by the constant-weight case.
+
+\subsection{Spatial displacements}
+
+A step of duration $i$ may carry a displacement in $\Z^d$ with conditional law $p_i$. The pairs of durations and displacements are independent and identically distributed. Write $S_k$ for the sum of the first $k$ displacements and use the notation
+\[
+  Q_{N,k}(n,z)=\PP_N(\tau_k=n,S_k=z),\qquad
+  U_{N,\lambda}(n,z)=\sum_{k\ge1}\lambda^k Q_{N,k}(n,z).
+\]
+Let $g$ be the centered Gaussian density on $\R^d$ with a fixed positive definite covariance matrix. We assume
+\begin{equation}\label{eq:marks}
+ \begin{gathered}
+    \sum_z z p_i(z)=0,\qquad
+    \sum_z |z|^2p_i(z)\le C i,\\
+    \sup_{z\in\Z^d}\left|i^{d/2}p_i(z)-g(z/\sqrt i)\right|\to0.
+ \end{gathered}
+\end{equation}
+For $d=0$ the displacement space is a singleton and $g=1$. This convention allows a joint proof.
+
+\begin{theorem}\label{thm:space}
+Under \eqref{eq:weights} and \eqref{eq:marks}, we have
+\begin{align}
+ n^{d/2} Q_{N,k}(n,z)
+     &= Q_{N,k}(n)\big(g(z/\sqrt n)+o(1)\big),\label{eq:qspace}\\
+ n^{d/2} U_{N,\lambda_N}(n,z)
+     &= U_{N,\lambda_N}(n)\big(g(z/\sqrt n)+o(1)\big),\label{eq:uspace}
+\end{align}
+uniformly in $z\in\Z^d$. Formula \eqref{eq:qspace} holds in both ranges \eqref{eq:local} and \eqref{eq:diagonal}. Formula \eqref{eq:uspace} holds in both ranges \eqref{eq:renewal} and \eqref{eq:all}. The bound \eqref{eq:bound} also holds with $n^{\frac{d}{2}}Q_{N,k}(n,z)$ on its left side.
+\end{theorem}
+
+For $r_i\sim \frac{c}{i}$ and scalar covariance this gives the spatial limit in \cite[Theorem~2.3]{CSZ}. For every choice of positive $\lambda$ the second moment also gives
+\[
+    \sum_{|z|>M\sqrt n} U_{N,\lambda}(n,z)
+                       \le C M^{-2} U_{N,\lambda}(n).
+\]
+Indeed conditionally on any durations summing to $n$, independence and centering bound the second moment of the total displacement by $Cn$. This gives the estimate of \cite[Theorem~2.4]{CSZ}.

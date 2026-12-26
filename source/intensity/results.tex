@@ -1,0 +1,86 @@
+\section{Limits for the number of thick points}\label{sec:results}
+
+Start an irreducible symmetric random walk at the identity $o$ of a countably infinite group. We consider transient walks with positive semidefinite transition operator $P$ of norm one on counting $\ell^2$. Write
+\[
+ p_i=\PP_o(X_i=o),\qquad
+ f_i=\PP_o(\inf\{j\ge1:X_j=o\}=i).
+\]
+Write
+\[
+ q=\sum_{i\ge1} f_i,\qquad \ell=1-q,\qquad \lambda=-\log q .
+\]
+In particular $0<q<1$. For the walks we construct, $\sum_{i\ge1} i f_i$ is finite. Put
+\begin{equation}\label{eq:a}
+                  a=\frac{\sum_{i\ge1} i f_i}{\lambda q}.
+\end{equation}
+This is the conditional mean return time given a return, divided by $\lambda$.
+
+Use the bridge law $\PP_n=\PP_o(\,\cdot\mid X_n=o)$. As in \papercite{occupation}, count visits before the terminal time. For each integer $r\ge1$ put
+\[
+ L_x=\#\{0\le i<n:X_i=x\},\qquad
+ H_r=\#\{x:L_x\ge r\},\qquad M_n=\max_x L_x .
+\]
+A site with $L_x\ge r$ is a thick point at level $r$. We consider integers $n,r$ with $n\to\infty$ and $\frac{r}{\log n}\to\frac{1}{\lambda}$. At these levels two numbers enter the limit law,
+\begin{equation}\label{eq:phase}
+           \theta_n=n\ell q^{r-1},\qquad
+           h_n=\frac{\log n}{n}(-\log p_n).
+\end{equation}
+Increasing $r$ by one multiplies $\theta_n$ by $q$. We call $\theta_n$ the phase. The second number is the negative logarithm of the return probability divided by $\frac{n}{\log n}$.
+
+For a random variable $I$ in $[0,\infty]$, the mixed Poisson law with intensity $I$ assigns mass
+\[
+       \EE\left[\one_{\{I<\infty\}}e^{-I}\frac{I^k}{k!}\right]
+           \quad\text{to } k=0,1,\ldots,\qquad
+       \PP(I=\infty)\quad\text{to }\infty ,
+\]
+where the integrand is taken as zero at infinity and $0^0=1$. We use weak convergence on the nonnegative integers with infinity adjoined, and for $M_n-r$ on $\Z$ with both ends adjoined. These spaces carry their order topologies.
+
+\begin{theorem}\label{thm:universal}
+For every integer $D\ge3$ there is a single symmetric irreducible walk on
+\[
+                  \Z^D\times\bigoplus_{j\ge1}\Z/2\Z
+\]
+as above with $p_n\le C e^{-b\sqrt n}$ for some $C,b>0$ and
+\begin{equation}\label{eq:mid}
+                     \frac{p_{2i}^2}{p_{4i}}\le C(1+i)^{-D/2}.
+\end{equation}
+Its subsequential limits of $H_r$ for $\frac{r}{\log n}\to\frac{1}{\lambda}$ are precisely the mixed Poisson laws with intensities in $[0,\infty]$.
+
+More precisely, prescribe $\theta_n\to\theta$ and $h_n\to h$ in $[0,\infty]$. The possible laws of the intensity $I$ are all probabilities supported on the indicated set.
+\[
+\begin{array}{ccl}
+ \toprule
+ \theta& h & \text{allowed values of } I\\
+ \midrule
+ 0<\theta<\infty & 0\le h\le\infty & [\theta,\theta\exp(ah)]\\
+ 0 & h<\infty & \{0\}\\
+ 0 & h=\infty & [0,\infty]\\
+ \infty & 0\le h\le\infty & \{\infty\}\\
+ \bottomrule
+\end{array}
+\]
+Whenever $H_r$ has the indicated limit along a sequence, the centered maximum satisfies
+\begin{equation}\label{eq:max}
+              \lim\PP_n(M_n-r<d)=\EE e^{-q^d I}
+                           \qquad(d\in\Z)
+\end{equation}
+along the same sequence. The limiting masses at $-\infty$ and $+\infty$ are $\PP(I=0)$ and $\PP(I=\infty)$ respectively.
+
+The pair $(q,a)$ of the walk can be prescribed in a nonempty open subset of $(0,1)\times(0,\infty)$ depending only on $D$.
+\end{theorem}
+
+If the chosen intensity has no mass at infinity, \paperref{mixture}{thm:records} also describes the visit times at every site counted by $H_r$. In particular, the last times divided by $n$, conditional on the limiting intensity $I$, form a Poisson process on $[0,1]$ with intensity $I\dd t$.
+
+For example take $\theta=1$ and $h=\frac{\log 2}{a}$. The law assigning equal probabilities to $1$ and $2$ occurs as a mixing law. At this phase the limiting probability that all sites have fewer than $r$ visits is
+\[
+                            \tfrac12(e^{-1}+e^{-2}).
+\]
+Along this sequence the limit of $H_r$ has mean $\frac{3}{2}$ and variance $\frac{7}{4}$, so it cannot be Poisson. In Section~\ref{sec:scope} even the entire moment sequence of the limiting law, together with the limiting maximum distribution, will allow two different laws.
+
+There are also walks with a fixed effect of the return cost over the full sequence of lengths.
+
+\begin{theorem}\label{thm:constant}
+For every pair $(q,a)$ in the open set of Theorem~\ref{thm:universal} and every $c\ge0$ there is a walk on the same group satisfying the same return bounds, with these parameters and $h_n\to c$. If $c>0$ then $-\log p_n\sim \frac{c n}{\log n}$. Along every sequence with $\theta_n\to\theta\in(0,\infty)$ the limit of $H_r$ is Poisson of mean $\theta e^{ac}$, and \eqref{eq:max} holds with $I=\theta e^{ac}$.
+\end{theorem}
+
+We first reduce these assertions to constructing a spectral measure. At a fixed time $n$, weighting this measure by the $n$th power of its argument selects the part contributing to the return. The walk in Theorem~\ref{thm:universal} uses successive finite groups to assign the relative contributions of several spectral values at a chosen length. We arrange all the lengths in advance, including the integer phases. The adjustment of $(q,a)$ affects just two spectral values well below one.

@@ -1,0 +1,85 @@
+\section{The first-return ratio}\label{sec:results}
+
+Start a discrete-time random walk at a vertex $o$. Write
+\[
+ T=\inf\{n\ge1:X_n=o\},\quad
+ p_n=\PP_o(X_n=o),\quad f_n=\PP_o(T=n),\quad
+ U(z)=\sum_{n\ge0}p_nz^n .
+\]
+A time $n$ is admissible if $p_n>0$. The spectral radius is denoted by $\rho$. For simple random walk on a locally finite connected transient transitive graph, Tang \cite[Conjecture~1.4, pp.~2--3]{Tang} conjectured that $f_n$ and $p_n$ are comparable and proposed the more precise limit
+\begin{equation}\label{eq:tang}
+ \lim_{\substack{n\to\infty\\p_n>0}}\frac{f_n}{p_n}
+       =U(1/\rho)^{-2}.
+\end{equation}
+For simple random walk the admissible times are either the even times or all sufficiently large times, apart from possible initial exceptions. To obtain \eqref{eq:tang}, Tang \cite[Proposition~6.1]{Tang} gave the sufficient condition
+\begin{equation}\label{eq:middle}
+ \lim_{m\to\infty}\limsup_{\substack{n\to\infty\\p_n>0}}
+ \sum_{i=m}^{n-m}\frac{p_i p_{n-i}}{p_n}=0.
+\end{equation}
+The sum is the expected number of visits to $o$ in the indicated interval, conditional on $X_n=o$. We call this conditional path a bridge. Tang's formulation bounds the sum by a prescribed $\epsilon>0$ for all admissible $n\ge2m$ once $m$ is large enough. This follows from \eqref{eq:middle} by first fixing $m$ and then enlarging it to exclude any exceptional lengths. Enlarging $m$ only decreases the sum.
+
+We work with a symmetric irreducible Markov matrix $P$ on a countably infinite set, invariant under a transitive group of permutations. We allow countably many positive entries in each row, including holding. Positive transitions between different vertices give the edges of our graph. All norms of operators are on counting $\ell^2$, and $\rho=\|P\|$. Simple random walk on an infinite connected locally finite transitive graph is included. Put
+\[
+ a_n=\rho^{-2n}p_{2n},\qquad b_n=\frac{p_{2n}^2}{p_{4n}}
+     =\frac{a_n^2}{a_{2n}}\qquad(n\ge0).
+\]
+
+\begin{theorem}\label{thm:criterion}
+For a transient walk as above, $1<U(\frac{1}{\rho})<\infty$ and
+\[
+ \limsup_{\substack{n\to\infty\\p_n>0}}\frac{f_n}{p_n}=U(1/\rho)^{-2}.
+\]
+The following three conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The limit \eqref{eq:tang} holds.
+\item The bridge satisfies \eqref{eq:middle}.
+\item The finite sums satisfy
+\begin{equation}\label{eq:tilt}
+ \lim_{n\to\infty}\sum_{i=0}^n a_i
+                    \left(\frac{a_{n-1}}{a_n}\right)^i
+       =\sum_{i\ge0}a_i .
+\end{equation}
+\end{enumerate}
+The condition $\sum_{n\ge1} b_n<\infty$ implies transience and all three conclusions.
+\end{theorem}
+
+At any sequence of admissible lengths, convergence of $\frac{f_n}{p_n}$ to the constant in \eqref{eq:tang} is equivalent to convergence in probability of the normalized range to $U(\frac{1}{\rho})^{-1}$. It is also equivalent to convergence in total variation of the two lists of returns seen from the endpoints, as in \cite[Conjecture~6.11, p.~23]{Tang}. Section~\ref{sec:bridge} gives the precise statements and their relation to Open Problems~1--3 of Benjamini, Izkovsky and Kesten \cite[pp.~7--8]{BIK}.
+
+For finite row support, the limit in \eqref{eq:tang} holds throughout this setting. At spectral radius one, \paperref{amenable}{thm:amenable} uses the sums in \eqref{eq:tilt} to prove the limit. The result at smaller spectral radius and the combined statement are given in \paperref{harmonic}{thm:main}. For countably supported laws on $\Z^d$, \paperref{moments}{thm:main} gives the limit without any moment condition in dimension at least three and under a positive logarithmic moment in dimension two. The proofs of the equivalences here do not require those conclusions. In particular the upper limit and the subsequence assertion for the range follow from renewal and the spectral theorem.
+
+\subsection{Returns at the midpoint}
+
+The quantity $b_n$ is the probability that the bridge of length $4n$ returns to $o$ at time $2n$. By log-convexity it also majorizes the probability of a visit to $o$ at time $2n$ on every even bridge of length at least $4n$. Section~\ref{sec:concavity} gives quantitative bounds on whole intervals in terms of the $b_n$. We give two geometric estimates. Write $\dist$ for graph distance.
+
+\begin{theorem}\label{thm:actions}
+Suppose $P$ is simple random walk and $z_1,\ldots,z_d$ are commuting graph automorphisms, $d\ge1$. Assume that $\sup_x \dist(x,z_i x)<\infty$ for each $i$ and that the points $z_1^{l_1}\cdots z_d^{l_d}o$, $l\in\Z^d$, are all distinct. Then
+\begin{equation}\label{eq:spread}
+ b_n\le Cn^{-d/2},\qquad p_{2n}\le C\rho^{2n}n^{-d/2}.
+\end{equation}
+For $d\ge3$ the walk is transient and \eqref{eq:tang} holds. In particular this applies to every Cayley graph of a finitely generated group with a central subgroup isomorphic to $\Z^3$.
+\end{theorem}
+
+For $d\ge3$ this also gives the $O(n^{-\frac{3}{2}})$ bound for $\frac{p_n}{\rho^n}$ of \cite[Conjecture~1.1]{Tang}, by Cauchy--Schwarz between consecutive even times.
+
+For two symmetric transitive walks $P_1,P_2$ on countable sets, the Cartesian product walk at each step chooses one of the coordinates and moves there according to its own kernel. Let the first coordinate be chosen with probability $q\in(0,1)$. We include finite factors. Write $\rho_i=\|P_i\|$, $b_n^{(i)}$ for the midpoint probabilities of the factors, and set
+\[
+ \alpha_1=\frac{q\rho_1}{q\rho_1+(1-q)\rho_2},\qquad
+ \alpha_2=1-\alpha_1 .
+\]
+For simple random walk on the Cartesian product of two regular graphs of positive degrees $D_1,D_2$, use $q=\frac{D_1}{D_1+D_2}$.
+
+\begin{theorem}\label{thm:product}
+Let $\kappa=1$ if both factors admit odd returns, and $\kappa=\frac{1}{2}$ otherwise. For each fixed $0<\eta<\min(\alpha_1,\alpha_2)$ the product walk satisfies
+\[
+ (\kappa+o(1))\prod_{i=1}^2 b^{(i)}_{\lceil(\alpha_i+\eta)n\rceil}
+ \le b_n\le
+ (\kappa+o(1))\prod_{i=1}^2 b^{(i)}_{\lfloor(\alpha_i-\eta)n\rfloor}.
+\]
+If both sequences $b_n^{(i)}$ are regularly varying, then
+\[
+ b_n\sim\kappa\, b^{(1)}_{\lfloor\alpha_1 n\rfloor}
+                    b^{(2)}_{\lfloor\alpha_2 n\rfloor}.
+\]
+\end{theorem}
+
+All bounds with $c,C>0$ may depend on the fixed graphs, groups, walks and stated comparison parameters. Their values may change at each occurrence. We write $\lesssim$ for an inequality up to such a factor, and $\asymp$ for two inequalities.

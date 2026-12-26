@@ -1,0 +1,124 @@
+\section{Matching currents at an interface}\label{sec:proof}
+
+\subsection{Energy of a prescribed charge}
+For an antisymmetric flow $\theta$ on a network $A$, write
+\[
+    \operatorname{div}\theta(x) = \sum_{y \sim x} \theta(x,y), \qquad
+    \cE_A(\theta) = \sum_{\{x,y\} \in E(A)} \frac{\theta(x,y)^2}{c(x,y)}.
+\]
+We count each edge once. A charge $q$ is the divergence of a flow if and only if its sum on each connected component is zero. In this case set $u = L^\dagger q$, using the inverse on the orthogonal complement of the kernel of $L$. The flow $c(x,y)(u(x) - u(y))$ has divergence $q$. Its energy is $q^{\mathsf T}L^\dagger q$, and summation by parts makes it orthogonal to every flow of divergence zero. This proves the minimum energy formula for $q$. Minimizing also over the charge distributions at the two wired ends gives Thomson's principle \cite[p.~34]{LP}.
+
+In this section all annuli are connected. Write $\nu_i - \eta_{i + 1}$ for the divergence of the optimal unit flow in $A_i$ from $S_i$ to $S_{i + 1}$. The positive measures $\nu_i$ and $\eta_{i + 1}$ have mass one. Indeed the potential is maximal on $S_i$ and minimal on $S_{i + 1}$. It is constant on each of these sets, so
+\[
+    \ip{\nu_i - \eta_{i + 1}}{a + b}_i = 0, \qquad a \in U_i,\quad b \in W_i.
+\]
+For $0 \leq j < N$ let $f_j$ be the net current entering $A_j$ at $S_j$, and let $f_N$ be the net current reaching $S_N$. Each $f_j$ has total mass one. We allow signed coordinates since a current can cross an interface in either direction. Put
+\[
+    a_i = f_i - \nu_i, \qquad b_i = \eta_{i + 1} - f_{i + 1}.
+\]
+The prescribed divergence in $A_i$ is $f_i - f_{i + 1}$. Conversely, flows with these divergences agree at each interface by conservation. By orthogonality,
+\begin{equation}\label{eq:match}
+    D_N = \min_{f_0,\ldots,f_N} \sum_{i = 0}^{N - 1} \norm{a_i + b_i}_i^2.
+\end{equation}
+
+\subsection{The two boundary subspaces}
+For $a \in U_i$ and $b \in W_i$ define the cost when the other boundary is free by
+\[
+    F_i(a) = \min_{w \in W_i} \norm{a + w}_i^2, \qquad
+    G_i(b) = \min_{u \in U_i} \norm{u + b}_i^2.
+\]
+Applying \eqref{eq:match} to two adjacent annuli with the common current $f_j$ fixed gives
+\begin{equation}\label{eq:pair}
+    d_j = \min_{f_j} \big\{G_{j - 1}(\eta_j - f_j) + F_j(f_j - \nu_j)\big\}.
+\end{equation}
+
+\begin{lemma}\label{lem:angle}
+    For $a \in U_i$ and $b \in W_i$,
+    \[
+        (1 - \rho_i) \norm{a + b}_i^2
+        \leq F_i(a) + G_i(b)
+        \leq (1 + \rho_i) \norm{a + b}_i^2.
+    \]
+\end{lemma}
+
+\begin{proof}
+    Omit $i$ from the spaces and norms. Put $z = a + b$, and let $P_U,P_W$ be the orthogonal projections in $U + W$. Then
+    \[
+        F_i(a) + G_i(b) = \ip{(2I - P_U - P_W)z}{z}.
+    \]
+    The map $T \colon U \oplus W \to U + W$ defined by $T(a,b) = a + b$ is invertible. On its domain use the orthogonal direct sum norm. By \eqref{eq:angle},
+    \[
+        (1 - \rho_i)(\norm{a}^2 + \norm{b}^2)
+        \leq \norm{T(a,b)}^2
+        \leq (1 + \rho_i)(\norm{a}^2 + \norm{b}^2).
+    \]
+    Since $TT^* = P_U + P_W$ has the same spectrum as $T^*T$, the spectrum of $2I - P_U - P_W$ lies in $[1 - \rho_i,1 + \rho_i]$.
+\end{proof}
+
+The projection estimate is a two-subspace calculation. For the exact norm of the average of several projections, see Reich and Zalas \cite[Theorem~8]{RZ}.
+
+\begin{proof}[Proof of the bounds in Theorem~\ref{thm:comparison}]
+    By \eqref{eq:pair}, the minimum of $\sum_{i < N}(F_i(a_i) + G_i(b_i))$ is $\sum_{j = 1}^{N - 1}d_j$. Indeed, every interior variable occurs in one term of \eqref{eq:pair} and the end variables can be chosen to give zero. Taking minima in Lemma~\ref{lem:angle} after summation gives \eqref{eq:comparison}.
+
+    For \eqref{eq:local}, choose each $f_j$ to minimize \eqref{eq:pair} and take $f_0 = \nu_0$, $f_N = \eta_N$. By \eqref{eq:match},
+    \begin{align*}
+        D_N & \leq \sum_{i = 0}^{N - 1} \frac{F_i(a_i) + G_i(b_i)}{1 - \rho_i} \\
+        & \leq \sum_{j = 1}^{N - 1} \frac{G_{j - 1}(b_{j - 1}) + F_j(a_j)}{1 - \max\{\rho_{j - 1},\rho_j\}}.
+    \end{align*}
+    The numerator in the last line is $d_j$.
+\end{proof}
+
+
+\subsection{Optimality}
+
+Take $0 < \rho < 1$. Use three annuli. The two inner interfaces have two vertices each and the two terminals are singletons. In the middle annulus the two horizontal edges have conductance one. The two vertical edges belong to this same annulus and have conductance $\gamma > 0$, chosen so that $\rho = (1 + 2\gamma)^{-1}$.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[x=1cm,y=1cm,line width=.9pt,font=\small]
+        \coordinate (a) at (0,0);
+        \coordinate (b) at (2.5,0.9);
+        \coordinate (c) at (2.5,-0.9);
+        \coordinate (d) at (5.8,0.9);
+        \coordinate (e) at (5.8,-0.9);
+        \coordinate (f) at (8.3,0);
+        \draw[navy] (a) -- node[above,sloped] {$\epsilon p_+$} (b) (a) -- node[below,sloped] {$\epsilon p_-$} (c);
+        \draw[ember] (b) -- node[above] {$1$} (d) (c) -- node[below] {$1$} (e);
+        \draw[ember] (b) -- node[right] {$\gamma$} (c) (d) -- node[left] {$\gamma$} (e);
+        \draw[navy] (d) -- node[above,sloped] {$\epsilon q_+$} (f) (e) -- node[below,sloped] {$\epsilon q_-$} (f);
+        \foreach \pt in {a,b,c,d,e,f}{\fill (\pt) circle (2.2pt);}
+        \node[left] at (a) {$S_0$};
+        \node[above] at (b) {$S_1$};
+        \node[above] at (d) {$S_2$};
+        \node[right] at (f) {$S_3$};
+    \end{tikzpicture}
+    \caption{The three annuli used for sharpness. Labels on edges are conductances. The small conductances at the ends force the prescribed current proportions in the limit.}
+    \label{fig:three}
+\end{figure}
+
+\begin{proof}[Proof of optimality in Theorem~\ref{thm:comparison}]
+    The middle annulus splits its optimal unit current equally. For charges $(u,-u)$ on the left and $(v,-v)$ on the right, the potential has the form $(x,-x)$ and $(y,-y)$, with
+    \[
+        \begin{pmatrix}1 + 2\gamma & -1 \\ -1 & 1 + 2\gamma\end{pmatrix}
+        \begin{pmatrix}x\\y\end{pmatrix}
+        = \begin{pmatrix}u\\v\end{pmatrix}.
+    \]
+    Thus the excess energy is
+    \[
+        2ux + 2vy = K(u^2 + v^2 + 2\rho uv), \qquad
+        K = \frac{2(1 + 2\gamma)}{(1 + 2\gamma)^2 - 1}.
+    \]
+    In particular $\rho_1 = \rho$, and $\rho_0 = \rho_2 = 0$.
+
+    Fix $0 < t < \frac12$ and $s \in \{-1,1\}$. Use the conductances of Figure~\ref{fig:three} with $p_\pm = \frac12 \pm t$ and $q_\pm = \frac12 \mp st$. Write $f_1 = (\frac12 + u,\frac12 - u)$ and $f_2 = (\frac12 - v,\frac12 + v)$. The end annuli contribute
+    \[
+        \frac{(u - t)^2 + (v - st)^2}{\epsilon p_+ p_-}
+    \]
+    to the excess. At $u = t$ and $v = st$ this contribution vanishes. Hence $D_3$ is bounded as $\epsilon \downarrow 0$, and the minimizing pair tends to $(t,st)$. Substitution gives $D_3 \to 2K(1 + s\rho)t^2$.
+
+    For the first two annuli the right variable is free. Minimizing in $v$ gives $K(1 - \rho^2)u^2$ for the middle annulus. Thus $d_1 \to K(1 - \rho^2)t^2$. Minimizing in $u$ gives the same limit for $d_2$. We obtain
+    \[
+        \lim_{\epsilon \downarrow 0}\frac{D_3}{d_1 + d_2} = \frac{1}{1 - s\rho}.
+    \]
+    For $\rho = 0$ take two stars with a common two-point boundary and different optimal splits. Then $D_2 = d_1 > 0$.
+\end{proof}

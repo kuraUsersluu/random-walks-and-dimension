@@ -1,0 +1,97 @@
+\section{An absolute heat kernel bound from a full interval of spectrum}
+\label{sec:transitive-full}
+
+Let $P$ be a symmetric stochastic matrix on a countably infinite set $V$, acting on $\ell^2(V)$ with counting measure. Assume a group of permutations preserving $P$ acts transitively on $V$. For a fixed $o\in V$, write $\rho$ for the spectral probability measure at $\delta_o$ and $p_n=P^n(o,o)$. The support of $\rho$ equals $\sigma(P)$, since a spectral projection with zero diagonal at $o$ has zero diagonal everywhere by transitivity and hence vanishes. We require neither local finiteness nor connectedness of the support graph.
+
+\begin{theorem}\label{thm:full-heat}
+Suppose $\sigma(P)=[0,1]$. Then for every $0<\epsilon\le\frac{1}{2}$,
+\[
+         \rho([1-\epsilon,1])\le128p_1\sqrt\epsilon.
+\]
+For every real $s\ge1$ we have
+\[
+  \int_0^1\lambda^s\dd\rho(\lambda)\le128p_1s^{-1/2}.
+\]
+Equivalently, for $b_s=-\log\int|\lambda|^s\dd\rho(\lambda)$,
+\[
+                 b_s-b_1\ge\tfrac12\log s-\log128.
+\]
+\end{theorem}
+
+Both the time exponent and the factor $p_1$ have the correct order. The walk on $\Z$ with weights $(\frac{1}{4},\frac{1}{2},\frac{1}{4})$ at $(-1,0,1)$ has multiplier $\cos^2(\pi t)$ on $\R/\Z$, spectrum $[0,1]$ and $p_n=4^{-n}\binom{2n}{n}$ by expansion. Taking its product with the walk resampling uniformly from a finite cyclic group of order $m$ at each step leaves the spectrum unchanged and divides every $p_n$, $n\ge1$, by $m$.
+
+We use the spectral embedding of Lyons and Oveis Gharan \cite[\S3.4, Lemma~3.13]{LyonsOveisEmbedding}. Their Theorem~1.7 treats locally finite unweighted vertex-transitive graphs via graph ball volumes. Here we control the sizes of balls in the embedding itself. Finite components can arise at many scales. We estimate the total diameter accumulated when merging them by keeping track of the diameter divided by the number of vertices.
+
+\begin{lemma}\label{lem:full-block}
+Under the assumptions of Theorem~\ref{thm:full-heat}, let an invariant partition have finite blocks of size $h$. Let $\delta$ be the probability of leaving the current block in a single step. If $hp_1\ge\frac{3}{4}$, then
+\[
+                         hp_1\delta\ge1/16 .
+\]
+\end{lemma}
+
+\begin{proof}
+Transitivity makes the block size and the exit probability independent of the starting point. Erase all transitions between distinct blocks to obtain $A$, an orthogonal sum of copies of one $h$-dimensional compression of $P$. We have $\|P-A\|\le\delta$ by the row and column sum bounds. Consequently the closed $\delta$-neighborhood of the spectrum of the compression covers $[0,1]$. Indeed, at any point farther than $\delta$ from $\sigma(A)$, the resolvent of $P$ exists by the Neumann series. In particular $\delta>0$. If $\delta\le\frac{1}{4}$, covering $[\frac{1}{2},1]$ requires at least $\frac{1}{4\delta}$ eigenvalues of the compression at least $\frac{1}{4}$. The compression is positive semidefinite with trace $hp_1$, proving the bound. For $\delta>\frac{1}{4}$ the assertion follows from $hp_1\ge\frac{3}{4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:full-volume}
+Under the assumptions of Theorem~\ref{thm:full-heat}, let $d$ be any invariant pseudometric on $V$ with
+\[
+                 \sum_y P(x,y)d(x,y)^2\le\epsilon
+                       \qquad(x\in V)
+\]
+for some $\epsilon>0$. For every real $M\ge \frac{1}{p_1}$ the closed ball of radius $18Mp_1\sqrt\epsilon$ centered at $o$ contains at least $\frac{M}{2}$ points.
+\end{lemma}
+
+\begin{proof}
+By positive semidefiniteness and transitivity, $P(x,y)\le p_1$ by Cauchy--Schwarz. Form the graph joining distinct points at $d$-distance at most $2\sqrt\epsilon$. Each closed graph ball of radius one has the same cardinality $b$, and $bp_1\ge\frac{3}{4}$ by Markov's inequality. If $b\ge M$, the assertion follows at once.
+
+Suppose $b<M$ and the component of $o$ has at least $M$ vertices. Its graph ball centered at $o$ of radius $3(\lceil \frac{M}{b}\rceil-1)+1$ contains at least $M$ vertices. Indeed either the ball covers the component or we may take the disjoint graph balls of radius one centered every third step along a geodesic from $o$, starting at $o$. The resulting $d$-radius is at most $8(\frac{M}{b})\sqrt\epsilon\le(\frac{32}{3})Mp_1\sqrt\epsilon$.
+
+It remains to treat the case where the initial components are finite of common size $h_0<M$. If their graph diameter is $D$, the same packing gives $(\lfloor \frac{D}{3}\rfloor+1)b\le h_0$. Their common $d$-diameter $t_0$ therefore satisfies
+\[
+          t_0/h_0\le 6\sqrt\epsilon/b\le 8p_1\sqrt\epsilon.
+\]
+Start with this invariant partition. Given an invariant partition with block size $h_0\le h<M$ and $d$-diameter $t$, join two distinct blocks when some pair of their points has $d$-distance at most
+\[
+                          r_h=4\sqrt{\epsilon hp_1}.
+\]
+Every block has a neighbor. Indeed the exit probability satisfies $\delta r_h^2\ge\epsilon$ by Lemma~\ref{lem:full-block}. If all crossing distances exceeded $r_h$, the assumed second moment bound would fail. Taking the unions of blocks over connected components gives another invariant partition.
+
+Any connected collection of $k$ old blocks has union of size $h'=kh$ and $d$-diameter $t'\le kt+(k-1)r_h$, by following a simple path between blocks. Thus
+\begin{align*}
+ \frac{t'}{h'}-\frac{t}{h}
+   &\le4\sqrt{\epsilon p_1}\sqrt h
+             \left(\frac1h-\frac1{h'}\right)\\
+   &\le8\sqrt{\epsilon p_1}
+             \left(\frac1{\sqrt h}-\frac1{\sqrt{h'}}\right).
+\end{align*}
+If the new blocks have size less than $M$, replace the old partition by the new one and repeat. Each such step at least doubles the block size. At the first stage reaching size at least $M$, choose just $\lfloor \frac{M}{h}\rfloor$ old blocks in a connected collection containing the block of $o$. This is possible even if the new component is infinite. Their union has size between $\frac{M}{2}$ and $M$. Summing the preceding inequality up to and including this last collection gives
+\[
+              \frac{t'}{h'}\le 8p_1\sqrt\epsilon+
+                        8\sqrt{\epsilon p_1/h_0}
+                   \le18p_1\sqrt\epsilon,
+\]
+where $h_0p_1\ge\frac{3}{4}$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-heat}]
+For $0<\epsilon\le\frac{1}{1296}$ let $E=\one_{[1-\epsilon,1]}(P)$ and $F=E(o,o)=\rho([1-\epsilon,1])>0$. Use the invariant pseudometric
+\[
+               d(x,y)=\frac{\|E\delta_x-E\delta_y\|_2}{\sqrt{2F}}.
+\]
+The projection is real. We have $E(x,y)=F(1-d(x,y)^2)$ and
+\[
+           \sum_y P(x,y)d(x,y)^2
+                    =\frac{[(I-P)E](x,x)}{F}\le\epsilon .
+\]
+Since $\sum_y |E(o,y)|^2=F$, the ball of radius $\frac{1}{2}$ has at most $\frac{16}{9F}$ points. Lemma~\ref{lem:full-volume} with $M=\frac{1}{36p_1\sqrt\epsilon}$ gives at least $\frac{1}{72p_1\sqrt\epsilon}$ points there, proving $F\le128p_1\sqrt\epsilon$. For $\frac{1}{1296}\le\epsilon\le\frac{1}{2}$ use $F\le \frac{p_1}{1-\epsilon}\le2p_1$.
+
+The probability measure $\dd\nu(\lambda)=\frac{\lambda\dd\rho(\lambda)}{p_1}$ thus satisfies $\nu([1-\epsilon,1])\le128\sqrt\epsilon$ for $0<\epsilon\le1$, using the trivial bound one for $\epsilon>\frac{1}{2}$. For real $s>1$, layer integration and Jensen's inequality now give
+\begin{align*}
+ \frac1{p_1}\int_0^1\lambda^s\dd\rho(\lambda)
+     &=(s-1)\int_0^1\lambda^{s-2}\nu([\lambda,1])\dd\lambda\\
+     &\le128(s-1)\int_0^1\lambda^{s-2}\sqrt{1-\lambda}\dd\lambda
+       \le128/\sqrt{s}.
+\end{align*}
+For $s=1$ the conclusion is immediate.
+\end{proof}

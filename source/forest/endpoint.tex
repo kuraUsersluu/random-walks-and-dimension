@@ -1,0 +1,37 @@
+\section{The Lipschitz endpoint and the local estimate}\label{sec:endpoint}
+For $\phi(t)=\frac{t}{R}$ the formula can use the original edges alone as candidates for jumps if one omits the other restrictions on $F$. Indeed the pair constraints follow by summing the edge constraints along shortest paths. The proof of Lemma~\ref{lem:flow} before the compression of consecutive jumps then uses only these constraints. The zero-subgradient argument still proves the two identities. The restriction to forests with (i)--(iv) uses the compression and can introduce longer edges.
+
+The local bound is more sensitive. The following obstruction holds even without the forest or vertex restrictions.
+
+\begin{proposition}\label{prop:failure}
+Fix $1\le p<\infty$, $H=8$, $\phi(t)=\frac{t}{R}$ and positive constants $C,D_0$. There are finite weighted paths and annuli for which no system of additional edges attaining equality in \eqref{eq:fixed} satisfies
+\begin{equation}\label{eq:liplocal}
+ \sum_{e\subset B(v,r)} w_e\ell_e^p\le C\mu(B(v,D_0r))
+ \qquad(v\in V,\ 1\le r\le R).
+\end{equation}
+The assertion holds for both versions of capacity.
+\end{proposition}
+
+\begin{proof}
+Take $R=64n^2$ for a large integer $n$. Use the path $0,\ldots,2R$, centred at zero. On the $R+1$ edges from $R-1$ to $2R$ prescribe strictly positive drops, so the resulting function $u$ decreases from one to zero. Put $h=\frac{H}{R}$. Near the middle place three consecutive runs of $n^2,n,n^2$ edges, separated by one edge between successive runs. Give every edge in a run drop $h$, and give each separating edge drop $\frac{h}{2}$. All remaining edges in this interval have the common drop
+\[
+ \frac{1-(2n^2+n+1)h}{R+1-(2n^2+n+2)}\in(0,h).
+\]
+Take $u=1$ on $A$. For a drop $a\in(0,h)$ use conductance $a^{1-p}$. For drop $h$ use $\varepsilon h^{1-p}$, with $\varepsilon=n^{-3}$. Elsewhere take unit conductance.
+
+The function $u$ attains $I_H$. Indeed it meets the Lipschitz constraint, and its original currents in the interval are one off the runs and $\varepsilon$ on the runs. Adding current $1-\varepsilon$ along each tight edge restores constant flow. Equivalently the sum of the original supporting linear forms on changing to another feasible cutoff is nonnegative. The contributions from a unit current telescope to zero and the drops on the tight edges can only decrease.
+
+Suppose a system attains \eqref{eq:fixed}. Both inequalities in
+\[
+ C(F,w)\le \cE(u)+\sum_{e\in F}w_e|\Delta_e u|^p
+          \le I_H+H^p m(w)
+\]
+are equalities, with positive parts used in the directed case. Every additional edge thus has full drop $h\ell_e$ in magnitude and must lie entirely within one run. Moreover $u$ minimizes the augmented energy. Every drop touching a free vertex is nonzero, so differentiating there gives current conservation also at $p=1$. Across a separating edge the current is one. Hence across each of the $n$ cuts of the middle run the added current must be $1-\varepsilon$. Summing these currents counts each added edge of the middle run $\ell_e$ times and gives
+\[
+ \sum_{e\text{ in the middle run}} w_e\ell_e^p
+ =n(1-\varepsilon)h^{1-p}.
+\]
+For a vertex $v$ at the middle of this run take $r=2n$. The enlarged ball $B(v,D_0r)$ meets only edges within the three runs and their two separators, for $n$ large enough. Its measure is at most $C_{p,D_0}(1+n\varepsilon)h^{1-p}$. This contradicts \eqref{eq:liplocal} as $n\to\infty$.
+\end{proof}
+
+The two separating edges have drops strictly below the Lipschitz bound. They prevent a maximizing jump from crossing from the middle run to either outer run. The obstruction concerns exact maximizers under a local bound with fixed constants. It leaves intact the unrestricted identities at $\theta=1$ and the local estimate for strictly sublinear growth in \eqref{eq:modulus}.

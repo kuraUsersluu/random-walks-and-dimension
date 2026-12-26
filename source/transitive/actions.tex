@@ -1,0 +1,53 @@
+\section{Commuting automorphisms of bounded displacement}\label{sec:actions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:actions}]
+Let $T_i$ act on functions by $T_i f(x)=f(z_i x)$. Write $z^l=\prod_i z_i^{l_i}$ for $l\in\Z^d$ and define
+\[
+ A=\prod_{i=1}^d\frac{T_i^{-2}+2I+T_i^2}{4}.
+\]
+This is a symmetric Markov operator commuting with $P$. There is a fixed even integer $m$ such that for every $x$ all the points $z^{2l}x$, $l\in\{-1,0,1\}^d$, can be reached in exactly $m$ steps. Indeed a shortest path from $x$ to $z_i x$ followed by its image under $z_i$ has even length bounded independently of $x$. Use the same construction for the inverse and concatenate, padding by backtracks. Since the graph is regular we obtain an entrywise bound $P^m\ge\delta A$ for some $\delta>0$. Put $B=P^m-\delta A$. The operators commute and
+\begin{equation}\label{eq:expand}
+              P^{mn}=\sum_{j=0}^n\binom nj\delta^j A^j B^{n-j}.
+\end{equation}
+
+We first discard the terms with $j<\epsilon n$. Their total diagonal contribution is at most
+\[
+ e^{\epsilon n}\big(P^m-\delta(1-e^{-1})A\big)^n(o,o)
+       \le \big[e^\epsilon(\rho^m-\delta(1-e^{-1})2^{-d})\big]^n .
+\]
+The operator inside the power has nonnegative entries. Its norm is obtained as the supremum of its quadratic form over nonnegative unit vectors, and on these $\langle f,Af\rangle\ge2^{-d}$ by the identity term. Choose $\epsilon>0$ so the displayed bound is $o(p_{mn})$, using $p_{mn}^{\frac{1}{n}}\to\rho^m$.
+
+For the remaining terms, the weight of the shift $z^{2k}$ in $A^j$ is
+\[
+       w_j(k)=\prod_{i=1}^d 4^{-j}\binom{2j}{j+k_i},
+                    \qquad k\in\Z^d ,
+\]
+with out-of-range coefficients zero. For $j\ge\epsilon n$,
+\begin{equation}\label{eq:box}
+ \sum_{\|l\|_\infty\le\sqrt n}w_j(k+l)\ge c n^{d/2}w_j(k).
+\end{equation}
+In each coordinate take the shifts by $0,\ldots,\lfloor\sqrt n\rfloor$ toward zero. Before crossing zero the binomial coefficients can only increase. After crossing, the absolute index is at most $\sqrt n$ and the coefficient is at least a fixed fraction of the central one. Indeed for $0\le v\le\sqrt n$ the ratio
+\[
+             \prod_{i=1}^v\frac{j-i+1}{j+i}
+\]
+has logarithm bounded below by $-\frac{C v^2}{j}$ for large $n$. Multiplying these one-dimensional estimates proves \eqref{eq:box}.
+
+For each $j\ge\epsilon n$ expand the shift and reindex the resulting sum.
+\[
+\begin{aligned}
+ \sum_{\|l\|_\infty\le\sqrt n}(A^j B^{n-j})(z^{2l}o,o)
+ &=\sum_{k\in\Z^d}\left(\sum_{\|l\|_\infty\le\sqrt n}w_j(k-l)\right)
+                                      B^{n-j}(z^{2k}o,o)\\
+ &\ge c n^{d/2}(A^j B^{n-j})(o,o).
+\end{aligned}
+\]
+Summation in \eqref{eq:expand} gives a lower bound $c n^{\frac{d}{2}}p_{mn}$ for the corresponding sum of $P^{mn}(z^{2l}o,o)$. Since the points are distinct, Cauchy--Schwarz gives
+\[
+ c n^{d/2}p_{mn}
+       \le C n^{d/4}\left(\sum_x P^{mn}(x,o)^2\right)^{1/2}
+       = C n^{d/4}p_{2mn}^{1/2}.
+\]
+Thus $b_{\frac{mn}{2}}\lesssim n^{-\frac{d}{2}}$. The sequence $b_k$ is nonincreasing, since
+$-\log b_{k+1}+\log b_k=2d_{k+1}-d_{2k+1}-d_{2k+2}\ge0$
+in the notation of Section~\ref{sec:concavity}. This gives the first bound of \eqref{eq:spread} for all $n$, and the second follows from $a_n\le b_n$. Apply Theorem~\ref{thm:criterion} for $d\ge3$. In the Cayley graph example left multiplication by a central element has displacement equal to its word length everywhere.
+\end{proof}

@@ -1,0 +1,51 @@
+\section{Visits to a lamp with prescribed bits}\label{sec:visits}
+
+In this section use the cursor and field $f$ of~\eqref{eq:mu}. At the beginning of a step with lifted cursor $Z_t$ and field $f_t$, the first pulse opportunity reads the bits $\xi_k(Z_t,f_t)$. All estimates in this section apply as well when the cursor makes a simple step at every time and both switches from $C$ are retained.
+
+\begin{lemma}\label{lem:green}
+Start the cursor at $z$, with any field, and stop it at the first time $\tau$ it reaches distance $m$ from $z$, where $1\le m\le \frac{k}{4}$. Then
+\[
+       \EE\sum_{0\le t<\tau}
+          \one_{\{Z_t=z,\ \xi_k(z,f_t)=\xi_k(z,f_0)\}}
+                              \le C m^{2-d}.
+\]
+Here and below positions before stopping are specified on the lifted line.
+\end{lemma}
+\begin{proof}
+Given the cursor path, the field increments at the visited positions are made by independent fair coins. If the cursor has travelled distance $u$ in either direction and returned to $z$, then for each $l_j\le \frac{u}{2}$ at least one of $z-l_j,z+l_j$ has received such a coin. These bits use disjoint residues in~\eqref{eq:bits}, so the chance of agreement at the return is at most $C(1+u)^{1-d}$ for $u\le m$. The bound includes $d=1$.
+
+Group visits to $z$ by the greatest distance previously reached. For distances in $[u,2u)$ with $u\ge1$ dyadic, the expected number of visits without any bit restriction is at most $C u$, by stopping upon reaching distance $2u$. Indeed, after each visit the probability of hitting that distance before the next visit is at least $\frac{1}{4u}$ by the exit formula on an interval. The visits before moving cost $O(1)$. Summing the bounds $C u^{2-d}$ over the dyadic values up to $m$ proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:hit}
+There are constants $c>0$ and an integer $B$ such that the following event has probability at least $c$, uniformly in the initial field. Start at $z_0$ with $\frac{k}{4}\le |z-z_0|\le k$ and prescribe any tag $\eta\in\mathbb F_2^{q_k}$. During $Bk^2$ steps the cursor stays within distance $\frac{3k}{2}$ of $z_0$ and at some beginning of a step it satisfies
+\[
+                        Z_t=z,\qquad \xi_k(z,f_t)=\eta .
+\]
+This event is independent of the pulse coins.
+\end{lemma}
+\begin{proof}
+First reach $z$ before going distance $k$ from $z_0$ in the other direction. This has probability at least $\frac{1}{2}$. Conditional on the cursor path to this first hit, all the bits at $z$ are uniform and independent. Indeed the cursor has visited one of $z\pm l_j$ for each index on the way, at distinct residues. On arrival at $z$ the pulse can read the tag. It leaves the field unchanged, and the $b$ switch at $z$ affects only $f(z)$.
+
+From that hit continue until the cursor leaves the open interval of radius $\frac{k}{4}$ about $z$. Let $N$ count visits to $z$ with the prescribed bits from the first hit until this exit. Conditional on the cursor path, each visit has probability $2^{-q_k}$ of the prescribed tag, because the uniform initial bits are independent of the future changes. The expected number of visits to $z$ is comparable to $k$ by the exit formula. Thus, given success in the first part,
+\[
+                  \EE N\asymp k^{2-d},\qquad
+                  \EE N^2\le C k^{2-d}\EE N .
+\]
+For the second bound sum over a first visit in each ordered pair and use Lemma~\ref{lem:green} from that visit. Cauchy--Schwarz gives $\PP(N>0)\ge c_0>0$.
+
+Both stopped intervals have mean duration $O(k^2)$, by the usual exit-time formula for the line, with a factor two for lazy steps. We may therefore take $B$ large and retain a fixed positive probability that success and the second exit occur within $Bk^2$ steps. The cursor has then stayed within $\frac{5k}{4}$ of $z_0$. From the exit, the chance of staying within $\frac{k}{4}$ of the exit point for a further $Bk^2$ steps is bounded below. For example, the positive cosine function on the interval of radius $\frac{k}{4}$, zero at the boundary and one at the centre, has eigenvalue at least $1-\frac{C}{k^2}$ for the killed walk. This proves the fixed-time assertion. Only the moves and the bits of $f$ were used.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+Fix any one lamp $(x,\eta)$ on $S_k$. In a block of $B'k^2$ steps of~\eqref{eq:mu}, with probability at least $c'>0$ its list of pulse opportunities contains four consecutive nonempty runs, one in each of the four letters in some order. Equivalently, a contiguous part of the list has the form
+\[
+                      i_1^{u_1}i_2^{u_2}i_3^{u_3}i_4^{u_4},
+\]
+where $(i_1,i_2,i_3,i_4)$ is a permutation and all $u_j\ge1$. The constants and the probability bound are uniform in the initial state. The event can be chosen using only the cursor and $f$.
+\end{lemma}
+\begin{proof}
+Order four consecutive source positions of the lamp from left to right on the lift, beginning at the first source at least $2k$ to the right of the starting point. Consecutive gaps are between $4k$ and $128k$, and the four letters are distinct. Reach the point $\frac{k}{2}$ to the left of the first source. The probability of doing so in $C k^2$ steps is bounded below, by allowing an exit $128k$ to the left and using the exit probability and mean exit time on this interval.
+
+At each source start $\frac{k}{2}$ to its left and apply Lemma~\ref{lem:hit} until the first success, requiring that the cursor has not moved farther than $\frac{3k}{2}$ from that starting point. In this part only this source can occur. After a success at a source other than the last, proceed to $\frac{k}{2}$ to the left of the next source, requiring that the walk get there before travelling $2k$ to the left of the present source. The probability of this event in a further $C k^2$ steps is bounded below, again by the two interval estimates. All pulse opportunities at the lamp in this intervening part are still at the present source. At a successful beginning of a step the first pulse opportunity can be included before proceeding. The cursor and field for that step are independent of the pulse coin. Iteration gives the claim for a sufficiently large integer $B'$, allowing one final step. The first approach and the unused end of the block lie outside the indicated contiguous part.
+\end{proof}

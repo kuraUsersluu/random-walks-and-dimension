@@ -1,0 +1,115 @@
+\section{The correction to the Gaussian integral}\label{sec:sign}
+
+Write $p=y(\delta)$ and $v=\beta(\delta)$. Thus $p\to0$ and $v\to2$. Put
+\[
+        H_{v,p}(t)=t^{v-1}e^{-p(t^v-1)},\qquad
+        J(v,p)=\int_0^\infty H_{v,p}(t)\sin t\dd t .
+\]
+We claim that
+\begin{equation}\label{eq:hcorrection}
+ \int_0^\infty h(t)\sin t\dd t
+        =J(v,p)-\pi\alpha(3-2\gamma_{\rm E})+o(\alpha).
+\end{equation}
+
+For $\alpha^3\le t\le\frac{2}{\alpha}$ set $z=\log t$. Throughout this interval $y(\delta t)\le\alpha^{-10}$, since $D\log y\le3$ up to that level and $p\le1$. Thus~\eqref{eq:beta} applies. Integration first for $\log\beta$, then for $\log y$, gives
+\begin{align*}
+ \log\frac{\beta(\delta t)}{v}
+    &=\alpha v z + O(\alpha^2(|z|+z^2)),\\
+ \log\frac{y(\delta t)}{p t^v}
+    &=\tfrac12\alpha v^2 z^2+O(\alpha^2(z^2+|z|^3)).
+\end{align*}
+Indeed $\beta(\delta t)=v+O(\alpha|z|)$ in the first integration. The two left sides and their first four $z$ derivatives are $O(\alpha(1+z^2))$ by~\eqref{eq:beta}. Since
+\[
+ \frac{h(t)}{t^{v-1}}
+   =e^p\,\frac{\beta(\delta t)}v\,
+         \frac{y(\delta t)}{pt^v} e^{-y(\delta t)},
+\]
+we have, locally uniformly on $(0,\infty)$,
+\begin{equation}\label{eq:hdifference}
+ \frac{h(t)-H_{v,p}(t)}{\alpha}\longrightarrow
+                         2t(\log t+\log^2 t).
+\end{equation}
+On the whole indicated interval we also have
+\[
+ \left|\left(\frac{\dd}{\dd t}\right)^j
+     \frac{h(t)-H_{v,p}(t)}{\alpha}\right|
+   \le A t^{v-1-j}(1+\log^2t)\qquad (0\le j\le4).
+\]
+To see this, write $y(\delta t)=pt^v e^w$ with $w$ the second logarithm above. The function $x\mapsto e^{-e^x}$ and its first five derivatives are bounded. Applying the mean value theorem and the product rule to its arguments $\log p+v z+w$ and $\log p+v z$ gives the bound in $z$ derivatives after removal of $t^{v-1}$. Each ordinary derivative then costs a factor $\frac{1}{t}$.
+
+These estimates allow passage to the limit against the sine using the same cutoffs as before. In detail, below $\alpha^3$ the bound $h(t)\le e\,t^{-\frac{3}{2}}$ gives an integral $o(\alpha)$ before division by $\alpha$. The part with factor $1-\chi(\alpha t)$ is $O(\alpha^{\frac{3}{2}})$ by the four integrations by parts above with $B=\frac{5}{2}$, for both $h$ and $H_{v,p}$. Between them use the displayed derivative estimate on the part with factor $\chi(\alpha t)(1-\chi(\frac{t}{R}))$. Four integrations by parts give a bound $O(R^{-\frac{3}{2}}(1+\log^2 R))$ after division by $\alpha$, since $v\le\frac{5}{2}$ eventually. The same estimates apply to the right side of~\eqref{eq:hdifference} multiplied by $e^{-\epsilon t}$ uniformly for $\epsilon>0$. Consequently the limit of the difference of integrals divided by $\alpha$ is
+\[
+   2\left.(\partial_v+\partial_v^2)
+     \{\Gamma(v)\sin(\pi v/2)\}\right|_{v=2}
+          =-\pi(3-2\gamma_{\rm E}).
+\]
+Here we differentiated the formula with damping $\Gamma(v)(\epsilon-i)^{-v}$ before letting $\epsilon$ decrease to zero, and used $\Gamma'(2)=1-\gamma_{\rm E}$. This proves~\eqref{eq:hcorrection}.
+
+Similarly $\partial_v J(v,p)\to-\frac{\pi}{2}$ as $(v,p)\to(2,0)$ with $p>0$. Indeed
+\[
+            \partial_v H_{v,p}(t)=H_{v,p}(t)(1-pt^v)\log t
+\]
+has the same derivative bounds used above, because every polynomial in $pt^v$ times $e^{-pt^v}$ is bounded. Its pointwise limit $t\log t$ gives the first derivative of $\Gamma(v)\sin(\frac{\pi v}{2})$ at two. At $v=2$, differentiating the Gaussian cosine transform gives $J(2,p)=\frac{\sqrt\pi\, e^{p-\frac{1}{4p}}}{4p^{\frac{3}{2}}}$. We conclude
+\begin{equation}\label{eq:gausscorr}
+ \int_0^\infty h(t)\sin t\dd t=
+  \frac{\sqrt\pi\,e^{p-1/(4p)}}{4p^{3/2}}
+  +\frac{\pi}{2}(2-v)-\pi\alpha(3-2\gamma_{\rm E})
+  +o(\alpha+|2-v|).
+\end{equation}
+
+\subsection{The transition in the sign}
+
+To evaluate $v$ to first order we compute a tilted mean. Pointwise in $\theta\in(0,\pi)$,
+\[
+        \frac{K-1}{\alpha}\longrightarrow
+                 W=\log\frac{\theta}{\sin\theta}+1-\theta\cot\theta .
+\]
+For every $s>0$,
+\begin{equation}\label{eq:W}
+                   \EE e^{-s W}=\frac{s^s e^{-s}}{\Gamma(1+s)} .
+\end{equation}
+Indeed set $C=\frac{s}{\alpha}$ temporarily. The fixed-$y$ argument above applies with $c=s$ for every fixed $s>0$, with bounds depending on $s$. Then
+$T(1)=\frac{s}{\alpha}+s(\log s-1)+o(1)$.
+By dominated convergence in the expression for $U(1)$,
+\[
+         e^{s/\alpha}U(1)\longrightarrow
+                               e^{s(1-\log s)}\EE e^{-sW}.
+\]
+On the other hand, $e^{-\frac{s}{\alpha}}=\int_0^\infty e^{-y}U(y)\dd y$ by the stable Laplace transform. Dividing by $U(1)$ and using $\frac{U(y)}{U(1)}\to y^s$ with the polynomial bound at infinity gives the limit $\Gamma(1+s)$, proving~\eqref{eq:W}.
+
+Return to $c=\frac{1}{2}$ and $v\to2$. Then $m=1+O(\alpha)$, so $\alpha T(p)\to\frac{1}{2}$ by $v=\frac{1}{rT(p)m}$. Writing $\psi=\frac{\Gamma'}{\Gamma}$ and differentiating~\eqref{eq:W} yields
+\[
+ \frac{m-1}{\alpha}\longrightarrow
+     \frac{\EE W e^{-W/2}}{\EE e^{-W/2}}
+           =\psi(3/2)+\log 2 .
+\]
+Dominated convergence holds since $x e^{-\frac{x}{4}}$ is bounded for $x\ge0$. Recall that $\psi(\frac{3}{2})=2-\gamma_{\rm E}-2\log2$ by the recurrence and duplication formulas for $\Gamma$. The latter also follows by substituting $t=\frac{1+u}{2}$ in the beta integral for $\mathrm B(x,x)$.
+
+Write
+\[
+       L=\log(1/\alpha),\qquad
+       C=\frac1{2\alpha}-\frac12\log L+d .
+\]
+Here $\alpha d\to0$. Using $v=\frac{(\alpha C)^{-\frac{1}{1-\alpha}}p^r}{m}$ gives
+\begin{align*}
+     \log(v/2)
+       &=-\log(2\alpha C)+r\log(p/(\alpha C))-\log m\\
+       &=\alpha\{\log(pL)-2d-\psi(3/2)\}
+              +o\big(\alpha(1+|d|+|\log(pL)|)\big).
+\end{align*}
+Indeed the square of $\alpha(\log L-2d)$ is $o(\alpha(1+|d|))$, and $\alpha\log p\to0$ follows from $v\to2$. Combining this expansion with~\eqref{eq:gausscorr} gives
+\begin{equation}\label{eq:sign}
+ \begin{aligned}
+  \int_0^\infty h(t)\sin t\dd t
+     &=\frac{\sqrt\pi\,e^{p-1/(4p)}}{4p^{3/2}}
+       +\pi\alpha\{2d-1+\gamma_{\rm E}-\log(4pL)\}\\
+     &\qquad +o\big(\alpha(1+|d|+|\log(4pL)|)\big).
+ \end{aligned}
+\end{equation}
+
+Suppose that $2d\ge1-\gamma_{\rm E}+2\epsilon$. Pass to a subsequence on which $4pL$ has a limit in $[0,\infty]$. If the limit is at most one, the second term in~\eqref{eq:sign} is positive and dominates the error. If the limit exceeds one, $4pL\ge1+\eta$ for some $\eta>0$ eventually. The Gaussian term then dominates $\alpha(1+\log L)$, since $e^{-\frac{1}{4p}}\ge \alpha^{\frac{1}{1+\eta}}$. As $p<1$ and $d$ is bounded below, the possible negative part involving $\log(4pL)$ and the error are absorbed by this term and the positive part of $2\pi\alpha d$. This proves positivity in the first assertion.
+
+Finally suppose that $2d\le1-\gamma_{\rm E}-2\epsilon$. We need only consider $\alpha C\to\frac{1}{2}$ since smaller limits have already been excluded. Take $p_0=\frac{e^{-\epsilon}}{4L}$ and let $\omega$ be the nearest positive multiple of $\pi$ to $\frac{1}{U(p_0)}$. Then $\frac{\delta}{U(p_0)}\to1$ since $U(p_0)\le U(1)\to0$. Integrating $D\log y=\beta\le3$ up to $u_1$ gives $\frac{U(p_0)}{u_1}\le p_0^{\frac{1}{3}}$. Hence $\delta<u_1$ eventually, so integrating the same bound between $U(p_0)$ and $\delta$ gives $\frac{p}{p_0}\to1$. Thus $v\to2$ and~\eqref{eq:sign} applies. Now the Gaussian term is $o(\alpha)$, and the expression in braces is at most $-\epsilon+o(1)$. Even if $d$ tends to $-\infty$, the error is smaller than the negative term. This gives a negative cosine coefficient and proves the proposition.
+
+
+The first assertion of Theorem~\ref{thm:asymptotic} now follows. By Fej\'er summation as in \paperref{powers}{lem:circle}, positivity at the integer multiples of $\pi$ makes the coefficients a full support probability law. Its return probabilities are the moments of $e^{-aS_\alpha}$ by Fourier inversion, hence~\eqref{eq:prescribed}.

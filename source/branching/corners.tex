@@ -1,0 +1,72 @@
+\section{A prescribed corner and the loss in entropy}\label{sec:corners}
+
+Fix $0<t_0<1$ and an integer $M\ge2$. Let $p_0$ solve
+\[
+               (1-t_0)\log\frac{p_0}{1-p_0}+t_0\log M=0 ,
+\]
+so $0<p_0<\frac{1}{2}$. At $p=p_0$ the two straight path estimates $\log A_\pm(t)$ coincide at $t_0$. Their slopes, after subtracting $\log m$, are
+\[
+                       u=-\log(1-p_0),\qquad v=\log(M/p_0)
+\]
+in the negative and positive directions, with $u<v$.
+
+For every sufficiently large $m$ there is a choice $p=p_m$ converging to $p_0$ for which
+\begin{equation}\label{eq:cross}
+                   \Lambda_+(t_0)=\Lambda_-(t_0).
+\end{equation}
+In fact the functions in~\eqref{eq:directions} are continuous in $p$ uniformly over the families there. Changing $p$ to $p'$ changes each path mass of length $l$ by a factor between $e^{-lD}$ and $e^{lD}$, with
+\[
+               D=\max\left\{\left|\log\frac{p'}p\right|,
+                           \left|\log\frac{1-p'}{1-p}\right|\right\}.
+\]
+Thus the change in either supremum is at most $D$. By Lemma~\ref{lem:lines} their difference at $t_0$ converges uniformly on a closed neighbourhood of $p_0$ in $(0,1)$ to the strictly increasing left side of the equation for $p_0$ with $p$ in place of $p_0$. Existence and convergence follow.
+
+\subsection{The two derivatives}
+
+Use $p_m$ from now on. Uniformly on compact subintervals of $(0,1]$ we have
+\begin{equation}\label{eq:lines}
+ \begin{aligned}
+   \Lambda_-(t)-t\log m&\longrightarrow \log(1-p_0)+tu,\\
+   \Lambda_+(t)-t\log m&\longrightarrow \log p_0+tv .
+ \end{aligned}
+\end{equation}
+Near $t_0$ the two functions exceed $t\log M$ for large $m$, so $\Lambda$ is their maximum by Lemma~\ref{lem:split}. Since they are convex, both one-sided derivatives of each at $t_0$, less $\log m$, tend to the slope of its limiting line. This follows by taking the secants from fixed points on either side. By~\eqref{eq:cross} the left derivative of the maximum is the smaller left derivative and the right derivative is the larger right derivative. Hence
+\[
+    \Lambda'_-(t_0)=\log m+u+o(1),\qquad
+    \Lambda'_+(t_0)=\log m+v+o(1).
+\]
+Here the subscripts on the derivatives denote the two sides of the derivative of $\Lambda$. This proves the asserted corner of $\Lambda$, hence also that of $h_\alpha$ by~\eqref{eq:pressure}.
+
+Take any $x\in(u,v)$ and integers $b=b_m$ with $\frac{b_m}{m}\to e^x$. Then $c=\log b_m$ lies strictly between the derivatives for every sufficiently large $m$. For each $T\in(t_0,1]$, the function $\Lambda_-(t)-ct$ for the negative direction has strictly negative right derivative at $t_0$. The function $\Lambda_+(t)-ct$ for the positive direction has strictly positive left derivative there. Consequently both directional minima on $[0,T]$ are strictly smaller than $\Lambda(t_0)-ct_0$, giving
+\begin{equation}\label{eq:strict}
+                          \max\{E_+,E_-\}<\Psi_\alpha(c).
+\end{equation}
+
+\subsection{The valid range of the sampling estimate}
+
+It remains to check that the minimizers in the two directions have $\Lambda_\pm(t)\ge t\log M$. The lower affine bound gives this whenever $t\ge \frac{C}{\log m}$ for a sufficiently large fixed $C$, uniformly for all large $m$. For the negative direction the minimizer is larger than $t_0$.
+
+In the positive direction Lemma~\ref{lem:small} gives on $[0,\frac{C}{\log m}]$
+\[
+             \Lambda_+(t)-ct
+               \ge \log p_m+t(z_++\log m-c)+\epsilon
+               \ge \log p_m+\epsilon/2
+\]
+for large $m$. Here $z_+$ is evaluated at $p_m$. At any fixed sufficiently small $t>0$ below $t_0$, the limit of the same difference is $\log p_0+t(v-x)<\log p_0+\frac{\epsilon}{2}$ by~\eqref{eq:lines}. No minimizer can lie in the excluded interval. Finally $E_\pm=\log m+O(1)$ uniformly for $t_0<T\le1$, by the lower affine bound and comparison at $t_0$. Thus Proposition~\ref{prop:rate} and~\eqref{eq:strict} prove the existence and strict inequality in Theorem~\ref{thm:corner}. All size requirements on $m$ so far are independent of $T\in(t_0,1]$. For fixed such $m$ the minimum of a continuous function over $[0,T]$ varies continuously with $T$. The resulting formula for the limit is therefore continuous in $\alpha$. Taking a countable dense set of orders including zero and using monotonicity of $H_\alpha$ in its order gives simultaneous convergence.
+
+\subsection{Size of the difference}
+
+For fixed $T\in(t_0,1]$ let $m$ tend to infinity. From~\eqref{eq:lines} and the lower affine bounds,
+\begin{align*}
+      T(E_--c)&\longrightarrow \log(1-p_0)+T(u-x),\\
+      T(E_+-c)&\longrightarrow \log p_0,\\
+      T(\Psi_\alpha(c)-c)&\longrightarrow
+                       \log(1-p_0)+t_0(u-x)=\log p_0+t_0(v-x).
+\end{align*}
+For the first limit evaluate the upper bound at $T$. For the second take an arbitrarily small fixed positive $t$ in the upper bound and then let $t$ decrease to zero. Therefore
+\[
+ \Psi_\alpha(c)-\max\{E_+,E_-\}
+      \longrightarrow
+      \frac1T\min\{(T-t_0)(x-u),\,t_0(v-x)\}.
+\]
+Take $x=\frac{u+v}{2}$. Since $v-u=\frac{\log M}{1-t_0}$, first choosing $M$ and then $m$ large proves the last claim of Theorem~\ref{thm:corner}.

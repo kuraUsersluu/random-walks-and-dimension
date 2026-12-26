@@ -1,0 +1,71 @@
+\section{Travel over several balls}\label{sec:off}
+
+For $1\le d\le n$ let $s\ge1$ be the unique solution of
+\[
+                       \frac{\Psi(s)}s=\frac nd.
+\]
+The left side is continuous and grows at least linearly in ratios. Then
+\begin{equation}\label{eq:cross}
+                     \frac d{4s}\le\Phi(d,n)\le\frac d s .
+\end{equation}
+For the lower bound test $2s$ and use $\Psi(2s)\ge4\Psi(s)$. For the upper bound, the expression being maximized is nonpositive up to $s$, and at most $\frac{d}{s}$ afterwards. At $d=0$ we have $\Phi(0,n)=0$.
+
+\subsection{Upper bound}
+
+Use the successive exit times in \eqref{eq:multi} at radius $R$,
+\[
+              \PP_x(S_j\le n)\le e^{B_0 n/\Psi(R)}\theta^j .
+\]
+Each exit displacement is at most $R+1\le2R$. Thus reaching distance at least $\frac{d}{2}$ by time $n$ requires at least $\lfloor \frac{d}{4R}\rfloor$ exits. With fewer, the displacements plus the part since the last exit are strictly smaller than $\frac{d}{2}$. Choose $R=A s$. Since $\frac{n}{\Psi(R)}\le \frac{d}{A^2s}$, a sufficiently large fixed $A$ gives
+\begin{equation}\label{eq:travel}
+       \PP_x\left(\max_{0\le j\le n}d(x,X_j)\ge d/2\right)
+             \le C\exp(-c d/s).
+\end{equation}
+For $n\ge2$ split the transition kernel at $\lfloor \frac{n}{2}\rfloor$. For each intermediate point $v$ put $a_v=\max\{d(x,v),d(y,v)\}\ge \frac{d}{2}$ and partition the sum according to the endpoint attaining the maximum. Use the transition probabilities from that endpoint, reversing the walk from $y$ by symmetry of the densities when needed. On the other half of length $k$ the density is bounded by
+\[
+ \frac{C}{V_x(r_n)}(1+a_v/r_n)^{Q}
+\]
+by \eqref{eq:global} and \eqref{eq:center}, since both endpoint distances to $v$ are at most $a_v$, $d\le2a_v$ and $r_k\asymp r_n$. Sum in the first half using Cauchy--Schwarz, the moment \eqref{eq:mom} of order $2Q$ at radius $r_n$ and the probability \eqref{eq:travel}. This gives the asserted upper bound for $p_n$ by \eqref{eq:cross}, and bounded times or $d=0$ follow from the degree bound or \eqref{eq:global}. For $p_{n+1}$ use the same bound at $n+1$ and
+$\Phi(d,n+1)\ge\frac{\Phi(d,n)}{2}$ by testing $2s'$ for each candidate $s'$ at time $n$. This also handles $d=n+1$, when $p_n(x,y)=0$. Both entries vanish for $d>n+1$.
+
+\subsection{Lower bound}
+
+It suffices to treat $1\le d\le n$. Write $z=\frac{d}{s}=\frac{n}{\Psi(s)}$. If $z\le\eta^2$ then $\frac{d}{\eta}\le s$ and
+\[
+        \Psi(d/\eta)\le (d/(\eta s))^2\Psi(s)\le n.
+\]
+Use \eqref{eq:near}. Suppose now that $z>\eta^2$. Fix $b_1>0$ small with $b_1<\frac{\eta^2}{128}$. If $s$ is bounded by a fixed large constant, then $n=\frac{d\Psi(s)}{s}\le C d$ and $\Phi(d,n)\ge c n$ by \eqref{eq:cross}. Follow a shortest path and pad it to time $n$ or $n+1$ with two-step backtracks. Nonholding transitions have a common positive lower bound. The probability is at least $e^{-C n}$ after adjusting the constant. This proves the required lower bound in this case.
+
+Otherwise take
+\[
+             m=\lceil d/(b_1s)\rceil,\qquad
+                 z/b_1\le m\le2z/b_1 .
+\]
+Divide a shortest path into $m$ segments with integral lengths differing by at most one. Around each interior division point take a ball of radius $b_1s$. Assume $s$ sufficiently large in terms of $b_1,\eta$ so that $b_1s\ge2$ and $b_1\Psi(s)\ge8$. Consecutive points selected from the balls, with the endpoints fixed at $x,y$, are at distance at most $4b_1s$.
+
+Each use of the averaged kernel may add one step. Reserve $m$ steps for this purpose, so the combined walk can always be padded to one of the requested lengths. Divide $n-m$ into $m$ integers $n_i$ differing by at most one. Since
+$\frac{b_1\Psi(s)}{2}\le \frac{n}{m}\le b_1\Psi(s)$,
+\[
+ b_1\Psi(s)/4\le n_i\le\Psi(s),\qquad
+ \Psi(4b_1s/\eta)\le(4b_1/\eta)^2\Psi(s)\le n_i .
+\]
+Let $v_0=x,v_1,\ldots,v_m=y$ be the division points. For segment $i$ the averaged kernel in \eqref{eq:near} has density at least $\frac{c}{V_{v_{i-1}}(s)}$ by \eqref{eq:center} since $r_{n_i}\le s$. The ball at each intermediate $v_i$ has mass at least $c' V_{v_i}(s)$ by doubling. On summing over these intermediate balls, each mass cancels the volume factor for the next segment up to a constant. The product of the $m$ averaged transition operators evaluated from $x$ to $y$ has density at least $\frac{c_1^m}{V_x(s)}$ for a fixed $0<c_1<1$. Since $\sum_i n_i=n-m$, the product equals
+\[
+ \prod_{i=1}^m\frac{P^{n_i}+P^{n_i+1}}2
+       =2^{-m}\sum_{j=0}^{m}\binom mj P^{n-m+j}.
+\]
+At least one of these densities is as large as the average. Its time can be extended to $n$ or $n+1$ by at most $m+1$ steps in backtracks at $y$. Hence
+\[
+                 p_n(x,y)+p_{n+1}(x,y)\ge c_2^m/V_x(s).
+\]
+The constant may be decreased to absorb a fixed factor. Because $\frac{n}{\Psi(s)}>\eta^2$, \eqref{eq:vol} gives $s\le C r_n$. Use doubling, $m\le\frac{2z}{b_1}$ and \eqref{eq:cross} to obtain \eqref{eq:HK}.
+
+\subsection{Single times}
+
+In the bipartite case exactly one parity is possible, and for a reachable time $n$ the next entry vanishes. Thus \eqref{eq:HK} suffices. In the other case assumptions (a)--(b) imply that $\inf_x P^b(x,x)>0$ for a common odd $b$, by padding each of the bounded odd walks with backtracks. The same holds for $b-1$ by backtracking. If $n\ge 2b+2$ and $d\le \frac{n}{2}$, apply the two-time lower bound at time $n-b$ and append $b$ or $b-1$ steps at $y$. The resulting bound is valid with the exponent at time $n$ since $\Phi(d,n)\ge\frac{\Phi(d,n-b)}{2}$ by doubling the optimizing radius. For bounded times use any path of the requested length when one exists, including possible holding steps whose positive probabilities have a uniform lower bound here. For $d>\frac{n}{2}$ a path of length $n$ also suffices since $s$ in \eqref{eq:cross} is bounded and $\Phi(d,n)\ge c n$. 
+
+Conversely a uniform single-time lower bound forces (a) by taking $n=1$ on each positive diagonal entry. If the graph is not bipartite it has an odd closed walk, and by connectedness each vertex has one. Let $b_x$ be the least odd return length at $x$. When $b_x>1$, such a shortest odd closed walk cannot have two consecutive mutually inverse steps, since their deletion would shorten it by two. Given any one step, the conditional probability of reversing it at the next step is bounded below by a fixed $c>0$, by (a) and the weight and degree bounds. Consequently
+\[
+              P^{b_x}(x,x)\le(1-c)^{b_x-1}.
+\]
+But the assumed lower bound there is at least $\frac{c'}{V_x(r_{b_x})}\ge c'' b_x^{-\frac{Q}{2}}$ by doubling and \eqref{eq:vol}. This bounds $b_x$ uniformly and gives (b). This proves the single-time criterion under Theorem~\ref{thm:kernel}(i).

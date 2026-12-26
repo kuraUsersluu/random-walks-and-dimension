@@ -1,0 +1,74 @@
+\section{An expansion with constant coefficients}\label{sec:logarithm}
+
+When the partial sum has a logarithmic leading term and a remainder smaller than every inverse logarithmic power, all of the coefficients in \eqref{eq:local} can be evaluated. The shift in $G_n$ includes Euler's constant if the leading series is a multiple of $\log(\frac{1}{1-z})$.
+
+\begin{theorem}\label{thm:logarithm}
+Assume that for some $c>0$ and $B\in\R$,
+\begin{equation}\label{eq:flat}
+     G_n=c\log n+B+O_M((\log n)^{-M})\qquad\text{for every }M>0.
+\end{equation}
+For each fixed $j\ge1$,
+\begin{equation}\label{eq:flatcoefficient}
+      A_{j,n}=c^{j-1}j!\,[s^j]\frac{e^{-\gamma s}}{\Gamma(s)}
+                         +O_{j,M}((\log n)^{-M})
+               \qquad\text{for every }M>0.
+\end{equation}
+Consequently, for every integer $m\ge0$,
+\begin{equation}\label{eq:constantseries}
+    R_n=\sum_{j=0}^m
+             (j+1)!\left([s^j]\frac{e^{\gamma s}}{\Gamma(1-s)}\right)
+             \left(\frac c{G_n}\right)^j
+                   +O_m(G_n^{-m-1}).
+\end{equation}
+In particular
+\[
+     R_n=1-\frac{\pi^2 c^2}{2G_n^2}
+              -\frac{8\zeta(3)c^3}{G_n^3}+O(G_n^{-4}).
+\]
+\end{theorem}
+
+\begin{proof}
+First, \eqref{eq:flat} is equivalent, for a suitable constant $B$, to
+\begin{equation}\label{eq:flatlocal}
+         u_n=\frac{2c}{n}+O_M\left(\frac1{n(\log n)^M}\right)
+               \qquad\text{for every }M>0 .
+\end{equation}
+Indeed $u_{2n}$ is decreasing by its spectral representation with weight $1+t$. To bound it above and below, take its averages over the preceding and following $\lfloor \frac{n}{(\log n)^{M+1}}\rfloor$ even indices. Summing pairs telescopes in $G$. Using \eqref{eq:flat} with exponent $2M+3$ shows that each average equals $\frac{c}{n}+O(\frac{1}{n(\log n)^M})$. Equation \eqref{eq:step} extends this to odd indices, since $G_n=c\log n+O(1)$ implies \eqref{eq:order} with $L=1$. Conversely, summing \eqref{eq:flatlocal} on even indices gives \eqref{eq:flat}, using exponent $M+2$ to estimate the tail of the errors.
+
+Put
+\[
+           V(z)=B-c\gamma+c\log\frac1{1-z},\qquad
+             H(z)=(1+z)(P(z)-V(z)).
+\]
+For every $M>0$, the coefficients of $H$ are $O_M(\frac{1}{n(\log n)^M})$ by \eqref{eq:flatlocal}. They are absolutely summable and $H(1)=H(-1)=0$. At $1$ use the agreement of the partial sums of $P$ and $V$ up to $o(1)$, and at $-1$ take the radial limit using $|P(-r)|\le P(r)=O(\log(\frac{1}{1-r}))$.
+
+We use the following stability property. Multiplying any such $H$ by $P$ or $V$ preserves both the coefficient bounds and the two zeros. Indeed write $h_i$ for the coefficients of $H$ and $b_i$ for those of the multiplier. In either case
+\[
+         |b_i|\le C/(1+i),\qquad
+         |b_i-b_{i+2}|\le C/(1+i)^2
+\]
+by the argument for \eqref{eq:step}. In $\sum_{i\le \frac{n}{2}}h_i b_{n-i}$ subtract $b_n$ for even $i$ and $b_{n-1}$ for odd $i$. The cost in the resulting differences is at most $C n^{-2}\sum_{i\le \frac{n}{2}}i|h_i|$. Since both parity sums of $h$ vanish, the subtracted terms have total absolute value at most $C n^{-1}\sum_{i>\frac{n}{2}}|h_i|$. The remaining convolution with $i>\frac{n}{2}$ costs at most $C\log n\max_{i>\frac{n}{2}}|h_i|$. Each bound has the required order, using the hypothesis with a larger $M$. Finally $H(\pm r)$ tends to zero faster than every inverse power of $\log(\frac{1}{1-r})$, by summing $|h_i|\min(i(1-r),1)$. Thus the product still vanishes at both endpoints.
+
+Factor the difference of powers in
+\[
+           (1+z)\big((P-G_n)^j-(V-G_n)^j\big).
+\]
+Every term has a factor $H$ multiplied by a fixed product of $P,V$ and a power of $G_n=O(\log n)$. By the stability property the coefficient at $n+1$ is $O_{j,M}(\frac{1}{n(\log n)^M})$ for every $M$. In the remaining expression $(1+z)(V-G_n)^j$ we may replace $G_n$ by $c\log n+B$ with the same precision. Indeed the coefficients at $n$ and $n+1$ of each fixed positive power $V^k$ are $O_k(\frac{(1+\log n)^{k-1}}{n})$ by convolution. This reduces the problem to $c^j$ times the model coefficient evaluated in Section~\ref{sec:coefficients}, with error $O_j(n^{-2})$ in that evaluation. Division by \eqref{eq:flatlocal} gives \eqref{eq:flatcoefficient}.
+
+Now apply \eqref{eq:returns} with $m+1$ terms and use $\Gamma(1-s)=-s\Gamma(-s)$. The Taylor series
+\[
+         \frac{e^{\gamma s}}{\Gamma(1-s)}
+               =\exp\left(-\sum_{k\ge2}\frac{\zeta(k)}k s^k\right)
+                         \qquad(|s|<1)
+\]
+follows from Euler's product and gives the displayed coefficients.
+\end{proof}
+
+\begin{example}\label{ex:plane}
+For simple random walk on $\Z^2$, rotating to the two independent sign coordinates gives
+\[
+            p_{2n}=\binom{2n}{n}^2 16^{-n}
+                     =\frac1{\pi n}+O(n^{-2}),\qquad p_{2n+1}=0 .
+\]
+Thus \eqref{eq:flatlocal} holds with $c=\frac{1}{\pi}$. At even times \eqref{eq:constantseries} concerns the actual first return at that time. The normalization by $G_{2n}$ absorbs the constant term in the lattice Green function.
+\end{example}

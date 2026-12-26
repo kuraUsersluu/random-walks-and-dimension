@@ -1,0 +1,83 @@
+\section{Symmetrization over one step}\label{sec:norm}
+
+Let $s=|\frac{2}{q}-1|$. For nonnegative $f\in\ell^q$ with $\|f\|_q=1$ put $F=f^{\frac{q}{2}}$. The two orientations of an edge give the identity
+\begin{equation}\label{eq:cosh}
+ \langle Pf,f^{q-1}\rangle
+    =\sum_{x,y}P(x,y)F(x)F(y)
+           \cosh\left(s\log\frac{F(x)}{F(y)}\right).
+\end{equation}
+We sum over $F(x)F(y)>0$. The weights $P(x,y)F(x)F(y)$ have sum $r=\langle PF,F\rangle\le\rho$. At $s=1$ the sum on the right is
+\[
+         \sum_{F(x)F(y)>0}P(x,y)\frac{F(x)^2+F(y)^2}{2}
+                   \le 1 .
+\]
+For $0\le s\le1$ the function $z\mapsto\cosh(s\arcosh z)$ is increasing and concave on $[1,\infty)$. At $z=\cosh v$, $v>0$, its derivative is $\frac{s\sinh(sv)}{\sinh v}$, decreasing in $v$ since $v\coth v$ increases. If $r>0$, apply Jensen with the weights in~\eqref{eq:cosh} divided by $r$, to the arguments $\cosh(\log(\frac{F(x)}{F(y)}))$. We obtain
+\[
+       \langle Pf,f^{q-1}\rangle
+             \le r\cosh(s\arcosh(1/r))\le\rho\cosh(su).
+\]
+The last inequality follows since $\frac{\cosh(sv)}{\cosh v}$ decreases for $v\ge0$. The bound is immediate when $r=0$.
+
+Set $A=\rho\cosh(su)$. The estimate just obtained reads, with $w=\frac{1}{q}$ and with $z$ any probability on the state space,
+\begin{equation}\label{eq:edge}
+                \sum_{x,y}P(x,y)z(x)^w z(y)^{1-w}\le A .
+\end{equation}
+Indeed use $f=z^{\frac{1}{q}}$ and symmetry. We now pass from this sum over edges to a sum over paths. The two endpoint distributions of a single edge need not agree. Averaging over the $n$ edges of a path makes them agree up to the two ends of the path.
+
+\begin{lemma}\label{lem:paths}
+For $1<q<\infty$, $w=\frac{1}{q}$, and every $n\ge1$,
+\[
+         \|P^n\|_{q\to q}\le
+             \frac{A^n}{w^w(1-w)^{1-w}}\le 2A^n.
+\]
+\end{lemma}
+\begin{proof}
+Take $f,g\ge0$ of norm one in $\ell^q,\ell^{q'}$ respectively. On a finite collection of paths of length $n$ sum the weights
+\[
+                  f(x_0)P(x_0,x_1)\cdots P(x_{n-1},x_n)g(x_n).
+\]
+Suppose their sum $Z$ is positive. Normalize by $Z$ to obtain a probability $Q$. Let $\pi_i$ be the law of $x_i$ and $r_i$ that of $(x_{i-1},x_i)$ under $Q$. Use Shannon entropy $H$ and relative entropy $D(\nu\|\eta)=\sum_x\nu(x)\log(\frac{\nu(x)}{\eta(x)})$ on the support of $\nu$. Put
+\[
+ \begin{aligned}
+    d_i&=D\big(r_i\ \big\|\ \pi_{i-1}(x)P(x,y)\big),\\
+    d'_i&=D\big(r_i\ \big\|\ P(x,y)\pi_i(y)\big).
+ \end{aligned}
+\]
+The two reference measures are probabilities by symmetry. Expanding the entropy of $Q$ successively from the two ends gives
+\[
+  H(Q)+\EE_Q\sum_{i=1}^n\log P(x_{i-1},x_i)
+     \le \min\left\{ H(\pi_0)-\sum_i d_i,\ H(\pi_n)-\sum_i d'_i\right\}.
+\]
+Indeed the conditional entropy of $x_i$ given the past is at most its entropy given $x_{i-1}$, and adding the expected log transition to this last entropy gives $-d_i$. The reverse expansion gives $-d'_i$. Also $\EE_Q\log f(x_0)\le-w H(\pi_0)$ by comparison with $f^q$, and $\EE_Q\log g(x_n)\le-(1-w)H(\pi_n)$. Weighting the two bounds by $w,1-w$ and adding the endpoint terms therefore gives
+\[
+                  \log Z\le -w\sum_i d_i-(1-w)\sum_i d'_i .
+\]
+
+Write $r=n^{-1}\sum_i r_i$ and let $\pi^-,\pi^+$ be its first and second marginals. Put $z=w\pi^-+(1-w)\pi^+$. By joint convexity of relative entropy and expansion of the logarithm,
+\[
+  \frac1n\sum_i d_i
+       \ge D\big(r\ \big\|\ \pi^-(x)P(x,y)\big)
+       =D\big(r\ \big\|\ z(x)P(x,y)\big)-D(\pi^-\|z).
+\]
+The reverse bound uses $P(x,y)z(y)$ and $D(\pi^+\|z)$. Now $\pi^-,\pi^+$ share the part $\frac{\pi_1+\cdots+\pi_{n-1}}{n}$, with remainders $\frac{\pi_0}{n},\frac{\pi_n}{n}$. Joint convexity gives
+\[
+     D(\pi^-\|z)\le\frac1n D(\pi_0\|w\pi_0+(1-w)\pi_n)
+                 \le\frac1n\log\frac1w ,
+\]
+and $D(\pi^+\|z)\le n^{-1}\log(\frac{1}{1-w})$. Combining the bounds yields
+\begin{align*}
+     \log Z+w\log w+(1-w)\log(1-w)
+        &\le n\sum_{x,y}r(x,y)\log
+                 \frac{P(x,y)z(x)^w z(y)^{1-w}}{r(x,y)}\\
+        &\le n\log A
+\end{align*}
+by Jensen and~\eqref{eq:edge}. Exhausting the path space proves the estimate for $\langle f,P^n g\rangle$. Symmetry, positivity and duality prove the lemma.
+\end{proof}
+
+For the exponential rate alone one can also apply~\eqref{eq:cosh} to $f_t=e^{tP}f$ for $f\ge0$. It gives $\frac{\dd}{\dd t}\|f_t\|_q^q\le qA\|f_t\|_q^q$. Hence $\frac{t^n\|P^nf\|_q}{n!}\le e^{tA}\|f\|_q$ by positivity. Taking $t=\frac{n}{A}$ gives the same rate with a factor $O(\sqrt n)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:derivative} apart from sharpness]
+For a group walk, $\|p_n\|_2^{\frac{1}{n}}=p_{2n}(e)^{\frac{1}{2n}}\to\rho$ by the spectral theorem. Indeed every nonzero spectral projection has the same positive diagonal everywhere, by translation invariance. Hence the spectral measure at $e$ sees the full spectrum. Also $\|p_n\|_\infty^{\frac{1}{n}}\to\rho$, since the upper bound follows from the $\ell^2$ norm and the lower bound at even times holds at $e$. At odd times use $p_{2n+1}(g)\ge p_{2n}(e)\mu(g)$ for any fixed $g$ of positive mass.
+
+For $q\ge2$ the norm lies between the two just considered, giving the exact formula. For $1<q<2$ it is at least the $\ell^2$ norm and at most $\|P^n\|_{q\to q}$ by applying $P^n$ to a point mass. Taking logarithms in~\eqref{eq:norm} proves~\eqref{eq:bounds}. Since $\log\cosh v=\frac{v^2}{2}+O(v^4)$ at zero, the upper bound equals $\frac{(2-q)^2 u^2}{4}+o((2-q)^2)$. The derivative of $-q'\log\rho$ at two is $\log\rho$.
+\end{proof}

@@ -1,0 +1,37 @@
+\section{The coefficients at regular variation}\label{sec:coefficients}
+
+Suppose $u_n\sim\frac{2 L(n)}{n}$. The normalized returns on the scale of $n$ have the same limiting integrals as the sequence $\frac{1}{i}$. More precisely, for each continuous function $h$ of compact support in $(0,\infty)$,
+\begin{equation}\label{eq:riemann}
+       \frac1{L(n)}\sum_{i\ge1} p_i h(i/n)
+                \longrightarrow \int_0^\infty h(x)\frac{\dd x}{x}.
+\end{equation}
+Group consecutive indices in pairs and use uniform slow variation. For the functions below, truncation at zero and infinity is justified by \eqref{eq:potter}.
+
+\begin{proof}[Proof of \eqref{eq:constants}]
+For each fixed real $w>0$,
+\begin{equation}\label{eq:limit}
+       \frac{P(1-w/n)-G_n}{L(n)}\longrightarrow -\log w-\gamma .
+\end{equation}
+Indeed after subtraction the limiting integrand in \eqref{eq:riemann} is
+$\frac{e^{-wx}-\one_{\{x\le1\}}}{x}$. The jump at one does not affect the limit, and the numerator is $O_w(x)$ near zero. The integral can be evaluated by taking $p_i=\frac{1}{i}$ for $i\ge1$ in the same calculation. Then the series is $-\log(1-z)$ up to a constant, and the partial sum is the corresponding constant plus $\log n+\gamma+o(1)$.
+
+The convergence in \eqref{eq:limit} extends locally uniformly to the plane cut along $(-\infty,0]$, using the principal logarithm. On each compact subset the functions are eventually analytic and locally bounded by the proof of \eqref{eq:change} with $|w|$ bounded away from zero. Every locally convergent subsequence must have the indicated limit by the identity theorem, so the conclusion follows by normal families.
+
+Apply the contour estimate of Section~\ref{sec:contour} to the difference of
+\[
+ \left(\frac{P(z)-G_n}{L(n)}\right)^j
+                 \quad\text{and}\quad
+ \left(\log\frac1{1-z}-\log n-\gamma\right)^j .
+\]
+At the positive end their difference tends to zero for fixed $w$ and is bounded by a polynomial in $|w|$ independent of $n$. After multiplication by $1+z$, dominated convergence gives a difference of coefficients at $n+1$ equal to $o(\frac{1}{n})$, since the other end contributes $n^{-2+o(1)}$.
+
+The coefficients of the second expression follow from
+\[
+ [z^n] e^{-s(\log n+\gamma)}(1-z)^{-s}
+   =e^{-s(\log n+\gamma)}\frac{\Gamma(n+s)}{\Gamma(n+1)\Gamma(s)}
+   =\frac1n\left(\frac{e^{-\gamma s}}{\Gamma(s)}+O(1/n)\right),
+\]
+uniformly on a fixed small circle about $s=0$, by Stirling's formula. The same estimate holds at $n+1$ with the displayed normalization. Extracting $j![s^j]$, adding and dividing by $u_n\sim \frac{2L(n)}{n}$ gives \eqref{eq:constants}. This completes the proof of Theorem~\ref{thm:local}.
+\end{proof}
+
+When $u_n$ is regularly varying of index $-1$ one may take $L_0(n)=\frac{nu_n}{2}$ in \eqref{eq:constants}, extending it by constant interpolation. This choice is slowly varying. Indeed $\frac{u_{n+1}}{u_n}\to1$ follows from the adjacent comparison in Section~\ref{sec:rigidity} below. Since $L_0(n)\asymp L(n)$ and $[s^2]\frac{e^{-\gamma s}}{\Gamma(s)}=0$, this proves the implication from right to left in \eqref{eq:rigidity}.

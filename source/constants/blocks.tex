@@ -1,0 +1,78 @@
+\section{Choosing the longest block of small probability}\label{sec:blocks}
+
+Fix $\theta>0$ and put
+\[
+            q_m=\PP\big(-\log p_m(X_m)\le\theta m\big).
+\]
+We show that a large atom at time $n$ forces many $q_m$ to be large. Constants implicit in $\lesssim$ are absolute unless a parameter is indicated as a subscript.
+
+\begin{lemma}\label{lem:local}
+Fix $0<\epsilon<\frac{1}{100}$. For $n\ge1$ put
+\[
+                   U=a_n+\sqrt{\theta n},\qquad M=U/\theta .
+\]
+If $\epsilon^{-10}\le M\le\epsilon^{10} n$, then at least $\frac{\epsilon M}{2}$ distinct integers $m$ in $[\epsilon M,3M]$ satisfy
+\begin{equation}\label{eq:local}
+            q_m\ge
+               \exp\left(-\left(\tfrac14+8\epsilon\right)
+                               \frac{a_n^2}{n\theta}-8\epsilon\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $e^{-z}$ for the right side of~\eqref{eq:local}. Suppose the conclusion fails. Let $l=\lceil \frac{2}{\epsilon}\rceil$. For each $i=1,\ldots,l$ choose an integer $m_i\in[i\epsilon M,(i+1)\epsilon M)$ with $q_{m_i}<e^{-z}$. This is possible since each interval has at least $\frac{\epsilon M}{2}$ integers. Put $m_0=0$. We have
+\[
+        m_i-m_{i-1}\le2\epsilon M,\qquad
+                2M\le m_l\le3M<n .
+\]
+
+For each $m_i>0$ test the $\lfloor \frac{n}{m_i}\rfloor$ consecutive full blocks from the beginning of the path. Call a tested block small when its product $x$ satisfies $p_{m_i}(x)<e^{-\theta m_i}$. Fix an endpoint of mass $e^{-a_n}$. If there is any small block, choose one of greatest length, breaking ties by the earliest position.
+
+For a specified choice of such a block of length $m_i$, $i<l$, all blocks tested at length $m_{i+1}$ must fail to be small. At most two of these overlap the chosen block. The rest involve only increments outside it and are independent of one another. Given all the outside increments, the prescribed endpoint determines the product in the chosen block. Hence the probability of this endpoint with this choice of block is at most
+\begin{equation}\label{eq:two}
+       e^{-\theta m_i} q_{m_{i+1}}^{\,\lfloor n/m_{i+1}\rfloor-2}
+          \le \exp\left(-\theta m_i-\frac{nz}{m_{i+1}}+3z\right).
+\end{equation}
+If there is no small block, the right hand side with $i=0$ bounds the probability, by the tests at length $m_1$. For a specified small block of length $m_l$, use $e^{-\theta m_l}\le e^{-2U}$.
+
+We now estimate the two costs in~\eqref{eq:two}. The choice of $z$ gives
+\[
+        2\sqrt{\theta n z}
+             =\sqrt{a_n^2+32\epsilon(a_n^2+\theta n)}
+                      \ge a_n+5\epsilon U ,
+\]
+by squaring and using $U^2\le2(a_n^2+\theta n)$. Also $z\le \frac{U^2}{\theta n}=(\frac{M}{n})U\le\epsilon^{10}U$. Thus
+\[
+       \theta m_i+\frac{n z}{m_{i+1}}-3z
+          \ge 2\sqrt{\theta n z}-2\epsilon U-3z
+          \ge a_n+2\epsilon U .
+\]
+The number of possible choices, including the empty choice, is at most $1+\frac{3n}{\epsilon^2 M}$. Since $\frac{n}{M}\le U$ and $U\ge \frac{n}{M}\ge\epsilon^{-10}$, summation gives
+\[
+              e^{-a_n}\le(1+3U/\epsilon^2)e^{-a_n-2\epsilon U}
+                             < e^{-a_n},
+\]
+a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:sum}
+For $b>\frac{1}{4}$ there is $\eta_b>0$ with the following property. For $1\le T\le N$ let $\mathcal N\subset [T,N]$ be a set of integers meeting each interval $[2^j,2^{j+1})$ in at most one integer. Then
+\begin{equation}\label{eq:sum}
+ \sum_{n\in\mathcal N}\exp\left(-b\frac{a_n^2}{n\theta}\right)
+     \lesssim_b 1+\frac{\theta+\theta^{-1}}T
+                +\sum_{\eta_b\sqrt{T/\theta}\le m\le N}\frac{q_m}m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $\epsilon$ as in Lemma~\ref{lem:local} with $\frac{1}{4}+8\epsilon<b$. If $M<\epsilon^{-10}$, then $n<\epsilon^{-20}\theta$. If $M>\epsilon^{10}n$, then either $n<\frac{4\epsilon^{-20}}{\theta}$ or $a_n>\frac{\epsilon^{10}n\theta}{2}$. The number of indices with the first two numerical upper bounds on $n$ is $O_\epsilon(1+\frac{\theta+\theta^{-1}}{T})$ by the spacing of $\mathcal N$. When $a_n>\frac{\epsilon^{10}n\theta}{2}$ the summand is at most $\frac{C_\epsilon}{n\theta}$, giving the same total bound.
+
+For the remaining $n$ put $x=\frac{a_n^2}{n\theta}$. When $\epsilon M\le m\le3M$, one has
+\[
+           \frac{n}{\theta m^2}\gtrsim\frac1{1+x}.
+\]
+Lemma~\ref{lem:local} therefore gives
+\[
+          e^{-b x}\lesssim_b\sum_{\epsilon M\le m\le3M}
+                                       \frac{q_m}m\frac{n}{\theta m^2},
+\]
+using boundedness of $(1+x)e^{-(b-\frac{1}{4}-8\epsilon)x}$. These indices satisfy $\epsilon\sqrt{\frac{T}{\theta}}\le m\le N$. For a fixed $m$, all contributing $n$ satisfy $n\le\frac{\theta m^2}{\epsilon^2}$, so their sum is $O_\epsilon(\theta m^2)$. Interchange the two sums to obtain~\eqref{eq:sum}.
+\end{proof}

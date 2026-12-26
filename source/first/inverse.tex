@@ -1,0 +1,93 @@
+\section{The product of a tail and a renewal function}\label{sec:inverse}
+
+The following version separates the analytic input from the probabilistic model. For positive functions on the half-line, regular variation uses the ratios at real arguments $ax,x$.
+
+\begin{proposition}\label{prop:inverseprop}
+On $[0,\infty)$ let $G$ be nonnegative, nondecreasing, locally bounded and eventually positive. Let
+$dS=\beta\delta_0+s(t)\,dt$ with $\beta\ge0$ and $s$ nonnegative, nonincreasing and locally integrable on $[0,\infty)$. Suppose
+\begin{equation}\label{eq:integrated}
+      \int_{[0,x]}G(x-y)\,dS(y)\sim x .
+\end{equation}
+Then $G(x)s(x)$ has a limit if and only if $G\in{\rm RV}_\alpha$ for some $0\le\alpha\le1$. In that case the limit is $H(\alpha)$.
+\end{proposition}
+
+Here and below $S(x)=S([0,x])$. Two positive measures $dG,dS$ on the half-line with convolution equal to Lebesgue measure give equality in \eqref{eq:integrated} when $G(x)=dG([0,x])$. In the discrete renewal case extend $s_n,G_n$ as step functions using integer parts. With $\beta=0$ the integral equals
+\[
+    \sum_{j\le x}p_j\int_0^{x-j}s_{\lfloor y\rfloor}\dd y
+      =\int_0^x\sum_{j\le t}p_j s_{\lfloor t\rfloor-j}\dd t=x
+\]
+by \eqref{eq:generating}. For a nondecreasing sequence the definition of regular variation by integer arguments agrees with that for the step function, by squeezing each dilation between two nearby dilations.
+
+\begin{proof}
+The values of \eqref{eq:integrated} at $x$ and $2x$ give
+\begin{equation}\label{eq:productbounds}
+        (1-o(1))x\le G(x)S(x)\le (2+o(1))x.
+\end{equation}
+In particular any index of regular variation of $G$ belongs to $[0,1]$.
+
+\paragraph{From regular variation to the product.}
+Assume $G\in{\rm RV}_\alpha$. The measures $\nu_x$ with
+$\nu_x([0,t])=\frac{G(x)S(xt)}{x}$ are bounded on compact intervals, by \eqref{eq:integrated} at $x(1+t)$. Take a vaguely convergent subsequence with limit $\nu$. For each continuity point $u>0$ of its cumulative function,
+\[
+ u=\lim_x \int_{[0,u]}\frac{G(x(u-y))}{G(x)}\,d\nu_x(y)
+   =\int_{[0,u]}(u-y)^\alpha\,d\nu(y).
+\]
+Indeed the integrands converge uniformly away from the right endpoint by monotonicity and continuity of the power function. The discarded interval has arbitrarily small mass. For $\alpha<1$ integrate both sides against $(w-u)^{-\alpha}\,du$ on $(0,w)$. The beta integral gives
+\[
+ \frac{w^{2-\alpha}}{(1-\alpha)(2-\alpha)}
+  = \mathrm B(1+\alpha,1-\alpha)\int_{[0,w]}(w-y)\,d\nu(y).
+\]
+Taking a right derivative shows that
+$\nu([0,w])=\frac{H(\alpha) w^{1-\alpha}}{1-\alpha}$. Here
+$\mathrm B(1+\alpha,1-\alpha)=\frac{1}{H(\alpha)}$ by the beta integral and Euler's reflection formula. For $\alpha=1$ the preceding convolution identity is continuous in $u$ and gives $\nu=\delta_0$ by differentiation. Thus all subsequences give the same limit. Averaging $s$ on $[(1-\epsilon)x,x]$ and $[x,(1+\epsilon)x]$ bounds $G(x)s(x)$ above and below by difference quotients of $\nu_x([0,\cdot])$ at one. Pass to the limit and then let $\epsilon\downarrow0$.
+
+\paragraph{The zero limit.}
+Suppose $G(x)s(x)\to0$. By \eqref{eq:productbounds}, $xs(x)=o(S(x))$. For $a>1$,
+$S(ax)-S(x)\le(a-1)xs(x)$, so $S$ varies slowly. By \eqref{eq:integrated} at $(1+\epsilon)x$,
+\[
+ (1-o(1))x\le G(x)S(x)
+ \le ((1+\epsilon)+o(1))x\,S(x)/S(\epsilon x).
+\]
+Consequently $G(x)\sim \frac{x}{S(x)}$.
+
+\paragraph{A positive limit and its scaling equation.}
+Suppose $G(x)s(x)\to h>0$. By \eqref{eq:productbounds},
+$s(x)\asymp \frac{S(x)}{x}$ for large $x$, where $\asymp$ denotes bounds by positive constant multiples. Integrating $\frac{S'}{S}\ge\frac{\delta}{x}$ for a suitable $0<\delta<1$ gives
+\begin{equation}\label{eq:weakscale}
+       1\le G(R)/G(r)\le C (R/r)^{1-\delta}
+            \qquad(R\ge r\ge x_0).
+\end{equation}
+Along any sequence $x\to\infty$ we may select a subsequence on which $\frac{G(xt)}{G(x)}$ converges at the continuity points of a nondecreasing function $g$ on $(0,\infty)$. This follows by selection at rational arguments and monotonicity. The bounds \eqref{eq:weakscale} pass to $g$, taken right continuous, and $g(t)>0$ for $t>0$. In \eqref{eq:integrated} at $xu$ the part $y<x_0$ contributes $O_u(G(x))=o(x)$. For $y=xt\ge x_0$, the product $G(xu-xt)s(xt)$ is bounded by $C_u(1+t^{\delta-1})$. Hence
+\begin{equation}\label{eq:limitfunctional}
+            \int_0^u\frac{g(t)}{g(u-t)}\,dt=u/h,\qquad u>0.
+\end{equation}
+Pairing $t$ and $u-t$ shows $h\le1$. Equality forces $g$ constant for every subsequential limit. This gives slow variation.
+
+For $h<1$ we detail the comparison, adapting Steps 4--7 of \cite{Kevei}. First, $g(0+)=0$, since otherwise the ratio of the integral to $u$ would tend to one at zero. Set $g(0)=0$. By Tonelli's theorem applied to \eqref{eq:limitfunctional},
+\[
+ I(u)=\int_{[0,u)}\frac{dg(t)}{g(u-t)}=1/h
+                     \quad\text{for almost every }u>0.
+\]
+An atom at $t>0$ would make $I(u)$ arbitrarily large just to its right. Therefore $g$ is continuous and $g(1)=1$. Fatou's lemma along good arguments increasing to $u$ gives $I(u)\le\frac{1}{h}$ everywhere. The left averages of $I$ at $u$ replace the integrand $\frac{1}{g(v)}$, $v=u-t$, by
+\[
+ \frac1\epsilon\int_{(v-\epsilon)_+}^{v}\frac{dw}{g(w)}
+  \le\frac1v\int_0^v\frac{dw}{g(w)}
+  \le \frac{C}{g(v)},
+\]
+using monotonicity and \eqref{eq:weakscale} for $g$. Dominated convergence gives equality $I(u)=\frac{1}{h}$ for every $u>0$.
+
+In fact $g$ is strictly increasing. If $(a,b)$ is a maximal open interval of constancy, then $a>0$ and $a$ lies in the support of $dg$. On $(a,b)$ the integral $I(u)$ uses only $[0,a]$, with nonincreasing integrands in $u$. Equality of all these integrals forces $g(u-t)$ constant in $u\in(a,b)$ for $dg$-almost every $t\le a$, by first taking rational arguments. Letting such $t$ tend to $a$ contradicts $g(0)=0<g(b')$ for $0<b'<b-a$.
+
+\paragraph{Comparison at a single argument.}
+Suppose $g_1,g_2$ satisfy the same equations and $g_1\le g_2$ on $[0,1]$, with $g_1(1)=g_2(1)=1$. On $[0,1]$ the probability measure $dg_1$ puts more mass to the right in stochastic order. Thus
+\[
+ \frac1h=\int\frac{dg_1(t)}{g_1(1-t)}
+ \ \ge\ \int\frac{dg_1(t)}{g_2(1-t)}
+ \ \ge\ \int\frac{dg_2(t)}{g_2(1-t)}=\frac1h.
+\]
+The second inequality follows by integrating the upper level sets of the increasing integrand. The first is strict if the functions differ anywhere, since $dg_1$ charges every open interval. Hence $g_1=g_2$ on $[0,1]$.
+
+Fix $a>1$ and take the original subsequence to attain $\limsup_{x\to\infty}\frac{G(ax)}{G(x)}$. Its limit $g$ satisfies $\frac{g(at)}{g(a)}\le g(t)$ for all $t>0$. Both sides solve the same equation, so they agree on $[0,1]$. Using the liminf gives the reversed inequality and the same identity. For either choice, put $\alpha=\frac{\log g(a)}{\log a}$. Iteration and monotonicity give $g(t)\asymp t^\alpha$ on $(0,1]$, with $0<\alpha<1$ by strict increase and \eqref{eq:weakscale}.
+
+Let $\gamma$ solve $H(\gamma)=h$. The function $t^\gamma$ solves \eqref{eq:limitfunctional} by the beta integral. If $\alpha\ne\gamma$, then $\frac{g(t)}{t^\gamma}$ tends to zero or infinity at zero. At the first point $t_0\in(0,1]$ where this ratio equals one, the two functions are ordered on $[0,t_0]$ and touch at $t_0$. Rescaling to $[0,1]$ contradicts comparison. Thus both the limsup and liminf are $a^\gamma$. This works for every $a>1$ and proves the proposition.
+\end{proof}

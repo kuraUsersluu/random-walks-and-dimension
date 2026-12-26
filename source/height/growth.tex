@@ -1,0 +1,70 @@
+\section{Polynomial growth of the base}\label{sec:growth}
+
+Write $K$ for the transition matrix on $G$ and $B_G(r)$ for the word ball of radius $r$ about $e$, including its boundary. The energy and all norms in this section use counting measure. For a finitely supported function $u$ set
+\[
+ \cE_K(u)=\langle u,(I-K)u\rangle
+  =\frac{1}{2|S|}\sum_{x\in G}\sum_{s\in S}|u(xs)-u(x)|^2 .
+\]
+For a nonempty finite set $U$ write $K_U$ for the restriction killed on leaving $U$, and put
+\[
+ \lambda(U)=\inf\{\cE_K(u): \supp u\subseteq U,\ \|u\|_2=1\}.
+\]
+The operator norm of $K_U$ is $1-\lambda(U)$, since the absolute value of its quadratic form is bounded by the form evaluated on $|u|$.
+
+\begin{lemma}\label{lem:base}
+If $|B_G(r)|\asymp r^D$ for $r\ge1$, then
+\[
+ \lambda(U)\ge c |U|^{-2/D},
+ \qquad \lambda(B_G(r))\le C r^{-2},\qquad
+ \sup_{x,y\in G}K^j(x,y)\le C (1+j)^{-D/2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $A_r u$ be the average of $u(xz)$ over $z\in B_G(r)$. For a fixed $z$, telescope along a word for $z$ of length at most $r$. The triangle inequality in $\ell^2$ and invariance of counting measure under right translations give
+$\|u-u(\cdot z)\|_2\le r(2|S|\cE_K(u))^{\frac{1}{2}}$.
+Since $\|A_r u\|_\infty\le \frac{\|u\|_1}{|B_G(r)|}$, splitting $\langle u,u\rangle$ using $A_ru$ gives
+\begin{equation}\label{eq:nash}
+ \|u\|_2^2\le C r^2\cE_K(u)+C r^{-D}\|u\|_1^2 .
+\end{equation}
+Take $r=C_0|U|^{\frac{1}{D}}$ for a large fixed $C_0$ and use $\|u\|_1^2\le |U|\|u\|_2^2$ on $U$. This proves the lower bound. For the ball use the function $(1-\frac{|x|}{r})_+$, with $|x|$ denoting word length. Its energy is at most $Cr^{D-2}$ and its squared norm is at least $cr^D$.
+
+Let $A=\frac{I+K}{2}$, $u_i=A^i\one_e$ and $z_i=\|u_i\|_2^2$. As $\|u_i\|_1=1$, taking $r=(\frac{2C}{z_i})^{\frac{1}{D}}$ in \eqref{eq:nash}, with $C\ge1$, yields
+\[
+ z_i-z_{i+1}=\langle u_i,(I-A^2)u_i\rangle
+ \ge \tfrac12\cE_K(u_i)\ge c z_i^{1+2/D}.
+\]
+The first inequality follows from $0\le A\le I$. Convexity gives $z_{i+1}^{-\frac{2}{D}}-z_i^{-\frac{2}{D}}\ge c'$, so $z_i\lesssim(1+i)^{-\frac{D}{2}}$. The even diagonals of $K$ decrease, and for $i\ge1$ exactly half the binomial mass of $A^{2i}$ is at even powers. Hence $K^{2i}(e,e)\le 2 z_i$. Splitting any $j$ into two times differing by at most one and using Cauchy--Schwarz gives the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+For a base group $G$ as in Section~\ref{sec:results} and every even $N$,
+\begin{equation}\label{eq:contain}
+ p_N\ge q^{-|U|}|U|^{-1}(1-\lambda(U))^N
+\end{equation}
+for every finite nonempty $U\subset G$. For every $v\ge1$,
+\begin{equation}\label{eq:count}
+ \PP(R_N=v,\ Y_N=e)
+ \le |S|^{2(v-1)}\sup_{|U|=v}(1-\lambda(U))^N
+\end{equation}
+when $v$ is integral.
+\end{lemma}
+\begin{proof}
+The trace of $K_U^N$ is at least $(1-\lambda(U))^N$ by evenness. Take a vertex attaining at least the mean diagonal and translate $U$ so that this vertex is $e$. On paths staying there $q^{-R_N}\ge q^{-|U|}$. Apply \eqref{eq:weight}. Conversely the visited set is connected and contains $e$. Each such set of $v$ vertices is determined by a word of length $2(v-1)$ tracing a spanning tree from $e$ and back. For each set the killed diagonal is at most the stated operator norm to power $N$. Summing gives \eqref{eq:count}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+Let $N$ be even and $\alpha=\frac{D}{D+2}$. In \eqref{eq:contain} take $U=B_G(N^{\frac{1}{D+2}})$. Lemma~\ref{lem:base} yields $p_N\ge e^{-C N^\alpha}$ for large $N$. For a fixed small $\epsilon>0$ put $v_0=\epsilon N^\alpha$. By \eqref{eq:count} and \eqref{eq:weight},
+\[
+ p_N\le q^{-v_0}
+       +v_0\exp\big(2v_0\log |S|-cN v_0^{-2/D}\big).
+\]
+As $Nv_0^{-\frac{2}{D}}=\epsilon^{-\frac{2}{D}}N^\alpha$, choosing $\epsilon$ small proves
+\begin{equation}\label{eq:cost}
+ c N^\alpha\le f(N)\le C N^\alpha .
+\end{equation}
+Interpolation extends these bounds to every real $N\ge2$, with adjusted constants. The lower bound on the central distances now follows from \eqref{eq:bulk} and \eqref{eq:gainbetter}. For the upper bound use \eqref{eq:traversal} and \eqref{eq:weight} to obtain
+\[
+ \PP_N(H_N>3v)\le \exp(CN^\alpha-v\log q).
+\]
+Take $v$ a sufficiently large multiple of $N^\alpha$. The odd case follows by \eqref{eq:odd}.
+\end{proof}

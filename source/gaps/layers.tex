@@ -1,0 +1,110 @@
+\section{Layers, masses and resistance}\label{sec:layers}
+
+We now construct the graphs in Theorems~\ref{thm:sharp} and~\ref{thm:main}. In version (i) the graph is bipartite. Version (ii) uses triangles to control the negative spectrum. Set $a=D-1$. A block of depth $d$ consists of layers in the order
+\[
+      +_0,+_1,\ldots,+_d,-_d,\ldots,-_1,-_0,
+\]
+with $Da^r$ vertices at each sign of depth $r$. From $+_{r-1}$ to $+_r$ give each vertex on the left $a$ children and each child one parent. Reverse this rule on the decreasing side. Join the two central layers $+_d,-_d$ by one of the rules below. Order the blocks in a half-line, joining the last layer of one block to the first of the next by a perfect matching. A single vertex $o$ precedes all blocks and is joined to all $D$ vertices of the first layer.
+
+\paragraph{Version (i).}
+Allow $d\ge0$. Index the central layers cyclically modulo $Da^d$ and join each index on the left to the indices with offsets $0,\ldots,a-1$ on the right. The central graph is connected since the offsets include zero and one.
+
+\paragraph{Version (ii).}
+Use $d\ge1$. In both central layers give consecutive indices to each group of $a$ siblings. Within each group use a perfect matching when $a$ is even and a cycle when $a$ is odd. Write $h=1$ or $2$ for the resulting degree. Join the two central layers using offsets $1,\ldots,a-h$. In particular offset one sends the last child of each group to the next opposite group and the others to their own opposite group. Every group is connected through its parent, so the block is connected. Each central vertex lies in a triangle with its parent and a sibling. In the bipartite version put $h=0$.
+
+These rules give simple $D$-regular graphs. Every suffix of complete blocks is connected and the blocks are finite, so there is only one end. Here and below $P$ denotes the simple random walk operator on the whole graph.
+
+\begin{lemma}\label{lem:negative}
+In the nonbipartite version $P\ge(-1+\delta_D)I$ on counting $\ell^2$.
+\end{lemma}
+\begin{proof}
+Let $C$ consist of all central layers. For finitely supported real $v$, put
+\[
+ S(v)=\sum_{\{x,y\}}|v(x)+v(y)|^2=D\langle v,(I+P)v\rangle
+\]
+with each edge counted once. On a triangle, twice the value at a vertex is the sum of the two incident edge sums minus the opposite edge sum. The triangles above have bounded multiplicity, so $\|v\one_C\|_2^2\le C_D S(v)$.
+
+Removing the central layers leaves a forest. Between consecutive centers there are pairs of trees joined by a single matching edge at their roots. The first component is a tree. On a forest of maximum degree $D$ the adjacency norm is at most $2\sqrt a$. Indeed, orient each tree away from a root and sum $2|uv|\le a^{-\frac{1}{2}}u^2+a^{\frac{1}{2}}v^2$ with $u$ the parent value. Even at the root the coefficient is at most $\frac{D}{\sqrt a}\le2\sqrt a$. Consequently
+\[
+ (D-2\sqrt a)\|v\one_{C^c}\|_2^2
+ \le S(v\one_{C^c})
+ \le 2S(v)+4D\|v\one_C\|_2^2 .
+\]
+Since $D>2\sqrt a$, this proves the claim by density.
+\end{proof}
+
+\subsection{The projected walk}
+
+Number the layers by $x=0,1,\ldots$, starting with $o$. At any vertex the counts of neighbors in each layer depend only on its own layer. Thus the projection is a Markov chain with possible holding, with reversible mass $m_x$ equal to the size of layer $x$ and conductance $c_x$ equal to the number of edges between $x$ and $x+1$ divided by $D$. Denote its transition operator by $J$. Since layer zero is a singleton, this projection preserves all visits to the root. We have $m_0=c_0=1$, $m_1=D$ and
+\[
+                         R(x)=\sum_{0\le y<x}c_y^{-1}
+\]
+is the series resistance from layer zero to layer $x$. The links between blocks have conductance one. Within a block the successive conductances are
+\[
+                   a,\ldots,a^d,\ (a-h)a^d,\ a^d,\ldots,a.
+\]
+The increasing and decreasing lists are empty at $d=0$. The resistance within any one block is uniformly bounded. The restriction to layer-constant functions is isometric to $\ell^2(m)$, so Lemma~\ref{lem:negative} applies to $J$ and all its compressions in version (ii).
+
+Use large blocks of depths $d_i\ge1$, $i=1,2,\ldots$. Between large blocks $i$ and $i+1$ put $t_i\ge1$ short blocks, of depth zero in (i) and depth one in (ii). The first block is large. Each short block, including its right link, has resistance
+\[
+ C_*=\begin{cases}
+  1+\frac1a,&\text{in (i)},\\
+  1+\frac2a+\frac1{(a-h)a},&\text{in (ii)}.
+ \end{cases}
+\]
+Let $x_i$ be the layer $+_{d_i}$ in the $i$th large block. Write
+\begin{equation}\label{eq:parameters}
+ r_i=R(x_i),\qquad \ell_i=r_{i+1}-r_i=C_* t_i+O_D(1),\qquad
+ M_i=\frac{2D(a^{d_i+1}-1)}{a-1}.
+\end{equation}
+Here $M_i$ is the total mass of the block and $m_{x_i}\asymp M_i$. For any layer $x$ in it at depth $r$, on either side, the geometric series of resistances gives
+\begin{equation}\label{eq:within}
+ |R(x)-r_i|\le C_D a^{-r},\qquad
+ \sum_{x\ {\rm in\ block}\ i} m_x |R(x)-r_i|^2\le C_D .
+\end{equation}
+
+
+\subsection{The scale of a block}
+
+The logarithm of the mass, the gap to the next logarithm and the natural time for the block will be denoted by
+\[
+     b_i=\log M_i,\qquad A_i=b_{i+1}-b_i,\qquad T_i=M_i\ell_i .
+\]
+A large value of $A_i$ delays the time at which the contribution of block $i+1$ catches up with that of block $i$. The increment $\ell_i$ controls how much weight is lost on requiring a first return.
+
+Here are the separation assumptions used in the next two sections. For some $c>0$,
+\begin{equation}\label{eq:general}
+ \begin{gathered}
+ b_i\to\infty,\qquad b_{i+1}\sim b_i,\qquad r_i\sim c b_i,\\
+ \frac{\min(A_{i-1},A_i,A_{i+1})}{\log w_i}\longrightarrow\infty,\qquad
+ w_i=2+A_i+\ell_{i-1}+\ell_i+\ell_{i+1}.
+ \end{gathered}
+\end{equation}
+We take $A_i>0$ eventually. In particular $\ell_i=o(r_i)$, $A_i\to\infty$ and $\ell_i\ge1$. Both $\frac{T_i}{T_{i-1}}$ and $\frac{T_{i+1}}{T_i}$ grow faster than every fixed power of $w_i$. For example, the masses can have $b_i\sim B i^\gamma$ with $A_i\asymp i^{\gamma-1}$, $\gamma>1$. We will also use gaps as small as a constant times $\sqrt{E(b_i)}$.
+
+\begin{lemma}\label{lem:cumulative}
+For $k=1,2$ and all large $i$,
+\begin{equation}\label{eq:rows}
+            \sum_{y<x_i}m_y(r_i-R(y))^k\le C M_{i-1}\ell_{i-1}^k .
+\end{equation}
+For every integer $n\ge1$,
+\begin{equation}\label{eq:stairs}
+     r_i-C\frac{M_{i-1}\ell_{i-1}^2}{n}
+           \le G_n\le r_i+C\frac n{M_i}.
+\end{equation}
+In particular $G_n\sim c\log n$.
+\end{lemma}
+\begin{proof}
+The mass up to the end of block $i$ is $O(M_i)$. Indeed the $M_i$ grow at least geometrically eventually, and the intervening short blocks through block $i$ have total mass $O(r_i)$. In the sum on the left of \eqref{eq:rows} for $i+1$, the layers strictly before $x_i$ contribute at most twice the preceding sum plus $C M_i\ell_i^k$. The remainder of block $i$ costs $O(M_i\ell_i^k)$ and the short blocks cost $O(\ell_i^{k+1})$. On the increasing side of block $i+1$, each summand is bounded by \eqref{eq:within}, and there are $O(b_{i+1})$ layers. Thus the new sum is at most twice the preceding one plus $C M_i\ell_i^k$. Since $\frac{M_i\ell_i^k}{M_{i-1}\ell_{i-1}^k}\to\infty$, iteration gives \eqref{eq:rows}.
+
+Kill the layer chain at $x_i$ and denote its return probabilities by $\bar p_v$. Its Green column at zero is $r_i-R(y)$ for $y<x_i$. Indeed the potential vanishes at $x_i$ and has unit flux across each link. With $m_0=1$, the Green matrix and its square at zero give
+\[
+ \sum_{v\ge0}\bar p_v=r_i,\qquad
+ \sum_{v\ge0}(v+1)\bar p_v=\sum_{y<x_i}m_y(r_i-R(y))^2.
+\]
+The tail after $n$ is bounded by the second expression divided by $n$. On the other hand, conditioning at the first visit to $x_i$ gives $0\le p_v-\bar p_v\le \frac{1}{m_{x_i}}$ since reversibility gives $J^k(x_i,0)=\frac{J^k(0,x_i)}{m_{x_i}}$. This proves \eqref{eq:stairs}. For $M_i\le n<M_{i+1}$ use the lower bound at $i$ and the upper bound at $i+1$ to get
+\begin{equation}\label{eq:coarse}
+         r_i-o(1)\le G_n\le r_{i+1}+O(1).
+\end{equation}
+Both endpoints are asymptotic to $c\log n$.
+\end{proof}

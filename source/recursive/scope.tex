@@ -1,0 +1,41 @@
+\section{Entropy orders and the limits of the estimates}\label{sec:scope}
+
+For a fixed order $q\ne1$ let $H_q(n)$ denote the R\'enyi entropy of $X_n$, using
+\[
+ H_q(n)=\frac{1}{1-q}\log\sum_{x:\,\PP(X_n=x)>0}\PP(X_n=x)^q,\qquad
+ H_\infty(n)=-\log\max_x\PP(X_n=x)
+\]
+for $0\le q<\infty$ and for $q=\infty$, respectively. Set $H_1(n)=H(n)$.
+
+\begin{corollary}\label{cor:renyi}
+For the simple walk in Theorem~\ref{thm:main},
+\[
+ \lim_{n\to\infty}\frac{\log H_q(n)}{\log n}
+    =\begin{cases}
+      1 & 0\le q<1,\\
+      \beta & q=1,\\
+      \gamma & 1<q\le\infty .
+    \end{cases}
+\]
+For $0\le q<1$ the entropy has order $n$.
+\end{corollary}
+\begin{proof}
+Given the simple cursor path on the line, the field $f$ consists of independent uniform bits on the visited interval. For $0<q<1$, projecting to $f$ decreases the sum of $q$th powers and conditioning before taking that sum gives a lower bound by concavity. Thus
+\[
+      \exp((1-q)H_q(n))
+          \ge \EE 2^{(1-q) Z_n}
+          =\big(\cosh((1-q)\log2)\big)^n ,
+\]
+since the number of visited sites is at least the final signed position $Z_n$. The case $q=0$ follows by a limit. All orders are bounded above by $n\log32$. For $1<q<\infty$, the elementary inequalities
+\[
+      \tfrac12 H_2(n)\le H_\infty(n)\le H_q(n)
+                  \le \tfrac{q}{q-1}H_\infty(n),\qquad H_\infty(n)\le H_2(n)
+\]
+follow by using the maximum atom in the power sums. Since $H_2(n)=R(n)$, the result follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+For $\gamma<\beta$ the exponent has two distinct jumps at order one, even for a fixed graph and a fixed step law. The comparison above is for fixed $q$. In fact for $q<1$ its lower bound on $\frac{H_q(n)}{n}$ tends to zero as $q$ increases to one, while for $q>1$ its upper bound in terms of $H_\infty$ diverges as $q$ decreases to one. Bounds uniform in $q$ near one would require estimates on the distribution of $-\log\PP(X_n=x)$ under the walk. Finite-time concavity in the time variable is a separate issue, treated in \paperref{support}{thm:entropy}.
+
+The three powers in Theorem~\ref{thm:main} are logarithmic exponents. Two distinct estimates lose information below this precision. The separation of scales makes the product of the colouring costs subpolynomial, but replacing a radius by its preceding scale can lose an unbounded factor. The moment argument also uses a strictly larger power to sum over all scales. At the lower endpoint of the return interval, \paperref{bubbles}{thm:finite} gives two-sided constant bounds for all three quantities when $\beta>\frac{1}{2}$, using a different group. A constant-factor version of the present proof at the upper endpoint would require both a uniform estimate for writing many scales together and control of the constants under unbounded iteration.
+
+Finally, the independent bits recorded on the line already force entropy of order at least $\sqrt n$. The construction therefore reaches the full return interval for each $\beta\ge\frac{1}{2}$ below one, while the argument supplies no examples below this entropy threshold. The roles of speed and entropy can be separated by taking products, as in \paperref{triples}{thm:open}. The Hilbert compression of the groups in Theorem~\ref{thm:main} is computed in \paperref{reccompression}{thm:main}.

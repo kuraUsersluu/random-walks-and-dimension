@@ -1,0 +1,130 @@
+\section{Two harmonic functions from a single sequence}\label{sec:limit}
+
+\subsection{The function seen from the sampled vertex}
+
+For each vertex $x$ fix a permutation $\alpha_x$ preserving $Q$ and carrying $o$ to $x$. For $j\ge1$ let $B_j(x)$ be the set of points reachable in at most $j$ steps from $x$ using entries of $Q$ at least $\frac{1}{j}$. Each step has at most $j^2$ choices since $\sum_y Q(x,y)^2\le1$. The sets are finite, increasing and exhaust the graph. They are preserved by automorphisms in the sense that $\alpha B_j(x)=B_j(\alpha x)$.
+
+In this section $x$ is sampled with probabilities $\frac{F_x^2}{A}$ as above. For a fixed $z$ write $z'=\alpha_x z$. For any $z\in B_j(o)$, each value of $z'$ arises from at most $|B_j(o)|$ choices of $x$, since then $x\in B_j(z')$. Consequently for $u\in\ell^2$,
+\begin{equation}\label{eq:count}
+       \EE\left|\frac{u(z')}{F_x}\right|^2
+                  \le |B_j(o)|\,\|u\|_2^2/A .
+\end{equation}
+
+\begin{lemma}\label{lem:limit}
+After passing to a subsequence, the three random functions
+\[
+               z\longmapsto
+        \frac{F_{z'}}{F_x},\qquad \frac{f_{z'}}{f_x},\qquad
+        \frac{M_{z'}}{M_x}
+\]
+converge jointly in distribution, for the topology of coordinatewise convergence, to the same random function $H$. Almost surely $H(o)=1$, $H>0$ and $QH=H$.
+\end{lemma}
+\begin{proof}
+We first show that $\frac{F}{\sqrt A}$ is an approximate eigenvector. Expansion gives
+\[
+ \langle F,(I-Q)F\rangle
+  = (1-\lambda)A-\langle fg,Qf-\lambda f\rangle
+     +\tfrac12\sum_{z,y}Q(z,y) f_z f_y(\sqrt{g_z}-\sqrt{g_y})^2 .
+\]
+Here $fg$ denotes pointwise multiplication. The second term has absolute value at most $\frac{\sigma}{L}=o(A)$ by \eqref{eq:bound}. For the last term use
+\[
+    g_zg_y(\sqrt{g_z}-\sqrt{g_y})^2\le L^{-1}(g_z-g_y)^2
+\]
+and $f_z=M_zg_z$. By \eqref{eq:weights} the term is $O(\frac{A}{L^2})$. Since $(I-Q)^2\le I-Q$ as quadratic forms, this proves
+\begin{equation}\label{eq:approx}
+                    \|(I-Q)F\|_2=o(\sqrt A).
+\end{equation}
+
+By \eqref{eq:count} the ratios $\frac{F_{z'}}{F_x}$ have bounded second moments at each fixed $z$. This gives tightness on the countable product by choosing coordinate bounds with summable error probabilities. Take a subsequential limit $H$ with $H(o)=1$. For any finite set $K$,
+\[
+    \sum_{y\in K} Q(z,y)\frac{F_{y'}}{F_x}
+            \le \frac{F_{z'}}{F_x}+\frac{|(Q-I)F(z')|}{F_x}.
+\]
+The last term tends to zero in probability by \eqref{eq:count} and \eqref{eq:approx}. Passing to the limit and then exhausting the graph gives $QH\le H$ almost surely. In particular $H>0$ by connectedness.
+
+We record a consequence of the counting argument. If $b(v)\ge0$ is a function on the vertices, possibly depending on the index of the sequence, then for $t,\xi>0$,
+\begin{equation}\label{eq:transfer}
+ \PP\{b(z')>t\}
+     \le\PP\{F_{z'}<\xi F_x\}
+        +\frac{|B_j(o)|}{t\xi^2 A}\sum_v F_v^2 b(v).
+\end{equation}
+Indeed on $F_{z'}\ge\xi F_x$ we can replace $F_x^2$ by $\xi^{-2}F_{z'}^2$ when summing over roots. The upper limit of the first probability tends to zero as $\xi\downarrow0$, since $H(z)>0$. This permits us to transfer estimates in the sampled measure to every fixed relative position.
+
+Apply \eqref{eq:transfer} with $b(v)=\frac{(R_s F)(v)}{F_v}$ where $F_v>0$ and zero otherwise. By \eqref{eq:tailcriterion} and \eqref{eq:approx}, the upper limit of the weighted sum divided by $A$ tends to zero as $s\downarrow0$. The ratios $\frac{F_{z'}}{F_x}$ are tight and $\PP(F_{z'}=0)\to0$. Thus for each $t>0$,
+\[
+       \lim_{s\downarrow0}\limsup_m
+           \PP\{(R_s F)(z')>t F_x\}=0 .
+\]
+For fixed $s$ the row of $Q-R_s$ has finite support. Its sum against $\frac{F_{y'}}{F_x}$ therefore converges in law to $((Q-R_s)H)(z)$, jointly with $\frac{F_{z'}}{F_x}$. Comparing with \eqref{eq:approx} and then sending $s\downarrow0$ proves $QH=H$.
+
+It remains to compare the three ratios. For fixed $z$ choose $i$ with $Q^i(o,z)>0$. By \eqref{eq:weights},
+\[
+         \EE\frac{M_xM_{z'}(g_x-g_{z'})^2}{F_x^2}\le C_z/L .
+\]
+On $F_{z'}>0$, setting $u=\frac{g_{z'}}{g_x}$ rewrites the variable inside the expectation as
+\[
+           \frac{F_{z'}}{F_x}\frac1{g_x}\frac{(1-u)^2}{u^{3/2}} .
+\]
+The first factor has a strictly positive limit in distribution, and $\frac{1}{g_x}\ge L$. Hence $u\to1$ in probability. The identities $F=f\sqrt g=M g^{\frac{3}{2}}$ now give joint convergence of the three ratios at every finite set of positions.
+\end{proof}
+
+\subsection{Convergence of the Green kernels and their energies}
+
+We next justify the passage to a full row of $Q$ in \eqref{eq:limitq}. This step is needed when the row sum is infinite. Write $q_\infty(z)=G(o,z)+\gamma\phi(z)$.
+
+\begin{lemma}\label{lem:second}
+The limit in \eqref{eq:limitq} satisfies
+\[
+                  Q\phi=\phi,\qquad
+                  \EE\cE_H(\phi/H)<\infty .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $z$ and sampled $x$ with $M_{z'}>0$, set
+\[
+ D_x(z)=
+   \sum_{y:M_{y'}>0} Q(z,y)\frac{M_{y'}}{M_{z'}}
+      \left(q(o,z)-\frac{M_{z'}}{M_{y'}}q(o,y)\right)^2 .
+\]
+Use zero for the expression and for terms involving division by $M_{z'}$ if $M_{z'}=0$. We have
+\begin{equation}\label{eq:sumD}
+         \EE\sum_z \frac{f_{z'}}{f_x}\frac{M_x}{M_{z'}}D_x(z)\le C .
+\end{equation}
+To verify this, take the contribution of the coordinate indexed by $x$ to $\|v_{z'}-v_{y'}\|_2^2$ in \eqref{eq:defect}. When both vectors have norm one this squared difference is twice $1-\langle v_{z'},v_{y'}\rangle$. The indicated coordinate contributes
+\[
+    f_x^2\left(\frac{q(x,z')}{M_{z'}}-\frac{q(x,y')}{M_{y'}}\right)^2 .
+\]
+Multiply by $f_{z'}Q(z',y')M_{y'}$ and sum over $z',y',x$. Use $q(x,z')=q(o,z)$ and $F_x^2=\frac{f_x^3}{M_x}$, and divide by $A$. This gives \eqref{eq:sumD} after discarding the nonnegative contributions with $F_x=0$.
+
+For fixed $z$ the factor before $D_x(z)$ in \eqref{eq:sumD} tends to one in probability. Thus the variables $D_x(z)$ are tight. Also, by restriction to finitely many terms in $z,y$ and Lemma~\ref{lem:limit},
+\begin{equation}\label{eq:qenergy}
+             \EE\cE_H(q_\infty/H)\le C .
+\end{equation}
+Indeed the limiting summand in $D_x(z)$ is
+$Q(z,y)H(z)H(y)(\frac{q_\infty(z)}{H(z)}-\frac{q_\infty(y)}{H(y)})^2$.
+For the expectation first truncate the finite sum at a constant, then increase that constant and the finite sets. All limiting denominators are strictly positive.
+
+To control the discarded part of a row we first use \eqref{eq:upperM} in the form
+\[
+  \sum_{v:M_v>0}F_v^2\left(\frac{(QM)_v}{M_v}-\lambda\right)_+
+       =\sum_v f_v g_v^2\big((QM)_v-\lambda M_v\big)_+
+       \le C A/L^2.
+\]
+By \eqref{eq:transfer}, $\frac{(QM)_{z'}}{M_{z'}}\le1+o_{\PP}(1)$ for fixed $z$. On the other hand $\frac{((Q-R_s)M)_{z'}}{M_{z'}}$ converges in distribution to $\frac{((Q-R_s)H)(z)}{H(z)}$, which increases to one as $s\downarrow0$. Indeed, the event $\frac{(R_sM)_{z'}}{M_{z'}}>t$ requires either $\frac{(QM)_{z'}}{M_{z'}}>1+\frac{t}{2}$ or $\frac{((Q-R_s)M)_{z'}}{M_{z'}}<1-\frac{t}{2}$. Take the upper limit in $m$ first, then let $s\downarrow0$ to get
+\[
+  \lim_{s\downarrow0}\limsup_m
+           \PP\left\{\frac{(R_sM)_{z'}}{M_{z'}}>t\right\}=0
+                  \qquad(t>0).
+\]
+Whenever $M_{y'}=0$ we have $q(o,y)=0$ because $f_x>0$ and the $x$ coordinate of $u_{y'}$ vanishes. On $M_{z'}>0$ the definition of $D_x(z)$ and Cauchy--Schwarz therefore give
+\begin{align*}
+  \sum_y R_s(z,y)q(o,y)
+  &\le q(o,z)\frac{(R_sM)_{z'}}{M_{z'}}
+     +\left(D_x(z)\frac{(R_sM)_{z'}}{M_{z'}}\right)^{1/2}.
+\end{align*}
+The left side is deterministic. The right side tends to zero in probability in the indicated successive limits, by tightness and boundedness of $q(o,z)$. Since $\PP(M_{z'}>0)\to1$, the upper limit of the left side tends to zero as well.
+
+We may now pass to the limit in the row sums for $Qq$ in Section~\ref{sec:selection}. This gives $Q q_\infty=q_\infty-\one_{\{o\}}$. Subtracting $QG(o,\cdot)=G(o,\cdot)-\one_{\{o\}}$ yields $Q\phi=\phi$, and $\phi(o)=1$ gives strict positivity.
+
+Finally \eqref{eq:ground}, now with $QH=H$ and $v=G_k(o,\cdot)$, gives $\cE_H(\frac{G_k(o,\cdot)}{H})\le U$ for every $k$. By Fatou the same holds for the full Green function. Since $\gamma\phi=q_\infty-G(o,\cdot)$ and $\gamma>0$, \eqref{eq:qenergy} implies the claimed finite expected energy.
+\end{proof}

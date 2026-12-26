@@ -1,0 +1,25 @@
+\section{The critical order and the choice of multipliers}\label{sec:scope}
+
+\subsection{An exact order at the threshold}
+
+For $s_j=2^{-j-1}\log(j+2)$ all three conditions in~\eqref{eq:tails} hold, the last for any $c>2$. The least $j$ with $n s_j\le2^j$ satisfies $2^{2j}\asymp n\log(j+2)$ and $j\asymp\log n$. Hence Theorem~\ref{thm:profile} gives
+\[
+                       R(n)\asymp\sqrt{n\log\log n}
+\]
+for a non-Liouville law of finite entropy. In particular $\sum_j \frac{2^j}{(1+R(2^j))^2}$ diverges. For iterated permutational wreath products with virtually nilpotent lamps over a virtually nilpotent base, \paperref{liouville}{cor:iterate} gives the Liouville property under this divergence. In those groups nonzero switches in distinct lamp positions can be treated independently. Here the entire orbit of the translation by $1$ in $G_j$ consists of $2^{D_j}-1$ distinct translations, but at most $D_j$ of them are linearly independent. The rank argument concerns the positions actually visited along one path. For a sharp leading coefficient relating large atoms at many times to asymptotic entropy, \paperref{constants}{thm:sharp} uses the same affine group with much shorter lists of multipliers.
+
+\subsection{A law with uniform affine steps}
+
+The use of short lists serves two purposes. It keeps the step entropy finite, and it retains the information needed to infer a nonconstant harmonic function from the rank estimate. To see the distinction, keep the same levels but always choose a uniform affine transformation in $G_j$ at level $j$. The two binary translations preserve this uniform distribution. The proof of~\eqref{eq:profile} still applies, with all nontrivial character averages zero. Even the direct sum estimate for successive intervals works without a repeated-index error.
+
+However, conditional on the levels through time $n$, the endpoint is uniform on $G_j$ for $j$ the largest sampled level. The factors before and after a uniform element of that group are independent of it and take values in the group. The largest sampled level tends to infinity almost surely. Thus for each $g\in G$ the laws of $g X_n$ and $X_n$ approach each other in total variation. Testing against a bounded harmonic function proves the Liouville property.
+
+In this case the step entropy is infinite. Indeed it is at least the average of $\log|G_L|$ given the level $L$, and
+\[
+               \EE 2^L=1+\sum_{j\ge0}2^j s_j=\infty
+\]
+by~\eqref{eq:tails}. The finite step entropy in the proof of Theorem~\ref{thm:criterion} is essential to the dominated convergence argument there.
+
+\subsection{Finite generation}
+
+Every finitely supported law on $G$ stays in a finite subgroup. A separate construction in \paperref{offsets}{thm:criterion} realizes the same summability criterion by simple random walks on finitely generated solvable groups of derived length at most three. There the different field levels are encountered during excursions of a walk on the line. For the entropy estimate, \paperref{shears}{thm:entropy} gives a simple walk on a group of exponential growth whenever $u(n)\ge n^{\frac{1}{3}}$. Theorem~\ref{thm:entropy} here uses one fixed group for all bounds above a positive power. The moment assumption in the corresponding entropy upper bound matters even for some $u$ below the square root scale. For instance, at $u(n)=\frac{\sqrt n}{\log n}$ for large $n$, the unrestricted order in \paperref{budget}{sec:scope} is $\frac{N}{\log N}$, whereas the walks of Theorem~\ref{thm:entropy} have $H(X_N)\lesssim \frac{N}{(\log N)^2\log\log N}$.

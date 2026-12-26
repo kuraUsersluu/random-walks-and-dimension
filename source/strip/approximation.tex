@@ -1,0 +1,57 @@
+\section{An approximant and an annihilating measure}\label{sec:proof}
+
+First take $0<s\le\frac{1}{2}$, and keep $L=1+V(s)$. We can assume $B(s)\ne0$ when proving the approximation theorem.
+
+\subsection{The upper bound by residues}
+For real $y$, apply the residue theorem on $0<\operatorname{Re}z<1$ to
+\[
+ \frac{s\chi_s(z)e^{zy}}{(z-s)B(z)} .
+\]
+The integrals along the horizontal sides tend to zero by the Gaussian factor. For the fixed finite list, $|B(z)|$ tends uniformly to one there. The residue at $s$ equals $\frac{s\chi_s(s)e^{sy}}{B(s)}$. At $\lambda$ the residue is $e^{\lambda y}$ times a polynomial in $y$ of degree less than $m_\lambda$. Hence for some real $P\in\mathcal P_\Lambda$ we have
+\begin{equation}\label{eq:residues}
+ e^{sy}-P(e^y)=\frac{B(s)}{s\chi_s(s)}
+      \big(e^y\widehat K_1(-y)-\widehat K_0(-y)\big),
+\end{equation}
+where $K_b$ is the second choice in \eqref{eq:kernels}. Explicitly, $P(e^y)$ is the sum of the residues at the prescribed exponents multiplied by $-\frac{B(s)}{s\chi_s(s)}$. Divide by $1+e^y$ and use Lemma~\ref{lem:boundary}. This gives
+\[
+ E_p(s,\Lambda)\le C |B(s)|s^{-1/p}L^{1/p-1/2}
+\]
+with the same $P$ for every $p$.
+
+\subsection{The lower bound by duality}
+
+For the first choice $K_b(t)=\chi_s(b+it)B(b+it)$ put $\psi(y)=\widehat K_0(y)$. These Fourier transforms are real by conjugation. Shifting the contour in $\chi_s(z)B(z)e^{-zy}$ from $\operatorname{Re}z=0$ to $\operatorname{Re}z=t$ gives
+\[
+ e^{ty}\psi(y)=\frac1{2\pi}\int_{\R}
+ \chi_s(t+iv)B(t+iv)e^{-ivy}\dd v\qquad(0\le t\le1).
+\]
+In particular $e^y\psi(y)=\widehat K_1(y)$. By Lemma~\ref{lem:boundary}, for all $1\le q\le\infty$,
+\begin{equation}\label{eq:dual}
+ \|(1+e^y)\psi(y)\|_{L^q(dy)}
+ \le Cs^{1-1/q}L^{1/q-1/2}.
+\end{equation}
+Fourier inversion at zero is justified on every line by the $q=1$ estimate, since $e^{ty}\le1+e^y$. It yields
+\begin{equation}\label{eq:transform}
+ \int_{\R} e^{ty}\psi(y)\dd y=\chi_s(t)B(t)\qquad(0\le t\le1).
+\end{equation}
+At each interior point one may differentiate under the integral any finite number of times, by the same bound with a slightly wider interval of exponents. The zeros of $B$ with their multiplicities show that $\int P(e^y)\psi(y)\dd y=0$ for every $P\in\mathcal P_\Lambda$. Take $q$ conjugate to $p$. H\"older's inequality gives
+\[
+ |\chi_s(s)B(s)|
+ \le \left\|\frac{e^{sy}-P(e^y)}{1+e^y}\right\|_p
+          Cs^{1/p} L^{1/2-1/p}.
+\]
+Since $\chi_s(s)\asymp1$ and $\sin\pi s\asymp s$ on this half of the interval, this is the lower bound in Theorem~\ref{thm:approx}. Reflection proves both bounds for $s>\frac{1}{2}$.
+
+\begin{theorem}\label{thm:measure}
+For each $s\in(0,1)$ there is a real signed measure $\eta_s$ on $\R$ with
+\[
+ \int_\R (1+e^y)\dd|\eta_s|(y)\le1 .
+\]
+Its transform $H_s(t)=\int_\R e^{ty}\dd\eta_s(y)$ vanishes at zero, one, and every $\lambda\in\Lambda$ with at least its prescribed multiplicity. It has the sign of $B(t)$ at all other $0<t<1$, and
+\[
+ |H_s(s)|\ge c\,\frac{|B(s)|}{\sqrt{1+V(s)}} .
+\]
+\end{theorem}
+\begin{proof}
+For $s\le\frac{1}{2}$ take $\psi(y)\dd y$ divided by the right side of \eqref{eq:dual} at $q=1$. Equation~\eqref{eq:transform} holds also when $B(s)=0$. For $s>\frac{1}{2}$ use the multiplier $\chi_{1-s}(1-z)$ with the original $B(z)$. The reflected product differs from $B$ by an overall sign after reflection of the exponents, so the bounds are unchanged. Both multipliers are strictly positive inside the real interval.
+\end{proof}

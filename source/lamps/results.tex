@@ -1,0 +1,52 @@
+\section{Return probabilities and the projected walk}\label{sec:results}
+
+Consider a right random walk on a finitely generated group. Throughout, its increments have a symmetric finitely supported law whose support generates the group. Let $P$ be the transition operator, $\rho=\|P\|$ on counting $\ell^2$, and $p_n=P^n(e,e)$ with $e$ the identity. Our estimates concern
+\[
+              h_P(n)=-\log\left(p_{2n}/\rho^{2n}\right).
+\]
+The normalization removes the exponential rate of decay. Indeed the even moments of the spectral measure at $e$ have $2n$th root tending to $\rho$. Every nonzero spectral projection is nonzero on some coordinate vector, hence on all by translation invariance. Thus $h_P(n)=o(n)$. Also $h_P(0)=0$, and $h_P$ is nondecreasing and concave by the norm bound and Cauchy--Schwarz for even moments.
+
+Let $L_i(n)$ denote the $i$-fold natural logarithm of $n$, used for each fixed $i\ge1$ and sufficiently large $n$. Constants $c,C>0$ may depend on the fixed walks, groups and comparison parameters and may change at each occurrence. We write $\lesssim$ for an inequality up to such a factor and $\asymp$ for two inequalities.
+
+By $H\wr B$ we mean the restricted wreath product $(\bigoplus_B H)\rtimes B$ with $B$ acting by left translation. A group of polynomial growth here is finitely generated and its word balls have size at most $C(1+r)^D$ for some $C,D<\infty$. This upper bound persists under changing the finite generating set, since each generator is a word of bounded length in the other generators.
+
+Let $\mathcal W$ consist of the groups of polynomial growth and all groups formed from these by finitely many wreath products $H\wr B$, requiring $H$ nontrivial and $B$ infinite at each operation. Both orders of bracketing are allowed, so for example $(\Z\wr\Z)\wr\Z$ and $\Z\wr(\Z\wr\Z)$ belong to $\mathcal W$.
+
+\begin{theorem}\label{thm:wreath}
+Let $B_0$ be an infinite group of polynomial growth or a finitely generated non-elementary Gromov-hyperbolic group. For a positive integer $k$ form
+\[
+ B_i=H_i\wr B_{i-1},\qquad 1\le i\le k,
+\]
+where each $H_i$ is a nontrivial group in $\mathcal W$. For every walk $P$ as above on $B_k$, one of the following pairs of bounds holds with fixed parameters.
+\begin{align}
+     n^\gamma&\lesssim h_P(n)\lesssim n^\delta,
+                   &&0<\gamma\le\delta<1,\label{eq:powerorder}\\
+     \frac{n}{L_r(n)^A}&\lesssim h_P(n)\lesssim\frac n{L_r(n)^a},
+                   &&r\ge1,\quad 0<a\le A<\infty.\label{eq:logorder}
+\end{align}
+
+If $B_0$ is non-elementary hyperbolic and the $H_i$ have polynomial growth, we have the two-sided estimate
+\begin{equation}\label{eq:hyperorder}
+   -\log\left(\frac{p_{2n}}{\rho^{2n}}\right)
+                  \asymp \frac{n}{L_k(n)^2}.
+\end{equation}
+More generally, for $B_0$ non-elementary hyperbolic, \eqref{eq:hyperorder} holds for any nontrivial lamp groups $H_i$ each admitting a walk $M_i$ as above with at least two possible steps and
+\begin{equation}\label{eq:lamporder}
+               \|M_i\|=1,\qquad h_{M_i}(t)=O(t/L_i(t)^2).
+\end{equation}
+\end{theorem}
+
+The proof compares returns on a wreath product with confinement of the projected walk on the base. One direction uses a function of finite support that nearly attains the spectral radius. In the other direction we keep a fixed positive weight of steps that change only a lamp. At each distinct position visited by such a step, the requirement that the lamp finish at the identity incurs a fixed loss. Small ranges are controlled by compressing the base operator to finite sets. On a hyperbolic base we estimate the norm of the compressed Green kernel using geodesic triangles.
+
+In one class of bases we obtain the asymptotic constant. This extends the estimate of An and Pan \cite[Theorem~1, p.~2]{AP} for the two-state switch--walk--switch walk on a regular tree. We use their deterministic estimate for the spectral radius of sparse subtrees in the proof.
+
+\begin{theorem}\label{thm:sharp}
+In Theorem~\ref{thm:wreath}, suppose $B_0$ has a Cayley graph which is a $d$-regular tree, $d\ge3$, and each $H_i$ admits a walk $M_i$ as in \eqref{eq:lamporder} with $h_{M_i}(t)=o(\frac{t}{L_i(t)^2})$. Suppose that the projection $Q$ of the given walk all the way to $B_0$ has a step law constant on each sphere of this tree. Write $T$ for simple random walk on the tree and $\rho_d=\frac{2\sqrt{d-1}}{d}$. Then $Q=q(\frac{T}{\rho_d})$ for a polynomial $q$ and
+\begin{equation}\label{eq:constant}
+ -\log\left(\frac{p_{2n}}{\rho^{2n}}\right)
+   \sim \frac{q'(1)}{q(1)}\pi^2\big(\log(d-1)\big)^2\frac{n}{L_k(n)^2}.
+\end{equation}
+In particular the derivative factor equals one for $Q=T$.
+\end{theorem}
+
+The first step of the last theorem is proved in Section~\ref{sec:trees}. In Section~\ref{sec:leading} we show more generally that any asymptotic $h_Q(n)\sim \frac{c_0 n}{L_r(n)^A}$ on the base propagates to the next wreath product with the same constant $c_0$ and index $r+1$, provided the contribution of the lamp walk is of smaller order. Section~\ref{sec:applications} bounds expected visits to the identity in the interior of a bridge. Under \eqref{eq:constant} it gives explicit first corrections to the ratio of first and ordinary return probabilities and to the range per step.

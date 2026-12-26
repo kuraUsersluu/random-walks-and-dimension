@@ -1,0 +1,78 @@
+\section{Dividing the first-return measure between two rays}\label{sec:construct}
+
+We construct a chain with $\rho=1$. In the divergent case let $a:\R\to[0,1]$ be the function from Theorem~\ref{thm:profile}, and use $h$ in \eqref{eq:scale}. In the convergent case prescribe $G_\infty>1$ and put
+\begin{equation}\label{eq:convscale}
+                   a(s)=0,\qquad h(x)=\frac{x^{-\gamma}L(x)}{G_\infty^2}.
+\end{equation}
+In both cases write $h(x)=x^{-\tau}\ell(x)$, with
+\[
+ \tau=
+ \begin{cases}
+       2-\gamma &\text{in the divergent case},\\
+       \gamma   &\text{in the convergent case}.
+ \end{cases}
+\]
+Thus $\tau\ge1$, $\ell$ is slowly varying, and $\int^\infty h(x)\dd x<\infty$. At $\gamma=1$ in the divergent case this is \eqref{eq:int}.
+
+\subsection{The two measures}
+Choose $t_0<1$ sufficiently close to one. On $t_0<t<1$ use the measure
+\begin{equation}\label{eq:measure}
+          \dd\nu(t)=\frac{(1-t)^{\tau-1}}{\Gamma(\tau)}
+                         \ell\big(1/(1-t)\big)\dd t.
+\end{equation}
+Extend it to $[0,t_0]$ with a small positive constant density. We have
+\[
+         \int_{t_0}^1\frac{\dd\nu(t)}{1-t}
+              =\frac1{\Gamma(\tau)}
+                     \int_{1/(1-t_0)}^\infty h(x)\dd x .
+\]
+Thus $\int_{[0,1]}(1-t)^{-1}\dd\nu(t)$ can be made arbitrarily small.
+
+For $s=\log(\frac{1}{1-t})$ put
+\[
+                 A(t)=\frac{s}{1+s}a(s)+\frac1{2(1+s)}
+                            \qquad(0\le t<1).
+\]
+This keeps both $A$ and $1-A$ at least $\frac{1}{2(1+s)}$, and $A(t)-a(s)\to0$ at one. Define two measures by their action on bounded measurable $\phi$,
+\begin{align*}
+       \int\phi\dd\nu_{\rm L}
+            &=\int_0^1 A(t)(\phi(t)+\phi(-t))\dd\nu(t),\\
+       \int\phi\dd\nu_{\rm R}
+            &=\int_0^1 (1-A(t))\phi(t)\dd\nu(t).
+\end{align*}
+The first is symmetric on $[-1,1]$ and the second is supported on $[0,1]$. Their sum has positive part $\nu$ on the positive half-axis and reflected negative part $A\nu$.
+
+Both measures meet \eqref{eq:rayass}. In fact the density of $\omega_J$ on $J=[l,1]$ is $\frac{1}{\pi\sqrt{(t-l)(1-t)}}$. By \eqref{eq:potter} and the lower bounds for $A,1-A$, the log densities relative to $\omega_J$ are bounded in absolute value by
+\[
+            C\big(1+|\log(t-l)|+|\log(1-t)|\big).
+\]
+This is integrable under $\omega_J$. The integrals against $(1-t)^{-1}$ have sum at most twice the corresponding integral for $\nu$.
+
+\subsection{The root}
+In the divergent case take escape mass zero on both rays. In the convergent case take escape mass $\frac{1}{G_\infty}$ on the right ray only. Choose $t_0$ and the extension density so that the sum of the two weights $W$ in Lemma~\ref{lem:ray} is less than one. Apply the lemma to $\nu_{\rm L}$ on the negative integers and $\nu_{\rm R}$ on the positive integers. At zero assign the remaining probability to holding. This gives an irreducible reversible chain since both ray measures for detailed balance assign mass one at zero. It has \eqref{eq:elliptic} and \eqref{eq:l2}. Its first-return series has $F(1)=1$ in the divergent case and $F(1)=1-\frac{1}{G_\infty}$ otherwise.
+
+By \eqref{eq:ray}, for $n\ge2$ we now have
+\begin{equation}\label{eq:newparts}
+      f_n=d_n^++(-1)^n d_n^-,\qquad
+      d_n^+=\int_0^1 t^{n-2}\dd\nu(t),\quad
+      d_n^-=\int_0^1 t^{n-2} A(t)\dd\nu(t).
+\end{equation}
+
+\begin{lemma}\label{lem:profile}
+As $n\to\infty$,
+\[
+         \frac{d_n^+}{h(n)}\longrightarrow1,\qquad
+         \frac{d_n^-}{h(n)}
+             =\int_0^\infty a(\log n-\log v)
+                     \frac{v^{\tau-1}e^{-v}}{\Gamma(\tau)}\dd v+o(1).
+\]
+\end{lemma}
+\begin{proof}
+The contribution of $[0,t_0]$ is exponentially small. On the other interval set $v=n(1-t)$. After division by $h(n)$, the first integral in \eqref{eq:newparts} has density
+\[
+       \one_{\{0<v<n(1-t_0)\}}
+          \left(1-\frac vn\right)^{n-2}
+          \frac{v^{\tau-1}}{\Gamma(\tau)}\frac{\ell(n/v)}{\ell(n)}
+\]
+with respect to $\dd v$. For fixed $v>0$ this tends to $\frac{v^{\tau-1}e^{-v}}{\Gamma(\tau)}$. For $n\ge4$ the first power is at most $e^{-\frac{v}{2}}$, and the last quotient is bounded by $C\max(v^{\frac{1}{2}},v^{-\frac{1}{2}})$ by \eqref{eq:potter}, choosing $t_0$ sufficiently close to one. Thus the convergence is in $L^1$. This also permits multiplication by the varying function $a(\log n-\log v)$ bounded by one. Replacing it by $A(1-\frac{v}{n})$ changes the integral by $o(1)$ by dominated convergence. No continuity of $a$ is needed.
+\end{proof}

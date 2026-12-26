@@ -1,0 +1,46 @@
+\section{The return probability}\label{sec:main}
+
+Let $P$ be an irreducible symmetric transition matrix on a countably infinite set. Suppose a transitive group of permutations preserves $P$. Put
+\[
+             p_n=P^n(o,o),\qquad \rho=\|P\|_{2\to2},
+\]
+where we use counting measure. The choice of $o$ does not affect $p_n$. The spectral measure at $o$ reaches absolute value $\rho$, since every nonzero spectral projection has constant positive diagonal. Thus $\lim_{n\to\infty}p_{2n}^{\frac{1}{2n}}=\rho$. We call the walk transient if $\sum_{n\ge0}p_n<\infty$.
+
+\begin{theorem}\label{thm:main}
+Suppose the walk is transient and either $\rho<1$ or every row of $P$ has finite support. Then there is a constant $C$ depending only on the walk such that
+\begin{equation}\label{eq:main}
+                        p_n\le C\rho^n n^{-3/2}\qquad(n\ge1).
+\end{equation}
+\end{theorem}
+
+For simple random walk on a connected locally finite vertex-transitive graph this proves the folklore conjecture recorded as Conjecture~1.1 of Tang \cite[p.~1]{Tang}. The exponent is attained on regular trees of degree at least three. The case $\rho=1$ for simple random walk is classical, by growth estimates as recalled in \cite[p.~2]{Tang}. Tang proves \eqref{eq:main} for graphs admitting a closed transitive amenable nonunimodular group of automorphisms \cite[Theorem~1.2]{Tang}. In his proof a change of transition probabilities makes the logarithm of a modular function along the walk a sum of independent increments \cite[Lemma~2.11, Proposition~2.12 and Lemma~2.13]{Tang}. Bounds for this sum and its maximum lead to the return estimate. For simple random walk on a nonamenable Cayley graph of a finitely generated group, Fr\k{a}czyk, Hayes, Sudan and Zhao \cite[Theorem~1.6, p.~3]{FHSZ} prove $p_{2n}\lesssim \rho^{2n}n^{-c}$ for some $c>0$ depending on the group and the finite symmetric generating set. Their spectral radius is that of the adjacency matrix, equal to the degree times $\rho$ in our notation.
+
+We also use a logarithm, that of a positive eigenvector on a finite set. We start the resulting finite chain in stationarity. For a fixed $b>0$, the probability that the logarithm remains at least $b$ below its initial value for $n$ steps is at most $\frac{C}{\sqrt n}$. We use a downward first step to obtain the same estimate for avoiding a higher level from the new starting point. After that crossing, the transition probability back to the vertex of the downward step contains an eigenvector ratio at most $e^{-b}$. This yields an estimate for a whole interval of return times. Monotonicity gives the extra factor $\frac{1}{n}$ for a single time.
+
+\subsection{An operator bound}
+
+In the proof for $\rho<1$, transitivity provides common diagonal values for the powers and a uniform lower bound on the sum over large entries of each row. These two properties suffice.
+
+\begin{theorem}\label{thm:power}
+Let $Q$ be a symmetric matrix with nonnegative entries on a countable set. Suppose $Q$ is positive semidefinite of norm one on counting $\ell^2$ and
+\[
+                    Q^i(x,x)=a_i\qquad(i\ge0)
+\]
+is independent of $x$. Suppose that for some $s>0$, $b>0$ and $B<\infty$,
+\begin{equation}\label{eq:rows}
+          e^{2b}\le \sum_{y:\,Q(x,y)\ge s}Q(x,y)
+                  \le\sum_y Q(x,y)\le B\qquad\text{for every }x.
+\end{equation}
+Then
+\begin{equation}\label{eq:power}
+        \sum_{i=n}^\infty a_i\le C n^{-1/2},\qquad
+        a_n\le C n^{-3/2}\qquad(n\ge1),
+\end{equation}
+where $C$ depends only on $s,b,B$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:power}]
+If $\rho<1$, take $Q=\frac{P^2}{\rho^2}$. This is a positive semidefinite matrix of norm one with $a_i=\frac{p_{2i}}{\rho^{2i}}$. Its row sum is $\rho^{-2}>1$. Fix $e^{2b}$ strictly between one and this sum. The sum over entries at least $s$ increases to $\rho^{-2}$ as $s\downarrow0$ and is independent of the row by transitivity. Thus \eqref{eq:rows} holds even for infinite support. Theorem~\ref{thm:power} proves \eqref{eq:main} at the even times.
+
+When $\rho=1$ and every row has finite support, apply the growth dichotomy and estimates in \paperref{amenable}{sec:growth}, in particular \paperref{amenable}{lem:growth}, to a component of $P^2$. The components are infinite and transitive. Indeed even-length paths define at most two classes by irreducibility, and an automorphism carrying one vertex of a class to another preserves the class. Thus either $p_{2i}$ decreases faster than every negative power or $p_{2i}\asymp i^{-\frac{D}{2}}$ for a positive integer $D$. In the latter case summability gives $D\ge3$. This again proves the even-time bound. In both cases Cauchy--Schwarz gives $p_{2i+1}\le\sqrt{p_{2i}p_{2i+2}}$, completing the proof.
+\end{proof}

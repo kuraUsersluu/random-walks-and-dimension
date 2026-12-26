@@ -1,0 +1,51 @@
+\section{The entropy along a bridge}\label{sec:bridge}
+
+At the midpoint of a bridge of a symmetric walk,~\eqref{eq:mid} gives for $r>\frac{1}{2}$, $r\ne1$,
+\begin{equation}\label{eq:midorder}
+ H_r(\pi_n)=\frac{r b_{2n}-(2r-1)H_{2r}(p_n)}{1-r}
+       \ge\frac{r b_{2n}-(2r-1)b_{2nr/(2r-1)}}{1-r}.
+\end{equation}
+The inequality uses the two directions of~\eqref{eq:hy} on the two sides of $r=1$. At $r=\frac{1}{2}$ direct summation gives $H_{\frac{1}{2}}(\pi_n)=b_{2n}$. In particular the Shannon entropy is finite. Letting $r\to1$ in~\eqref{eq:midorder} proves
+\[
+                b_{2n}-2n b'_{2n}\le H_1(\pi_n)\le b_{2n}.
+\]
+The passage to Shannon entropy follows by dominated convergence since the square roots of the masses are summable. Differentiation in~\eqref{eq:b} is justified away from zero since $x^t|\log x|$ is bounded for $0<x\le1$ at each $t>0$.
+
+For a discrete group the same lower bound follows from the entropic uncertainty principle of Crann and Kalantar \cite[Theorem~2.4]{CK}. Indeed the unit vector $\frac{p_n}{\sqrt{p_{2n}(o)}}$ gives the density $\pi_n$ on the group and the density $|P|^{2n}e^{b_{2n}}$ for the canonical trace on the dual. The latter entropy is $2n b'_{2n}-b_{2n}$ and the vector state has entropy zero. Both entropies are finite as just verified.
+
+Suppose $b_t$ varies regularly at infinity with index $\alpha\in(0,1)$, that is, $\frac{b_{at}}{b_t}\to a^\alpha$ for each $a>0$. It is concave by H\"older's inequality applied to spectral moments. Taking secants between $t$ and $(1\pm\epsilon)t$ and then letting $\epsilon$ decrease to zero gives $\frac{t b'_t}{b_t}\to\alpha$. Consequently
+\begin{equation}\label{eq:limmid}
+ \liminf_{n\to\infty}\frac{H_r(\pi_n)}{b_{2n}}\ge
+ \begin{cases}
+    \displaystyle\frac{r-r^\alpha(2r-1)^{1-\alpha}}{1-r}
+                        & (1/2\le r<\infty,\ r\ne1),\\[6pt]
+    1-\alpha            & (r=1).
+ \end{cases}
+\end{equation}
+
+\subsection{Other observation times}
+
+For group walks the entropy of the position is concave in the observation time. The following argument also applies when the law is asymmetric.
+
+\begin{proposition}\label{prop:concave}
+Let $X_j$ be a walk from the identity on a countable group with independent increments of the same law. Fix $N$ with $\PP(X_N=e)>0$. Under this conditioning, $H_1(X_j)$ is finite, symmetric about $\frac{N}{2}$ and concave for $0\le j\le N$. In particular, for a symmetric walk and $N=2n$,
+\begin{equation}\label{eq:alltimes}
+      \frac{\min(j,2n-j)}n\,(b_{2n}-2n b'_{2n})
+               \le H_1(X_j\mid X_{2n}=e)\le b_{2n}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+All entropies in the proof are under the bridge law. Write $g_1,\ldots,g_N$ for the increments. Their joint distribution is invariant under cyclic shifts, because their product equals $e$ exactly when the cyclically shifted product does. The distribution of $g_1$ has masses $\frac{p_1(x)p_{N-1}(x^{-1})}{p_N(e)}$, whose square roots sum to at most $p_N(e)^{-\frac{1}{2}}$ by Cauchy--Schwarz. All increment entropies are therefore finite.
+
+Let $C_j=H_1(g_1,\ldots,g_j)$, $C_0=0$. The successive differences decrease since
+\[
+ H_1(g_{j+1}\mid g_1,\ldots,g_j)
+      \le H_1(g_{j+1}\mid g_2,\ldots,g_j)
+       = H_1(g_j\mid g_1,\ldots,g_{j-1}).
+\]
+Each of the two blocks cut at time $j$ determines $X_j$, as the product in the first block and the inverse product in the second. Given this value the blocks are independent, since the prescribed products are now separate conditions. Their mutual information therefore equals $H_1(X_j)$. By cyclic invariance this gives
+\[
+                       H_1(X_j)=C_j+C_{N-j}-C_N .
+\]
+This proves symmetry and concavity. At even length use the two straight lines from the midpoint value to zero at either end for the lower bound, and the maximum at the midpoint for the upper bound.
+\end{proof}

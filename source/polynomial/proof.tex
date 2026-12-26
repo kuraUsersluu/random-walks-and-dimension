@@ -1,0 +1,133 @@
+\section{Simultaneous induction on the radius}\label{sec:proof}
+
+Recall $\beta=\frac{1}{2D-3}$, so $\beta(D-2)=g$ and $1-2g=\beta\le g$. The exponents in the theorem satisfy
+\[
+       \lambda=1+(D-2)\alpha,\qquad
+       \alpha=\begin{cases}
+          2,&D=3,\\
+          2\beta,&D\ge4.
+       \end{cases}
+\]
+We will reach a radius of order $n^\beta L^{-\alpha}$ for $j$ comparable to $n$. To use the angular estimate at shorter times as well, set
+\begin{equation}\label{eq:rate}
+            p=n/j,\qquad \eta_j=n^{-\beta}p^4 L^\alpha .
+\end{equation}
+
+\begin{proposition}\label{prop:linear}
+For every dyadic integer $1\le R\le n$ and every even $j$ in \eqref{eq:range},
+\begin{equation}\label{eq:linear}
+                         A_j(R)\lesssim\eta_j R .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $C_0\ge1$ bounding $\|F\|_2^2$ uniformly. We aim for the constant $4C_0$ in \eqref{eq:linear}. Write
+\[
+        x=\eta_j R,\qquad E=L^{4-2\lambda-\alpha}
+             =\begin{cases}L^{-4},&D=3,\\1,&D\ge4.\end{cases}
+\]
+By \eqref{eq:quadratic} and \eqref{eq:one},
+\begin{equation}\label{eq:start}
+                         \frac{A_j(R)}{x}\lesssim\frac{R E}{p B_n^2}.
+\end{equation}
+The spare power of $p$ in \eqref{eq:rate} allows us to start the induction farther out at short times. For any fixed $R_0\ge16$ and large $n$, the bound with $C_0$ holds whenever $R\le\max(R_0,\frac{p}{E})$, since $B_n\to\infty$. It also holds for $x\ge1$ by the cap in \eqref{eq:variation}.
+
+Suppose there is a first dyadic radius at which the bound with $4C_0$ fails for some $j$. Fix this $j$. In all sums below, $R$ runs over the dyadic radii above $\max(R_0,\frac{p}{E})$ up to and including this first failure. Then $x<1$ throughout. In particular
+\begin{equation}\label{eq:scales}
+       R<n^\beta p^{-4} L^{-\alpha},\qquad
+       j>n^{1-\beta/4},\qquad T\asymp n/(pL).
+\end{equation}
+Thus $m=R^2=o(T)$. All times from $\lceil \frac{T}{2}\rceil-1$ to $T$ are in the numerical range of \eqref{eq:range}. The induction hypothesis at strictly smaller radii is available for \emph{all} the even times in that range.
+
+Dividing \eqref{eq:halves} by $\sqrt x$ gives
+\begin{equation}\label{eq:sum}
+   \sqrt{\frac{A_j(R)}{\eta_j R}}
+   \le \sqrt{\frac{A_j(R/2)}{\eta_j R/2}}
+        +C\sqrt{\frac{\rho_m}{x}}+C\eta_j^{-1/2}n^{-150}.
+\end{equation}
+We will make the sum of the last two terms smaller than $\sqrt{C_0}$. Keeping $j$ fixed in the sum is useful because $x$ doubles at each step.
+
+\subsection*{A smaller ball for each radius}
+
+Take an integer $1\le r\le \frac{R}{2}$ to be chosen below. Use the least dyadic radius at least $r$ in the induction hypothesis. For odd $i$ apply Lemma~\ref{lem:angle} at $i-1$. Since $\frac{\eta_i}{\eta_j}\lesssim L^4$ for $i$ comparable to $T$, we get
+\begin{align}
+ A_j(r)&\lesssim x\,r/R,\nonumber\\
+ \Delta:=\max_{\lceil T/2\rceil\le i\le T}\
+       \sup_{\dist(y,z)\le r}\big(1-Q^i(y,z)/a_i\big)
+                &\lesssim L^4 x\,r/R .\label{eq:angles}
+\end{align}
+For every $y\in E_r$ take $\mu_y$ uniform on the good vertices $z$ within distance $r$ with $F(z)\ge \frac{F(y)}{2}$. The ratio $\frac{H^i(y,z)}{b_i}$ equals $\frac{Q^i(y,z)}{a_i}$, so averaging over $z$ gives \eqref{eq:target} with this $\Delta$. There are at least $\frac{V(r)}{4}$ such vertices, so Lemma~\ref{lem:green} gives \eqref{eq:after} with $G\lesssim r^{2-D}$.
+
+The three terms after $\Delta^2$ in \eqref{eq:decrease}, divided by $x$, satisfy by \eqref{eq:record}, \eqref{eq:one} and \eqref{eq:scales}
+\begin{align}
+ \frac{m^2(n/T)^{2+2g}}{T^2 x}
+  &\lesssim R^3 n^{-2+\beta}p^{2g} L^{4+2g-\alpha}
+                      \lesssim n^{-2+4\beta}L^5,\nonumber\\
+ \frac{m\sigma(n/T)^{1+g}}{\sqrt T\, x}
+  &\lesssim \frac{R n^{-g}p^{g-1} L^{4+g-\lambda-\alpha}}{B_n}
+         \lesssim\frac{n^{\beta-g} L^{4+g-\lambda-2\alpha}}{B_n},
+                       \label{eq:errors}\\
+ \frac{m\sigma G}{c_n T^{3/2}x}
+  &\lesssim \frac{E R}{p B_n^2 r^{D-2}} .\nonumber
+\end{align}
+The first line gives the required smallness of $(\frac{m}{T})(\frac{n}{T})^{1+g}$. In the second line either $\beta<g$ or $D=3$ and the last power of $L$ is $-\frac{8}{3}$. In the last line the powers of $n$ cancel since $1+g-\frac{3}{2}+\frac{\beta}{2}=0$. Also $\frac{m}{Tx}\lesssim n^{-1+2\beta}L$. Thus the square roots of the first two bounds and of $\frac{\frac{m}{T}+n^{-100}}{x}$ sum to $o(1)$ over the $O(L)$ scales.
+
+By Lemmas~\ref{lem:decrease} and~\ref{lem:rho} it therefore suffices to make $\Delta$ uniformly small and to control
+\begin{equation}\label{eq:three}
+        \sum_R\left(\frac{\Delta}{\sqrt x}
+             +\sqrt{\frac rR}
+             +\frac1{B_n}\sqrt{\frac{E R}{r^{D-2}}}\right).
+\end{equation}
+The constants multiplying these terms can depend on $C_0$, but are independent of the choices of $R_0$ and $r$.
+
+\subsection*{Cubic growth}
+
+Fix a small constant $\delta>0$ and take
+\[
+        r=\left\lfloor\delta R\min\{L^{-2},L^{-4}x^{-1/4}\}\right\rfloor .
+\]
+The quantity inside the integer part tends uniformly to infinity. Indeed $R>pL^4$. If $R>L^8$ both choices suffice since $x<1$. If $R\le L^8$, then $p\le L^4$, hence $x\le n^{-\frac{1}{3}}L^{26}$ and the minimum is $L^{-2}$.
+
+By \eqref{eq:angles}, $\Delta\lesssim\delta x^{\frac{3}{4}}$. Consequently
+\[
+      \sum_R\frac{\Delta}{\sqrt x}\lesssim\delta\sum_R x^{1/4}
+                       \lesssim\delta,\qquad
+      \sum_R\sqrt{\frac rR}\lesssim\sum_R\frac{\sqrt\delta}{L}
+                       \lesssim\sqrt\delta .
+\]
+For the last term of \eqref{eq:three} use $E=L^{-4}$ to get
+\[
+     \frac{1}{B_n}\sum_R\sqrt{\frac{E R}{r}}
+        \lesssim \frac{1}{B_n\sqrt\delta}\sum_R(L^{-1}+x^{1/8})
+                       \lesssim \frac{1}{B_n\sqrt\delta}.
+\]
+First choose $\delta$ small and then take $n$ large.
+
+\subsection*{Degrees at least four}
+
+Use $r=\lfloor R^{\frac{3}{4}}\rfloor$. Here $p<R$, so $x\le n^{-\beta}R^5L^\alpha$. For $R\le L^{24}$ this gives $\frac{\Delta}{\sqrt x}\lesssim L^4\sqrt x=o(\frac{1}{L})$. For larger $R$, use $x<1$ to obtain
+\[
+       \sum_{R>L^{24}}\frac{\Delta}{\sqrt x}
+              \lesssim L^4\sum_{R>L^{24}} R^{-1/4}\lesssim L^{-2}.
+\]
+In particular $\Delta=o(1)$ uniformly. Since $D-2\ge2$ and $E=1$,
+\[
+       \sum_R\sqrt{\frac rR}\lesssim R_0^{-1/8},\qquad
+       \frac1{B_n}\sum_R\sqrt{\frac{R}{r^{D-2}}}
+               \lesssim\frac1{B_n}\sum_R R^{-1/4}=o(1).
+\]
+Choose $R_0$ large and then take $n$ large.
+
+In either case, summing \eqref{eq:sum} from the last radius covered by \eqref{eq:start} up to the proposed first failure keeps the square root on the left below $2\sqrt{C_0}$. This contradiction proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose even $j$ with $\frac{n}{5}\le j\le \frac{n}{4}$. By Proposition~\ref{prop:linear} and Lemma~\ref{lem:angle}, $Q^j(o,y)\ge \frac{a_j}{2}$ throughout a retained ball of dyadic radius $R\asymp n^\beta L^{-\alpha}$, choosing the constant in the radius sufficiently small. For $v=\frac{Q^j e_o}{\sqrt{a_{2j}}}$,
+\[
+               v(o)^2=a_j^2/a_{2j}\ge c_{2j}\ge c_n
+\]
+by $\frac{a_{2j}}{a_j}\le\exp(-j d_{2j})$. Equation~\eqref{eq:record} gives $d_{\frac{j}{2}}-d_n\lesssim\frac{1}{n}$, so \paperref{core}{prop:energy} gives $\cE_B(\chi_o v)\lesssim \frac{L}{n}$ with the cutoff equal to one on this ball. The local energy estimate there allows any invariant symmetric set of retained transitions of weight at least $w$. Apply \paperref{core}{lem:capacity} to $\chi_o v\ge\frac{\sqrt{c_n}}{2}$ on the ball. We obtain
+\[
+           c_n n^g L^{-(D-2)\alpha}\asymp c_n R^{D-2}\lesssim L/n .
+\]
+Thus $c_n\lesssim n^{-1-g}L^\lambda$, contrary to \eqref{eq:record} with $B_n\to\infty$.
+\end{proof}

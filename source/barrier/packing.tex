@@ -1,0 +1,134 @@
+\section{Averaging the possible endpoints}\label{sec:packing}
+
+Fix a scale satisfying Lemma~\ref{lem:drop}. Keep $m,h,M,M'$ from \eqref{eq:counts}, and let
+\[
+ L=\lceil T/2\rceil,\qquad S=\sum_{i=L}^T b_i,\qquad
+            K_T(x,y)=\frac1S\sum_{i=L}^T D^i(x,y).
+\]
+This kernel has diagonal one and entries between zero and one. We first compare $S$ with the diagonal weights at earlier times. For
+$R=\lceil H^{1000}\rceil$ we have $R=o(T)$ by \eqref{eq:sizes} and $(r_n^*)^3=o(R)$ by $H\ge V_n^a$ and superpolynomial growth. For $R\le t\le T$, the record inequality \eqref{eq:volflat} gives
+\begin{align}
+ b_t&=c_t\exp(-t(d_t-d_j))\nonumber\\
+    &\le c_n(n/t)^{3/2}
+      \exp\big(\delta\log(V_n/V_t)-t(d_t-d_n)+t(d_j-d_n)\big)
+      \lesssim c_n(n/t)^{3/2}.                         \label{eq:longrel}
+\end{align}
+Indeed \eqref{eq:volrel} absorbs the volume term against $t(d_t-d_n)$, and $t(d_j-d_n)$ is bounded. In particular
+\begin{equation}\label{eq:Scompare}
+       T c_n/2\le S\le \sum_{T/4\le t\le T}b_t
+                          \lesssim T(\log H)^3 c_n.
+\end{equation}
+The lower bound uses \eqref{eq:fundamental}.
+
+\subsection{Many useful endpoints at a typical center}
+
+Let $Z$ be a finite set of diameter at most $6r$ in the retained weighted distance. We claim that with $\zeta=e^{-\frac{h}{4}}$,
+\begin{equation}\label{eq:pack}
+           \sum_{x,y\in Z}K_T(x,y)\ge 2\zeta |Z|^2 .
+\end{equation}
+In fact \eqref{eq:overlap} gives $\langle\one_Z,A^2\one_Z\rangle\ge H^{-10^{-6}}|Z|^2$. For $L\le i\le T$ factor $A^2=D^{\frac{i}{2}}R_i$, where
+\[
+ R_i=\frac{1}{l^2 b_j}\sum_{|u|,|v|<l}w_u w_v D^{j+u+v-i/2}.
+\]
+Use spectral powers if $i$ is odd. Since the exponents in $R_i^2$ are integers in $[\frac{j}{2},n]$, \eqref{eq:comparabled} gives $\|R_i e_x\|_2^2\lesssim\frac{1}{b_j}$. By Cauchy--Schwarz,
+\[
+ H^{-10^{-6}}|Z|^2\le
+      \|D^{i/2}\one_Z\|_2\,\|R_i\one_Z\|_2
+       \lesssim\sqrt{\langle\one_Z,D^i\one_Z\rangle}\,|Z|/\sqrt{b_j}.
+\]
+Squaring, summing and using \eqref{eq:Scompare} and $b_j\ge c_n$ gives the lower bound
+$c H^{-2\cdot10^{-6}}(\log H)^{-3}|Z|^2$. This implies \eqref{eq:pack} since $\zeta=H^{-\frac{1}{40000}}$.
+
+Discard $y\in E'$ if there are fewer than $M$ good vertices $z$ with
+\begin{equation}\label{eq:available}
+         \dist_n(y,z)\le6r,\qquad F(z)\ge F(y),\qquad K_T(y,z)\ge\zeta .
+\end{equation}
+For each good $z$ let $Z_z$ be the discarded $y$ for which $z$ satisfies the original two requirements in the row for $E'$. Its diameter is at most $6r$. There are at most $2M|Z_z|$ ordered pairs in $Z_z$ with $K_T\ge\zeta$. Indeed, orient each such pair from the endpoint with smaller value of $F$, breaking ties arbitrarily. Count a diagonal pair once at its vertex. Every source then has fewer than $M$ choices by the discard rule, and each pair accounts for at most two ordered pairs. By \eqref{eq:pack},
+\[
+         2\zeta |Z_z|^2\le2M|Z_z|+\zeta |Z_z|^2,\qquad
+                  |Z_z|\le2M/\zeta .
+\]
+Each discarded $y$ occurs at least $M'$ times in these sets and in each occurrence $F(y)\le e^{40h}F(z)$. Thus
+\[
+              \sum_{y\ \mathrm{discarded}} F(y)^2
+           \le 2e^{80h}\frac{M}{\zeta M'}\|F\|_2^2
+           \lesssim H^{-900}.
+\]
+The comparison used the number of choices at a center, with no upper bound on the ratio of the volumes at radii $6r$ and $r$.
+
+Remove from the event in \eqref{eq:departure} the paths ending at discarded vertices. The mass removed is at most
+$\|D^m F\|_2\|\one_{\mathrm{discarded}} F\|_2=O(H^{-450})$.
+Denote the remaining event by $\mathcal A$, with mass $\alpha=W_m(\mathcal A)\ge \frac{H^{-100}}{2}$. For each possible $y=X_m$ on this event choose the uniform probability $K_y$ on any $M$ vertices satisfying \eqref{eq:available}. The same $K_y$ works over the whole time interval, and
+\begin{equation}\label{eq:Kendpoint}
+ \sum_{i=L}^T\sum_z D^i(y,z)K_y(z)\ge\zeta S,\qquad
+       J_u(z)\ge F(y)/2
+       \quad(z\in\supp K_y,\ 0\le u\le2T).
+\end{equation}
+
+\subsection{The remaining visits after reaching a possible endpoint}
+
+We will need the following bound, uniform in $x$ and $y$.
+\begin{equation}\label{eq:remaining}
+    \sum_{t=0}^T(D^t K_y)(x)
+      \lesssim H^{-300}V_n^{-\delta}
+                       +n^{3/2}c_n H^{-500}.
+\end{equation}
+For $t\ge R$ use the diagonal bound \eqref{eq:fundamental} and \eqref{eq:longrel}. The contribution is at most $\frac{C n^{\frac{3}{2}}c_n}{\sqrt R}$. We estimate the shorter lengths separately.
+
+At the first scale $H=V_n^a$, hence $M\ge V_n^{1-\beta}$. Put
+\[
+           t_0=\left\lceil\frac{\beta\log V_n}{\epsilon}\right\rceil.
+\]
+Since $\epsilon^{-1}\asymp(r_n^*)^2$, superpolynomial growth implies $t_0<R$ eventually. For $t\le t_0$ the row sum of $D^t$ is $\exp(t d_j)\le V_n^{2\beta}$ since $d_j\sim\epsilon$. Consequently $(D^t K_y)(x)\le V_n^{-1+3\beta}$. For $t_0\le t<R$, take the spectral projection in \eqref{eq:project} with $t$ there equal to $\frac{3\epsilon}{\beta}$. Our choice of $\xi$ gives
+\[
+ (D^t K_y)(x)\le b_t\le b_{t_0}
+     \le e^{t_0 d_j}\big(4/V_n+e^{-3t_0\epsilon/\beta}\big)
+     \lesssim V_n^{-1+2\beta}.
+\]
+Thus the short lengths contribute at most $C H^{1000} V_n^{-1+3\beta}$, which is bounded by $C H^{-300}V_n^{-\delta}$ since $1300a+3\beta<1-\delta$.
+
+At all later scales $H\ge V_n^{10^6 a}$. For $0\le t<R$ we have $\frac{2t}{T}\le\frac{1}{2}$ for large $n$, so H\"older's inequality for the spectral measure at $K_y$ gives
+\[
+       \|D^t K_y\|_2^2
+          \le\|K_y\|_2^{2(1-2t/T)}
+                 \langle K_y,D^T K_y\rangle^{2t/T}\le M^{-1/2}.
+\]
+Here $\langle K_y,D^T K_y\rangle\le b_T\le1$. The short lengths contribute at most $R M^{-\frac{1}{4}}\lesssim H^{-300} V_n^{-\delta}$ since
+$10^6(\frac{1-\beta}{4}-1300a)>\delta$. This proves \eqref{eq:remaining}.
+
+\subsection{The comparison of path weights}
+
+The event $\mathcal A$ depends only on the two endpoints of its initial segment. Write $(x,y)\in\mathcal A$ for an allowed pair. By \eqref{eq:Kendpoint} the sum
+\begin{equation}\label{eq:weightedvisits}
+    \sum_{i=L}^T\sum_{(x,y)\in\mathcal A}
+       F(x)D^m(x,y)F(y)\sum_z D^i(y,z)K_y(z)
+             \quad\text{is at least }\alpha\zeta S .
+\end{equation}
+Use Lemma~\ref{lem:prefix} with $s=\lfloor \frac{T}{8}\rfloor$ and the fixed height $h$ on $\mathcal A$. We have $m=o(T)$ by \eqref{eq:sizes}. For a crossing $\tau=k\le s$, put $y=X_m$ and $x'=X_{m+k}$. The remaining factor satisfies
+\[
+       F(y)\sum_z D^{i-k}(x',z)K_y(z)
+                   \le e^{-h}F(x')b_{i-k}.
+\]
+By \eqref{eq:early} and $\kappa s\le\frac{1}{16}$, the part of \eqref{eq:weightedvisits} with an early crossing is therefore at most
+\[
+ C e^{-h}(\alpha+H^{-490})\sum_{i=L-s}^T b_i
+       \lesssim\alpha e^{-h}(\log H)^3 T c_n=o(\alpha\zeta S)
+\]
+by \eqref{eq:Scompare}.
+
+On $\{\tau>s\}$ take the first $k\ge s$ such that
+\[
+                    \min_{0\le u\le2T} J_u(X_{m+k})\ge F_m/2 .
+\]
+Each contributing path has such an index $k\le i$ by \eqref{eq:Kendpoint}. The events specifying $\mathcal A$, no early crossing and this first index are disjoint and satisfy \eqref{eq:late} with $z=\frac{1}{2}$. The terminal weight in that estimate is exactly $F(y)$ in \eqref{eq:weightedvisits}. Since $h\ge1$ eventually and $\sigma\le C$, the total prefix weight is at most $\frac{C m^{\frac{3}{2}}}{\sqrt T}$. Apply \eqref{eq:remaining} for the rest of the path. After absorbing the early contribution,
+\[
+ \alpha\zeta T c_n
+   \lesssim \frac{m^{3/2}}{\sqrt T}
+        \big(H^{-300} V_n^{-\delta}+n^{3/2}c_n H^{-500}\big).
+\]
+Since $T\asymp \frac{n}{(\log H)^2}$, $m^{\frac{3}{2}}\le H^{150}$ and $(\alpha\zeta)^{-1}\le2H^{100+\frac{1}{40000}}$, it follows that
+\[
+ n^{3/2} c_n\lesssim H^{251}(\log H)^3
+          \big(H^{-300} V_n^{-\delta}+n^{3/2}c_n H^{-500}\big).
+\]
+Absorb the last term, since $H\to\infty$. This bounds $n^{\frac{3}{2}} c_n V_n^\delta$ at the purported unbounded records, proving \eqref{eq:volume} and completing Theorem~\ref{thm:kernel}.

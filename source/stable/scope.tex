@@ -1,0 +1,15 @@
+\section{The roles of support and regularity}\label{sec:scope}
+
+\subsection{A full interval of spectrum}
+
+The lower bound from Theorem~\ref{thm:full-heat} uses the spectrum between $\frac{1}{2}$ and one in Lemma~\ref{lem:full-block}. This is what forces an exit probability large enough to join finite blocks at successive scales. Even positivity and transitivity together would allow an isolated finite component. Uniform resampling within disjoint blocks of size $m$ has $p_n=\frac{1}{m}$ at every positive time, so the asserted decay would fail. Gaps in the spectrum matter even for a walk with connected support graph on an infinite group. A mixture of uniform laws on nested binary groups can put mass $1-\eta$ on the level of order $m=2^j$, and the rest at unbounded larger levels. Its largest mass at one step is at most $\frac{1}{m}$. At time $n$ the return probability is at least $\frac{(1-\eta)^n}{m}$, by choosing that same level every time. The ratio to $\frac{p_1}{\sqrt n}$ is unbounded over such choices with $\eta\downarrow0$ and $n=\lfloor\frac{1}{\eta}\rfloor$. See \paperref{levels}{sec:results} for the spectrum of these walks.
+
+\subsection{A restriction on the step tails}
+
+Every symmetric law on $\Z$ with~\eqref{eq:return} has infinite absolute moments of all positive orders. Indeed if $\EE|\xi|^t<\infty$ with $0<t\le2$, then $1-\widehat\mu(u)\le A|u|^t$ by $1-\cos x\le 2|x|^t$. Integrating even powers on $|u|\le c n^{-\frac{1}{t}}$ yields $p_{2n}\gtrsim n^{-\frac{1}{t}}$, which contradicts~\eqref{eq:return}. A larger finite moment would give a finite second moment. In particular the exponential tail assumption used in the uniqueness theorem of Zhou \cite[p.~1, Theorem~1.1]{Zhou} excludes these examples. Even when the diagonal distribution is fixed, it is a separate matter to determine its arrangement on the circle.
+
+\subsection{Convexity and the least coefficient}
+
+At small $\alpha$ the sufficient bound~\eqref{eq:constant} has $\alpha C\to1$ at equality, whereas Corollary~\ref{cor:full-exact} gives the lower limit $\frac{1}{2}$. The gap comes in part from imposing convexity to ensure positivity of the Fourier coefficients. The analysis of their signs in \paperref{threshold}{thm:asymptotic} shows that the infimum on $\Z$ has leading term $\frac{1}{2\alpha}$ and gives its expansion through the constant term. The converse there uses the small sumsets of the level sets on the circle. The present spectral argument applies without commutativity. The scale near $\alpha=1$ in Proposition~\ref{prop:full-three} instead comes from the absence of a negative diagonal term in the third power after the holding probability is removed.
+
+For the ordered multiplier~\eqref{eq:mu}, \paperref{fourier}{thm:exact} computes the midpoint entropy and the fixed-order R\'enyi entropies through their constant terms. This uses the full return law to locate the spectral distribution on a finer scale than its leading exponential rate.

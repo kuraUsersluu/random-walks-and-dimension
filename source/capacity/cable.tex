@@ -1,0 +1,30 @@
+\section{Capacities on the cable system}\label{sec:cable}
+
+Replace each edge by a unit interval and use path distance and length measure $\mu$. Denote the resulting space by $X$. For $1<p<\infty$ let $\cF_p$ consist of the continuous functions in $L^p(X,\mu)$ that belong to $W^{1,p}$ on each edge with
+\[
+ \cE_p(f)=\sum_e\int_e|f'|^p\,dt<\infty,\qquad
+ \Gamma_p\langle f\rangle=|f'|^p\,d\mu .
+\]
+The norm is $(\|f\|_p^p+\cE_p(f))^{\frac{1}{p}}$. On a relatively compact open set $D$ we allow the corresponding local Sobolev functions with finite energy in $D$, with matching traces at vertices inside $D$ and no imposed value at its boundary. In the quadratic case this is the reflected energy of the cable domain. Only paths compactly inside $D$ are used for our lower bounds.
+
+\begin{proposition}\label{prop:cap}
+The space is proper, geodesic and doubling, and the above energy defines a regular local $p$-Dirichlet structure as in \cite[Definition 2.1]{EB}. Write $r=d(x,y)>0$. For every $A\ge3$,
+\begin{equation}\label{eq:ball}
+ \Gamma_p\langle f\rangle(B(x,r))\ge c_A\frac{\mu(B(x,r))}{r^p}
+\end{equation}
+whenever $f$ is one on $B(x,\frac{r}{A})$ and zero on $B(y,\frac{r}{A})$. Each ball $B=B(x,r)$ has a continuous cutoff equal to one on $B$ and zero off $2B$, with energy at most $C\mu(B)r^{-p}$.
+
+If $D=B(z,R)$, $x,y\in B(z,\frac{R}{2})$ and $d(x,y)\ge \frac{R}{3}$, the infimum of the reflected $p$-energy for values one and zero on $B(x,\frac{R}{8})$ and $B(y,\frac{R}{8})$ is comparable to $\mu(D)R^{-p}$, uniformly in the pair.
+\end{proposition}
+\begin{proof}
+Bounded degree and unit edge lengths give properness and geodesics. Length measure on balls has order $r$ for $r\le1$ and $r^Q$ for $r\ge1$. The second assertion follows by covering a ball by incident edges and, for a lower bound, counting disjoint half-edges from vertices a unit distance inside the ball, using Proposition~\ref{prop:volume}. This proves doubling at all scales. It implies metric doubling by packing disjoint balls.
+
+Completeness of the energy norm follows from completeness on each interval and continuity of endpoint traces there. If $f_i\to f$ in $L^p$ with bounded energies, along a subsequence the derivatives converge weakly in $L^p$ on the disjoint union of edges. The limit is the edge derivative of $f$, and weak convergence in $W^{1,p}$ on each edge preserves the matching traces. Restricting the weak limits to any Borel set gives the required energy lower semicontinuity, by taking a subsequence attaining the relevant lower limit. The measure triangle inequality and Lipschitz contraction hold edge by edge. Constancy almost everywhere on an open set implies zero energy there. Multiplication by distance cutoffs at radii increasing to infinity approximates every domain element in norm. Piecewise linear interpolation on the finitely many edges of a compact neighborhood gives uniform density in continuous functions of compact support. These are the asserted axioms. For the capacity upper bound use $\psi=(2-\frac{d(x,\cdot)}{r})_+\wedge1$, so $|\psi'|\le\frac{1}{r}$ and use doubling.
+
+For large $r$, take a geodesic from $x$ to $y$ and stop at distance $r-\frac{r}{2A}$ from $x$. Take vertices within one unit of its two endpoints and the intervening vertex path. Lemma~\ref{lem:corridor} with walk length bound $2r$ and $\epsilon=\frac{1}{8A}$ supplies $\gtrsim_A r^{Q-1}$ disjoint paths with ends in the prescribed balls and closures inside $B(x,r)$. The unit rounding errors are absorbed for $r$ large depending on $A$. Along each such path the energy is at least $(C_A r)^{1-p}$ by integration and H\"older's inequality. This proves \eqref{eq:ball}. For bounded $r$ the segment itself gives $r^{1-p}$, which suffices by the volume bounds.
+
+For the reflected assertion, use the broken geodesic through $z$ as in Corollary~\ref{cor:db}. At large $R$ replace its ends and bend by nearest vertices, joining along the original segments and including a bounded number of extra edges near $z$ if necessary. The path is in $B(z,\frac{R}{2}+3)$ and has length at most $R+6$. The same argument with $\epsilon=\frac{1}{32}$ gives the lower bound. For bounded $R$ use the broken geodesic, deleting any part traversed twice. The upper bound follows from the distance cutoff in Corollary~\ref{cor:db} restricted to $D$.
+\end{proof}
+
+For $1<p\le\sigma$ the cable fails the $(p,p)$-Poincar\'e inequality of order $p$. Extend $F$ in Section~\ref{sec:failure} linearly on edges and with compact support beyond the column. In the smaller column of \eqref{eq:inner} the horizontal intervals carry both values on length $\gtrsim NP_n$ each. One can take $J$ a little larger to keep the full intervals inside the inner ball. The energy bound \eqref{eq:sign} is unchanged. Likewise the linear interpolation of $H_n$ is $p$-harmonic on the open cable ball of radius $N$. For given vertex values interpolation minimizes the energy on every interval, and the incident fluxes sum to zero at each interior vertex by the finite minimization. Continuity and full support imply failure of the essential Harnack inequality as well.
+

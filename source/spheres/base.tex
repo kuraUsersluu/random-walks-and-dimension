@@ -1,0 +1,80 @@
+\section{Finite networks at successive scales}\label{sec:scales}
+
+The length multiplier $L$ will be the same at every stage. The number of edges in a network may change from stage to stage. We use $E_j$ for the \emph{total} number of edges after $j$ stages, with $E_0=1$.
+
+\begin{lemma}\label{lem:choice}
+There are an integer $L>1$, a number $\theta>1$ and, for each $j\ge1$, two finite networks $A_{j,-},A_{j,+}$ of length $L$ with the same number $\frac{E_j}{E_{j-1}}$ of edges. Their terminal resistances $r_{j,-},r_{j,+}$ satisfy $r_{j,-}>2$ and
+\begin{equation}\label{eq:gap}
+ \theta\,\frac{E_j}{E_{j-1}}r_{j,-}
+ < \frac{F(L^j)}{F(L^{j-1})}
+ < \theta^{-1}\,\frac{E_j}{E_{j-1}}r_{j,+}
+ \qquad(F\in\mathcal F).
+\end{equation}
+Also $(\frac{E_j}{E_{j-1}})r_{j,-}>L^2$. Only finitely many different pairs of networks are used. All are of the form in \paperref{tuning}{sec:ports} with both terminal leaves included.
+\end{lemma}
+
+\begin{proof}
+We recall the needed parameters. Put $a=D-1$. A pair with integers $d\ge1$, $n\ge2$ has $w=a^d$ parallel chains on each side of a route. The two types of route place the branching early and late respectively. An early split puts $n$ pieces in series on each of the $w$ parallel chains. A late split puts $n-1$ pieces before the split and one on each chain. The two arms of a route are joined by a matching. From $x$ to $L_i$ use the early split only for $i=0$, and from $L_i$ to $U_k$ only for $i=k$, with $0\le i,k<a$. Reflect this half and join the $U_k$ to their counterparts by a matching, either preserving all indices or interchanging 0 and 1. In the first case a path can use only early splits. In the second it has to traverse a late split. Including the two terminal leaves, the formulas in \paperref{tuning}{eq:half} and \paperref{tuning}{eq:base} give length, edge count and resistances
+\begin{equation}\label{eq:choices}
+ \begin{aligned}
+ L&=8d+32n+7,\qquad \#\text{edges}\asymp_D n w,\\
+ 2<r_-&\lesssim_D 1+n/w,\qquad r_+\asymp_D n.
+ \end{aligned}
+\end{equation}
+Every edge lies on a shortest terminal path. The terminal degrees are one, all others $D$. For the strict inequality involving $L^2$, distance to the first terminal divided by $L$ is a nonharmonic trial voltage with energy $\frac{\#\text{edges}}{L^2}$.
+
+Fix $0<\xi<1-\delta$ and choose $L$ large with $L\equiv7\pmod {32}$. For each $j$, take $d$ a positive multiple of four with
+\[
+ a^d\asymp L^{-1-\xi}\frac{W(L^j)}{W(L^{j-1})},
+ \qquad n=\frac{L-7-8d}{32}.
+\]
+Rounding the logarithm down to such a multiple costs a factor at most $a^4$. By \eqref{eq:reference} the quantity to approximate is at least $C_0^{-1}L^{1+\eta-\xi}$, and $d=O(\log L)$ uniformly in $j$. Thus $n\asymp L$ is an integer at least two. These choices use finitely many pairs, and
+\[
+ \begin{aligned}
+ \frac{E_j}{E_{j-1}}&\asymp L^{-\xi}\frac{W(L^j)}{W(L^{j-1})},\\
+ \frac{E_j}{E_{j-1}}r_{j,-}
+ &\lesssim L^2+L^{-\xi}\frac{W(L^j)}{W(L^{j-1})}
+ \lesssim (L^{-\eta}+L^{-\xi})\frac{W(L^j)}{W(L^{j-1})},\\
+ \frac{E_j}{E_{j-1}}r_{j,+}
+ &\asymp L^{1-\xi}\frac{W(L^j)}{W(L^{j-1})}.
+ \end{aligned}
+\]
+All constants here are independent of $L,j$. Equations \eqref{eq:window} and $\delta<1-\xi$ give \eqref{eq:gap} for any fixed $\theta>1$ on taking $L$ sufficiently large.
+\end{proof}
+
+\begin{example}\label{ex:numeric}
+For a constant choice of networks, $D=3$ and the single power $W(r)=r^{\frac{5}{2}}$, take $d=7,n=10$. The construction gives
+\[
+ L=383,\quad E_1=157624,\quad
+ r_-=\frac{214093730481707}{12748301058128},\quad
+ r_+=\frac{127031923}{6401536}.
+\]
+Indeed the two route resistances are $\frac{277}{64}$ and $\frac{11395}{256}$ by \paperref{tuning}{eq:half}. Reduce each route to its resistance, solve the finite Laplace system for the two matchings and add both terminal edges. The three numbers $r_-,\frac{L^{\frac{5}{2}}}{E_1},r_+$ are approximately $16.794,18.213,19.844$. Thus \eqref{eq:gap} holds with $C_0=1,\delta=0$ and $\theta=1.05$. The congruence used to produce many pairs of the same length is unnecessary for a single pair.
+\end{example}
+
+\subsection{The increasing union}
+
+Orient each edge by increasing height, the distance to the left terminal. Each edge goes up one level since it lies on a shortest terminal path. Let $\epsilon_j\in\{-,+\}$, $j\ge1$. Write $H_0$ for a single edge. To build $H_j$, replace each edge of $A_{j,\epsilon_j}$ with a copy of $H_{j-1}$, in increasing height order, identifying the two terminals with the old endpoints. The first edge is unique. Use the copy on this edge as the inclusion of $H_{j-1}$ into $H_j$. Write
+\[
+ H=\bigcup_{j\ge0}H_j,\qquad t(v)=d_H(u,v),\qquad
+ \rho_0=1,\qquad \rho_j=\prod_{i=1}^j r_{i,\epsilon_i},
+\]
+where $u$ is the common left terminal. Write $y_j$ for the right terminal of $H_j$. The graph, sets and resistances here may depend on the signs.
+
+By induction $H_j$ has length $L^j$, $E_j$ edges and terminal resistance $\rho_j$. In a copy on an edge starting at outer height $h$ the height of a vertex is $h L^{j-1}$ plus its internal height. Every edge of $H_j$ extends to a shortest terminal path. Hence every vertex and edge of $H$ lies on an infinite ray from $u$ increasing by one level at each step. The closed ball of radius $L^j$ about $u$ equals $H_j$, and the only point at height $L^j$ is $y_j$. The degree at $u$ is one and the other degrees in the union are $D$.
+
+For each fixed $j$ we can regard $H$ as copies of $H_j$ joined at terminals according to a graph of degree at most $D$. We call such a copy a $j$-block. Two different vertices of the outer graph are separated by at least $L^j$. The block diameter is $L^j$, since the lengths of the two routes between a pair via the two terminals add to $2L^j$. Thus a ball of radius $cL^j$ meets a bounded number of $j$-blocks, with a bound depending only on $c,D$. Indeed after reaching the first such terminal a path can visit only a bounded number of successive distinct outer vertices. A ball of radius $L^j$ contains a full block. By counting edges and using bounded degree,
+\begin{equation}\label{eq:volH}
+              |B_H(v,L^j)|\asymp E_j.
+\end{equation}
+
+\begin{lemma}\label{lem:rdiam}
+For every function $f$ on a $j$-block $C$ and every $x,y\in C$,
+\[
+ |f(x)-f(y)|^2\le C_1\rho_j\sum_{\{v,w\}\in E(C)} |f(v)-f(w)|^2.
+\]
+In particular the same estimate holds for points at distance at most $cL^j$ with energy taken over a ball about the first point of radius $(c+2)L^j$, and a constant depending also on $c$.
+\end{lemma}
+\begin{proof}
+Choose a shortest terminal path in the block through $x$ and follow it from the left terminal up to $x$. First take the completed $(j-1)$-blocks on that path, then the completed $(j-2)$-blocks in its remaining part, and so on. At most $L$ blocks of each lower level are used. Across a full $i$-block the difference is bounded by $\sqrt{\rho_i}$ times the square root of its energy, by the Dirichlet principle. Thus at each level we pay at most $\sqrt{L\rho_i}$ times the square root of the entire energy. These factors sum to $O(\sqrt{\rho_j})$ since $r_{k,-}>2$ at every stage $k$. The single edge case is immediate. Repeat for $y$ and use the same terminal. For the last assertion a shortest path meets a bounded number of $j$-blocks. Use a simple chain of these blocks and the first part on each.
+\end{proof}

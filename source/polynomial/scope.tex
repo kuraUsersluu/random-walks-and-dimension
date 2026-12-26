@@ -1,0 +1,27 @@
+\section{Dependence on the radius and on the dimension}\label{sec:scope}
+
+In the proof the gain from $D\ge3$ occurs twice. The bound $\sum_{t\le T}(H^t\mu)(y)\lesssim r^{2-D}$ for the continuation after a visit supplies a factor at most $\frac{1}{r}$. It changes the cost of a segment of length $R^2$ to a cost nearly linear in $R$. The second use is the capacity of the entire ball in \eqref{eq:idea}. To see how the two estimates constrain the exponent, suppress logarithmic factors and consider a proposed power $1+g$. The one-step bound for the squared variation is of order $n^{-(1-2g)}$. With linear growth in the radius we can reach $R$ of order $n^{1-2g}$. The capacity gain is then $R^{D-2}$, giving the balance
+\[
+                   (1-2g)(D-2)=g.
+\]
+The logarithmic losses have two different sources. Averaging translated columns in the local energy estimate costs $L=\log n$. For the propagation estimate the one-step energy relative to $\eta_j$ in \eqref{eq:start} contains $L^{4-2\lambda-\alpha}$, where $\lambda=1+(D-2)\alpha$. The power four comes from $T\asymp \frac{j}{L}$ and from comparing the square of the logarithmic decrease with $h(1-e^{-h})$ up to $h$ of order $L$. In degrees at least four we can take $4-2\lambda-\alpha=0$. In degree three the last two summands in \eqref{eq:three} have product $\frac{\sqrt E}{B_n}$, independently of $r$. Over order $L$ scales, their sum is at least a constant times $\frac{LE^{\frac{1}{4}}}{\sqrt{B_n}}$ by the arithmetic-geometric mean inequality. Taking $E=L^{-4}$ exactly offsets this factor of $L$. Improving this part of the estimate would require controlling the two costs together or decreasing one of them.
+
+For $D>3$ the continuation estimate contains an extra factor $r^{3-D}$. Substitution alone does not improve the linear growth in Proposition~\ref{prop:linear}. In \eqref{eq:halves} even with zero additive error the two half paths give coefficient two after squaring. For example, for an indicator of a half-line on $\Z$, unit mass started at every vertex and translated $R$ steps toward the complement gives integrated capped maximum $\frac{R}{4}$. Thus a sublinear bound for general functions cannot follow from the marginal constraint. It would have to exploit additional properties of the column. The estimates in \paperref{sharp}{thm:sharp} use a distribution selected by capacity and a lower bound on the length of a path over which the column decreases.
+
+The present exponent is an upper bound for general unbounded steps. On $\Z^D$ with a symmetric generating law the midpoint estimate $O(n^{-\frac{D}{2}})$ follows from \paperref{moments}{lem:smoothing}, since the truncated covariance is bounded below by a fixed positive definite matrix for large truncation radii. For finite row support and transience, \paperref{barrier}{thm:main} gives $O(n^{-\frac{3}{2}})$ even without the polynomial growth hypothesis. At degree two, already for nearest-neighbor edges in the plane the Green sum of the retained walk diverges and the capacity of a finite ball vanishes. The transient example in \paperref{moments}{thm:plane} has a vanishing lower limit of the first-return ratio, which by \paperref{transitive}{thm:criterion} rules out even summability of the midpoint probabilities. A condition controlling the omitted jumps is therefore essential for an estimate of this kind at that degree.
+
+\subsection*{Consequences for the most visited site}
+
+At degrees three and four the difference between the powers in Theorem~\ref{thm:bridge} affects the hypotheses needed for counting sites with unusually many visits. For $\rho=\|P\|_{2\to2}$ and $T_o^+=\inf\{i\ge1:X_i=o\}$ put $q=\sum_{i\ge1}\rho^{-i}\PP_o(T_o^+=i)$. Let $M_n$ be the maximum number of visits to a site at times $0,\ldots,n-1$. Apply \paperref{occupation}{cor:core} with midpoint power $1+g$ and logarithmic exponent $\lambda$. For the integer levels $r=\frac{\log n}{-\log q}+O(1)$ it gives
+\[
+          \PP_n(M_n<r)=\exp\big(-n(1-q)q^{r-1}\big)+o(1)
+\]
+provided
+\[
+ -\log(p_n/\rho^n)=
+  \begin{cases}
+    o\big(n/((\log n)^3(\log\log n)^9)\big), & D=3,\\
+    o\big(n/((\log n)^{5/2}(\log\log n)^{9/2})\big), & D=4.
+  \end{cases}
+\]
+Indeed normalization by $\rho$ cancels in the midpoint probability, and the powers of the two logarithms in the denominator are $\frac{1}{g}$ and $\frac{\lambda}{g}$. The same argument uses the first line whenever $\frac{V_P(r)}{r^2}\to\infty$.

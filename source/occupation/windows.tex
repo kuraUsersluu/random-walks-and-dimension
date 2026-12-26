@@ -1,0 +1,89 @@
+\section{A time window for a thick point}\label{sec:windows}
+
+We now prove Theorem~\ref{thm:poisson}. For a bridge use $A=\frac{P}{\rho}$ and $u,v,q,\ell$ as before and assume \eqref{eq:flat}. For the unconditioned walk use $A=P$, $u_j=p_j$, $v_j=f_j$, $q=\sum_j v_j$ and $\ell=1-q$. In either case
+\begin{equation}\label{eq:ordinary}
+      A^j(x,x)=u_j,\qquad 0\le v_j\le u_j\lesssim(1+j)^{-3/2}.
+\end{equation}
+In the unconditioned case this follows from the normalized bound after \eqref{eq:visit} and $\rho\le1$. Every path of length $n$ is weighted by the product of its $A$-entries. In the bridge case sum over paths from $o$ to $o$ and divide by $u_n$. In the unconditioned case sum over all endpoints, so a polynomial of $A$ acting on the constant function one evaluates the polynomial at $1$.
+
+Choose an integer $S=S(n)$ so that
+\begin{equation}\label{eq:window}
+   \frac{S}{(\log n)^2}\longrightarrow\infty,\qquad S\le(\log n)^3,\qquad
+   S\sup_{h\ge\sqrt n:\,u_h>0}\frac{1-\log u_h}{h}\longrightarrow0
+           \quad\text{for bridges}.
+\end{equation}
+The last requirement is possible by \eqref{eq:flat}, since the supremum multiplied by $(\log n)^2$ tends to zero. A sufficiently slowly increasing multiplier of $(\log n)^2$ suffices.
+
+\begin{lemma}\label{lem:shift}
+For bridges, uniformly for admissible $h\ge\sqrt n$ and $1\le i\le C S$ with $u_i>0$, where $C$ is fixed,
+\[
+          |u_{h-i}/u_h-1|=o(i/S).
+\]
+In particular, uniformly for such $h$,
+\begin{equation}\label{eq:half}
+               \sum_{i=1}^{\lfloor h/2\rfloor}
+                  v_i\frac{u_{h-i}}{u_h}\le q+O(S^{-1/2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The negative logarithms of the even moments are nondecreasing and concave, starting at zero. Thus for even $0\le j<k$,
+\[
+         0\le\log(u_{k-j}/u_k)\le (j/k)(-\log u_k).
+\]
+In period one, replacing a large odd moment by either adjacent even moment bounds it between these moments up to an exponentially small additive error. Indeed the contribution of the negative spectrum is exponentially small and the positive powers decrease. This error remains exponentially small after division by $u_h$. Use the even comparison with the largest even time at most $h+1$ as $k$ and $j\le i+2$. Equation \eqref{eq:window} gives the claimed bound. In period two all indices under consideration are even. For \eqref{eq:half} the shift error up to $S$ costs at most $O(S^{-1}\sum_{i\le S} i v_i)=O(S^{-\frac{1}{2}})$ by \eqref{eq:ordinary}. Larger $i$ contribute $O(S^{-\frac{1}{2}})$ by \eqref{eq:visit}.
+\end{proof}
+
+\subsection{The expected number of thick points}
+
+For bridges we first prove that uniformly for $r\le k\le C\log n$,
+\begin{equation}\label{eq:convolution}
+                  \frac{v^{*k}_n}{k u_n}\sim \ell^2 q^{k-1}.
+\end{equation}
+In a composition of $n$ into $k$ positive gaps, reserve a largest gap for last, breaking ties in any fixed order. The reserved gap has length at least $\frac{n}{k}$. While removing the other gaps one at a time, a gap $i$ removed from a remaining length $h$ satisfies $i\le \frac{h}{2}$. Its factor is $\frac{v_i u_{h-i}}{u_h}$ and the last factor is $\frac{v_h}{u_h}\le1$. These factors telescope to the weight of the composition divided by $u_n$. Ignore zero weights.
+
+If the removed gaps total more than $S$, then
+$1\le S^{-1}\sum_i\min(i,S)$, summing over those gaps. In addition to \eqref{eq:half} we have
+\[
+ \sum_{i\le h/2} \min(i,S)v_i\frac{u_{h-i}}{u_h}\lesssim\sqrt S
+\]
+by \eqref{eq:visit}. Bound one removal at a time, uniformly over the remaining length $h\ge \frac{n}{k}\ge\sqrt n$. For each choice of the reserved index, the total contribution of these compositions divided by $u_n$ is at most
+\[
+ \frac{C' k}{\sqrt S}(q+C'/\sqrt S)^{k-2}=o(q^{k-1}).
+\]
+When the other gaps total $j\le S$, the reserved gap is unique and $\frac{v_{n-j}}{u_n}=\ell^2+o(1)$ uniformly over positive contributions, by \eqref{eq:return} and Lemma~\ref{lem:shift}. Moreover,
+\begin{equation}\label{eq:short}
+     \sum_{j\le S}v^{*(k-1)}_j
+             =q^{k-1}\big(1-O(k/\sqrt S)\big).
+\end{equation}
+Indeed for the unrestricted convolution the same truncated sum of gap lengths bounds the discarded mass by $(k-1)q^{k-2}S^{-1}\sum_i\min(i,S)v_i$. This also proves \eqref{eq:short} for the unconditioned walk. The $k$ choices of the largest gap now give \eqref{eq:convolution}.
+
+By \eqref{eq:identity}, summing \eqref{eq:convolution} gives $\EE_n H_r\sim n\ell q^{r-1}$. For the terms $k>C\log n$ take $C$ sufficiently large and use Lemma~\ref{lem:exp} with a fixed $s\in(q,1)$, recalling $r\asymp\log n$. For the unconditioned walk we will only need the upper bound
+\begin{equation}\label{eq:openmean}
+     \EE_o H_r\le \left(S+n\left(1-\sum_{i\le S}v_i\right)\right)q^{r-1}
+                  \sim n\ell q^{r-1}.
+\end{equation}
+Count the first visit to each site. After that instant the probability of at least $r-1$ further visits is at most $q^{r-1}$. At any time $j\ge S$, a first visit requires the absence of that site in the preceding $S$ steps. Its probability is at most $1-\sum_{i\le S}v_i$, since the last preceding visit at gap $i$ gives a first-return loop of length $i$.
+
+\subsection{Counting short sequences of returns}
+
+For $S\le j<n-S$ let $D_j$ be the following event. There are at least $r-1$ other visits to $X_j$ in the preceding $S$ steps, and none in the following $S$ steps. Write $Z$ for the number of successful times $j$. Introduce the polynomial in $x^{-1}$
+\begin{equation}\label{eq:poly}
+  D(x)=\left(\sum_{i\le S}v^{*(r-1)}_i x^{-i}\right)
+                \left(1-\sum_{i\le S}v_i x^{-i}\right).
+\end{equation}
+The transition matrix over the $2S$ steps of this window restricted to $D_j$ is the polynomial $x^{2S}D(x)$ evaluated at $A$. Indeed the preceding $r-1$ successive gaps ending at $j$ specify disjoint first-return loops with total length $i\le S$. Subtract the possibilities for a further first return within $S$ steps. Deleting these loops proves the formula. Negative powers in this proof are only notation for factoring polynomials.
+
+For fixed $k$, the probability of simultaneous success at $k$ times with disjoint step windows is
+\begin{equation}\label{eq:separated}
+      (1+o(1))(\ell q^{r-1})^k .
+\end{equation}
+For the unconditioned walk this is $D(1)^k$ by the Markov property and \eqref{eq:short}. For the bridge it is the integral of $x^n D(x)^k$ against $\sigma$, divided by $u_n$. Each term shifts the moment by at most $2kS$ and preserves the period. The absolute sum of the coefficients of $D(x)^k$ is at most $(2q^{r-1})^k$. Thus Lemma~\ref{lem:shift} permits replacement by $D(1)^k$ with error $o(q^{k(r-1)})$.
+
+In both cases $\EE Z\sim\mu_n$, writing $\EE$ for the applicable expectation. If two successes use the same site their times differ by more than $S$ and the visits they require are disjoint. Consequently
+\[
+          (Z-H_r)_+\le\frac1r\sum_{h\ge2r}h N_h .
+\]
+The mean of the right side is $o(\mu_n)$ by \eqref{eq:identity} and Lemma~\ref{lem:exp} with $q<s<\sqrt q$ on bridges. For the unconditioned walk use $\EE_o N_h\le n q^{h-1}$ by counting first visits. Combining this with the bridge mean and \eqref{eq:openmean} gives \eqref{eq:mean} and
+\begin{equation}\label{eq:transfer}
+                         \EE|Z-H_r|=o(\mu_n).
+\end{equation}

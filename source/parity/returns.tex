@@ -1,0 +1,90 @@
+\section{Recovering the ordinary return probabilities}\label{sec:recover}
+
+We verify that the chain constructed in Section~\ref{sec:construct} has $p_n\sim n^{-\gamma}L(n)$. In this section $U$ and $F$ are temporarily the ordinary generating functions of $p_n$ and $f_n$.
+
+\subsection{The divergent case}
+The tail of $f_n$ differs from the tail of $d_n^+$ by at most $d_{n+1}^-$, since the negative part alternates and decreases in absolute value. By Lemma~\ref{lem:profile} this error is $O(h(n))$. Summing the first estimate of that lemma gives
+\begin{equation}\label{eq:tail}
+             \sum_{j>n}f_j\sim
+             \begin{cases}
+              \displaystyle
+              \frac{n^{\gamma-1}}{\Gamma(\gamma)\Gamma(1-\gamma)L(n)},
+                                  &0<\gamma<1,\\[5pt]
+              \displaystyle 1/g(n),&\gamma=1 .
+             \end{cases}
+\end{equation}
+For $0<\gamma<1$ use the tail computation following \eqref{eq:partial} with exponent $2-\gamma$. For $\gamma=1$ compare the tail of $h$ to its integral by uniformity on $[j,j+1]$ and use \eqref{eq:int}. In both cases $h(n)$ is of smaller order than the right side of \eqref{eq:tail}.
+
+Since $F(1)=1$, for $r=e^{-\frac{1}{N}}$ we have
+\[
+      1-F(r)=(1-r)\sum_{n\ge0} r^n\sum_{j>n} f_j .
+\]
+Using \eqref{eq:abel} and taking reciprocals yields
+\[
+ U(r)\sim
+ \begin{cases}
+          \Gamma(1-\gamma) N^{1-\gamma}L(N),&0<\gamma<1,\\
+          g(N),&\gamma=1.
+ \end{cases}
+\]
+Also $rF'(r)\sim\Gamma(\gamma)N^2 h(N)$ by \eqref{eq:alternate}, Lemma~\ref{lem:profile} and \eqref{eq:abel}. Substitution of \eqref{eq:scale} gives
+\begin{equation}\label{eq:Uprime}
+                 rU'(r)=rF'(r)U(r)^2
+                   \sim\Gamma(2-\gamma)N^{2-\gamma}L(N).
+\end{equation}
+At the other endpoint $1-F(-r)\ge1-F(r)+2rf_1$ with $f_1>0$. Thus $U(-r)$ stays bounded as $r\uparrow1$. By $|F'(-r)|\le F'(r)$ and $U(r)\to\infty$ we obtain
+\begin{equation}\label{eq:negative}
+                            |U'(-r)|=o(U'(r)).
+\end{equation}
+
+To pass from these estimates to individual probabilities, split the spectral measure of $P$ at the root as in \eqref{eq:parts}. We have
+\[
+             p_n=s_n^++(-1)^n s_n^-,
+             \qquad s_n^\pm=\int_{[0,1]} t^n\dd\mu_\pm(t)
+\]
+for finite positive measures $\mu_\pm$. Each $s_n^\pm$ decreases. As in \eqref{eq:alternate}, the sum $\sum_{n\ge1} n s_n^\pm(-r)^n$ is uniformly bounded, by integrating $-\frac{rt}{(1+rt)^2}$. Hence
+\[
+    \sum_{n\ge1}n s_n^+ r^n=rU'(r)+O(1),\qquad
+    \sum_{n\ge1}n s_n^- r^n=-rU'(-r)+O(1).
+\]
+Apply Lemma~\ref{lem:tauber} with $\lambda=2-\gamma$ to \eqref{eq:Uprime} and \eqref{eq:negative}. This gives
+\[
+              s_n^+\sim n^{-\gamma}L(n),\qquad
+              s_n^-=o(n^{-\gamma}L(n)).
+\]
+This proves the required asymptotic for $p_n$ at both parities. Equation \eqref{eq:normal} and Lemma~\ref{lem:profile} now give \eqref{eq:profile}.
+
+\subsection{The convergent case}
+Here $q=F(1)=1-\frac{1}{G_\infty}<1$ and $U(1)=G_\infty$. The choice $a=0$ in \eqref{eq:convscale} and Lemma~\ref{lem:profile} give
+\[
+                     f_n\sim h(n)=n^{-\gamma}L(n)/G_\infty^2.
+\]
+In particular $f_n>0$ for all sufficiently large $n$. Split the renewal identity at $\frac{n}{2}$ and divide by $f_n$ to obtain
+\begin{equation}\label{eq:split}
+ \frac{p_n}{f_n}
+     =\sum_{1\le i\le n/2}f_i\frac{f_{n-i}}{f_n}\frac{p_{n-i}}{f_{n-i}}
+         +\sum_{0\le j<n/2}p_j\frac{f_{n-j}}{f_n}.
+\end{equation}
+The ratios $\frac{f_{n-j}}{f_n}$ are uniformly bounded for $0\le j\le \frac{n}{2}$ and tend to one for fixed $j$. Thus the coefficients of the first sum have total mass tending to $q$, and the second sum tends to $G_\infty$. For large $n$ the first sum is at most $\frac{1+q}{2}$ times the largest $\frac{p_k}{f_k}$ for $\frac{n}{2}\le k<n$. Induction gives boundedness of these ratios. Taking the limit superior and inferior in \eqref{eq:split} gives
+\[
+           \limsup_n p_n/f_n\le \frac{G_\infty}{1-q}
+                          \le\liminf_n p_n/f_n .
+\]
+Consequently $p_n\sim G_\infty^2 f_n\sim n^{-\gamma}L(n)$, as required.
+
+\subsection{Changing the spectral radius}
+For $0<\rho<1$ we now use the chain $P$ just constructed to obtain one of spectral radius $\rho$. Construct $v>0$ with $Pv=\rho^{-1}v$ by setting
+\[
+      v(0)=1,\qquad
+      v(1)=v(-1)=\frac{\rho^{-1}-P(0,0)}{1-P(0,0)}>1.
+\]
+On each ray, in outward numbering, solve successively for $v(i+1)$ from
+\[
+ P(i,i+1)(v(i+1)-v(i))
+        =(\rho^{-1}-1)v(i)+P(i,i-1)(v(i)-v(i-1)).
+\]
+Thus $v$ increases strictly on each ray. Put
+\[
+                 P_\rho(x,y)=\rho P(x,y)v(y)/v(x).
+\]
+This is a stochastic matrix, reversible for the old reversible measure multiplied by $v^2$. The product of the two transition probabilities across each edge is multiplied by $\rho^2$, so \eqref{eq:elliptic} persists. Each path of length $n$ returning to its starting point acquires exactly the factor $\rho^n$. Both $p_n$ and $f_n$ are multiplied by this factor. Thus \eqref{eq:data} holds and $\xi_n$ is unchanged at every admissible length. This proves both realization assertions in Theorem~\ref{thm:main} and completes Theorem~\ref{thm:profile}.

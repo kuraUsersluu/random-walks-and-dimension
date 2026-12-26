@@ -1,0 +1,49 @@
+\section{Joining two graphs at increasing distances}\label{sec:double}
+
+We give the construction first in terms of a property of functions of finite energy. In the next section we verify the property for all the required exponents.
+
+\begin{proposition}\label{prop:join}
+Let $\zeta=Q-\beta>0$. Suppose an infinite graph $Y$ satisfies \eqref{eq:data}. Suppose also that every $f$ of finite $p$-energy on $Y$ has a limit $l(f)$ at infinity and that
+\begin{equation}\label{eq:trace}
+ |a-l(f)|\le C r^{-\zeta/p}\cE_p(f;Y)^{1/p}
+ \qquad\text{whenever } f=a\text{ on }B_Y(v,r),\quad r\ge1.
+\end{equation}
+Then two copies of $Y$ joined by single edges at suitably spaced vertices along a ray give a graph satisfying the capacity estimates and failures in the negative part of Theorem~\ref{thm:main}. If $Y$ has one end, so does this graph.
+\end{proposition}
+
+Here a limit at infinity means convergence along every sequence leaving finite sets. For instance, any $Y$ satisfying \eqref{eq:data} and \eqref{eq:PI} in this range has the stated property. In fact for $B=B_Y(v,r)$,
+\[
+ |f_B-f_{2B}|\le C r^{-\zeta/p}\cE_p(f;2\lambda B)^{1/p}
+\]
+by \eqref{eq:PI}. Sum over dyadic radii. The limits of the means agree for any two fixed centres and initial radii by comparison in a common ball of comparable radius at each large scale, using \eqref{eq:PI} again. This proves \eqref{eq:trace}. To get the pointwise limit, first choose a fixed large $r$ so the sum starting at $r$ is small uniformly in $v$. Then $|f(v)-f_{B_Y(v,r)}|$ tends to zero at infinity by comparison along paths inside this ball and finiteness of the energy.
+
+\begin{proof}[Proof of Proposition~\ref{prop:join}]
+Let $(z_j)_{j\ge0}$ be a shortest ray in $Y$. Such a ray exists by taking a diagonal subsequence of geodesics of increasing lengths from $z_0$, using local finiteness. Increase $L(n)$ to at least $n^2$ if needed. In $X=Y\times\{0,1\}$ retain the edges in each copy and add one crossing between copies over $z_0$ and over $z_{n_i}$ for $i\ge1$. Choose increasing integers $n_i$, writing $n_0=0$ and $D_i=i+4$, such that
+\begin{align*}
+ n_i&>2n_{i-1}+\max_{1\le j\le 2^i} L(j),\\
+ n_i-n_{i-1}&> 4D_i+L(D_i)+L(D_i-1).
+\end{align*}
+These are only finitely many lower bounds at each step.
+Projection onto $Y$ is distance nonincreasing and each copy is isometric. Thus a ball in $X$ contains the corresponding ball in its own copy and projects inside that ball in $Y$. This proves the volume bounds. If $Y$ is one-ended, each copy has just one infinite component after a finite deletion. The remaining components together are finite by local finiteness. Infinitely many added edges still join the two infinite components.
+
+For a ball of radius $r$ use a cutoff in its own copy from \eqref{eq:data} if no added edge lies above the projected ball of radius $2r$, and set it equal to zero on the other copy. Otherwise use the same cutoff in both copies. In either case the energy is at most $C r^\zeta$, the cutoff is one on the given ball and its support lies in the ball of radius $7r$. Indeed in the second case one can cross at distance at most $2r$ and then travel at most $4r$ in the other copy. To restore the outer radius $2r$, cover the original ball by balls of radius $\frac{r}{8}$ centred in it. By volume comparison a maximal separated set gives a bounded number of them. Take the maximum of the corresponding cutoffs. Its energy is at most the sum of their energies, since on each edge its absolute difference is bounded by the largest absolute difference. Use indicators for $r<8$. This proves \eqref{eq:data} for $X$.
+
+For any function with finite total energy on $X$, its restrictions have the same limit by the infinitely many added edges. Otherwise the sum of the energies of those edges would be infinite. If it separates two balls of radius $r$, its restrictions take values one and zero on the corresponding balls in their own copies. By \eqref{eq:trace}, for their common limit $l$,
+\[
+ 1\le |1-l|+|l|\le 2 C r^{-\zeta/p}\cE_p(f;X)^{1/p}.
+\]
+This gives the global lower bound. The upper bound when $D\ge4r$ follows from \eqref{eq:data}.
+
+Take $o=(z_0,0)$. The function $f(v,i)=i$ takes each value on at least $cR^Q$ vertices of $B(o,R)$ for $R\ge2$. At integer $R$, every crossing indexed by $i$ with $2^i\ge R$ lies outside $B(o,L(R))$. Thus
+ \[
+  \cE_p(f;B(o,L(R)))\le 1+\log_2 R .
+ \]
+As $R^\beta(1+\log R)=o(R^Q)$, this proves the asserted failure of \eqref{eq:PI}.
+
+For $D=D_i\ge5$ put
+\[
+ a=\lfloor(D-1)/2\rfloor,\quad b=D-1-a,\qquad
+ x=(z_{n_i+a},0),\quad y=(z_{n_i+b},1).
+\]
+Both centres project within $D$ of $z_{n_i}$. By the gaps on either side the only crossing in $B(x,L(D))$ is the one above $z_{n_i}$. Crossing there gives a path of length $a+1+b=D$, and every shorter path would have to cross there as well. The ray minimizes distances, so $d(x,y)=D$. Since $a+1>\frac{D}{4}$, both balls of radius $r\le \frac{D}{4}$ stay in their respective copies. The same function, with its values exchanged, separates them at a cost of one in this region. This proves \eqref{eq:bounded}.
+\end{proof}

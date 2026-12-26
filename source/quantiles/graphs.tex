@@ -1,0 +1,62 @@
+\section{Chains on transitive graphs}\label{sec:graphs}
+
+We work under the assumptions of Theorem~\ref{thm:graph}. Regard $P$ as a self-adjoint contraction on counting $\ell^2$. If $\sup\operatorname{spec}(P)<1$, then $\|P\|<1$ since $|\langle f,Pf\rangle|\le\langle |f|,P|f|\rangle$. A ball of radius $r$ contains at most $C^{1+r}$ vertices for some $C>1$. Thus
+\[
+                    p_n(r)\le C^{1+r}\|P\|^n.
+\]
+This gives a linear lower bound for every fixed positive quantile for large $n$. Also $\|M_n\|_p\le n\|D_1\|_p$ for every $p\ge1$ for which the right side is finite. These estimates prove Theorem~\ref{thm:graph} in this case.
+
+Suppose now that $\sup\operatorname{spec}(P)=1$. We normalize a spectral projection to give unit mean squared step length. A convex function of the resulting vectors bounds occupation times.
+
+\begin{lemma}\label{lem:projection}
+For every $\epsilon>0$ there is a map $F$ from the vertices into a real Hilbert space such that for every $x$,
+\[
+    \sum_y P(x,y)\|F(y)-F(x)\|^2=1,\qquad
+    \left\|\sum_y P(x,y)(F(y)-F(x))\right\|\le\epsilon .
+\]
+Its Lipschitz constant can be bounded independently of $\epsilon$.
+\end{lemma}
+\begin{proof}
+Let $E$ be the spectral projection of $I-P$ on $(0,2\epsilon^2]$. There is no nonzero invariant vector in $\ell^2$ since zero energy forces a function to be constant by irreducibility. Thus $E$ is nonzero. The automorphisms commute with $P$ and $E$, so $\|E\delta_x\|$ is constant in $x$ and positive. Set $F(x)=cE\delta_x$ and choose $c>0$ so that
+\[
+ \sum_y P(x,y)\|F(y)-F(x)\|^2
+             = 2c^2\langle E\delta_x,(I-P)E\delta_x\rangle=1 .
+\]
+The squared norm of the drift equals $c^2\|(I-P)E\delta_x\|^2\le\epsilon^2$. On a transition with $P(x,y)>0$ we have $\|F(y)-F(x)\|\le P(x,y)^{-\frac{1}{2}}$. For each of the finitely many graph neighbors of $o$, fix a finite path of positive transitions from $o$ to that neighbor. Sum the last estimate along each path and use transitivity to get a common Lipschitz bound $L$ on all graph edges.
+\end{proof}
+
+We check that the action satisfies the mass transport identity. Take unit vectors $f$ with $\langle f,(I-P)f\rangle$ tending to zero. For an orbit $A$ of ordered vertex pairs, let $a$ and $b$ be the numbers of pairs with given first and second coordinate respectively. Both are finite since all pairs have a common distance. If $A$ consists of positive transitions, then
+\[
+                         \sum_{(x,y)\in A}|f(x)-f(y)|^2\longrightarrow0
+\]
+because the transition probability is constant and positive on $A$. This also holds for any orbit $A$. Indeed fix a path of positive transitions between the two vertices of one pair, and translate it to each pair in $A$. The path length and the distances of its vertices from the first point are bounded uniformly. Each transition occurs a bounded number of times since the graph has bounded degree and $a<\infty$. Telescoping and Cauchy--Schwarz give the claim. Now the two vectors $(f(x))_{(x,y)\in A}$ and $(f(y))_{(x,y)\in A}$ have norms $\sqrt a,\sqrt b$ and their difference tends to zero. Thus $a=b$. Summing over the orbits gives the identity for every nonnegative invariant function.
+
+\begin{proposition}\label{prop:occupation}
+If $\sup\operatorname{spec}(P)=1$, there is a constant $C$ depending only on the graph and the kernel such that for $r\ge1$ and $n\ge1$,
+\[
+       \sum_{j=0}^{n-1}p_j(r)\le Cr\sqrt n,\qquad
+                  p_n(r)\le Cr/\sqrt n .
+\]
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:projection} with $\epsilon=\frac{1}{n}$. Set $Y_j=F(X_j)-F(o)$. Subtracting the predictable drifts gives a Hilbert space martingale starting at zero, with conditional second moments of its differences at most one. The total drift has norm at most one up to time $n$. Orthogonality therefore gives $\EE\|Y_n\|\le\sqrt n+1$.
+
+Consider $\phi(y)=(r^2+\|y\|^2)^{\frac{1}{2}}$. Its gradient has norm at most one and
+\[
+      D^2\phi(y)[v,v]\ge\frac{r^2\|v\|^2}{(r^2+\|y\|^2)^{3/2}} .
+\]
+Choose $B$ large enough that $L^2\EE[D_1^2\one_{\{D_1>B\}}]\le\frac{1}{2}$. When $D_j\le r$ and the next step has length at most $B$, the segment from $Y_j$ to $Y_{j+1}$ lies in the ball of radius $L(r+B)$ about zero. On this segment the Hessian is bounded below by $\frac{c}{r}$ times the identity, where $c>0$ depends on $L,B$. The conditional second moment of $Y_{j+1}-Y_j$ on steps of length at most $B$, with the indicator included, is at least $\frac{1}{2}$. Taylor's formula, using only convexity for the other steps, gives
+\[
+      \EE[\phi(Y_{j+1})-\phi(Y_j)\mid X_0,\ldots,X_j]
+                   \ge \frac{c}{4r}\one_{\{D_j\le r\}}-\frac1n .
+\]
+Sum and use $\phi(Y_n)-\phi(0)\le\|Y_n\|$. This gives the first estimate. For every even $j<n$, Lemma~\ref{lem:even} gives $p_j(2r)\ge p_n(r)$. The second estimate follows by summing over those $j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph} in the remaining case]
+Proposition~\ref{prop:occupation} gives $\EE M_n\ge\EE D_n\gtrsim\sqrt n$. For every $p\ge2$ such that $\EE D_1^p<\infty$ and every $B>0$,
+\[
+        \EE J_n^p\le B^p+n\EE[D_1^p\one_{\{D_1>B\}}].
+\]
+Divide by $n$, then let $n$ and $B$ tend successively to infinity. Thus $\|J_n\|_p=o(n^{\frac{1}{p}})$, and in particular $\EE J_n=o(\EE M_n)$. For each fixed $\delta>0$, Theorem~\ref{thm:small} implies that $p_n(r)\ge\delta$ requires $r\ge\frac{\delta\EE M_n}{8}$ for all sufficiently large $n$. The matching upper bound for each fixed $\delta<1$ follows from Markov's inequality. Lemma~\ref{lem:moment} bounds $\|M_n\|_p$ above by a constant times $\EE M_n$ for $p\ge2$, and smaller positive moments follow by monotonicity. The lower bound for every positive moment follows from the median estimate.
+\end{proof}

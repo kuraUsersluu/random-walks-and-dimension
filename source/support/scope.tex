@@ -1,0 +1,64 @@
+\section{The time interval and the order of entropy}\label{sec:scope}
+
+\subsection{Arbitrarily late violations}
+
+At order zero Theorem~\ref{thm:growth} uses a single group and generating set at all times. In particular the ratios converge from both sides on every arithmetic progression. The oscillation in their logarithms has exponentially small amplitude because $|\mu|<\lambda$. This gives a distinction between convergence of the ratio test and monotonicity of the ratios in the discussion after \cite[Question~6.9]{G}. The spherical series has just one pole on its circle of convergence. Thus the presence of three or more poles on that circle, considered in \cite{ARG}, is unnecessary for failure of log-concavity.
+
+For positive orders, fix $0<p_0<1$, any lower bound on time and any finite collection of arithmetic progressions. On each progression choose arbitrarily many later triples with each strict sign in Theorem~\ref{thm:growth}, using its step for $h$. Theorem~\ref{thm:entropy} realizes all of these signs together for every $p\in[0,p_0]$. The projection $\Gamma\times F\to\Gamma$ preserves distances on the copy of $\Gamma$ and shortens any distance by at most the finite diameter of $F$, by the choice of the generating set. Thus even the large-scale geometry can be prescribed up to this bounded error.
+
+No path in a fixed $K$ can touch more than $|K|$ lamps, so the leading term in \eqref{eq:estimate} disappears for $n\ge |K|$. We can remove this restriction and keep the group fixed at the same time.
+
+\begin{proposition}\label{prop:fixed}
+On the single group $\Z\wr(C_2*C_3)$, all the finite collections of strict signs in Theorem~\ref{thm:entropy} can be realized for the simple walk and its lazy version by choosing the generating set.
+\end{proposition}
+\begin{proof}
+Take the same multiplication as in Section~\ref{sec:lamps}, with position group $C_2*C_3$ and finitely supported integer lamp configurations. This group has exponential growth by projection onto the position group. Use the same form of generator, now allowing both increments to range over $-m,\ldots,m$ for an integer $m\ge1$. The generators include pure moves and generate unit lamp changes at every site. Their number is $3M^2$, where $M=2m+1$.
+
+Let $\nu$ be uniform on the allowed increments. Given a self-avoiding history of length $n\ge1$, the two endpoint lamps have law $\nu$ and each of the $n-1$ interior lamps has law $\nu*\nu$, independently. Put $c=\frac{1-\alpha}{3}$ as the probability of a given direction, where $\alpha=0$ or $\frac{1}{2}$. Each such history contributes
+\[
+ c^{np}M^{2(1-p)}Z_p(\nu*\nu)^{n-1}
+\]
+to the sum over individual histories. We divide $Z_p(P^n)$ by this quantity, whose logarithm is affine in $n$.
+
+Both lamp laws have largest mass $\frac{1}{M}$, so each has $Z_p\ge M^{1-p}$ by summing $u^p\ge uM^{1-p}$ over its positive masses $u$. Removing the zero lamp value costs at most the fraction $\frac{1}{M}$ for either law. The same disjointness argument as before therefore gives the lower bound $s_n(1-\frac{1}{M})^{n+1}$ for the normalized sum.
+
+Every other history touches at most $n$ lamps. Each lamp lies between $-2nm$ and $2nm$, so there are at most $(4nm+1)^n$ outcomes given that history. By concavity, the $p$th power sum of a probability on at most $l$ points is at most $l^{1-p}$. Summing over at most $4^n$ histories and dividing by the displayed quantity gives an upper bound
+\[
+ s_n+\frac{4^n(4nm+1)^{n(1-p)}}{c^{np} M^{(n+1)(1-p)}}
+ \le s_n+C_n M^{-(1-p)}.
+\]
+This proves the same uniform convergence on $[0,p_0]$ at every fixed positive time. The conclusion follows as in Theorem~\ref{thm:entropy}.
+\end{proof}
+
+The last estimate still depends on time. For fixed $M$ its error bound grows with $n$, whereas the changes of sign in the logarithmic second differences of $s_n$ have exponentially small amplitude. Proving infinitely many violations at a positive order for one walk by this method would require a more precise account of the histories with repeated visits.
+
+\subsection{Strict concavity at order one}
+
+For a finite law $\nu$ put $H_1(\nu)=-\sum_{x\in\supp\nu}\nu(x)\log\nu(x)$. The usual data-processing argument for concavity is recalled in \cite[p.~22]{G}. Its strict form explains the dependence on $p_0$.
+
+\begin{proposition}\label{prop:strict}
+For every symmetric finitely supported probability measure $P$ generating an infinite group,
+\[
+ H_1(P^{n-1})+H_1(P^{n+1})<2H_1(P^n)\qquad(n\ge1).
+\]
+Consequently, for each fixed such walk and every finite time interval, all the strict concavity inequalities on that interval hold for $p<1$ sufficiently close to one.
+\end{proposition}
+\begin{proof}
+Let $X_n$ be the position after $n$ steps. Given $X_1$, the law of $X_n$ is a translate of $P^{n-1}$. Thus
+\[
+ H_1(P^n)-H_1(P^{n-1})
+   =H_1(P)-H(X_1\mid X_n),
+\]
+where the last term is the average Shannon entropy of the conditional law. By the Markov property,
+\[
+ \PP(X_1=x\mid X_{n+1})
+ =\sum_y\PP(X_1=x\mid X_n=y)\PP(X_n=y\mid X_{n+1})
+\]
+with the sum over possible positions at time $n$. Strict concavity of $-t\log t$ shows that the conditional entropy increases strictly if two distinct conditional laws occur with positive weight in any one of these mixtures.
+
+Choose a geodesic $g_{-1},g_0,\ldots,g_n$ of length $n+1$ in the Cayley graph for $\supp P\setminus\{e\}$, translated so $g_0=e$. Such segments exist since the group is infinite and the generating set is finite. For $n\ge2$ the event $X_n=g_n$ rules out $X_1=g_{-1}$ by distance. On the event $X_n=g_{n-2}$ that first step is possible, by immediately returning to $e$ and then following the geodesic. Both positions at time $n$ can be followed by $g_{n-1}$, so both conditional laws have positive weight given $X_{n+1}=g_{n-1}$. At $n=1$ use the two possible first steps to $g_{-1}$ and $g_1$, each followed by $e$. This proves strictness for every $n$.
+
+For each fixed time the law has finite support. Extending $Z_p$ by $Z_1=1$ and taking the left derivative of $\log Z_p$ at $p=1$ gives $H_p\to H_1$ as $p\uparrow1$. There are only finitely many inequalities on a finite interval, so the strict signs persist simultaneously.
+\end{proof}
+
+The distinction between varying the time and varying the order persists after division by time. For finitely supported laws without a symmetry assumption, \paperref{branching}{thm:corner} gives a corner in the limiting entropy per step at any prescribed order in $(0,1)$. The construction there uses different laws for the two directions of a crossing.

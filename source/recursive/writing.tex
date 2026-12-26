@@ -1,0 +1,77 @@
+\section{Writing a configuration}\label{sec:writing}
+
+We first describe a word which changes a single scale $k$. Its cursor, bits and markers end as they started. We then write the information shared by all the very large scales in one pass.
+
+\subsection{Prescribing the bits}
+
+Let $l_1,\ldots,l_q$ be an initial segment of our list. For $u\in\Z$ use the binary values
+\begin{equation}\label{eq:floor}
+                      F_\epsilon(u)=
+        \sum_{j=1}^q \epsilon_j\left\lfloor\frac{u}{2l_j}\right\rfloor
+                      \pmod2,\qquad \epsilon\in\mathbb F_2^q .
+\end{equation}
+At any fixed $z$ the vectors $(F_\epsilon(z-l_j)+F_\epsilon(z+l_j))_{j=1}^q$ run through all bit vectors exactly once. The coefficient of $\epsilon_i$ in component $j$ is $\frac{l_j}{l_i}$ modulo two for $i\le j$. This gives a triangular matrix with diagonal entries one.
+
+Partition $[0,128k)$ into intervals $I$ of length $\frac{k}{16}$. Integer positions in these intervals will be used as representatives on the line and on any larger cycle. In order to prescribe tags $\xi_k(z,f)$ for $z\in I$, take $q=q_k$ and set
+\[
+        f(u+3k)=f(u+3k+k/2)=F_\epsilon(u)
+                 \qquad (u\in I+[-k/8,k/8]),
+\]
+using zero elsewhere. The two translated intervals are disjoint even modulo $k$. In~\eqref{eq:bits} only the first copy is read at $z\in I$. The second makes the entire folded field vanish modulo any smaller scale. For any larger scale the tag seen at $z$ is zero too. Indeed the distances of the two intervals from $z$ are strictly between $2k$ and $4k$, with no power of two in between. The larger periods are so long that no other translate enters the sums in~\eqref{eq:bits}. These assertions also hold on the largest finite cycle since it folds to all the smaller ones.
+
+Starting at $0$ with zero field, write these bits, traverse $I$ making any desired pulses, undo the bits and return to $0$. This uses $O(k)$ letters since a field on an interval of length $O(k)$ at distance $O(k)$ is set by one traversal. Running through all $\epsilon$ and all $I$ takes $O(k^d)$ letters and offers each pair $(z,\eta)\in S_k$ once as a possible source for a pulse. The order can be repeated any number of times. The empty bit list costs just one traversal per interval.
+
+\subsection{Separating positions}
+
+For any scale $h$ we can colour integer positions with a bounded number of colours so that pulses at positions of the same colour can only apply one kind of letter at each lamp of $S_h$. In fact on the cycle modulo $128h$ join two different source positions when their four sets of horizontal targets intersect. Each source has at most $12$ such neighbours, by Lemma~\ref{lem:sources}. Colour this graph and lift the colouring to the integers. Two positions with the same residue use the very same letters. Taking the list of colours for the first $i$ scales costs at most $13^i$ colours.
+
+\begin{lemma}\label{lem:isolated}
+Let $k=k_i$. At each lamp of $S_k$ prescribe a word in the four letters of its lamp group, of length at most $L$, with each letter occurring an even number of times in that word. The resulting configuration can be written with trivial values in every other component in length at most
+\[
+                             C^{1+i} k^d L.
+\]
+If all the prescribed words at nonzero bit vectors are empty, the bound improves to $C^{1+i}kL$.
+\end{lemma}
+\begin{proof}
+For each horizontal coordinate $x$ consider all horizontal targets of its four sources, including $x$ itself. These sets have bounded size and any coordinate belongs to only boundedly many sets, by the explicit differences in Lemma~\ref{lem:sources}. Colour the $x$'s with a bounded number of colours so these sets are disjoint within each colour. Refine this colouring by the colours of $x$ at every smaller scale. This last step also separates the sources as needed on the smaller scales. Indeed each representative $z=x-(-1)^x c_jk\bmod 128k$ is congruent to $x$ modulo every smaller period $128h$.
+
+Fix a colour. For each lamp $(x,\eta)$ of this colour, assign the successive letters of its word to the successive repetitions of the traversal just described. In a repetition use the source of the required letter with tag $\eta$. There is no conflict, since even at a common $x$ distinct bit vectors require distinct pulse opportunities. At every other target on this scale the letters cancel by Lemma~\ref{lem:sources} and the even multiplicities.
+
+At each smaller scale every lamp affected in the whole colour class receives just one type of letter, with zero tag. At each larger scale the positions of the pulses belong to $[0,128k)$, too short for a lamp to receive two types of letters, and the tags are again zero. At every fixed representative $z$ the number of pulses is even. Thus all these other lamps and all markers are unchanged. Concatenating over colours proves the first assertion. With zero tags throughout, leave the field zero and traverse the interval once per letter per colour.
+\end{proof}
+
+The next observation takes care of parity. A word gives, at each scale, the parities of the numbers of pulses with each source $(z,\eta)$. They determine the four parities at every lamp by Lemma~\ref{lem:sources}. Conversely, for a fixed pair $(z,\eta)$ one can read its parity at the lamp $(z,\eta)$ in direction $g_1$, since $c_1=0$. Thus the parities of the pulses are determined by the endpoint.
+
+\begin{lemma}\label{lem:write}
+Suppose a word has trivial marker field. Let $L$ bound the word length of every one of its lamp values at scale $k=k_i$. There is a word of length at most
+\[
+                         C^{1+i} k^d(1+L)
+\]
+which writes precisely this scale, leaving every other component trivial.
+\end{lemma}
+\begin{proof}
+At each representative $z$ the required source parities sum to zero in $\mathbb F_2$ over the tags $\eta$, since they sum to the total marker parity on that residue class. Make one pulse at every pair with odd parity, using the field traversals. Work separately in each colour of $z$ for all scales up to and including $k$. Each lower scale then sees just one type at a given lamp in a given colour. All higher and lower scales see only zero tags, so these other effects cancel as in Lemma~\ref{lem:isolated}. The cost is at most $C^{1+i} k^d$. Each lamp on $S_k$ receives at most four letters in total, one per source. The remaining correction at that lamp has length at most $4+L$ and has even parity in each generator. Apply Lemma~\ref{lem:isolated}.
+\end{proof}
+
+\subsection{All scales at once}
+
+Lift the cursor of a word to the line, starting at zero, including for a finite group. Let $R\ge1$ be an integer such that the lift stays in $[-R,R]$. At each scale $k$, let $L_k$ be the largest of the word lengths of the resulting lamp values in $S_k$.
+
+\begin{lemma}\label{lem:box}
+There is a constant $A$ depending only on $d$ with the following properties. Let $j$ be the number of scales present with $k\le AR$. There is a word of length at most $C^{1+j}R^d$ which gives the required cursor, fields and all scales $k>AR$. Each lamp in the other scales has length at most $C^{1+j}$ in this word. The length of the original group element is at most
+\begin{equation}\label{eq:short}
+          C^{1+j} R^d+\sum_{i\le j} C^{1+i} k_i^d L_{k_i}.
+\end{equation}
+For fixed $R$, the logarithm of the number of possible triples of cursor, two fields and all scales $k>AR$ is at most $C R^d$.
+\end{lemma}
+\begin{proof}
+If there is any scale $k>AR$, take $l_q$ to be the first offset larger than $2R$ and put $l_q=0$, $q=0$ for the empty list. Then $l_q=O_d(R)$, $2^q=O_d(R^{d-1})$. Take $A$ large enough that $\frac{k}{8}\ge l_q$ and $k>8(2R+l_q)$ for every such scale. While the original word is being read, the support of $f$ stays in $[-R,R]$. Consequently at every large scale a pulse at $z$ sees the same initial $q$ bits, padded with zeros. The parity record of pulses at the pairs
+\[
+                  (z,\eta)\in[-R,R]\times\mathbb F_2^q
+\]
+determines every large scale by Lemma~\ref{lem:sources}, as well as the marker field. This gives the counting bound since there are also only $\exp(O(R))$ choices of the cursor and fields. If no such scale is present the fields and cursor alone give the bound.
+
+To reproduce the record, write~\eqref{eq:floor} on $[-R-l_q,R+l_q]$, using zero elsewhere, and visit $[-R,R]$ for each $\epsilon$. The later bits stay zero since $l_{q+1}\ge 2l_q>2R+l_q$ when the list is nonempty. The choice of $A$ excludes any effect of folding. Make the indicated pulses and undo the field after each traversal. Where no large scale is present we simply write the marker parities at their chosen representatives in $[-R,R]$, with $f=0$. In either case split the traversals by the colours of $z$ at all $j$ small scales. The prefix so obtained ends with zero cursor and zero $f$. It costs at most $C^{1+j} R^d$, and within one colour each small lamp receives just one kind of letter, of order two.
+
+We can supply the final $f$ and cursor by a word of length $O(R)$ with no pulses. Insert the remaining corrections just before this final word. The quotient of the requested element by the prefix, multiplying by the inverse prefix on the left, has zero markers. Its small lamp lengths are at most $L_k+C^{1+j}$. Apply Lemma~\ref{lem:write} at each of these scales. The terms independent of $L_k$ sum to at most $C'^{\,1+j}R^d$ by the growth of the $k_i$. Enlarging $C$ proves~\eqref{eq:short}.
+\end{proof}

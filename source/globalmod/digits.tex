@@ -1,0 +1,61 @@
+\section{A graph for every \texorpdfstring{$Q>\beta\ge p$}{Q above beta and beta at least p}}
+
+We construct $Y$ in Proposition~\ref{prop:join} using digits of a label to control horizontal motion. The number of available digits determines the volume. A smaller set of open digits determines the energy of a cutoff and the mean change of a function along paths to infinity. We verify the estimates directly for the whole range $\zeta>0$.
+
+\subsection{Vertices and edges}
+
+Put $\sigma=Q-\beta+p-1$, so $0<\sigma\le Q-1$. Fix a sufficiently large even integer $b\ge8$. Take two bounded sequences of positive integers $L_i\le M_i$, $i\ge1$, such that
+\[
+ P_n=\prod_{i=1}^n M_i\asymp b^{n(Q-1)},\qquad
+ U_n=\prod_{i=1}^n L_i\asymp b^{n\sigma},\qquad P_0=U_0=1.
+\]
+For a target $a$ equal to $b^{Q-1}$ or $b^\sigma$, use its floor and ceiling with frequencies chosen so their geometric mean is $a$. More precisely, if the required frequency of the ceiling is $t$, use it at the jumps of $\lfloor it\rfloor$, and use the floor otherwise. For an integer target use it throughout. When $\sigma<Q-1$ take $b$ so large that the two ranges are disjoint, and for equality take the same sequence.
+
+A vertex is $(q,w)$, where $q$ is a nonnegative integer and $w=(w_i)_{i\ge1}$ has $0\le w_i<M_i$ integral, with only finitely many nonzero digits. Digit $i$ is open when $w_i<L_i$. The level $i$ cells are the integer intervals $[jb^i,(j+1)b^i)$, $j\ge0$, and their midpoints are $jb^i+\frac{b^i}{2}$ for $i\ge1$.
+\begin{itemize}
+ \item Join $(q,w)$ to $(q+1,w)$ if digit $i$ is open for every $i\ge1$ such that $b^i$ divides $q+1$.
+ \item At a level $i$ midpoint join two different labels agreeing outside digit $i$ whenever all digits below $i$ are open.
+\end{itemize}
+The midpoint sets are disjoint since $b$ is even, so the degrees are bounded.
+
+Within one level $n$ cell, vertices agreeing above level $n$ are at distance at most $C b^n$. Indeed, clear the digits from $1$ to $n$ in order. To clear digit $i$, walk to the midpoint of the current $i$-cell, switch to zero if needed, and return. Horizontal motion inside that cell is possible as all lower digits are open. The cost of clearing is at most $\sum_{i=1}^n(2b^i+1)$. Clear at both endpoints and join the cleared labels horizontally. Since two columns lie in the first $n$-cell for large $n$ and two labels agree above some level, the graph is connected.
+
+The graph has one end. The columns $q\ge b^n$ form a connected subgraph. In the clearing argument the midpoint used for a digit above $n$ is at least $\frac{b^{n+1}}{2}$, and the smaller cells stay in the tail. After any finite deletion choose $n$ with all deleted vertices in columns $q<b^n$ and all their digits above $n$ zero. A vertex before the tail with some nonzero digit above $n$ can clear the first $n$ digits and reach column $b^n$ while keeping that higher digit. Only finitely many vertices remain to be considered.
+
+The volume lower bound follows from the diameter estimate since one $n$-cell with fixed digits above $n$ has $b^n P_n\asymp b^{nQ}$ vertices. Use the largest $n$ with $C b^n\le r$, and a single vertex for bounded radii. For $b^n\le r<b^{n+1}$, all midpoints of levels above $n+1$ occur on the grid $b^{n+1}\Z$. The horizontal window of a path of length at most $r$ from a given centre lies within $r$ of its column. At most three grid points occur there, each allowing at most one higher digit to change. Thus the volume is at most
+\[
+             (2r+1)P_{n+1}(\sup_i M_i)^3\le C r^Q.
+\]
+
+\subsection{Cutoffs}
+
+Fix $n\ge1$. Set $\pi_n(q,w)=q$ if the first $n$ digits are open. Otherwise take the midpoint of the $i$-cell containing $q$, where $i\le n$ is the largest index with closed digit. Then $|\pi_n-q|\le b^n$. This coordinate is constant on each switch. Indeed, for a switch at level $i\le n$, either a higher tested digit is closed or all other tested digits are open and the column is the $i$-cell midpoint. Switches above $n$ leave all tested digits unchanged. A horizontal edge with a closed tested digit stays in the corresponding cell and has zero increment of $\pi_n$.
+
+Given a vertex $v$ in column $q_0$, let $H$ be its component in the window $|q-q_0|\le5b^n$. Only boundedly many choices of digits above $n$ can occur there, since their switch positions are on the grid $b^n\Z$. The window consists of at most twelve cells of level $n$, including partial ones. The parts with a fixed cell and fixed higher digits have diameter at most $C b^n$ in the full graph. Their adjacency graph is connected, so $H\subset B(v,C' b^n)$. On $H$ take
+\[
+           g=\min\{1,(3-b^{-n}|\pi_n-q_0|)_+\},
+\]
+and set $g=0$ elsewhere. It is one on $B(v,b^n)$ and vanishes on the columns at $|q-q_0|=5b^n$, the only ones from which an edge can leave the window. Nonzero differences are at most $b^{-n}$, on horizontal edges with all tested digits open. There are at most $C U_n$ such edges per column in $H$. Thus
+\[
+       \cE_p(g;Y)\le C b^{-np} b^n U_n\le C' b^{n\zeta}.
+\]
+Cover $B(v,r)$ by balls of radius $b^n$ centred in it for the largest $n$ with $C'b^n\le r$. Their number is bounded by volume comparison using a maximal separated set. Taking the maximum gives \eqref{eq:data}, with indicators at bounded scales.
+
+\subsection{A common limit at infinity}
+
+Take $f$ of finite $p$-energy. From $v=(q,w)$ and an integer $n\ge0$ start at column $q$ with the digits above $n$ fixed as in $w$ and the first $n$ digits chosen independently and uniformly among the open choices. Write $a_n(v)$ for the mean of $f$ on this initial distribution.
+
+At each step $k\ge n$, walk horizontally to the midpoint of the $(k+1)$-cell containing $q$, then change digit $k+1$ to an independent uniform open choice, staying put if it already has that value. At the start of this step the column is in the same $(k+1)$-cell, the first $k$ digits are independent uniform open choices, and all higher digits are still fixed. Hence all moves are allowed. Any two fixed starts give identical distributions at the end of this step for all sufficiently large $k$. It suffices that both original columns lie in the first $(k+1)$-cell and both strings vanish above $k+1$.
+
+For a fixed step, the $U_k$ equally likely incoming labels use disjoint horizontal paths of length at most $b^{k+1}$. The switches for different incoming labels use disjoint edges as well. By H\"older's inequality along paths and Jensen's inequality over the choices, the change in the mean of $f$ in absolute value is at most
+\[
+ \left(\frac{(b^{k+1}+1)^{p-1}}{U_k}\cE_p(f;Y)\right)^{1/p}
+       \le C b^{-k\zeta/p}\cE_p(f;Y)^{1/p}.
+\]
+Indeed each horizontal edge is used with probability at most $\frac{1}{U_k}$, and the same holds for every switch edge. The changes are summable. The eventual agreement of the distributions gives a common limit $l$, with
+\begin{equation}\label{eq:mean}
+             |a_n(v)-l|\le C b^{-n\zeta/p}\cE_p(f;Y)^{1/p}.
+\end{equation}
+If $f=a$ on $B(v,r)$, take the largest $n$ with $C b^n\le r$ in the cell diameter bound, or $n=0$ for bounded radii. The starting labels all belong to the ball, so $a_n(v)=a$. This proves \eqref{eq:trace}.
+
+Finally start with $n=0$, so $a_0(v)=f(v)$. The steps $k<N$ take place in $B(v,C b^N)$ by their length bounds. In the estimate for these steps use the energy in this ball, which tends to zero as $v$ leaves finite sets for fixed $N$. The remaining steps contribute at most $C b^{-\frac{N\zeta}{p}}\cE_p(f;Y)^{\frac{1}{p}}$ uniformly in $v$. Letting $N$ increase proves $f(v)\to l$. Proposition~\ref{prop:join} now finishes the proof of Theorem~\ref{thm:main}.

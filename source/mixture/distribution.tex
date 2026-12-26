@@ -1,0 +1,58 @@
+\section{The limiting distribution}\label{sec:distribution}
+
+We first identify the generating function with an error small even when the mean tends to zero. Write
+\[
+                         D_n=\nu_n(\min(1,\mu)).
+\]
+For every fixed $0\le s<1$ we will prove
+\begin{equation}\label{eq:pgf}
+              \EE_n s^{H_r}=\nu_n\big(e^{-(1-s)\mu}\big)+o(D_n).
+\end{equation}
+For example at $s=0$ the expression on the right before the error is the predicted probability of no thick point. The complementary probability is comparable to $D_n$.
+
+\subsection{Selecting smaller intensities}
+
+For $z_0\in[0,b]$ use the following nonincreasing function of the count of marked returns, with $\epsilon$ as in \eqref{eq:scale} and $\delta=n^{-\epsilon}$,
+\begin{equation}\label{eq:cutweight}
+       W(l)=\exp\big(-\delta (l-m(p(z_0)+\delta))_+\big).
+\end{equation}
+It satisfies \eqref{eq:weight}. Its binomial average obeys
+\begin{equation}\label{eq:selector}
+ \begin{aligned}
+     w(z)&\ge1-e^{-c n\delta^2} &&(z\le z_0),\\
+     w(z)&\le C e^{-c n\delta^2} &&(p(z)\ge p(z_0)+2\delta).
+ \end{aligned}
+\end{equation}
+For the first inequality apply the binomial deviation bound to $\frac{B_z}{m}>p(z_0)+\delta$. For the second, outside a lower deviation by $\frac{\delta}{2}$ from the mean fraction the exponent in \eqref{eq:cutweight} is at most $-\frac{m\delta^2}{2}$. These deviation estimates follow, for instance, by applying exponential Markov to the two centered sums and using $\EE e^{t(X-\EE X)}\le e^{Ct^2}$ for a Bernoulli variable and $|t|\le1$. On the transition interval $p(z_0)\le p(z)\le p(z_0)+2\delta$ the intensity is $(1+o(1))\mu(z_0)$ by \eqref{eq:lip} and $p'(z)\ge2u_2$.
+
+\subsection{Proof of the generating function estimate}
+
+First work on any subsequence on which $\mu(0)$ is bounded. Then $\mu(b)=n^{o(1)}$ or smaller by \eqref{eq:scale}. With $W=1$ in \eqref{eq:duplicate} we obtain $\EE_n(Z-H_r)_+=o(D_n)$, since $\mu^2\le(1+\mu(b))^2\min(1,\mu)$. Thus
+\[
+   \EE_n s^{H_r}\le\EE_n s^Z+o(D_n)\le\nu_n(e^{-(1-s)\mu})+o(D_n)
+\]
+by Proposition~\ref{prop:upper}. In the last step the change in the exponent costs $o(D_n)$ since $t e^{-\frac{(1-s)t}{2}}\lesssim_s \min(1,t)$ and $D_n\ge n^{-C}$.
+
+For the lower bound take a fixed $R>1$ larger than the bound for $\mu(0)$. When $\mu(b)\le R$ use $W=1$. Otherwise choose $z_0$ with $\mu(z_0)=R$ and use \eqref{eq:cutweight}. For any fixed $k\ge1$,
+\[
+                     \nu_n(w\mu^k)\le(2R)^k D_n+O_k(e^{-c n\delta^2})
+\]
+by \eqref{eq:selector}. Hence by \eqref{eq:transfer} replacing $H_r$ by $Z$ under $W$ costs $o_R(D_n)$ in the generating function. The factorial moment estimate \eqref{eq:factor} now gives
+\[
+          \EE_n[W(B)s^Z]=\nu_n(w e^{-(1-s)\mu})+o_R(D_n).
+\]
+Indeed, expand in powers of $1-s$ up to any fixed order $k$. The constant term uses \eqref{eq:marks}. Each other coefficient agrees up to $o_{R,k}(D_n)$, and the absolute remainder on each side is at most the next unsigned term by Taylor's formula on $[0,1]$. After division by $D_n$, its upper limit is at most $\frac{(2R)^{k+1}}{(k+1)!}$. Let $k$ increase.
+
+Since $W\le1$, this gives a lower bound for $\EE_n s^{H_r}$, up to $o_R(D_n)$. By \eqref{eq:selector} the cost of removing $w$ from the predicted integral is at most
+\[
+                      e^{-c n\delta^2}+e^{-(1-s)R}D_n.
+\]
+Let $R$ tend to infinity. This proves \eqref{eq:pgf} when $\mu(0)$ is bounded.
+
+On any subsequence with $\mu(0)\to\infty$ we have $Z\to\infty$ in probability by \eqref{eq:upper} at $s=\frac{1}{2}$. Equation~\eqref{eq:mean} applied with $r'=\lceil C\log n\rceil$ for a sufficiently large fixed $C$ gives $\EE_n H_{r'}\to0$, hence $M_n\le C\log n$ with probability tending to one. Each site accounts for at most $\frac{M_n}{r}$ successes, since the lists at a common site are disjoint. It follows that $H_r\to\infty$ in probability. This proves \eqref{eq:pgf} also in this case and thus along the original sequence by subsequences.
+
+\subsection{Identification of the mixing law}
+
+For a subsequential law $\Lambda$ on $[0,\infty]$, the functions $e^{-(1-s)t}$ with $0<s<1$ extend continuously by zero at infinity. Thus \eqref{eq:pgf} gives the generating function corresponding to \eqref{eq:mixed}. It determines each finite mass by its power series, hence also the remaining mass at infinity. Conversely the Laplace transform on $0<1-s<1$ determines the law on $[0,\infty]$. Indeed analyticity gives its values on the entire positive real axis. In particular all positive integer moments of $e^{-t}$ are known, and the zeroth moment is one, so polynomial approximation on $[0,1]$ gives uniqueness including the atom at $e^{-t}=0$. Compactness in both spaces proves the distributional assertion of Theorem~\ref{thm:main}.
+
+Finally put $\Int_n=-\log\nu_n(e^{-\mu})$. When $\Int_n$ is bounded, the prediction $\nu_n(e^{-\mu})$ is bounded away from zero and $\Int_n\asymp D_n$. Thus \eqref{eq:pgf} at $s=0$ proves \eqref{eq:tails} in this range. A separate argument is needed for $\Int_n\to\infty$.

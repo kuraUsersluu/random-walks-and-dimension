@@ -1,0 +1,118 @@
+\section{Heat kernel bounds at fixed and varying vertices}\label{sec:heat}
+
+The estimate \eqref{eq:weak} is localized to $\mathcal C_n$. We keep track of the position of a starting label relative to the scale of the walk. Put
+\[
+ h(T)=\left\lfloor\log_b\sqrt T\right\rfloor,\qquad
+ L=Q+2K(Q-1).
+\]
+For an integer $t\ge0$, take the starting vertex in $\mathcal C_{h(T)+t}$. We allow $\mathcal C_0=\{o\}$. Constants below are uniform in $t,T$.
+
+\begin{proposition}\label{prop:upper}
+For $T\ge1$ and $v,z\in\mathcal C_{h(T)+t}$,
+\begin{equation}\label{eq:inside}
+ S^T(v,z)+P^T(v,z)\le C b^{Lt} T^{-Q/2}
+             \exp\!\left(-c\,d(v,z)^2/T\right),
+ \qquad P=\tfrac12(I+S).
+\end{equation}
+For each fixed pair $v,z$ we have $S^T(v,z)\asymp_{v,z}T^{-\frac{Q}{2}}$ for all sufficiently large $T$.
+\end{proposition}
+\begin{proof}
+Write $h=h(T)$, $\nu(y)=\deg(y)$,
+\[
+ f_j(y)=P^j(v,y)/\nu(y),\qquad u_j(v)=\sum_{y\in V} f_j(y)^2\nu(y).
+\]
+We first show, for every fixed $\epsilon>0$,
+\begin{equation}\label{eq:nash}
+ u_j(v)\le \epsilon T\,\cE_2(f_j)+C_\epsilon b^{Lt} T^{-Q/2}
+                   \qquad(0\le j\le T).
+\end{equation}
+Partition $V$ into $U_1=\mathcal C_{h+t+1}$ and
+$U_s=\mathcal C_{h+t+s}\setminus\mathcal C_{h+t+s-1}$ for $s\ge2$. A vertex in $U_s$ with $s\ge2$ is reachable only after visiting column $b^{h+t+s-1}$, since earlier positions permit no switch above level $h+t+s-1$. The start has position below $b^{h+t}$. Thus by \eqref{eq:max} and $T<b^{2h+2}$,
+\begin{equation}\label{eq:mass}
+ \sum_{U_s}f_j\le \sum_{U_s}\nu f_j\le C\exp(-c b^{2s})\qquad(s\ge1)
+\end{equation}
+with constants depending on $b$ and with $s=1$ included by increasing $C$.
+
+Fix an integer $M\ge1$. For $s\le h-t-M-1$, use Lemma~\ref{lem:energy} with
+\[
+ n=h+t+s,\qquad m=h-t-s-M.
+\]
+Since $\nu$ is bounded above and $\sum_V f_j\le1$, the summed energy coefficients are at most
+\[
+ C b^{2h}(C_*^K/b^2)^M
+       \sum_{s\ge1}(C_*^{2K}/b^2)^{t+s}.
+\]
+The factors multiplying $\sum_{U_s}f_j$ are at most
+\[
+ C b^{-Qh+(Q+K(Q-1))M+L(t+s)} .
+\]
+The first expression is at most $\epsilon T$ for large fixed $M$, by \eqref{eq:param}. For the second use \eqref{eq:mass} to sum over $s$, at cost $C_M b^{-Qh+Lt}$. The remaining $s\ge h-t-M$ contribute at most that same order, since $f_j\le1$ and
+\[
+ \sum_{s\ge\max(1,h-t-M)} C e^{-c b^{2s}}
+ \le C_M b^{-Q(h-t)}.
+\]
+This proves \eqref{eq:nash}, also when the initial range of $s$ is empty.
+
+The lazy walk operator is a positive self-adjoint contraction on $\ell^2(\nu)$. Reversibility gives $f_{j+1}=P f_j$ and
+\[
+ u_j(v)-u_{j+1}(v)=\langle f_j,(I-P^2)f_j\rangle_\nu
+ \ge\langle f_j,(I-P)f_j\rangle_\nu
+ =\tfrac12\cE_2(f_j).
+\]
+For $T\ge \frac{1}{\epsilon}$ iterate \eqref{eq:nash} from $\lfloor \frac{T}{2}\rfloor$ to $T$ to obtain
+\[
+ u_T(v)\le e^{-1/(4\epsilon)}u_{\lfloor T/2\rfloor}(v)
+                 + C_\epsilon b^{Lt}T^{-Q/2}.
+\]
+For $T\ge2$, $h(\lfloor \frac{T}{2}\rfloor)\ge h-1$, so the same vertex is allowed at the smaller time with parameter $t+1$. Choose $\epsilon$ so that $3^{\frac{Q}{2}} b^L e^{-\frac{1}{4\epsilon}}<\frac{1}{2}$. Induction on $T$, starting with $u_T\le1$ at bounded times, gives
+\[
+ u_T(v)\le C b^{Lt} T^{-Q/2}.
+\]
+Half the binomial mass in $P^{2T}$ is on even powers of $S$, whose diagonals decrease by contraction. Therefore
+\[
+ S^{2T}(v,v)\le 2P^{2T}(v,v)=2\nu(v)u_T(v).
+\]
+Splitting a transition into two times differing by at most one and using reversibility and Cauchy--Schwarz gives \eqref{eq:inside} without the exponential, for both walks. The bounded change of $h$ in the split costs only a constant.
+
+To recover spatial decay, write $A$ for either walk matrix. For $w\in\mathcal C_{h+t}$ and arbitrary $y$ the bound just obtained gives
+\begin{equation}\label{eq:poly}
+ A^j(w,y)\le C b^{Lt}T^{-Q/2}
+         (1+d(w,y)/\sqrt T)^L,\qquad T/3\le j\le T .
+\end{equation}
+Indeed if $s\ge2$ and $y\in U_s$, then $d(w,y)\ge b^{h+t+s-1}-b^{h+t}$, so $b^s\le \frac{C d(w,y)}{\sqrt T}$. Use parameter $t+s+1$ at time $j$. For $y\in U_1$ use $t+2$.
+
+Split $A^T(v,z)$ at $\lfloor \frac{T}{2}\rfloor$ for $T\ge2$. For each intermediate vertex $y$ let $w$ be the farther of $v,z$ from $y$, breaking ties in favor of $v$. Use the transition probability from $w$ and apply \eqref{eq:poly} from the other endpoint, reversing by detailed balance as necessary. The factor from reversing is bounded by the degree ratio. The distance from $w$ to $y$ is at least $\frac{d(v,z)}{2}$. By \eqref{eq:span} and \eqref{eq:max}, for the walk started at $w$ and $j\le T$,
+\[
+ \PP_w(d(w,X_j)\ge u\sqrt T)\le C e^{-cu^2}\qquad(u\ge0).
+\]
+Consequently the expectation of $(1+\frac{d(w,X_j)}{\sqrt T})^L$ on the event $d(w,X_j)\ge \frac{d(v,z)}{2}$ is at most $C\exp(-\frac{c'd(v,z)^2}{T})$ by Cauchy--Schwarz and the moment bound from this tail. This proves \eqref{eq:inside}. The case $T=1$ is immediate.
+
+Every fixed pair eventually belongs to $\mathcal C_{h(T)}$. For the lower bound, take two fixed walks from $v$ to $z$ of opposite parity, possible since a level-one switch contains a triangle. Precede the appropriate walk by an even return at $v$ and use the uniform lower bound from Section~\ref{sec:walk}.
+\end{proof}
+
+\subsection{Recurrence and a bounded harmonic function}
+
+By \eqref{eq:heat}, every fixed vertex has spectral dimension
+\[
+ -2\lim_{T\to\infty}\frac{\log S^{2T}(v,v)}{\log T}=Q.
+\]
+The fixed-pair estimate gives $\sum_{T\ge0}S^T(v,v)=\infty$ precisely for $Q\le2$. By the strong Markov property at returns this is exactly the recurrence assertion, proving also transience in Theorem~\ref{thm:main}.
+
+For any fixed starting vertex $v$ and fixed integer $a\ge0$, we claim
+\begin{equation}\label{eq:signwalk}
+ \PP_v\big(|s_0(X_T)|\le a\big)\le C_{v,a} T^{-\eta/2}.
+\end{equation}
+Take $h=h(T)$ sufficiently large that $v\in\mathcal C_h$. In $U_s$ from the proof above with $t=0$, Lemma~\ref{lem:counts} bounds the number of vertices in the event by $C_a b^{(h+s)(Q-\eta)}$. For $s\ge2$ reaching this set requires distance at least $b^{h+s-1}-b^h$. Apply \eqref{eq:inside} with parameter $s$ and sum. With $s=1$ absorbed in the constant, the result is at most
+\[
+ C_a b^{h(Q-\eta)} T^{-Q/2}
+       \sum_{s\ge1} b^{s(L+Q-\eta)}e^{-c b^{2s}}
+ \le C'_a T^{-\eta/2}.
+\]
+This proves \eqref{eq:signwalk} after adjusting bounded times.
+
+Suppose $\eta>2$. Borel--Cantelli gives $|s_0(X_T)|\to\infty$ almost surely. Only a level-one switch changes $s_0$, and then by at most $2K$. The sign is therefore eventually constant. The function $h_+(v)=\PP_v(s_0(X_T)\to+\infty)$ is harmonic by the Markov property, and reflection gives $h_+(o)=\frac{1}{2}$. Under $\PP_o$,
+\[
+ h_+(X_T)=\EE_o\!\left[\one_{\{s_0(X_j)\to+\infty\}}\mid X_0,\ldots,X_T\right]
+ \longrightarrow\one_{\{s_0(X_j)\to+\infty\}}
+\]
+almost surely by convergence of conditional expectations. Both limits have positive probability, so $\inf h_+=0$ and $\sup h_+=1$.

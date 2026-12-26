@@ -1,0 +1,78 @@
+\section{A graph obtained by retaining the larger transitions}\label{sec:results}
+
+Let $P$ be a symmetric irreducible Markov kernel on a countably infinite set, invariant under a transitive group of permutations. Its rows may have infinite support. Put
+\[
+ \rho=\|P\|_{2\to2},\quad p_n=P^n(o,o),\quad
+ f_n=\PP_o(\inf\{i\ge1:X_i=o\}=n),\quad
+ U(z)=\sum_{n\ge0}p_n z^n .
+\]
+All operator norms are on counting $\ell^2$. At a length $n$ with $p_n>0$, write $\PP_n$ for the bridge law conditional on $X_n=o$ and $\EE_n$ for its expectation.
+
+Fix $w>0$ and join distinct $x,y$ when $P(x,y)\ge w$. Each component of this graph is locally finite and vertex-transitive, and all components are isomorphic. Use the graph distance within a component and write $V_P(R)$ for the number of vertices in a closed ball of radius $R$. We say the growth is superquadratic when $\frac{V_P(R)}{R^2}\to\infty$.
+
+\begin{theorem}\label{thm:main}
+If for some $w>0$ the growth is superquadratic, then the walk is transient and
+\begin{align}
+ \PP_{4n}(X_{2n}=o)=\frac{p_{2n}^2}{p_{4n}}&\le C n^{-5/4}(\log(2+n))^{7/4},\label{eq:midpoint}\\
+ \EE_n\#\{i:m\le i\le n-m,\ X_i=o\}&\le C m^{-1/4}(\log(2+m))^{7/4}
+                           \qquad (1\le m\le n/2).\label{eq:tail}
+\end{align}
+Moreover $U(\frac{1}{\rho})<\infty$ and along lengths with $p_n>0$,
+\begin{equation}\label{eq:ratio}
+          \frac{f_n}{p_n}\longrightarrow U(1/\rho)^{-2},
+       \qquad
+          \frac1n\#\{X_0,\ldots,X_{n-1}\}
+                  \longrightarrow U(1/\rho)^{-1}
+                  \quad\text{in }\PP_n\text{-probability}.
+\end{equation}
+\end{theorem}
+
+For example take any countable group containing a finitely generated subgroup of superquadratic growth in a word metric. Every symmetric generating step law on the group satisfies the theorem. Indeed express each member of a finite symmetric generating set for the subgroup as a product of steps of positive probability. The finitely many steps used in these words have probabilities bounded below by a common $w>0$. A subgroup ball of radius $R$ is then contained in a ball of the retained graph of radius $C R$, where $C$ is the largest of the word lengths used. This also shows that superquadratic growth is independent of the finite generating set used to define it.
+
+The limits in \eqref{eq:ratio} concern Tang's first-return conjecture \cite[Conjecture~1.4]{Tang} and the range questions of Benjamini, Izkovsky and Kesten \cite[Open Problems~1--3]{BIK}. For finite row support, \paperref{barrier}{thm:main} gives the stronger exponent $\frac{3}{2}$ in \eqref{eq:midpoint} for all transient walks in this setting. Here the threshold $w$ is fixed throughout the proof. We impose no bound on the distances of the other transitions or on their total mass beyond stochasticity.
+
+\subsection{The estimate for a positive semidefinite kernel}
+
+Let $Q$ be an irreducible symmetric transitive stochastic kernel on a countably infinite set. Assume $Q$ is positive semidefinite of norm one. Define
+\[
+  a_i=Q^i(o,o),\qquad d_i=\log(a_i/a_{i+1}),\qquad
+  c_i=a_i\exp(i d_i).
+\]
+The spectral measure at each vertex reaches one, since a nonzero spectral projection has constant positive diagonal by transitivity. Thus $a_i^{\frac{1}{i}}\to1$, and log-convexity of the moments gives $d_i\downarrow0$. The sequence $c_i$ is nonincreasing, since $\log(\frac{c_i}{c_{i+1}})=(i+1)(d_i-d_{i+1})$.
+
+For the rest of the article use a threshold $w>0$ on $Q$. Retain every off-diagonal entry at least $w$ and place the discarded probability on the diagonal. Write $B$ for this symmetric stochastic kernel, $\dist$ for its graph distance, taken to be infinite between components, and $V(R)$ for its closed ball volume. For a symmetric Markov kernel $K$ set
+\[
+  \cE_K(u)=\langle u,(I-K)u\rangle
+      =\frac12\sum_{x,y}K(x,y)|u(x)-u(y)|^2 .
+\]
+We use $\lesssim$ for an upper bound up to a factor depending on the fixed kernels and parameters, and $\asymp$ for two such bounds.
+
+\begin{theorem}\label{thm:core}
+Suppose $\frac{V(R)}{R^2}\to\infty$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $V(R)\asymp R^D$ for $D>2$, then
+\begin{equation}\label{eq:polynomial}
+              c_n\lesssim\frac{\log(2+n)}n\left(\frac{\log^3(2+n)}n\right)^{\frac{D-2}{2D-2}} .
+\end{equation}
+\item If $\frac{V(R)}{R^D}\to\infty$ for every $D>0$, then $c_n\lesssim_\delta n^{-\frac{3}{2}+\delta}$ for each $\delta>0$.
+\end{enumerate}
+\end{theorem}
+
+These cases are exhaustive, with an integer $D\ge3$ in \textup{(i)}, by the volume theorem of Tessera and Tointon \cite[Corollary~1.4, pp.~3--4]{TT}. On a connected locally finite vertex-transitive graph, if $V(k)\le k^d V(1)$ for some $k$ sufficiently large in terms of $d>0$, then $V(mk)$ is comparable to $V(k)$ times a function of $m$ with finitely many monomial pieces of nonnegative integer degrees, for positive integers $m$. If the growth condition in \textup{(ii)} fails, $V(k)\le Ck^{d_0}$ along a sequence tending to infinity. Any $d>d_0$ then permits such a $k$. Fixing $k$ and using the last piece and monotonicity gives $V(R)\asymp R^D$. We apply this within one component.
+
+Both parts will follow from the same estimate for the energy of a column of $Q^{\frac{j}{2}}$. Small energy forces the column of $Q^j$ to stay large on a ball. In part \textup{(ii)} its norm then suffices. In part \textup{(i)} we need the stronger lower bound on the energy of a function large on the ball. We give this common argument because it requires only the preliminary estimate \paperref{barrier}{prop:smooth}. Under the hypothesis of part \textup{(ii)}, \paperref{barrier}{thm:kernel} also gives $c_n\lesssim n^{-\frac{3}{2}}$ with an additional volume factor.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Theorem~\ref{thm:core}]
+If $\rho<1$, $\sum_n p_n<\infty$ by the norm bound, and \paperref{barrier}{thm:main} gives \eqref{eq:midpoint}. Suppose $\rho=1$ and take $Q=P^2$ on the component of $o$ for the support of $P^2$. Even reachability has at most two classes. By transitivity the components are infinite, transitive and have the same operator norm, so $Q$ satisfies the stated hypotheses. Give $Q$ the threshold $w^2$ when $P$ has threshold $w$. For each vertex of the retained $P$-ball of radius $2R$, take a shortest path from $o$ in the retained graph. Its length is at most $2R$. If the length is odd, omit the last edge to reach a neighbor of the vertex by an even path. Each pair of successive steps gives a $Q$-transition of mass at least $w^2$. Thus for integer $R$,
+\[
+                 V_P(2R)\le(1+1/w)V(R).
+\]
+Theorem~\ref{thm:core} applies. Here $a_n=p_{2n}$ and
+\[
+         a_n\le\frac{p_{2n}^2}{p_{4n}}=\frac{a_n^2}{a_{2n}}
+                 \le c_n,
+\]
+since $a_{2n}\le a_n$ and $a_{2n}\ge a_n e^{-n d_n}$. For large $n$ the largest right hand side in \eqref{eq:polynomial} over $D\ge3$ occurs at $D=3$, so \eqref{eq:midpoint} follows.
+
+In either case $\sum_n \frac{p_{2n}^2}{p_{4n}}<\infty$. For a symmetric irreducible transitive walk this implies transience, finiteness of $U(\frac{1}{\rho})$ and the two limits by \paperref{transitive}{thm:criterion} and \paperref{transitive}{thm:range}. The interior estimate of \paperref{transitive}{prop:tail} bounds the left side of \eqref{eq:tail} by $C\sum_{i\ge\lfloor \frac{m}{2}\rfloor} \frac{p_{2i}^2}{p_{4i}}$ for $m\ge2$. Summing the bound in \eqref{eq:midpoint} over dyadic intervals gives \eqref{eq:tail}. For $m=1$ add at most two visits.
+\end{proof}

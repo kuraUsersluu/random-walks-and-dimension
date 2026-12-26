@@ -1,0 +1,48 @@
+\section{The comparison on a countable abelian group}\label{sec:group}
+
+For $g\in G$ put
+\[
+    \ell_\mu(g)=\inf\left\{\sum_{j=1}^k\frac{1}{\sqrt{\mu(x_j)}}:
+        x_j\in\supp\mu,\ \sum_{j=1}^k x_j=g\right\}.
+\]
+The empty sum is allowed for $g=0$. This length bounds the value at $g$ of every real homomorphism $h$ with finite second moment. Indeed,
+\begin{equation}\label{eq:evaluation}
+    |h(g)|\leq\ell_\mu(g)\|h\|_\mu,\qquad
+    \|h\|_\mu^2=\sum_x h(x)^2\mu(x),
+\end{equation}
+since $|h(x)|\leq\frac{\|h\|_\mu}{\sqrt{\mu(x)}}$ on the support.
+
+Let $A_\mu$ be the space of such homomorphisms, with inner product $\langle h,k\rangle_\mu=\sum_x h(x)k(x)\mu(x)$. Restriction to $\supp\mu$ identifies $A_\mu$ with a closed subspace of the real space $L^2(\mu)$. In fact, convergence on the support in $L^2(\mu)$ gives convergence at every $g$ by~\eqref{eq:evaluation}, and the pointwise limit is additive. Write $v_g\in A_\mu$ for the vector representing evaluation at $g$, so that
+\[
+    \langle h,v_g\rangle_\mu=h(g),\qquad \|v_g\|_\mu\leq\ell_\mu(g).
+\]
+
+\begin{theorem}\label{thm:comparison}
+Let $\mu$ and $\nu$ be symmetric generating laws on a countable abelian group $G$. Suppose
+\begin{equation}\label{eq:sum}
+    \sum_{g\in G}|\nu(g)-\mu(g)|\big(\ell_\mu(g)^2+\ell_\nu(g)^2\big)<\infty.
+\end{equation}
+Then $A_\mu=A_\nu$ as spaces of functions, with equivalent norms. On $A_\mu$ the positive operator $T$ defined by
+\[
+    \langle Th,k\rangle_\mu=\langle h,k\rangle_\nu
+\]
+has bounded inverse and $T-I$ is trace class. With $\det T$ denoting the Fredholm determinant,
+\[
+    \lim_{n\to\infty}\frac{p_{2n}(\nu)}{p_{2n}(\mu)}
+    =\frac{\pi_\nu}{\pi_\mu}\frac{1}{\sqrt{\det T}}.
+\]
+\end{theorem}
+
+To see the assertions on the two spaces, use~\eqref{eq:evaluation} to obtain
+\[
+    \|h\|_\nu^2\leq\left(1+\sum_g|\nu(g)-\mu(g)|\ell_\mu(g)^2\right)\|h\|_\mu^2
+\]
+and interchange the laws. The resulting norm bounds give the positive invertible operator $T$. With $(v\otimes v)h=\langle h,v\rangle_\mu v$ we have
+\begin{equation}\label{eq:operator}
+    T-I=\sum_g(\nu(g)-\mu(g))\,v_g\otimes v_g .
+\end{equation}
+This series converges in trace norm since the trace norm of each $v_g\otimes v_g$ is $\|v_g\|_\mu^2$. Thus $\det T=\prod_j(1+\lambda_j)$ is finite and positive, where the $\lambda_j$ are the nonzero eigenvalues of $T-I$ counted with multiplicity. We prove the return ratio in Section~\ref{sec:ratio}.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:lattice}]
+Every real homomorphism on $\Z^d$ has the form $x\mapsto v\cdot x$. Write each coordinate vector as a fixed sum of elements of $\supp\mu$. Concatenating the sums and their negatives gives $\ell_\mu(x)\leq C_\mu|x|$. The corresponding bound for $\nu$ shows that~\eqref{eq:moment} implies~\eqref{eq:sum}. In the basis of $A$ in Theorem~\ref{thm:lattice}, the matrix of $T$ is $\Sigma_\mu^{-1}\Sigma_\nu$ since the two forms are positive definite on $A$ by generation. This gives~\eqref{eq:lattice}.
+\end{proof}

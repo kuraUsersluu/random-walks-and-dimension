@@ -1,0 +1,53 @@
+\section{The information in the return probabilities}\label{sec:results}
+
+Let $P$ be a symmetric Markov kernel on a countable set, invariant under a transitive group of permutations. Starting from $o$, write $p_n(x)=P^n(o,x)$. With natural logarithms put
+\[
+ H_q(p)=\frac1{1-q}\log\sum_{x:p(x)>0}p(x)^q\quad(0<q<\infty,\ q\ne1),
+ \qquad H_1(p)=-\sum_{x:p(x)>0}p(x)\log p(x).
+\]
+Write $H_\infty(p)=-\log\max_x p(x)$. The spectral theorem defines the function
+\begin{equation}\label{eq:b}
+               b_t=-\log\langle\delta_o,|P|^t\delta_o\rangle,
+                        \qquad t>0 .
+\end{equation}
+Thus $b_{2n}=-\log p_{2n}(o)=H_2(p_n)$. The even return probabilities determine $b_t$ at all real times, since the spectral measure of $P^2$ at $\delta_o$ is supported on $[0,1]$ and determined by its moments. For a bridge returning at time $2n$, the midpoint law is
+\begin{equation}\label{eq:mid}
+                        \pi_n(x)=\frac{p_n(x)^2}{p_{2n}(o)} .
+\end{equation}
+
+For finitely supported symmetric walks on groups, Golubeva, Pan and Tamuz \cite[Theorem~1 and p.~3]{GPT} relate the linear rates of the R\'enyi entropies above order two to the spectral radius. On the sublinear scale Gournay \cite[Lemma~5.2]{G} notes that any two orders above one give comparable entropies. We consider the leading constants and their dependence on the return probabilities.
+
+\begin{theorem}\label{thm:oscillations}
+Fix $0<\alpha<1$ and $C>0$. There are three symmetric generating laws of full support and finite Shannon entropy on $\bigoplus_{j\ge1}\Z/2\Z$ with identical $p_n(o)$ for every $n\ge1$ and
+\[
+                          -\log p_n(o)\sim Cn^\alpha .
+\]
+For every finite $q>\alpha$, $q\ne2$, including $q=1$, the first two walks have distinct positive finite limits of $\frac{H_q(p_n)}{n^\alpha}$. For the third walk the set of subsequential limits is the whole closed interval between them. The same conclusions hold for $\frac{H_1(\pi_n)}{n^\alpha}$. Two common subsequences suffice to obtain the two limiting values for every one of these quantities.
+\end{theorem}
+
+One can still bound the leading constants sharply on one side. For $1<q<\infty$ let $q'=\frac{q}{q-1}$ and use $q'=1$ at $q=\infty$.
+
+\begin{theorem}\label{thm:bounds}
+For every integer $n\ge1$,
+\begin{equation}\label{eq:hy}
+ \begin{aligned}
+           H_q(p_n)&\le b_{q'n}  &&(1<q\le2),\\
+           H_q(p_n)&\ge b_{q'n}  &&(2\le q\le\infty).
+ \end{aligned}
+\end{equation}
+Both inequalities also hold for normal transitive Markov kernels bounded on counting $\ell^2$, using~\eqref{eq:b}. For symmetric kernels,
+\begin{equation}\label{eq:entropy}
+                         H_1(\pi_n)\ge b_{2n}-2n b'_{2n}.
+\end{equation}
+For every $0<\alpha<1$ and $C>0$ one symmetric generating walk on the same abelian group as in Theorem~\ref{thm:oscillations} satisfies
+\[
+           b_t\sim Ct^\alpha,\qquad
+           H_q(p_n)\sim b_{q'n}\quad(1<q\le\infty),\qquad
+           H_1(\pi_n)\sim (1-\alpha)b_{2n}.
+\]
+Its step law has finite Shannon entropy and full support.
+\end{theorem}
+
+The two constructions use independent coordinates. To attain the bounds we take larger and larger finite groups, each refreshed uniformly at a rate depending on its size. To keep all return probabilities fixed we work instead with eight points at a time. Two different assignments of the same eigenvalues to the characters of this group change power sums by a third finite difference. This gives a strict sign simultaneously for all the stated orders.
+
+We prove the inequalities first. Section~\ref{sec:bridge} also proves concavity in the observation time for a fixed bridge length on a group. Sections~\ref{sec:extremal} and~\ref{sec:isospectral} give the two constructions. We compare the different scales of information in Section~\ref{sec:scope}.

@@ -1,0 +1,73 @@
+\section{The change of direction at order two}\label{sec:orders}
+
+The half of the law of $W$ on $(0,\infty)$ has density $\frac{e^{-\frac{w}{2}}}{4}$. In particular
+\begin{equation}\label{eq:mgf}
+                  \EE e^{aW}=\frac{1-a}{1-2a}\qquad(a<1/2).
+\end{equation}
+This single transform gives constants in both directions of the comparison.
+
+For decreasing nonnegative densities $l,r$ of the same total mass, write $l\succ r$ if
+\[
+                   \int_0^v l(s)\dd s\ge\int_0^v r(s)\dd s
+                                      \qquad(v>0).
+\]
+Then $\int l^q\ge\int r^q$ for $q>1$ and $\int l^q\le\int r^q$ for $0<q<1$. Indeed
+\[
+          \int_0^\infty(l(s)-t)_+\dd s
+                 =\sup_{v\ge0}\left(\int_0^v l(s)\dd s-tv\right)
+\]
+dominates the corresponding integral for $r$. For $q>1$ integrate against $q(q-1)t^{q-2}\dd t$. For $0<q<1$ first subtract from the common mass, giving the reverse comparison for $\int \min(l,t)$ and $\int\min(r,t)$, then integrate against $q(1-q)t^{q-2}\dd t$. These arguments allow infinite integrals. For $q>1$ the first argument also works with unequal or infinite masses provided the initial integrals are finite and ordered.
+
+\subsection{Orders below two}
+
+The density of $Ze^{-W}$ is $s\mapsto\EE[e^W f(se^W)]$. It is decreasing, and Lemma~\ref{lem:rank} gives
+\[
+                 \EE[e^W f(\cdot\,e^W)]\succ g\succ\widetilde f.
+\]
+For $0<q<2$ tilt the law of $W$ by the density
+\[
+       \frac{e^{(1-1/q)W}}{\EE e^{(1-1/q)W}}=(2-q)e^{(1-1/q)W}
+\]
+using~\eqref{eq:mgf}. With $\EE_q$ denoting expectation under this law we have
+\[
+          \EE[e^W f(s e^W)]
+                    =\frac{1}{2-q}\EE_q[e^{W/q} f(s e^W)] .
+\]
+For $1<q<2$ use convexity under the tilted expectation and a change of variable to obtain
+\[
+       \int_0^\infty\widetilde f^q
+       \le \int_0^\infty\big(\EE[e^W f(s e^W)]\big)^q\dd s
+       \le (2-q)^{-q}\int_0^\infty f^q .
+\]
+For $0<q<1$ both inequalities reverse by concavity. It follows that~\eqref{eq:first} holds with
+\begin{equation}\label{eq:constants}
+              C_q=\frac q{q-1}\log\frac1{2-q}\quad(q\ne1),
+                              \qquad C_1=1 .
+\end{equation}
+For $q=1$ take $q\downarrow1$ from above. On either countable law $p$, monotone convergence applied to
+$\sum_{p(x)>0} \frac{p(x)(1-p(x)^{q-1})}{q-1}$ gives the entropy, possibly infinite. Since $\sum p(x)^q\to1$, taking the logarithm in the definition of $H_q$ gives the same limit.
+
+\subsection{Orders above two}
+
+Integrate the projections in~\eqref{eq:layer} before taking partial sums, giving
+\[
+                (P^*)^n\delta_o=\EE\, U^n E_{T/n}\delta_o.
+\]
+The entries of the vector inside the expectation are bounded in absolute value by $F(\frac{T}{n})$, and its squared norm is $F(\frac{T}{n})$. For the largest $\lfloor v\rfloor$ endpoint probabilities and a fraction $v-\lfloor v\rfloor$ of the next one, use first this entry bound and then Cauchy--Schwarz to obtain
+\begin{align*}
+       \int_0^v f(s)\dd s
+           &\le\EE\min\big(v F(T/n),\sqrt{v F(T/n)}\big)\\
+           &=\int_0^v \EE g(s e^{-W})\dd s .
+\end{align*}
+For the equality use~\eqref{eq:g} with $W$ independent of $T$. For a fixed value $a=F(\frac{T}{n})>0$ the integrand before averaging over $T$ is $a$ up to $\frac{1}{a}$ and $\tfrac12\sqrt{\frac{a}{s}}$ afterwards.
+
+The initial integral comparison and Minkowski now give, for $2<q<\infty$,
+\[
+       \|f\|_q\le\|\EE g(\cdot\,e^{-W})\|_q
+                 \le\EE e^{W/q}\|g\|_q=\frac{q-1}{q-2}\|g\|_q .
+\]
+Since $2^{M_n}\le2e^{R_n}$, we have $2\widetilde f(2\,\cdot)\succ g$. Consequently $\|g\|_q\le 2^{1-\frac{1}{q}}\|\widetilde f\|_q$, proving~\eqref{eq:last} with
+\[
+                 C_q=\log2+\frac q{q-1}\log\frac{q-1}{q-2}.
+\]
+Pass to the limit for $q=\infty$, obtaining $C_\infty=\log2$. This completes the proof of Theorem~\ref{thm:model}. As $q$ decreases to zero, $C_q$ in~\eqref{eq:constants} tends to zero. Monotone convergence of the power sums therefore also gives $|\supp p_n|\le|\supp\mathcal L(Y_n)|$, allowing infinite support.

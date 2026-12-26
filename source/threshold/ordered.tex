@@ -1,0 +1,134 @@
+\section{Positivity of the Fourier coefficients near index zero}\label{sec:ordered}
+
+Let $G_\alpha$ denote the distribution function of the positive random variable $S_\alpha$ with Laplace transform $\exp(-s^\alpha)$, $0<\alpha<1$. For $C>0$ put
+\[
+        a=C^{1/\alpha},\qquad Q(u)=\exp(-aG_\alpha^{-1}(u)),\qquad
+        U(y)=G_\alpha(y/a),\qquad u_1=U(1).
+\]
+Write $y(u)=U^{-1}(u)=-\log Q(u)$. Thus $Q(U(y))=e^{-y}$. Extend $Q$ to the endpoints by continuity.
+
+\begin{proposition}\label{prop:smallalpha}
+For every $\epsilon>0$ and all sufficiently small $\alpha$, the following assertions hold.
+\begin{enumerate}
+ \item If $C\ge C_\alpha^*+\epsilon$, then
+ \[
+         \int_0^1 Q(u)\cos(\omega u)\dd u>0
+                                      \qquad(\omega\ge0).
+ \]
+ \item If $0<C\le C_\alpha^*-\epsilon$, then the integral is negative at some frequency $\omega\in\pi\N$.
+\end{enumerate}
+\end{proposition}
+
+For $\alpha C\ge 2$ and small $\alpha$ we have strict convexity by \paperref{stable}{sec:convex}, since $(\frac{\alpha}{1-\alpha})^\alpha<2$. In this case $-Q'$ is strictly decreasing and integration against the sine gives positivity at every positive frequency. At the other extreme, if all the cosine coefficients at multiples of $\pi$ are nonnegative, their sum with the constant coefficient and the usual factor two is one by Fej\'er summation at zero. The even periodic extension of $Q$ is then a characteristic function. In particular
+\[
+              1-Q(2u)\le4(1-Q(u))\qquad(0\le u\le1/2).
+\]
+We will use this inequality to exclude $\alpha C$ bounded away from $\frac{1}{2}$ on the left.
+
+To disprove either assertion one could take a sequence of failures, choosing a frequency of nonpositive integral in the first case. After passing to a subsequence we may assume $\alpha\to0$ and $\alpha C\to c\in[0,2]$. In the first case we also take a subsequence on which $\omega u_1$ has a limit in $[0,\infty]$. For $c\ge\frac{1}{2}$ the cosine transform on the scale $\frac{1}{u_1}$ tends after normalization to that of $\exp(-|x|^{\frac{1}{c}})$. At larger frequencies we estimate the logarithmic derivative of the inverse of $U$ at the smaller scale $\frac{1}{\omega}$. When $c=\frac{1}{2}$ the first limit is Gaussian, and we must retain a correction of order $\alpha$ in the estimate at large frequencies.
+
+\subsection{Bounds for logarithmic derivatives}
+
+Write $r=\frac{\alpha}{1-\alpha}$ and let $\theta$ be uniform on $(0,\pi)$. By Kanter's representation in \cite[p.~3, eq.~(2)]{SimonPowers},
+\[
+ U(y)=\EE e^{-T K},\quad
+ T=\frac{1-\alpha}{\alpha}(\alpha C)^{1/(1-\alpha)}y^{-r},\quad
+ K=\left(\frac{\sin(\alpha\theta)}{\alpha\sin\theta}\right)^r
+           \frac{\sin((1-\alpha)\theta)}{(1-\alpha)\sin\theta}.
+\]
+Concavity of the sine on $[0,\pi]$ gives $K\ge1$. Also $K\to1$ at each $\theta\in(0,\pi)$. Let $\EE_T$ denote expectation with the weight $\frac{e^{-TK}}{\EE e^{-TK}}$ and set $m=\EE_T K$. For each fixed positive integer $j$,
+\begin{equation}\label{eq:Kmom}
+ \EE_T K^j\le A_j(1+T^{-j})\qquad(T>0).
+\end{equation}
+Indeed $\PP(K\le2)\ge\frac{1}{2}$ eventually. On $K>4$ bound $K^je^{-TK}$ by $O_j(T^{-j})e^{-2T}$ and use this probability in the denominator.
+
+For $u=U(y)$ let $D=u\frac{\dd}{\dd u}$. Differentiation gives
+\[
+ D=-m^{-1}\frac{\dd}{\dd T},\qquad
+ \beta=D\log y=\frac{1}{rTm},\qquad
+ g(u)=-Q'(u)=\frac{e^{-y} y\beta}{u}.
+\]
+Here and below $y,\beta$ are functions of $u$ when acted upon by $D$. For $c>0$ and $0<y\le\alpha^{-10}$ we have $T\ge \frac{a_0}{\alpha}$ for some $a_0>0$. On this range
+\begin{equation}\label{eq:beta}
+ 0<\beta\le 1/c+o(1),\qquad
+ D\log\beta=r\beta+O(\alpha^2),\qquad
+ D^j\log\beta=O_j(\alpha^2)\quad(j\ge2).
+\end{equation}
+Indeed $rT=(\alpha C)^{\frac{1}{1-\alpha}} y^{-r}$ and $m\ge1$. On $0<\theta\le\frac{\pi}{2}$ the explicit expression for $K$ gives $K-1\le A\alpha$ with an absolute $A$. Under $\EE_T$ the probability of $K-1>A\alpha+s$ is at most $2e^{-Ts}$ by comparison with this half of the interval. Thus $\EE_T(K-1)^j=O_j(\alpha^j)$. From
+\[
+       \frac{\dd}{\dd T}\EE_T (K-1)^j
+         =(m-1)\EE_T (K-1)^j-\EE_T (K-1)^{j+1}
+\]
+we get $m-1=O(\alpha)$ and $m^{(j)}=O_j(\alpha^{j+1})$ for $j\ge1$. Now $D\log\beta=\frac{1}{Tm}+\frac{m'}{m^2}$, giving the remaining estimates by differentiation.
+
+When $c>0$ and $y\ge1$, both $\frac{1}{T}$ and $\frac{1}{rT}$ are bounded by a fixed multiple of $y$. Hence $m$ and all its fixed derivatives are bounded by polynomials in $y$ with uniform coefficients by~\eqref{eq:Kmom}. Since $m\ge1$, the same holds for $\beta$ and its logarithmic derivatives $D^j\beta$. Using $Dy=y\beta$ we obtain
+\begin{equation}\label{eq:glarge}
+         |D^j g(u)|\le A_j' e^{-y/2}/u
+                    \qquad(j\ge0,\ y\ge1).
+\end{equation}
+In particular $g$ extends by zero to a smooth function on $(0,\infty)$.
+
+\subsection{Frequencies bounded after rescaling}
+
+For each fixed $y>0$, $\frac{\dd\log U(y)}{\dd\log y}=rTm\to c$ locally uniformly. For $c>0$ this follows from the preceding bounds on $m$, and for $c=0$ use $rTm=O(r(T+1))$ by~\eqref{eq:Kmom}. Thus $\frac{U(y)}{u_1}\to y^c$.
+
+Suppose first that $c<\frac{1}{2}$ and the coefficients at multiples of $\pi$ are all nonnegative. Since $Q(1)=0$, the doubling inequality above gives $Q(\frac{1}{2})\le\frac{3}{4}$. For $0<y<-\log(\frac{3}{4})$ it follows that $U(y)<\frac{1}{2}$ and
+\[
+                     2U(y)\le U(-\log(4e^{-y}-3)).
+\]
+Take limits in the ratio and then let $y$ decrease to zero. This gives $2\le4^c$, a contradiction.
+
+Suppose henceforth that $c\ge\frac{1}{2}$. For $y\ge1$, $rTm=O(r(T+1))=O(1)$, so $\frac{U(y)}{u_1}\le y^A$ for some fixed $A$. If $\omega u_1\to\xi<\infty$, integration over the level sets of $Q$ and dominated convergence give
+\begin{align*}
+ \frac1{u_1}\int_0^1 Q(u)\cos(\omega u)\dd u
+    &=\int_0^\infty e^{-y}
+       \frac{\sin(\omega U(y))}{\omega u_1}\dd y\\
+    &\longrightarrow \int_0^\infty e^{-y}\frac{\sin(\xi y^c)}{\xi}\dd y
+     =\int_0^\infty e^{-x^{1/c}}\cos(\xi x)\dd x .
+\end{align*}
+Quotients at frequency zero are interpreted by continuity. The last integral is strictly positive. Indeed $e^{-x^{\frac{1}{c}}}=\EE e^{-S x^2}$ for a positive stable variable $S$ of index $\frac{1}{2c}$ when $c>\frac{1}{2}$, and $S=1$ when $c=\frac{1}{2}$. Each Gaussian has a positive cosine transform, and absolute integrability follows from $\int_0^\infty e^{-x^{\frac{1}{c}}}\dd x<\infty$.
+
+\subsection{Frequencies tending to infinity after rescaling}
+
+Suppose now that $\omega u_1\to\infty$. Set $\delta=\frac{1}{\omega}$ and
+\[
+                         h(t)=g(\delta t)/g(\delta).
+\]
+Since $\frac{U(y)}{u_1}\to y^c$ for fixed $y>0$, we have $y(\delta t)\to0$ locally uniformly for $0<t<\infty$. Pass to a subsequence along which $\beta(\delta)\to b\in[0,\frac{1}{c}]$. By~\eqref{eq:beta}, on compact subintervals of $(0,\infty)$ we have $\beta(\delta t)\to b$ and
+\[
+             D\log g=-1+(1-y)\beta+D\log\beta\longrightarrow b-1
+                      \qquad(u=\delta t).
+\]
+Consequently $h(t)\to t^{b-1}$ locally uniformly.
+
+Fix $B=\frac{5}{2}$ and $\eta=\frac{1}{2}$. By~\eqref{eq:beta} we have $-\eta\le D\log(y\beta)\le B$ for $0<y\le1$ eventually. Thus
+\[
+       h(t)\le e\,t^{-1-\eta}\quad(0<t\le1),\qquad
+       |h^{(j)}(t)|\le A t^{B-1-j}\quad(t\ge1,\ 0\le j\le4).
+\]
+For the second estimate up to $t=\frac{u_1}{\delta}$, integrate the bound on $D\log(y\beta)$ and use boundedness of $D^j\log g$ for $1\le j\le4$. For larger $t$, the same integration up to $u_1$ gives $\frac{1}{\delta g(\delta)}\le A (\frac{u_1}{\delta})^B$ since $\beta(u_1)\to\frac{1}{c}$. Apply~\eqref{eq:glarge} at $u=\delta t$ to conclude.
+
+Take a smooth cutoff $\chi$ on $[0,\infty)$ equal to one up to one and vanishing past two. Integrating four times by parts and using the last derivative estimates gives
+\[
+  \left|\int_0^\infty (1-\chi(t/R))h(t)\sin t\dd t\right|
+   \le \int_0^\infty \left|\frac{\dd^4}{\dd t^4}
+                     ((1-\chi(t/R))h(t))\right|\dd t
+   =O(R^{B-4})
+\]
+uniformly for $R\ge1$. This also holds for $t^{b-1}e^{-\epsilon t}$ in place of $h(t)$, uniformly for $\epsilon>0$, since $(\epsilon t)^j e^{-\epsilon t}$ is bounded for $0\le j\le4$. Dominated convergence on each bounded interval now yields
+\begin{align*}
+ \int_0^\infty h(t)\sin t\dd t
+      &\longrightarrow \lim_{\epsilon\downarrow0}
+                 \int_0^\infty t^{b-1}e^{-\epsilon t}\sin t\dd t\\
+      &=\begin{cases}
+            \Gamma(b)\sin(\pi b/2)& b>0,\\
+            \pi/2 & b=0 .
+          \end{cases}
+\end{align*}
+For $b>0$ use the imaginary part of $\Gamma(b)(\epsilon-i)^{-b}$. For $b=0$ the damped integral is $\arctan(\frac{1}{\epsilon})$ by integration in the frequency. 
+The limiting integral is strictly positive for $0\le b<2$. Since
+\[
+       \int_0^1 Q(u)\cos(\omega u)\dd u
+             =\delta^2 g(\delta)\int_0^\infty h(t)\sin t\dd t
+\]
+by integration by parts, we have only to consider $c=\frac{1}{2}$ and $b=2$.

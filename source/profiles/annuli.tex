@@ -1,0 +1,25 @@
+\section{Annular capacities}
+
+For the lower bound, take $t\ge1$, $K>1$ and a centre $z$. Choose $y$ with $d(z,y)=\lceil(K+2)t\rceil$, possible by connectedness and unboundedness. The second ball $B(y,t)$ misses $B(z,Kt)$. By Corollary~\ref{cor:corridor} there are at least $c_K t^\sigma$ vertex-disjoint paths from $B(z,t)$ to $B(y,t)$ of length at most $C_K t$. A cutoff must change by one along each path. Summing H\"older's inequality gives energy at least
+\[
+ c_K t^{\sigma+1-p}=c_K t^\zeta.
+\]
+
+For the upper bound fix an integer $n\ge1$. Define a real coordinate $\pi_n(x,w)$. If the first $n$ digits $w_1,\ldots,w_n$ are open, take $\pi_n=x$. Otherwise let $i\le n$ be the largest index with closed digit, and let $\pi_n$ be the midpoint of the $i$-cell containing $x$. Thus
+\[
+ |\pi_n(x,w)-x|\le b^n.
+\]
+The coordinate is unchanged across every switch. Indeed a change above $n$ has no effect. For a switch at $j\le n$ either the highest closed digit in the tested range has index $>j$, or all other tested digits are open by condition (iii) and the switching position is precisely the $j$-cell midpoint. On a horizontal edge with a closed digit in the tested range the coordinate is constant because the corresponding cell boundary cannot be crossed. Otherwise it changes by one.
+
+Let $x_z$ be the column of $z$ and let $W$ be the connected component containing $z$ in the induced subgraph on $|x-x_z|\le5b^n$. Only boundedly many prefixes above $n$ can occur in $W$. Indeed every switch position at a level $>n$ lies on the grid $b^n\Z$, and at each position only one level can change. There are also boundedly many $n$-cells in the window. Therefore $W$ is partitioned into boundedly many sets with common prefix above $n$ and common $n$-cell. Each has graph diameter at most $10b^n$ by Lemma~\ref{lem:diam}. The adjacency graph of the nonempty sets is connected, so $W\subset B(z,C_1 b^n)$ for a fixed $C_1$.
+
+On $W$ put
+\[
+ g(v)=\min\{1,(3-b^{-n}|\pi_n(v)-x_z|)_+\}
+\]
+and let $g$ be zero elsewhere. The whole ball $B(z,b^n)$ lies in $W$ and has $g=1$. Edges leaving $W$ have zero increment, since they must leave the horizontal window and the displayed coordinate bound gives $g=0$ already at $|x-x_z|=5b^n$. Inside $W$ an edge of nonzero increment must be horizontal with all $n$ tested digits open. At each column and each of the boundedly many prefixes there are at most $U_n$ such labels. The increments are at most $b^{-n}$, hence
+\[
+ E_{p,V}(g)\le C b^{-np} b^n U_n\lesssim b^{n\zeta}.
+\]
+
+For fixed $K>1$ and large $t$, choose the largest integer $n\ge1$ with $b^n\le t$ and $C_1 b^n\le \frac{(K-1)t}{2}$. Thus $b^n\asymp_K t$. By the volume bounds in Proposition~\ref{prop:volume} a maximal $b^n$-separated subset of $B(z,t)$ has at most $C_K$ points. The maximum of the functions just constructed at these centres equals one on $B(z,t)$ and vanishes outside $B(z,Kt)$. Its energy is at most the sum of the individual energies, hence at most $C_K t^\zeta$. The bounded range of smaller radii is covered by using the indicator of $B(z,t)$. In fact these cutoffs are $\frac{C_K}{t}$-Lipschitz, since each coordinate increment has absolute value at most one, and taking a maximum preserves the common Lipschitz bound. This completes the proof of Theorem~\ref{thm:main}.

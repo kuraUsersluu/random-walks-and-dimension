@@ -1,0 +1,54 @@
+\section{The return and range limits}\label{sec:results}
+
+Let $P$ be an irreducible symmetric transition matrix on a countably infinite set. Assume that every row has finite support and that a transitive group of permutations preserves $P$. We allow holding. Write $\rho=\|P\|_{2\to2}$ for its spectral radius on counting $\ell^2$. Start the walk at $o$ and set
+\[
+ T=\inf\{j\ge1:X_j=o\},\qquad p_n=\PP_o(X_n=o),\qquad
+ \ell=\PP_o(T=\infty)=\left(\sum_{n\ge0}p_n\right)^{-1},
+\]
+where $\frac{1}{\infty}=0$. The last equality follows by renewal at $o$. A length $n$ is admissible if $p_n>0$. All bridge limits below are taken through admissible lengths. The bridge law and range are
+\[
+ \PP_n(\,\cdot\,)=\PP_o(\,\cdot\mid X_n=o),\qquad
+ R_n=\#\{X_0,\ldots,X_{n-1}\}.
+\]
+
+\begin{theorem}\label{thm:amenable}
+Suppose $\rho=1$ and the walk is transient. Then
+\begin{align}
+ \lim_{m\to\infty}\limsup_{n\to\infty}
+       \sum_{i=m}^{n-m}\frac{p_i p_{n-i}}{p_n}&=0, \label{eq:middle}\\
+ \lim_{n\to\infty}\frac{\PP_o(T=n)}{p_n}&=\ell^2, \label{eq:ratio}\\
+ \lim_{n\to\infty}\PP_n\bigl(|R_n/n-\ell|>\epsilon\bigr)&=0
+                      \qquad(\epsilon>0). \label{eq:range}
+\end{align}
+Under $\PP_n$, record the positive return times to $o$ through $\lfloor \frac{n}{2}\rfloor$, and record the analogous list reading the bridge backwards from time $n$. The joint law of the two lists converges in total variation to the law of two independent copies of the complete positive return list of the ordinary walk.
+\end{theorem}
+
+The sum in \eqref{eq:middle} counts expected visits to the starting point in the middle of a bridge. Tang \cite[Proposition~6.1]{Tang} gave this condition for the first-return asymptotic. For simple random walk, \eqref{eq:ratio} and the assertion about the lists prove Conjectures~1.4 and~6.11 of \cite[pp.~2--3, 23]{Tang} when $\rho=1$. In the notation there, each list is padded with zeros. The number of returns in a limiting list is geometric with mass $\ell(1-\ell)^j$ at $j\ge0$. Conditional on that number the gaps are independent, each with mass $\frac{\PP_o(T=i)}{1-\ell}$ at $i\ge1$.
+
+\begin{corollary}\label{cor:bik}
+For simple random walk on an infinite connected locally finite vertex-transitive graph, \eqref{eq:range} holds if and only if $\rho=1$. For a symmetric finitely supported generating walk on a group, \eqref{eq:range} holds if and only if the group is amenable.
+\end{corollary}
+
+\begin{proof}
+For a recurrent walk on an infinite graph, $\sum_n p_n=\infty$ forces $\rho=1$ by the norm bound. Both the ordinary range constant and the upper bound in bridge probability from \paperref{transitive}{thm:range} are therefore zero. Finite groups also give the conclusion directly by boundedness of the range and recurrence. In the transient case \paperref{transitive}{cor:bik} gives the necessity of $\rho=1$, and Theorem~\ref{thm:amenable} proves sufficiency. In the group case, the spectral criterion for amenability recalled in \cite[p.~7, Open Problem~1]{BIK} applies to these symmetric generating laws.
+\end{proof}
+
+This proves the characterization proposed in Open Problem~1 of \cite[p.~7]{BIK} under their assumptions (1.5)--(1.6). Their Theorem~1 gives the upper bound in probability at spectral radius one, and their Theorem~2 includes the case of bounded $\frac{p_{2n}}{p_{4n}}$. For example, if the return probabilities decay faster than every power, the ratio cannot stay bounded. Iterating a uniform bound along dyadic times would give a polynomial lower bound.
+
+\subsection{An estimate for finite sums}
+
+In proving Theorem~\ref{thm:amenable} we take $Q=P^2$. The new estimate will be stated for a general symmetric stochastic matrix $Q$ with the same transitivity and finite support assumptions, positive semidefinite on counting $\ell^2$. We may restrict to a connected component of the graph of positive transitions between distinct vertices. In the case $Q=P^2$ every such component is infinite and transitive. Indeed even-length paths give at most two components by connectedness, and an automorphism taking one vertex to another in the same component preserves it.
+
+Write $a_i=Q^i(o,o)$, independent of $o$. When $\|Q\|=1$, the spectral measure at $o$ has support reaching one. Every nonzero spectral projection has constant positive diagonal, which proves this assertion. Hence $a_i^{\frac{1}{i}}\to1$. Call the decay superpolynomial if for every $N>0$ we have $a_i=O_N(i^{-N})$ as $i\to\infty$.
+
+\begin{theorem}\label{thm:tilt}
+For $Q$ as above with $\|Q\|=1$ and superpolynomial decay,
+\begin{equation}\label{eq:tilt}
+ \lim_{n\to\infty}\sum_{i=0}^n
+     a_i\left(\frac{a_{n-1}}{a_n}\right)^i=\sum_{i\ge0}a_i .
+\end{equation}
+\end{theorem}
+
+We explain the role of the exponent in \eqref{eq:tilt}. The ratios $\frac{a_{i+1}}{a_i}$ increase to one by the moment representation. Thus the weights in the sum approach one at every fixed index, but for growing indices they can be very large. If a positive excess survives, we stop the weighted Green kernel when its diagonal first exceeds the ordinary Green function by a fixed amount. The time used to choose the weight also supplies an approximate eigenvector of $Q$. We multiply each row of the truncated kernel by the corresponding value of this vector. The norms of the resulting columns must vary substantially across edges, while the kernel excess near the diagonal varies very little. We will show that these two estimates force the directions of adjacent columns to differ by more than the approximate eigenvector equation permits.
+
+The next section reduces Theorem~\ref{thm:amenable} to Theorem~\ref{thm:tilt}. The proof of the latter occupies Sections~\ref{sec:selection}--\ref{sec:variation}. Constants may depend on the walk and on the fixed positive excess in the contradiction argument.

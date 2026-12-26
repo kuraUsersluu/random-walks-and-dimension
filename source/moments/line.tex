@@ -1,0 +1,64 @@
+\section{The integral test on the line}\label{sec:line}
+
+\begin{proof}[Proof of Theorem~\ref{thm:line}]
+The doubling assumption gives $w(u)\le C_1 u^{C_2}$ for $u\ge1$ by iteration. For every integer $x$ we claim
+\begin{equation}\label{eq:scalar}
+ \int_1^\infty \frac{e^u(1-\cos(xe^{-u}))}{w(u)}\dd u
+                 \lesssim \frac{|x|}{w(\log(e+|x|))}.
+\end{equation}
+For large $|x|$ the part below $\frac{\log|x|}{2}$ is at most $2\sqrt{|x|}$, which suffices by polynomial growth of $w$. On the remaining interval $w(u)\gtrsim w(\log(e+|x|))$ by monotonicity and doubling. The integral of $\min(2e^u,\frac{x^2e^{-u}}{2})$ over the real line is $O(|x|)$. This proves \eqref{eq:scalar}, including bounded $x$ by enlarging the constant.
+
+Under \eqref{eq:momentline}, averaging \eqref{eq:scalar} shows that
+\[
+           \int_1^\infty \frac{e^u(1-\widehat P(e^{-u}))}{w(u)}\dd u
+                 <\infty .
+\]
+If $\int_1^\infty w(u)^{-\frac{1}{2}}\dd u=\infty$, Cauchy--Schwarz now implies
+\[
+           \int_0^{e^{-1}}\frac{\dd t}{1-\widehat P(t)}
+          =\int_1^\infty\frac{e^{-u}}{1-\widehat P(e^{-u})}\dd u
+          =\infty.
+\]
+Fourier inversion and monotone convergence give $\sum_{n\ge0}p_{2n}=\int_{-\pi}^{\pi}\frac{(1-\widehat P(t)^2)^{-1}\dd t}{2\pi}$. This diverges since $1-\widehat P^2\le2(1-\widehat P)$, proving recurrence.
+
+\smallskip
+\noindent\emph{A transient example.}
+Suppose instead that the integral of $\frac{1}{\sqrt w}$ converges. Write $\omega(u)=\sqrt{w(u)}$. Then
+\[
+       \sum_{l\ge1}\frac1{\omega(l)}<\infty,\qquad
+       \omega(u)/u\longrightarrow\infty .
+\]
+The second assertion follows by integrating $\frac{1}{\omega}$ over $[\frac{u}{2},u]$. We choose strictly increasing integers $L_j$ starting with $L_1$ large and set
+\begin{equation}\label{eq:linechoice}
+ \delta_j=e^{-L_j},\qquad N_j=\lceil e^{L_j}\omega(L_j)\rceil,\qquad
+ s_j=\delta_j N_j^2\sim e^{L_j}\omega(L_j)^2.
+\end{equation}
+These choices imply \eqref{eq:levels} since each increment in $L_j$ is at least one. For the moment condition, on the support $|x|\le N_j$ we have
+\[
+     \frac{|x|}{w(\log(e+|x|))}\lesssim\frac{N_j}{w(L_j)}.
+\]
+Indeed the right side dominates $\sqrt{N_j}$ for large $j$, and for $|x|\ge\sqrt{N_j}$ use $w(\log(e+|x|))\ge w(\frac{L_j}{2})\gtrsim w(L_j)$. Thus the total moment is bounded by a constant times $\sum_j \frac{1}{\omega(L_j)}$.
+
+Ordinarily take $L_{j+1}=L_j+1$. Choose a sequence of indices $j=j_k$ recursively, waiting with ordinary increments until $\log L_j\ge k^{16}$. At each such index put
+\begin{equation}\label{eq:skip}
+        L_{j+1}=L_j+
+             \left\lfloor 2\log\omega(L_j)-\tfrac12\log\log L_j\right\rfloor .
+\end{equation}
+The increment is positive for large $L_j$ since $\frac{\omega(L_j)}{L_j}\to\infty$. To check \eqref{eq:transline}, the contribution of each ordinary transition is $O(\frac{1}{\omega(L_j)})$. At selected transitions,
+\[
+                       s_j\delta_{j+1}\asymp\sqrt{\log L_j}.
+\]
+Thus their contributions are $O((\log L_j)^{-\frac{1}{4}})=O(k^{-4})$. This proves transience.
+
+For a selected index take
+\[
+                    n=\lfloor s_j(\log L_j)^{1/4}\rfloor .
+\]
+We have $n\delta_j\gtrsim\omega(L_j)^2$ and $\log(n s_j)=O(L_j)$ by \eqref{eq:linechoice} and the polynomial growth of $\omega$. The first error in \eqref{eq:errors} therefore tends to zero. By \eqref{eq:skip} and monotonicity of $\omega$,
+\[
+ n\delta_{j+1}\lesssim(\log L_j)^{3/4},\qquad
+ \frac{N_{j+1}}{\sqrt{n s_j}}
+       \gtrsim \frac{\omega(L_j)}{(\log L_j)^{5/8}} .
+\]
+The logarithm of the second lower bound is at least $\tfrac12\log L_j$ for large $j$. This dominates $4n\delta_{j+1}$ and verifies the second error bound in \eqref{eq:errors}. Now $\sqrt{\frac{n}{s_j}}\sim(\log L_j)^{\frac{1}{8}}$, so \eqref{eq:split} gives $\liminf \frac{f_n}{p_n}=0$.
+\end{proof}

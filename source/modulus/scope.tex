@@ -1,0 +1,54 @@
+\section{Sharpness and scope}\label{sec:scope}
+\subsection{The lower bound under a Poincar\'e inequality}
+
+For comparison, the Poincar\'e inequality itself implies a substantially larger lower bound. This follows by using a chain along a shortest path with bounded overlap of the enlarged balls.
+
+\begin{proposition}\label{prop:lower}
+Assume \eqref{eq:ar} and \eqref{eq:pi}. For $L\ge 3$, $T\ge1$ and $A\ge3$,
+\[
+ c_{L,T}(A)\ge c
+ \begin{cases}
+  A^{-\zeta}&\zeta>0,\\
+  (1+\log A)^{1-p}&\zeta=0,\\
+  1&\zeta<0 ,
+ \end{cases}
+\]
+where $c>0$ may also depend on the constants in \eqref{eq:pi}.
+\end{proposition}
+
+\begin{proof}
+Take centres $x,y$ at distance $r\ge T$ in the original graph. Let $f$ be zero on $B(x,\frac{r}{A})$ and one on $B(y,\frac{r}{A})$. We work in $U=B(x,3r)$. If $r<400\lambda$, H\"older's inequality along a shortest path gives $E_U(f)\ge r^{1-p}$, sufficient after adjusting the constant. Otherwise, write the path as $v_0=x,\ldots,v_r=y$ and choose $m=\lfloor \frac{r}{2}\rfloor$.
+
+For each vertex $v_t$ on the first half of the path use the average $a_t$ of $f$ on $B(v_t,\lfloor \frac{t}{20\lambda}\rfloor)$, allowing radius zero. Start at $t_0=\lfloor \frac{r}{2A}\rfloor$, so $a_{t_0}=0$. If $t_0<100\lambda$, compare directly to $a_{\lceil100\lambda\rceil}$ along paths inside $U$ of bounded length depending only on $\lambda$, at cost $C_\lambda E_U(f)^{\frac{1}{p}}$. Set $s_0=\max\{t_0,\lceil100\lambda\rceil\}$.
+
+For each $s=2^js_0<m$ with $j\ge0$ put $s'=\min(2s,m)$. We claim
+\[
+ |a_s-a_{s'}|\le C s^{-\zeta/p} E_{U_s}(f)^{1/p},
+ \qquad U_s=\{u:s/2\le d(x,u)\le 3s\}.
+\]
+Indeed, compare successive averages from $s$ to $s'$ in integer steps of length at most $\lfloor \frac{s}{20\lambda}\rfloor$, taking at most $C_\lambda$ steps. For a step starting at $t$, both averaging balls lie in $B(v_t,\frac{s}{4\lambda})$, and each has at least a fixed fraction of its volume by \eqref{eq:ar}. The $\lambda$-dilate lies in $U_s$. Comparing both averages to that on the containing ball and using \eqref{eq:pi} proves the claim. Here and below constants may depend on $C_P,\lambda$.
+
+Repeat from $y$ up to the same vertex $v_m$, now using $r-m$ as the terminal index. These annuli centred at $y$ also lie in $U$ since $3s\le3(r-m)\le2r$. The two terminal averages, with possibly different radii, can be compared in $B(v_m,\frac{r}{4\lambda})$ at cost $Cr^{-\frac{\zeta}{p}}E_U(f)^{\frac{1}{p}}$. All annuli have bounded overlap, and $s_0$ is comparable to $\max\{1,\frac{r}{A}\}$ with constants depending on $\lambda$. For $p>1$, H\"older's inequality gives
+\[
+ 1\le C E_U(f)^{1/p}
+  \left(\sum_{\substack{j\ge0\\2^js_0\le 2r}}
+         (2^js_0)^{-\zeta/(p-1)}\right)^{1/p'}.
+\]
+For $p=1$ take the maximum of $(2^js_0)^{-\zeta}$ in place of the displayed $\ell^{p'}$ norm. The direct steps for $t_0<100\lambda$ are absorbed by the first term, and the terminal comparison by the last. For $\zeta>0$ the norm is at most $C(\frac{r}{A})^{-\frac{\zeta}{p}}$, for $\zeta=0$ it is at most $C(1+\log A)^{\frac{1}{p'}}$, and for $\zeta<0$ it is at most $Cr^{-\frac{\zeta}{p}}$. Dividing the resulting energy bound by $r^\zeta$ proves the proposition.
+\end{proof}
+
+\subsection{Lower bounds that allow failure}
+Assume $\beta\ge p$. At $\zeta=1$ with $p>1$, or at $\zeta>1$ with $p\ge1$, take a positive nonincreasing function $\Phi$ on $[3,\infty)$ satisfying the corresponding convergence test \eqref{eq:series} or \eqref{eq:super} with $\Phi$ in place of $c$. There are uniformly Ahlfors $Q$-regular graphs satisfying \eqref{eq:cap} and $c(A)\ge c_*\Phi(A)$, on which \eqref{eq:pi} fails. After dividing $\Phi$ by $\Phi(3)$ we may assume that $\Phi\le1$. For $\zeta=1$ use \paperref{switches}{thm:critical}, and for $\zeta>1$ use \paperref{profiles}{thm:main}. Both constructions estimate modulus inside a fixed enlargement and allow the minimum distance to depend on $A$. Multiplication by a positive constant leaves convergence unchanged, since the logarithm in \eqref{eq:series} changes by a bounded amount. Thus the series tests distinguish precisely the positive nonincreasing lower bounds that force the Poincar\'e inequality.
+
+For $\beta>p$ the role of \eqref{eq:cap} is substantive. For example let $p>1$ and $\zeta\ge1$. Apply the construction in \paperref{switches}{thm:main} at $s=Q-1$, so that the exponents in that construction are $\beta'=p$ and $\zeta'=Q-p>1$. It yields failure of the inequality of order $Q-1$ at $p$, hence failure at order $\beta\le Q-1$. At each fixed $A$ it gives $\gtrsim_A r^{Q-1}$ disjoint paths of length $O_A(r)$. H\"older's inequality along the paths gives normalized modulus at least $c_A r^{\beta-p}$ and hence $c(A)=+\infty$. In \eqref{eq:occ} it is the annular upper bound that converts information about individual edges into a bound on the mass of a path at a prescribed radius.
+
+\subsection{The combinatorial ball Loewner condition}
+Murugan and Shimizu \cite[Definition~3.1 and Theorems~3.2, 4.2]{MS} study a lower bound on vertex modulus of the form $b(\kappa)R^\zeta$ for paths joining two balls of radius $R$ at set distance at most $\kappa R$, subject to a diameter bound $D(\kappa)R$. Under their relative volume growth bound $\mathrm{VD}(Q)$, their Poincar\'e theorem for $1-p\le\zeta<1$ has time exponent $Q-\zeta$.
+
+More precisely, suppose their bound holds at $\zeta=Q-\beta$, with $R$ ranging from $1$ to $\frac{\diam(G)}{A_*}$, the latter endpoint excluded, for some uniform $A_*\ge1$. Take $A>A_*$, $r\ge A$ and $R=\frac{r}{A}$. Open endpoint balls as in \cite{MS} are contained in our closed balls. Every path of diameter at most $D(A)R$ joining them stays in $B(x,Lr)$ for $L=2+\frac{D(A)}{A}$. Given an admissible edge density on the larger family, assign to each vertex the maximum over its incident edges. This is an admissible vertex density for the smaller family, of $p$-cost at most twice the original one. Indeed, one may first erase loops on a path and then match each surviving edge to its initial vertex. Consequently
+\[
+ c_{2+D(A)/A,\,A}(A)\ge \frac{b(A)}{2A^\zeta}.
+\]
+For the series tests assume in addition \eqref{eq:ar}, \eqref{eq:cap} and $\beta\ge p$ as in Theorem~\ref{thm:main}. At $\zeta=1$ and $p>1$, divergence in \eqref{eq:series} with $\frac{b(2^j)}{2\cdot 2^j}$ in place of $c(2^j)$ suffices, without any growth condition on $D(A)$. For $\zeta>1$ the substitution $\frac{b(2^j)}{2\cdot2^{j\zeta}}$ for $c(2^j)$ gives the corresponding divergence test. With $\lambda=2$, the conclusion holds for the open balls used in \cite{MS} by the covering argument following Lemma~\ref{lem:weak}.
+
+Conversely, under \eqref{eq:ar}, positivity of $c(A)$ for all fixed $A$ implies the qualitative lower bound of \cite[Definition~3.1]{MS}. For open balls of radius $R\ge1$ with set distance at most $\kappa R$, choose $A>2(\kappa+2)$. For disjoint balls with centre distance $r$, we have $R\le r\le(\kappa+2)R$. The closed balls of radius $\frac{r}{A}$ are contained in the given balls. For $r\ge T$ the path family in \eqref{eq:profile} has diameter bound $2L(\kappa+2)R$ and modulus at least $c_{L,T}(A)r^\zeta$. An admissible vertex density induces an admissible edge density by summing its values at both endpoints, at a bounded factor in cost by the degree bound. Bounded $r$ is handled on one geodesic. For intersecting balls it remains to choose paths of positive length. If $r\ge \frac{R}{2}$ the same argument applies, with $\frac{R}{2}$ in place of $R$ in the comparison to $r$. If $r<\frac{R}{2}$, each vertex $z$ of the open ball of radius $\frac{R}{2}$ about the first centre belongs to both balls. Use the walk from $z$ to one neighbour and back. It has diameter one and is a path in the convention of \cite[p.~18]{MS}, which excludes singletons. A vertex $v$ belongs to at most $1+\deg(v)$ of these two-point supports. Summing over them gives cost at least $cR^Q$. Thus the Ahlfors regular examples above meet the qualitative ball hypothesis, resolving the restriction on $\zeta$ in the Poincar\'e implication of \cite[Problem~12.1]{MS} for general graphs.

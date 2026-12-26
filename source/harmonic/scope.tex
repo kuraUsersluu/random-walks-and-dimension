@@ -1,0 +1,39 @@
+\section{Infinite rows and the case of row sum one}\label{sec:scope}
+
+\subsection{The mass on small entries}
+
+Theorem~\ref{thm:tilt} uses \eqref{eq:tailcriterion} for the vectors $\frac{F}{\sqrt A}$ in Section~\ref{sec:limit}. For example, it suffices that for some fixed $t>0$,
+\[
+                       \lim_{s\downarrow0}\|Q+t R_s\|=1 .
+\]
+Indeed $t\langle v_k,R_s v_k\rangle$ is at most $\|Q+t R_s\|-\langle v_k,Qv_k\rangle$. Conversely, in the setting of Theorem~\ref{thm:tilt} any failure of \eqref{eq:tilt} forces approximate eigenvectors whose weighted edges of small individual weight carry positive total mass. Without a bound on that mass the first passage to a limit in Lemma~\ref{lem:limit} gives only $QH\le H$. The outgoing weights in \eqref{eq:step} can then sum to less than one. This identifies the point where the martingale argument requires extra information. The proof makes no converse assertion that such a loss of mass forces failure of \eqref{eq:tilt}.
+
+There are examples with infinite row sum to which the theorem applies. Take $P$ to be simple random walk on a regular tree of degree at least three, and let $K=\frac{P^2}{\rho^2}$ on one component. The norm of $K$ is one and the row sum is $\rho^{-2}>1$. Put
+\[
+                       Q=\sum_{i=1}^\infty\frac{K^i}{i(i+1)} .
+\]
+This is a norm convergent sum of positive semidefinite kernels. The scalar function of the spectral variable has value one at one and takes values in $[0,1]$, hence $\|Q\|=1$. Its support is connected, and the row sum is $\sum_i\frac{\rho^{-2i}}{i(i+1)}=\infty$. For each $m$ the partial sum through $m$ has only finitely many distinct positive entries by transitivity and finite range. For $s$ smaller than all these entries, $R_s$ is dominated entrywise by the remaining tail of the series. Thus $\|R_s\|\le\frac{1}{m+1}$ by testing on absolute values of vectors. This proves \eqref{eq:tailcriterion}.
+
+\subsection{A walk with a constant harmonic function}
+
+When the row sum is one, the conclusion of Proposition~\ref{prop:energy} is compatible with $H=\phi=1$. For finite range, \paperref{amenable}{thm:tilt} excludes a positive excess under superpolynomial decay by estimating variation before the limit. The precise midpoint bound of \paperref{barrier}{thm:kernel} likewise uses a quantitative estimate on the size of a decrease. The following example shows that even a finite Green function and transitivity do not suffice in general at row sum one.
+
+Let $G_0\subset G_1\subset\cdots$ be finite abelian groups of orders $K_i$ with $K_0=1$ and $K_{i+1}\ge\exp(K_i^3)$. These can be chosen as increasing finite products of groups of order two. On their union take the step law that first chooses $i\ge0$ with probability $\lambda_i-\lambda_{i-1}$, where $\lambda_{-1}=0$ and $\lambda_i=1-\frac{1}{i+2}$, and then chooses a uniform element of $G_i$. The kernel is symmetric, transitive and irreducible. It is positive semidefinite because averaging on cosets of a finite subgroup is an orthogonal projection.
+
+Conditional on the largest index selected in $n$ steps the sum is uniform on the corresponding group. Thus, by summation by parts,
+\begin{equation}\label{eq:mixture}
+          p_n=\sum_{i\ge0}(K_i^{-1}-K_{i+1}^{-1})\lambda_i^n
+                       \qquad(n\ge0).
+\end{equation}
+At $n=0$ the series telescopes. We have $\rho=1$ from the positive weights arbitrarily near one, and $\sum_n p_n\le\sum_i\frac{i+2}{K_i}<\infty$.
+
+Set $n=K_i^2$. The terms of index below $i$ in \eqref{eq:mixture} are bounded in sum by $\lambda_{i-1}^n$. Those above $i$ have sum at most $K_{i+1}^{-1}$. Both are $o(\frac{\lambda_i^n}{K_i})$, since $\lambda_i-\lambda_{i-1}=\frac{1}{(i+1)(i+2)}$ and $\log K_{i+1}\ge K_i^3$. Hence $p_n\sim\frac{\lambda_i^n}{K_i}$. For every $0\le j\le n$, retaining the term of index $i$ in both factors gives
+\[
+                     \frac{p_jp_{n-j}}{p_n}\ge\frac{1-o(1)}{K_i}.
+\]
+Consequently the sum over $\frac{n}{3}\le j\le\frac{2n}{3}$ diverges along this sequence. If $\frac{f_j}{p_j}$ were bounded below by a positive constant eventually, the same would hold with $f_j$ in place of $p_j$, contradicting the renewal identity. Thus
+\[
+                  \liminf_n f_n/p_n=0,\qquad
+                  \limsup_n f_n/p_n=U(1)^{-2}>0 ,
+\]
+the second assertion by \paperref{transitive}{thm:criterion}. The same theorem gives failure of \eqref{eq:tilt} for the even return sequence. In this example every finite collection of steps generates a finite subgroup. For other geometries, \paperref{moments}{thm:plane} gives a planar example even with $\frac{n p_{2n}^2}{p_{4n}}\to0$, while \paperref{core}{thm:main} proves the ratio limit whenever the graph of transitions above a fixed threshold has a component of superquadratic growth.

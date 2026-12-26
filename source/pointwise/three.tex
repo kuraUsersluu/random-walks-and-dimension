@@ -1,0 +1,119 @@
+\section{The optimal constant on infinite graphs}\label{sec:three}
+
+\begin{theorem}\label{thm:three}
+For even $n$ and every graph in Section~\ref{sec:statement} other than the four-cycle and the three-dimensional cube,
+\begin{equation}\label{eq:three}
+                  \PP_n(X_k=x)\le 3^{-r^2/n}.
+\end{equation}
+Among infinite graphs, equality at positive distance occurs precisely at $k=l=r=2$ on the graph obtained by replacing each integer by two nonadjacent vertices and joining consecutive pairs by all four edges. The target is the other vertex in the starting pair. On the cube the only failure is at $k=l=r=3$, when the probability is $\frac{12}{61}$. Thus the optimal coefficient of $\frac{r^2}{n}$ in the negative exponential is $\log 3$ on infinite graphs and $\frac23\log(\frac{61}{12})$ on the class excluding only the four-cycle.
+\end{theorem}
+
+\begin{proof}
+We may assume $1\le r\le k\le l$, using time reversal and omitting zero probabilities. The proof uses Proposition~\ref{prop:strip} at large distances. At the first few distances we improve the polynomial bounds and count paths of lengths at most three.
+
+\smallskip
+\noindent\emph{Distances at least three.}
+For $r\ge3$, let $s$ be the smallest integer at least $r$ with the parity of $k$ and $l$. For either $j=k,l$, every positive index $i<s$ of parity $j$ satisfies $i<r$. Thus the sum of such indices in Proposition~\ref{prop:strip} is at least $\frac{s(s-2)}{4}$. If $s\ge7$ this gives
+\[
+ \PP_n(X_k=x)
+     \le\exp\left(-\frac{\pi s(s-2)}{2n}\right)
+     < 3^{-s^2/n}
+\]
+since $\frac{5\pi}{14}>\log 3$.
+
+Suppose $3\le s\le6$. By Theorem~\ref{thm:moment} and \eqref{eq:residual}, for $j=k,l$ we may use
+\[
+       P^j(o,x)\le p_n^{j/n} H_j^{1-j/n}
+\]
+with $H_j=h_j(r)=h_j(s)$. We may also use $H_j=\frac{1}{2}$ by subtracting $\frac{1}{2}$ from $z^j$ for even $j$ and $\frac{z}{2}$ for odd $j$. In both cases the absolute residual is at most $\frac{1}{2}$ on $[-1,1]$ and at most $|z|^j-\frac{1}{2}$ outside. We seek bounds
+\begin{equation}\label{eq:singlethree}
+                     H_j\le 3^{-s^2/(2j)}.
+\end{equation}
+If both bounds hold, \eqref{eq:conditional} gives \eqref{eq:three} by $\frac{k}{l}+\frac{l}{k}\ge2$.
+
+For $j\ge\frac{4s^2}{5}$ the choice $\frac{1}{2}$ suffices since $2^8>3^5$. The table gives all remaining indices and those where the binomial tail fails \eqref{eq:singlethree}.
+\[
+\begin{array}{c|l|l}
+ s & j\text{ tested} & j\text{ failing}\\ \hline
+ 3 & 3,5,7 & 3,5\\
+ 4 & 4,6,8,10,12 & 4\\
+ 5 & 5,7,9,\ldots,19 & \text{none}\\
+ 6 & 6,8,10,\ldots,28 & \text{none}
+\end{array}
+\]
+For reproducibility, the entire comparison uses the following integer arithmetic.
+\begin{verbatim}
+from math import comb
+for s in range(3, 7):
+    for j in range(s, (4*s*s+4)//5, 2):
+        a = sum(comb(j, i) for i in range((j-s)//2+1))
+        if 3**(s*s)*a**(2*j) > 2**(2*j*(j-1)):
+            print(s, j)
+\end{verbatim}
+Here $h_j(s)=2^{1-j}a$. At $s=3,j=5$, subtract $\frac{2z}{3}$ instead. On $[0,1]$ the minimum of $z^5-\frac{2z}{3}$ is $-(\frac{8}{15})(\frac{2}{15})^{\frac{1}{4}}>-\frac{1}{3}$ and the maximum is $\frac{1}{3}$. For $z>1$ the residual is at most $z^5-\frac{2}{3}$. By oddness this gives $H_5=\frac{1}{3}$ in \eqref{eq:residual}, which suffices.
+
+The remaining exceptions have $k=s=3$ or $k=s=4$. If $l>k$, we use the following choices.
+\[
+\begin{array}{c|c|c|c}
+ k=s&H_k& l & H_l\\ \hline
+ 3&1/4&5&1/3\\
+ 3&1/4&\ge7&1/2\\
+ 4&1/8&6&7/32\\
+ 4&1/8&\ge8&1/2
+\end{array}
+\]
+In each row $H_k^l H_l^k<3^{-s^2}$. This gives \eqref{eq:three} directly upon taking the $n$th root.
+
+For $k=l=s=4$ we use a polynomial adapted to the eighth moment. For $u\ge0$,
+\[
+                 |u^2-u+1/6|\le (1+u^4)/6.
+\]
+The upper bound follows from $u^3-6u+6\ge6-4\sqrt2>0$ and the lower bound from $u^2-u+\frac{1}{3}>0$. Apply this to $u=\frac{P^2}{p_8^{\frac{1}{4}}}$ by spectral calculus. The constant and degree-two terms have zero $(o,x)$ entry since $r\ge3$. Both diagonal entries of $\frac{I+u^4}{6}$ at $o,x$ are $\frac{1}{3}$, so spectral Cauchy--Schwarz gives
+\[
+                     P^4(o,x)/\sqrt{p_8}\le 1/3.
+\]
+The inequality is strict since the scalar upper bound is strict for $u>0$ and the diagonal spectral measures have positive mass there. Squaring suffices.
+
+\smallskip
+\noindent\emph{Three steps from either end.}
+Suppose $k=l=s=3$. Then $r=3$. Write $A,C$ for the neighbor sets of $o,x$ respectively. They are disjoint. The number $m=D^3P^3(o,x)$ of paths of length three counts the edges between $A$ and $C$. For each vertex $z$ write $a_z=D^2P^2(o,z)$. We have $a_o=D$, $\sum_z a_z=D^2$ and $\sum_{z\in C}a_z=m$. Therefore
+\[
+ \sum_{y\in A}D^3P^3(o,y)
+     =\sum_z a_z^2\ge D^2+m^2/D+D^2-D-m .
+\]
+Here the equality counts paths of length four back to $o$. The inequality uses Cauchy--Schwarz on $C$ and $a_z^2\ge a_z$ outside $C\cup\{o\}$. Keeping $x$ and all vertices of $A$ in the sum of squares for $p_6$ gives
+\[
+ \PP_6(X_3=x)\le
+     \left(1+\left(\frac{2D^2-D-m+m^2/D}{m\sqrt D}\right)^2\right)^{-1}.
+\]
+For $D\ge4$ the inner ratio is at least $2\sqrt{2-\frac{1}{D}}-\frac{1}{\sqrt D}\ge\sqrt7-\frac{1}{2}>\frac{21}{10}$. For $D=3$ and $m\le5$ it decreases up to $m=5$, giving a lower bound $\frac{55}{15\sqrt3}>\frac{21}{10}$. Both suffice since $1+(\frac{21}{10})^2>3^{\frac{3}{2}}$.
+
+When $D=3$, at most six edges can run from $A$ to $C$. If all six occur, each vertex on either side has two neighbors on the other. The edges form a six-cycle, and $A,C,o,x$ exhaust the degrees of these eight vertices. By connectedness the graph is the cube. Each of the three neighbors of $o$ then receives seven paths of length three, and $x$ receives six. Thus $\PP_6(X_3=x)=\frac{36}{36+3\cdot49}=\frac{12}{61}>3^{-\frac{3}{2}}$. For $D=2$ the graph is a cycle or the line. Two paths of length three to a vertex at distance three are possible only on the six-cycle, where the probability is $\frac{4}{20+2}=\frac{2}{11}$. A single path gives probability at most $\frac{1}{20}$ by counting the balanced sequences of six steps.
+
+\smallskip
+\noindent\emph{Distance two.}
+The choice $H_k=H_l=\frac{1}{2}$ proves \eqref{eq:three} for $n\ge8$. For $k=l=3$ use $h_3(2)=\frac{1}{4}$. In the remaining cases $k=2$ and $l=2,4$. Set $m=a_x$. Since $a_o=D$ and $\sum_z a_z=D^2$,
+\begin{equation}\label{eq:fourcount}
+              D^4p_4=\sum_z a_z^2\ge 2D^2-D-m+m^2 .
+\end{equation}
+If $l=4$, then $P^4(o,x)\le p_4$ and $p_6\ge \frac{p_4^2}{p_2}$. Thus
+\[
+ \PP_6(X_2=x)\le\frac{P^2(o,x)p_2}{p_4}
+          \le\frac{mD}{2D^2-D-m+m^2}.
+\]
+For $D\ge3$ use $m\le D$ and the arithmetic-geometric mean inequality to bound this by $\tfrac12\sqrt{\frac{D}{2D-2}}\le\frac{\sqrt3}{4}<3^{-\frac{2}{3}}$. For $D=2$ outside the four-cycle we have $m=1$, giving at most $\frac{1}{3}$.
+
+Suppose $k=l=2$. If $m\le D-1$, then $2D^2-D-m>2m^2$ and \eqref{eq:fourcount} gives $\PP_4(X_2=x)<\frac{1}{3}$. If $m=D$, then $o$ and $x$ have identical neighbor sets. Partition the graph by equality of neighbor sets. Transitivity gives all classes the same size $b\ge2$. No vertices in one class are adjacent and edges between classes occur in complete bipartite graphs. Hence $b$ divides $D$, every $a_z$ is divisible by $b$, and $a_z=D$ throughout the class of $o$. We obtain
+\[
+                D^4p_4\ge bD^2+b(D^2-bD)=D^2(2b-b^2/D).
+\]
+For $b\ge3$ the last factor is at least three. For $b=2$ this still holds when $D\ge4$, and $b=D=2$ gives the excluded four-cycle. This proves the bound at distance two.
+
+\smallskip
+\noindent\emph{Distance one and sharpness.}
+Lemma~\ref{lem:neighbor} gives the bound $\sqrt{\frac{2}{3}}<3^{-\frac{1}{6}}$ for $n\ge6$ and $\frac{1}{\sqrt2}<3^{-\frac{1}{4}}$ for $n=4,k=1$. At $k=l=2$ the adjacent vertices share at most $D-1$ neighbors, so $\PP_4(X_2=x)\le\frac{(D-1)^2}{2D^2-D}<\frac{1}{2}$. For $n=2$ the probability is $\frac{1}{D}$.
+
+Finally take the Cayley graph of $\Z\times(\Z/2\Z)$ with generating set $\{(1,0),(-1,0),(1,1),(-1,1)\}$. At $x=(0,1)$ we have $r=2$ and $P^2(o,x)=p_2=\frac{1}{4}$, while $p_4=\frac{3}{16}$. Indeed the first coordinate follows the simple walk on the line, and the second is uniform and independent of the first after any positive number of steps. Thus $\PP_4(X_2=x)=\frac{1}{3}$.
+
+To check uniqueness on infinite graphs, all preceding bounds at other times or distances are strict. In the finite table the checks of \eqref{eq:singlethree} cannot give equality since $3^{s^2}$ cannot divide a power of two, and at $s=3,j=5$ the replacement $\frac{1}{3}$ is strictly smaller than $3^{-\frac{9}{10}}$. The remaining equality case requires $k=l=r=2$ and $m=D$. The quotient by equal neighbor sets is infinite and connected, so $\frac{D}{b}\ge2$. Thus $2b-\frac{b^2}{D}\ge\frac{3b}{2}$, and equality with three requires $b=2,D=4$. The quotient is a connected infinite simple graph of degree two, hence the line. The classes and all edges between them are then forced.
+\end{proof}

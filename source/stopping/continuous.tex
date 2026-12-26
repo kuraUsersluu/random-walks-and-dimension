@@ -1,0 +1,76 @@
+\section{A random observation grid in continuous time}\label{sec:continuous}
+
+Let $X_t$ be a time-homogeneous strong Markov process on a standard Borel space with jointly measurable transition kernels $P_t$ on the live states. We allow killing at a lifetime $\xi$, a stopping time. Include the cemetery extension, assume progressive measurability and the usual conditions on the filtration, and allow independent randomization at time zero. We use the strong Markov property also under this independent randomization. Let $m$ be $\sigma$-finite with $mP_t\le m$ for all $t\ge0$. Start with a probability $\sigma$ and put
+\[
+ S_\sigma(a)=\inf\{\EE_\sigma T:\ 0\le T\le\xi,\ 
+       \PP_\sigma(X_T\in\cdot,\ T<\xi)\le a m\}.
+\]
+
+\begin{theorem}\label{thm:continuous}
+Suppose $P_t$ is symmetric in $L^2(m)$ for every $t>0$ and $\sigma P_s=f_s m$ with $f_s\in L^2(m)$ for every $s>0$. Take jointly measurable versions of these densities. Then
+\begin{equation}\label{eq:continuous}
+ 2\int_0^\infty S_\sigma(a)\dd a
+      =\int_0^\infty H_\sigma(t)\dd t,\qquad
+ H_\sigma(t)=\|f_{t/2}\|_{2,m}^2 .
+\end{equation}
+If $f_s$ is essentially bounded for some $s>0$, then for each $A>0$
+\begin{equation}\label{eq:tail}
+ \int_0^A S_\sigma(a)\dd a<\infty
+ \quad\Longleftrightarrow\quad
+ \int_1^\infty H_\sigma(t)\dd t<\infty .
+\end{equation}
+For a point source at $o$, suppose a transition density satisfies $p_s(o,x)=p_s(x,o)$ for $m$-almost every $x$ at each $s>0$, with the semigroup identity at $(o,o)$. Then $H_\sigma(t)=p_t(o,o)$.
+\end{theorem}
+
+Rounding a stopping time up to a fixed grid propagates masses stopped at different times for different durations. The result need not respect a bound on their sum. Instead we randomize the first observation and compare the occupation measures before stopping.
+
+\begin{lemma}\label{lem:grid}
+Let $\epsilon\ge0$ and $h>0$. Set $\rho=h^{-1}\int_\epsilon^{\epsilon+h}\sigma P_s\dd s$. If $\rho\ll m$, then the discrete problem with initial live law $\rho$ and step $P_h$ satisfies
+\begin{equation}\label{eq:grid}
+ h\,t_{\rho,P_h}(a)\ \le\ S_\sigma(a)\
+       \le\ \epsilon+\tfrac12 h+h\,t_{\rho,P_h}(a).
+\end{equation}
+This comparison uses only $mP_t\le m$ and the Markov assumptions.
+\end{lemma}
+\begin{proof}
+For the upper bound take the first observation at an independent uniform time on $[\epsilon,\epsilon+h]$. Starting at this observation, apply the discrete filling rule at intervals of length $h$. Use only the observed states and the independent coins in making decisions. Stop earlier if the process dies. The live terminal law is exactly the one in the discrete problem, and the mean time is bounded by the right side of \eqref{eq:grid}.
+
+For the lower bound take any admissible finite-mean rule $T$ with live terminal law $\eta$ and expected occupation measure $\mu$ before $T$. We claim
+\[
+ \mu P_\epsilon-\mu P_{\epsilon+h}
+   =\int_\epsilon^{\epsilon+h}(\sigma-\eta)P_s\dd s.
+\]
+Against a bounded nonnegative function vanishing at the cemetery, the Markov property at deterministic times writes the left side as the expected difference of path integrals over $[\epsilon,T+\epsilon]$ and $[\epsilon+h,T+\epsilon+h]$. The same difference is given by the intervals $[\epsilon,\epsilon+h]$ and $[T+\epsilon,T+\epsilon+h]$. Applying the strong Markov property at $T$ proves the claim.
+
+Since $\eta P_s\le am$, the nonnegative measure $w=\frac{\mu P_\epsilon}{h}$ satisfies
+\[
+ w+am\ge\rho+wP_h .
+\]
+It dominates every discrete departure measure from \eqref{eq:iteration}. Indeed, if $w\ge u_{a,n}m$, restrict this inequality for $w+am$ to the set where the density of $\rho+(u_{a,n}m)P_h$ exceeds $a$. Subtracting $am$ there and using $w\ge0$ elsewhere gives $w\ge u_{a,n+1}m$. This also works when $w$ has a singular part. Its mass is at most $\frac{\EE_\sigma T}{h}$, proving the lower bound by Lemma~\ref{lem:filling}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:continuous}]
+Take $\epsilon>0$. Contraction gives monotonicity of $H_\sigma$. By symmetry and the semigroup property,
+\[
+ \ip{f_s}{P_t f_u}=H_\sigma(s+t+u)\qquad(s,u>0,\ t\ge0).
+\]
+Indeed, write both densities as evolutions of the earlier one and split the total evolution time equally in the inner product. The averaged law $\rho$ has an $L^2$ density since $\|f_s\|_2\le\|f_\epsilon\|_2$ on the observation interval. For independent uniform $U,U'$ on that interval, Lemma~\ref{lem:envelope} gives
+\[
+ 2h\int_0^\infty t_{\rho,P_h}(a)\dd a
+ =h\sum_{k\ge0}\EE H_\sigma(U+U'+kh).
+\]
+By monotonicity the right side lies between
+\[
+ \int_{2\epsilon+2h}^\infty H_\sigma(t)\dd t
+ \quad\text{and}\quad
+ h H_\sigma(2\epsilon)+\int_{2\epsilon}^\infty H_\sigma(t)\dd t .
+\]
+Integrate the lower estimate of \eqref{eq:grid} over all $a>0$ and let $\epsilon,h\downarrow0$. For the upper estimate integrate only over $0<a<A$. This gives
+\[
+ 2\int_0^A S_\sigma(a)\dd a
+ \le 2A(\epsilon+h/2)+hH_\sigma(2\epsilon)+\int_{2\epsilon}^\infty H_\sigma(t)\dd t .
+\]
+Let first $h\downarrow0$, then $\epsilon\downarrow0$, then $A\uparrow\infty$. This proves \eqref{eq:continuous}.
+
+For \eqref{eq:tail}, fix $\epsilon>0$ with $\|f_\epsilon\|_\infty=B<\infty$ and any $h>0$. The later densities stay bounded by $B$, so $t_{\rho,P_h}(a)=0$ for $a\ge B$. By monotonicity its integral is finite on $(0,A)$ exactly when finite on $(0,\infty)$. The grid sum tests the tail of $H_\sigma$, which is bounded on each compact subinterval of $(0,\infty)$. Use \eqref{eq:grid} on $(0,A)$ to conclude.
+\end{proof}

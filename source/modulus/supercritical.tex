@@ -1,0 +1,104 @@
+\section{The series above the critical exponent}\label{sec:flow}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(ii)}]
+Now assume $\zeta>1$. Put
+\[
+           d_0=\zeta-1,\qquad S=p+d_0,\qquad S_*=Q+p\beta/d_0 .
+\]
+Keep the normalized graphs, sets $X_0,X_1$ and measures of Section~\ref{sec:normal}. As in Section~\ref{sec:sparse} take a finite set of sufficiently large indices $j$ with $A=2^j$, $c(A)>0$, and choose common $L,T$ with $c_{L,T}(A)\ge \frac{c(A)}{2}$. For each scale write
+\begin{equation}\label{eq:criticalradius}
+ R=A^{-1},\qquad
+ s_*=\epsilon_0\big(c(A)R^{p-1}\big)^{1/S},\qquad
+ X=R s_*^{d_0} .
+\end{equation}
+Here $\epsilon_0>0$ is a sufficiently small constant depending only on the data. The cutoff bound $c(A)\lesssim R^\zeta$ gives $s_*\lesssim\epsilon_0 R$. In particular, we can ensure $s_*<\frac{\rho}{100}$ for all pairs $x\in X_0,y\in X_1$, where $\rho=rR$ and $r=d(x,y)\asymp1$. Fix a single sufficiently fine rescaled graph for all scales under consideration.  In particular $\frac{r}{h}\ge T$ and $h\le \frac{s_*}{100}$.
+
+The energy we seek for each pair is a constant times $X$, since
+\begin{equation}\label{eq:costidentity}
+ R^{-Q}X\asymp \big(A^{S_*}c(A)\big)^{d_0/S}.
+\end{equation}
+In fact $(Q-1)S-(p-1)d_0=d_0 Q+p\beta$. The choice of $s_*$ balances two estimates. A single path costs at least $cX$ if a fixed amount of median change occurs at radii at least $s_*$ on a set carrying a fixed fraction of the sparse measure. If the change occurs at smaller radii, the modulus forces the paths to spread out. We then select several paths and add their contributions in disjoint regions.
+
+Use the conditioned measure on paths from Section~\ref{sec:sparse}, including its reflection convention. The estimate \eqref{eq:occ} and the lower bound $\omega(Z)\ge cR$ hold for the full sparse support of each sampled path, with the expectation in \eqref{eq:occ} taken over this probability measure.
+\subsection{The scale of the median change}
+
+For $z\in Z$ take the balls $B(z,s_i)$ with $s_i=8\rho\,2^{-i}$ down to the last radius $s_N\in[h,2h)$. Follow this by $B(z,\frac{s_N}{2})=\{z\}$. Clip all medians to $[\frac{1}{8},\frac{3}{8}]$. The clipped values at the first and last balls are $\frac{1}{8}$ and $\frac{3}{8}$ by \eqref{eq:base} and the condition on the path. Write $\Delta_i(z)$ for the absolute difference at the step with larger radius $s_i$, including the last step. Let $i_*$ be the first index with $s_{i_*}\le s_*$. Assign $z$ a type $k$ by the following rule.
+\begin{itemize}
+\item Use $k=0$ if $\sum_{i<i_*}\Delta_i(z)\ge\frac{1}{8}$.
+\item Otherwise choose the first $k\ge1$ with $i=i_*+k-1\le N$ and
+\begin{equation}\label{eq:type}
+ \Delta_i(z)\ge \frac{1}{20(k+1)^2}.
+\end{equation}
+Such a step exists since the remaining absolute changes sum to at least $\frac{1}{8}$.
+\end{itemize}
+Write $Z_k$ for the corresponding subset. Some $k\ge0$ satisfies
+\begin{equation}\label{eq:typeavg}
+ \EE\,\omega(Z_k)\ge \frac{c_1 R}{(k+1)^2},
+\end{equation}
+where $c_1>0$ depends only on the data. Fix this $k$ for the pair.
+
+We will find at most $C2^{Ck}$ sparse supports from sampled paths, together with a union $U$ of balls as in \eqref{eq:charge} centred in those supports, such that
+\begin{equation}\label{eq:targetenergy}
+ \nu(U)\ge c_2 X\,2^{pk/2}.
+\end{equation}
+Every ball used has the form $B(z,s^{\gamma_0})$ for a relevant step of larger radius $s$. By \eqref{eq:exclude} and \eqref{eq:tiny}, $U\subset B(x,10R)$, and the radius of each of its constituent balls is at most half the distance of its centre to $X_0\cup X_1$.
+
+For $k=0$, take one path with $\omega(Z_0)\ge c_1R$. Use all the relevant steps with $i<i_*$ at its points of type zero to form $U$. By \eqref{eq:weakline} choose $z\in Z_0$ with $b_{\nu|_U}(z)\le \frac{C\nu(U)}{R}$. Sum \eqref{eq:restricted} to the power $\frac{1}{p}$ over those steps, using $\nu_I\le\nu$. The errors sum to $o(1)$ as $R\to0$, uniformly in $i_*$. The main terms form a geometric sum, giving
+\[
+ \frac18\le C\left(\frac{\nu(U)}{R}\right)^{1/p}s_*^{-d_0/p}+o(1).
+\]
+This is \eqref{eq:targetenergy}.
+
+\subsection{Collecting energy from several paths}
+
+Suppose $k\ge1$ and write $s=s_{i_*+k-1}\asymp s_*2^{-k}$. For each $z\in Z_k$, \eqref{eq:type} and \eqref{eq:local} imply
+\begin{equation}\label{eq:medcost}
+ \int_{B(z,s^{\gamma_0})} w_{z,s}\,d\nu
+ \ge c_3(k+1)^{-2p}s^\zeta .
+\end{equation}
+Indeed the omitted terms are bounded by $C s^{\alpha(1-\gamma_0)}$. Since $\alpha(1-\gamma_0)>\zeta$ and $s\lesssim R2^{-k}$, this is negligible relative to the right hand side uniformly in $k$ for small $R$.
+
+Start with $U$ empty. While $\nu(U)< c_2 X 2^{\frac{pk}{2}}$, define
+\[
+ H=\left\{z:\int_U w_{z,s}\,d\nu\ge
+                   \tfrac12 c_3(k+1)^{-2p}s^\zeta \right\}.
+\]
+On $H$ we have $(D_s(\nu|_U))^{\frac{1}{p}}\ge c(k+1)^{-2}$. Apply \eqref{eq:occ} with the deterministic measure $\nu|_U$, and use $s_*^p X=R s_*^S\asymp R^p c(A)$ and the assumed bound on $\nu(U)$. This gives
+\begin{align*}
+ \EE\,\omega(H)
+ &\le C(k+1)^2\left(\frac{s^p\nu(U)}{c(A)}\right)^{1/p}\\
+ &\le C c_2^{1/p}(k+1)^2 R\,2^{-k/2}
+ \le \frac{c_1 R}{2(k+1)^2}
+\end{align*}
+for $c_2$ sufficiently small, independently of $k$. In view of \eqref{eq:typeavg}, some path satisfies $\omega(Z_k\setminus H)\ge \frac{c_1 R}{2(k+1)^2}$. Set
+\[
+ U'=\bigcup_{z\in Z_k\setminus H} B(z,s^{\gamma_0}).
+\]
+For these points at least half the lower bound in \eqref{eq:medcost} remains on integrating over $U'\setminus U$. For every $u$, the upper mass bound of \eqref{eq:frost} gives
+\[
+ \int w_{z,s}(u)\,d\omega(z)\le Cs
+\]
+by summing over doubled annuli. Integrate the lower bound over $Z_k\setminus H$ and reverse the order of integration. This yields
+\[
+ \nu(U'\setminus U)\ge c (k+1)^{-2p-2}R s^{d_0}
+ \ge c'(k+1)^{-2p-2}2^{-kd_0} X.
+\]
+Add $U'$ to $U$ and repeat if necessary. After at most $1+C(k+1)^{2p+2}2^{k(d_0+\frac{p}{2})}$ paths we reach \eqref{eq:targetenergy}. This proves the claim with $C2^{Ck}$ paths.
+
+\subsection{Disjoint selection}
+
+At each scale $R=2^{-j}$ first choose $\asymp R^{-Q}$ pairs with mutually $40R$-separated centres as in Section~\ref{sec:critsum}, independently of the other scales. Carry out the preceding construction for every pair. For some $k=k(j)$ at least $\frac{c_4 R^{-Q}}{(k+1)^2}$ pairs have this type, by summability of $(k+1)^{-2}$. Keep just those pairs.
+
+Group the indices $j$ by $k(j)$ and then by their residue modulo $J(k+1)$ for a sufficiently large integer $J$. In one such group process the scales in decreasing order of $R$. At a new scale $R'$ discard any pair with a centre within $40R'$ of a previously retained support. A previous pair at scale $R$ used at most $C2^{Ck}$ supports. As in Section~\ref{sec:critsum}, the covering bound in Lemma~\ref{lem:sparselemma} and packing of the new centres show that at most
+\[
+ C2^{Ck}(R')^{-Q}
+ \sum_{v\ge1} 2^{-J(k+1)v(Q-1-\epsilon)}
+\]
+pairs are discarded at the new scale. Choose $J$ so large that this is at most $\frac{c_4(R')^{-Q}}{2(k+1)^2}$ for every $k$. The retained sets $U$ are pairwise disjoint in the group, by the same half-distance estimate as in Section~\ref{sec:critsum}.
+
+Use \eqref{eq:targetenergy} and $\nu(V)\le2$ in each group, then sum over the $J(k+1)$ residues. We obtain
+\[
+ \sum_{j:\,k(j)=k} R^{-Q}X\le C(k+1)^3 2^{-pk/2}.
+\]
+Summing in $k$ and using \eqref{eq:costidentity} proves \eqref{eq:super} on the arbitrary finite list with a uniform bound. The finitely many small initial indices are bounded by \eqref{eq:capcost}.
+\end{proof}

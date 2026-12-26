@@ -1,0 +1,49 @@
+\section{The same ball counts and different local laws}\label{sec:applications}
+
+We apply \paperref{spheres}{thm:profiles}. Fix $Q>2$, a degree $D\ge3$ and $\frac1{D-1}<q_0<1$. In that theorem take the prescribed ball to be $\{o\}$ and the cycle cutoff to be three. With $V(r)=r^Q$ one can realize on one common vertex set the time scales used below. Each resulting graph is simple, one-ended and $D$-regular. For each center and each radius the exact ball count is independent of the time scale, and $|B(x,r)|\asymp r^Q$ for $r\ge1$ uniformly. Distances from the chosen root to individual vertices are also fixed. For each chosen scale $\Psi$ one has mean exit times of order $\Psi(r)$ and
+\begin{equation}\label{eq:returnprofile}
+                   p_n\asymp \Psi^{-1}(n)^{-Q}
+\end{equation}
+at all large times, where the power applies to the inverse function evaluated at $n$. All vertices admit a return at some common odd time $l$. Indeed the reachability conclusion holds whenever the time exceeds the distance by a fixed amount. Thus $\inf_x P^l(x,x)\ge D^{-l}$. Writing $P^l=\delta I+(1-\delta)K$ for a reversible Markov contraction $K$ gives a spectral lower bound strictly above $-1$. All scales below have logarithmic slopes in a fixed interval $[Q-\epsilon,Q+\epsilon]$ with $Q-\epsilon>2$ and $2\epsilon<1$, so the theorem applies with reference function $W(r)=r^{Q-\epsilon}$ and width $2\epsilon$.
+
+\paragraph{Logarithmic corrections.}
+Take $\Psi(r)=r^Q(1+A^{-1}\log r)^{-\gamma}$ with any real $\gamma$ and $A$ sufficiently large. Then
+\[
+ p_n\asymp\frac1{n(1+\log n)^\gamma},\qquad
+                          f_n\sim p_n/G_n^2.
+\]
+Indeed the first estimate implies $p_{2n}\le C p_{4n}$ and $G_{2n}-G_n=o(G_n)$ by integral comparison. Apply Theorems~\ref{thm:classification} and~\ref{thm:sign}. For $\gamma<1$, $s_n\asymp(\log n)^{\gamma-1}$, while at $\gamma=1$, $s_n\asymp\frac{1}{\log\log n}$. For $\gamma>1$, any prescribed $q\in[q_0,1)$ can be used and gives
+\[
+ \PP_o(n<T<\infty)\sim (1-q)^2\sum_{k>n}p_k .
+\]
+
+
+\begin{proposition}\label{prop:twographs}
+There are two such recurrent graphs with volume and walk dimensions $Q$ and spectral dimension two. On one, $p_n$ is not regularly varying and $f_n\sim \frac{p_n}{G_n^2}$. On the other, the paired ratio $R_n$ does not converge.
+\end{proposition}
+\begin{proof}
+Put
+\[
+ B(t)=\sum_{j\ge4}(j/4-|t-j^2|)_+,\qquad
+ \Psi_\pm(r)=r^Q\exp(\pm\epsilon B(\log r)).
+\]
+The supports are disjoint, $B$ is 1-Lipschitz and $B(t)=O(\sqrt{t})$. Both scales have the asserted slopes, with $n p_n$ comparable to $\exp(\pm\epsilon B(t))$ at $n=\lfloor\Psi_\pm(e^t)\rfloor$, by \eqref{eq:returnprofile}. This proves the dimension claims. Summing over integer intervals of the variable $t$ gives
+\[
+ G_{\lfloor\Psi_\pm(e^T)\rfloor}
+       \asymp 1+\int_0^T \exp(\pm\epsilon B(t))\,dt.
+\]
+Indeed each full unit interval contributes a bounded multiple above and below of its integrand at the left endpoint, by the slope bounds. Both integrals diverge since the complementary intervals have infinite total length.
+
+For the minus sign $G_n\asymp\log n$, since the total length of the tent supports up to $T$ is at most $\frac{T}{4}+O(\sqrt T)$. Also $np_n=O(1)$, so $G$ is slowly varying. The dyadic bound follows from \eqref{eq:returnprofile} and the slope bounds. Theorems~\ref{thm:classification} and~\ref{thm:sign} now give the individual asymptotic. If $p_n$ were regularly varying its index would have to be $-1$. On each rising side of a tent the slope of $\log\Psi_-(e^t)$ is $Q-\epsilon$. For any fixed $a>1$, take $n$ so that both $n$ and $\lfloor an\rfloor$ correspond to the interior of such a side, possible for all large $j$. Then
+\[
+             p_{\lfloor an\rfloor}/p_n\le C a^{-Q/(Q-\epsilon)}
+\]
+with $C$ independent of $a$. Taking $a$ large contradicts index $-1$.
+
+For the plus sign choose $n_j=\lfloor\Psi_+(e^{j^2})\rfloor$. The contributions of the first $j$ tents are bounded by a constant times $\sum_{i=4}^j e^{\frac{\epsilon i}{4}}$, which is comparable to its last term. Therefore
+\[
+        G_{n_j}\asymp e^{\epsilon j/4}
+        \asymp n_j p_{n_j}\asymp G_{n_j}-G_{\lfloor n_j/2\rfloor}.
+\]
+This precludes slow variation. Yet $G_n=n^{o(1)}$ by the integral estimate, precluding every positive index. Theorem~\ref{thm:classification} rules out any limit of $R_n$.
+\end{proof}

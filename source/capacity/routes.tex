@@ -1,0 +1,140 @@
+\section{Random paths between successive fillings}\label{sec:routes}
+
+We next spread a starting vertex over many possible labels using paths of bounded length. The energy estimate will depend on the total expected number of passages through an edge, summed over all starting vertices in a finite set. During a change of label we must retain enough random colors to control that count.
+
+At stage $j$ we redraw the bottom $j$ steps, leaving the starting height $s_j$ unchanged. If $s_j=-d<0$ and the original terminal height is nonnegative, we can spend the first $d$ steps on a deterministic climb to zero. This leaves only $j-d$ random colors. The next count explains why this suffices. The same constraint reduces the number of possible original labels by nearly the same factor. To preserve this saving between stages, Lemma~\ref{lem:update} tracks the colors visible during each switch.
+
+Write
+\[
+ \mathcal C_n=\{0,\ldots,b^n-1\}\times W_n,\qquad C_*=2(K+1).
+\]
+Increase $b$ so that
+\begin{equation}\label{eq:param}
+ b>C_*^{2K},\qquad M_-\ge64(K+1),\qquad
+ C_* M_+^{1/(K+1)}/M_-\le1/2 .
+\end{equation}
+For a starting label reflect the whole label if $s_0<0$, perform the following operations with original terminal height nonnegative, then reflect the entire path back. We count both choices of direction.
+
+\subsection{Available labels and the random part of a filling}
+
+\begin{lemma}\label{lem:input}
+Given an original height $s_j=x$, put $d=(-x)_+$. A nonnegative terminal height requires $d\le j$. There are at most $2C_*^d P_{j-d}$ possible lists of the bottom $j$ colors with this terminal constraint.
+\end{lemma}
+\begin{proof}
+For $x\ge0$ the claim follows from the total number $P_j$. Otherwise every step before first reaching zero raises the height by at most one. If the first visit to zero takes $h$ steps, the number of increments $-K$ before then is at most $\frac{h-d}{K+1}$. Every other increment before first reaching zero has a total of at most $K+1$ possible colors among these alternatives. Counting the positions of the $-K$ steps and then the colors gives
+\[
+ \sum_{h=d}^j C_*^h M_+^{(h-d)/(K+1)}P_{j-h}
+ \le C_*^d P_{j-d}
+ \sum_{k\ge0}\left(\frac{C_* M_+^{1/(K+1)}}{M_-}\right)^k.
+\]
+Use \eqref{eq:param}.
+\end{proof}
+
+For a string of $q$ increments at levels $q,q-1,\ldots,1$, sample independent uniform indices in the positive-height color lists at those levels. At level $i$ reserve at least $\frac{M_i}{4}$ indices from its positive-height list that represent $+K$, with distinct corresponding colors at height zero also representing $+K$. This is possible by \eqref{eq:param}. At the first step require a reserved index. Write $Z_k$ for the sum of the first $k$ increments, and impose
+\begin{equation}\label{eq:good}
+ Z_k\ge k,\qquad
+ Z_{k+t}-Z_k>-k/2\quad(1\le k\le q,\ 1\le t\le q-k),
+\end{equation}
+with the first inequality also imposed at $k=q$. Use the conditional law given acceptance. Accept the empty string automatically. Starting from any nonnegative height, the accepted string has all later heights positive, and can be read back from the resulting heights and colors. In the first step, translate the reserved index to its corresponding color if the start is zero.
+
+\begin{lemma}\label{lem:strings}
+Acceptance has probability bounded below by a positive constant independent of $q$. Under the conditional law the probability of prescribed indices at a set of levels $J\subset\{1,\ldots,q\}$ is at most $C\prod_{l\in J}M_l^{-1}$.
+\end{lemma}
+\begin{proof}
+At each step other than the first the increment $\Delta$ satisfies
+\[
+ \EE 4^{1-\Delta}\le 4^{1-K}+16(K+1)/M_-\le 1/2.
+\]
+Given the first reserved index, the probability of any violation of $Z_k\ge k$ is at most $4^{1-K}\sum_{k\ge2}2^{1-k}\le\frac{1}{4}$ by Markov's inequality. Since $\EE 4^{-\Delta}\le\frac{1}{8}$, the probability of violating the second bound in \eqref{eq:good} is at most
+$\sum_{k,t\ge1}2^{-k}8^{-t}=\frac{1}{7}$.
+This proves the lower bound. Divide the unconditional probability of any prescription by it.
+\end{proof}
+
+At stage $j$ keep the original heights from $s_j=x$ upwards and all colors above $j$. Take $d=(-x)_+$ steps of increment $+1$ if $x<0$, bringing the height to zero. Fill the remaining $q=j-d$ steps with one accepted string. The strings for different stages are independent. Stage zero is the starting vertex.
+
+\subsection{Changing one filling into the next}
+
+A switch at level $l$ changes the site $s_{l-1}$ and can set the colors on its incident steps. A color alone can always be changed at its own level. The following lemma controls both the cost of a change and the number of random indices that are visible while the change is in progress.
+
+\begin{lemma}\label{lem:update}
+Put $j=i-1$, $q=j-(-s_j)_+$ and $q'=i-(-s_i)_+$ using the original heights. Then $0\le q'-q\le K+1$. The filling at stage $j$ can be changed into the filling at stage $i$ using at most $C_K(1+i-l)$ switches of level $l$ for each $1\le l\le i$.
+
+During any such switch, including its two endpoint labels, the current label determines a prefix of the new indices and a suffix of the old indices on levels $q,\ldots,1$ which together cover those $q$ levels, given at most $C(1+i-l)^5$ possible choices of auxiliary data. Here $i,l,q,q'$ are fixed, and the bound may depend on $K,M_+$.
+\end{lemma}
+\begin{proof}
+For $s_{i-1}\in T(s_i)$ the inequalities
+\[
+ -1\le(-s_{i-1})_+-(-s_i)_+\le K
+\]
+give the first assertion. Both fillings have $s_q\ge0$.
+
+\emph{Changing the upper part.}
+Fix $s_i$ and first change only the part down to $s_q$, treating the latter as a free nonnegative endpoint and translating the remaining old string with it. Write $[l_0(s),u_0(s)]\cap\Z=T(s)$. Any such upper filling can be raised one site at a time to the pointwise maximum with heights $u_0^h(s_i)$ at level $i-h$. Work downwards. Before raising a height $u$ by one, first raise its lower neighbor to $l_0(u+1)$ if it is lower. This is possible under the old height $u$ since $l_0(u+1)\le u_0(u)$. Use the same rule recursively, stopping at the free endpoint. The new height $u+1$ is then legal by monotonicity of $u_0$. Go up to the maximum from both fillings and reverse the second route, matching colors there by color-only switches. Every site $s_{l-1}$ in this part changes at most $4K(i-l+1)$ times apart from the final color adjustment, since its distance from $s_i$ in height is at most $K(i-l+1)$. A unit change of $s_q$ translates the entire old string, keeping its indices. The single-site implementation is given below.
+
+\emph{Replacing the remaining indices.}
+At the end of the previous operation the new part above level $q$ is in place. Replace the remaining indices one at a time from level $q$ down to one. After $k$ replacements the new string has contributed $q'-q+k$ steps. If $k\ge1$ the joining height is at least $k$ and the remaining part of the old string can drop by less than $\frac{k}{2}$ from that height, by \eqref{eq:good} for the two strings. For $k=0$ the first bound in \eqref{eq:good} suffices. Thus every such joining gives a legal label with strictly positive heights below the joining site.
+
+To replace the index at $a=q-k$, fix $s_a$, change $s_{a-1}$ to its new value one unit at a time and translate all lower heights with it. The two possible increments are in $[-1,K]$, including the reserved step when $s_a=0$. This uses at most $K+1$ unit changes and one color adjustment. At the start and end all translated heights are positive, so they stay positive at every intermediate whole translation. The step out of $s_a$ remains legal because $T(s_a)$ is an interval.
+
+\emph{Executing a unit translation.}
+For an increase split the sites to be raised into maximal runs joined by steps of increment $-1$, including singleton runs. Process the runs from top to bottom, and the sites of each run from bottom to top. When the lower endpoint of a step moves first, its increment changes temporarily from $-1$ to zero. When the upper endpoint moves first, the nonnegative increment decreases by one. Both changes are legal. During the upper operation the translated sites include $s_q$, which may begin at zero, but the old string then starts with $+K$, so the first run consists only of $s_q$. If $q=0$ there is no string below it. Each site change resets the two incident colors, restoring the original prescribed index on an internal step as soon as both endpoints have moved. For a decrease reverse this construction. In a translation occurring inside the upper operation, the change of $s_q$ is made at the instant required by that operation.
+
+At level $l\le q$ translations from the upper operation cost at most $4K(i-q)$ switches. In the subsequent replacements only a step $a\ge l$ can require a switch at $l$, at most $K+2$ times per such $a$. This proves the stated bound on switches.
+
+\emph{Reading the indices.}
+At any point in a unit translation the sites already moved form an initial interval and possibly the bottom portion of the current run. At most three internal steps have just one endpoint moved. Together with the index being replaced this leaves at most four positions to supply. For a switch at level $l$ all these positions are within $C_K(1+i-l)$ steps of the top level $i$. Indeed, if $h$ old increments precede the current descending run, its length in steps is less than $\frac{h}{2}$ by \eqref{eq:good} when $h>0$. For $h=0$ the first step is $+K$. The top of that run is at or above the site being changed, so $h\le1+i-l$. The three internal steps in question lie in that run or immediately next to it. For a reversed translation use the same description read backwards. Outside translations in the upper operation all old indices remain visible.
+
+Specify the upper operation or the current replacement position $a\in[l,i]$, and at most four missing positions and their indices. Count the step currently being replaced as part of the old suffix until it is completed. All other indices in the chosen prefix and suffix can be read from the label. There are at most $C(1+i-l)^5$ specifications. This proves the last assertion.
+\end{proof}
+
+\subsection{Counting crossings}
+
+For each input $v\in\mathcal C_n$ perform stages $1$ through $m$ with $1\le m<n$. Implement a switch at level $l$ by moving horizontally from the original column to the first available position to its right, switching there and moving back. The position may be the original one. The cost of stage $i$ is at most
+\[
+ C_K\sum_{l=1}^i(1+i-l)(2b^l+1)\le C b^i .
+\]
+After stage $m$, move right by an independent uniform number of steps in $\{0,\ldots,b^m-1\}$. The route has length at most $C b^m$. Let $K_m(v,z)$ denote the probability of finishing at $z$ and $N_e$ the number of traversals of an undirected edge $e$.
+
+\begin{lemma}\label{lem:crossings}
+For $1\le m<n$,
+\begin{align}
+ \sup_{v\in\mathcal C_n,z\in V}K_m(v,z)
+   &\le C b^{-Qm+(Q-1)K(n-m)},\label{eq:endpoint}\\
+ \sup_e\sum_{v\in\mathcal C_n}\EE_v N_e
+   &\le C b^m C_*^{K(n-m)}.\label{eq:crossing}
+\end{align}
+Expectations here are for the random routes.
+\end{lemma}
+\begin{proof}
+Since $|s_m|\le K(n-m)$ in $\mathcal C_n$, the final string has length $q\ge m-K(n-m)$. A specified endpoint prescribes all its indices and the horizontal displacement. Thus its probability is at most $\frac{C b^{-m}}{P_q}$ by Lemma~\ref{lem:strings}, giving \eqref{eq:endpoint} by \eqref{eq:product}.
+
+Group possible crossings of $e$ by the stage $i$ and level $l$ of the switch causing the excursion. Fix the endpoint immediately before the crossing and the reflection choice. The label there determines the original $s_i$ and the colors above $i$. There are at most $2K+1$ choices of the original $x=s_{i-1}$, at most $M_+$ choices of the original color at $i$ and at most $C b^l$ possible starting columns. For $d=(-x)_+$ and $q=i-1-d$, Lemma~\ref{lem:input} gives at most $2C_*^dP_q$ original fillings below $x$.
+
+For each input so counted, Lemma~\ref{lem:update} gives at most $C(1+i-l)^5$ prescriptions of indices, covering the bottom $q$ levels by complementary parts of two independent strings. Either part may be empty. Lemma~\ref{lem:strings} gives probability at most $\frac{C}{P_q}$ for each prescription. The same bound applies on the horizontal parts of the excursion, where the label is that of one endpoint of the switch. Thus the probability of ever seeing the specified endpoint in this group is at most $\frac{C(1+i-l)^5}{P_q}$. Within the group this edge is used at most $C(1+i-l)$ times, by the first bound in Lemma~\ref{lem:update} and at most two horizontal passages per excursion.
+
+The product of the input count and the probability cancels $P_q$. Since $d\le K(n-i+1)$, the total for the switch excursions is bounded by
+\[
+ C\sum_{i=1}^m C_*^{K(n-i+1)}
+       \sum_{l=1}^i b^l(1+i-l)^6
+ \le C' b^m C_*^{K(n-m)}.
+\]
+Here $b>C_*^K$. On the last horizontal displacement the full string at stage $m$ is visible. Use the input bound at $j=m$, probability at most $\frac{C}{P_q}$ for those indices and at most $C b^m$ input columns. This proves \eqref{eq:crossing}.
+\end{proof}
+
+\begin{lemma}\label{lem:energy}
+For any $U\subset\mathcal C_n$, $1\le m<n$ and any nonnegative finitely supported function $f$,
+\begin{equation}\label{eq:weak}
+ \sum_U f^2
+ \le C b^{2m} C_*^{K(n-m)}\cE_2(f)
+ + C b^{-Qm+(Q-1)K(n-m)}\left(\sum_U f\right)\left(\sum_V f\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Jensen's inequality, telescoping and Cauchy--Schwarz along the routes give
+\[
+ \sum_{v\in U}|f(v)-K_m f(v)|^2
+ \le C b^m\sum_{e=\{x,y\}}|f(x)-f(y)|^2
+                      \sum_{v\in\mathcal C_n}\EE_v N_e .
+\]
+In the identity $\sum_U f^2=\sum_U f(f-K_m f)+\sum_U f K_m f$, bound the first term by half the sum of $f^2$ and half the last display, and the second by $\sup K_m(v,z)(\sum_U f)(\sum_V f)$. Apply Lemma~\ref{lem:crossings}.
+\end{proof}

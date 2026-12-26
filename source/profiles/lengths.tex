@@ -1,0 +1,42 @@
+\section{Choice of the block lengths}
+
+Put $\kappa=\frac{\beta}{d_0}$ and fix an integer $D>4+\frac{8}{\kappa}$. The scale ratio $b$ will be a sufficiently large even integer depending only on $p,\beta,Q$, with $b\ge1000$. Write $M=b^{Q-1}$. We will use a nondecreasing integer sequence $T(k)$, $k\ge1$, with
+\begin{align}
+ T(1)&\ge 4,\notag\\
+ \frac{\kappa}{2}(k'-k)-1
+ &\le T(k')-T(k)\le\frac{3\kappa}{2}(k'-k)+1
+ \qquad(k'\ge k\ge1).\label{eq:growth}
+\end{align}
+For any fixed $t$ and residue $a$ modulo $D$, the conditions
+\begin{equation}\label{eq:decode}
+ k\equiv a\pmod D,\qquad T(k)\le t\le T(k+1)+1
+\end{equation}
+determine at most one $k\ge1$. Indeed $T(k+D)>T(k+1)+1$.
+
+\begin{lemma}\label{lem:choose}
+For each such $b$ and fixed integer $C_0\ge10$ the lengths can be chosen satisfying \eqref{eq:growth}, with $T(1)$ arbitrarily large and
+\begin{equation}\label{eq:small}
+ \sum_{k\ge1} b^{\beta k-d_0 T(k)}
+\end{equation}
+arbitrarily small, so that
+\begin{equation}\label{eq:desired}
+ b^{-k\zeta-\sigma T(k)}\ge c\,\Phi(A)
+ \quad (A\ge3,\ 1\le k\le C_0+\log_b A).
+\end{equation}
+The constant $c>0$ can depend on all the chosen parameters.
+\end{lemma}
+\begin{proof}
+Take $z_k=b^{kS_*}\Phi(b^{k-C_0})$ for $k>C_0$ and $z_k=1$ otherwise. Then $\sum_{k\ge1}z_k^{\frac{d_0}{\sigma}}<\infty$ by \eqref{eq:series}. Indeed the indices $\lfloor(k-C_0)\log_2 b\rfloor$ are distinct for $k>C_0$, and monotonicity permits rounding the argument of $\Phi$ down to the corresponding power of two. Define
+\[
+ v_k=c_0\sum_{i\ge1} b^{-\kappa\sigma|i-k|/2}z_i,
+\]
+choosing $c_0>0$ so that $v_k\le1$. Since $0<\frac{d_0}{\sigma}<1$, subadditivity of this power and a geometric sum give $\sum_k v_k^{\frac{d_0}{\sigma}}<\infty$. Moreover $v_k\ge c_0z_k$ and
+\[
+ |\log_b v_{k+1}-\log_b v_k|\le\kappa\sigma/2 .
+\]
+For a large integer $J$ put
+\[
+ T(k)=J+\left\lfloor\kappa k+\frac{\log_b(1/v_k)}{\sigma}\right\rfloor .
+\]
+This gives \eqref{eq:growth} and bounds \eqref{eq:small} by $b^{d_0(1-J)}\sum_k v_k^{\frac{d_0}{\sigma}}$. Since $\zeta+\sigma\kappa=S_*$, the left hand side of \eqref{eq:desired} is at least $b^{-\sigma J}b^{-kS_*}v_k$. The definition of $z_k$ proves the result.
+\end{proof}

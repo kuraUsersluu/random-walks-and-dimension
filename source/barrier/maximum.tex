@@ -1,0 +1,90 @@
+\section{The maximum along a weighted path}\label{sec:maximum}
+
+Keep $D$ as in \eqref{eq:D}. Let $1\le T\le j$ be an integer. We compare two choices of the weights at the ends of a path. For a nonnegative vector $v$ in $\ell^2$ give a path $(x_0,\ldots,x_k)$ the mass
+\begin{equation}\label{eq:path}
+           v(x_0)\left(\prod_{i=1}^k D(x_{i-1},x_i)\right)v(x_k).
+\end{equation}
+Its total mass over all paths is $\langle v,D^k v\rangle$. Given nonnegative vectors $F,J$, denote this measure by $W_k$ for $v=F$, and by $W^*$ for $v=J$ and $k=2T$. We use the coordinate process $X_i$, and write $F_i=F(X_i)$. Integration of a variable $Y$ against a finite measure $W$ is denoted by $W[Y]$.
+
+Summing over the first $i$ steps with initial weight $J$ gives the vector $J_i=D^iJ$ for $0\le i\le2T$. Thus $J_i(x)$ is a weight at the fixed vertex $x$, whereas $F_i=F(X_i)$ is evaluated along the path. We impose the following conditions. There is a nonnegative vector $G$, supported on $\{F>0\}$, such that
+\begin{align}
+          &0\le J_i\le G,\qquad \|G\|_2\le C,\qquad
+             \|J_{i+1}-J_i\|_2\le C/T\quad(0\le i<2T),\label{eq:J}\\
+          &\sigma^2=\sum_{x,y}D(x,y)G(x)G(y)|\log F(y)-\log F(x)|^2<\infty .
+                  \label{eq:inc}
+\end{align}
+A term with $G(x)G(y)=0$ is taken to be zero. In later estimates we also assume
+\begin{equation}\label{eq:F}
+ \max_{0\le i\le T}\|D^i F\|_2\le C,\qquad
+ T\|(DF-\exp(\kappa) F)_+\|_2\le\omega,\qquad
+                  0\le\kappa T\le1/16 .
+\end{equation}
+The parameters $\kappa,\omega$ control the increase in mass when a path is extended. Constants in the path estimates depend only on the constant $C$ in \eqref{eq:J} and \eqref{eq:F} and a common upper bound on the row sums of $D$. We keep the dependence on $\sigma$, $\omega$ and $\kappa$ explicit.
+
+\begin{lemma}\label{lem:maximum}
+For every $1\le s\le T$,
+\begin{equation}\label{eq:max}
+       W^*\left[\max_{0\le i\le s}|\log F_i-\log F_0|\right]
+                    \le C\sigma\sqrt s .
+\end{equation}
+\end{lemma}
+
+Under $W^*$ the two end weights agree, so the path is reversible. Its distribution is generally time dependent. We compare the mean increments in the two time directions before applying a martingale inequality. For a stationary chain the corresponding means at a vertex agree exactly, as in \paperref{power}{lem:maximum}.
+
+\begin{proof}
+Write $g_i=D^i J$ and $h_i=D^{2T-i}J$. The mass at $X_i=x$ is $g_i(x)h_i(x)$ and the mass of the pair $X_i=x,X_{i+1}=y$ is
+\[
+                       g_i(x)D(x,y)h_{i+1}(y).
+\]
+By \eqref{eq:J} both $g_i$ and $h_i$ are bounded by $G$. Thus $F_i>0$ almost everywhere at every time. Set $H(x)=\log F(x)$ where $F(x)>0$, and $H(x)=0$ elsewhere. Put $\Delta H(x,y)=H(y)-H(x)$. By \eqref{eq:inc} the increments $\xi_i=H(X_i)-H(X_{i-1})$ have second moments at most $\sigma^2$ under $W^*$.
+
+We may suppose $W^*$ has positive mass and normalize it when taking conditional expectations. For $0\le i<2T$ write $u_i(X_i)$ for the conditional mean of $\xi_{i+1}$ given $X_i$. For $0<i\le2T$ write $v_i(X_i)$ for the conditional mean of $-\xi_i$ given $X_i$. The path weights factor at a specified vertex. Consequently these are also the conditional means given the past and the future, respectively.
+
+\subsection*{Comparison of the two means}
+We claim that at each interior time,
+\begin{equation}\label{eq:drift}
+                  W^*[|u_i(X_i)-v_i(X_i)|]\le C\sigma/\sqrt T.
+\end{equation}
+With $g=g_i$ and $h=h_i$, use the adjacent pair masses to bound the left side by
+\begin{equation}\label{eq:pairs}
+  \sum_{x,y}D(x,y)
+       |g(x)h_{i+1}(y)-h(x)g_{i-1}(y)|\,|\Delta H(x,y)|.
+\end{equation}
+Replacing $h_{i+1}$ by $h$ costs at most
+\[
+ \left(\sum_{x,y}D(x,y)g(x)|h_{i+1}-h|(y)\right)^{1/2}
+ \left(\sum_{x,y}D(x,y)g(x)(h_{i+1}+h)(y)|\Delta H(x,y)|^2\right)^{1/2}.
+\]
+The first factor is bounded by $(\|Dg\|_2\|h_{i+1}-h\|_2)^{\frac{1}{2}}\le \frac{C}{\sqrt T}$ by \eqref{eq:J}. The second is at most $\sqrt2\sigma$ by \eqref{eq:inc}. Replacing $g_{i-1}$ by $g$ has the same bound with $g$ and $h$ interchanged.
+
+For the remaining difference put $L=g+h$ and $\psi=\frac{g}{L}$, with $\psi=0$ on $\{L=0\}$. Then
+\[
+    g(x)h(y)-h(x)g(y)=L(x)L(y)(\psi(x)-\psi(y)).
+\]
+Expanding the square gives
+\begin{align*}
+ \tfrac12\sum_{x,y}D(x,y)L(x)L(y)(\psi(x)-\psi(y))^2
+  &=\langle L\psi^2,(D-I)L\rangle-\langle g,(D-I)g\rangle\\
+  &\le C/T .
+\end{align*}
+Indeed $0\le\psi\le1$ and each difference on the right has norm $O(\frac{1}{T})$ by \eqref{eq:J}, also for $h_i$ at interior times. Cauchy--Schwarz and \eqref{eq:inc}, with $L\le2G$, bound the remaining sum in \eqref{eq:pairs} by $\frac{C\sigma}{\sqrt T}$. This proves \eqref{eq:drift}.
+
+\subsection*{The two martingales}
+For $0\le k\le s$ the sums
+\[
+ A_k=\sum_{i=1}^k(\xi_i-u_{i-1}(X_{i-1})),\qquad
+ B_k=\sum_{i=s-k+1}^s(-\xi_i-v_i(X_i))
+\]
+are martingales in the forward and reverse filtrations. Here the reverse filtration begins at time $s$ and may include all later coordinates. By orthogonality their terminal second moments under $W^*$ are at most $Cs\sigma^2$. The $L^2$ maximal inequality and $W^*[1]\le C$ give
+\[
+                   W^*[\max_{k\le s}|A_k|+\max_{k\le s}|B_k|]
+                       \le C\sigma\sqrt s .
+\]
+Subtracting the sums yields, for $1\le k\le s$,
+\begin{align*}
+ 2(H(X_k)-H(X_0))
+ &=A_k-(B_s-B_{s-k})+u_0(X_0)-v_k(X_k)\\
+ &\quad+\sum_{i=1}^{k-1}(u_i(X_i)-v_i(X_i)).
+\end{align*}
+The maximum of $|v_k(X_k)|$ has integral at most $C\sigma\sqrt s$ by summing the second moments and using conditional Jensen. The last sum contributes at most $\frac{C\sigma s}{\sqrt T}\le C\sigma\sqrt s$ by \eqref{eq:drift}. This proves \eqref{eq:max}.
+\end{proof}

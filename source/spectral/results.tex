@@ -1,0 +1,61 @@
+\section{Comparison at all times}\label{sec:results}
+
+Let $P$ be a symmetric Markov kernel on a countable set $V$, invariant under a transitive group of permutations. Start the walk at $o$, write $p_n(x)=P^n(o,x)$ and put
+\[
+                 B_n=-\log p_n(X_n),\qquad H(X_n)=\EE B_n.
+\]
+We use natural logarithms. For $q>0$, $q\ne1$, put
+\[
+       H_q(X_n)=\frac1{1-q}\log\sum_{x\in V}p_n(x)^q,
+       \qquad H_\infty(X_n)=-\log\max_{x\in V}p_n(x)
+\]
+and take $H_1=H$. We allow infinite entropy. Denote the norm of $P$ on counting $\ell^2(V)$ by $\rho$.
+
+\begin{theorem}\label{thm:model}
+Suppose $\rho=1$. There is a single symmetric random walk $Y_n$ from zero on $\bigoplus_{j\ge1}\Z/2\Z$ such that for every $n\ge1$,
+\begin{equation}\label{eq:return}
+      \tfrac12 P^{2n}(o,o)\le\PP(Y_{2n}=0)\le P^{2n}(o,o).
+\end{equation}
+If $\widetilde B_n$ is the information in $Y_n$, then at each $n$ the endpoints can be coupled so that
+\begin{equation}\label{eq:coupling}
+        \PP(B_n>\widetilde B_n+x)\le e^{-x/2}\qquad(x\ge0).
+\end{equation}
+Moreover,
+\[
+                         H(X_n)\le H(Y_n)+1 .
+\]
+For the full range of orders we have, with constants depending only on $q$,
+\begin{align}
+       H_q(X_n)&\le H_q(Y_n)+C_q &&(0<q<2),\label{eq:first}\\
+       H_2(Y_n)&\in [H_2(X_n), H_2(X_n)+\log 2], \label{eq:second}\\
+       H_q(Y_n)&\le H_q(X_n)+C_q &&(2<q\le\infty).\label{eq:last}
+\end{align}
+\end{theorem}
+
+Since $\sum_x p_n(x)^2=P^{2n}(o,o)$, order two is fixed by the return probabilities. In fact all the spectral data used to define $Y$ are determined by these same probabilities. The spectral measure of $P^2$ at $\delta_o$ is supported on $[0,1]$ and its moments are the even returns. Polynomials are uniformly dense in the continuous functions on this interval, so those moments determine the measure.
+
+The construction also applies to a transitive stochastic kernel normal on counting $\ell^2$ and of norm one. In this case use
+\[
+               \sum_x p_n(x)^2=\langle \delta_o,|P|^{2n}\delta_o\rangle
+\]
+in place of $P^{2n}(o,o)$ in~\eqref{eq:return}, where $|P|=(P^*P)^{\frac{1}{2}}$. Indeed normality implies $P^n(P^*)^n=|P|^{2n}$. All the proofs below allow this formulation.
+
+For symmetric group walks of finite step entropy, Peres and Zheng \cite[Theorems~1.4 and~3.2]{PZ} prove $H(X_n)=O(n^{\frac{\alpha}{1-\alpha}})$ from $P^{2n}(o,o)\ge\exp(-C n^\alpha)$ for $0<\alpha<\frac{1}{2}$. The size of a set that can carry a specified mass is also useful for laws of infinite entropy. For arbitrary group walks \paperref{budget}{thm:arbitrary} bounds positive moments of $B_n$ from bounds on the largest atom and gives examples using mixtures of uniform distributions on nested subgroups. Here the input is the full spectral distribution. It specifies one such mixture and permits additive comparisons of entropies. Section~\ref{sec:limits} gives the sharp constants when the logarithmic cost of return varies regularly.
+
+\subsection*{The random variable used for the comparison}
+
+For $t\ge0$ define
+\begin{equation}\label{eq:F}
+          E_t=\one_{[e^{-t},1]}(|P|),\qquad
+          F(t)=\langle\delta_o,E_t\delta_o\rangle .
+\end{equation}
+The function $F$ is nondecreasing and right continuous. It is positive at every $t>0$, since $E_t$ is then nonzero by the norm assumption and its diagonal is constant by transitivity. Let $T$ have the exponential law of mean one. Put
+\begin{equation}\label{eq:R}
+               R_n=-\log F(T/n),\qquad
+               M_n=\left\lceil R_n/\log2\right\rceil .
+\end{equation}
+These are finite almost surely. The distribution of $R_n$ is that of the maximum of $n$ independent copies of $R_1$, since the minimum of $n$ independent copies of $T$ has the law of $\frac{T}{n}$. Thus $M_n$ also has the law of such a maximum.
+
+One step of $Y$ draws $M_1$ and then independent fair bits in the first $M_1$ coordinates, leaving all other coordinates zero. At time $n$ the corresponding number of coordinates is distributed as $M_n$. The convolution rule for uniform laws on nested subgroups and the corresponding formula for powers are classical. See Bendikov, Bobikau and Pittet \cite[pp.~14--16, Propositions~3.3 and~3.5]{BBP} and the related semigroup on ultrametric balls in Bendikov, Grigor'yan, Pittet and Woess \cite[Theorems~2.2 and~2.10]{BGPW}. We spell out the rule to allow zero weights on levels. Formula~\eqref{eq:R} selects the weights from the given walk.
+
+The key estimate compares the rank of $X_n$ in the decreasing list of probabilities with a uniform point in an interval of length $e^{R_n}$. It gives the coupling and the estimates down to orders below one. In the group case, related comparisons at orders strictly between one and two follow from the Hardy--Littlewood inequality for convolution operators \cite[Theorem~3.1, eq.~(3.2)]{AR} with weight $\frac{1}{t}$. In Section~\ref{sec:orders} both directions will follow from the same elementary bound on sums of coordinates. An earlier use of ordered spectral distributions for entropy in a different setting is Rumin's uncertainty inequality for states \cite[Theorem~1.5]{R}.
